@@ -1,0 +1,156 @@
+{
+  "_mo_ta": "Cau hinh KPI danh gia phuong an to chuc lai vung troi ACC Ha Noi, ap cho 3 khung gio dong nhat trich tu MRT_gwlan_25112026.pcap. Moi nguong deu ghi dieu khoan nguon ERNIP. Chi tieu nao KHONG do duoc tu du lieu giam sat deu duoc liet ke ro o muc 'khong_do_duoc_tu_giam_sat' thay vi bo qua im lang.",
+
+  "_nguon_chuan": {
+    "ERNIP": "EUROCONTROL ERNIP Part 1 ed. 3.3 (02/7/2026)",
+    "de_cuong": "2026.11.22 - De cuong To chuc lai vung troi ACC Ha Noi",
+    "ban_ve": "SECTORIZATION ACC HANOI - PA1/PA2/PA3.pdf",
+    "ghi_chu_trang_thai": "De cuong va ban ve deu la DU THAO. Ket qua chi co gia tri tham khao ky thuat."
+  },
+
+  "du_lieu_nguon": {
+    "tep": "MRT_gwlan_25112026.pcap",
+    "dinh_dang": "ASTERIX Cat062 (tron Cat063/Cat065; moi goi UDP chi mot data block, da kiem chung 200.000 goi)",
+    "pham_vi_thoi_gian_utc": ["2026-11-25T08:16:32Z", "2026-11-26T12:33:41Z"],
+    "do_dai_gio": 28.3,
+    "_han_che_quan_trong": "Tep KHONG phu tron mot ngay lich (duong lich UTC lan duong lich dia phuong). Vi vay '1 ngay' duoc dinh nghia la cua so 24 gio lien tuc co do phu day du nhat, va 3 khung gio dong nhat duoc chon TRONG cua so do. Lua chon nay phai ghi ro trong bao cao.",
+    "_han_che_mot_ngay": "Chi mot ngay du lieu. ERNIP 6.1.3 tr.136 yeu cau dung 'latest data and forecasts'; mot ngay khong du de ket luan chinh thuc, chi du de so sanh tuong doi giua cac phuong an tren cung mot nguon."
+  },
+
+  "phuong_an": {
+    "hien_trang": {
+      "mo_ta": "4 phan khu duong dai, toan chieu cao GND-FL460",
+      "nang_luc_cong_bo_chuyen_gio": {"PK1": 60, "PK2": 52, "PK3": 52, "PK4": 60},
+      "nguon_nang_luc": "De cuong muc 1.1 + cong van 1140/CHK-QLHDB ngay 8/3/2024 (Cuc HKVN chap thuan)"
+    },
+    "sau_tach": {
+      "mo_ta": "8 phan khu: moi phan khu hien trang them mot gioi han dung. Ranh gioi ngang GIU NGUYEN.",
+      "muc_phan_tang_PK1_PK3_PK4": 285,
+      "muc_phan_tang_PK2_theo_phuong_an": {"PA1": 285, "PA2": 245, "PA3": 265},
+      "nguon": "De cuong muc 4.2.2 (PK1/3/4 co dinh FL285); ban ve PA1/PA2/PA3 (nhan SECTOR 2A & 2B)",
+      "_FL305_khong_co_ban_ve": "De cuong neu 4 kich ban FL245/265/285/305 nhung chi co 3 ban ve. Khong co du lieu hinh hoc cho FL305 nen khong dua vao so sanh."
+    }
+  },
+
+  "nhom_A": {
+    "_pham_vi": "Quyet dinh muc phan tang Phan khu 2 (phan biet PA1/PA2/PA3)",
+    "A1_can_bang_2L_2U": {
+      "ERNIP": "6.7.3(2) tr.159 'balanced load'; 6.7.4.1 tr.162 'balanced workload'",
+      "dang": "tuyet doi",
+      "nguong_ty_le_max_min": 1.25,
+      "nguon_nguong": "[DX] - de xuat theo thong le, KHONG trich tu ERNIP (ERNIP co y khong cho nguong so)",
+      "do_bang": {
+        "a_so_tau_dong_thoi_dinh": "do duoc tu giam sat (sweep-line)",
+        "b_so_lan_vao_dinh_moi_gio": "do duoc tu giam sat",
+        "c_so_giao_dich_thoai": "KHONG do duoc - xem khong_do_duoc_tu_giam_sat.B4_A1c"
+      },
+      "dai_luong_quyet_dinh_khi_mau_thuan": "a_so_tau_dong_thoi_dinh",
+      "ly_do": "ERNIP tr.140 canh bao ba dai luong thuong khong cung chieu; so tau dong thoi la rang buoc that cua mot kip truc"
+    },
+    "A2_thoi_gian_trong_tang": {
+      "ERNIP": "6.7.4.1 tr.162-163 'reasonable transit time'",
+      "dang": "tuyet doi",
+      "nguong_trung_binh_giay": 300,
+      "nguong_ty_le_duoi_3_phut": 0.10,
+      "nguon_nguong": "[DC] - da co trong de cuong muc 4.2.5",
+      "loc_cham_mep_giay": 30,
+      "ly_do_loc": "Phai loc cac lan hien dien duoi 30 giay (tau bay cham mep phan khu). De cuong ghi nhan 4-13% so chuyen o trong phan khu duoi 2 phut, phan lon la hien tuong nay chu khong phai dieu hanh that."
+    },
+    "A3_chuyen_giao_them": {
+      "ERNIP": "6.7.3(2) tr.159 'minimise coordination workload'; Hinh 92 tr.163",
+      "dang": "so sanh",
+      "moc_so_sanh": "hien trang PK2 la MOT phan khu -> so lan chuyen giao noi bo = 0",
+      "nguong": null,
+      "ly_do_khong_nguong": "Nguong +20% cua B10 khong ap dung duoc cho chi tieu nay (xem muc 6.1 cua bo KPI: phan tang thuan tuy lam moi tau cat qua mat phan tang sinh them dung mot lan chuyen giao, uoc tang +70% den +90%). Do va bao cao, khong cham diem."
+    },
+    "A4_bay_bang_tam": {
+      "ERNIP": "6.2.5(4) tr.143 'Optimisation of vertical flight efficiency for CCO and CDO'; Bang 21 tr.143",
+      "dang": "so sanh",
+      "nguong": "khong tang so voi hien trang; chon muc phan tang cho gia tri nho nhat",
+      "nguon_nguong": "[DX]",
+      "dai_bang_ft": 1000,
+      "thoi_gian_toi_thieu_giay": 60,
+      "nguong_toc_do_doi_cao_fpm": 150,
+      "_ghi_chu": "Day la chi tieu PHAN BIET RO NHAT giua ba phuong an (da xac nhan o dot danh gia 05/06/2026: 13,0 / 0,5 / 2,6 doan tren 100 chuyen)"
+    },
+    "A5_muc_phan_tang_khong_trung_muc_bay_bang": {
+      "ERNIP": "6.7.4.1 tr.162 (FLAS)",
+      "dang": "tuyet doi",
+      "kiem_tra_thuc_nghiem": "dem so doan bay bang lien tuc >= 5 phut tai dung muc do, trong PK2",
+      "_ghi_chu": "Kiem chung bang du lieu that thay vi chi kiem tra hinh hoc"
+    },
+    "A6_nhat_quan_voi_PK1_PK3_PK4": {
+      "ERNIP": "6.7.4.5(1) tr.165",
+      "dang": "tuyet doi",
+      "quy_tac": "Neu A1-A4 tuong duong thi chon FL285 de thong nhat voi PK1/3/4 va tranh tao bac tai ranh gioi PK1/PK2, PK2/PK3",
+      "nguon_nguong": "[DC]"
+    }
+  },
+
+  "nhom_B_do_duoc_tu_giam_sat": {
+    "_pham_vi": "Chap thuan toan bo phuong an 8 phan khu, so voi hien trang 4 phan khu",
+    "B5_tau_dong_thoi_dinh": {
+      "ERNIP": "6.7.4.1 tr.162 'manageable instantaneous load'",
+      "dang": "tuyet doi",
+      "nguong": "<= nang luc cong bo",
+      "_canh_bao_do_dac": "Nang luc cong bo (60/52/52/60) tinh theo QD 2811 la so CHUYEN MOI GIO (thong luong), KHONG phai so tau dong thoi. Hai dai luong nay KHAC NHAU. Bao cao phai nêu ca hai va khong duoc lan lon -- loi nay da tung mac o dot danh gia ACC HCM.",
+      "nguon_nguong": "[DX] - nang luc theo so tau dong thoi cho tung phan khu moi CHUA duoc tinh lai theo QD 2811"
+    },
+    "B6_lan_vao_dinh_moi_gio": {
+      "ERNIP": "6.1.8 tr.139",
+      "dang": "tuyet doi",
+      "nguong_theo_phan_khu_hien_trang": {"PK1": 60, "PK2": 52, "PK3": 52, "PK4": 60},
+      "nguon_nguong": "[DC] - nang luc cong bo hien hanh",
+      "_luu_y": "Sau khi tach, nang luc cua tung tang CHUA duoc cong bo. Chi so sanh duoc voi nang luc cua phan khu hien trang (tong hai tang)."
+    },
+    "B7_khung_15_phut_vuot_nang_luc": {
+      "dang": "so sanh",
+      "moc_so_sanh_de_cuong": {"PK1": 1, "PK2": 12, "PK3": 79, "PK4": 86},
+      "nguon_moc": "De cuong muc 1.3, Bao cao 01/BC-TRS ngay 30/6/2026",
+      "_luu_y": "Moc nay tinh tren giai doan 15/4-15/5/2026 (744 khung 60 phut). Du lieu o day chi 1 ngay nen KHONG so sanh truc tiep duoc voi con so do; chi bao cao gia tri do duoc cua ngay nay."
+    },
+    "B8_can_bang_giua_8_phan_khu": {
+      "ERNIP": "6.7.3(2) tr.159",
+      "dang": "tuyet doi",
+      "nguong_ty_le_max_min": 1.5,
+      "nguon_nguong": "[DX]",
+      "ly_do_1_5_khong_phai_1_25": "Tam phan khu co chuc nang khac nhau; ERNIP chi yeu cau 'khong phan khu nao dam duong khoi luong vuot troi', khong doi bang nhau"
+    },
+    "B12_qua_canh_duoi_5_phut_kep_giua": {
+      "ERNIP": "Hinh 92 tr.163",
+      "dang": "so sanh",
+      "nguong": "khong tang",
+      "nguon_nguong": "[DX]"
+    },
+    "B15_thoi_gian_qua_canh_toi_thieu": {
+      "ERNIP": "6.7.4.1 tr.162-163",
+      "dang": "tuyet doi",
+      "nguong_tang_tren_giay": 480,
+      "nguong_tang_duoi_giay": 300,
+      "nguon_nguong": "[DC] - de cuong muc 4.1"
+    }
+  },
+
+  "khong_do_duoc_tu_giam_sat": {
+    "_nguyen_tac": "Liet ke ro thay vi bo qua im lang. Bao cao phai neu day du de nguoi doc biet pham vi danh gia den dau.",
+    "B1_ho_so_an_toan": "FHA/PSSA/Safety Case - ho so, khong phai do dac",
+    "B2_B3_diem_xung_dot": "Can mang duong bay va phan tich giao cat, khong suy ra tu quy dao giam sat mot ngay",
+    "B4_A1c_chiem_dung_song_EC": "2L va 2U CHUA ton tai nen khong co vi tri EC de bam gio. Can mo hinh uoc luong tu bang ghi am (xem muc 6.2 bo KPI), phai kiem dinh nguoc tren 4 phan khu hien trang truoc khi dung.",
+    "B9_du_dia_den_2035": "Can du bao tang truong, khong phai do dac",
+    "B10_chuyen_giao_co_trong_so": "Trong so phai hieu chuan bang do thuc te thoi gian hiep dong tung loai tai ACC Ha Noi; chua co so lieu do",
+    "B11_diem_chuyen_giao_lien_ACC_moi": "Hinh hoc - phuong an GIU NGUYEN ranh gioi ngang nen = 0, DAT theo thiet ke",
+    "B13_so_chuc_nang_moi_phan_khu": "Mo ta chuc nang, khong phai do dac",
+    "B14_hinh_thuc_chia": "Dinh tinh, doi chieu ERNIP 6.7.4.1(ix)(x) tr.164",
+    "B16_khoi_vung_troi_co_ban": "Mo hinh - ghep hai tang tra ve dung phan khu hien trang, DAT theo thiet ke",
+    "B17_lich_tach_ghep": "Van ban quy trinh, chua co",
+    "B18_tan_so_vi_tri_nang_dinh": "Kiem ke nguon luc, khong phai do dac",
+    "B19_phuong_an_re_hon": "Lap luan bang van ban"
+  },
+
+  "hinh_hoc": {
+    "sectors_geojson": "WebATM/static/data/vatm_kmz/vatm_acc_fir_sectors.geojson",
+    "ma_phan_khu": {"PK1": "VATM_000587", "PK2": "VATM_000588", "PK3": "VATM_000589", "PK4": "VATM_000590"},
+    "_da_doi_chieu": "4 diem toa do ranh gioi PK1/PK2 trong de cuong khop voi polygon KMZ, sai lech 0,00 km",
+    "tran_fl": 460
+  }
+}
