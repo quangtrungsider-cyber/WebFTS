@@ -28,6 +28,10 @@ const HL = J("kqua_headless.json");
 const TK = J("thong_ke_giai_ma.json");
 const DM = J("danh_muc_kich_ban.json");
 const RULES = J("kpi_rules.json");
+const TV = J("ket_qua_toan_ven.json");        // kiem tra tinh toan ven du lieu
+const DMPT = J("danh_muc_kich_ban_PT.json");  // ban ghep phuong thuc cong bo
+const HLPT = J("kqua_headless_PT.json");
+const TIM = J("kqua_do_tim_chc.json");        // lech tim duong CHC, goc vs _PT
 
 const FONT = "Times New Roman";
 const SZ = 26, SZ_SMALL = 21, SZ_NOTE = 20;
@@ -102,8 +106,14 @@ const h2 = (t) => new Paragraph({
   children: [new TextRun({ text: t, font: FONT, size: 26, bold: true, italics: true })],
   heading: HeadingLevel.HEADING_2, spacing: { before: 220, after: 120 },
 });
+// Chu thich bang tu danh so -- tranh lech so thu tu khi them/bot bang.
+// Chap nhan ca dang "Bang N. ..." cu: tien to se bi thay bang so tu dong.
+let _soBang = 0;
 const cap = (t) => new Paragraph({
-  children: [new TextRun({ text: t, font: FONT, size: SZ_NOTE, italics: true })],
+  children: [new TextRun({
+    text: `Bảng ${++_soBang}. ${String(t).replace(/^Bảng\s+\d+\.\s*/, "")}`,
+    font: FONT, size: SZ_NOTE, italics: true,
+  })],
   alignment: AlignmentType.CENTER, spacing: { before: 60, after: 180 },
 });
 const box = (t, fill, border) => new Paragraph({
@@ -135,6 +145,7 @@ const giamDinh = GIO.map(g => {
 const paTotA4 = PA.slice().sort((a, b) => a4Gop[a].tren100 - a4Gop[b].tren100)[0];
 const paTotA1 = PA.slice().sort((a, b) => a1Dat[b] - a1Dat[a])[0];
 const paKem = PA.slice().sort((a, b) => (a1Dat[a] - a1Dat[b]) || (a4Gop[b].tren100 - a4Gop[a].tren100))[0];
+const tvLech = TV.B_lech_vi_tri_he_thong.do_duoc;
 
 const children = [];
 
@@ -196,6 +207,13 @@ children.push(box(
   "Kết quả này TRÙNG KHỚP với đợt đánh giá trên dữ liệu 05/06/2026 — nguồn dữ liệu khác, ngày khác, "
   + "công cụ xử lý khác. Đây là xác nhận độc lập, có giá trị cao hơn nhiều so với chạy lại trên cùng một nguồn.",
   BLUE, "2E74B5"));
+children.push(box(
+  "CẢNH BÁO VỀ DỮ LIỆU, PHẢI ĐỌC TRƯỚC KHI DÙNG KẾT QUẢ: quỹ đạo giám sát có LỆCH VỊ TRÍ HỆ THỐNG — "
+  + tvLech.map(d => `${d.san_bay} ${vn(d.lech_ngang_m, 0)} m`).join(", ") + ". "
+  + "Lệch này KHÔNG ảnh hưởng KPI phân khu đường dài (0,1–1 km so với phân khu rộng hàng trăm km) "
+  + "nhưng khiến tàu bay “hạ cánh” lệch tim đường CHC gần 700 m tại Nội Bài. Ba kịch bản đã được sinh lại, "
+  + "ghép đoạn tầm thấp vào hình học phương thức công bố. Chi tiết tại Mục III và Mục VI.",
+  RED, "C00000"));
 
 // ====================== II. NGUON DU LIEU ======================
 children.push(h1("II. NGUỒN DỮ LIỆU VÀ CÁCH CHỌN 3 KHUNG GIỜ"));
@@ -261,14 +279,108 @@ children.push(p(
   "Ba khung này rơi vào ba thời điểm khai thác khác nhau trong ngày — thuận lợi cho việc kiểm tra tính ổn "
   + "định của kết luận."));
 
-// ====================== III. HAI LOI DA SUA ======================
-children.push(h1("III. HAI LỖI PHÂN TÍCH ĐÃ PHÁT HIỆN VÀ SỬA"));
+// ====================== III. TINH TOAN VEN DU LIEU ======================
+children.push(h1("III. KIỂM TRA TÍNH TOÀN VẸN DỮ LIỆU"));
+children.push(p(
+  "Mục này trả lời ba câu hỏi đặt ra sau khi quan sát kịch bản: bộ giải mã có sai không, vị trí có đúng "
+  + "không, và pha tiếp cận chót của Nội Bài có bị lọc mất không."));
+
+children.push(h2("3.1. Giải mã Cat062 — ĐẠT"));
+const tA = TV.A_tu_nhat_quan_giai_ma;
+children.push(p(
+  "Phép kiểm tra này KHÔNG cần mốc ngoài nào: chỉ so hai trường trong cùng một bản tin — vị trí (I062/105) "
+  + `với vận tốc báo (I062/185) — nên không phụ thuộc độ chính xác của bản đồ hay sơ đồ sân bay. `
+  + `Đo trên ${vnI(tA.so_cap_mau)} cặp mẫu (${tA.dieu_kien}):`));
+children.push(table(
+  ["Đại lượng", "Trung vị", "Phân vị 5", "Phân vị 95"],
+  [
+    [{ t: "(Tốc độ suy từ vị trí) / (tốc độ báo)", left: true },
+    { t: vn(tA.ty_le_toc_do_vi_tri_tren_toc_do_bao.trung_vi, 4), b: true, shade: GREEN },
+    vn(tA.ty_le_toc_do_vi_tri_tren_toc_do_bao.p5, 3), vn(tA.ty_le_toc_do_vi_tri_tren_toc_do_bao.p95, 3)],
+    [{ t: "(Hướng suy từ vị trí) − (hướng báo)", left: true },
+    { t: `${vn(tA.lech_huong_deg.trung_vi, 2)}°`, b: true, shade: GREEN },
+    `${vn(tA.lech_huong_deg.p5, 2)}°`, `${vn(tA.lech_huong_deg.p95, 2)}°`],
+  ],
+  [4155, 1800, 1700, 1700],
+));
+children.push(cap("Bảng 4. Tự nhất quán giữa vị trí và vận tốc báo"));
+children.push(box(
+  "KHÔNG sai tỷ lệ, KHÔNG sai xoay trục — bộ giải mã Cat062 không có lỗi.", GREEN, "548235"));
+
+children.push(h2("3.2. Nhưng vị trí có lệch hệ thống"));
+children.push(p(
+  "Đo lệch ngang so với tim đường CHC kéo dài, trong 12 km cuối trước ngưỡng, dưới 4000 ft — dùng CÙNG MỘT "
+  + "cách đo cho mọi sân bay để so sánh được:"));
+children.push(table(
+  ["Sân bay", "Vĩ độ", "Đường CHC", "Lệch ngang", "Tản mát|(p5–p95)", "Số điểm"],
+  tvLech.map(d => [
+    { t: d.san_bay, b: true }, `${vn(d.vi_do, 1)}°N`, d.duong_chc,
+    { t: `${vn(d.lech_ngang_m, 0)} m`, b: true, shade: Math.abs(d.lech_ngang_m) > 300 ? RED : AMBER },
+    `${vn(d.tan_mat_m, 0)} m`, vnI(d.so_diem),
+  ]),
+  [1500, 1300, 1600, 1700, 1700, 1555],
+));
+children.push(cap("Bảng 5. Lệch ngang so với trục tiếp cận, ba sân bay"));
+children.push(box(
+  "CẢ BA SÂN BAY ĐỀU LỆCH, không riêng Nội Bài. Tản mát chỉ "
+  + `${Math.min(...tvLech.map(d => d.tan_mat_m))}–${Math.max(...tvLech.map(d => d.tan_mat_m))} m nghĩa là quỹ đạo rất chuẩn — `
+  + "CẢ VỆT BỊ DỊCH, không phải nhiễu đo. Thành phần Bắc đổi dấu theo vĩ độ: "
+  + Object.entries(TV.B_lech_vi_tri_he_thong.thanh_phan_bac_m)
+    .map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${vn(v, 0)} m`).join(", ") + "."));
+children.push(p(
+  "Hai nguồn mốc độc lập tại Nội Bài KHỚP NHAU: tọa độ ngưỡng 11L công bố (ILS X 11L Coding) cách tim đường "
+  + "CHC trong sơ đồ KMZ chỉ 8 m — nên lỗi KHÔNG nằm ở sơ đồ sân bay mà nằm ở dữ liệu giám sát."));
+children.push(box(
+  "MỘT LỖI ĐO ĐẠC ĐÃ MẮC VÀ PHẢI ĐÍNH CHÍNH: lần đo đầu dùng KHOẢNG CÁCH TỚI ĐA GIÁC đường CHC. Phép đo đó "
+  + "lẫn lộn giữa “đúng trục nhưng còn ở xa” và “lệch trục”, dẫn tới báo sai rằng Đà Nẵng chỉ lệch 19 m và kết "
+  + "luận sai rằng vấn đề khu trú ở Nội Bài. Phải đo LỆCH NGANG SO VỚI TIM KÉO DÀI mới đúng.",
+  RED, "C00000"));
+children.push(p(
+  "Giả thuyết chưa khẳng định được: nghi sai lệch phép chiếu hoặc hệ quy chiếu của hệ thống xử lý dữ liệu "
+  + "giám sát, tâm quanh Đà Nẵng. BA ĐIỂM MỐC KHÔNG ĐỦ để khẳng định cơ chế hay dựng phép hiệu chỉnh tin cậy "
+  + "— vì vậy báo cáo này KHÔNG áp dụng hiệu chỉnh toàn cục.", { i: true }));
+
+children.push(h2("3.3. Phạm vi phủ sóng — tiếp cận chót KHÔNG bị mất, nhưng chạm bánh thì có"));
+children.push(p(
+  "Đếm số điểm và số tàu bay theo từng đoạn 2 km cự ly tới ngưỡng, so Nội Bài với Đà Nẵng:"));
+children.push(table(
+  ["Cự ly tới ngưỡng", "VVNB|số điểm", "VVNB|số tàu bay", "VVDN|số điểm", "VVDN|số tàu bay"],
+  TV.C_pham_vi_phu_song.mat_do_theo_cu_ly.map(r => {
+    const cuoi = r.doan_km.startsWith("0");
+    return [
+      { t: `${r.doan_km} km`, b: cuoi },
+      { t: vnI(r.VVNB_diem), shade: cuoi ? RED : undefined, b: cuoi },
+      { t: vnI(r.VVNB_tau), shade: cuoi ? RED : undefined, b: cuoi },
+      { t: vnI(r.VVDN_diem), shade: cuoi ? GREEN : undefined, b: cuoi },
+      { t: vnI(r.VVDN_tau), shade: cuoi ? GREEN : undefined, b: cuoi },
+    ];
+  }),
+  [2155, 1800, 1800, 1800, 1800],
+));
+children.push(cap("Bảng 6. Mật độ điểm theo cự ly tới ngưỡng (âm = trước ngưỡng, dương = trên đường CHC)"));
+children.push(box(
+  "TIẾP CẬN CHÓT NỘI BÀI KHÔNG BỊ LỌC — được bắt đầy đủ và liên tục, 69 tàu bay, mật độ đều suốt 20 km. "
+  + "Cái MẤT là pha CHẠM BÁNH VÀ LĂN: tụt mạnh ngay tại ngưỡng, trong khi Đà Nẵng vẫn theo dõi qua suốt quá "
+  + "trình xả đà. Không ảnh hưởng KPI phân khu đường dài; chỉ ảnh hưởng các phân tích cần pha chạm bánh/lăn.",
+  BLUE, "2E74B5"));
+
+children.push(h2("3.4. Điều KHÔNG đo được"));
+children.push(p(
+  "Đã thử giải mã trường I062/290 (tuổi cập nhật theo từng loại cảm biến) để biết track được cập nhật bởi "
+  + "PSR, SSR, Mode S hay ADS-B. Không thu được trường nào, và số bản ghi giải mã lại thấp bất thường — dấu "
+  + "hiệu bộ giải mã bị lệch khi đọc trường này. PHÉP ĐO KHÔNG TIN ĐƯỢC NÊN ĐÃ BỎ, thay vì báo cáo một kết "
+  + "quả có thể sai. Vì vậy KHÔNG kết luận được cảm biến nào sinh ra lệch vị trí nêu ở Mục 3.2.", { i: true }));
+
+// ====================== VII. HAI LOI DA SUA ======================
+// Dinh nghia o day nhung GOI sau Muc VI, de thu tu trong van ban dung.
+const mucHaiLoi = () => {
+children.push(h1("VII. HAI LỖI PHÂN TÍCH ĐÃ PHÁT HIỆN VÀ SỬA"));
 children.push(p(
   "Cả hai đều là lỗi trong cách xử lý dữ liệu, không phải lỗi của nguồn. Ghi lại vì chúng sẽ lặp lại với "
   + "bất kỳ ai dùng nguồn Cat062 này. Đáng chú ý: cả hai lộ ra vì CON SỐ TRÔNG SAI, không phải vì có phép "
   + "kiểm tra nào báo lỗi."));
 
-children.push(h2("3.1. Gom theo hô hiệu làm một tàu bay “nhảy” giữa hai phân khu"));
+children.push(h2("7.1. Gom theo hô hiệu làm một tàu bay “nhảy” giữa hai phân khu"));
 children.push(p(
   "Kết quả đầu tiên cho lượt vào PK1 = 329 và PK4 = 338 ở khung 09:00, trong khi khung 02:00 chỉ 58/85. "
   + "Truy ra: hô hiệu KYE4955 thực chất là hai tàu bay khác nhau."));
@@ -288,7 +400,7 @@ children.push(p(
   `Cách sửa: định danh bằng địa chỉ ICAO (Mode S) — có ở `
   + `${vn(TK.ty_le_ban_ghi_co_dia_chi_icao * 100, 1)}% bản ghi; phần còn lại dùng hô hiệu kèm số hiệu track.`, { b: true }));
 
-children.push(h2("3.2. Bản tin trùng dấu thời gian làm chỉ tiêu A4 luôn bằng 0"));
+children.push(h2("7.2. Bản tin trùng dấu thời gian làm chỉ tiêu A4 luôn bằng 0"));
 children.push(p(
   "Kết quả đầu tiên cho A4 = 0,0 ở mọi phương án, mọi khung giờ — bất thường, vì đợt 05/06/2026 cho "
   + "13,0 / 0,5 / 2,6. Đo khoảng cách giữa hai bản tin liên tiếp của cùng một tàu trong PK2:"));
@@ -305,13 +417,14 @@ children.push(p(
   + `để được tính. Cách sửa: lấy mẫu về 1 Hz trước khi phân tích (đã bỏ ${vnI(TK.ban_tin_trung_da_bo_khi_lay_mau_1hz)} `
   + "bản tin trùng trong 3 khung giờ)."));
 
-children.push(h2("3.3. Kiểm chứng độc lập sau khi sửa"));
+children.push(h2("7.3. Kiểm chứng độc lập sau khi sửa"));
 children.push(box(
   "Toàn bộ số đồng thời đỉnh và số lần chuyển giao được tính lại bằng THUẬT TOÁN KHÁC HẲN — lưới thời gian "
   + "cố định 10 giây với nội suy tuyến tính độ cao, và máy trạng thái trên chuỗi bản tin gốc (thay cho "
   + "sweep-line theo sự kiện vào/ra). KẾT QUẢ KHỚP TOÀN BỘ, lệch tối đa ±1 tàu bay do nội suy tại biên, "
   + "trên 3 khung giờ × 4 phân khu × 3 phương án.",
   GREEN, "548235"));
+};
 
 // ====================== IV. NHOM A ======================
 children.push(h1("IV. NHÓM A — QUYẾT ĐỊNH MỨC PHÂN TẦNG PHÂN KHU 2"));
@@ -503,12 +616,49 @@ children.push(p(
 
 // ====================== VI. KICH BAN ======================
 children.push(h1("VI. BA KỊCH BẢN MÔ PHỎNG VÀ KIỂM CHỨNG BẰNG MÔ PHỎNG CHẠY THẬT"));
+
+children.push(h2("6.1. Bản gốc và bản ghép phương thức công bố"));
+children.push(p(
+  "Mỗi khung giờ có hai bản kịch bản. Bản có hậu tố “_PT” sửa lệch vị trí nêu tại Mục 3.2: giữ nguyên quỹ "
+  + `đạo giám sát ở ngoài ${vn(DMPT[0].r_ngoai_nm, 0)} NM quanh Nội Bài; trong `
+  + `${vn(DMPT[0].r_trong_nm, 0)} NM dùng hoàn toàn hình học phương thức công bố (8 STAR và 6 SID của VVNB); `
+  + "vuốt tuyến tính ở khoảng giữa. CHỈ SỬA VỊ TRÍ NGANG — thời điểm, độ cao và tốc độ giữ nguyên."));
 children.push(table(
-  ["Kịch bản", "Khung giờ UTC", "Tàu bay", "Lệnh MOVE"],
-  DM.map(d => [{ t: d.tep, left: true }, d.gio_utc, vnI(d.so_tau_bay), vnI(d.so_lenh_move)]),
-  [3355, 2200, 1900, 1900],
+  ["Kịch bản", "Khung giờ UTC", "Tàu bay", "Lệnh MOVE", "Tàu bay|ghép PT", "Điểm|đã sửa"],
+  DM.map((d, i) => [
+    { t: d.tep, left: true }, d.gio_utc, vnI(d.so_tau_bay), vnI(d.so_lenh_move),
+    { t: vnI(DMPT[i].so_tau_ghep_phuong_thuc), shade: BLUE },
+    { t: vnI(DMPT[i].so_diem_sua), shade: BLUE },
+  ]),
+  [2855, 1700, 1200, 1400, 1200, 1000],
 ));
-children.push(cap("Bảng 16. Ba kịch bản BlueSky sinh từ quỹ đạo thật, đệm 5 phút mỗi đầu"));
+children.push(cap("Ba kịch bản sinh từ quỹ đạo thật, đệm 5 phút mỗi đầu; hai cột cuối là phần bản “_PT” sửa thêm"));
+children.push(box(
+  `VÌ SAO BÁN KÍNH NGOÀI LÀ ${vn(DMPT[0].r_ngoai_nm, 0)} NM CHỨ KHÔNG PHẢI 30 NM: đo được Nội Bài chỉ cách `
+  + "ranh giới PK1 gần nhất 28,7 NM. Với bán kính 30 NM, vùng ghép sẽ CHẠM RANH GIỚI PHÂN KHU — dù độ dịch tại "
+  + `đó chỉ còn khoảng 50 m nhờ có vuốt, vẫn có thể làm vài điểm đổi phân khu và lệch KPI. Với `
+  + `${vn(DMPT[0].r_ngoai_nm, 0)} NM, độ dịch bằng 0 từ ${vn(DMPT[0].r_ngoai_nm, 0)} NM trở ra, còn 3,7 NM đệm.`));
+
+children.push(h2("6.2. Kiểm chứng lệch tim đường CHC 11L"));
+children.push(p(
+  "Đo thẳng trên tệp .scn đã sinh; mốc trục tiếp cận lấy từ tọa độ công bố (ILS X 11L Coding), hướng "
+  + `${vn(TIM._moc.huong_tiep_can_deg, 1)}°; phạm vi `
+  + `${vn(TIM._pham_vi_do.cu_ly_toi_da_km, 0)} km cuối trước ngưỡng và dưới `
+  + `${vnI(TIM._pham_vi_do.cao_do_toi_da_ft)} ft. Phép đo này ĐỘC LẬP với bộ sinh kịch bản — đọc tệp kết quả, `
+  + "không gọi lại hàm nào của bộ sinh."));
+children.push(table(
+  ["Khung giờ UTC", "Bản gốc", "Bản “_PT”", "Số tàu bay|đã đo"],
+  TIM.ket_qua.map(r => [
+    { t: r.gio_utc, left: true },
+    { t: `${vn(r.ban_goc.lech_ngang_trung_vi_m, 0)} m`, b: true, shade: RED },
+    { t: `${vn(r.ban_ghep_phuong_thuc.lech_ngang_trung_vi_m, 0)} m`, b: true, shade: GREEN },
+    vnI(r.ban_goc.so_tau_bay),
+  ]),
+  [2755, 2200, 2200, 2200],
+));
+children.push(cap("Lệch ngang trung vị so với tim 11L kéo dài (âm = lệch trái theo hướng tiếp cận)"));
+
+children.push(h2("6.3. Chạy headless"));
 children.push(table(
   ["Khung giờ UTC", "Tàu bay chạy được", "GS trung vị", "GS p95", "GS max", "Mẫu > 700 kt"],
   HL.map(r => [
@@ -519,7 +669,7 @@ children.push(table(
   ]),
   [2000, 1700, 1500, 1400, 1400, 1355],
 ));
-children.push(cap("Bảng 17. Kết quả chạy headless — không tin vào lịch, đo trong mô phỏng chạy thật"));
+children.push(cap("Kết quả chạy headless — không tin vào lịch, đo trong mô phỏng chạy thật"));
 const tongMau = HL.reduce((s, r) => s + r.tong_mau, 0);
 const tongVuot = HL.reduce((s, r) => s + r.so_mau_vuot_700kt, 0);
 children.push(box(
@@ -527,23 +677,78 @@ children.push(box(
   + "GS → CAS đúng. Đây là bẫy đã từng làm hỏng một loạt kịch bản trước đây: nạp thẳng tốc độ mặt đất vào "
   + "tham số CAS khiến tàu bay ở FL350 bay 751 kt TAS, vượt tốc độ âm thanh.",
   GREEN, "548235"));
+// So sanh headless hai ban: phai giong het nhau, vi chi vi tri ngang thay doi.
+const giongNhau = HL.every((r, i) =>
+  HLPT[i].so_tau_bay_xuat_hien === r.so_tau_bay_xuat_hien
+  && HLPT[i].gs_trung_vi_kt === r.gs_trung_vi_kt
+  && HLPT[i].gs_max_kt === r.gs_max_kt
+  && HLPT[i].so_mau_vuot_700kt === r.so_mau_vuot_700kt
+  && HLPT[i].tong_mau === r.tong_mau);
+children.push(p(
+  `Bản “_PT” đã chạy headless riêng và cho kết quả ${giongNhau ? "GIỐNG HỆT bản gốc" : "KHÁC bản gốc"} `
+  + "trên cả năm đại lượng (số tàu bay chạy được, GS trung vị, GS max, số mẫu vượt 700 kt, tổng số mẫu) — "
+  + `${giongNhau ? "xác nhận việc ghép phương thức chỉ đổi vị trí ngang, không đụng tới động học."
+    : "CẦN KIỂM TRA LẠI: việc ghép phương thức lẽ ra không được làm thay đổi các đại lượng này."}`,
+  { b: !giongNhau }));
 
-// ====================== VII. KHONG DO DUOC ======================
-children.push(h1("VII. NHỮNG CHỈ TIÊU KHÔNG ĐO ĐƯỢC TỪ DỮ LIỆU GIÁM SÁT"));
+children.push(h2("6.4. Dùng bản nào"));
+children.push(table(
+  ["Mục đích sử dụng", "Bản nên dùng"],
+  [
+    [{ t: "KPI phân khu đường dài, đánh giá tách phân khu", left: true },
+    { t: "Cả hai đều được (số liệu giống hệt)", left: true, shade: GREEN }],
+    [{ t: "Xem lại trực quan, trình bày, kiểm tra hình học SID/STAR", left: true },
+    { t: "Bản “_PT”", left: true, b: true, shade: GREEN }],
+    [{ t: "Phân tích độ chính xác dẫn đường thực tế của tàu bay", left: true },
+    { t: "Không bản nào — dữ liệu có lệch hệ thống", left: true, b: true, shade: RED }],
+  ],
+  [5155, 4200],
+));
+children.push(cap("Phạm vi sử dụng của hai bản kịch bản"));
+children.push(box(
+  "GIỚI HẠN CỦA BẢN “_PT”, ĐÃ GHI VÀO ĐẦU MỖI TỆP: đoạn trong "
+  + `${vn(DMPT[0].r_ngoai_nm, 0)} NM quanh Nội Bài KHÔNG còn là quỹ đạo radar thật. Dùng để xem lại trực quan `
+  + "và kiểm tra hình học phương thức; KHÔNG dùng để đo độ chính xác dẫn đường của tàu bay thật."));
+
+mucHaiLoi();
+
+// ====================== VIII. KHONG DO DUOC ======================
+children.push(h1("VIII. NHỮNG CHỈ TIÊU KHÔNG ĐO ĐƯỢC TỪ DỮ LIỆU GIÁM SÁT"));
 children.push(p(
   "Liệt kê rõ thay vì bỏ qua im lặng, để người đọc biết phạm vi đánh giá đến đâu."));
+// kpi_rules.json ghi ly do bang tieng Viet KHONG DAU (quy uoc cua tep cau hinh).
+// Bao cao chinh thuc phai co dau, nen dien giai o day theo dung ma chi tieu;
+// ma nao chua co dien giai thi in nguyen van de khong am tham bo sot.
+const LY_DO = {
+  B1: "Hồ sơ an toàn (FHA/PSSA/Safety Case) — là hồ sơ, không phải phép đo.",
+  B2: "Cần mạng đường bay và phân tích giao cắt; không suy ra được từ quỹ đạo giám sát một ngày.",
+  B4: "Chiếm dụng sóng vị trí EC: 2L và 2U CHƯA tồn tại nên không có vị trí EC để bấm giờ. Cần mô hình ước "
+    + "lượng từ bản ghi âm (mục 6.2 bộ KPI), phải kiểm định ngược trên 4 phân khu hiện trạng trước khi dùng.",
+  B9: "Dư địa đến 2035 — cần dự báo tăng trưởng, không phải phép đo.",
+  B10: "Chuyển giao có trọng số: trọng số phải hiệu chuẩn bằng đo thực tế thời gian hiệp đồng từng loại tại "
+    + "ACC Hà Nội; chưa có số liệu đo.",
+  B11: "Điểm chuyển giao liên ACC mới — hình học: phương án GIỮ NGUYÊN ranh giới ngang nên bằng 0, ĐẠT theo "
+    + "thiết kế.",
+  B13: "Số chức năng mỗi phân khu — mô tả chức năng, không phải phép đo.",
+  B14: "Hình thức chia — định tính, đối chiếu ERNIP 6.7.4.1(ix)(x) tr.164.",
+  B16: "Khối vùng trời cơ bản — mô hình: ghép hai tầng trả về đúng phân khu hiện trạng, ĐẠT theo thiết kế.",
+  B17: "Lịch tách/ghép — văn bản quy trình, chưa có.",
+  B18: "Tần số, vị trí, năng định — kiểm kê nguồn lực, không phải phép đo.",
+  B19: "Phương án rẻ hơn — lập luận bằng văn bản.",
+};
 const kd = RULES.khong_do_duoc_tu_giam_sat;
 children.push(table(
   ["Mã", "Lý do không đo được"],
-  Object.entries(kd).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [
-    { t: k.split("_")[0], b: true }, { t: String(v), left: true },
-  ]),
+  Object.entries(kd).filter(([k]) => !k.startsWith("_")).map(([k, v]) => {
+    const ma = k.split("_")[0];
+    return [{ t: ma, b: true }, { t: LY_DO[ma] || String(v), left: true }];
+  }),
   [1400, 7955],
 ));
 children.push(cap("Bảng 18. Các chỉ tiêu nằm ngoài phạm vi đo từ dữ liệu giám sát"));
 
-// ====================== VIII. GIOI HAN ======================
-children.push(h1("VIII. GIỚI HẠN CỦA BÁO CÁO"));
+// ====================== IX. GIOI HAN ======================
+children.push(h1("IX. GIỚI HẠN CỦA BÁO CÁO"));
 children.push(bullet(
   `Chỉ một ngày dữ liệu, và chỉ 3 khung giờ. ERNIP 6.1.3 tr.136 yêu cầu dùng “latest data and forecasts”. `
   + "Ba giờ cao điểm đủ để so sánh tương đối giữa các phương án, KHÔNG đủ để kết luận chính thức."));
@@ -555,10 +760,13 @@ children.push(bullet(
   + "không đưa FL305 vào so sánh."));
 children.push(bullet(
   `Cỡ mẫu A4 nhỏ (khoảng ${Math.round(a4Gop.PA1.ch / 3)} chuyến qua PK2 mỗi khung giờ). Chỉ đọc giá trị gộp.`));
+children.push(bullet(
+  "Dữ liệu có lệch vị trí hệ thống chưa giải thích được cơ chế (Mục 3.2), và chưa hiệu chỉnh ở Đà Nẵng, "
+  + "Tân Sơn Nhất. Ba điểm mốc không đủ để dựng phép hiệu chỉnh tin cậy."));
 children.push(bullet("Cả đề cương và ba bản vẽ đều là dự thảo, chưa ký ban hành."));
 
-// ====================== IX. KIEN NGHI ======================
-children.push(h1("IX. KIẾN NGHỊ"));
+// ====================== X. KIEN NGHI ======================
+children.push(h1("X. KIẾN NGHỊ"));
 children.push(bullet(
   `Loại ${LBL[paKem]} — thua trên cả hai chỉ tiêu quyết định (A1 đạt ${a1Dat[paKem]}/3 khung, A4 kém nhất), `
   + "nhất quán ở cả hai đợt đánh giá trên hai nguồn dữ liệu khác nhau.", { b: true }));
@@ -573,6 +781,10 @@ children.push(bullet(
   + "phí một vị trí trực. Nên tính mức phân tầng riêng cho PK3 hoặc có lịch ghép 3L trong giờ thấp điểm "
   + "(phù hợp B17 và ERNIP 6.7.5.3 tr.167 về phân khu động).", { b: true }));
 children.push(bullet(
+  "Báo lệch vị trí cho đơn vị quản lý hệ thống giám sát. Lệch "
+  + `${vn(Math.abs(tvLech[0].lech_ngang_m), 0)} m tại Nội Bài là đáng kể với mọi ứng dụng tầm thấp `
+  + "(tiếp cận chót, SID, mặt đất). Cần đo thêm điểm mốc để xác định cơ chế.", { b: true }));
+children.push(bullet(
   "Trước khi chốt: chạy lại trên khung 15/4–15/5/2026 chính thức, bổ sung kịch bản 2030 có Gia Bình, và tổ "
   + "chức rà soát định tính với kiểm soát viên đang trực (B22) — ERNIP tr.140 cảnh báo mô hình định lượng có "
   + "thể bỏ sót yếu tố khai thác."));
@@ -586,13 +798,17 @@ children.push(table(
     [{ t: "kpi_rules.json", left: true }, { t: "Ngưỡng KPI, điều khoản nguồn ERNIP, danh sách chỉ tiêu không đo được", left: true }],
     [{ t: "_02_tinh_kpi.py", left: true }, { t: "Tính KPI 3 khung giờ, trước/sau tách", left: true }],
     [{ t: "_03_kiem_chung_doc_lap.py", left: true }, { t: "Kiểm chứng độc lập bằng thuật toán khác (lưới 10 s + máy trạng thái)", left: true }],
-    [{ t: "_04_sinh_kich_ban.py", left: true }, { t: "Sinh 3 kịch bản BlueSky", left: true }],
-    [{ t: "_05_chay_headless.py", left: true }, { t: "Chạy 3 kịch bản, kiểm tra tốc độ", left: true }],
+    [{ t: "_04_sinh_kich_ban.py", left: true }, { t: "Sinh 3 kịch bản bản gốc", left: true }],
+    [{ t: "_05_chay_headless.py", left: true }, { t: "Chạy headless bản gốc, kiểm tra tốc độ", left: true }],
+    [{ t: "_07_ghep_phuong_thuc.py", left: true }, { t: "Sinh 3 kịch bản bản “_PT” — ghép đoạn tầm thấp vào hình học phương thức công bố", left: true }],
+    [{ t: "_08_chay_headless_PT.py", left: true }, { t: "Chạy headless bản “_PT”", left: true }],
+    [{ t: "_09_do_tim_duong_chc.py", left: true }, { t: "Đo lệch tim 11L trên cả hai bản, độc lập với bộ sinh kịch bản", left: true }],
+    [{ t: "ket_qua_toan_ven.json", left: true }, { t: "Kết quả kiểm tra tính toàn vẹn dữ liệu (Mục III)", left: true }],
     [{ t: "_06_xuat_word.js", left: true }, { t: "Sinh chính báo cáo này; mọi con số đọc từ các tệp kết quả", left: true }],
   ],
   [3000, 6355],
 ));
-children.push(cap("Bảng 19. Danh mục tệp"));
+children.push(cap("Danh mục tệp"));
 children.push(new Paragraph({
   children: [new TextRun({
     text: 'cd "FTS Server"\n'
@@ -601,6 +817,9 @@ children.push(new Paragraph({
       + ".venv/Scripts/python.exe scenario/acc_han_3gio_caodiem/_03_kiem_chung_doc_lap.py\n"
       + ".venv/Scripts/python.exe scenario/acc_han_3gio_caodiem/_04_sinh_kich_ban.py\n"
       + ".venv/Scripts/python.exe scenario/acc_han_3gio_caodiem/_05_chay_headless.py\n"
+      + ".venv/Scripts/python.exe scenario/acc_han_3gio_caodiem/_07_ghep_phuong_thuc.py\n"
+      + ".venv/Scripts/python.exe scenario/acc_han_3gio_caodiem/_08_chay_headless_PT.py\n"
+      + ".venv/Scripts/python.exe scenario/acc_han_3gio_caodiem/_09_do_tim_duong_chc.py\n"
       + "node scenario/acc_han_3gio_caodiem/_06_xuat_word.js",
     font: "Consolas", size: 18,
   })],

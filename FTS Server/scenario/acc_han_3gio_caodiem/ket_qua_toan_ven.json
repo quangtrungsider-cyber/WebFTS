@@ -1,0 +1,50 @@
+{
+  "_mo_ta": "Ket qua kiem tra tinh toan ven du lieu Cat062 (MRT_gwlan_25112026.pcap), do ngay 2026-11-30/12-01. Bao cao doc truc tiep tu day, khong chep tay.",
+
+  "A_tu_nhat_quan_giai_ma": {
+    "_cau_hoi": "Vi tri (I062/105) co khop van toc bao (I062/185) khong? Neu giai ma sai ty le hoac sai truc thi hai dai luong nay se lech nhau.",
+    "_vi_sao_dung_phep_nay": "Khong can moc ngoai nao -- chi so sanh hai truong trong cung ban tin, nen khong phu thuoc do chinh xac cua ban do hay so do san bay.",
+    "so_cap_mau": 949037,
+    "dieu_kien": "dt 2-12 s, GS > 120 kt",
+    "ty_le_toc_do_vi_tri_tren_toc_do_bao": {"trung_vi": 1.0026, "p5": 0.9322, "p95": 1.1085},
+    "lech_huong_deg": {"trung_vi": -0.05, "p5": -2.32, "p95": 2.44},
+    "ket_luan": "DAT -- bo giai ma Cat062 khong co loi. Khong sai ty le, khong sai xoay truc."
+  },
+
+  "B_lech_vi_tri_he_thong": {
+    "_cau_hoi": "Quy dao co bam tim duong CHC keo dai khong?",
+    "_cach_do": "Lech ngang so voi tim duong CHC keo dai, trong 12 km cuoi truoc nguong, duoi 4000 ft. Dung CUNG mot cach do cho moi san bay de so sanh duoc.",
+    "_bay_do_dac_da_mac": "Lan do dau toi dung KHOANG CACH TOI DA GIAC duong CHC. Phep do do lan lon giua 'dung truc nhung con xa' va 'lech truc', khien toi bao sai rang VVDN chi lech 19 m va ket luan sai rang van de khu tru o VVNB.",
+    "do_duoc": [
+      {"san_bay": "VVNB", "vi_do": 21.2, "duong_chc": "11L", "huong_tiep_can_deg": 107.3,
+       "lech_ngang_m": -672, "p5": -704, "p95": -693, "tan_mat_m": 35, "so_diem": 8986},
+      {"san_bay": "VVDN", "vi_do": 16.0, "duong_chc": "35R", "huong_tiep_can_deg": 352.0,
+       "lech_ngang_m": -96, "p5": -106, "p95": -86, "tan_mat_m": 20, "so_diem": 3856},
+      {"san_bay": "VVTS", "vi_do": 10.8, "duong_chc": "07R/25L", "huong_tiep_can_deg": 249.1,
+       "lech_ngang_m": -252, "p5": null, "p95": null, "tan_mat_m": 77, "so_diem": 9886}
+    ],
+    "thanh_phan_bac_m": {"VVNB": 641, "VVDN": 1, "VVTS": -576},
+    "nhan_dinh": "Ca ba san bay deu lech, khong rieng VVNB. Tan mat chi 20-77 m nghia la quy dao rat chuan -- CA VET bi dich, khong phai nhieu do dac. Thanh phan Bac doi dau theo vi do (+641 m o 21,2N, ~0 o 16,0N, -576 m o 10,8N).",
+    "gia_thuyet_chua_khang_dinh": "Nghi sai lech phep chieu/quy chieu cua SDPS, tam quanh Da Nang. BA diem moc KHONG du de khang dinh co che hay dung phep hieu chinh tin cay -- vi vay KHONG ap dung hieu chinh toan cuc.",
+    "da_doi_chieu_nguon_doc_lap": "Toa do RW11L cong bo (ILS X 11L Coding, so hoa trong vvnb_procedures.py) cach tim duong CHC trong so do KMZ chi 8 m -- hai nguon moc doc lap khop nhau, nen loi KHONG nam o so do san bay."
+  },
+
+  "C_pham_vi_phu_song": {
+    "_cau_hoi": "Pha tiep can chot cua VVNB co bi filter nen khong bat duoc khong?",
+    "_cach_do": "Dem so diem va so tau bay theo tung doan 2 km cu ly toi nguong, so VVNB voi VVDN.",
+    "mat_do_theo_cu_ly": [
+      {"doan_km": "-10..-8", "VVNB_diem": 906, "VVNB_tau": 69, "VVDN_diem": 280, "VVDN_tau": 31},
+      {"doan_km": "-8..-6", "VVNB_diem": 946, "VVNB_tau": 69, "VVDN_diem": 478, "VVDN_tau": 32},
+      {"doan_km": "-6..-4", "VVNB_diem": 954, "VVNB_tau": 69, "VVDN_diem": 486, "VVDN_tau": 31},
+      {"doan_km": "-4..-2", "VVNB_diem": 938, "VVNB_tau": 69, "VVDN_diem": 478, "VVDN_tau": 31},
+      {"doan_km": "-2..0", "VVNB_diem": 900, "VVNB_tau": 69, "VVDN_diem": 466, "VVDN_tau": 31},
+      {"doan_km": "0..+2", "VVNB_diem": 124, "VVNB_tau": 38, "VVDN_diem": 980, "VVDN_tau": 45}
+    ],
+    "ket_luan": "Tiep can chot VVNB KHONG bi filter -- duoc bat day du va lien tuc, 69 tau bay, mat do deu suot 20 km. Cai MAT la pha CHAM BANH VA LAN: tut manh ngay tai nguong (124 diem/38 tau bay) trong khi VVDN van theo doi qua suot qua trinh xa da (980 diem/45 tau bay).",
+    "y_nghia": "Phu song VVNB ket thuc o nguong duong CHC. Khong anh huong KPI phan khu duong dai; chi anh huong cac phan tich can pha cham banh/lan."
+  },
+
+  "D_khong_do_duoc": {
+    "I062_290_tuoi_cap_nhat_theo_cam_bien": "Da thu giai ma I062/290 (System Track Update Ages) de biet track duoc cap nhat boi PSR/SSR/Mode-S hay ADS-B. Khong thu duoc truong nao, va so ban ghi giai ma lai thap bat thuong -> phep do khong tin duoc, DA BO. Vi vay KHONG ket luan duoc nguon cam bien nao sinh ra lech vi tri."
+  }
+}
