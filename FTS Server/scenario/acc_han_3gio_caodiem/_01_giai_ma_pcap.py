@@ -156,6 +156,25 @@ def main():
     print(f"  Loai bo: {n_ngoai_bbox:,} ngoai bbox | {n_ngoai_pk:,} ngoai 4 phan khu | "
           f"{n_gs_phi_ly:,} toc do phi ly (>{GS_PHI_LY_KT:.0f} kt) | {n_khong_cao_do:,} khong co cao do")
 
+    # Ghi lai thong ke de bao cao doc duoc, khong phai chep tay tu console
+    tk_path = HERE / "thong_ke_giai_ma.json"
+    tk = json.loads(tk_path.read_text(encoding="utf-8")) if tk_path.exists() else {}
+    tk.update({
+        "tep_pcap": PCAP.name,
+        "kich_thuoc_gb": round(PCAP.stat().st_size / 1e9, 2),
+        "goi_udp": n_goi,
+        "data_block_cat062": n_block,
+        "ban_ghi_giai_ma": n_rec,
+        "diem_giu_lai_trong_acc_han": n_giu,
+        "loai_bo": {
+            "ngoai_bbox": n_ngoai_bbox,
+            "ngoai_4_phan_khu": n_ngoai_pk,
+            "toc_do_phi_ly_tren_700kt": n_gs_phi_ly,
+            "khong_co_cao_do": n_khong_cao_do,
+        },
+    })
+    json.dump(tk, open(tk_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
     bang = []
     for gio in sorted(gio_tau):
         bang.append({
