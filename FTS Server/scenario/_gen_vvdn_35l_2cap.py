@@ -37,11 +37,23 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO))
 
-RULES = json.loads((HERE / "vvdn_35l_2cap_rules.json").read_text(encoding="utf-8"))
+def _doi_so(ten: str, mac_dinh: str) -> str:
+    """Doc doi so dang --ten=gia-tri tu dong lenh."""
+    for a in sys.argv[1:]:
+        if a.startswith(f"--{ten}="):
+            return a.split("=", 1)[1]
+    return mac_dinh
+
+
+#: Mot generator dung chung cho moi bien the cua kich ban 35L-only. Chi khac
+#: nhau o tep quy tac (so cap tau bay, ten kich ban) -- khong nhan ban code.
+TEP_QUY_TAC = _doi_so("rules", "vvdn_35l_2cap_rules.json")
+RULES = json.loads((HERE / TEP_QUY_TAC).read_text(encoding="utf-8"))
 LAYOUT = (HERE / "../data/aerodrome_layout/datasets/vietnam_kml_layout/"
           "normalized/airports/VVDN").resolve()
 
-TEN_KICH_BAN = "VVDN-35L-ONLY-2CAP"
+TEN_KICH_BAN = RULES.get("ten_kich_ban", "VVDN-35L-ONLY-2CAP")
+SO_CAP = RULES.get("so_cap_tau_bay", 2)
 SEED = RULES["seed"]
 
 #: Che do hieu chuan: sinh ban KHONG co lenh MOVE cho tau den, de do moc thoi
@@ -521,11 +533,11 @@ def lap_lich() -> dict:
     # xuat phat truoc thoi diem 0 -- khong bieu dien duoc.
     def dung_lich(tuyen_dep: list[str]) -> dict:
         arr, dep = [], []
-        for i in range(2):
+        for i in range(SO_CAP):
             T_RA = T_RA_D if tuyen_dep[i] == "D" else T_RA_E
             t_roi_ben = i * GIAN_DEP_S
             t_vuot_them = t_roi_ben + T_RA + DEM_TOI_CHO_S
-            loi = "G4" if i == 0 else "G6"
+            loi = "G4" if i % 2 == 0 else "G6"   # luan phien, dung quy luat cap 1-2
             t_toi_G = t_vuot_them + xong_xa_da.get(loi, {}).get("tre_s", 55.0)
             t_tl = t_duoi_vuot_moc(loi, t_toi_G)   # duoi tau den vuot moc thoat ly
             arr.append({
@@ -562,8 +574,8 @@ def lap_lich() -> dict:
 
     # Vong 1: gia dinh ca hai tau di dung tuyen E, roi kiem doi dau tren doan E.
     # Neu phai doi sang D thi do dai tuyen thay doi -> dung lai lich mot lan nua.
-    tuyen_dep = ["E", "E"]
-    ly_do = [None, None]
+    tuyen_dep = ["E"] * SO_CAP
+    ly_do = [None] * SO_CAP
     for _vong in range(3):
         lich = dung_lich(tuyen_dep)
         doi = False

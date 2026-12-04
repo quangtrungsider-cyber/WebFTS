@@ -34,10 +34,21 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+
+def _doi_so(ten: str, mac_dinh: str) -> str:
+    """Doc doi so dang --ten=gia-tri tu dong lenh."""
+    for a in sys.argv[1:]:
+        if a.startswith(f"--{ten}="):
+            return a.split("=", 1)[1]
+    return mac_dinh
+
+
 HERE = Path(__file__).parent
-TEN = "VVDN-35L-ONLY-2CAP"
+TEP_QUY_TAC = _doi_so("rules", "vvdn_35l_2cap_rules.json")
+RULES = json.loads((HERE / TEP_QUY_TAC).read_text(encoding="utf-8"))
+TEN = RULES.get("ten_kich_ban", "VVDN-35L-ONLY-2CAP")
+SO_CAP = RULES.get("so_cap_tau_bay", 2)
 SCN = HERE / f"{TEN}.scn"
-RULES = json.loads((HERE / "vvdn_35l_2cap_rules.json").read_text(encoding="utf-8"))
 LAYOUT = (HERE / "../data/aerodrome_layout/datasets/vietnam_kml_layout/"
           "normalized/airports/VVDN").resolve()
 
@@ -182,19 +193,22 @@ def nhom_A(tau):
     arr = sorted([a for a in tau.values() if a["id"].startswith("VN1")], key=lambda x: x["t_cre"])
     dep = sorted([a for a in tau.values() if a["id"].startswith("VN2")], key=lambda x: x["t_cre"])
 
-    ghi("A1", len(arr) == 2 and len(dep) == 2,
-        f"So tau: {len(arr)} den + {len(dep)} di (yeu cau 2 + 2)")
+    ghi("A1", len(arr) == SO_CAP and len(dep) == SO_CAP,
+        f"So tau: {len(arr)} den + {len(dep)} di (yeu cau {SO_CAP} + {SO_CAP})")
 
     loai_dung = all(a["loai"] == RULES["tau_bay"]["loai"] for a in tau.values())
     ghi("A2", loai_dung,
         f"Loai tau bay: {sorted({a['loai'] for a in tau.values()})} (yeu cau {RULES['tau_bay']['loai']})")
 
-    if len(arr) == 2:
-        d = arr[1]["t_cre"] - arr[0]["t_cre"]
+    # Voi nhieu hon 2 cap: kiem MOI khoang lien tiep, khong chi khoang dau tien.
+    if len(arr) >= 2:
+        kc = [arr[i + 1]["t_cre"] - arr[i]["t_cre"] for i in range(len(arr) - 1)]
+        d = max(kc, key=lambda x: abs(x - GIAN_ARR))
         ghi("A3", abs(d - GIAN_ARR) < 1.0,
             f"Gian cach hai tau den tai CADAS: {d:.0f} s (yeu cau {GIAN_ARR} s)")
-    if len(dep) == 2:
-        d = dep[1]["t_cre"] - dep[0]["t_cre"]
+    if len(dep) >= 2:
+        kc = [dep[i + 1]["t_cre"] - dep[i]["t_cre"] for i in range(len(dep) - 1)]
+        d = max(kc, key=lambda x: abs(x - GIAN_DEP))
         ghi("A4", abs(d - GIAN_DEP) < 1.0,
             f"Gian cach hai tau di khi roi ben: {d:.0f} s (yeu cau {GIAN_DEP} s)")
 
@@ -481,9 +495,39 @@ def nhom_B(tau):
             gt = set(int(x) for x in gan_ben[ids2[i]]) & set(int(x) for x in gan_ben[ids2[j]])
             if gt:
                 chung.append((ids2[i], ids2[j], len(gt)))
-    ghi("B7", not chung,
-        f"Hai tau cung o trong 100 m quanh ben 26: "
-        f"{'khong bao gio' if not chung else f'{chung}'}")
+    # Voi kich ban nhieu cap, ben 26 vua la noi tau di xuat phat vua la noi tau
+    # den ve dau -- nguoi dung CHU Y GIU thiet ke nay de nhin ro diem nghen cua
+    # bai do (quyet dinh 2026-12-05). Vi vay o day BAO SO LIEU chu khong cham
+    # dat/khong dat: xung dot ben la ket qua CAN DO, khong phai loi cua kich ban.
+    if SO_CAP > 2:
+        tong_giay = sum(c[2] for c in chung)
+        # Con so "0 cap chong nhau" KHONG co nghia la bai do khong nghen. Tau den
+        # bi lenh DEL xoa khoi mo phong vai chuc giay sau khi toi ben, nen no
+        # khong bao gio thuc su "dau". Bao kem thoi gian tau den o ben va khoang
+        # cach toi luc tau di ke tiep xuat hien, de nguoi doc tu danh gia.
+        o_ben = []
+        for acid, ts in gan_ben.items():
+            if acid.startswith("VN1") and ts:
+                o_ben.append((acid, min(ts), max(ts), max(ts) - min(ts)))
+        o_ben.sort(key=lambda x: x[1])
+        cre_dep = sorted((a["t_cre"], acid) for acid, a in tau.items() if acid.startswith("VN2"))
+        khe_hep = []
+        for _acid, _t0, t1, _d in o_ben:
+            sau = [t for t, _i in cre_dep if t >= t1]
+            if sau:
+                khe_hep.append(sau[0] - t1)
+        tb_o_ben = sum(x[3] for x in o_ben) / len(o_ben) if o_ben else 0.0
+        ghi("B7", None,
+            f"Chiem dung ben 26 (SO LIEU, khong cham dat/khong dat): {len(chung)} cap tau "
+            f"cung o trong 100 m quanh ben, tong {tong_giay} s. NHUNG tau den chi o ben "
+            f"trung binh {tb_o_ben:.0f} s roi bi xoa khoi mo phong, nen khong bao gio thuc "
+            f"su dau -- con so tren KHONG ket luan duoc ve nang luc bai do. Khe hep nhat "
+            f"giua luc tau den roi ben va tau di ke tiep xuat hien: "
+            f"{min(khe_hep):.0f} s" if khe_hep else "khong do duoc")
+    else:
+        ghi("B7", not chung,
+            f"Hai tau cung o trong 100 m quanh ben 26: "
+            f"{'khong bao gio' if not chung else f'{chung}'}")
 
     # B8 -- dieu kien nghiep vu chinh: tau di chi duoc chay da sau khi DUOI tau
     # den vuot moc thoat ly it nhat 30 s. DO TRONG MO PHONG (xem ghi chu o A12).

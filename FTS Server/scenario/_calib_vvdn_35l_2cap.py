@@ -25,11 +25,21 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
+
+def _doi_so(ten: str, mac_dinh: str) -> str:
+    """Doc doi so dang --ten=gia-tri tu dong lenh."""
+    for a in sys.argv[1:]:
+        if a.startswith(f"--{ten}="):
+            return a.split("=", 1)[1]
+    return mac_dinh
+
+
 HERE = Path(__file__).parent
-TEN = "VVDN-35L-ONLY-2CAP"
+TEP_QUY_TAC = _doi_so("rules", "vvdn_35l_2cap_rules.json")
+RULES = json.loads((HERE / TEP_QUY_TAC).read_text(encoding="utf-8"))
+TEN = RULES.get("ten_kich_ban", "VVDN-35L-ONLY-2CAP")
 CALIB = HERE / f"{TEN}.calib.json"
 PLAN = HERE / f"{TEN}.plan.json"
-RULES = json.loads((HERE / "vvdn_35l_2cap_rules.json").read_text(encoding="utf-8"))
 
 NGUONG_35L = (RULES["duong_CHC"]["nguong_35L"]["lat"], RULES["duong_CHC"]["nguong_35L"]["lon"])
 THAN_M = RULES["tau_bay"]["chieu_dai_than_m"]
@@ -49,7 +59,9 @@ def hav_m(a, b) -> float:
 
 
 def sinh(hieu_chuan: bool = False) -> None:
-    cmd = [sys.executable, str(HERE / "_gen_vvdn_35l_2cap.py")]
+    # PHAI truyen tiep --rules, neu khong generator sinh kich ban MAC DINH
+    # (2 cap) trong khi hieu chuan dang do kich ban khac.
+    cmd = [sys.executable, str(HERE / "_gen_vvdn_35l_2cap.py"), f"--rules={TEP_QUY_TAC}"]
     if hieu_chuan:
         cmd.append("--hieu-chuan")
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
