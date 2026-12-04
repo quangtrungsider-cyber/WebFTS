@@ -1,0 +1,208 @@
+{
+  "_mo_ta": "Cau hinh kich ban VVDN-35L-ONLY-2CAP: 02 cap tau bay cat/ha canh CHI dung duong CHC 35L. Tau den bay STAR DOTEN (tu CADAS) + ILS V 35L; tau di bay SID. Moi toa do deu DO LAI tu aerodrome_layout, khong ke thua tu kich ban cu (Guide muc 4.3). Gia tri khong co trong van ban nguon duoc danh dau can_xac_nhan=true.",
+
+  "_nguon_du_lieu": {
+    "hinh_hoc_duong_CHC_duong_lan_ben_do": "FTS Server/data/aerodrome_layout/datasets/vietnam_kml_layout/normalized/airports/VVDN/{runway_centerlines,taxiway_centerlines,gates}.geojson",
+    "phuong_thuc_bay": "WebATM/server/vvdn_procedures.py (STAR DOTEN, IAP_OPTIONS) va scn_generator._VVDN_SIDS_35R",
+    "chieu_dai_than_toc_do_tiep_can": "FTS Server/scenario/_gen_kb5_1hour.py (AIRCRAFT_LENGTH_M, APPROACH_SPEEDS)",
+    "kich_ban_do_nguoi_dung_mo_ta": "Yeu cau truc tiep cua nguoi dung ngay 2026-12-04, kem 13 toa do cu the"
+  },
+
+  "_xac_minh_toa_do_nguoi_dung_cung_cap": {
+    "_cach_do": "Khoang cach vuong goc tu tung diem toi tim duong lan/duong CHC gan nhat trong geojson.",
+    "ket_qua": "Ca 13 diem deu nam tren tim mot duong, sai lech <= 0,6 m. Diem lineup lech tim 35L chi 0,37 m. Huong 352 do nguoi dung dua KHOP CHINH XAC huong tim 35L do duoc (352,0 do).",
+    "ghi_chu_ten_duong": "Nguoi dung goi 'E4'/'E6' cho hai moc thoat ly, nhung do duoc chung nam tren G4/G6; va 'diem cho 35L tren E1' thuc te nam tren G1. Day chi la khac biet CACH GOI -- hinh hoc hoan toan dung. Chuoi that: 35L -> G4 -> E4 -> E va 35L -> G6 -> E6 -> E; chieu vao: E -> E1 -> G1 -> 35L."
+  },
+
+  "duong_CHC": {
+    "su_dung": "CHI 35L cho ca cat canh va ha canh (khai thac mot duong CHC che do hon hop)",
+    "nguong_35L": {"lat": 16.030125, "lon": 108.200392},
+    "huong_do_duoc_deg": 352.0,
+    "chieu_dai_m": 3046,
+    "cach_35R_m": 210,
+    "_vi_sao_van_phai_cat_qua_35R": "Tuyen lan ra tu ben 26 di theo E roi E1 -- E1 nam PHIA DONG 35R. Vi vay tau di phai dung cho truoc 35R tai E1, cat qua 35R, roi moi toi 35L. Dieu nay dung voi mo ta cua nguoi dung va khong mau thuan voi viec 'chi su dung 35L de cat ha canh'."
+  },
+
+  "tau_bay": {
+    "loai": "A321",
+    "ma_code_ICAO": "C",
+    "chieu_dai_than_m": 44.51,
+    "_nguon": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
+    "_nguoi_dung_chon": "Nguoi dung chon toan bo 4 tau la code C ngay 2026-12-04, de kich hoat duoc ca hai loi thoat ly va tinh huong doi dau tren duong lan E."
+  },
+
+  "tau_den": {
+    "so_luong": 2,
+    "diem_xuat_hien": {"ten": "CADAS", "lat": 15.618056, "lon": 108.262500, "cao_do_ft": 5181},
+    "_cu_ly_toi_nguong_NM": 25.0,
+    "chuoi_STAR": ["CADAS", "MONRY", "TAMLA", "KALET", "NB2", "DN351", "RW35L"],
+    "_nguon_chuoi": "STAR_TRANSITIONS['DOTEN'] trong vvdn_procedures.py, cat bo doan truoc CADAS theo yeu cau nguoi dung",
+    "cao_do_tung_diem_ft": {"CADAS": 5181, "MONRY": 4921, "TAMLA": 4429, "KALET": 2592, "NB2": 1611, "DN351": 1476, "RW35L": 0},
+    "phuong_thuc_tiep_can": "ILS V 35L",
+    "gian_cach_hai_tau_den_s": 240,
+    "_gian_cach_do_tai": "Thoi diem di qua CADAS",
+
+    "toc_do_tiep_can": {
+      "_mo_ta": "Toc do IAS khong che theo cu ly toi nguong 35L. Noi suy tuyen tinh giua cac moc duoi day.",
+      "_nguon": "Vstall that cua A321 trong BADA 3.16 (bluesky/resources/performance/BADA/A321__.OPF): Vstall AP (flap 2) = 106 KCAS, Vstall LD (full flap) = 103 KCAS. Vapp = 1,3 x Vstall_LD = 134 kt -- cung cong thuc dang dung trong bada_api._derive_approach_speeds. Ba moc 25/10/5 NM lay theo dai da dung thong nhat cho moi kich ban VVDN cua du an (chu thich KHONG CHE TOC DO TIEP CAN trong _gen_kb5_1hour.py); A321 co Vstall thap nhat trong nhom nen nam o DAU THAP cua tung dai.",
+      "moc_theo_cu_ly_NM": [
+        {"cu_ly_NM": 25.0, "ias_kt": 200, "_dai_du_an": "200-230 kt"},
+        {"cu_ly_NM": 10.0, "ias_kt": 160, "_dai_du_an": "160-180 kt"},
+        {"cu_ly_NM": 5.0, "ias_kt": 150, "_dai_du_an": "150-160 kt"},
+        {"cu_ly_NM": 0.0, "ias_kt": 134, "_ghi_chu": "Vapp = 1,3 x Vstall_LD(103) = 133,9 -> 134 kt"}
+      ]
+    },
+
+    "ILS_V_35L_dung_chung_hinh_hoc": {
+      "can_xac_nhan": true,
+      "noi_dung": "Du an moi so hoa MOT chuoi diem tiep can chot cho 35L, dung chung cho ca nhan 'ILS U 35L' va 'ILS V 35L'.",
+      "ly_do_can_xac_nhan": "Day la don gian hoa DA DUOC GHI RO trong docstring cua vvdn_procedures.py (muc KNOWN SIMPLIFICATION), khong phai suy dien moi. Nhung neu ILS V that su co hinh hoc khac ILS U thi quy dao doan tiep can chot trong kich ban nay KHONG dung voi ILS V. Can so hoa bang ma hoa AIP cua ILS V 35L de khang dinh."
+    }
+  },
+
+  "tau_di": {
+    "so_luong": 2,
+    "ben_do_xuat_phat": {"ten": "Gate 26", "lat": 16.05262199, "lon": 108.2019728},
+    "_ca_hai_tau_cung_ben": "Nguoi dung xac nhan ngay 2026-12-04: tau di #2 cung xuat phat tu ben 26, chap nhan vi tau #2 roi ben truoc khi tau den ve toi. PHAI DO trong mo phong xem hai tau co thuc su khong cham nhau tai ben -- neu cham thi BAO SO LIEU, khong tu doi thiet ke.",
+    "gian_cach_hai_tau_di_s": 240,
+    "_gian_cach_do_tai": "Thoi diem bat dau lan ra khoi ben",
+
+    "SID": {
+      "ten_su_dung": "BUNTA 2G",
+      "_nguon_hinh_hoc": "WebATM/static/data/vatm_kmz/procedures_index.json > VVDN > SID > 'BUNTA 2G', hinh hoc trong procedures_by_airport/vatm_procedures_VVDN.geojson (6 doan: CF DN456 x2, DN456-HOKIN x2, HOKIN-BINKU, BINKU-BUNTA).",
+      "diem_roi_dat": {
+        "ten": "DN456", "lat": 16.048829, "lon": 108.197658,
+        "_doc_tim_35L_m": 2089, "_lech_tim_35L_m": -2,
+        "_y_nghia": "Diem dau cua chang CF DN456 nam NGAY TREN tim 35L, cach nguong 2089 m. Day la diem roi dat that cua phuong thuc, khong phai gia tri uoc."
+      },
+      "_vi_sao_doi_tu_SADIN1G": "SADIN1G bat dau tai DN450 roi di thang sang DN451 o phia dong -- tau RE PHAI ngay sau khi roi dat. Nguoi dung chi ra day la sai thuc te (2026-12-04). BUNTA 2G bay THANG doc truc 35L tu doc 2089 m ra toi DN456 o doc 32,8 km roi moi re, dung voi khai thac that.",
+      "cao_do_tung_diem": {
+        "can_xac_nhan": true,
+        "noi_dung": "Du lieu KMZ CHI co hinh hoc 2D, KHONG co cao do va toc do tung diem (xem Guide Phan 5).",
+        "ly_do_can_xac_nhan": "Vi vay kich ban chi ep cao do tai diem roi dat (35 ft -- screen height tieu chuan ICAO, co nguon), con cac diem SID phia sau de VNAV tu leo theo mo hinh hieu nang BADA. Neu AIP quy dinh rang buoc cao do cu the tren BUNTA 2G thi phai so hoa bo sung; KHONG dien so phong doan vao day."
+      }
+    }
+  },
+
+  "tuyen_lan_ra_mac_dinh_qua_E": {
+    "_mo_ta": "Lo trinh nguoi dung mo ta cho tau di #1. Moi diem da do lai, deu nam tren tim duong lan.",
+    "diem": [
+      {"ten": "Ben 26", "lat": 16.05262199, "lon": 108.2019728, "ghi_chu": "vi tri do"},
+      {"ten": "Nhap E", "lat": 16.052447, "lon": 108.200545, "ghi_chu": "lan thang tu ben ra, sau do RE TRAI xuong nam theo E"},
+      {"ten": "Giao E - E1", "lat": 16.031055, "lon": 108.203652, "ghi_chu": "cuoi doan E, RE PHAI vao E1"},
+      {"ten": "Diem cho 35R", "lat": 16.030734, "lon": 108.202872, "huong_mui_deg": 263, "ghi_chu": "DUNG CHO tai day cho den khi duoc phep cat qua 35R"}
+    ],
+    "chieu_dai_m": 2646
+  },
+
+  "tuyen_lan_ra_thay_the_qua_D": {
+    "_mo_ta": "Lo trinh du phong khi tinh toan thay tau di va tau den se DOI DAU tren doan E. Nguoi dung mo ta.",
+    "dieu_kien_kich_hoat": {
+      "doan_E_xet_doi_dau": {"tu": {"lat": 16.049407, "lon": 108.200982}, "den": {"lat": 16.052437, "lon": 108.200543}},
+      "_y_nghia": "Tau den thoat ly qua G4/E4 nhap vao E o phia nam doan nay roi di len bac ve ben 26; tau di roi ben 26 di xuong nam -- hai chieu nguoc nhau tren cung mot doan."
+    },
+    "diem": [
+      {"ten": "Ben 26", "lat": 16.05262199, "lon": 108.2019728},
+      {"ten": "Nhap D", "lat": 16.052515, "lon": 108.201103},
+      {"ten": "D xuong nam", "lat": 16.049387, "lon": 108.201566, "ghi_chu": "RE TRAI roi di thang; day la dau nam cua D"},
+      {"ten": "Noi D sang E", "lat": 16.049328, "lon": 108.201170, "ghi_chu": "RE PHAI"},
+      {"ten": "Nhap E phia nam E4", "lat": 16.049008, "lon": 108.201040, "ghi_chu": "RE TRAI; nhap E o PHIA NAM cho E4 do vao E, nho vay khong gap tau den"},
+      {"ten": "Giao E - E1", "lat": 16.031055, "lon": 108.203652},
+      {"ten": "Diem cho 35R", "lat": 16.030734, "lon": 108.202872, "huong_mui_deg": 263}
+    ]
+  },
+
+  "tuyen_tu_diem_cho_len_duong_CHC": {
+    "_mo_ta": "Chung cho ca hai lo trinh. Chi duoc bat dau sau khi tau den vuot qua dau them 35L.",
+    "diem": [
+      {"ten": "Diem cho 35R tren E1", "lat": 16.030734, "lon": 108.202872},
+      {"ten": "Diem cho 35L tren G1", "lat": 16.030485, "lon": 108.200880},
+      {"ten": "Lineup dau 35L", "lat": 16.030776, "lon": 108.200301, "huong_mui_deg": 352}
+    ],
+    "chieu_dai_m": 285,
+    "_lineup_cach_nguong_m": 73,
+    "_lech_tim_35L_m": 0.37
+  },
+
+  "dieu_kien_chuyen_pha": {
+    "A_tau_di_duoc_phep_len_35L": {
+      "_mo_ta": "BA PHA TACH BIET, khong gop. Nguoi dung chon phuong an nay ngay 2026-12-04 sau khi do duoc hau qua cua viec len thang long duong CHC.",
+      "pha_1_cat_qua_35R": {
+        "dieu_kien": "Tau den da bay qua them 35L duoc 5 giay",
+        "tre_sau_khi_qua_them_s": 5,
+        "do_bang": "Vi tri tau den di qua vi do cua nguong 35L theo huong 352 do (doc tim >= 0), cong 5 giay",
+        "xuat_phat_tu": "Diem cho tren E1 (16.030734, 108.202872)",
+        "dung_lai_tai": "Diem cho 35L tren G1 (16.030485, 108.200880)",
+        "_y_nghia": "Giu duoc y 'cho tau di chuyen dong som' theo yeu cau nguoi dung, nhung tau CHUA vao long duong CHC."
+      },
+      "pha_2_len_long_duong_CHC": {
+        "dieu_kien": "Tau den da THOAT LY han khoi 35L",
+        "_vi_sao_khong_dung_moc_5_giay": "Da DO bang mo phong: tau den can 52 giay (loi G4) va 71 giay (loi G6) moi xa da xong va re khoi 35L. Neu cho tau di len long duong CHC ngay sau 5 giay thi co 11 giay HAI TAU CUNG CHAY tren 35L, cach nhau 2.007 m -- vi pham quy tac chiem dung mot duong CHC.",
+        "_ghi_chu_quan_trong": "Truoc khi sua loi MOVE keo tau, phep kiem nay VAN DAT -- nhung chi vi tau den bi keo tat khoi duong CHC sau 8 giay. Con so dep den tu chinh cai loi."
+      },
+      "_nguon": "Nguoi dung chi dinh truc tiep 2026-12-04"
+    },
+    "B_tau_di_duoc_phep_chay_da": {
+      "dieu_kien": "Tau den da thoat ly HOAN TOAN duong CHC 35L, cong them 30 giay",
+      "moc_thoat_ly": {
+        "G4": {"lat": 16.048851, "lon": 108.198518, "_doc_tim_35L_m": 2078, "_lech_tim_35L_m": 89.3},
+        "G6": {"lat": 16.057221, "lon": 108.197307, "_doc_tim_35L_m": 3013, "_lech_tim_35L_m": 89.7}
+      },
+      "do_bang": "DUOI tau den (khong phai mui) vuot qua moc -- tuc diem mui tru di chieu dai than 44,51 m theo huong lan",
+      "tre_30_giay": {
+        "gia_tri_s": 30,
+        "_y_nghia": "Thoi gian cap huan lenh va phan ung cua to lai",
+        "_nguon": "Nguoi dung chi dinh truc tiep"
+      }
+    }
+  },
+
+  "quy_tac_thoat_ly": {
+    "code_C": {"loi_duoc_phep": ["G4+E4", "G6+E6"], "_ap_dung_cho_kich_ban_nay": true},
+    "code_D_E": {"loi_duoc_phep": ["G6+E6"], "_ap_dung_cho_kich_ban_nay": false, "_ly_do": "Ca 4 tau deu la A321 (code C)"},
+    "_nguon": "Nguoi dung chi dinh truc tiep"
+  },
+
+  "ben_ve_sau_khi_ha_canh": {
+    "thoat_qua_E4": {"ben": "Gate 26", "lat": 16.05262199, "lon": 108.2019728},
+    "thoat_qua_E6": {"ben": "Gate 11", "lat": 16.05780758, "lon": 108.20133285},
+    "_nguon": "Nguoi dung chi dinh truc tiep"
+  },
+
+  "tham_so_lan": {
+    "nhip_lenh_MOVE_s": 2.0,
+    "_vi_sao": "Guide muc 4.2: phat theo khoang cach deu lam tau BAY TU DO trong khoang trong giua hai lenh -- da do 350-1138 kt, lech 5,5 km. Phai phat deu theo thoi gian.",
+    "lenh_cuoi_chuoi_toc_do_kt": 0.0,
+    "_vi_sao_lenh_cuoi_0kt": "Guide muc 4.2: lenh ap chot dat 5 kt lam tau vot 674 m. Sau lenh 0 kt tau dung yen tuyet doi.",
+    "toc_do_lan_thang_kt": 15.0,
+    "toc_do_lan_re_kt": 10.0,
+    "toc_do_cat_qua_duong_CHC_kt": 15.0,
+    "thoi_gian_cat_qua_toi_da_s": 45,
+    "_nguon_toc_do": "vvdn_xenke_rules.json (giu nguyen de so sanh duoc giua hai kich ban)"
+  },
+
+  "phan_cach_mat_dat": {
+    "cong_thuc": "nua chieu dai hai tau + 20 m",
+    "gia_tri_cho_A321_A321_m": 64.51,
+    "_nguon": "Guide muc 4.2 -- quy tac uu tien cua bluesky/plugins/surfacetaxi.py. Luu y plugin nay KHONG can thiep vao tau dang dieu khien bang MOVE, nen phai tu giai xung dot khi lap lich."
+  },
+
+  "chay_da_cat_canh": {
+    "cu_ly_roi_dat_m": 2000,
+    "cao_do_waypoint_roi_dat_ft": 35,
+    "_vi_sao_phai_chen_waypoint_nay": "Guide muc 4.3: moi SID cua VVDN bat dau NGOAI duong CHC, VNAV trai doan leo deu va giu tau o 0 ft suot chang -- tau truot tren mat dat o 180 kt ra ngoai san bay 1.428 m roi moi leo. Phai chen waypoint roi dat TRONG pham vi duong CHC.",
+    "_cu_ly_cho_MEDIUM": "khoang 2.000 m (A321 la MEDIUM)"
+  },
+
+  "khong_ap_dung": {
+    "ma_tran_phan_cach_2_duong_CHC_song_song": {
+      "ly_do": "Kich ban chi dung MOT duong CHC 35L. Bang phan cach cat canh 35R vs ha canh 35L cua du thao Phuong thuc 2 CHC song song muc 4.2.1 mo ta tinh huong hai duong CHC khac nhau khai thac phu thuoc -- khong ton tai o day. Ap vao se la suy dien sai pham vi.",
+      "_doi_chieu": "Guide muc 4.3 va vvdn_35r_only_rules.json da ghi cung ket luan cho truong hop 35R-only."
+    },
+    "compliance_rulesets_VVDN_json": {
+      "ly_do": "Bo quy tac so hoa nay doc nham bang cat canh-vs-ha canh thanh ma tran ha canh-ha canh (Guide muc 4.3). Khong dung."
+    }
+  },
+
+  "seed": 20261204
+}
