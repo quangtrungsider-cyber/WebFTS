@@ -512,6 +512,30 @@ def nhom_B(tau):
         f"Chay da sau khi DUOI tau den vuot moc thoat ly it nhat {TRE_S:.0f} s: " + "; ".join(
             f"{a} sau {b} ({loi}) {dt:+.0f} s" for a, b, loi, dt in bao))
 
+    # B9 -- TAU DI PHAI LEO sau khi cat canh.
+    #
+    # Muc nay them ngay 2026-12-04 sau khi nguoi dung hoi "tau bay theo SID sao
+    # khong theo muc bay nao". Do ra: tau roi dat len 35 ft roi NGUNG LEO HAN,
+    # bay bang o 35 ft suot 16 NM o 250 kt. Bo 19 muc truoc do VAN DAT 19/19 --
+    # vi khong muc nao kiem cao do tau di sau khi cat canh. Day la lo hong that
+    # cua bo kiem chung, khong phai cua kich ban.
+    # Nguong lay THANG tu file quy tac (muc bay nguoi dung chi dinh cho cuoi SID),
+    # khong dat mot con so de dat. Lan dau toi dat nguong 1.500 ft trong 10 NM --
+    # muc do VAN DAT trong khi tau bi xoa o 9.480 ft, tuc chua leo toi noi. Mot
+    # tieu chi qua long thi "dat" ma khong noi len dieu gi.
+    FL_CUOI = RULES["tau_di"]["SID"]["cao_do_tung_diem"]["muc_bay_ket_thuc_SID_ft"]
+    DUNG_SAI_FT = 500.0
+    bao = []
+    for acid, v in vet.items():
+        if not acid.startswith("VN2"):
+            continue
+        cao_nhat = max((alt for _t, _la, _lo, alt in v), default=0.0)
+        bao.append((acid, cao_nhat))
+    dat = bool(bao) and all(c >= FL_CUOI - DUNG_SAI_FT for _a, c in bao)
+    ghi("B9", dat,
+        f"Tau di phai leo toi muc bay cuoi SID ({FL_CUOI:,.0f} ft, dung sai "
+        f"{DUNG_SAI_FT:.0f} ft): " + "; ".join(f"{a} dat {c:,.0f} ft" for a, c in bao))
+
     return vet
 
 

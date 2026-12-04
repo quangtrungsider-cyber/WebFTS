@@ -78,8 +78,11 @@
       "_vi_sao_doi_tu_SADIN1G": "SADIN1G bat dau tai DN450 roi di thang sang DN451 o phia dong -- tau RE PHAI ngay sau khi roi dat. Nguoi dung chi ra day la sai thuc te (2026-12-04). BUNTA 2G bay THANG doc truc 35L tu doc 2089 m ra toi DN456 o doc 32,8 km roi moi re, dung voi khai thac that.",
       "cao_do_tung_diem": {
         "can_xac_nhan": true,
-        "noi_dung": "Du lieu KMZ CHI co hinh hoc 2D, KHONG co cao do va toc do tung diem (xem Guide Phan 5).",
-        "ly_do_can_xac_nhan": "Vi vay kich ban chi ep cao do tai diem roi dat (35 ft -- screen height tieu chuan ICAO, co nguon), con cac diem SID phia sau de VNAV tu leo theo mo hinh hieu nang BADA. Neu AIP quy dinh rang buoc cao do cu the tren BUNTA 2G thi phai so hoa bo sung; KHONG dien so phong doan vao day."
+        "noi_dung": "Du lieu KMZ CHI co hinh hoc 2D, KHONG co cao do va toc do tung diem (xem Guide Phan 5). Khong co bang ma hoa cao do cua BUNTA 2G trong du an.",
+        "muc_bay_ket_thuc_SID_ft": 15000,
+        "_nguon_muc_bay": "NGUOI DUNG CHI DINH truc tiep ngay 2026-12-05 ('leo len FL150 tren SID'). DAY KHONG PHAI gia tri trich tu AIP. Kich ban chi ep MOT rang buoc: tau phai leo toi FL150 khi het SID; profile leo giua chung do mo hinh hieu nang BADA quyet dinh, khong ep tung diem.",
+        "ly_do_can_xac_nhan": "Neu AIP quy dinh rang buoc cao do cu the tren BUNTA 2G (vi du 'cross DN456 at or above X') thi phai so hoa bo sung va thay gia tri nay. KHONG duoc coi FL150 la so lieu phuong thuc.",
+        "_hau_qua_khi_thieu_rang_buoc_nay": "Da DO truoc khi them: tau roi dat len 35 ft roi NGUNG LEO HAN, bay bang o 35 ft suot 16 NM o 250 kt -- vi khong waypoint SID nao co cao do nen VNAV khong co muc tieu de leo. Bo 19 muc kiem chung luc do VAN DAT 19/19 vi chua co muc nao kiem cao do tau di (nay la muc B9)."
       }
     }
   },

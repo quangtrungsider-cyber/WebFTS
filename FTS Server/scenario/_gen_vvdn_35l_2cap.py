@@ -64,6 +64,9 @@ LIFTOFF_FT = RULES["chay_da_cat_canh"]["cao_do_waypoint_roi_dat_ft"]
 SID = RULES["tau_di"]["SID"]["ten_su_dung"]
 _RD = RULES["tau_di"]["SID"]["diem_roi_dat"]
 DIEM_ROI_DAT = (_RD["lat"], _RD["lon"])
+#: Muc bay phai dat khi het SID. NGUOI DUNG chi dinh, khong trich AIP -- xem
+#: muc cao_do_tung_diem trong file quy tac.
+FL_CUOI_SID = RULES["tau_di"]["SID"]["cao_do_tung_diem"]["muc_bay_ket_thuc_SID_ft"]
 _TOC = RULES["tau_den"]["toc_do_tiep_can"]["moc_theo_cu_ly_NM"]
 
 
@@ -447,7 +450,11 @@ def lenh_move(acid: str, mau: list) -> list[str]:
 #: quang duong ngan ra suot thoi gian cho -- Guide muc 4.2 da do duoc tau dao
 #: dong qua lai 294 m moi giay khi toc do lenh tut xuong 1,7 kt.
 HOLD_DT = 10.0
-DEP_KEEP_S = 420.0      # giu tau di trong mo phong sau khi chay da
+#: Giu tau di trong mo phong du lau de LEO XONG toi muc bay cuoi SID.
+#: 420 s la khong du: do duoc tau bi xoa o 9.480 ft khi dang leo deu 1.500 ft/ph,
+#: trong khi leo tu 35 ft len 15.000 ft can gan 10 phut. Tinh theo toc do leo
+#: thuc do duoc, cong them du tru.
+DEP_KEEP_S = 780.0
 ARR_KEEP_S = 30.0       # giu tau den sau khi toi ben roi xoa
 
 
@@ -715,14 +722,23 @@ def lenh_dep(d: dict, sid_chain: list) -> list[tuple[float, str]]:
     L.append((d["t_chay_da"], f"{d['id']} DELRTE"))
     L.append((d["t_chay_da"], f"{d['id']} ADDWPT {DIEM_ROI_DAT[0]:.6f},{DIEM_ROI_DAT[1]:.6f} "
                               f"{LIFTOFF_FT:.0f} {spd0}"))
-    # Cac diem SID phia sau: chi co hinh hoc (KMZ khong co cao do) -> de VNAV tu
-    # leo theo BADA. Xem muc cao_do_tung_diem/can_xac_nhan trong file quy tac.
-    for (la, lo) in sid_chain:
-        L.append((d["t_chay_da"], f"{d['id']} ADDWPT {la:.6f},{lo:.6f}"))
+    # Cac diem SID phia sau chi co hinh hoc (KMZ khong co cao do). Phai dat MOT
+    # rang buoc cao do o cuoi SID, neu khong VNAV khong co muc tieu nao de leo:
+    # da do duoc tau giu nguyen 35 ft suot 16 NM o 250 kt. Gia tri FL150 do
+    # NGUOI DUNG chi dinh, khong phai trich AIP -- xem file quy tac.
+    for i, (la, lo) in enumerate(sid_chain):
+        cuoi = i == len(sid_chain) - 1
+        if cuoi:
+            L.append((d["t_chay_da"], f"{d['id']} ADDWPT {la:.6f},{lo:.6f} {FL_CUOI_SID:.0f}"))
+        else:
+            L.append((d["t_chay_da"], f"{d['id']} ADDWPT {la:.6f},{lo:.6f}"))
     L.append((d["t_chay_da"], f"{d['id']} LNAV ON"))
     L.append((d["t_chay_da"], f"{d['id']} VNAV ON"))
     # Guide 4.1: thieu SPD ngay sau VNAV ON thi toc do ket o gia tri rong.
     L.append((d["t_chay_da"], f"{d['id']} SPD {spd0}"))
+    # Dat cao do muc tieu de tau leo voi toc do leo tu nhien cua BADA, thay vi
+    # trai deu doan leo suot ca chang SID dai 70 km.
+    L.append((d["t_chay_da"], f"{d['id']} ALT {FL_CUOI_SID:.0f}"))
     L.append((d["t_chay_da"] + DEP_KEEP_S, f"DEL {d['id']}"))
     return L
 

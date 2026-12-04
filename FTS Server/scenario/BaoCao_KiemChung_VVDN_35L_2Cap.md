@@ -7,7 +7,7 @@
 
 ## I. Kết quả
 
-> **19/19 mục ĐẠT, 0 mục không đạt** — kiểm chứng độc lập, có chạy mô phỏng thật.
+> **20/20 mục ĐẠT, 0 mục không đạt** — kiểm chứng độc lập, có chạy mô phỏng thật.
 
 Điều kiện nghiệp vụ then chốt đều đạt bằng số đo trong mô phỏng, không phải trên lịch:
 
@@ -18,6 +18,7 @@
 | Xung đột mặt đất | 0 | **0 cặp** |
 | Tàu "trôi" do lệnh MOVE | 0 | **không có** |
 | Lệch tim 35L khi lineup | — | **0,37 m** |
+| Tàu đi leo tới mực bay cuối SID | FL150 | **15 000 ft** (cả hai) |
 
 ---
 
@@ -138,7 +139,40 @@ bay thẳng **26 km** mới rẽ.
 **Bài học:** không dùng hình học để đoán pha. Chỉ mốc thời gian mới phân biệt được
 "đang chạy trên đường CHC" với "đang lăn trên đường lăn song song bên cạnh".
 
-### 4.7. Một con số đẹp đến từ chính cái lỗi
+### 4.7. Tàu bay bằng ở 35 ft suốt 16 NM (người dùng phát hiện)
+
+**Triệu chứng người dùng báo:** *"tàu bay bay theo SID sao không theo mực bay nào"*.
+
+**Đo ra:** tàu rời đất lên 35 ft rồi **ngừng leo hoàn toàn** — bay bằng ở 35 ft ra khỏi
+sân bay **16 NM** ở 250 kt.
+
+**Nguyên nhân:** khi đổi từ SADIN1G sang BUNTA 2G (mục 4.5), lấy được hình học đúng
+nhưng **mất toàn bộ ràng buộc cao độ**, vì dữ liệu KMZ chỉ có hình học 2D. Không waypoint
+SID nào có cao độ → VNAV không có mục tiêu nào để leo.
+
+**Nghiêm trọng hơn cả lỗi:** bộ **19 mục lúc đó vẫn ĐẠT 19/19**, vì không mục nào kiểm
+cao độ tàu đi sau khi cất cánh. Đã thêm mục **B9**.
+
+**Cách sửa:** người dùng chỉ định mực bay **FL150** cho cuối SID (2026-12-05). Đặt một
+ràng buộc cao độ ở waypoint cuối SID kèm lệnh `ALT`, để tàu leo với tốc độ leo tự nhiên
+của BADA thay vì trải đều suốt chặng 70 km. **FL150 không phải giá trị trích AIP** — xem
+mục V.
+
+### 4.8. Ngưỡng kiểm chứng đặt quá lỏng thì "đạt" mà vô nghĩa
+
+B9 lần đầu đặt ngưỡng *"leo ít nhất 1 500 ft trong 10 NM"* — một con số tự chọn cho vừa.
+Nó báo **ĐẠT** trong khi tàu thực tế bị xoá khỏi mô phỏng ở **9 480 ft**, tức chưa leo
+tới FL150 như yêu cầu. Hai nguyên nhân:
+
+- `DEP_KEEP_S` = 420 s không đủ: leo từ 35 ft lên 15 000 ft ở 1 500 ft/ph cần gần 10 phút.
+  Nâng lên **780 s**.
+- Ngưỡng B9 phải lấy **thẳng từ giá trị FL150 trong file quy tắc**, không đặt số riêng —
+  để tiêu chí không thể lệch khỏi yêu cầu.
+
+Đây là lần thứ hai một mục kiểm chứng "đạt" mà che mất sự thật (lần đầu là 4.7). Cả hai
+đều do đặt ngưỡng theo **cái đo được** thay vì theo **cái được yêu cầu**.
+
+### 4.9. Một con số đẹp đến từ chính cái lỗi
 
 Trước khi sửa 4.1, mục B4 (*"chỉ một tàu trên 35L"*) **vẫn ĐẠT** — nhưng chỉ vì tàu đến
 bị MOVE kéo tắt khỏi đường CHC sau 8 giây. Sửa lỗi xong, sự thật lộ ra là **11 giây hai
@@ -150,7 +184,7 @@ tàu cùng trên đường CHC**. Ghi lại để lần sau ai đọc không tư
 
 | Mục | Nội dung |
 |---|---|
-| **Cao độ SID BUNTA 2G** | Dữ liệu KMZ **chỉ có hình học 2D**, không có cao độ từng điểm. Kịch bản chỉ ép cao độ tại điểm rời đất (35 ft — screen height ICAO), còn lại để VNAV tự leo theo BADA. Nếu AIP có ràng buộc độ cao trên BUNTA 2G thì **phải số hoá bổ sung**. |
+| **Cao độ SID BUNTA 2G** | Dữ liệu KMZ **chỉ có hình học 2D**, không có cao độ từng điểm. Kịch bản ép **một** ràng buộc: đạt **FL150 khi hết SID** — **giá trị này do người dùng chỉ định ngày 05/12/2026, KHÔNG trích từ AIP**. Profile leo ở giữa do BADA quyết định, không bịa từng điểm. Nếu AIP có ràng buộc thật (kiểu *"cross DN456 at or above X"*) thì **phải số hoá bổ sung và thay giá trị này**; không được coi FL150 là số liệu phương thức. |
 | **ILS V 35L** | Dự án mới số hoá **một** chuỗi điểm tiếp cận chót cho 35L, dùng chung cho cả nhãn "ILS U" và "ILS V" (đã ghi trong `vvdn_procedures.py`). Nếu ILS V có hình học khác thì đoạn tiếp cận chót trong kịch bản **không đúng với ILS V**. |
 | **Toạ độ chuỗi thoát ly bản 40** | Ghi 4 chữ số thập phân (`16.0489 / 108.2000`), độ phân giải ~11 m, nên tự nó lệch tim đường lăn 23,6 m. Tiêu chí A8 đã loại vùng 120 m quanh hai điểm này. Muốn sạch hơn thì phải thay bằng giá trị đo từ `taxiway_centerlines.geojson` — đánh đổi là lệch khỏi bản tham chiếu. |
 | **Nhánh lộ trình D** | Cài đặt đầy đủ nhưng **không kích hoạt** với giãn cách 4 phút, nên chưa được kiểm chứng bằng mô phỏng. |
