@@ -31,12 +31,13 @@ for icao in sorted(d for d in os.listdir(OUT) if re.fullmatch(r"VV[A-Z]{2}", d))
     titles = " | ".join(c["title"].upper() for c in inv.get(icao, []))
     chart_names = {f"{x} {y}" for x, y in DES.findall(titles) if x not in NOISE}
     chart_names |= {f"{n} {l} {r}".replace("  ", " ") for n, l, r in IAP.findall(titles)}
-    names = {p["procedure_name"] for p in P}
+    names = {p["procedure_name"] for p in P if p["procedure_name"]}
+    khong_ten = sum(1 for p in P if not p["procedure_name"])
     not_on_chart = sorted(n for n in names if n not in chart_names)
     chart_only = sorted(n for n in chart_names if n not in names and not re.match(r"(ILS|LOC|VOR|NDB)", n))  # PTB truyen thong khong co bang
     legs = [l for p in P for l in p["legs"]]
     r = {
-        "phuong_thuc": len(P), "theo_loai": dict(collections.Counter(p["kind"] for p in P)),
+        "phuong_thuc": len(P), "phuong_thuc_khong_ten": khong_ten, "theo_loai": dict(collections.Counter(p["kind"] for p in P)),
         "doan": sum(len(p["segments"]) for p in P), "chang": len(legs),
         "chang_alt": qc["chang_alt"], "chang_between": qc["chang_alt_between"], "chang_alt_raw": qc["chang_alt_raw"],
         "chang_spd": qc["chang_spd"], "chang_spd_raw": qc["chang_spd_raw"],

@@ -85,7 +85,8 @@ def test_header_3_hang():
     assert pat.header_rows(rows) == (0, 4)
     idx = pat.col_index(rows, 0, 4)
     assert idx == {"serial": 0, "path": 1, "wp": 2, "flyover": 3, "course": 4, "magvar": 5,
-                   "dist": 6, "turn": 7, "alt": 8, "speed": 9, "nav": 10}
+                   "dist": 6, "turn": 7, "alt": 8, "speed": 9, "nav": 10,
+                   "_units": {"alt": "m", "dist": "km", "speed": "km/h"}}
 
 
 def test_header_vvts_khong_serial():
@@ -300,3 +301,73 @@ def test_dms(s, lat, lon):
 def test_dms_nam_tay_nam_ban_cau():
     m = pat.DMS_RE.search("10°00'00\"S 020°00'00\"W")
     assert pat.dms(m) == (-10.0, -20.0)
+
+
+def test_constraint_dong_gach_truoc_rang_buoc():
+    # VVCT MOXEB 1H / ENPAS 1H: o "-" cua hang chinh + hang tiep noi "-1850" (AIP in hai dong)
+    c = pat.constraint("-" + "\n" + "-1850", "m")
+    assert c == {"type": "AT_OR_BELOW", "value": 1850.0, "unit": "m", "raw": "-1850"}
+    assert pat.constraint("-" + "\n" + "-", "m") is None
+
+
+HDR_FT = [["Serial\nnumber", "Path\nDescriptor", "Waypoint\nIdentifier", "Fly-\nover", "Course\n°M(°T)",
+           "Magnetic\nVariation", "Distance\n(NM)", "Turn\nDirection", "Altitude\n(FT)", "Speed\nlimit\n(KT)",
+           "Min CG\n(%)", "Nav Spec"]]
+
+
+def test_don_vi_ft_nm_kt_tu_tieu_de():
+    # VVDL in ft / NM / kt (AD2-VVDL-9-6): "-FL110 +9000" la cua so 9000 ft .. FL110, KHONG phai 9000 m
+    rows = HDR_FT + [["010", "CF", "DL209", "–", "088(087.0)", "+1", "–", "–", "–", "–", "4.2", "RNP 1"],
+                     ["030", "TF", "KILEN", "–", "333(331.6)", "+1", "9.77", "–", "-FL110\n+9000", "-210", "4.2", "RNP 1"]]
+    h0, h1 = pat.header_rows(rows)
+    idx = pat.col_index(rows, h0, h1)
+    assert idx["_units"] == {"alt": "ft", "dist": "NM", "speed": "kt"}
+    seqs = pat.parse_leg_table(rows, idx, h1, [], "AD2-VVDL-9-6_x", h0)
+    leg = seqs[0][1][1]
+    assert leg["alt"] == {"type": "BETWEEN", "lower": 9000.0, "upper": 110.0, "lower_unit": "ft", "upper_unit": "FL",
+                          "unit": "mixed", "raw": "-FL110 +9000"}
+    assert leg["speed"] == {"type": "AT_OR_BELOW", "value": 210.0, "unit": "kt", "raw": "-210"}
+    assert leg["dist_km"] == 18.09 and leg["dist_raw"] == "9.77 NM"
+
+
+def test_tieu_de_bi_cat_van_nhan_cot():
+    # VVCR AD2-VVCR-11-6: pdfplumber cat 'Waypoint Identifier' thanh 'Waypoin / Identi' + 't Fly- / over',
+    # 'Course/Trac', 'k Magnetic', 'Distanc', 'e Turn'
+    rows = [["Serial\nnumber", "Path\nDescripto", "Waypoin\nIdenti", "t Fly-\nover", "Course/Trac\n°M",
+             "k Magnetic\nVar", "Distanc\n(km)", "e Turn\nDirecti", "Altitude\n(m)", "Speed\n(km/h)", "VPA/TCH", "Nav\nSpec"],
+            ["1", "IF", "HUNTA", "-", "-", "0°45’W", "-", "-", "FL120", "-", "-", "RNP 1"],
+            ["2", "TF", "CR026", "-", "233°(232.4°)", "0°45’W", "21.8", "-", "+2750", "-", "-", "RNP 1"]]
+    h0, h1 = pat.header_rows(rows)
+    idx = pat.col_index(rows, h0, h1)
+    assert idx["wp"] == 2 and idx["flyover"] == 3 and idx["course"] == 4 and idx["magvar"] == 5
+    assert idx["dist"] == 6 and idx["turn"] == 7 and idx["_units"] == {"alt": "m", "dist": "km", "speed": "km/h"}
+    legs = pat.parse_leg_table(rows, idx, h1, [], "x", h0)[0][1]
+    assert [lg["wp"] for lg in legs] == ["HUNTA", "CR026"] and legs[1]["dist_km"] == 21.8
+
+
+def test_speed_ias_km_h_khong_phai_kt():
+    assert pat.header_units(["altitude (m)", "distance (km)", "speed limit (ias) km/h"]) == {"alt": "m", "dist": "km", "speed": "km/h"}
+    assert pat.header_units(["altitude (fft)", "distance (nm)", "speed limit (kt)"]) == {"alt": "ft", "dist": "NM", "speed": "kt"}
+    assert pat.header_units(["altitude", "distance", "speed"]) == {"alt": "m", "dist": "km", "speed": "km/h"}
+
+
+def test_names_in_text_dau_moc_transition():
+    lines = ["1. RNP 1 RWY 02L/R: COTUN TWO ALPHA ARRIVAL (COTUN 2A)", "Serial Path", "KAMGO 1A TRANSITION",
+             "Serial", "VEPAM 1A TRANSITION", "2. RNP 1 RWY 02L/R: HUNTA TWO ALPHA ARRIVAL (HUNTA 2A)"]
+    txt = "\n".join(lines)
+    assert pat.names_in_text(txt, "STAR") == ["COTUN 2A", "KAMGO 1A TRANSITION", "VEPAM 1A TRANSITION", "HUNTA 2A"]
+    assert pat.name_from_title("KAMGO 1A TRANSITION", "STAR") is None
+
+
+def test_title_in_row_bo_manh_tieu_de_cot():
+    assert pat.title_in_row(["Speed", None, None, None]) is None
+    assert pat.title_in_row(["Nav Spec", "", ""]) is None
+    assert pat.title_in_row(["KAMSU 1H TRANSITION", "", ""]) == "KAMSU 1H TRANSITION"
+
+
+def test_names_in_text_iap_approach_before_rwy():
+    # VVPB AD2-VVPB-13-10 (dinh dang 2021): ten PTB co chu APPROACH truoc RWY
+    assert pat.names_in_text("1. RNP Z APPROACH RWY 09 FROM PB093" + chr(10) + "2. RNP Z APPROACH RWY 09 FROM HUTRO", "IAP") == ["RNP Z 09"]
+    # 'MISSED APPROACH RWY 20L' la tieu de DOAN cua PTB hien tai, khong duoc sinh ten moi
+    assert pat.names_in_text("4. ILS Y MISSED APPROACH RWY 20L", "IAP") == []
+    assert pat.names_in_text("2. ILS Z MISSED APPROACH PROCEDURE RWY 02L", "IAP") == []

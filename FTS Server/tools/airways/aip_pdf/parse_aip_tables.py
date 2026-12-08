@@ -34,8 +34,9 @@ DMS_RE = re.compile(r"(\d{1,3})°\s*(\d{1,2})['’′]\s*([\d.]+)\s*(?:''|’’
 PATH_TERMS = {"IF", "TF", "CF", "DF", "CA", "FA", "FM", "VA", "VI", "VM", "HM", "HA", "HF", "RF", "AF", "PI", "CI", "CD", "VD", "FD", "CR", "VR"}
 DESIG_RE = re.compile(r"\b([A-Z]{2,5})\s?(\d[A-Z])\b")
 NAME_PAREN_RE = re.compile(r"\(([A-Z]{2,5}\s?\d[A-Z])\)")
-NAME_DEP_RE = re.compile(r"\b([A-Z]{2,5}\s?\d[A-Z])\s+(DEPARTURE|ARRIVAL)\b")
-IAP_RE = re.compile(r"\b(ILS|LOC|VOR|NDB|RNP|RNAV|GNSS)\b(?:\s*\(GNSS\))?(?:\s*(?:DME|APCH))?\s*([A-Z])?\s*(?:RWY\s*(?:CHC\s*)?)?(\d{2}[LRC]?)\b")
+NAME_DEP_RE = re.compile(r"\b([A-Z]{2,5}\s?\d[A-Z])\s*(DEPARTURE|ARRIVAL)\b")  # VVPK in "DAN 1QARRIVAL"
+IAP_RE = re.compile(r"\b(ILS|LOC|VOR|NDB|RNP|RNAV|GNSS)\b(?:\s*\(GNSS\))?(?:\s*(?:DME|APCH))?\s*([A-Z])?(?:\s+APPROACH)?\s*(?:RWY\s*(?:CHC\s*)?)?(\d{2}[LRC]?)\b")
+# '(?:\s+APPROACH)?': VVPB 2021 'RNP Z APPROACH RWY 09 FROM PB093'; 'MISSED APPROACH RWY 20L' van KHONG khop (la doan, khong phai ten)
 TOKEN_RE = re.compile(r"([+\-@]?)\s*(FL\s*\d{2,3}|\d+(?:\.\d+)?)")
 NOISE = {"RWY", "ICAO", "AD", "VN", "FL", "DME", "ATC", "ATS", "AIP", "NM", "KM", "GP", "MSA", "VAR", "CAT", "APCH"}
 
@@ -64,7 +65,9 @@ def _num(tok: str) -> tuple[float, str]:
 
 def constraint(cell: str, unit_default: str):
     """Doc o rang buoc do cao / toc do. Tra ve None (o trong / gach), hoac dict (xem docstring module)."""
-    s = clean(cell)
+    # O hai dong ma dong dau chi la gach ("-" + xuong dong + "-1850"): hang tiep noi mang rang buoc
+    # cua chang, dong "-" la o trong cua hang chinh) -> bo dong gach roi moi doc.
+    s = clean(" ".join(ln for ln in str(cell or "").splitlines() if not is_dash(ln)))
     if is_dash(s):
         return None
     s = s.replace("−", "-")  # dau tru unicode
@@ -129,23 +132,23 @@ def col_index(rows: list[list], h0: int, h1: int) -> dict[str, int]:
             idx.setdefault("serial", i)
         elif "path" in t or t.startswith("rcmd"):
             idx.setdefault("path", i)
-        elif t.startswith("waypoint") or t.startswith("fix"):
-            idx.setdefault("wp", i)
-        elif t.replace(" ", "").startswith("fly"):
+        elif t.startswith("waypoin") or t.startswith("fix") or t.startswith("ident"):
+            idx.setdefault("wp", i)  # 'Waypoin / Identi' khi pdfplumber cat tieu de
+        elif t.replace(" ", "").startswith("fly") or t.startswith("t fly"):
             idx.setdefault("flyover", i)
         elif t.startswith("course") or (t.startswith("track") and "true" not in t) or t.startswith("mag track"):
             idx.setdefault("course", i)
         elif "true" in t and "track" in t:
             idx.setdefault("true_track", i)
-        elif t.startswith("magnetic"):
+        elif t.startswith("magnetic") or t.startswith("k magnetic"):
             idx.setdefault("magvar", i)
-        elif t.startswith("distance"):
+        elif t.startswith("distanc"):
             idx.setdefault("dist", i)
-        elif t.startswith("turn"):
+        elif t.startswith("turn") or t.startswith("e turn"):
             idx.setdefault("turn", i)
         elif t.startswith("altitude"):
             idx.setdefault("alt", i)
-        elif t.startswith("speed"):
+        elif t.startswith("speed") or t.startswith("maxspeed") or t.startswith("max speed"):
             idx.setdefault("speed", i)
         elif t.startswith("min cg") or t.startswith("vpa") or t.startswith("ver"):
             idx.setdefault("vpa_cg", i)
@@ -157,7 +160,23 @@ def col_index(rows: list[list], h0: int, h1: int) -> dict[str, int]:
             for i, c in enumerate(r):
                 if "true" in clean(c).lower():
                     idx["true_track"] = i
+    idx["_units"] = header_units(merged)
     return idx
+
+
+def header_units(merged: list[str]) -> dict[str, str]:
+    """Don vi cua cot do cao / cu ly / toc do doc tu tieu de cot (VVDL in ft / NM / kt;
+    cac san bay khac m / km / km/h). Khong co don vi trong tieu de -> mac dinh he met."""
+    u = {"alt": "m", "dist": "km", "speed": "km/h"}
+    for t in merged:
+        t = t.lower()
+        if t.startswith("altitude") and re.search(r"\bf?ft\b", t):
+            u["alt"] = "ft"
+        elif t.startswith("distanc") and re.search(r"\bnm\b", t):
+            u["dist"] = "NM"
+        elif t.startswith("speed") and re.search(r"\bkts?\b", t) and "km" not in t:
+            u["speed"] = "kt"
+    return u
 
 
 def title_in_row(r: list) -> str | None:
@@ -166,6 +185,11 @@ def title_in_row(r: list) -> str | None:
     if len(cells) != 1 or len(cells[0]) <= 3:
         return None
     t = cells[0]
+    # manh tieu de cot bi pdfplumber tach ra hang rieng ("Speed", "Nav Spec", "limit") khong phai tieu de doan
+    if re.fullmatch(r"(speed|speed limit|limit|serial|serial number|nav spec|nav|altitude|distance|path|path descriptor"
+                    r"|waypoint|waypoint identifier|course|turn|turn direction|magnetic|magnetic variation|fly-?over|vpa|vpa/tch|min cg)",
+                    t.lower()):
+        return None
     if TOKEN_RE.fullmatch(t.replace(" ", "")) or re.fullmatch(r"[+\-@]?\s*(FL\s*)?\d+(\.\d+)?", t) or not re.search(r"[A-Za-z]{2}", t):
         return None
     return t
@@ -176,6 +200,7 @@ def parse_leg_table(rows, idx, h1, report, stem, h0: int = 0):
     rows[:h0] la cac hang truoc tieu de cot (co the chua ten PTB, vd 'MEVON 2E DEPARTURE')."""
     seqs: list[tuple[str | None, list[dict]]] = []
     cur: list[dict] = []
+    units = idx.get("_units") or {"alt": "m", "dist": "km", "speed": "km/h"}
     cur_title: str | None = next((t for t in (title_in_row(r) for r in rows[:h0]) if t), None)
     prev_serial: int | None = None
 
@@ -224,6 +249,9 @@ def parse_leg_table(rows, idx, h1, report, stem, h0: int = 0):
             if not is_dash(d):
                 m = re.search(r"\d+(?:\.\d+)?", d)
                 leg["dist_km"] = float(m[0]) if m else None
+                if m and units["dist"] == "NM":
+                    leg["dist_raw"] = f"{m[0]} NM"
+                    leg["dist_km"] = round(float(m[0]) * 1.852, 2)
                 if not m:
                     report.append(f"[{stem}] cu ly khong doc duoc: {d!r}")
             cur.append(leg)
@@ -243,8 +271,8 @@ def parse_leg_table(rows, idx, h1, report, stem, h0: int = 0):
     flush()
     for _, legs in seqs:
         for leg in legs:
-            leg["alt"] = constraint(leg["alt_raw"], "m")
-            leg["speed"] = constraint(leg["speed_raw"], "km/h")
+            leg["alt"] = constraint(leg["alt_raw"], units["alt"])
+            leg["speed"] = constraint(leg["speed_raw"], units["speed"])
     return seqs
 
 
@@ -285,6 +313,19 @@ def names_in_text(text: str, kind: str) -> list[str]:
             m = re.match(r"^\s*(?:\d+\.\s*)?([A-Z]{2,5}\s?\d[A-Z])\s*$", ln)
             if m:
                 out.append(norm_name(m[1]))
+                continue
+            # dong "KAMGO 1A TRANSITION" ngoai bang (VVCR): danh dau bang ke tiep la DOAN cua PTB hien tai
+            m = re.match(r"^\s*([A-Z]{2,5}\s?\d[A-Z])\s+TRANSITION\s*$", ln)
+            if m:
+                out.append(norm_name(m[1]) + " TRANSITION")
+                continue
+            m = re.match(r"^\s*([A-Z]{2,5}\d{0,3})\s+TRANSITION\s*$", ln)  # VVTS 'ATGAS TRANSITION'
+            if m:
+                out.append(m[1] + " TRANSITION")
+                continue
+            m = re.match(r"^\s*(FROM\s+[A-Z]{2,5}\d{0,3})\s*$", ln)  # VVTS 'FROM TS812'
+            if m:
+                out.append(m[1])
         else:
             if re.match(r"^\s*\d+\.", ln) or "APPROACH" in ln.upper() or "RWY" in ln.upper():
                 m = IAP_RE.search(ln.upper())
@@ -343,6 +384,7 @@ def parse_holding(rows, report, stem):
             idx.setdefault("speed", i)
         elif h.startswith("nav"):
             idx.setdefault("nav", i)
+    units = header_units(["altitude " + h if h.startswith(("min", "max")) else h for h in hdr])
     out = []
     for r in rows[1:]:
         g = lambda k: (r[idx[k]] or "") if k in idx and idx[k] < len(r) else ""  # noqa: E731
@@ -352,7 +394,7 @@ def parse_holding(rows, report, stem):
         out.append({
             "fix": fix, "inbound": clean(g("inbound")) or None, "magvar": clean(g("magvar")) or None,
             "time_raw": clean(g("time")) or None, "turn": clean(g("turn")) or None,
-            "alt": constraint(g("alt"), "m"), "speed": constraint(g("speed"), "km/h"),
+            "alt": constraint(g("alt"), units["alt"]), "speed": constraint(g("speed"), units["speed"]),
             "alt_raw": g("alt"), "speed_raw": g("speed"), "nav": clean(g("nav")) or None,
         })
     if not out:
@@ -373,6 +415,7 @@ def main() -> int:
     report: list[str] = []
     qc = {"bang": 0, "bang_chang": 0, "bang_holding": 0, "bang_waypoint": 0, "bang_bo_qua": 0}
     last_proc: dict | None = None
+    last_idx: dict | None = None   # bo cot cua bang chang gan nhat (dung cho bang mat tieu de, ke ca sang trang)
 
     def sort_key(p: Path):
         m = re.search(r"-(\d+)-(\d+)_", p.name)  # AD2-VVBM-9-4_17058 -> (9, 4)
@@ -391,6 +434,11 @@ def main() -> int:
         rwy = RWY_RE.search(chart.upper())
         is_cont = "cont" in chart.lower()
         page_names = names_in_text(txt, kind)
+        if not page_names and kind == "IAP":
+            # ten PTB co the nam ngoai 3 dong dau (VVDB 'CHART - ICAO THR RWY 35 ... RNP Y RWY 35', VVDH 'RNP Z RWY 11')
+            mi = IAP_RE.search(chart.upper()) or IAP_RE.search(head.upper())
+            if mi:
+                page_names = [f"{mi[1]} {mi[2] or ''} {mi[3]}".replace("  ", " ").strip()]
         name_i = 0
         tables = json.loads(tj.read_text(encoding="utf-8"))
         for tb in tables:
@@ -418,20 +466,38 @@ def main() -> int:
                     wps.setdefault(wid, {"lat": lat, "lon": lon, "src": stem, "label": name})
                     wps_page.setdefault(stem, {})[wid] = {"lat": lat, "lon": lon, "label": name}
                 continue
-            if first.lower().startswith("holding") or "HOLDING FIX" in flat0:
+            hold_no_hdr = (len(rows[0]) >= 7 and bool(re.fullmatch(r"[A-Z0-9]{2,6}", first))
+                           and bool(re.fullmatch(r"\d{3}\s*\(\d{3}\.\d\)", clean(rows[0][1])))
+                           and clean(rows[0][4]).upper() in ("L", "R"))
+            if first.lower().startswith("holding") or "HOLDING FIX" in flat0 or hold_no_hdr:
                 qc["bang_holding"] += 1
+                if hold_no_hdr:   # bang holding mat hang tieu de: thu tu cot chuan cua AIP, don vi thoi gian KHONG biet
+                    report.append(f"[{stem}] bang holding khong co tieu de cot, dung thu tu cot mac dinh: {first}")
+                    rows = [["Holding Fix", "Inbound", "Magnetic Variation", "Time", "Turn", "Altitude (m)", "Speed (km/h)", "Nav Spec"]] + rows
                 for h in parse_holding(rows, report, stem):
                     h.update({"page_file": stem, "code": code, "chart": chart, "kind": kind})
                     holdings.append(h)
                 continue
             hr = header_rows(rows)
-            if hr is None:
+            if hr is None and last_idx is not None and any(data_row(r) for r in rows[:3]) \
+                    and len(rows[0]) >= max(v for k, v in last_idx.items() if k != "_units") - 1:
+                # bang khong co hang tieu de cot: pdfplumber tach 'MISSED APPROACH' thanh bang rieng, hoac bang
+                # dau trang (cont.) -> dung bo cot cua bang chang gan nhat
+                n_title = 0
+                while n_title < len(rows) and not data_row(rows[n_title]) and title_in_row(rows[n_title]):
+                    n_title += 1
+                hr = (n_title, n_title)
+                idx = last_idx
+                report.append(f"[{stem}] bang chang khong co tieu de cot, dung bo cot bang truoc: {[clean(c) for c in rows[0] if clean(c)][:3]}")
+            elif hr is None:
                 qc["bang_bo_qua"] += 1
                 if "CONNECTING" not in flat0 and "TRACK" not in flat0 and not is_cont:
                     report.append(f"[{stem}] bang bo qua (khong nhan dang): {[clean(c) for c in rows[0] if clean(c)][:4]}")
                 continue
+            else:
+                idx = col_index(rows, *hr)
+                last_idx = idx
             qc["bang_chang"] += 1
-            idx = col_index(rows, *hr)
             if "alt" not in idx:
                 report.append(f"[{stem}] bang chang KHONG co cot Altitude: {list(idx)}")
             seqs = parse_leg_table(rows, idx, hr[1], report, stem, hr[0])
@@ -440,19 +506,28 @@ def main() -> int:
             START = (None, "1", "01", "010")
             # Bang khong co ten trong bang va bat dau bang so thu tu dau -> dung 1 ten cua trang (theo thu tu xuat hien).
             # Bang bat dau giua chung (so thu tu tiep) = phan tiep cua PTB truoc (pdfplumber tach 1 bang lam 2, trang cont.).
-            in_table_names = any(name_from_title(t, kind) for t, _ in seqs)
-            consumes_name = not in_table_names and seqs and seqs[0][1][0]["serial"] in START
-            table_name = page_names[name_i] if (consumes_name and name_i < len(page_names)) else None
-            if consumes_name:
-                name_i += 1
+            START = (None, "1", "01", "010")
             for seq_i, (title, legs) in enumerate(seqs):
                 name = name_from_title(title, kind)
+                # tieu de trong bang trung voi dau moc ke tiep trong chu cua trang -> tieu thu dau moc do (giu dong bo)
+                if title and name_i < len(page_names) and norm_name(clean(title).upper()) == page_names[name_i]:
+                    name_i += 1
+                # chuoi khong co tieu de trong bang, bat dau tu so thu tu dau -> dung dau moc ke tiep trong chu cua trang:
+                # ten PTB (chuoi moi = PTB moi) hoac ten DOAN ('KAMGO 1A TRANSITION', 'FROM TS812')
+                table_seg = None
+                # chi chuoi mo dau mot PTB moi duoc lay dau moc: khong co tieu de, hoac tieu de la doan dau tien
+                # (INITIAL APPROACH / INITIAL CLIMB); INTERMEDIATE/FINAL/MISSED/TRANSITION/FROM khong bao gio lay
+                mo_dau = title is None or bool(re.match(r"^\s*INITIAL\b", clean(title).upper()))
+                if name is None and mo_dau and legs and legs[0]["serial"] in START and name_i < len(page_names):
+                    marker = page_names[name_i]
+                    name_i += 1
+                    if name_from_title(marker, kind) is None:
+                        table_seg = marker
+                    else:
+                        name = marker
                 starts_new = name is not None and (last_proc is None or name != last_proc["procedure_name"] or last_proc["kind"] != kind)
-                if name is None and seq_i == 0 and table_name is not None \
-                        and (last_proc is None or table_name != last_proc["procedure_name"] or last_proc["kind"] != kind):
-                    name, starts_new = table_name, True   # bang moi, ten moi tu chu cua trang
-                if not starts_new and last_proc is None:
-                    name, starts_new = table_name, True
+                if not starts_new and (last_proc is None or last_proc["kind"] != kind):
+                    starts_new = True   # khong duoc noi chuoi vao PTB khac loai (trang IAP sau trang STAR)
                 if starts_new and name is not None:
                     same = next((p for p in procs if p["procedure_name"] == name and p["kind"] == kind), None)
                     if same is not None:   # cung ten + loai trong 1 san bay = cung 1 phuong thuc (them doan / trang khac)
@@ -471,6 +546,8 @@ def main() -> int:
                     procs.append(proc)
                     last_proc = proc
                 seg_title = title if (title and name_from_title(title, kind) is None) else None
+                if seg_title is None and table_seg:
+                    seg_title = table_seg
                 last_proc["segments"].append({"title": seg_title, "page_file": stem, "legs": legs})
                 if stem not in last_proc["page_files"]:
                     last_proc["page_files"].append(stem)
