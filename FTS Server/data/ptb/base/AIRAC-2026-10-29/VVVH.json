@@ -1,0 +1,8938 @@
+{
+ "schema_version": "1.0",
+ "icao": "VVVH",
+ "layer": {
+  "kind": "base",
+  "id": "AIRAC-2026-10-29",
+  "source_doc": "eAIP Viet Nam AIRAC 2026-10-29",
+  "source_url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2026-10-29-AIRAC/html/index-en-GB.html",
+  "effective_from": "2026-10-29",
+  "effective_to": null
+ },
+ "generated": {
+  "tool": "chuan_hoa_ptb.py",
+  "at": "2026-10-29T00:00:00Z",
+  "inputs": [
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-10_7090.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-17_19370.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-22_7091.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-6_7093.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-12_191498.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-14_191496.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-16_191492.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-18_191490.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-20_191502.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-22_191500.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/holdings.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/procedures.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/waypoints.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/waypoints_by_page.json"
+  ],
+  "input_sha256": {
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-10_7090.tables.json": "3b344af55b243b8c1fb4ab10ed98027e0f8afc8b38c97f8b18dddb3d79f8c570",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-17_19370.tables.json": "958adede9ca361f32c679441ebb1bcd33b8431a8b8325f688e3ee738cefae195",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-22_7091.tables.json": "aa2810e5f091deb439958731fb272abc807bb8f771a4917ea0f5c3e5dcc9f06f",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-11-6_7093.tables.json": "9cba00060c3f7116f050a9087e0b172af0afd9574fa11ba93a8bf34558667910",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-12_191498.tables.json": "31d712980e3e234e1a9562339e8fccd51edd6b416b050965b1631a338ad5660b",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-14_191496.tables.json": "ee490462669938294139b1d3b335e7f24603faa496ea6c4d351e73093016aba9",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-16_191492.tables.json": "d20308cdefc4c4a4e5aa884914cbf9690a271bc8d8bd63d4b0853c9492a14f72",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-18_191490.tables.json": "0279db4a0be708c2bb33758967ed1622b6f27557b28c93c4dc60df672f5ec6cd",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-20_191502.tables.json": "43d66c0137fd6d39c23fd76dd2903971ab6471bff9f0202cf228695ff4ada600",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/AD2-VVVH-13-22_191500.tables.json": "940c0a51c4a63a1eb31ca0c66e5413c98e789ffbc485fca5bc0e33b5d0d2693c",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/holdings.json": "be81965756a81144953ceda765a7296e0c6a479de150af174fa08ba0eb54f740",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/procedures.json": "07df9639c6847b2ba5fbc440cb0164e4cc0bcc26993035679f1b4fc3d0edfb3a",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/waypoints.json": "903d4229bad4e4f0ea373b448da8c1e90fad8c1deab29211f277d2304fef4854",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVH/waypoints_by_page.json": "6c22d08ce8b319291749695cb0c50dc767779dddc655a17dddaba8b4a59f50a9"
+  }
+ },
+ "waypoints": {
+  "BIVIM": {
+   "lat": 19.509444,
+   "lon": 106.107778,
+   "src": [
+    "AD2-VVVH-9-11_17146",
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 1
+  },
+  "CAURO": {
+   "lat": 18.712778,
+   "lon": 105.387778,
+   "src": [
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 1
+  },
+  "DULAG": {
+   "lat": 18.463667,
+   "lon": 105.619722,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  },
+  "HABAN": {
+   "lat": 18.521389,
+   "lon": 105.856944,
+   "src": [
+    "AD2-VVVH-9-11_17146",
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 1
+  },
+  "IDOTA": {
+   "lat": 18.693333,
+   "lon": 105.139444,
+   "src": [
+    "AD2-VVVH-9-11_17146",
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 1
+  },
+  "KAMSU": {
+   "lat": 18.253611,
+   "lon": 106.093333,
+   "src": [
+    "AD2-VVVH-9-11_17146",
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 1
+  },
+  "LALEB": {
+   "lat": 18.798667,
+   "lon": 105.3965,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  },
+  "MIBOS": {
+   "lat": 18.974972,
+   "lon": 105.549722,
+   "src": [
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 0.1
+  },
+  "NAH": {
+   "lat": 20.387222,
+   "lon": 106.117778,
+   "src": [
+    "AD2-VVVH-9-11_17146",
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 1
+  },
+  "TEBIR": {
+   "lat": 19.409472,
+   "lon": 105.850778,
+   "src": [
+    "AD2-VVVH-9-11_17146",
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 0.1
+  },
+  "VETES": {
+   "lat": 18.998861,
+   "lon": 105.634972,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  },
+  "VH117": {
+   "lat": 18.642528,
+   "lon": 105.683722,
+   "src": [
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 0.1
+  },
+  "VH135": {
+   "lat": 18.831306,
+   "lon": 105.657917,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  },
+  "VH317": {
+   "lat": 18.631722,
+   "lon": 105.596694,
+   "src": [
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 0.1
+  },
+  "VH335": {
+   "lat": 18.820472,
+   "lon": 105.570806,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  },
+  "VH417": {
+   "lat": 18.589833,
+   "lon": 105.759111,
+   "src": [
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 0.1
+  },
+  "VH435": {
+   "lat": 18.685083,
+   "lon": 105.589389,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  },
+  "VH517": {
+   "lat": 18.807333,
+   "lon": 105.572694,
+   "src": [
+    "AD2-VVVH-9-5_191475"
+   ],
+   "precision_s": 0.1
+  },
+  "VH735": {
+   "lat": 18.612889,
+   "lon": 105.707528,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  },
+  "VH935": {
+   "lat": 18.551944,
+   "lon": 105.807111,
+   "src": [
+    "AD2-VVVH-9-11_17146"
+   ],
+   "precision_s": 0.1
+  }
+ },
+ "procedures": [
+  {
+   "id": "VVVH/SID/CAURO 2E",
+   "kind": "SID",
+   "name": "CAURO 2E",
+   "runways": [
+    "17"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-9-4_191474"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "NGHE AN/VINH DOM (VVVH) STANDARD DEPARTURE CHART – TRANSITION ALTITUDE RNP RWY 17"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CF",
+       "fix": "VH117",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH117",
+        "alt": "–",
+        "speed": "–",
+        "course": "174(172.6)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "VH317",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 200,
+        "src": {
+         "value": 370,
+         "unit": "km/h"
+        },
+        "raw": "-370"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH317",
+        "alt": "–",
+        "speed": "-370",
+        "course": "264(262.6)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "CAURO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 293,
+       "course_true": 292.2,
+       "dist_km": 23.8,
+       "dist_nm": 12.85,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CAURO",
+        "alt": "+2450",
+        "speed": "–",
+        "course": "293(292.2)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "IDOTA 1E TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "CAURO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CAURO",
+        "alt": "+2450",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "IDOTA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 266,
+       "course_true": 265.3,
+       "dist_km": 26.3,
+       "dist_nm": 14.2,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 5.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "IDOTA",
+        "alt": "+FL130",
+        "speed": "–",
+        "course": "266(265.3)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/SID/DULAG 1G",
+   "kind": "SID",
+   "name": "DULAG 1G",
+   "runways": [
+    "35"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-9-10_17145"
+    ],
+    "code": "AD2.24-8c-1",
+    "chart_date": "28 FEB 2023",
+    "chart_title": "NGHE AN/VINH DOM (VVVH) STANDARD DEPARTURE CHART- TRANSITION ALTITUDE RNP RWY 35 INSTRUMENT (SID) - ICAO 2750 HABAN 1G, DULAG 1G,"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CF",
+       "fix": "VH135",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 7.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH135",
+        "alt": "–",
+        "speed": "–",
+        "course": "354(352.6)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "VH335",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 200,
+        "src": {
+         "value": 370,
+         "unit": "km/h"
+        },
+        "raw": "-370"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 7.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH335",
+        "alt": "–",
+        "speed": "-370",
+        "course": "264(262.6)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "VH435",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": 15.1,
+       "dist_nm": 8.15,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 7.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH435",
+        "alt": "@2150",
+        "speed": "–",
+        "course": "174(172.6)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "DULAG",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": 24.7,
+       "dist_nm": 13.34,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DULAG",
+        "alt": "+2750",
+        "speed": "–",
+        "course": "174(172.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "KAMSU 1G TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "DULAG",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DULAG",
+        "alt": "+2750",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "KAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 116,
+       "course_true": 114.8,
+       "dist_km": 55.2,
+       "dist_nm": 29.81,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "KAMSU",
+        "alt": "–",
+        "speed": "–",
+        "course": "116(114.8)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/SID/HABAN 1G",
+   "kind": "SID",
+   "name": "HABAN 1G",
+   "runways": [
+    "35"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-9-10_17145"
+    ],
+    "code": "AD2.24-8c-1",
+    "chart_date": "28 FEB 2023",
+    "chart_title": "NGHE AN/VINH DOM (VVVH) STANDARD DEPARTURE CHART- TRANSITION ALTITUDE RNP RWY 35 INSTRUMENT (SID) - ICAO 2750 HABAN 1G, DULAG 1G,"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CF",
+       "fix": "VH135",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 7.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH135",
+        "alt": "–",
+        "speed": "–",
+        "course": "354(352.6)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "VH335",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 200,
+        "src": {
+         "value": 370,
+         "unit": "km/h"
+        },
+        "raw": "-370"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 7.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH335",
+        "alt": "–",
+        "speed": "-370",
+        "course": "264(262.6)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "VH435",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": 15.1,
+       "dist_nm": 8.15,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 7.0,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH435",
+        "alt": "@2150",
+        "speed": "–",
+        "course": "174(172.6)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "VH735",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 124,
+       "course_true": 122.6,
+       "dist_km": 14.8,
+       "dist_nm": 7.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH735",
+        "alt": "+2450",
+        "speed": "–",
+        "course": "124(122.6)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "VH935",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 124,
+       "course_true": 122.7,
+       "dist_km": 12.5,
+       "dist_nm": 6.75,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 7.3,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH935",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": "124(122.7)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "HABAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 124,
+       "course_true": 122.7,
+       "dist_km": 6.3,
+       "dist_nm": 3.4,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "HABAN",
+        "alt": "–",
+        "speed": "–",
+        "course": "124(122.7)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "KAMSU 1F TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "HABAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "HABAN",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "KAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 141,
+       "course_true": 139.8,
+       "dist_km": 38.8,
+       "dist_nm": 20.95,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "KAMSU",
+        "alt": "–",
+        "speed": "–",
+        "course": "141(139.8)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/SID/HABAN 2E",
+   "kind": "SID",
+   "name": "HABAN 2E",
+   "runways": [
+    "17"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-9-4_191474"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "NGHE AN/VINH DOM (VVVH) STANDARD DEPARTURE CHART – TRANSITION ALTITUDE RNP RWY 17"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CF",
+       "fix": "VH117",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH117",
+        "alt": "–",
+        "speed": "–",
+        "course": "174(172.6)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "VH417",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 127,
+       "course_true": 126.2,
+       "dist_km": 9.9,
+       "dist_nm": 5.35,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH417",
+        "alt": "+1200",
+        "speed": "–",
+        "course": "127(126.2)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "HABAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 127,
+       "course_true": 126.2,
+       "dist_km": 12.8,
+       "dist_nm": 6.91,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 5.1,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "HABAN",
+        "alt": "@1850",
+        "speed": "–",
+        "course": "127(126.2)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "KAMSU 1E TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "HABAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "HABAN",
+        "alt": "@1850",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "KAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 141,
+       "course_true": 139.8,
+       "dist_km": 38.8,
+       "dist_nm": 20.95,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 9022,
+        "upper_ft": 9022,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2750,
+          "unit": "m"
+         }
+        },
+        "raw": "@2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "KAMSU",
+        "alt": "@2750",
+        "speed": "–",
+        "course": "141(139.8)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/SID/LALEB 1G",
+   "kind": "SID",
+   "name": "LALEB 1G",
+   "runways": [
+    "35"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-9-10_17145"
+    ],
+    "code": "AD2.24-8c-1",
+    "chart_date": "28 FEB 2023",
+    "chart_title": "NGHE AN/VINH DOM (VVVH) STANDARD DEPARTURE CHART- TRANSITION ALTITUDE RNP RWY 35 INSTRUMENT (SID) - ICAO 2750 HABAN 1G, DULAG 1G,"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CF",
+       "fix": "VH135",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 200,
+        "src": {
+         "value": 370,
+         "unit": "km/h"
+        },
+        "raw": "-370"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH135",
+        "alt": "–",
+        "speed": "-370",
+        "course": "354(352.6)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "VH335",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH335",
+        "alt": "–",
+        "speed": "–",
+        "course": "264(262.6)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "LALEB",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 18.5,
+       "dist_nm": 9.99,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "LALEB",
+        "alt": "@2150",
+        "speed": "–",
+        "course": "264(262.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "IDOTA 1G TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "LALEB",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "LALEB",
+        "alt": "@2150",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "IDOTA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 248,
+       "course_true": 246.8,
+       "dist_km": 29.5,
+       "dist_nm": 15.93,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.2,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "IDOTA",
+        "alt": "+FL130",
+        "speed": "–",
+        "course": "248(246.8)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/SID/MIBOS 2E",
+   "kind": "SID",
+   "name": "MIBOS 2E",
+   "runways": [
+    "17"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-9-4_191474",
+     "AD2-VVVH-9-5_191475"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "NGHE AN/VINH DOM (VVVH) STANDARD DEPARTURE CHART – TRANSITION ALTITUDE RNP RWY 17"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CF",
+       "fix": "VH117",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH117",
+        "alt": "–",
+        "speed": "–",
+        "course": "174(172.6)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "VH317",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 200,
+        "src": {
+         "value": 370,
+         "unit": "km/h"
+        },
+        "raw": "-370"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH317",
+        "alt": "–",
+        "speed": "-370",
+        "course": "264(262.6)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "VH517",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": 19.6,
+       "dist_nm": 10.58,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 6.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH517",
+        "alt": "+2450",
+        "speed": "–",
+        "course": "354(352.6)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "MIBOS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": 18.7,
+       "dist_nm": 10.1,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "MIBOS",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": "354(352.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NAH 1E TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "MIBOS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "MIBOS",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 34,
+       "course_true": 33.3,
+       "dist_km": 57.6,
+       "dist_nm": 31.1,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "–",
+        "speed": "–",
+        "course": "034(033.3)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "NAH",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 15,
+       "course_true": 14.4,
+       "dist_km": 111.8,
+       "dist_nm": 60.37,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NAH",
+        "alt": "–",
+        "speed": "–",
+        "course": "015(014.4)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "BIVIM 1E TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "MIBOS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "MIBOS",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 34,
+       "course_true": 33.3,
+       "dist_km": 57.6,
+       "dist_nm": 31.1,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "–",
+        "speed": "–",
+        "course": "034(033.3)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "BIVIM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 69,
+       "course_true": 67.7,
+       "dist_km": 29.2,
+       "dist_nm": 15.77,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BIVIM",
+        "alt": "–",
+        "speed": "–",
+        "course": "069(067.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/SID/VETES 1G",
+   "kind": "SID",
+   "name": "VETES 1G",
+   "runways": [
+    "35"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-9-11_17146"
+    ],
+    "code": "AD2.24-8c-1a",
+    "chart_date": "28 FEB 2023",
+    "chart_title": "NGHE AN/VINH DOM (VVVH) STANDARD DEPARTURE CHART- TRANSITION ALTITUDE RNP RWY 35 INSTRUMENT (SID) - ICAO 2750 HABAN 1G, DULAG 1G,"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CF",
+       "fix": "VETES",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "BETWEEN",
+        "lower_ft": 3937,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "-2150 +1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VETES",
+        "alt": "-2150\n+1200",
+        "speed": "–",
+        "course": "354(352.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NAH 1G TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "VETES",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "BETWEEN",
+        "lower_ft": 3937,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "-2150 +1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VETES",
+        "alt": "-2150\n+1200",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 28,
+       "course_true": 26.5,
+       "dist_km": 50.8,
+       "dist_nm": 27.43,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "+2750",
+        "speed": "–",
+        "course": "028(026.5)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "NAH",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 15,
+       "course_true": 14.4,
+       "dist_km": 111.8,
+       "dist_nm": 60.37,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NAH",
+        "alt": "–",
+        "speed": "–",
+        "course": "015(014.4)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "BIVIM 1G TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "VETES",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "BETWEEN",
+        "lower_ft": 3937,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "-2150 +1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VETES",
+        "alt": "-2150\n+1200",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 28,
+       "course_true": 26.5,
+       "dist_km": 50.8,
+       "dist_nm": 27.43,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "+2750",
+        "speed": "–",
+        "course": "028(026.5)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "BIVIM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 69,
+       "course_true": 67.7,
+       "dist_km": 29.2,
+       "dist_nm": 15.77,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BIVIM",
+        "alt": "–",
+        "speed": "–",
+        "course": "069(067.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/STAR/BUXEN 1H",
+   "kind": "STAR",
+   "name": "BUXEN 1H",
+   "runways": [],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-6_7093"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. BUXEN ONE HOTEL ARRIVAL (BUXEN 1H) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+FL110",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "BIDUM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": null,
+       "dist_km": 28.0,
+       "dist_nm": 15.12,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BIDUM",
+        "alt": "@2150",
+        "speed": "-",
+        "course": "337"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VAMLU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VAMLU",
+        "alt": "@1500",
+        "speed": "-",
+        "course": "337"
+       }
+      }
+     ]
+    },
+    {
+     "name": "KAMSU 1H TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "KAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "KAMSU",
+        "alt": "-",
+        "speed": "",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": null,
+       "dist_km": 43.1,
+       "dist_nm": 23.27,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+FL110",
+        "speed": "",
+        "course": "337"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BIDUM, BUXEN, VAMLU",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/BUXEN 1J",
+   "kind": "STAR",
+   "name": "BUXEN 1J",
+   "runways": [],
+   "nav_spec": "RNAV 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-10_7090"
+    ],
+    "code": "AD2.24-9c-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. BUXEN ONE JULIETT ARRIVAL (BUXEN 1J) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+FL110",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "BIDUM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": null,
+       "dist_km": 28.0,
+       "dist_nm": 15.12,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 197,
+        "src": {
+         "value": 365,
+         "unit": "km/h"
+        },
+        "raw": "-365"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "BIDUM",
+        "alt": "@2150",
+        "speed": "-365",
+        "course": "337"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VH804",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 51,
+       "course_true": null,
+       "dist_km": 6.9,
+       "dist_nm": 3.73,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH804",
+        "alt": "-",
+        "speed": "-",
+        "course": "051"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VH803",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 20,
+       "course_true": null,
+       "dist_km": 6.9,
+       "dist_nm": 3.73,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH803",
+        "alt": "-",
+        "speed": "-",
+        "course": "020"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "VH802",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 349,
+       "course_true": null,
+       "dist_km": 6.9,
+       "dist_nm": 3.73,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH802",
+        "alt": "-",
+        "speed": "-",
+        "course": "349"
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "TF",
+       "fix": "VH801",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 319,
+       "course_true": null,
+       "dist_km": 6.9,
+       "dist_nm": 3.73,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 197,
+        "src": {
+         "value": 365,
+         "unit": "km/h"
+        },
+        "raw": "-365"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH801",
+        "alt": "@2150",
+        "speed": "-365",
+        "course": "319"
+       }
+      },
+      {
+       "seq": 7,
+       "path_terminator": "TF",
+       "fix": "VAMLU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 213,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 197,
+        "src": {
+         "value": 365,
+         "unit": "km/h"
+        },
+        "raw": "-365"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VAMLU",
+        "alt": "@1500",
+        "speed": "-365",
+        "course": "213"
+       }
+      }
+     ]
+    },
+    {
+     "name": "KAMSU 1H TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "KAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "KAMSU",
+        "alt": "-",
+        "speed": "",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": null,
+       "dist_km": 43.1,
+       "dist_nm": 23.27,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+FL110",
+        "speed": "",
+        "course": "337"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BIDUM, BUXEN, VAMLU, VH801, VH802, VH803, VH804",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/CAURO 1K",
+   "kind": "STAR",
+   "name": "CAURO 1K",
+   "runways": [],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-16_7094"
+    ],
+    "code": "AD2.24-9d-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. KAMSU ONE KILO ARRIVAL (KAMSU 1K) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "CAURO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CAURO",
+        "alt": "+2450",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH101",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 136,
+       "course_true": null,
+       "dist_km": 12.8,
+       "dist_nm": 6.91,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_BELOW",
+        "lower_ft": null,
+        "upper_ft": 6070,
+        "src": {
+         "lower": null,
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "-1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH101",
+        "alt": "-1850",
+        "speed": "-",
+        "course": "136"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "MONVA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 136,
+       "course_true": null,
+       "dist_km": 15.3,
+       "dist_nm": 8.26,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "MONVA",
+        "alt": "+1500",
+        "speed": "-",
+        "course": "136"
+       }
+      }
+     ]
+    },
+    {
+     "name": "IDOTA 1K TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "IDOTA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "IDOTA",
+        "alt": "+FL130",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "CAURO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 86,
+       "course_true": null,
+       "dist_km": 26.3,
+       "dist_nm": 14.2,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CAURO",
+        "alt": "+2450",
+        "speed": "-",
+        "course": "086"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: MONVA, VH101",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/DOMPU 1K",
+   "kind": "STAR",
+   "name": "DOMPU 1K",
+   "runways": [],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-16_7094"
+    ],
+    "code": "AD2.24-9d-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. KAMSU ONE KILO ARRIVAL (KAMSU 1K) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "DOMPU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOMPU",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "XIMSO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 14.8,
+       "dist_nm": 7.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "XIMSO",
+        "alt": "+2750",
+        "speed": "-",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VH202",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 10.4,
+       "dist_nm": 5.62,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH202",
+        "alt": "+2450",
+        "speed": "-",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VIGAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 19.3,
+       "dist_nm": 10.42,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VIGAS",
+        "alt": "@1500",
+        "speed": "-",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "XODIS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 16.7,
+       "dist_nm": 9.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "XODIS",
+        "alt": "@1500",
+        "speed": "-",
+        "course": "176"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NAH 1K TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "NAH",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NAH",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "DOMPU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 196,
+       "course_true": null,
+       "dist_km": 145.7,
+       "dist_nm": 78.67,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOMPU",
+        "alt": "-",
+        "speed": "-",
+        "course": "196"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOMPU, VH202, VIGAS, XIMSO, XODIS",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/DOMPU 1L",
+   "kind": "STAR",
+   "name": "DOMPU 1L",
+   "runways": [],
+   "nav_spec": "RNAV 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-22_7091"
+    ],
+    "code": "AD2.24-9e-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. KAMSU ONE LIMA ARRIVAL (KAMSU 1L) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "DOMPU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "DOMPU",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "XIMSO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 14.8,
+       "dist_nm": 7.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "XIMSO",
+        "alt": "+2750",
+        "speed": "-",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VH202",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 10.4,
+       "dist_nm": 5.62,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH202",
+        "alt": "+2450",
+        "speed": "-",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VIGAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 19.3,
+       "dist_nm": 10.42,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VIGAS",
+        "alt": "@1500",
+        "speed": "-410",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "VH747",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 101,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH747",
+        "alt": "-",
+        "speed": "-",
+        "course": "101"
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "TF",
+       "fix": "VH737",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 129,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH737",
+        "alt": "-",
+        "speed": "-",
+        "course": "129"
+       }
+      },
+      {
+       "seq": 7,
+       "path_terminator": "TF",
+       "fix": "VH727",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 158,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH727",
+        "alt": "-",
+        "speed": "-",
+        "course": "158"
+       }
+      },
+      {
+       "seq": 8,
+       "path_terminator": "TF",
+       "fix": "VH717",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 187,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH717",
+        "alt": "@1500",
+        "speed": "-410",
+        "course": "187"
+       }
+      },
+      {
+       "seq": 9,
+       "path_terminator": "TF",
+       "fix": "XODIS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 292,
+       "course_true": null,
+       "dist_km": 16.7,
+       "dist_nm": 9.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 211,
+        "src": {
+         "value": 390,
+         "unit": "km/h"
+        },
+        "raw": "-390"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "XODIS",
+        "alt": "@1500",
+        "speed": "-390",
+        "course": "292"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NAH 1K TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "NAH",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "NAH",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "DOMPU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 196,
+       "course_true": null,
+       "dist_km": 145.7,
+       "dist_nm": 78.67,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "DOMPU",
+        "alt": "-",
+        "speed": "-",
+        "course": "196"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOMPU, VH202, VH717, VH727, VH737, VH747, VIGAS, XIMSO, XODIS",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/GUKAL 1H",
+   "kind": "STAR",
+   "name": "GUKAL 1H",
+   "runways": [],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-6_7093"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. BUXEN ONE HOTEL ARRIVAL (BUXEN 1H) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "GUKAL",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "GUKAL",
+        "alt": "+1500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "DOXAT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 60,
+       "course_true": null,
+       "dist_km": 12.7,
+       "dist_nm": 6.86,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOXAT",
+        "alt": "+1200",
+        "speed": "-",
+        "course": "060"
+       }
+      }
+     ]
+    },
+    {
+     "name": "IDOTA 1H TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "IDOTA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "IDOTA",
+        "alt": "+FL130\n-2150",
+        "speed": "-",
+        "course": null
+       },
+       "can_xac_nhan": true,
+       "ly_do": "BETWEEN co bien duoi >= bien tren: +FL130 -2150"
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "GUKAL",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 60,
+       "course_true": null,
+       "dist_km": 34.6,
+       "dist_nm": 18.68,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "GUKAL",
+        "alt": "+1500",
+        "speed": "-",
+        "course": "060"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOXAT, GUKAL",
+    "Doan chung: bang AIP khong in so thu tu chang, seq = thu tu hang",
+    "Doan IDOTA 1H TRANSITION: bang AIP khong in so thu tu chang, seq = thu tu hang",
+    "AIP khong ghi duong CHC tren trang bang",
+    "1 chang can_xac_nhan (xem ly_do tung chang)"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/GUKAL 1K",
+   "kind": "STAR",
+   "name": "GUKAL 1K",
+   "runways": [],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-16_7094"
+    ],
+    "code": "AD2.24-9d-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. KAMSU ONE KILO ARRIVAL (KAMSU 1K) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "GUKAL",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "GUKAL",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH202",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 86,
+       "course_true": null,
+       "dist_km": 39.2,
+       "dist_nm": 21.17,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH202",
+        "alt": "+2450",
+        "speed": "-",
+        "course": "086"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VIGAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 19.3,
+       "dist_nm": 10.42,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VIGAS",
+        "alt": "@1500",
+        "speed": "-",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "XODIS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 16.7,
+       "dist_nm": 9.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "XODIS",
+        "alt": "@1500",
+        "speed": "-",
+        "course": "176"
+       }
+      }
+     ]
+    },
+    {
+     "name": "IDOTA 1L TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "IDOTA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "IDOTA",
+        "alt": "+FL130",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "GUKAL",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 60,
+       "course_true": null,
+       "dist_km": 34.6,
+       "dist_nm": 18.68,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "GUKAL",
+        "alt": "-",
+        "speed": "-",
+        "course": "060"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: GUKAL, VH202, VIGAS, XODIS",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/GUKAL 1L",
+   "kind": "STAR",
+   "name": "GUKAL 1L",
+   "runways": [],
+   "nav_spec": "RNAV 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-22_7091"
+    ],
+    "code": "AD2.24-9e-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. KAMSU ONE LIMA ARRIVAL (KAMSU 1L) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "GUKAL",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "GUKAL",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH202",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 86,
+       "course_true": null,
+       "dist_km": 39.2,
+       "dist_nm": 21.17,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 8038,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2450,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH202",
+        "alt": "+2450",
+        "speed": "-",
+        "course": "086"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VIGAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 176,
+       "course_true": null,
+       "dist_km": 19.3,
+       "dist_nm": 10.42,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VIGAS",
+        "alt": "@1500",
+        "speed": "-410",
+        "course": "176"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VH747",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 101,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH747",
+        "alt": "-",
+        "speed": "-",
+        "course": "101"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "VH737",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 129,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH737",
+        "alt": "-",
+        "speed": "-",
+        "course": "129"
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "TF",
+       "fix": "VH727",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 158,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH727",
+        "alt": "-",
+        "speed": "-",
+        "course": "158"
+       }
+      },
+      {
+       "seq": 7,
+       "path_terminator": "TF",
+       "fix": "VH717",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 187,
+       "course_true": null,
+       "dist_km": 8.3,
+       "dist_nm": 4.48,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH717",
+        "alt": "@1500",
+        "speed": "-410",
+        "course": "187"
+       }
+      },
+      {
+       "seq": 8,
+       "path_terminator": "TF",
+       "fix": "XODIS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 292,
+       "course_true": null,
+       "dist_km": 16.7,
+       "dist_nm": 9.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 211,
+        "src": {
+         "value": 390,
+         "unit": "km/h"
+        },
+        "raw": "-390"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "XODIS",
+        "alt": "@1500",
+        "speed": "-390",
+        "course": "292"
+       }
+      }
+     ]
+    },
+    {
+     "name": "IDOTA 1L TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "IDOTA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "IDOTA",
+        "alt": "+FL130",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "GUKAL",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 60,
+       "course_true": null,
+       "dist_km": 34.6,
+       "dist_nm": 18.68,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "GUKAL",
+        "alt": "-",
+        "speed": "-",
+        "course": "060"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: GUKAL, VH202, VH717, VH727, VH737, VH747, VIGAS, XODIS",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/KAMSU 1K",
+   "kind": "STAR",
+   "name": "KAMSU 1K",
+   "runways": [],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-16_7094"
+    ],
+    "code": "AD2.24-9d-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. KAMSU ONE KILO ARRIVAL (KAMSU 1K) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "KAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "KAMSU",
+        "alt": "+2750",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH653",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 321,
+       "course_true": null,
+       "dist_km": 18.9,
+       "dist_nm": 10.21,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_BELOW",
+        "lower_ft": null,
+        "upper_ft": 9022,
+        "src": {
+         "lower": null,
+         "upper": {
+          "value": 2750,
+          "unit": "m"
+         }
+        },
+        "raw": "-2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH653",
+        "alt": "-2750",
+        "speed": "-",
+        "course": "321"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "DAKOD",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 321,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DAKOD",
+        "alt": "@2150",
+        "speed": "-",
+        "course": "321"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "NUBTO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 292,
+       "course_true": null,
+       "dist_km": 8.5,
+       "dist_nm": 4.59,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NUBTO",
+        "alt": "+1500",
+        "speed": "-",
+        "course": "292"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DAKOD, NUBTO, VH653",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/KAMSU 1L",
+   "kind": "STAR",
+   "name": "KAMSU 1L",
+   "runways": [],
+   "nav_spec": "RNAV 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-22_7091"
+    ],
+    "code": "AD2.24-9e-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. KAMSU ONE LIMA ARRIVAL (KAMSU 1L) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "KAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "KAMSU",
+        "alt": "+2750",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH653",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 321,
+       "course_true": null,
+       "dist_km": 18.9,
+       "dist_nm": 10.21,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_BELOW",
+        "lower_ft": null,
+        "upper_ft": 9022,
+        "src": {
+         "lower": null,
+         "upper": {
+          "value": 2750,
+          "unit": "m"
+         }
+        },
+        "raw": "-2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH653",
+        "alt": "-2750",
+        "speed": "-",
+        "course": "321 ("
+       },
+       "can_xac_nhan": true,
+       "ly_do": "Huong in bi cat/khong doc het: 321 ("
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "DAKOD",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 321,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 197,
+        "src": {
+         "value": 365,
+         "unit": "km/h"
+        },
+        "raw": "-365"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "DAKOD",
+        "alt": "@2150",
+        "speed": "-365",
+        "course": "321 ("
+       },
+       "can_xac_nhan": true,
+       "ly_do": "Huong in bi cat/khong doc het: 321 ("
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VH646",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 36,
+       "course_true": null,
+       "dist_km": 6.4,
+       "dist_nm": 3.46,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH646",
+        "alt": "-",
+        "speed": "-",
+        "course": "036 ("
+       },
+       "can_xac_nhan": true,
+       "ly_do": "Huong in bi cat/khong doc het: 036 ("
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "VH636",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 7,
+       "course_true": null,
+       "dist_km": 6.5,
+       "dist_nm": 3.51,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH636",
+        "alt": "-",
+        "speed": "-",
+        "course": "007 ("
+       },
+       "can_xac_nhan": true,
+       "ly_do": "Huong in bi cat/khong doc het: 007 ("
+      },
+      {
+       "seq": 6,
+       "path_terminator": "TF",
+       "fix": "VH626",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 338,
+       "course_true": null,
+       "dist_km": 6.5,
+       "dist_nm": 3.51,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH626",
+        "alt": "-",
+        "speed": "-",
+        "course": "338 ("
+       },
+       "can_xac_nhan": true,
+       "ly_do": "Huong in bi cat/khong doc het: 338 ("
+      },
+      {
+       "seq": 7,
+       "path_terminator": "TF",
+       "fix": "VH616",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 310,
+       "course_true": null,
+       "dist_km": 6.5,
+       "dist_nm": 3.51,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 7054,
+        "upper_ft": 7054,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2150,
+          "unit": "m"
+         }
+        },
+        "raw": "@2150"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 197,
+        "src": {
+         "value": 365,
+         "unit": "km/h"
+        },
+        "raw": "-365"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH616",
+        "alt": "@2150",
+        "speed": "-365",
+        "course": "310 ("
+       },
+       "can_xac_nhan": true,
+       "ly_do": "Huong in bi cat/khong doc het: 310 ("
+      },
+      {
+       "seq": 8,
+       "path_terminator": "TF",
+       "fix": "XODIS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 205,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 197,
+        "src": {
+         "value": 365,
+         "unit": "km/h"
+        },
+        "raw": "-365"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "XODIS",
+        "alt": "@1500",
+        "speed": "-365",
+        "course": "205 ("
+       },
+       "can_xac_nhan": true,
+       "ly_do": "Huong in bi cat/khong doc het: 205 ("
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DAKOD, VH616, VH626, VH636, VH646, VH653, XODIS",
+    "AIP khong ghi duong CHC tren trang bang",
+    "7 chang can_xac_nhan (xem ly_do tung chang)"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/TEBIR 1H",
+   "kind": "STAR",
+   "name": "TEBIR 1H",
+   "runways": [],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-6_7093"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. BUXEN ONE HOTEL ARRIVAL (BUXEN 1H) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 9022,
+        "upper_ft": 9022,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2750,
+          "unit": "m"
+         }
+        },
+        "raw": "@2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "@2750",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "DOMPU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 195,
+       "course_true": null,
+       "dist_km": 33.9,
+       "dist_nm": 18.3,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOMPU",
+        "alt": "@1500",
+        "speed": "-",
+        "course": "195"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "BAXIK",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 214,
+       "course_true": null,
+       "dist_km": 14.9,
+       "dist_nm": 8.05,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BAXIK",
+        "alt": "+900",
+        "speed": "-",
+        "course": "214"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NAH 1H TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "NAH",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NAH",
+        "alt": "-",
+        "speed": "",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 196,
+       "course_true": null,
+       "dist_km": 111.8,
+       "dist_nm": 60.37,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 9022,
+        "upper_ft": 9022,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2750,
+          "unit": "m"
+         }
+        },
+        "raw": "@2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "@2750",
+        "speed": "",
+        "course": "196"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BAXIK, DOMPU",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/STAR/TEBIR 1J",
+   "kind": "STAR",
+   "name": "TEBIR 1J",
+   "runways": [],
+   "nav_spec": "RNAV 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-10_7090"
+    ],
+    "code": "AD2.24-9c-1",
+    "chart_date": "30 JUN 2022",
+    "chart_title": "Procedure coding 1. BUXEN ONE JULIETT ARRIVAL (BUXEN 1J) Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 9022,
+        "upper_ft": 9022,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2750,
+          "unit": "m"
+         }
+        },
+        "raw": "@2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "@2750",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "DOMPU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 195,
+       "course_true": null,
+       "dist_km": 33.9,
+       "dist_nm": 18.3,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "DOMPU",
+        "alt": "@1500",
+        "speed": "-410",
+        "course": "195"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VH914",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 108,
+       "course_true": null,
+       "dist_km": 9.9,
+       "dist_nm": 5.35,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH914",
+        "alt": "-",
+        "speed": "-",
+        "course": "108"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VH913",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 139,
+       "course_true": null,
+       "dist_km": 9.9,
+       "dist_nm": 5.35,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH913",
+        "alt": "-",
+        "speed": "-",
+        "course": "139"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "VH912",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 170,
+       "course_true": null,
+       "dist_km": 9.9,
+       "dist_nm": 5.35,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH912",
+        "alt": "-",
+        "speed": "-",
+        "course": "170"
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "TF",
+       "fix": "VH911",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 200,
+       "course_true": null,
+       "dist_km": 9.9,
+       "dist_nm": 5.35,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VH911",
+        "alt": "@1500",
+        "speed": "-410",
+        "course": "200"
+       }
+      },
+      {
+       "seq": 7,
+       "path_terminator": "TF",
+       "fix": "VAMLU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 306,
+       "course_true": null,
+       "dist_km": 18.5,
+       "dist_nm": 9.99,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 211,
+        "src": {
+         "value": 390,
+         "unit": "km/h"
+        },
+        "raw": "-390"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "VAMLU",
+        "alt": "@1500",
+        "speed": "-390",
+        "course": "306"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NAH 1H TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "NAH",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "NAH",
+        "alt": "-",
+        "speed": "",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "TEBIR",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 196,
+       "course_true": null,
+       "dist_km": 111.8,
+       "dist_nm": 60.37,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 9022,
+        "upper_ft": 9022,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 2750,
+          "unit": "m"
+         }
+        },
+        "raw": "@2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNAV 1",
+       "raw": {
+        "fix": "TEBIR",
+        "alt": "@2750",
+        "speed": "",
+        "course": "196"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOMPU, VAMLU, VH911, VH912, VH913, VH914",
+    "AIP khong ghi duong CHC tren trang bang"
+   ]
+  },
+  {
+   "id": "VVVH/IAP/ILS W 17",
+   "kind": "IAP",
+   "name": "ILS W 17",
+   "runways": [
+    "17"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-18_191490"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. ILS W RWY 17 INITIAL APPROACH SEGMENT"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VAMLU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.7,
+       "dist_km": 40.9,
+       "dist_nm": 22.08,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VAMLU",
+        "alt": "-",
+        "speed": "-",
+        "course": "337 (335.7)"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "264 (262.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 656,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+200",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "DF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "@900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "HM",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.7,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+900",
+        "speed": "-",
+        "course": "337 (335.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BUXEN, VAMLU, VH171"
+   ]
+  },
+  {
+   "id": "VVVH/IAP/ILS X 17",
+   "kind": "IAP",
+   "name": "ILS X 17",
+   "runways": [
+    "17"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-16_191492"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. ILS X RWY 17 INITIAL APPROACH SEGMENT FROM VAMLU"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "VAMLU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VAMLU",
+        "alt": "@1500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "264 (262.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "DOXAT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOXAT",
+        "alt": "+1200",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 84,
+       "course_true": 82.5,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "084 (082.5)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BAXIK",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BAXIK",
+        "alt": "+900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 214,
+       "course_true": 213.3,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "214 (213.3)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 656,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+200",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "DF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "@900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "HM",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.7,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+900",
+        "speed": "-",
+        "course": "337 (335.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BAXIK, BUXEN, DOXAT, VAMLU, VH171"
+   ]
+  },
+  {
+   "id": "VVVH/IAP/RNP Y 17",
+   "kind": "IAP",
+   "name": "RNP Y 17",
+   "runways": [
+    "17"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-14_191496"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. RNP Y RWY 17 Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VAMLU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.7,
+       "dist_km": 40.9,
+       "dist_nm": 22.08,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VAMLU",
+        "alt": "-",
+        "speed": "-",
+        "course": "337 (335.7)"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "264 (262.6)"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VH170",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 1969,
+        "upper_ft": 1969,
+        "src": {
+         "lower": {
+          "value": 600,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 600,
+          "unit": "m"
+         }
+        },
+        "raw": "@600"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH170",
+        "alt": "@600",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "RW17",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": 11.1,
+       "dist_nm": 5.99,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 69,
+        "upper_ft": 69,
+        "src": {
+         "lower": {
+          "value": 21,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 21,
+          "unit": "m"
+         }
+        },
+        "raw": "@21"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RWY17 (MAPT)",
+        "alt": "@21",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 656,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+200",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 7,
+       "path_terminator": "DF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "@900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 8,
+       "path_terminator": "HM",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.7,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+900",
+        "speed": "-",
+        "course": "337 (335.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BUXEN, VAMLU, VH170, VH171"
+   ]
+  },
+  {
+   "id": "VVVH/IAP/RNP Y 35",
+   "kind": "IAP",
+   "name": "RNP Y 35",
+   "runways": [
+    "35"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-22_191500"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. RNP Y RWY 35 Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+1200",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "XODIS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 247,
+       "course_true": 245.9,
+       "dist_km": 12.4,
+       "dist_nm": 6.7,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "XODIS",
+        "alt": "",
+        "speed": "–",
+        "course": "247 (245.9)"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VH351",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH351",
+        "alt": "@900",
+        "speed": "–",
+        "course": "264 (262.6)"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "VH350",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 1969,
+        "upper_ft": 1969,
+        "src": {
+         "lower": {
+          "value": 600,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 600,
+          "unit": "m"
+         }
+        },
+        "raw": "@600"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH350",
+        "alt": "@600",
+        "speed": "–",
+        "course": "354 (352.6)"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "TF",
+       "fix": "RW35D",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 354,
+       "course_true": 352.7,
+       "dist_km": 11.0,
+       "dist_nm": 5.94,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 69,
+        "upper_ft": 69,
+        "src": {
+         "lower": {
+          "value": 21,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 21,
+          "unit": "m"
+         }
+        },
+        "raw": "@21"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RW35D (MAPT)",
+        "alt": "@21",
+        "speed": "–",
+        "course": "354 (352.7)"
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 984,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 300,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+300"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+300",
+        "speed": "–",
+        "course": "354 (352.6)"
+       }
+      },
+      {
+       "seq": 7,
+       "path_terminator": "DF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 3937,
+        "upper_ft": 3937,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1200,
+          "unit": "m"
+         }
+        },
+        "raw": "@1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "@1200",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 8,
+       "path_terminator": "HM",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 247,
+       "course_true": 245.9,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "L",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+1200",
+        "speed": "–",
+        "course": "247 (245.9)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BUXEN, VH350, VH351, XODIS"
+   ]
+  },
+  {
+   "id": "VVVH/IAP/RNP Z 17",
+   "kind": "IAP",
+   "name": "RNP Z 17",
+   "runways": [
+    "17"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-12_191498"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. RNP Z RWY 17 INITIAL APPROACH SEGMENT FROM VAMLU"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "VAMLU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 4921,
+        "upper_ft": 4921,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1500,
+          "unit": "m"
+         }
+        },
+        "raw": "@1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VAMLU",
+        "alt": "@1500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "264 (262.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "DOXAT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "DOXAT",
+        "alt": "+1200",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 84,
+       "course_true": 82.5,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "084 (082.5)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BAXIK",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BAXIK",
+        "alt": "+900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 214,
+       "course_true": 213.3,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": "214 (213.3)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "VH171",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH171",
+        "alt": "@900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH170",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 1969,
+        "upper_ft": 1969,
+        "src": {
+         "lower": {
+          "value": 600,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 600,
+          "unit": "m"
+         }
+        },
+        "raw": "@600"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH170",
+        "alt": "@600",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "RW17",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": 11.1,
+       "dist_nm": 5.99,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 69,
+        "upper_ft": 69,
+        "src": {
+         "lower": {
+          "value": 21,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 21,
+          "unit": "m"
+         }
+        },
+        "raw": "@21"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RWY17 (MAPT)",
+        "alt": "@21",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": 172.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 656,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+200",
+        "speed": "-",
+        "course": "174 (172.6)"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "DF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "@900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "HM",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.7,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+900",
+        "speed": "-",
+        "course": "337 (335.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BAXIK, BUXEN, DOXAT, VAMLU, VH170, VH171"
+   ]
+  },
+  {
+   "id": "VVVH/IAP/RNP Z 35",
+   "kind": "IAP",
+   "name": "RNP Z 35",
+   "runways": [
+    "35"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-20_191502"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. RNP Z RWY 35 INITIAL APPROACH SEGMENT FROM XODIS"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "XODIS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "XODIS",
+        "alt": "+1500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH351",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 264,
+       "course_true": 262.6,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH351",
+        "alt": "@900",
+        "speed": "-",
+        "course": "264 (262.6)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "NUBTO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "NUBTO",
+        "alt": "+1500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH351",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 292,
+       "course_true": 290.9,
+       "dist_km": 14.4,
+       "dist_nm": 7.78,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH351",
+        "alt": "@900",
+        "speed": "-",
+        "course": "292 (290.9)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "MONVA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "MONVA",
+        "alt": "+1500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH351",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 84,
+       "course_true": 82.5,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH351",
+        "alt": "@900",
+        "speed": "-",
+        "course": "084 (082.5)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "VH351",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "@900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH351",
+        "alt": "@900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VH350",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 1969,
+        "upper_ft": 1969,
+        "src": {
+         "lower": {
+          "value": 600,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 600,
+          "unit": "m"
+         }
+        },
+        "raw": "@600"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "VH350",
+        "alt": "@600",
+        "speed": "-",
+        "course": "354 (352.6)"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "RW35D",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 354,
+       "course_true": 352.7,
+       "dist_km": 11.0,
+       "dist_nm": 5.94,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 69,
+        "upper_ft": 69,
+        "src": {
+         "lower": {
+          "value": 21,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 21,
+          "unit": "m"
+         }
+        },
+        "raw": "@21"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RW35D (MAPT)",
+        "alt": "@21",
+        "speed": "-",
+        "course": "354 (352.7)"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 354,
+       "course_true": 352.6,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 984,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 300,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+300"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+300",
+        "speed": "-",
+        "course": "354 (352.6)"
+       }
+      },
+      {
+       "seq": 5,
+       "path_terminator": "DF",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 3937,
+        "upper_ft": 3937,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1200,
+          "unit": "m"
+         }
+        },
+        "raw": "@1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "@1200",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 6,
+       "path_terminator": "HM",
+       "fix": "BUXEN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 247,
+       "course_true": 245.9,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "L",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "BUXEN",
+        "alt": "+1200",
+        "speed": "-",
+        "course": "247 (245.9)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BUXEN, MONVA, NUBTO, VH350, VH351, XODIS"
+   ]
+  }
+ ],
+ "holdings": [
+  {
+   "id": "VVVH/HOLDING/BUXEN",
+   "fix": "BUXEN",
+   "inbound_mag": 337,
+   "inbound_true": 335.8,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 11000,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 110,
+      "unit": "FL"
+     },
+     "upper": null
+    },
+    "raw": "+FL110"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVH/STAR/BUXEN 1H",
+    "VVVH/STAR/GUKAL 1H",
+    "VVVH/STAR/TEBIR 1H"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-6_7093"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. BUXEN ONE HOTEL ARRIVAL (BUXEN 1H) Speed"
+   },
+   "raw": {
+    "inbound": "337 (335.8)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+FL110",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/BUXEN#2",
+   "fix": "BUXEN",
+   "inbound_mag": 337,
+   "inbound_true": 335.8,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 11000,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 110,
+      "unit": "FL"
+     },
+     "upper": null
+    },
+    "raw": "+FL110"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNAV 1",
+   "procedures": [
+    "VVVH/STAR/BUXEN 1J",
+    "VVVH/STAR/TEBIR 1J"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-10_7090"
+    ],
+    "code": "AD2.24-9c-1",
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. BUXEN ONE JULIETT ARRIVAL (BUXEN 1J) Speed"
+   },
+   "raw": {
+    "inbound": "337 (335.8)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+FL110",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/BUXEN#3",
+   "fix": "BUXEN",
+   "inbound_mag": 337,
+   "inbound_true": 335.7,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 2953,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 900,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+900"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVVH/IAP/RNP Z 17"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-12_191498"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. RNP Z RWY 17 INITIAL APPROACH SEGMENT FROM VAMLU"
+   },
+   "raw": {
+    "inbound": "337 (335.7)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+900",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/BUXEN#4",
+   "fix": "BUXEN",
+   "inbound_mag": 337,
+   "inbound_true": 335.7,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 2953,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 900,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+900"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVVH/IAP/RNP Y 17"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-14_191496"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. RNP Y RWY 17 Speed"
+   },
+   "raw": {
+    "inbound": "337 (335.7)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+900",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/BUXEN#5",
+   "fix": "BUXEN",
+   "inbound_mag": 337,
+   "inbound_true": 335.7,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 2953,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 900,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+900"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": null,
+   "procedures": [
+    "VVVH/IAP/ILS X 17"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-16_191492"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. ILS X RWY 17 INITIAL APPROACH SEGMENT FROM VAMLU"
+   },
+   "raw": {
+    "inbound": "337 (335.7)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+900",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/BUXEN#6",
+   "fix": "BUXEN",
+   "inbound_mag": 337,
+   "inbound_true": 335.7,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 2953,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 900,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+900"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVH/IAP/ILS W 17"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-18_191490"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PROCEDURE CODING 1. ILS W RWY 17 INITIAL APPROACH SEGMENT"
+   },
+   "raw": {
+    "inbound": "337 (335.7)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+900",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/BUXEN#7",
+   "fix": "BUXEN",
+   "inbound_mag": 247,
+   "inbound_true": 245.9,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 3937,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1200,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1200"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVVH/IAP/RNP Y 35",
+    "VVVH/IAP/RNP Z 35"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-13-20_191502",
+     "AD2-VVVH-13-22_191500"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. RNP Z RWY 35 INITIAL APPROACH SEGMENT FROM XODIS"
+   },
+   "raw": {
+    "inbound": "247 (245.9)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+1200",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/CAURO",
+   "fix": "CAURO",
+   "inbound_mag": 136,
+   "inbound_true": 135.3,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 8038,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2450,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2450"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-17_19370"
+    ],
+    "code": "AD2.24-9d-1a",
+    "chart_date": null,
+    "chart_title": "Procedure coding (cont.) 5. HOLDING PROCEDURES Inbound Course Magnetic Turn Altitude Speed limit"
+   },
+   "raw": {
+    "inbound": "136 (135.3)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2450",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/KAMSU",
+   "fix": "KAMSU",
+   "inbound_mag": 321,
+   "inbound_true": 319.9,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 9022,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2750,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2750"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-17_19370"
+    ],
+    "code": "AD2.24-9d-1a",
+    "chart_date": null,
+    "chart_title": "Procedure coding (cont.) 5. HOLDING PROCEDURES Inbound Course Magnetic Turn Altitude Speed limit"
+   },
+   "raw": {
+    "inbound": "321 (319.9)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2750",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/KAMSU#2",
+   "fix": "KAMSU",
+   "inbound_mag": 321,
+   "inbound_true": 319.9,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 9022,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2750,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2750"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": null,
+   "procedures": [
+    "VVVH/STAR/DOMPU 1L",
+    "VVVH/STAR/GUKAL 1L",
+    "VVVH/STAR/KAMSU 1L"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-22_7091"
+    ],
+    "code": "AD2.24-9e-1",
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. KAMSU ONE LIMA ARRIVAL (KAMSU 1L) Speed"
+   },
+   "raw": {
+    "inbound": "321(319.9)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2750",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/TEBIR",
+   "fix": "TEBIR",
+   "inbound_mag": 195,
+   "inbound_true": 194.4,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 9022,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2750,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2750"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVH/STAR/BUXEN 1H",
+    "VVVH/STAR/GUKAL 1H",
+    "VVVH/STAR/TEBIR 1H"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-6_7093"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. BUXEN ONE HOTEL ARRIVAL (BUXEN 1H) Speed"
+   },
+   "raw": {
+    "inbound": "195 (194.4)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2750",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/TEBIR#2",
+   "fix": "TEBIR",
+   "inbound_mag": 195,
+   "inbound_true": 194.4,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 9022,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2750,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2750"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNAV 1",
+   "procedures": [
+    "VVVH/STAR/BUXEN 1J",
+    "VVVH/STAR/TEBIR 1J"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-10_7090"
+    ],
+    "code": "AD2.24-9c-1",
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. BUXEN ONE JULIETT ARRIVAL (BUXEN 1J) Speed"
+   },
+   "raw": {
+    "inbound": "195 (194.4)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2750",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/XIMSO",
+   "fix": "XIMSO",
+   "inbound_mag": 176,
+   "inbound_true": 175.2,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 9022,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2750,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2750"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-17_19370"
+    ],
+    "code": "AD2.24-9d-1a",
+    "chart_date": null,
+    "chart_title": "Procedure coding (cont.) 5. HOLDING PROCEDURES Inbound Course Magnetic Turn Altitude Speed limit"
+   },
+   "raw": {
+    "inbound": "176 (175.2)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2750",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVVH/HOLDING/XIMSO#2",
+   "fix": "XIMSO",
+   "inbound_mag": 176,
+   "inbound_true": 175.2,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 9022,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2750,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2750"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": null,
+   "procedures": [
+    "VVVH/STAR/DOMPU 1L",
+    "VVVH/STAR/GUKAL 1L",
+    "VVVH/STAR/KAMSU 1L"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVH-11-22_7091"
+    ],
+    "code": "AD2.24-9e-1",
+    "chart_date": null,
+    "chart_title": "Procedure coding 1. KAMSU ONE LIMA ARRIVAL (KAMSU 1L) Speed"
+   },
+   "raw": {
+    "inbound": "176 (175.2)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2750",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  }
+ ]
+}

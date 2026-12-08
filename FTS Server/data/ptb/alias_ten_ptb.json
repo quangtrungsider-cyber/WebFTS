@@ -1,0 +1,212 @@
+{
+ "_mo_ta": "Bang alias ten PTB giua AIP va du lieu hinh hoc hien thi (procedures_index.json), do doi_soat_ptb.py sinh ra (Phase 3). Khoa ngoai = ICAO; khoa trong = id PTB canonical; gia tri = ten trong procedures_index (chuoi) hoac danh sach chuoi khi co nhieu hinh hoc cho cung mot PTB (quy tac R7). Chi chua muc do quy tac sinh ra; ten da khop dung khong co o day.",
+ "quy_tac": [
+  "R1 (khop): doi chu hoa, gop khoang trang - khong tinh la alias",
+  "R2: xoa ky tu zero-width (U+200B) va khoang trang rong (ten hien thi co ky tu an)",
+  "R3: doi '_' thanh khoang trang (VD 'RNP_Z_RWY_15' -> 'RNP Z RWY 15')",
+  "R4: bo tien to 'SID '/'STAR '/'IAP ' o dau ten hien thi (tien to nhom thu muc)",
+  "R5: bo them so duong CHC dung ngay sau tien to (VD 'SID 03 CATBA 1C' -> 'CATBA 1C') - chi khi phan con lai trung dung ten AIP",
+  "R6: bo tu 'RWY' (va 'RW' dinh lien so): 'RNP Z RWY10L' -> 'RNP Z 10L'",
+  "R7: bo hau to ' (n)' (nhieu hinh hoc cua cung mot PTB: 'BIPHU 1A (1)') -> alias dang danh sach",
+  "R8: bo hau to hang tau ' CAT AB|CD|C|ABC' hoac ' AB|CD' (ten AIP khong co hang tau; day la trang tri cua ban ve theo nhom may bay)",
+  "R9: tach chu-so dinh lien 'ANKIN1A' -> 'ANKIN 1A'",
+  "R10: dang '<RWY> <LOAI>' ('11L ILS') doi thanh '<LOAI> <RWY>' roi chi nhan khi khop duy nhat mot ten AIP chua duoc khop (cho phep chu bien the X/Y/Z/W giua loai va RWY)",
+  "Khong alias: khac AIRAC ('AC 7A' != 'AC 1P'), hau to '_N', '(LNAV)', 'x', ten khac chu bien the",
+  "Quy tac ap dung tich luy theo thu tu R2..R9; sau moi buoc thu khop dung ten AIP cung loai",
+  "Ten AIP da khop (R1) thi khong nhan alias (tranh hai hinh hoc cho mot PTB tru R7)"
+ ],
+ "alias": {
+  "VVCI": {
+   "VVCI/IAP/ILS W 07": "IAP ILS W 07",
+   "VVCI/IAP/ILS X 07": "IAP ILS X 07",
+   "VVCI/IAP/RNP Y 07": "IAP RNP Y 07",
+   "VVCI/IAP/RNP Y 25": "IAP RNP Y 25",
+   "VVCI/IAP/RNP Z 07": "IAP RNP Z 07",
+   "VVCI/IAP/RNP Z 25": "IAP RNP Z 25",
+   "VVCI/SID/ADMAM 1A": "SID ADMAM 1A",
+   "VVCI/SID/DOKLA 1A": "SID DOKLA 1A",
+   "VVCI/SID/GASSO 1A": "SID GASSO 1A",
+   "VVCI/SID/LOCHA 1C": "SID LOCHA 1C",
+   "VVCI/SID/PHUTA 1C": "SID PHUTA 1C",
+   "VVCI/SID/TUCHA 1D": "SID TUCHA 1D",
+   "VVCI/SID/VANUC 1C": "SID VANUC 1C",
+   "VVCI/SID/VIBAO 1C": "SID VIBAO 1C",
+   "VVCI/SID/VIBAO 1D": "SID VIBAO 1D",
+   "VVCI/SID/VIBAO 1E": "SID VIBAO 1E",
+   "VVCI/STAR/BATOT 1A": "STAR BATOT 1A",
+   "VVCI/STAR/BATOT 1B": "STAR BATOT 1B",
+   "VVCI/STAR/BATOT 1C": "STAR BATOT 1C",
+   "VVCI/STAR/BATOT 1D": "STAR BATOT 1D",
+   "VVCI/STAR/NAH 1J": "STAR NAH 1J",
+   "VVCI/STAR/NAH 1L": "STAR NAH 1L",
+   "VVCI/STAR/PHUTA 1D": "STAR PHUTA 1D",
+   "VVCI/STAR/PHUTA 1E": "STAR PHUTA 1E",
+   "VVCI/STAR/PHUTA 1F": "STAR PHUTA 1F",
+   "VVCI/STAR/PHUTA 1G": "STAR PHUTA 1G",
+   "VVCI/STAR/VANUC 1D": "STAR VANUC 1D",
+   "VVCI/STAR/VANUC 1E": "STAR VANUC 1E",
+   "VVCI/STAR/VIBAO 1F": "STAR VIBAO 1F",
+   "VVCI/STAR/VIBAO 1H": "STAR VIBAO 1H"
+  },
+  "VVCM": {
+   "VVCM/IAP/RNP Z 09": "RNP Z RWY09",
+   "VVCM/IAP/RNP Z 27": "RNP Z RWY27"
+  },
+  "VVCR": {
+   "VVCR/STAR/ANKIN 1A": "ANKIN1A",
+   "VVCR/STAR/BANKE 1A": "BANKE1A"
+  },
+  "VVCS": {
+   "VVCS/IAP/RNP Y 11": "RNP Y RW11",
+   "VVCS/IAP/RNP Y 29": "RNP Y RW29",
+   "VVCS/IAP/RNP Z 11": "RNP Z RW11",
+   "VVCS/IAP/RNP Z 29": "RNP Z RW29"
+  },
+  "VVCT": {
+   "VVCT/SID/BIBAN 1E": "SID BIBAN 1E",
+   "VVCT/SID/BIBAN 1F": "SID BIBAN 1F",
+   "VVCT/SID/DADEM 1E": "SID DADEM 1E",
+   "VVCT/SID/DADEM 1F": "SID DADEM 1F",
+   "VVCT/SID/ENPAS 1A": "SID ENPAS 1A",
+   "VVCT/SID/ENPAS 1C": "SID ENPAS 1C",
+   "VVCT/SID/ENPAS 1K": "SID ENPAS 1K",
+   "VVCT/SID/ENPAS 1L": "SID ENPAS 1L",
+   "VVCT/SID/MOXEB 1E": "SID MOXEB 1E",
+   "VVCT/SID/MOXEB 1F": "SID MOXEB 1F",
+   "VVCT/SID/MOXEB 1K": "SID MOXEB 1K",
+   "VVCT/SID/MOXEB 1L": "SID MOXEB 1L",
+   "VVCT/SID/QL 1E": "SID QL 1E",
+   "VVCT/SID/QL 1F": "SID QL 1F",
+   "VVCT/SID/RG 1E": "SID RG 1E",
+   "VVCT/SID/RG 1F": "SID RG 1F",
+   "VVCT/SID/VEPKI 1J": "SID VEPKI 1J",
+   "VVCT/SID/VEPKI 1K": "SID VEPKI 1K",
+   "VVCT/STAR/BIBAN 1G": "STAR BIBAN 1G",
+   "VVCT/STAR/BIBAN 1H": "STAR BIBAN 1H",
+   "VVCT/STAR/DADEM 1G": "STAR DADEM 1G",
+   "VVCT/STAR/DADEM 1H": "STAR DADEM 1H",
+   "VVCT/STAR/ENPAS 1H": "STAR ENPAS 1H",
+   "VVCT/STAR/ENPAS 1J": "STAR ENPAS 1J",
+   "VVCT/STAR/MOXEB 1G": "STAR MOXEB 1G",
+   "VVCT/STAR/MOXEB 1H": "STAR MOXEB 1H",
+   "VVCT/STAR/QL 1G": "STAR QL 1G",
+   "VVCT/STAR/QL 1H": "STAR QL 1H",
+   "VVCT/STAR/RG 1G": "STAR RG 1G",
+   "VVCT/STAR/RG 1H": "STAR RG 1H",
+   "VVCT/STAR/VEPKI 1L": "STAR VEPKI 1L",
+   "VVCT/STAR/VEPKI 1M": "STAR VEPKI 1M"
+  },
+  "VVDL": {
+   "VVDL/IAP/ILS W 09": "ILS W RWY09",
+   "VVDL/IAP/ILS X 09": "ILS X RWY09",
+   "VVDL/IAP/RNP Y 09": "RNP Y RWY09",
+   "VVDL/IAP/RNP Y 27": "RNP Y RWY27",
+   "VVDL/IAP/RNP Z 09": "RNP Z RWY09",
+   "VVDL/IAP/RNP Z 27": "RNP Z RWY27"
+  },
+  "VVDN": {
+   "VVDN/STAR/VILOT 2K": "​VILOT 2K"
+  },
+  "VVPB": {
+   "VVPB/IAP/ILS Y 27": "ILS Y RWY 27",
+   "VVPB/IAP/RNP Z 09": "RNP Z RWY 09",
+   "VVPB/IAP/RNP Z 27": "RNP Z RWY 27",
+   "VVPB/SID/BIPHU 1A": [
+    "BIPHU 1A (1)",
+    "BIPHU 1A (2)",
+    "BIPHU 1A (3)"
+   ],
+   "VVPB/SID/NAKHE 1B": [
+    "NAKHE 1B (1)",
+    "NAKHE 1B (2)"
+   ]
+  },
+  "VVPC": {
+   "VVPC/IAP/ILS Y 33": "IAP ILS Y 33",
+   "VVPC/IAP/ILS Z 33": "IAP ILS Z 33",
+   "VVPC/IAP/RNP Y 33": "IAP RNP Y 33",
+   "VVPC/IAP/RNP Z 15": [
+    "IAP RNP Z 15 (1)",
+    "IAP RNP Z 15 (2)",
+    "RNP_Z_RWY_15"
+   ],
+   "VVPC/IAP/RNP Z 33": "IAP RNP Z 33",
+   "VVPC/SID/NOBID 1K": "​NOBID 1K",
+   "VVPC/SID/NOBID 1L": "​NOBID 1L"
+  },
+  "VVPK": {
+   "VVPK/STAR/DAN 1P": "​DAN 1P",
+   "VVPK/STAR/PATMA 1C": "​PATMA 1C"
+  },
+  "VVRG": {
+   "VVRG/SID/DADEM 1J": "​DADEM 1J",
+   "VVRG/SID/KISAN 1J": "​KISAN 1J",
+   "VVRG/SID/POTIX 1J": "​POTIX 1J",
+   "VVRG/STAR/POTIX 1K": "​POTIX 1K",
+   "VVRG/STAR/POTIX 1L": "​POTIX 1L"
+  },
+  "VVTH": {
+   "VVTH/SID/PCA 1N": "​PCA 1N"
+  },
+  "VVTX": {
+   "VVTX/IAP/ILS V 31": "IAP ILS V 31",
+   "VVTX/IAP/RNP Y 13": "IAP RNP Y 13",
+   "VVTX/IAP/RNP Y 31": "IAP RNP Y 31",
+   "VVTX/IAP/RNP Z 13": [
+    "RNP Z RWY 13 (1)",
+    "RNP Z RWY 13 (2)",
+    "RNP Z RWY 13 (3)"
+   ],
+   "VVTX/IAP/RNP Z 31": [
+    "RNP Z RWY 31 (1)",
+    "RNP Z RWY 31 (2)"
+   ],
+   "VVTX/SID/NAH 1M": "SID NAH 1M",
+   "VVTX/SID/NAH 1N": "SID NAH 1N",
+   "VVTX/SID/VIN 1M": "SID VIN 1M",
+   "VVTX/SID/VIN 1N": "SID 31 VIN 1N",
+   "VVTX/STAR/NAH 1P": "STAR NAH 1P",
+   "VVTX/STAR/NAH 1R": "STAR NAH 1R",
+   "VVTX/STAR/VIN 1P": "STAR VIN 1P",
+   "VVTX/STAR/VIN 1Q": "STAR VIN 1Q",
+   "VVTX/STAR/VIN 1R": "STAR VIN 1R",
+   "VVTX/STAR/VIN 1S": "STAR VIN 1S"
+  },
+  "VVVD": {
+   "VVVD/IAP/ILS U 03": "IAP ILS U 03",
+   "VVVD/SID/CATBA 1C": "SID 03 CATBA 1C",
+   "VVVD/SID/CATBA 1D": "SID 21 CATBA 1D",
+   "VVVD/SID/DOCHU 1D": "SID 03 DOCHU 1D",
+   "VVVD/SID/DOCHU 1E": "SID 21 DOCHU 1E",
+   "VVVD/SID/HALAM 1D": "SID 03 HALAM 1D",
+   "VVVD/SID/HALAM 1E": "SID 21 HALAM 1E",
+   "VVVD/SID/SAMSU 1A": "SID 03 SAMSU 1A",
+   "VVVD/STAR/BACHE 1D": "STAR 03 BACHE 1D",
+   "VVVD/STAR/DOCHU 1F": "STAR 03 DOCHU 1F",
+   "VVVD/STAR/DOCHU 1G": "STAR 21 DOCHU 1G",
+   "VVVD/STAR/HALAM 1F": "STAR 21 HALAM 1F",
+   "VVVD/STAR/NAKHA 1A": "STAR 21 NAKHA 1A",
+   "VVVD/STAR/VAMAP 1A": "STAR 03 VAMAP 1A"
+  },
+  "VVVH": {
+   "VVVH/IAP/ILS W 17": "IAP ILS W 17",
+   "VVVH/IAP/ILS X 17": "IAP ILS X 17",
+   "VVVH/SID/DULAG 1G": "SID DULAG 1G",
+   "VVVH/SID/HABAN 1G": "SID HABAN 1G",
+   "VVVH/SID/LALEB 1G": "SID LALEB 1G",
+   "VVVH/SID/VETES 1G": "SID VETES 1G",
+   "VVVH/STAR/BUXEN 1H": "STAR BUXEN 1H",
+   "VVVH/STAR/BUXEN 1J": "STAR BUXEN 1J",
+   "VVVH/STAR/CAURO 1K": "STAR CAURO 1K",
+   "VVVH/STAR/DOMPU 1K": "STAR DOMPU 1K",
+   "VVVH/STAR/DOMPU 1L": "STAR DOMPU 1L",
+   "VVVH/STAR/GUKAL 1H": "STAR GUKAL 1H",
+   "VVVH/STAR/GUKAL 1K": "STAR GUKAL 1K",
+   "VVVH/STAR/GUKAL 1L": "STAR GUKAL 1L",
+   "VVVH/STAR/KAMSU 1K": "STAR KAMSU 1K",
+   "VVVH/STAR/KAMSU 1L": "STAR KAMSU 1L",
+   "VVVH/STAR/TEBIR 1H": "STAR TEBIR 1H",
+   "VVVH/STAR/TEBIR 1J": "STAR TEBIR 1J"
+  }
+ }
+}

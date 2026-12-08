@@ -1,0 +1,7561 @@
+{
+ "schema_version": "1.0",
+ "icao": "VVPK",
+ "layer": {
+  "kind": "base",
+  "id": "AIRAC-2026-10-29",
+  "source_doc": "eAIP Viet Nam AIRAC 2026-10-29",
+  "source_url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2026-10-29-AIRAC/html/index-en-GB.html",
+  "effective_from": "2026-10-29",
+  "effective_to": null
+ },
+ "generated": {
+  "tool": "chuan_hoa_ptb.py",
+  "at": "2026-10-29T00:00:00Z",
+  "inputs": [
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-4_129743.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-5_129744.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-8_129746.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-9_129747.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-14_129757.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-16_129759.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-18_129749.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-20_129751.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-22_129753.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-24_129755.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/holdings.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/procedures.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/waypoints.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/waypoints_by_page.json"
+  ],
+  "input_sha256": {
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-4_129743.tables.json": "591027207cf2a8f9c7c2f4ff324ecd6dd2cf173cd187f0802013c41c66f90add",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-5_129744.tables.json": "592a7d7a40343069d4fd495c2b5a0570a13e8c39f11648fc54e4665df971fb33",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-8_129746.tables.json": "71bc855c60772fee8ebba784af78dacf2320b3d0084d31a4d4180adb7a490b12",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-11-9_129747.tables.json": "1842be8b9a4e01ba63ac795a5e94b1b451d5c2fd4ca0bd475ccc724b8ede4179",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-14_129757.tables.json": "0e9297e9008174896a7595ab8ecaa1f7314112ffd1765620fb28d64cbd183b8a",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-16_129759.tables.json": "e857d35bf53d1045cfa2f57b7bd87421df13f8d4a3c37ff7b66ca9c6b0ea0be1",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-18_129749.tables.json": "9330a5191d98debf7e32d5dd389ca5ec813976fcf4d72ecf7ce4361cd65a4470",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-20_129751.tables.json": "fbeb2447d3a77e8ca918e807bd1ccdec6b235d46e2c4f4b8bc4e2505a2db3d31",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-22_129753.tables.json": "dc60d5eaa58649cd34e12190a013db7f90d3ece8d45b759bd1955694711d6cae",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/AD2-VVPK-13-24_129755.tables.json": "553e38b6d85cc1d8f54284f798e42ff7d3fee5e75cf6e137f47d4a51605bc438",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/holdings.json": "31c3efc8fea3a6de331e2a00d7fcbb3753cc873e72cb180d45912e20b4081ff9",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/procedures.json": "242a4f740c109a192479d72887a946e68e4df3388d4bc16974de072a8ac44440",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/waypoints.json": "43921eea3cc458ec474429b348650260cb4a78d030393f8b7be9ca30797a5bb3",
+   "PDF AIP/eAIP_2026-10-29/_out/VVPK/waypoints_by_page.json": "a6c8249a0467d532726c2bea03263531e2610ae509f0526407959a2a2e8f1c78"
+  }
+ },
+ "waypoints": {
+  "BMT": {
+   "lat": 12.666389,
+   "lon": 108.123056,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747",
+    "AD2-VVPK-9-16_129741",
+    "AD2-VVPK-9-8_129740"
+   ],
+   "precision_s": 1
+  },
+  "CQ": {
+   "lat": 15.412222,
+   "lon": 108.704444,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747",
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "DAN": {
+   "lat": 16.052778,
+   "lon": 108.198333,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747",
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "DUGOD": {
+   "lat": 14.422222,
+   "lon": 107.843611,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "ENGIM": {
+   "lat": 13.340556,
+   "lon": 108.139167,
+   "src": [
+    "AD2-VVPK-9-16_129741",
+    "AD2-VVPK-9-8_129740"
+   ],
+   "precision_s": 1
+  },
+  "IPK GP/DME": {
+   "lat": 14.003667,
+   "lon": 108.023139,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759"
+   ],
+   "precision_s": 0.1
+  },
+  "IPK LLZ": {
+   "lat": 14.004694,
+   "lon": 108.00125,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759"
+   ],
+   "precision_s": 0.1
+  },
+  "LATOM": {
+   "lat": 14.879444,
+   "lon": 107.843611,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "MAPT": {
+   "lat": 14.003861,
+   "lon": 108.05325,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759"
+   ],
+   "precision_s": 0.1
+  },
+  "OMGON": {
+   "lat": 14.458056,
+   "lon": 108.018611,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "OSIKO": {
+   "lat": 13.569722,
+   "lon": 108.144167,
+   "src": [
+    "AD2-VVPK-9-16_129741",
+    "AD2-VVPK-9-8_129740"
+   ],
+   "precision_s": 1
+  },
+  "PATMA": {
+   "lat": 12.336389,
+   "lon": 107.81,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "PATNO": {
+   "lat": 15.965,
+   "lon": 107.885,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "PK711": {
+   "lat": 14.002556,
+   "lon": 108.131889,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759",
+    "AD2-VVPK-13-22_129753",
+    "AD2-VVPK-13-24_129755"
+   ],
+   "precision_s": 0.1
+  },
+  "PK712": {
+   "lat": 14.001083,
+   "lon": 108.217972,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759",
+    "AD2-VVPK-13-22_129753",
+    "AD2-VVPK-13-24_129755"
+   ],
+   "precision_s": 0.1
+  },
+  "PK713": {
+   "lat": 13.883889,
+   "lon": 108.216111,
+   "src": [
+    "AD2-VVPK-11-9_129747",
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759",
+    "AD2-VVPK-13-22_129753",
+    "AD2-VVPK-13-24_129755"
+   ],
+   "precision_s": 1
+  },
+  "PK714": {
+   "lat": 14.118056,
+   "lon": 108.220278,
+   "src": [
+    "AD2-VVPK-11-9_129747",
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-22_129753"
+   ],
+   "precision_s": 1
+  },
+  "PK715": {
+   "lat": 13.863333,
+   "lon": 108.092778,
+   "src": [
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "PK716": {
+   "lat": 14.2175,
+   "lon": 108.158333,
+   "src": [
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "PK717": {
+   "lat": 13.820556,
+   "lon": 107.84,
+   "src": [
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "PK720": {
+   "lat": 13.897222,
+   "lon": 107.867778,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759",
+    "AD2-VVPK-13-22_129753",
+    "AD2-VVPK-13-24_129755"
+   ],
+   "precision_s": 1
+  },
+  "PK780": {
+   "lat": 14.006111,
+   "lon": 107.911667,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-16_129741"
+   ],
+   "precision_s": 1
+  },
+  "PK781": {
+   "lat": 13.9225,
+   "lon": 107.91,
+   "src": [
+    "AD2-VVPK-9-16_129741"
+   ],
+   "precision_s": 1
+  },
+  "PK782": {
+   "lat": 14.089722,
+   "lon": 107.912778,
+   "src": [
+    "AD2-VVPK-9-12_6942"
+   ],
+   "precision_s": 1
+  },
+  "PK783": {
+   "lat": 13.815,
+   "lon": 107.971944,
+   "src": [
+    "AD2-VVPK-9-16_129741"
+   ],
+   "precision_s": 1
+  },
+  "PK785": {
+   "lat": 13.731944,
+   "lon": 108.02,
+   "src": [
+    "AD2-VVPK-9-16_129741"
+   ],
+   "precision_s": 1
+  },
+  "PK800": {
+   "lat": 13.735,
+   "lon": 108.06,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759",
+    "AD2-VVPK-13-18_129749",
+    "AD2-VVPK-13-20_129751",
+    "AD2-VVPK-13-22_129753",
+    "AD2-VVPK-13-24_129755"
+   ],
+   "precision_s": 1
+  },
+  "PK911": {
+   "lat": 14.006333,
+   "lon": 107.899278,
+   "src": [
+    "AD2-VVPK-13-18_129749",
+    "AD2-VVPK-13-20_129751"
+   ],
+   "precision_s": 0.1
+  },
+  "PK912": {
+   "lat": 14.008194,
+   "lon": 107.779278,
+   "src": [
+    "AD2-VVPK-13-18_129749",
+    "AD2-VVPK-13-20_129751"
+   ],
+   "precision_s": 0.1
+  },
+  "PK913": {
+   "lat": 13.891111,
+   "lon": 107.777222,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-13-18_129749",
+    "AD2-VVPK-13-20_129751"
+   ],
+   "precision_s": 1
+  },
+  "PK914": {
+   "lat": 14.125278,
+   "lon": 107.781111,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-13-18_129749"
+   ],
+   "precision_s": 1
+  },
+  "PK916": {
+   "lat": 14.165833,
+   "lon": 107.946944,
+   "src": [
+    "AD2-VVPK-11-5_129744"
+   ],
+   "precision_s": 1
+  },
+  "PK918": {
+   "lat": 14.208611,
+   "lon": 108.122222,
+   "src": [
+    "AD2-VVPK-11-5_129744"
+   ],
+   "precision_s": 1
+  },
+  "PK980": {
+   "lat": 14.002778,
+   "lon": 108.113333,
+   "src": [
+    "AD2-VVPK-9-5_6935",
+    "AD2-VVPK-9-8_129740"
+   ],
+   "precision_s": 1
+  },
+  "PK981": {
+   "lat": 13.833333,
+   "lon": 108.125556,
+   "src": [
+    "AD2-VVPK-9-8_129740"
+   ],
+   "precision_s": 1
+  },
+  "PK982": {
+   "lat": 14.086667,
+   "lon": 108.115,
+   "src": [
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "PK984": {
+   "lat": 14.303611,
+   "lon": 108.015278,
+   "src": [
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "RUXIK": {
+   "lat": 14.931111,
+   "lon": 108.470833,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "RWY09": {
+   "lat": 14.004661,
+   "lon": 108.003553,
+   "src": [
+    "AD2-VVPK-13-18_129749",
+    "AD2-VVPK-13-20_129751"
+   ],
+   "precision_s": 0.01
+  },
+  "RWY27": {
+   "lat": 14.0043,
+   "lon": 108.025767,
+   "src": [
+    "AD2-VVPK-13-22_129753",
+    "AD2-VVPK-13-24_129755"
+   ],
+   "precision_s": 0.01
+  },
+  "SADAS": {
+   "lat": 13.32,
+   "lon": 107.829444,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "SADIN": {
+   "lat": 15.08,
+   "lon": 108.177222,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "SALIB": {
+   "lat": 14.415,
+   "lon": 108.221111,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "TEDIG": {
+   "lat": 13.593611,
+   "lon": 107.835278,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "THR RWY 27": {
+   "lat": 14.0043,
+   "lon": 108.025767,
+   "src": [
+    "AD2-VVPK-13-14_129757",
+    "AD2-VVPK-13-16_129759"
+   ],
+   "precision_s": 0.01
+  },
+  "TORUT": {
+   "lat": 14.437222,
+   "lon": 108.163056,
+   "src": [
+    "AD2-VVPK-11-5_129744",
+    "AD2-VVPK-11-9_129747"
+   ],
+   "precision_s": 1
+  },
+  "VILOT": {
+   "lat": 15.038611,
+   "lon": 108.111667,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  },
+  "XAQUA": {
+   "lat": 14.919444,
+   "lon": 108.101667,
+   "src": [
+    "AD2-VVPK-9-12_6942",
+    "AD2-VVPK-9-5_6935"
+   ],
+   "precision_s": 1
+  }
+ },
+ "procedures": [
+  {
+   "id": "VVPK/SID/BMT 2A",
+   "kind": "SID",
+   "name": "BMT 2A",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-8_129740"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 1A 1/1 STANDARD DEPARTURE CHART GIA LAI/PLEIKU DOM (VVPK) - INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 91.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 5.3,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "092(091.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK980",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 5.3,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK980",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK981",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 177,
+       "course_true": 176.0,
+       "dist_km": 18.79,
+       "dist_nm": 10.15,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 5.3,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK981",
+        "alt": "+2150",
+        "speed": "-445",
+        "course": "177(176.0)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "OSIKO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 177,
+       "course_true": 176.1,
+       "dist_km": 29.23,
+       "dist_nm": 15.78,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 10000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "OSIKO",
+        "alt": "+FL100",
+        "speed": "–",
+        "course": "177(176.1)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "ENGIM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.2,
+       "dist_km": 25.36,
+       "dist_nm": 13.69,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "ENGIM",
+        "alt": "–",
+        "speed": "–",
+        "course": "182(181.2)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "BMT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.3,
+       "dist_km": 74.6,
+       "dist_nm": 40.28,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BMT",
+        "alt": "–",
+        "speed": "–",
+        "course": "182(181.3)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/SID/BMT 2B",
+   "kind": "SID",
+   "name": "BMT 2B",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-16_129741"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 2A 1/1 STANDARD DEPARTURE CHART GIA LAI/PLEIKU DOM (VVPK) - INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 27"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK780",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK780",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK781",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.1,
+       "dist_km": 9.25,
+       "dist_nm": 4.99,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK781",
+        "alt": "–",
+        "speed": "-445",
+        "course": "182(181.1)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK783",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 152,
+       "course_true": 151.4,
+       "dist_km": 13.65,
+       "dist_nm": 7.37,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK783",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "152(151.4)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "PK785",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 152,
+       "course_true": 150.5,
+       "dist_km": 10.56,
+       "dist_nm": 5.7,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_BELOW",
+        "lower_ft": null,
+        "upper_ft": 8038,
+        "src": {
+         "lower": null,
+         "upper": {
+          "value": 2450,
+          "unit": "m"
+         }
+        },
+        "raw": "-2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK785",
+        "alt": "-2450",
+        "speed": "–",
+        "course": "152(150.5)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "OSIKO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 144,
+       "course_true": 143.2,
+       "dist_km": 22.42,
+       "dist_nm": 12.11,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 10000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "OSIKO",
+        "alt": "+FL100",
+        "speed": "–",
+        "course": "144(143.2)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "TF",
+       "fix": "ENGIM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.2,
+       "dist_km": 25.36,
+       "dist_nm": 13.69,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "ENGIM",
+        "alt": "–",
+        "speed": "–",
+        "course": "182(181.2)"
+       }
+      },
+      {
+       "seq": 80,
+       "path_terminator": "TF",
+       "fix": "BMT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.3,
+       "dist_km": 74.6,
+       "dist_nm": 40.28,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BMT",
+        "alt": "–",
+        "speed": "–",
+        "course": "182(181.3)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/SID/CQ 1M",
+   "kind": "SID",
+   "name": "CQ 1M",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-4_6934"
+    ],
+    "code": null,
+    "chart_date": "23 FEB 2023",
+    "chart_title": "STANDARD DEPARTURE CHART- GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 09 2750 DAN 1M, PATNO 1M, CQ 1M"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 91.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "092(091.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK980",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK980",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK982",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.1,
+       "dist_km": 9.28,
+       "dist_nm": 5.01,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK982",
+        "alt": "–",
+        "speed": "-445",
+        "course": "002(001.1)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK984",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.9,
+       "dist_km": 26.31,
+       "dist_nm": 14.21,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_BELOW",
+        "lower_ft": null,
+        "upper_ft": 8038,
+        "src": {
+         "lower": null,
+         "upper": {
+          "value": 2450,
+          "unit": "m"
+         }
+        },
+        "raw": "-2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK984",
+        "alt": "-2450",
+        "speed": "–",
+        "course": "337(335.9)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "OMGON",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 17.09,
+       "dist_nm": 9.23,
+       "turn": null,
+       "alt": {
+        "type": "BETWEEN",
+        "lower_ft": 10000,
+        "upper_ft": 12000,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": {
+          "value": 120,
+          "unit": "FL"
+         }
+        },
+        "raw": "-FL120 +FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "OMGON",
+        "alt": "-FL120\n+FL100",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "RUXIK",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 44,
+       "course_true": 42.9,
+       "dist_km": 71.5,
+       "dist_nm": 38.61,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "RUXIK",
+        "alt": "–",
+        "speed": "–",
+        "course": "044(042.9)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "TF",
+       "fix": "CQ",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 26,
+       "course_true": 25.2,
+       "dist_km": 58.86,
+       "dist_nm": 31.78,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CQ",
+        "alt": "–",
+        "speed": "–",
+        "course": "026(025.2)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/SID/CQ 1N",
+   "kind": "SID",
+   "name": "CQ 1N",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-12_6942"
+    ],
+    "code": null,
+    "chart_date": "23 FEB 2023",
+    "chart_title": "STANDARD DEPARTURE CHART- GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 27 2750 DAN 1N, PATNO 1N, CQ 1N"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK780",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK780",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK782",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 0.7,
+       "dist_km": 9.25,
+       "dist_nm": 4.99,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK782",
+        "alt": "–",
+        "speed": "-445",
+        "course": "002(000.7)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "OMGON",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 17,
+       "course_true": 15.6,
+       "dist_km": 42.32,
+       "dist_nm": 22.85,
+       "turn": null,
+       "alt": {
+        "type": "BETWEEN",
+        "lower_ft": 10000,
+        "upper_ft": 12000,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": {
+          "value": 120,
+          "unit": "FL"
+         }
+        },
+        "raw": "-FL120 +FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "OMGON",
+        "alt": "-FL120\n+FL100",
+        "speed": "–",
+        "course": "017(015.6)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "RUXIK",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 44,
+       "course_true": 42.9,
+       "dist_km": 71.5,
+       "dist_nm": 38.61,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "RUXIK",
+        "alt": "–",
+        "speed": "–",
+        "course": "044(042.9)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "CQ",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 26,
+       "course_true": 25.2,
+       "dist_km": 58.86,
+       "dist_nm": 31.78,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CQ",
+        "alt": "–",
+        "speed": "–",
+        "course": "026(025.2)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/SID/DAN 1M",
+   "kind": "SID",
+   "name": "DAN 1M",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-4_6934"
+    ],
+    "code": null,
+    "chart_date": "23 FEB 2023",
+    "chart_title": "STANDARD DEPARTURE CHART- GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 09 2750 DAN 1M, PATNO 1M, CQ 1M"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 91.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "092(091.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK980",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK980",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK982",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.1,
+       "dist_km": 9.28,
+       "dist_nm": 5.01,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK982",
+        "alt": "–",
+        "speed": "-445",
+        "course": "002(001.1)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK984",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.9,
+       "dist_km": 26.31,
+       "dist_nm": 14.21,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_BELOW",
+        "lower_ft": null,
+        "upper_ft": 8038,
+        "src": {
+         "lower": null,
+         "upper": {
+          "value": 2450,
+          "unit": "m"
+         }
+        },
+        "raw": "-2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK984",
+        "alt": "-2450",
+        "speed": "–",
+        "course": "337(335.9)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "OMGON",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 17.09,
+       "dist_nm": 9.23,
+       "turn": null,
+       "alt": {
+        "type": "BETWEEN",
+        "lower_ft": 10000,
+        "upper_ft": 12000,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": {
+          "value": 120,
+          "unit": "FL"
+         }
+        },
+        "raw": "-FL120 +FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.8,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "OMGON",
+        "alt": "-FL120\n+FL100",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "XAQUA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 11,
+       "course_true": 9.9,
+       "dist_km": 51.83,
+       "dist_nm": 27.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 12000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 120,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL120"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "XAQUA",
+        "alt": "+FL120",
+        "speed": "–",
+        "course": "011(009.9)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "TF",
+       "fix": "VILOT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 6,
+       "course_true": 4.7,
+       "dist_km": 13.23,
+       "dist_nm": 7.14,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VILOT",
+        "alt": "–",
+        "speed": "–",
+        "course": "006(004.7)"
+       }
+      },
+      {
+       "seq": 80,
+       "path_terminator": "TF",
+       "fix": "DAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 6,
+       "course_true": 4.7,
+       "dist_km": 112.6,
+       "dist_nm": 60.8,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DAN",
+        "alt": "–",
+        "speed": "–",
+        "course": "006(004.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/SID/DAN 1N",
+   "kind": "SID",
+   "name": "DAN 1N",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-12_6942"
+    ],
+    "code": null,
+    "chart_date": "23 FEB 2023",
+    "chart_title": "STANDARD DEPARTURE CHART- GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 27 2750 DAN 1N, PATNO 1N, CQ 1N"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK780",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK780",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK782",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 0.7,
+       "dist_km": 9.25,
+       "dist_nm": 4.99,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK782",
+        "alt": "–",
+        "speed": "-445",
+        "course": "002(000.7)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "OMGON",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 17,
+       "course_true": 15.6,
+       "dist_km": 42.32,
+       "dist_nm": 22.85,
+       "turn": null,
+       "alt": {
+        "type": "BETWEEN",
+        "lower_ft": 10000,
+        "upper_ft": 12000,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": {
+          "value": 120,
+          "unit": "FL"
+         }
+        },
+        "raw": "-FL120 +FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.9,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "OMGON",
+        "alt": "-FL120\n+FL100",
+        "speed": "–",
+        "course": "017(015.6)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "XAQUA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 11,
+       "course_true": 9.9,
+       "dist_km": 51.83,
+       "dist_nm": 27.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 12000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 120,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL120"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "XAQUA",
+        "alt": "+FL120",
+        "speed": "–",
+        "course": "011(009.9)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "VILOT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 6,
+       "course_true": 4.7,
+       "dist_km": 13.23,
+       "dist_nm": 7.14,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VILOT",
+        "alt": "–",
+        "speed": "–",
+        "course": "006(004.7)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "TF",
+       "fix": "DAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 6,
+       "course_true": 4.7,
+       "dist_km": 112.6,
+       "dist_nm": 60.8,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DAN",
+        "alt": "–",
+        "speed": "–",
+        "course": "006(004.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/SID/PATNO 1M",
+   "kind": "SID",
+   "name": "PATNO 1M",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-4_6934"
+    ],
+    "code": null,
+    "chart_date": "23 FEB 2023",
+    "chart_title": "STANDARD DEPARTURE CHART- GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 09 2750 DAN 1M, PATNO 1M, CQ 1M"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 91.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "092(091.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK980",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK980",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK982",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.1,
+       "dist_km": 9.28,
+       "dist_nm": 5.01,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK982",
+        "alt": "–",
+        "speed": "-445",
+        "course": "002(001.1)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK984",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 335.9,
+       "dist_km": 26.31,
+       "dist_nm": 14.21,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_BELOW",
+        "lower_ft": null,
+        "upper_ft": 8038,
+        "src": {
+         "lower": null,
+         "upper": {
+          "value": 2450,
+          "unit": "m"
+         }
+        },
+        "raw": "-2450"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK984",
+        "alt": "-2450",
+        "speed": "–",
+        "course": "337(335.9)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "DUGOD",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 306,
+       "course_true": 305.4,
+       "dist_km": 22.7,
+       "dist_nm": 12.26,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 10000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.6,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DUGOD",
+        "alt": "+FL100",
+        "speed": "–",
+        "course": "306(305.4)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "LATOM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 1,
+       "course_true": 360.0,
+       "dist_km": 50.59,
+       "dist_nm": 27.32,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "LATOM",
+        "alt": "–",
+        "speed": "–",
+        "course": "001(360.0)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "TF",
+       "fix": "PATNO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 3,
+       "course_true": 2.1,
+       "dist_km": 120.2,
+       "dist_nm": 64.9,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 29000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 290,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL290"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PATNO",
+        "alt": "+FL290",
+        "speed": "–",
+        "course": "003(002.1)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/SID/PATNO 1N",
+   "kind": "SID",
+   "name": "PATNO 1N",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-9-12_6942"
+    ],
+    "code": null,
+    "chart_date": "23 FEB 2023",
+    "chart_title": "STANDARD DEPARTURE CHART- GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (SID) - ICAO TRANSITION ALTITUDE RNP RWY 27 2750 DAN 1N, PATNO 1N, CQ 1N"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.2,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+900",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK780",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.2,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK780",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK782",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 0.7,
+       "dist_km": 9.25,
+       "dist_nm": 4.99,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 240,
+        "src": {
+         "value": 445,
+         "unit": "km/h"
+        },
+        "raw": "-445"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.2,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK782",
+        "alt": "–",
+        "speed": "-445",
+        "course": "002(000.7)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "DUGOD",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 350,
+       "course_true": 348.5,
+       "dist_km": 37.54,
+       "dist_nm": 20.27,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 10000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 100,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 4.2,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DUGOD",
+        "alt": "+FL100",
+        "speed": "–",
+        "course": "350(348.5)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "LATOM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 1,
+       "course_true": 360.0,
+       "dist_km": 50.59,
+       "dist_nm": 27.32,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "LATOM",
+        "alt": "–",
+        "speed": "–",
+        "course": "001(360.0)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "PATNO",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 3,
+       "course_true": 2.1,
+       "dist_km": 120.2,
+       "dist_nm": 64.9,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 29000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 290,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL290"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": 3.4,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PATNO",
+        "alt": "+FL290",
+        "speed": "–",
+        "course": "003(002.1)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/BMT 1C",
+   "kind": "STAR",
+   "name": "BMT 1C",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-4_129743"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 1/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "BMT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BMT",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SADAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 336.3,
+       "dist_km": 79.01,
+       "dist_nm": 42.66,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SADAS",
+        "alt": "–",
+        "speed": "–",
+        "course": "337(336.3)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "TEDIG",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 30.28,
+       "dist_nm": 16.35,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEDIG",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK913",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 350,
+       "course_true": 349.2,
+       "dist_km": 33.51,
+       "dist_nm": 18.09,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK913",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "350(349.2)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/BMT 1D",
+   "kind": "STAR",
+   "name": "BMT 1D",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-8_129746"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27 2750"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "BMT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BMT",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SADAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 337,
+       "course_true": 336.3,
+       "dist_km": 79.01,
+       "dist_nm": 42.66,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SADAS",
+        "alt": "–",
+        "speed": "–",
+        "course": "337(336.3)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "TEDIG",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 30.28,
+       "dist_nm": 16.35,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEDIG",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK717",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 25.11,
+       "dist_nm": 13.56,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK717",
+        "alt": "–",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "PK715",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 81,
+       "course_true": 80.1,
+       "dist_km": 27.73,
+       "dist_nm": 14.97,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK715",
+        "alt": "+2750",
+        "speed": "–",
+        "course": "081(080.1)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "PK713",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 81,
+       "course_true": 80.3,
+       "dist_km": 13.52,
+       "dist_nm": 7.3,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK713",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "081(080.3)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/CQ 2P",
+   "kind": "STAR",
+   "name": "CQ 2P",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-4_129743"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 1/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "CQ",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CQ",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SALIB",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 206,
+       "course_true": 205.3,
+       "dist_km": 121.98,
+       "dist_nm": 65.86,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SALIB",
+        "alt": "+FL130",
+        "speed": "–",
+        "course": "206(205.3)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK918",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 206,
+       "course_true": 205.1,
+       "dist_km": 25.2,
+       "dist_nm": 13.61,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK918",
+        "alt": "–",
+        "speed": "–",
+        "course": "206(205.1)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK916",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 257,
+       "course_true": 256.0,
+       "dist_km": 19.5,
+       "dist_nm": 10.53,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK916",
+        "alt": "+2750",
+        "speed": "–",
+        "course": "257(256.0)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "PK914",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 257,
+       "course_true": 256.0,
+       "dist_km": 18.46,
+       "dist_nm": 9.97,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK914",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "257(256.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/CQ 2Q",
+   "kind": "STAR",
+   "name": "CQ 2Q",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-8_129746"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27 2750"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "CQ",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CQ",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SALIB",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 206,
+       "course_true": 205.3,
+       "dist_km": 121.98,
+       "dist_nm": 65.86,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SALIB",
+        "alt": "+FL130",
+        "speed": "–",
+        "course": "206(205.3)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK716",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 198,
+       "course_true": 197.2,
+       "dist_km": 22.88,
+       "dist_nm": 12.35,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK716",
+        "alt": "–",
+        "speed": "–",
+        "course": "198(197.2)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK714",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 150,
+       "course_true": 148.7,
+       "dist_km": 12.88,
+       "dist_nm": 6.95,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK714",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "150(148.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/DAN 1P",
+   "kind": "STAR",
+   "name": "DAN 1P",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-4_129743"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 1/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "DAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DAN",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SADIN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.2,
+       "dist_km": 107.66,
+       "dist_nm": 58.13,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SADIN",
+        "alt": "–",
+        "speed": "–",
+        "course": "182(181.2)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "TORUT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.2,
+       "dist_km": 71.14,
+       "dist_nm": 38.41,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TORUT",
+        "alt": "+FL130",
+        "speed": "–",
+        "course": "182(181.2)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK918",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 191,
+       "course_true": 189.9,
+       "dist_km": 25.67,
+       "dist_nm": 13.86,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK918",
+        "alt": "–",
+        "speed": "–",
+        "course": "191(189.9)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "PK916",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 257,
+       "course_true": 256.0,
+       "dist_km": 19.5,
+       "dist_nm": 10.53,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK916",
+        "alt": "+2750",
+        "speed": "–",
+        "course": "257(256.0)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "PK914",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 257,
+       "course_true": 256.0,
+       "dist_km": 18.46,
+       "dist_nm": 9.97,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK914",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "257(256.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/DAN 1Q",
+   "kind": "STAR",
+   "name": "DAN 1Q",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-8_129746"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27 2750"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "DAN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DAN",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SADIN",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.2,
+       "dist_km": 107.66,
+       "dist_nm": 58.13,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SADIN",
+        "alt": "–",
+        "speed": "–",
+        "course": "182(181.2)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "TORUT",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.2,
+       "dist_km": 71.14,
+       "dist_nm": 38.41,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 13000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 130,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL130"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TORUT",
+        "alt": "+FL130",
+        "speed": "–",
+        "course": "182(181.2)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK716",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.2,
+       "dist_km": 24.32,
+       "dist_nm": 13.13,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK716",
+        "alt": "–",
+        "speed": "–",
+        "course": "182(181.2)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "PK714",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 150,
+       "course_true": 148.7,
+       "dist_km": 12.88,
+       "dist_nm": 6.95,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK714",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "150(148.7)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/PATMA 1C",
+   "kind": "STAR",
+   "name": "PATMA 1C",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-4_129743"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 1/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PATMA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PATMA",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SADAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.1,
+       "dist_km": 108.84,
+       "dist_nm": 58.77,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SADAS",
+        "alt": "–",
+        "speed": "–",
+        "course": "002(001.1)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "TEDIG",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 30.28,
+       "dist_nm": 16.35,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEDIG",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK913",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 350,
+       "course_true": 349.2,
+       "dist_km": 33.51,
+       "dist_nm": 18.09,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK913",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "350(349.2)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/STAR/PATMA 1D",
+   "kind": "STAR",
+   "name": "PATMA 1D",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-8_129746"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27 2750"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PATMA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PATMA",
+        "alt": "–",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "SADAS",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.1,
+       "dist_km": 108.84,
+       "dist_nm": 58.77,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SADAS",
+        "alt": "–",
+        "speed": "–",
+        "course": "002(001.1)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "TEDIG",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 30.28,
+       "dist_nm": 16.35,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 11000,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 110,
+          "unit": "FL"
+         },
+         "upper": null
+        },
+        "raw": "+FL110"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "TEDIG",
+        "alt": "+FL110",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK717",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.2,
+       "dist_km": 25.11,
+       "dist_nm": 13.56,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK717",
+        "alt": "–",
+        "speed": "–",
+        "course": "002(001.2)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "PK715",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 81,
+       "course_true": 80.1,
+       "dist_km": 27.73,
+       "dist_nm": 14.97,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 9022,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2750,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2750"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK715",
+        "alt": "+2750",
+        "speed": "–",
+        "course": "081(080.1)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "PK713",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 81,
+       "course_true": 80.3,
+       "dist_km": 13.52,
+       "dist_nm": 7.3,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK713",
+        "alt": "+2150",
+        "speed": "–",
+        "course": "081(080.3)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/IAP/ILS W 27",
+   "kind": "IAP",
+   "name": "ILS W 27",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-16_129759"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 10A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO ILS W RWY 27"
+   },
+   "segments": [
+    {
+     "name": "INITIAL APPROACH",
+     "role": "initial",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK713",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 47,
+       "course_true": 45.7,
+       "dist_km": 23.59,
+       "dist_nm": 12.74,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK713",
+        "alt": "–",
+        "speed": "–",
+        "course": "047(045.7)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK712",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 0.9,
+       "dist_km": 12.97,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 5413,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1650,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1650"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK712",
+        "alt": "+1650",
+        "speed": "–",
+        "course": "002(000.9)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "MISSED APPROACH",
+     "role": "missed",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3445,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1050,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1050"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+1050",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK720",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 229,
+        "src": {
+         "value": 425,
+         "unit": "km/h"
+        },
+        "raw": "-425"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK720",
+        "alt": "–",
+        "speed": "-425",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 132,
+       "course_true": 130.8,
+       "dist_km": 27.46,
+       "dist_nm": 14.83,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK800",
+        "alt": "@1850",
+        "speed": "–",
+        "course": "132(130.8)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "HM",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 47,
+       "course_true": 46.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "047(046.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/IAP/ILS X 27",
+   "kind": "IAP",
+   "name": "ILS X 27",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-14_129757"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 9A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO ILS X RWY 27"
+   },
+   "segments": [
+    {
+     "name": "INITIAL APPROACH",
+     "role": "initial",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK713",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK713",
+        "alt": "+2150",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK712",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 0.9,
+       "dist_km": 12.97,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 5413,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1650,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1650"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK712",
+        "alt": "+1650",
+        "speed": "–",
+        "course": "002(000.9)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "INITIAL APPROACH",
+     "role": "initial",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK714",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK714",
+        "alt": "+2150",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK712",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.1,
+       "dist_km": 12.94,
+       "dist_nm": 6.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 5413,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1650,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1650"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK712",
+        "alt": "+1650",
+        "speed": "–",
+        "course": "182(181.1)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "MISSED APPROACH",
+     "role": "missed",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3445,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1050,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1050"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "+1050",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "DF",
+       "fix": "PK720",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 229,
+        "src": {
+         "value": 425,
+         "unit": "km/h"
+        },
+        "raw": "-425"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK720",
+        "alt": "–",
+        "speed": "-425",
+        "course": null
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 132,
+       "course_true": 130.8,
+       "dist_km": 27.46,
+       "dist_nm": 14.83,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK800",
+        "alt": "@1850",
+        "speed": "–",
+        "course": "132(130.8)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "HM",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 47,
+       "course_true": 46.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "047(046.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/IAP/RNP Y 09",
+   "kind": "IAP",
+   "name": "RNP Y 09",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-20_129751"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 6A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Y RWY 09"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK913",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 300,
+       "course_true": 299.5,
+       "dist_km": 35.12,
+       "dist_nm": 18.96,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK913",
+        "alt": "–",
+        "speed": "–",
+        "course": "300(299.5)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK912",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.0,
+       "dist_km": 12.96,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK912",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "002(001.0)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK911",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 90.9,
+       "dist_km": 12.97,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4429,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1350,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1350"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK911",
+        "alt": "+1350",
+        "speed": "–",
+        "course": "092(090.9)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "RW09",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 92,
+       "course_true": 90.9,
+       "dist_km": 11.27,
+       "dist_nm": 6.09,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2490,
+        "upper_ft": 2490,
+        "src": {
+         "lower": {
+          "value": 759,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 759,
+          "unit": "m"
+         }
+        },
+        "raw": "@759"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RWY09 (MAPT)",
+        "alt": "@759",
+        "speed": "–",
+        "course": "092(090.9)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 90.9,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3609,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1100,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+1100",
+        "speed": "–",
+        "course": "092(090.9)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "DF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "@1850",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 80,
+       "path_terminator": "HM",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 300,
+       "course_true": 299.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "L",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "300(299.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/IAP/RNP Y 27",
+   "kind": "IAP",
+   "name": "RNP Y 27",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-24_129755"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 8A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Y RWY 27"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK713",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 47,
+       "course_true": 45.7,
+       "dist_km": 23.59,
+       "dist_nm": 12.74,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK713",
+        "alt": "–",
+        "speed": "–",
+        "course": "047(045.7)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "PK712",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 0.9,
+       "dist_km": 12.97,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 5413,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1650,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1650"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK712",
+        "alt": "+1650",
+        "speed": "–",
+        "course": "002(000.9)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "TF",
+       "fix": "PK711",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4429,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1350,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1350"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK711",
+        "alt": "+1350",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "TF",
+       "fix": "RW27",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": 11.47,
+       "dist_nm": 6.19,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2457,
+        "upper_ft": 2457,
+        "src": {
+         "lower": {
+          "value": 749,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 749,
+          "unit": "m"
+         }
+        },
+        "raw": "@749"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RWY27 (MAPT)",
+        "alt": "@749",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3445,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1050,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1050"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+1050",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "DF",
+       "fix": "PK720",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 229,
+        "src": {
+         "value": 425,
+         "unit": "km/h"
+        },
+        "raw": "-425"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK720",
+        "alt": "–",
+        "speed": "-425",
+        "course": null
+       }
+      },
+      {
+       "seq": 80,
+       "path_terminator": "TF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 132,
+       "course_true": 130.8,
+       "dist_km": 27.46,
+       "dist_nm": 14.83,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "@1850",
+        "speed": "–",
+        "course": "132(130.8)"
+       }
+      },
+      {
+       "seq": 90,
+       "path_terminator": "HM",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 47,
+       "course_true": 46.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "047(046.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/IAP/RNP Z 09",
+   "kind": "IAP",
+   "name": "RNP Z 09",
+   "runways": [
+    "09"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-18_129749"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 5A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 09"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK913",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK913",
+        "alt": "+2150",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK912",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 1.0,
+       "dist_km": 12.96,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK912",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "002(001.0)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK914",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK914",
+        "alt": "+2150",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK912",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 180.9,
+       "dist_km": 12.96,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK912",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "182(180.9)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK912",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK912",
+        "alt": "+1850",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK911",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 90.9,
+       "dist_km": 12.97,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4429,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1350,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1350"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK911",
+        "alt": "+1350",
+        "speed": "–",
+        "course": "092(090.9)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "RW09",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 92,
+       "course_true": 90.9,
+       "dist_km": 11.27,
+       "dist_nm": 6.09,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2490,
+        "upper_ft": 2490,
+        "src": {
+         "lower": {
+          "value": 759,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 759,
+          "unit": "m"
+         }
+        },
+        "raw": "@759"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RWY09 (MAPT)",
+        "alt": "@759",
+        "speed": "–",
+        "course": "092(090.9)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 92,
+       "course_true": 90.9,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3609,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1100,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1100"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+1100",
+        "speed": "–",
+        "course": "092(090.9)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "DF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "@1850",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "HM",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 300,
+       "course_true": 299.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "L",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "300(299.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/IAP/RNP Z 27",
+   "kind": "IAP",
+   "name": "RNP Z 27",
+   "runways": [
+    "27"
+   ],
+   "nav_spec": "RNP APCH",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-22_129753"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 7A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 27"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK713",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK713",
+        "alt": "+2150",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK712",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 2,
+       "course_true": 0.9,
+       "dist_km": 12.97,
+       "dist_nm": 7.0,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 5413,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1650,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1650"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK712",
+        "alt": "+1650",
+        "speed": "–",
+        "course": "002(000.9)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK714",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK714",
+        "alt": "+2150",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK712",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 182,
+       "course_true": 181.1,
+       "dist_km": 12.94,
+       "dist_nm": 6.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 5413,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1650,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1650"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK712",
+        "alt": "+1650",
+        "speed": "–",
+        "course": "182(181.1)"
+       }
+      }
+     ]
+    },
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 10,
+       "path_terminator": "IF",
+       "fix": "PK712",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 5413,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1650,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1650"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK712",
+        "alt": "+1650",
+        "speed": "–",
+        "course": null
+       }
+      },
+      {
+       "seq": 20,
+       "path_terminator": "TF",
+       "fix": "PK711",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": 9.3,
+       "dist_nm": 5.02,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4429,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1350,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1350"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK711",
+        "alt": "+1350",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 30,
+       "path_terminator": "TF",
+       "fix": "RW27",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": 11.47,
+       "dist_nm": 6.19,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2457,
+        "upper_ft": 2457,
+        "src": {
+         "lower": {
+          "value": 749,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 749,
+          "unit": "m"
+         }
+        },
+        "raw": "@749"
+       },
+       "speed": null,
+       "vpa_deg": -3.0,
+       "tch_m": 15.25,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "RWY27 (MAPT)",
+        "alt": "@749",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 40,
+       "path_terminator": "CA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 272,
+       "course_true": 271.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3445,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1050,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1050"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": null,
+        "alt": "+1050",
+        "speed": "–",
+        "course": "272(271.0)"
+       }
+      },
+      {
+       "seq": 50,
+       "path_terminator": "DF",
+       "fix": "PK720",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 229,
+        "src": {
+         "value": 425,
+         "unit": "km/h"
+        },
+        "raw": "-425"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK720",
+        "alt": "–",
+        "speed": "-425",
+        "course": null
+       }
+      },
+      {
+       "seq": 60,
+       "path_terminator": "TF",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 132,
+       "course_true": 130.8,
+       "dist_km": 27.46,
+       "dist_nm": 14.83,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "@1850",
+        "speed": "–",
+        "course": "132(130.8)"
+       }
+      },
+      {
+       "seq": 70,
+       "path_terminator": "HM",
+       "fix": "PK800",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 47,
+       "course_true": 46.0,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP APCH",
+       "raw": {
+        "fix": "PK800",
+        "alt": "+1850",
+        "speed": "–",
+        "course": "047(046.0)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false
+  }
+ ],
+ "holdings": [
+  {
+   "id": "VVPK/HOLDING/PK713",
+   "fix": "PK713",
+   "inbound_mag": 2,
+   "inbound_true": 1.0,
+   "turn": "L",
+   "leg_time_min": [],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-9_129747"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PH(cid:1256)L(cid:1256)C4A 2/2 STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27"
+   },
+   "raw": {
+    "inbound": "002(001.0)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)FL140 1.5 > FL140; Thoi gian con phan chua doc: FL140; Khong xac dinh don vi cot thoi gian/cu ly (tieu de bang) tren trang AD2-VVPK-11-9_129747; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVPK/HOLDING/PK713#2",
+   "fix": "PK713",
+   "inbound_mag": 2,
+   "inbound_true": 1.0,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVPK/IAP/ILS X 27"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-14_129757"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 9A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO ILS X RWY 27"
+   },
+   "raw": {
+    "inbound": "002(001.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK713#3",
+   "fix": "PK713",
+   "inbound_mag": 2,
+   "inbound_true": 1.0,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVPK/IAP/RNP Z 27"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-22_129753"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 7A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 27"
+   },
+   "raw": {
+    "inbound": "002(001.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK714",
+   "fix": "PK714",
+   "inbound_mag": 166,
+   "inbound_true": 165.0,
+   "turn": "R",
+   "leg_time_min": [],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-9_129747"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PH(cid:1256)L(cid:1256)C4A 2/2 STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27"
+   },
+   "raw": {
+    "inbound": "166(165.0)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Khong xac dinh don vi cot thoi gian/cu ly (tieu de bang) tren trang AD2-VVPK-11-9_129747; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVPK/HOLDING/PK714#2",
+   "fix": "PK714",
+   "inbound_mag": 166,
+   "inbound_true": 165.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVPK/IAP/ILS X 27"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-14_129757"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 9A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO ILS X RWY 27"
+   },
+   "raw": {
+    "inbound": "166(165.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK714#3",
+   "fix": "PK714",
+   "inbound_mag": 166,
+   "inbound_true": 165.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVPK/IAP/RNP Z 27"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-22_129753"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 7A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 27"
+   },
+   "raw": {
+    "inbound": "166(165.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK800",
+   "fix": "PK800",
+   "inbound_mag": 47,
+   "inbound_true": 46.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 6070,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1850,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1850"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVPK/IAP/ILS W 27",
+    "VVPK/IAP/ILS X 27"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-14_129757",
+     "AD2-VVPK-13-16_129759"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 9A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO ILS X RWY 27"
+   },
+   "raw": {
+    "inbound": "047(046.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+1850",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK800#2",
+   "fix": "PK800",
+   "inbound_mag": 300,
+   "inbound_true": 299.0,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 6070,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1850,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1850"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVPK/IAP/RNP Y 09",
+    "VVPK/IAP/RNP Z 09"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-18_129749",
+     "AD2-VVPK-13-20_129751"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 5A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 09"
+   },
+   "raw": {
+    "inbound": "300(299.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+1850",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK800#3",
+   "fix": "PK800",
+   "inbound_mag": 47,
+   "inbound_true": 46.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 6070,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1850,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1850"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVPK/IAP/RNP Y 27",
+    "VVPK/IAP/RNP Z 27"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-22_129753",
+     "AD2-VVPK-13-24_129755"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 7A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 27"
+   },
+   "raw": {
+    "inbound": "047(046.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+1850",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK913",
+   "fix": "PK913",
+   "inbound_mag": 2,
+   "inbound_true": 1.0,
+   "turn": "L",
+   "leg_time_min": [],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-5_129744"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 2/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "raw": {
+    "inbound": "002(001.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Khong xac dinh don vi cot thoi gian/cu ly (tieu de bang) tren trang AD2-VVPK-11-5_129744"
+  },
+  {
+   "id": "VVPK/HOLDING/PK913#2",
+   "fix": "PK913",
+   "inbound_mag": 2,
+   "inbound_true": 1.0,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVPK/IAP/RNP Z 09"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-18_129749"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 5A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 09"
+   },
+   "raw": {
+    "inbound": "002(001.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/PK914",
+   "fix": "PK914",
+   "inbound_mag": 182,
+   "inbound_true": 181.0,
+   "turn": "R",
+   "leg_time_min": [],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-5_129744"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 2/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "raw": {
+    "inbound": "182(181.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Khong xac dinh don vi cot thoi gian/cu ly (tieu de bang) tren trang AD2-VVPK-11-5_129744"
+  },
+  {
+   "id": "VVPK/HOLDING/PK914#2",
+   "fix": "PK914",
+   "inbound_mag": 182,
+   "inbound_true": 181.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP APCH",
+   "procedures": [
+    "VVPK/IAP/RNP Z 09"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-13-18_129749"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 5A 1/1 INSTRUMENT AERODROME ELEV 744 m GIA LAI/PLEIKU DOM (VVPK) APPROACH HEIGHTS RELATED TO RNP Z RWY 09"
+   },
+   "raw": {
+    "inbound": "182(181.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/SALIB",
+   "fix": "SALIB",
+   "inbound_mag": 206,
+   "inbound_true": 205.3,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 13000,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 130,
+      "unit": "FL"
+     },
+     "upper": null
+    },
+    "raw": "+FL130"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVPK/STAR/BMT 1C",
+    "VVPK/STAR/CQ 2P",
+    "VVPK/STAR/DAN 1P",
+    "VVPK/STAR/PATMA 1C"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-4_129743"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 1/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "raw": {
+    "inbound": "206(205.3)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+FL130",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/SALIB#2",
+   "fix": "SALIB",
+   "inbound_mag": 206,
+   "inbound_true": 205.3,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 13000,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 130,
+      "unit": "FL"
+     },
+     "upper": null
+    },
+    "raw": "+FL130"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVPK/STAR/BMT 1D",
+    "VVPK/STAR/CQ 2Q",
+    "VVPK/STAR/DAN 1Q",
+    "VVPK/STAR/PATMA 1D"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-8_129746"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27 2750"
+   },
+   "raw": {
+    "inbound": "206(205.3)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+FL130",
+    "speed": "-(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVPK/HOLDING/TEDIG",
+   "fix": "TEDIG",
+   "inbound_mag": 2,
+   "inbound_true": 1.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1,
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 11000,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 110,
+      "unit": "FL"
+     },
+     "upper": null
+    },
+    "raw": "+FL110"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVPK/STAR/BMT 1C",
+    "VVPK/STAR/CQ 2P",
+    "VVPK/STAR/DAN 1P",
+    "VVPK/STAR/PATMA 1C"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-4_129743"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 1/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "raw": {
+    "inbound": "002(001.0)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+FL110",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": false
+  },
+  {
+   "id": "VVPK/HOLDING/TEDIG#2",
+   "fix": "TEDIG",
+   "inbound_mag": 2,
+   "inbound_true": 1.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 11000,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 110,
+      "unit": "FL"
+     },
+     "upper": null
+    },
+    "raw": "+FL110"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVPK/STAR/BMT 1D",
+    "VVPK/STAR/CQ 2Q",
+    "VVPK/STAR/DAN 1Q",
+    "VVPK/STAR/PATMA 1D"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-8_129746"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "STANDARD ARRIVAL CHART- GIALAI/PLEIKUDOM(VVPK) INSTRUMENT (STAR) -ICAO TRANSITION ALTITUDE RNPRWY27 2750"
+   },
+   "raw": {
+    "inbound": "002(001.0)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+FL110",
+    "speed": "-(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:21)(cid:24)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVPK/HOLDING/TORUT",
+   "fix": "TORUT",
+   "inbound_mag": 182,
+   "inbound_true": 181.2,
+   "turn": "L",
+   "leg_time_min": [],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 13000,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 130,
+      "unit": "FL"
+     },
+     "upper": null
+    },
+    "raw": "+FL130"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 229,
+     "src": {
+      "value": 425,
+      "unit": "km/h"
+     },
+     "raw": "-425 ≤ FL140",
+     "when": {
+      "fl_op": "<=",
+      "fl": 140
+     }
+    },
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVPK-11-5_129744"
+    ],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "PHỤ LỤC 3A 2/2 STANDARD ARRIVAL CHART - GIA LAI/PLEIKU DOM (VVPK) INSTRUMENT (STAR) - ICAO TRANSITION ALTITUDE RNP RWY 09"
+   },
+   "raw": {
+    "inbound": "182(181.2)",
+    "time": "1 ≤ FL140 1.5 > FL140",
+    "alt": "+FL130",
+    "speed": "-425 ≤ FL140\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Khong xac dinh don vi cot thoi gian/cu ly (tieu de bang) tren trang AD2-VVPK-11-5_129744"
+  }
+ ]
+}
