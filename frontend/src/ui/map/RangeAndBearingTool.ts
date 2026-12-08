@@ -21,6 +21,10 @@ export class RangeAndBearingTool {
     private pointA: PointInfo | null = null;
     private pointB: PointInfo | null = null;
     
+    // Latest known state of every aircraft (position, ground speed in kt, track in deg)
+    private aircraftState: Map<string, { lat: number; lon: number; gs: number; trk: number }> = new Map();
+    private lastMousePoint: PointInfo | null = null;
+
     private clickHandler: ((e: MapMouseEvent) => void) | null = null;
     private mouseMoveHandler: ((e: MapMouseEvent) => void) | null = null;
     private keydownHandler: ((e: KeyboardEvent) => void) | null = null;
@@ -108,6 +112,8 @@ export class RangeAndBearingTool {
         this.active = false;
         this.pointA = null;
         this.pointB = null;
+        this.lastMousePoint = null;
+        this.aircraftState.clear();
         this.clickHandler = null;
         this.mouseMoveHandler = null;
         this.keydownHandler = null;
@@ -178,6 +184,7 @@ export class RangeAndBearingTool {
         // Only draw dynamic line if A is selected but B is not
         if (this.pointA && !this.pointB) {
             const mousePoint: PointInfo = { lat: e.lngLat.lat, lon: e.lngLat.lng };
+            this.lastMousePoint = mousePoint;
             this.render(this.pointA, mousePoint);
         }
     }
@@ -186,9 +193,17 @@ export class RangeAndBearingTool {
      * Update coordinates of Point A or Point B if they are tied to an aircraft.
      * Called by MapOverlay/EntityRenderer when aircraft positions update.
      */
-    public updateTargetPosition(aircraftId: string, lat: number, lon: number): void {
+    public updateTargetPosition(aircraftId: string, lat: number, lon: number, gs?: number, trk?: number): void {
         if (!this.active) return;
-        
+
+        const prev = this.aircraftState.get(aircraftId);
+        this.aircraftState.set(aircraftId, {
+            lat,
+            lon,
+            gs: gs !== undefined ? gs : (prev?.gs ?? 0),
+            trk: trk !== undefined ? trk : (prev?.trk ?? 0)
+        });
+
         let changed = false;
         if (this.pointA && this.pointA.aircraftId === aircraftId) {
             this.pointA.lat = lat;
@@ -204,8 +219,37 @@ export class RangeAndBearingTool {
         if (changed && this.pointA) {
             if (this.pointB) {
                 this.render(this.pointA, this.pointB);
+            } else if (this.lastMousePoint) {
+                this.render(this.pointA, this.lastMousePoint);
             }
         }
+    }
+
+    /**
+     * Pick the ground speed (kt) used for the ETA, or 0 if no suitable aircraft.
+     * Uses the start aircraft; when both ends are aircraft, uses the one whose
+     * track points toward the other end (angle to the ruler bearing < 90 deg).
+     */
+    private pickGroundSpeed(p1: PointInfo, p2: PointInfo, bearing: number): number {
+        const angleDiff = (a: number, b: number): number =>
+            Math.abs((((a - b) % 360) + 540) % 360 - 180);
+        const s1 = p1.aircraftId ? this.aircraftState.get(p1.aircraftId) : undefined;
+        const s2 = p2.aircraftId ? this.aircraftState.get(p2.aircraftId) : undefined;
+
+        if (s1 && s2) {
+            if (angleDiff(s1.trk, bearing) < 90) return s1.gs;
+            if (angleDiff(s2.trk, (bearing + 180) % 360) < 90) return s2.gs;
+            return 0;
+        }
+        return s1 ? s1.gs : 0;
+    }
+
+    private formatDuration(totalSeconds: number): string {
+        const t = Math.max(0, Math.round(totalSeconds));
+        const h = Math.floor(t / 3600);
+        const mm = Math.floor((t % 3600) / 60).toString().padStart(2, '0');
+        const ss = (t % 60).toString().padStart(2, '0');
+        return h > 0 ? `${h.toString().padStart(2, '0')}:${mm}:${ss}` : `${mm}:${ss}`;
     }
 
     private render(p1: PointInfo | null, p2: PointInfo | null): void {
@@ -217,7 +261,11 @@ export class RangeAndBearingTool {
 
         const distStr = distance.toFixed(1);
         const bearingStr = Math.round(bearing).toString().padStart(3, '0');
-        const labelText = `${distStr} NM / ${bearingStr}°`;
+        let labelText = `${distStr} NM / ${bearingStr}°`;
+        const gs = this.pickGroundSpeed(p1, p2, bearing);
+        if (gs > 0) {
+            labelText += ` / ${this.formatDuration(distance / gs * 3600)}`;
+        }
 
         // Midpoint for label
         const midLat = (p1.lat + p2.lat) / 2;

@@ -3518,3 +3518,175 @@ body.fullscreen-map-active #fullscreen-sim-bar {
 }
 
 
+/* =============================================
+   Collapsible panels (left sidebar / right sidebar / console bar)
+   State classes live on .main-container and are set by
+   frontend/src/ui/panels/PanelCollapseManager.ts.
+   ============================================= */
+.main-container .left-panel,
+.main-container .right-panel {
+    transition: flex-basis 0.28s ease, min-width 0.28s ease, opacity 0.2s ease, visibility 0s;
+}
+
+.main-container .console-container {
+    transition: flex-basis 0.28s ease, min-height 0.28s ease, opacity 0.2s ease, visibility 0s;
+}
+
+/* Keep sidebar content at its normal width while the panel slides closed,
+   so it clips instead of reflowing on every animation frame. */
+.left-panel > *,
+.right-panel > * {
+    min-width: 200px;
+}
+
+.main-container.left-collapsed .left-panel,
+.main-container.right-collapsed .right-panel {
+    flex-basis: 0 !important;
+    min-width: 0 !important;
+    border-width: 0 !important;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden !important;
+    pointer-events: none;
+    transition: flex-basis 0.28s ease, min-width 0.28s ease, opacity 0.2s ease, visibility 0s linear 0.28s;
+}
+
+.main-container.bottom-collapsed .console-container {
+    flex-basis: 0 !important;
+    min-height: 0 !important;
+    border-top-width: 0 !important;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    pointer-events: none;
+    transition: flex-basis 0.28s ease, min-height 0.28s ease, opacity 0.2s ease, visibility 0s linear 0.28s;
+}
+
+/* Drag handles next to a collapsed panel have nothing to resize. */
+.main-container.left-collapsed .resize-handle[data-target="left-map"],
+.main-container.right-collapsed .resize-handle[data-target="map-right"],
+.main-container.bottom-collapsed .resize-handle[data-target="content-console"] {
+    display: none;
+}
+
+/* Restoring the saved state on page load must not animate. */
+.main-container.panels-no-anim .left-panel,
+.main-container.panels-no-anim .right-panel,
+.main-container.panels-no-anim .console-container {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-container .left-panel,
+    .main-container .right-panel,
+    .main-container .console-container {
+        transition: none !important;
+    }
+}
+
+/* Arrow tabs attached to the map edge next to each panel */
+.panel-edge-tab {
+    position: absolute;
+    z-index: 1001; /* above map controls and the map-style overlay */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    background: rgba(13, 20, 37, 0.88);
+    color: var(--accent-green);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    font-family: 'Segoe UI Symbol', 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.7;
+    user-select: none;
+    transition: opacity 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.panel-edge-tab:hover,
+.panel-edge-tab:focus-visible {
+    opacity: 1;
+    background: rgba(16, 185, 129, 0.25);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
+    outline: none;
+}
+
+.panel-edge-tab.is-collapsed {
+    opacity: 0.95;
+}
+
+.panel-edge-tab--left {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 56px;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+}
+
+.panel-edge-tab--right {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 56px;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+}
+
+.panel-edge-tab--bottom {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    height: 16px;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    font-size: 15px;
+    padding-top: 2px;
+}
+
+.panel-edge-tab--bottom.is-collapsed {
+    padding-top: 7px; /* ⌃ sits high in its glyph box */
+}
+
+/* The immersive fullscreen mode (floating button) has its own exit control. */
+body.fullscreen-map-active .panel-edge-tab {
+    display: none;
+}
+
+/* Header quick toggles */
+.panel-toggle-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.panel-toggle-group .panel-toggle-btn {
+    color: var(--text-secondary, #94a3b8);
+}
+
+.panel-toggle-group .panel-toggle-btn.active {
+    color: var(--accent-green);
+    border-color: rgba(52, 211, 153, 0.3);
+}
+
+.panel-toggle-group .panel-toggle-btn svg {
+    display: block;
+}
+
+/* On narrower screens keep the header on one row: the per-panel toggles are
+   dropped (the edge tabs still cover them), only the fullscreen toggle stays. */
+@media (max-width: 1499px) {
+    .panel-toggle-group .panel-toggle-btn--panel,
+    .header-separator.panel-toggle-sep {
+        display: none;
+    }
+}

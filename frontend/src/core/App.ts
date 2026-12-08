@@ -9,6 +9,7 @@ import { settingsModal } from '../ui/SettingsModal';
 import { serverManager } from '../ui/ServerManager';
 import { modals } from '../ui/Modals';
 import { panelResizer } from '../ui/panels/PanelResizer';
+import { PanelCollapseManager } from '../ui/panels/PanelCollapseManager';
 import { SimulationNodesPanel } from '../ui/panels/left/SimulationNodesPanel';
 import { MapControlsPanel } from '../ui/panels/left/MapControlsPanel';
 import { DisplayOptionsPanel } from '../ui/panels/left/DisplayOptionsPanel';
@@ -60,6 +61,7 @@ export class App {
     private routeDrawingManager: RouteDrawingManager | null = null;
     private rangeAndBearingTool: RangeAndBearingTool | null = null;
     private commandHandler: CommandHandler;
+    private panelCollapseManager: PanelCollapseManager | null = null;
 
     // Scenario-completion notice: true once this run has had at least one
     // aircraft, so we don't fire the notice at t=0 before anything has
@@ -222,7 +224,10 @@ export class App {
                         this.rangeAndBearingTool.updateTargetPosition(
                             newAircraftData.id[i],
                             newAircraftData.lat[i],
-                            newAircraftData.lon[i]
+                            newAircraftData.lon[i],
+                            // Backend speeds are in m/s; the ruler works in knots
+                            ((newAircraftData.gs && newAircraftData.gs[i]) || newAircraftData.tas[i] || 0) / 0.514444,
+                            newAircraftData.trk[i]
                         );
                     }
                 }
@@ -431,12 +436,18 @@ export class App {
      * Initialize panel resizing
      */
     private initializePanelResizing(): void {
+        // Collapsible left / right / bottom panels (edge tabs, header toggles,
+        // Ctrl+Shift+F). The map is created later, so it is looked up lazily.
+        this.panelCollapseManager = new PanelCollapseManager(() => this.mapDisplay?.getMap());
+        this.panelCollapseManager.initialize();
+
         // Panel resizer is already instantiated as a singleton
         // Set up the reset layout button handler
         const resetButton = document.getElementById('reset-layout-btn');
         if (resetButton) {
             resetButton.addEventListener('click', () => {
                 panelResizer.resetToDefaults();
+                this.panelCollapseManager?.expandAll();
                 logger.info('App', 'Panel layout reset to defaults');
 
                 // Also reset font sizes to defaults

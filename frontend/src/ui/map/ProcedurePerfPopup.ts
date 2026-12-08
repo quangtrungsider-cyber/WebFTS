@@ -87,7 +87,9 @@ function buildSection(p: Props): HTMLElement {
   if (startSpd) box.appendChild(row(`Tốc độ đầu chặng (${startFix})`, startSpd));
   if (endAlt) box.appendChild(row(`Độ cao qua ${endFix}`, endAlt));
   if (endSpd) box.appendChild(row(`Tốc độ qua ${endFix}`, endSpd));
-  if (!hasPerf(p)) {
+  // Temporarily hidden: warning when no altitude/speed is available for the leg.
+  const SHOW_NO_PERF_WARNING = false;
+  if (SHOW_NO_PERF_WARNING && !hasPerf(p)) {
     const none = document.createElement("div");
     none.style.cssText = "color:#8a5a00;";
     none.textContent = "Chưa có độ cao/tốc độ cho chặng này (AIP không ghi hoặc chưa được nạp).";

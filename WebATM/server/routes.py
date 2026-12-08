@@ -82,6 +82,22 @@ def register_basic_routes(app, session_manager):
         session_manager: SessionManager instance for capacity checking
     """
 
+    _style_css = Path(__file__).parent.parent / "static" / "css" / "style.css"
+
+    @app.context_processor
+    def _asset_versions():
+        """Cache-busting version for style.css (file mtime).
+
+        The webpack bundles already carry ?t=..., but style.css did not. Behind
+        Cloudflare it is served with a 4-hour browser cache, so after a CSS edit
+        browsers kept the old stylesheet (the new collapsible panels did not
+        appear on fts1.vatmfts.com). The mtime changes exactly when the file does.
+        """
+        try:
+            return {"css_v": int(_style_css.stat().st_mtime)}
+        except OSError:
+            return {"css_v": int(time.time())}
+
     @app.route("/")
     def index():
         """Main page."""
