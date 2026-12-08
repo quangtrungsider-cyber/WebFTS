@@ -28,7 +28,9 @@
     "ma_code_ICAO": "C",
     "chieu_dai_than_m": 44.51,
     "_nguon": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
-    "_nguoi_dung_chon": "Nguoi dung chon toan bo 4 tau la code C ngay 2026-12-04, de kich hoat duoc ca hai loi thoat ly va tinh huong doi dau tren duong lan E."
+    "_nguoi_dung_chon": "Nguoi dung chon toan bo 4 tau la code C ngay 2026-12-04, de kich hoat duoc ca hai loi thoat ly va tinh huong doi dau tren duong lan E.",
+    "sai_canh_m": 35.8,
+    "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai['A321'] = ['C', 35.8]; nguon goc: ICAO Annex 14 Vol I Bang 1-1 (ma chu theo sai canh), sai canh theo tai lieu nha san xuat."
   },
 
   "tau_den": {
@@ -187,7 +189,20 @@
   "phan_cach_mat_dat": {
     "cong_thuc": "nua chieu dai hai tau + 20 m",
     "gia_tri_cho_A321_A321_m": 64.51,
-    "_nguon": "Guide muc 4.2 -- quy tac uu tien cua bluesky/plugins/surfacetaxi.py. Luu y plugin nay KHONG can thiep vao tau dang dieu khien bang MOVE, nen phai tu giai xung dot khi lap lich."
+    "_nguon": "Guide muc 4.2 -- quy tac uu tien cua bluesky/plugins/surfacetaxi.py. Luu y plugin nay KHONG can thiep vao tau dang dieu khien bang MOVE, nen phai tu giai xung dot khi lap lich.",
+    "pham_vi_ap_dung": "Hai tau tren CUNG mot duong lan / cung duong di. Truong hop hai duong lan song song: xem di_qua_nhau_tren_hai_duong_lan_song_song.",
+    "di_qua_nhau_tren_hai_duong_lan_song_song": {
+      "_mo_ta": "Hai tau di qua nhau tren HAI DUONG LAN SONG SONG (khac ten, gan song song, moi tau nam tren tim duong lan cua minh) khong tinh la vi pham nguong 64,5 m. Nguong do (nua than hai tau + 20 m, plugin surfacetaxi) chi ap cho hai tau tren CUNG mot duong lan.",
+      "quyet_dinh": "Nguoi dung chap nhan ngay 2026-12-05 sau khi xem so do o bien the VVDN-35L-ONLY-2CAP-DROUTE: VN202 tren duong lan D va VN101 tren duong lan E lan qua nhau o 62,2 m (khoang cach hai tim duong lan song song tai doan do), khoang ho dau canh ~26 m. Do tren quy dao: tren tuyen D khong co cho nao de VN202 dung cho ma cach duong VN101 ve ben 26 tu 64,5 m tro len, va VN101 cung khong co cho cho sach (quang duy nhat du xa con nam trong vach dung cho phia dong 35R).",
+      "dieu_kien_coi_la_song_song": {
+        "khac_ten_duong_lan": true,
+        "lech_tim_moi_tau_toi_da_m": 7.5,
+        "goc_lech_hai_doan_toi_da_deg": 15.0,
+        "khoang_cach_ngang_toi_thieu": "lon hon sai canh (khoang ho dau canh duong)"
+      },
+      "can_xac_nhan": true,
+      "ly_do_can_xac_nhan": "Chua co nguong khoang ho dau canh toi thieu trich tu van ban (Annex 14 / MANOP / quy dinh khai thac san). Kiem chung chi BAO SO LIEU (khoang cach tim, khoang ho dau canh, thoi gian) chu khong cham DAT/KHONG DAT cho truong hop nay."
+    }
   },
 
   "chay_da_cat_canh": {

@@ -280,6 +280,48 @@ def tuyen_cat_qua_35R() -> list[tuple[float, float]]:
     return [CHO_35R] + doan_tuyen("G1", CHO_35R, CHO_35L)[1:]
 
 
+#: Quy trinh tau di (nguoi dung, 2026-12-06): dung cho tai NUT E/E1
+#: (16.031055, 108.203652); khi tau den vuot them 35L thi lan thang len 35L
+#: (qua E1, cat 35R, qua G1) va DUNG CHO TREN 35L (line-up and wait) -- khong
+#: con dung o diem cho 35L tren G1. Chay da khi tau den thoat ly hoan toan +30 s.
+#: Bat bang khoa "quy_trinh_tau_di" trong file quy tac; khong co khoa -> quy
+#: trinh ba pha cu (dung o diem cho 35R, roi diem cho 35L).
+KIEU_CHO_E1 = "cho_E1_len_35L_khi_qua_them"
+
+
+def dung_quy_trinh_cho_E1(rules: dict) -> bool:
+    return rules.get("quy_trinh_tau_di", {}).get("kieu") == KIEU_CHO_E1
+
+
+def tuyen_ra_toi_E1(qua: str) -> list[tuple[float, float]]:
+    """Ben 26 -> E (hoac D roi nhap lai E) -> E1 -> DUNG tai diem cho 35R tren E1.
+
+    Nguoi dung 2026-12-06 (lan 2): diem cho la diem cho 35R tren E1
+    (16.030734, 108.202872), KHONG phai nut E/E1 (16.031055, 108.203652).
+    """
+    if qua == "D":
+        return ([BEN26, NHAP_D]
+                + doan_tuyen("D", NHAP_D, D_NAM)[1:]
+                + [D_SANG_E, NHAP_E_NAM]
+                + doan_tuyen("E", NHAP_E_NAM, GIAO_E_E1)[1:]
+                + doan_tuyen("E1", GIAO_E_E1, CHO_35R)[1:])
+    return ([BEN26] + doan_tuyen("E", NHAP_E, GIAO_E_E1)
+            + doan_tuyen("E1", GIAO_E_E1, CHO_35R)[1:])
+
+
+def tuyen_E1_len_35L() -> list[tuple[float, float]]:
+    """Diem cho 35R tren E1 -> cat 35R -> G1 -> qua diem cho 35L KHONG dung -> lineup dau 35L."""
+    return ([CHO_35R]
+            + doan_tuyen("G1", CHO_35R, CHO_35L)[1:]
+            + [LINEUP])
+
+
+def huong_cho_E1(tuyen: list) -> float:
+    """Huong mui khi dung tai nut E/E1: theo doan cuoi cua tuyen lan toi do."""
+    a = next(p for p in reversed(tuyen[:-1]) if hav_m(p, tuyen[-1]) > 2.0)
+    return _hdg(a, tuyen[-1])
+
+
 def tuyen_len_duong_CHC() -> list[tuple[float, float]]:
     """Diem cho 35L (tren G1) -> lineup dau 35L.
 
@@ -311,6 +353,122 @@ XA_DA_THOAT_LY = {
            (16.057199, 108.196412, 10), (16.057250, 108.196800, 8),
            (16.057200, 108.197400, 0), (16.057200, 108.198800, 8)],
 }
+
+
+# --------------------------------------------------------------------------
+# Xa da + thoat ly CHAM (nguoi dung 2026-12-06): khoi "xa_da_thoat_ly" trong
+# file quy tac cua tung kich ban. Xa da qua nhanh tai G4/G6; re khoi 35L phai
+# duoi 10 kt; G6 mat 80-85 s tu nguong toi khi roi han 35L. Khong co khoi do ->
+# giu nguyen chuoi ban 40 va toc do lan chung.
+# --------------------------------------------------------------------------
+def chuoi_xa_da_tu(xdtl, loi: str) -> list[tuple[float, float, float]]:
+    """Chuoi ADDWPT xa da + thoat ly [(lat, lon, spd_kt)] theo khoi quy tac (hoac ban 40)."""
+    if not xdtl:
+        return list(XA_DA_THOAT_LY[loi])
+    ch = [(*diem_tren_tim_35L(m), sp) for m, sp in xdtl["chuoi"][loi]["tren_tim_35L"]]
+    # Doan ngoai duong CHC (ghim 0 kt roi di tiep) giu nguyen tu chuoi ban 40.
+    return ch + [q for q in XA_DA_THOAT_LY[loi] if abs(truc_35L(q[0], q[1])[1]) > 10.0]
+
+
+def diem_re_tu(xdtl, loi: str):
+    """Diem re khoi 35L (diem cuoi tren tim cua chuoi), None khi dung chuoi ban 40."""
+    if not xdtl:
+        return None
+    return diem_tren_tim_35L(xdtl["chuoi"][loi]["tren_tim_35L"][-1][0])
+
+
+def tuyen_tu_xong_xa_da(xdtl, loi: str, xong) -> list[tuple[float, float]]:
+    """Tuyen MOVE tu diem xong xa da ve ben. Xong xa da truoc diem re (con tren
+    tim 35L) thi lan tiep doc tim toi diem re roi moi re, khong cat cheo."""
+    tuyen = tuyen_vao_ben(loi)
+    if xong is None or xong[0] is None:
+        return tuyen
+    xong = tuple(xong)
+    re = diem_re_tu(xdtl, loi)
+    if re is not None and truc_35L(*xong)[0] < truc_35L(*re)[0] - 3.0:
+        return [xong, re] + tuyen
+    return [xong] + tuyen
+
+
+def _cat_sau_moc(pts: list, moc: tuple, them_m: float):
+    """Chia tuyen tai diem nam SAU diem gan moc nhat them `them_m` met (theo duong di)."""
+    s, tot, doan = 0.0, (1e18, 0.0), []
+    for a, b in zip(pts, pts[1:]):
+        d = hav_m(a, b)
+        doan.append((a, b, s, d))
+        n = max(1, int(d))
+        for k in range(n + 1):
+            f = k / n
+            kc = hav_m((a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f), moc)
+            if kc < tot[0]:
+                tot = (kc, s + d * f)
+        s += d
+    s_cat = min(tot[1] + them_m, s)
+    for i, (a, b, s0, d) in enumerate(doan):
+        if s0 + d >= s_cat:
+            f = (s_cat - s0) / d if d > 0 else 1.0
+            p = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+            return pts[:i + 1] + [p], [p] + pts[i + 1:]
+    return pts, [pts[-1]]
+
+
+#: Tau den coi la "re xong" khi tam tau cach tim 35L tu muc nay (m): mep duong
+#: CHC 22,5 m + 7,5 m (cung nguong 30 m cua muc B6 trong kiem chung).
+RE_XONG_LECH_TIM_M = 30.0
+#: Tang toc sau khi re xong: buoc tang toi da moi nhip MOVE (kt).
+TANG_TOC_MOI_NHIP_KT = 3.0
+
+
+def mau_vacate(tuyen: list, t0: float, moc: tuple, than_m: float, v_kt,
+               v_sau_re_kt=None) -> list:
+    """Chuoi mau MOVE tau den: tu dau tuyen toi khi DUOI tau vuot moc thoat ly
+    them 5 m chay v_kt (re khoi 35L duoi 10 kt); phan con lai dung toc do lan
+    chung. v_kt None -> nhu cu.
+
+    v_sau_re_kt (nguoi dung 2026-12-06): khi tam tau da cach tim 35L tu
+    RE_XONG_LECH_TIM_M tro len (re xong, ra khoi mep duong CHC) thi tang dan
+    len v_sau_re_kt, khong lan 9 kt toi tan moc thoat ly nua.
+    """
+    if v_kt is None:
+        return mau_theo_thoi_gian(tuyen, t0)
+    p1, p2 = _cat_sau_moc(tuyen, moc, than_m + 5.0)
+    if v_sau_re_kt is None:
+        v_sau_re_kt = v_kt
+    ra, t = [], t0
+    v_now = v_kt
+    da_re = False
+    for x, y in zip(p1, p1[1:]):
+        d = hav_m(x, y)
+        if d < 0.5:
+            continue
+        hdg = _hdg(x, y)
+        di = 0.0
+        while di < d - 1e-6:
+            f = di / d
+            la, lo = x[0] + (y[0] - x[0]) * f, x[1] + (y[1] - x[1]) * f
+            if not da_re and abs(truc_35L(la, lo)[1]) >= RE_XONG_LECH_TIM_M:
+                da_re = True
+            if da_re:
+                v_now = min(v_sau_re_kt, v_now + TANG_TOC_MOI_NHIP_KT)
+            ra.append((t, la, lo, hdg, v_now))
+            di += v_now * KT * MOVE_DT
+            t += MOVE_DT
+    return ra + mau_theo_thoi_gian(p2, t)
+
+
+def t_duoi_qua_moc(mau: list, moc: tuple, than_m: float, t0: float) -> float:
+    """Thoi diem DUOI tau vuot moc: sau diem GAN MOC NHAT tren ca tuyen, lan dau cach moc > than_m.
+
+    Khong dung cuc tieu cuc bo dau tien: khi tau lan doc tim 35L toi diem re,
+    khoang cach toi moc giam roi tang nhe -> bao "da qua moc" luc chua re
+    (do 2026-12-06: tau di len 35L khi tau den vua re vao G6)."""
+    if not mau:
+        return t0
+    i_gan = min(range(len(mau)), key=lambda i: hav_m((mau[i][1], mau[i][2]), moc))
+    for t, la, lo, _h, _s in mau[i_gan:]:
+        if hav_m((la, lo), moc) > than_m:
+            return t
+    return mau[-1][0]
 
 
 def diem_cuoi_thoat_ly(loi: str) -> tuple[float, float]:
@@ -400,6 +558,11 @@ def vi_tri_luc(mau: list, t: float):
     if not mau or t < mau[0][0] or t > mau[-1][0]:
         return None
     i = min(int((t - mau[0][0]) / MOVE_DT), len(mau) - 1)
+    if i + 1 < len(mau) and mau[i + 1][0] > mau[i][0]:
+        f = (t - mau[i][0]) / (mau[i + 1][0] - mau[i][0])
+        if 0.0 <= f <= 1.0:   # noi suy tuyen tinh giua hai mau MOVE
+            return (mau[i][1] + f * (mau[i + 1][1] - mau[i][1]),
+                    mau[i][2] + f * (mau[i + 1][2] - mau[i][2]))
     return (mau[i][1], mau[i][2])
 
 
@@ -419,6 +582,16 @@ def _tren_doan_E(p) -> bool:
     return math.hypot(px - (ax_ + f * dx), py - (ay_ + f * dy)) <= 25.0
 
 
+NGA_E4 = (16.04915, 108.20100)
+#: Duoi muc nay thi hai tau chac chan cung duong lan / giao lo (E-D song song ~62 m).
+NGUONG_SONG_SONG_M = 55.0
+BAN_KINH_NGA_E4_M = 120.0
+
+
+def _trong_vung_xet(p) -> bool:
+    return _tren_doan_E(p) or hav_m(p, NGA_E4) <= BAN_KINH_NGA_E4_M
+
+
 def co_doi_dau(mau_dep: list, mau_arr: list) -> tuple[bool, float, float]:
     """Hai tau co cung o tren doan E xet doi dau, gan hon muc phan cach khong?
 
@@ -431,14 +604,17 @@ def co_doi_dau(mau_dep: list, mau_arr: list) -> tuple[bool, float, float]:
     t1 = min(mau_dep[-1][0], mau_arr[-1][0])
     gan_nhat, luc = 1e9, 0.0
     t = t0
+    # Buoc 1 s (khong phai MOVE_DT): hai chuoi MOVE co the lech pha 1 s.
+    # Xet ca vung NGA E4/E: tau den re tu E4 vao E ve ben 26 cat qua tau di
+    # dang lan tren E -- do duoc 14,5 m o kich ban 4 phut (2026-12-06).
     while t <= t1:
         pd = vi_tri_luc(mau_dep, t)
         pa = vi_tri_luc(mau_arr, t)
-        if pd and pa and _tren_doan_E(pd) and _tren_doan_E(pa):
+        if pd and pa and _trong_vung_xet(pd) and _trong_vung_xet(pa):
             d = hav_m(pd, pa)
             if d < gan_nhat:
                 gan_nhat, luc = d, t
-        t += MOVE_DT
+        t += 1.0
     return gan_nhat < SEP_MAT_DAT_M, luc, gan_nhat
 
 
@@ -480,6 +656,18 @@ def t_het(mau: list) -> float:
     return mau[-1][0] if mau else 0.0
 
 
+#: Khoi xa da / thoat ly cham cua CHINH kich ban nay (None -> chuoi ban 40).
+XDTL = RULES.get("xa_da_thoat_ly")
+
+
+def mau_tau_den(loi: str, xong, t0: float) -> list:
+    """Chuoi MOVE tau den (A321 cua kich ban nay) tu diem xong xa da ve ben."""
+    moc = MOC_G4 if loi == "G4" else MOC_G6
+    return mau_vacate(tuyen_tu_xong_xa_da(XDTL, loi, xong), t0, moc, THAN_M,
+                      float(XDTL["toc_do_vacate_kt"]) if XDTL else None,
+                      XDTL.get("toc_do_sau_khi_re_xong_kt") if XDTL else None)
+
+
 def lap_lich() -> dict:
     """Dung lich 4 tau. Tra ve dict mo ta day du de sinh lenh va de kiem chung."""
     calib = {}
@@ -498,32 +686,25 @@ def lap_lich() -> dict:
         G4 con 81 m -- do mai khong bao gio thay duoi vuot moc.
         """
         moc = MOC_G4 if loi == "G4" else MOC_G6
-        tuyen = tuyen_vao_ben(loi)
         d = xong_xa_da.get(loi, {})
-        if d.get("lat") is not None:
-            tuyen = [(d["lat"], d["lon"])] + tuyen
-        mau = mau_theo_thoi_gian(tuyen, t0)
-        da_qua = False
-        for i, (t, la, lo, _h, _s) in enumerate(mau):
-            kc = hav_m((la, lo), moc)
-            if not da_qua:
-                # "qua moc" = da di qua diem gan moc nhat va bat dau xa dan ra
-                if i + 1 < len(mau) and hav_m((mau[i + 1][1], mau[i + 1][2]), moc) > kc:
-                    da_qua = True
-            elif kc > THAN_M:        # duoi (mui tru mot than tau) da vuot moc
-                return t
-        return mau[-1][0] if mau else t0
+        mau = mau_tau_den(loi, (d.get("lat"), d.get("lon")), t0)
+        return t_duoi_qua_moc(mau, moc, THAN_M, t0)
     # Moc KY THUAT de chuyen tu dan duong sang MOVE: thoi diem tau XONG XA DA
     # (giam con <= 12 kt) KEM VI TRI that luc do. Phai co ca vi tri, vi chuoi
     # MOVE bat buoc bat dau dung cho tau dang dung (Guide muc 4.2).
     xong_xa_da = calib.get("xong_xa_da", {})
 
-    T_RA_E = t_het(mau_theo_thoi_gian(tuyen_ra_qua_E(), 0.0))
-    T_RA_D = t_het(mau_theo_thoi_gian(tuyen_ra_qua_D(), 0.0))
+    CHO_E1 = dung_quy_trinh_cho_E1(RULES)
+    T_RA_E = t_het(mau_theo_thoi_gian(tuyen_ra_toi_E1("E") if CHO_E1 else tuyen_ra_qua_E(), 0.0))
+    T_RA_D = t_het(mau_theo_thoi_gian(tuyen_ra_toi_E1("D") if CHO_E1 else tuyen_ra_qua_D(), 0.0))
     T_CAT_35R = t_het(mau_theo_thoi_gian(tuyen_cat_qua_35R(), 0.0))
     T_LEN_CHC = t_het(mau_theo_thoi_gian(tuyen_len_duong_CHC(), 0.0))
+    #: Quy trinh cho o E1: lan mot mach tu nut E/E1 len toi dau 35L.
+    T_E1_LEN = t_het(mau_theo_thoi_gian(tuyen_E1_len_35L(), 0.0))
     TRE_QUA_THEM_S = RULES["dieu_kien_chuyen_pha"]["A_tau_di_duoc_phep_len_35L"]["pha_1_cat_qua_35R"][
         "tre_sau_khi_qua_them_s"]
+    if CHO_E1:
+        TRE_QUA_THEM_S = RULES["quy_trinh_tau_di"]["tre_sau_khi_tau_den_vuot_them_s"]
 
     DEM_TOI_CHO_S = 60.0     # tau di phai toi diem cho truoc khi tau den vuot them
 
@@ -531,12 +712,31 @@ def lap_lich() -> dict:
     # (416 s qua E, 448 s qua D) DAI HON thoi gian bay CADAS -> cham banh
     # (406 s do bang mo phong). Neu neo tau den vao t=0 thi tau di buoc phai
     # xuat phat truoc thoi diem 0 -- khong bieu dien duoc.
-    def dung_lich(tuyen_dep: list[str]) -> dict:
+    def dung_lich(tuyen_dep: list[str], dem_toi_cho_s: float = DEM_TOI_CHO_S) -> dict:
         arr, dep = [], []
+        # Ca HAI gian cach deu co dinh theo yeu cau: tau den cach nhau GIAN_ARR_S
+        # tai CADAS, tau di cach nhau GIAN_DEP_S luc roi ben. Truoc 2026-12-05,
+        # moc cham banh cua tau den i duoc neo vao thoi gian lan ra cua TAU DI i,
+        # nen khi tau di doi sang tuyen D (dai hon E 32 s) thi tau den cung bi
+        # day muon 32 s -- do duoc 572 s thay vi 540 s o bien the DROUTE. Loi an
+        # suot thoi gian nhanh D chua kich hoat lan nao.
+        # Nay: chenh lech do dai tuyen do thoi gian cho o diem cho hap thu. Moc
+        # chung lay theo tau di can nhieu thoi gian nhat (bu >= 0), de MOI tau di
+        # van toi diem cho truoc khi tau den vuot them it nhat DEM_TOI_CHO_S.
+        # Khi moi tau di cung tuyen va GIAN_ARR_S == GIAN_DEP_S thi bu = 0.0 va
+        # bieu thuc duoi day trung tung phep tinh voi ban cu (giu nguyen byte).
+        t_ra = [T_RA_D if tuyen_dep[i] == "D" else T_RA_E for i in range(SO_CAP)]
+        # Quy trinh cho o E1: moc chung KHONG phu thuoc lua chon E/D (lay tuyen
+        # dai nhat cho moi tau). Neu khong, doi mot tau sang D lam ca lich tau den
+        # truot so voi tau di 32 s -> ly do doi tuyen mat hieu luc, con tuyen D
+        # lai cat tau den o nga E4 (do duoc 14,5 m o ban 4 phut 2026-12-06).
+        t_ra_bu = [max(T_RA_D, T_RA_E)] * SO_CAP if CHO_E1 else t_ra
+        bu = max([0.0] + [(t_ra_bu[i] - t_ra_bu[0]) + i * (GIAN_DEP_S - GIAN_ARR_S)
+                          for i in range(SO_CAP)])
         for i in range(SO_CAP):
-            T_RA = T_RA_D if tuyen_dep[i] == "D" else T_RA_E
+            T_RA = t_ra[i]
             t_roi_ben = i * GIAN_DEP_S
-            t_vuot_them = t_roi_ben + T_RA + DEM_TOI_CHO_S
+            t_vuot_them = i * GIAN_ARR_S + t_ra_bu[0] + dem_toi_cho_s + bu
             loi = "G4" if i % 2 == 0 else "G6"   # luan phien, dung quy luat cap 1-2
             t_toi_G = t_vuot_them + xong_xa_da.get(loi, {}).get("tre_s", 55.0)
             t_tl = t_duoi_vuot_moc(loi, t_toi_G)   # duoi tau den vuot moc thoat ly
@@ -556,6 +756,19 @@ def lap_lich() -> dict:
             #  2) Len long duong CHC chi khi tau den da thoat ly han.
             #  3) Chay da khi duoi tau den vuot moc thoat ly + 30 s.
             t_cat = t_vuot_them + TRE_QUA_THEM_S
+            if CHO_E1:
+                # Quy trinh cho o E1 (2026-12-06): roi E1 ngay khi tau den vuot
+                # them, lan mot mach len dau 35L roi dung cho; chay da DUNG luc
+                # duoi tau den vuot moc thoat ly + 30 s.
+                dep.append({
+                    "id": f"VN{201 + i}", "loai": ACTYPE, "sid": SID,
+                    "t_roi_ben": t_roi_ben, "t_toi_cho": t_roi_ben + T_RA,
+                    "t_cat_35R": t_cat, "t_lineup": t_cat,
+                    "t_lineup_xong": t_cat + T_E1_LEN,
+                    "t_chay_da": t_tl + TRE_HUAN_LENH_S,
+                    "tuyen": tuyen_dep[i], "_doi_tuyen_vi": None,
+                })
+                continue
             t_len = max(t_tl, t_cat + T_CAT_35R)
             dep.append({
                 "id": f"VN{201 + i}", "loai": ACTYPE, "sid": SID,
@@ -566,35 +779,156 @@ def lap_lich() -> dict:
                 "t_chay_da": max(t_tl + TRE_HUAN_LENH_S, t_len + T_LEN_CHC),
                 "tuyen": tuyen_dep[i], "_doi_tuyen_vi": None,
             })
-        # Tau den #2 phai cach tau den #1 dung GIAN_ARR_S tai CADAS. Vi ca hai
-        # tau di cach nhau dung GIAN_DEP_S va GIAN_ARR_S == GIAN_DEP_S nen dieu
-        # nay tu thoa man KHI hai tau di dung chung mot tuyen. Neu khac tuyen
-        # thi lech dung bang chenh lech do dai hai tuyen -- bao ra de biet.
         return {"arr": arr, "dep": dep}
 
-    # Vong 1: gia dinh ca hai tau di dung tuyen E, roi kiem doi dau tren doan E.
-    # Neu phai doi sang D thi do dai tuyen thay doi -> dung lai lich mot lan nua.
+    # Chon tuyen E/D LAP DEN KHI HOI TU. Moi vong xet lai MOI tau di (ke ca tau
+    # da doi sang D): neu di tuyen E thi co doi dau tren doan E voi lich hien tai
+    # khong? Phai xet lai vi doi tuyen lam thay doi moc chung (bien bu trong
+    # dung_lich), nen ly do doi tuyen cua vong truoc co the khong con dung voi
+    # lich cuoi. Hoi tu = ket qua chon tuyen trung voi chinh lich sinh ra no.
     tuyen_dep = ["E"] * SO_CAP
     ly_do = [None] * SO_CAP
-    for _vong in range(3):
+    dem_chon = DEM_TOI_CHO_S
+    if CHO_E1:
+        # Quy trinh cho o diem cho 35R tren E1 (2026-12-06): tau den ve ben 26 va
+        # tau di roi ben 26 dung chung doan ben 26 - E4 - E. Lech pha den/di (thoi
+        # gian tau di cho san o diem cho truoc khi tau den vuot them) duoc CHON
+        # sao cho toan bo quang lan ra cua moi tau di (tuyen E) cach toan bo quang
+        # lan vao cua moi tau den (ke ca ARR_KEEP_S dung o ben) >= SEP_MAT_DAT_M.
+        # Do tren CHINH chuoi mau se phat ra MOVE, buoc 1 s, noi suy.
+        import bisect
+
+        def _vt(mau, t):
+            ts = [m[0] for m in mau]
+            if t < ts[0] or t > ts[-1]:
+                return None
+            k = bisect.bisect_right(ts, t) - 1
+            if k >= len(mau) - 1:
+                return (mau[-1][1], mau[-1][2])
+            f = (t - ts[k]) / max(ts[k + 1] - ts[k], 1e-9)
+            return (mau[k][1] + f * (mau[k + 1][1] - mau[k][1]),
+                    mau[k][2] + f * (mau[k + 1][2] - mau[k][2]))
+
+        _D_PL = [xy(*q) for q in doan_tuyen("D", NHAP_D, D_NAM)]
+
+        def _tren_D(p_) -> bool:
+            """Tau dang tren chinh duong lan D (song song E), khong phai san do
+            hay doan sat nut Nhap D (verifier tinh la cung duong lan: do 57 m)."""
+            if hav_m(p_, NHAP_D) < 150.0:   # gom ca khuc cua D cach Nhap D ~102 m
+                return False
+            px_, py_ = xy(*p_)
+            for (ax_, ay_), (bx_, by_) in zip(_D_PL, _D_PL[1:]):
+                dx_, dy_ = bx_ - ax_, by_ - ay_
+                l2_ = dx_ * dx_ + dy_ * dy_
+                f_ = max(0.0, min(1.0, ((px_ - ax_) * dx_ + (py_ - ay_) * dy_) / max(l2_, 1e-9)))
+                if math.hypot(px_ - ax_ - f_ * dx_, py_ - ay_ - f_ * dy_) <= 15.0:
+                    return True
+            return False
+
+        def _gan_nhat(m1, m2, song_song=False):
+            """Lan vi pham dau tien (khoang cach, luc) hoac (1e9, 0). m1 = tau di.
+            song_song: khi tau di dang tren chinh duong lan D thi hai tau di qua
+            nhau tren hai duong lan song song (B11) -> nguong NGUONG_SONG_SONG_M."""
+            t0, t1 = max(m1[0][0], m2[0][0]), min(m1[-1][0], m2[-1][0])
+            best, t = (1e9, 0.0), t0
+            while t <= t1:
+                p1 = _vt(m1, t)
+                d_ = hav_m(p1, _vt(m2, t))
+                ng = NGUONG_SONG_SONG_M if (song_song and _tren_D(p1)) else SEP_MAT_DAT_M
+                if d_ < ng and d_ < best[0]:
+                    best = (d_, t)
+                t += 1.0
+            return best
+
+        def _chon_tuyen(lich_):
+            """Moi tau di: tuyen E neu khong xung dot, khong thi D. Tra ve
+            (tuyen, ly_do, None) hoac (None, None, (dep, arr, m, luc)) neu ca
+            hai tuyen deu xung dot."""
+            mau_a = []
+            for a_ in lich_["arr"]:
+                ma = mau_tau_den(a_["loi_thoat"], a_["diem_xong_xa_da"], a_["t_toi_G"])
+                mau_a.append((a_["id"], ma + [(ma[-1][0] + ARR_KEEP_S,) + tuple(ma[-1][1:])]))
+            tuyen_, ly_, mau_truoc = [], [], None
+            for d_ in lich_["dep"]:
+                xd_E = None
+                for q in ("E", "D"):
+                    md = mau_theo_thoi_gian(tuyen_ra_toi_E1(q), d_["t_roi_ben"])
+                    xd = None
+                    doi = list(mau_a) + ([("tau di truoc", mau_truoc)] if mau_truoc else [])
+                    for ten, ma in doi:
+                        if ma[-1][0] < md[0][0] or md[-1][0] < ma[0][0]:
+                            continue
+                        gan, luc = _gan_nhat(md, ma, song_song=(q == "D"))
+                        if gan < 1e9:
+                            xd = (d_["id"], ten, gan, luc)
+                            break
+                    if xd is None:
+                        tuyen_.append(q)
+                        ly_.append(None if q == "E" else
+                                   f"tuyen E gap {xd_E[1]} luc {fmt(xd_E[3])}, cach nhau {xd_E[2]:.0f} m "
+                                   f"< {SEP_MAT_DAT_M:.1f} m")
+                        mau_truoc = md
+                        break
+                    if q == "E":
+                        xd_E = xd
+                else:
+                    return None, None, xd
+            return tuyen_, ly_, None
+
+        thu = []
+        for dem in range(int(DEM_TOI_CHO_S), int(DEM_TOI_CHO_S) + 241, 2):
+            tuyen_moi, ly_moi_, xd = _chon_tuyen(dung_lich(tuyen_dep, float(dem)))
+            if xd is None:
+                dem_chon = float(dem)
+                tuyen_dep, ly_do = tuyen_moi, ly_moi_
+                break
+            thu.append((dem, xd))
+        else:
+            raise SystemExit("Khong tim duoc lech pha den/di nao tranh duoc xung dot mat dat: "
+                             + "; ".join(f"{x[0]} s: {x[1][0]}-{x[1][1]} {x[1][2]:.0f} m luc {x[1][3]:.0f}" for x in thu[::12]))
+        if thu:
+            print(f"  Lech pha den/di: tau di cho san o diem cho {dem_chon:.0f} s truoc khi tau den "
+                  f"vuot them (thu {len(thu)} gia tri nho hon deu xung dot, vd {thu[0][1][0]}-"
+                  f"{thu[0][1][1]} cach {thu[0][1][2]:.0f} m)")
+    for _vong in range(6 if not CHO_E1 else 0):
         lich = dung_lich(tuyen_dep)
-        doi = False
+        moi, ly_moi = [], []
         for i, d in enumerate(lich["dep"]):
-            if tuyen_dep[i] == "D":
-                continue
-            mau_dep = mau_theo_thoi_gian(tuyen_ra_qua_E(), d["t_roi_ben"])
-            for a in lich["arr"]:
-                mau_arr = mau_theo_thoi_gian(tuyen_vao_ben(a["loi_thoat"]), a["t_thoat_ly"])
+            mau_dep = mau_theo_thoi_gian(tuyen_ra_toi_E1("E") if CHO_E1 else tuyen_ra_qua_E(),
+                                         d["t_roi_ben"])
+            chon, ly = "E", None
+            # Quy trinh cho o E1 + thoat ly cham (2026-12-06): doi sang D lam
+            # moc chung `bu` doi ca lich, va voi lich moi tuyen E lai khong vuong
+            # -> lap E/D vo han. Da doi sang D thi GIU D (don dieu nen hoi tu);
+            # tuyen D duoc kiem lai doc lap trong mo phong (B3/B10).
+            # (2026-12-06: moc chung khong con phu thuoc E/D o che do cho E1,
+            # nen khong can "da D thi giu D" nua; tuyen D cung phai duoc kiem.)
+            mau_arrs = [(a, mau_tau_den(a["loi_thoat"], a["diem_xong_xa_da"], a["t_toi_G"]))
+                        for a in lich["arr"]]
+            for a, mau_arr in mau_arrs:
                 va, luc, gan = co_doi_dau(mau_dep, mau_arr)
                 if va:
-                    tuyen_dep[i] = "D"
-                    ly_do[i] = (f"doi dau {a['id']} tren doan E luc {fmt(luc)}, "
-                                f"cach nhau {gan:.0f} m < {SEP_MAT_DAT_M:.1f} m")
-                    doi = True
+                    chon = "D"
+                    ly = (f"doi dau {a['id']} tren doan E/nga E4 luc {fmt(luc)}, "
+                          f"cach nhau {gan:.0f} m < {SEP_MAT_DAT_M:.1f} m")
                     break
-        if not doi:
+            if chon == "D" and CHO_E1:
+                mau_D = mau_theo_thoi_gian(tuyen_ra_toi_E1("D"), d["t_roi_ben"])
+                for a, mau_arr in mau_arrs:
+                    va, luc, gan = co_doi_dau(mau_D, mau_arr)
+                    if va:
+                        raise SystemExit(f"{d['id']}: ca tuyen E ({ly}) lan tuyen D (gap {a['id']} "
+                                         f"luc {fmt(luc)}, {gan:.0f} m) deu xung dot.")
+            moi.append(chon)
+            ly_moi.append(ly)
+        if moi == tuyen_dep:
+            ly_do = ly_moi
             break
-    lich = dung_lich(tuyen_dep)
+        tuyen_dep, ly_do = moi, ly_moi
+    else:
+        if not CHO_E1:
+            raise SystemExit(f"Chon tuyen E/D khong hoi tu sau 6 vong: {tuyen_dep}")
+    lich = dung_lich(tuyen_dep, dem_chon)
     # Doi CA LICH sao cho moc som nhat >= 0. Neu de gia tri am thi ham fmt() kep
     # ve 0 va GIAN CACH BI CO LAI -- da do duoc tau den cach nhau 216 s thay vi
     # 240 s vi tau den #1 tinh ra -24 s.
@@ -613,14 +947,16 @@ def lap_lich() -> dict:
         if d["t_toi_cho"] > d["t_cat_35R"] + 0.5:
             raise SystemExit(f"{d['id']}: toi diem cho tren E1 {fmt(d['t_toi_cho'])} > duoc "
                              f"phep cat qua 35R {fmt(d['t_cat_35R'])} -- khong kip.")
-        if d["t_cat_35R"] + T_CAT_35R > d["t_lineup"] + 0.5:
+        if not CHO_E1 and d["t_cat_35R"] + T_CAT_35R > d["t_lineup"] + 0.5:
             raise SystemExit(f"{d['id']}: cat qua 35R xong {fmt(d['t_cat_35R'] + T_CAT_35R)} > "
                              f"duoc phep len 35L {fmt(d['t_lineup'])} -- khong kip.")
         if d["t_lineup_xong"] > d["t_chay_da"] + 0.5:
             raise SystemExit(f"{d['id']}: len toi dau 35L {fmt(d['t_lineup_xong'])} > duoc phep "
                              f"chay da {fmt(d['t_chay_da'])} -- khong kip.")
     lich.update({"t_bay": t_bay, "xong_xa_da": xong_xa_da,
-                 "T_RA_E": T_RA_E, "T_RA_D": T_RA_D, "T_LEN_CHC": T_LEN_CHC,
+                 "T_RA_E": T_RA_E, "T_RA_D": T_RA_D,
+                 "T_LEN_CHC": T_E1_LEN if CHO_E1 else T_LEN_CHC,
+                 "quy_trinh_tau_di": KIEU_CHO_E1 if CHO_E1 else "ba_pha_cho_35R_cho_35L",
                  "tre_qua_them_s": TRE_QUA_THEM_S})
     return lich
 
@@ -648,7 +984,7 @@ def lenh_arr(a: dict, star: list, alt: dict, coords: dict) -> list[tuple[float, 
     # Noi tiep chuoi XA DA + THOAT LY (nguyen van tu ban 40). Khong co doan nay
     # thi nguong 35L la waypoint cuoi va engine XOA TAU ngay khi toi noi
     # (Guide muc 4.1).
-    for la_, lo_, spd in XA_DA_THOAT_LY[a["loi_thoat"]]:
+    for la_, lo_, spd in chuoi_xa_da_tu(XDTL, a["loi_thoat"]):
         L.append((a["t_cadas"], f"{a['id']} ADDWPT {la_:.6f},{lo_:.6f} 0 {spd}"))
     L.append((a["t_cadas"], f"{a['id']} LNAV ON"))
     L.append((a["t_cadas"], f"{a['id']} VNAV ON"))
@@ -672,10 +1008,7 @@ def lenh_arr(a: dict, star: list, alt: dict, coords: dict) -> list[tuple[float, 
     # cua ban 40 -- cho tau CHUA BAO GIO toi, nen lenh MOVE dau tien keo tau
     # 1.400 m trong 1 giay (2962 kt), dung hien tuong nguoi dung thay: tau bien
     # mat luc con 120 kt roi hien ra o G4/G6.
-    tuyen = tuyen_vao_ben(a["loi_thoat"])
-    if a.get("diem_xong_xa_da") and a["diem_xong_xa_da"][0] is not None:
-        tuyen = [tuple(a["diem_xong_xa_da"])] + tuyen
-    mau = mau_theo_thoi_gian(tuyen, a["t_toi_G"])
+    mau = mau_tau_den(a["loi_thoat"], a.get("diem_xong_xa_da"), a["t_toi_G"])
     L += mau_thanh_lenh(a["id"], mau)
     L.append((t_het(mau) + ARR_KEEP_S, f"DEL {a['id']}"))
     return L
@@ -700,7 +1033,11 @@ def ghim_thanh_lenh(acid: str, p, hdg: float, t0: float, t1: float
 def lenh_dep(d: dict, sid_chain: list) -> list[tuple[float, str]]:
     """CRE tai ben -> lan ra -> cho -> len 35L -> chay da -> SID -> DEL."""
     L = []
-    tuyen = tuyen_ra_qua_D() if d["tuyen"] == "D" else tuyen_ra_qua_E()
+    cho_E1 = dung_quy_trinh_cho_E1(RULES)
+    if cho_E1:
+        tuyen = tuyen_ra_toi_E1(d["tuyen"])
+    else:
+        tuyen = tuyen_ra_qua_D() if d["tuyen"] == "D" else tuyen_ra_qua_E()
     ghi_chu = f"tuyen {d['tuyen']}"
     if d["_doi_tuyen_vi"]:
         ghi_chu += f" (doi tu E sang D: {d['_doi_tuyen_vi']})"
@@ -713,6 +1050,9 @@ def lenh_dep(d: dict, sid_chain: list) -> list[tuple[float, str]]:
 
     mau = mau_theo_thoi_gian(tuyen, d["t_roi_ben"])
     L += mau_thanh_lenh(d["id"], mau)
+    if cho_E1:
+        L += lenh_cho_E1_len_35L(d, tuyen, t_het(mau))
+        return L + lenh_chay_da(d, sid_chain)
     # 1) Cho tai diem cho tren E1 den khi tau den bay qua them 35L duoc 5 giay.
     hdg_cho = RULES["tuyen_lan_ra_mac_dinh_qua_E"]["diem"][-1]["huong_mui_deg"]
     L += ghim_thanh_lenh(d["id"], CHO_35R, hdg_cho, t_het(mau), d["t_cat_35R"])
@@ -725,7 +1065,26 @@ def lenh_dep(d: dict, sid_chain: list) -> list[tuple[float, str]]:
     mau3 = mau_theo_thoi_gian(tuyen_len_duong_CHC(), d["t_lineup"])
     L += mau_thanh_lenh(d["id"], mau3)
     L += ghim_thanh_lenh(d["id"], LINEUP, HDG_35L, t_het(mau3), d["t_chay_da"])
+    return L + lenh_chay_da(d, sid_chain)
 
+
+def lenh_cho_E1_len_35L(d: dict, tuyen_ra: list, t_toi_E1: float, rules: dict | None = None
+                        ) -> list[tuple[float, str]]:
+    """Dung cho tai diem cho 35R tren E1 -> lan len 35L -> dung cho tren 35L toi luc chay da."""
+    # Huong mui khi dung cho: lay tu quy tac (nguoi dung 2026-12-06: 263 do),
+    # neu khong co thi theo doan cuoi cua tuyen lan toi.
+    hdg = (rules or RULES).get("quy_trinh_tau_di", {}).get("diem_cho", {}).get("huong_mui_deg")
+    hdg = float(hdg) if hdg is not None else huong_cho_E1(tuyen_ra)
+    L = ghim_thanh_lenh(d["id"], CHO_35R, hdg, t_toi_E1, d["t_lineup"])
+    mau = mau_theo_thoi_gian(tuyen_E1_len_35L(), d["t_lineup"])
+    L += mau_thanh_lenh(d["id"], mau)
+    L += ghim_thanh_lenh(d["id"], LINEUP, HDG_35L, t_het(mau), d["t_chay_da"])
+    return L
+
+
+def lenh_chay_da(d: dict, sid_chain: list) -> list[tuple[float, str]]:
+    """Chay da + SID (dung chung cho ca hai quy trinh len duong CHC)."""
+    L = []
     # Chay da theo SID BUNTA 2G. Diem dau cua SID (DN456) nam NGAY TREN tim 35L
     # cach nguong 2089 m -- do chinh la diem roi dat that cua phuong thuc, nen
     # KHONG phai tu chen diem roi dat nhu khi dung SADIN1G. Tau chay thang doc

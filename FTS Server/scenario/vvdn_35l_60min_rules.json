@@ -27,7 +27,9 @@
     "ma_code_ICAO": "C",
     "chieu_dai_than_m": 44.51,
     "_nguon": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
-    "_nguoi_dung_chon": "Nguoi dung chon toan bo 4 tau la code C ngay 2026-12-04, de kich hoat duoc ca hai loi thoat ly va tinh huong doi dau tren duong lan E."
+    "_nguoi_dung_chon": "Nguoi dung chon toan bo 4 tau la code C ngay 2026-12-04, de kich hoat duoc ca hai loi thoat ly va tinh huong doi dau tren duong lan E.",
+    "sai_canh_m": 35.8,
+    "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai['A321'] = ['C', 35.8]; nguon goc: ICAO Annex 14 Vol I Bang 1-1 (ma chu theo sai canh), sai canh theo tai lieu nha san xuat."
   },
   "tau_den": {
     "so_luong": 2,
@@ -322,7 +324,19 @@
   "phan_cach_mat_dat": {
     "cong_thuc": "nua chieu dai hai tau + 20 m",
     "gia_tri_cho_A321_A321_m": 64.51,
-    "_nguon": "Guide muc 4.2 -- quy tac uu tien cua bluesky/plugins/surfacetaxi.py. Luu y plugin nay KHONG can thiep vao tau dang dieu khien bang MOVE, nen phai tu giai xung dot khi lap lich."
+    "_nguon": "Guide muc 4.2 -- quy tac uu tien cua bluesky/plugins/surfacetaxi.py. Luu y plugin nay KHONG can thiep vao tau dang dieu khien bang MOVE, nen phai tu giai xung dot khi lap lich.",
+    "di_qua_nhau_tren_hai_duong_lan_song_song": {
+      "_mo_ta": "Hai tau di qua nhau tren HAI DUONG LAN SONG SONG (khac ten, gan song song, moi tau nam tren tim duong lan cua minh) khong tinh la vi pham nguong 64,5 m. Nguong do (nua than hai tau + 20 m, plugin surfacetaxi) chi ap cho hai tau tren CUNG mot duong lan.",
+      "quyet_dinh": "Nguoi dung chap nhan ngay 2026-12-05 sau khi xem so do o bien the VVDN-35L-ONLY-2CAP-DROUTE: VN202 tren duong lan D va VN101 tren duong lan E lan qua nhau o 62,2 m (khoang cach hai tim duong lan song song tai doan do), khoang ho dau canh ~26 m. Do tren quy dao: tren tuyen D khong co cho nao de VN202 dung cho ma cach duong VN101 ve ben 26 tu 64,5 m tro len, va VN101 cung khong co cho cho sach (quang duy nhat du xa con nam trong vach dung cho phia dong 35R).",
+      "dieu_kien_coi_la_song_song": {
+        "khac_ten_duong_lan": true,
+        "lech_tim_moi_tau_toi_da_m": 7.5,
+        "goc_lech_hai_doan_toi_da_deg": 15.0,
+        "khoang_cach_ngang_toi_thieu": "lon hon sai canh (khoang ho dau canh duong)"
+      },
+      "can_xac_nhan": true,
+      "ly_do_can_xac_nhan": "Chua co nguong khoang ho dau canh toi thieu trich tu van ban (Annex 14 / MANOP / quy dinh khai thac san). Kiem chung chi BAO SO LIEU (khoang cach tim, khoang ho dau canh, thoi gian) chu khong cham DAT/KHONG DAT cho truong hop nay."
+    }
   },
   "chay_da_cat_canh": {
     "cu_ly_roi_dat_m": 2000,
@@ -340,7 +354,7 @@
     }
   },
   "seed": 20261204,
-  "ten_kich_ban": "VVDN-35L-ONLY-60MIN",
+  "ten_kich_ban": "VVDN-35L-ONLY-60MIN-4PHUT",
   "so_cap_tau_bay": 15,
   "_quy_mo": {
     "thoi_luong_phut": 60,
@@ -355,5 +369,122 @@
     "_da_tinh_truoc": "ARR1 ve ben 26 luc ~692 s trong khi DEP4 roi ben 26 luc 743 s -- hai tau se cung chiem mot ben.",
     "quyet_dinh_cua_nguoi_dung": "Giu nguyen thiet ke nay va DO + BAO CAO so lan hai tau cung chiem mot ben, thay vi tu doi sang luan phien nhieu ben. Muc dich: nhin ro diem nghen cua bai do. Nguoi dung chon ngay 2026-12-05.",
     "_luu_y_khi_doc_ket_qua": "Muc B7 trong bo kiem chung se bao SO LIEU chu khong cham dat/khong dat cho rieng kich ban nay -- xung dot ben la ket qua CAN DO, khong phai loi cua kich ban."
+  },
+  "quy_trinh_tau_di": {
+    "_mo_ta": "Nguoi dung 2026-12-06: tau di DUNG CHO tai diem cho duong CHC 35R tren duong lan E1 (16.030734, 108.202872) -- KHONG phai nut E/E1 (16.031055, 108.203652). Khi tau den vuot them 35L thi tau di lan len 35L (cat 35R -> G1 -> dau 35L, KHONG dung o diem cho 35L tren G1 16.030485, 108.200880) va dung cho tren 35L (line-up and wait). Chay da DUNG luc tau den thoat ly hoan toan (duoi vuot moc thoat ly G4/G6) + 30 s. THAY THE pha_1/pha_2 trong dieu_kien_chuyen_pha.A_tau_di_duoc_phep_len_35L.",
+    "kieu": "cho_E1_len_35L_khi_qua_them",
+    "diem_cho": {
+      "ten": "Diem cho 35R tren E1",
+      "lat": 16.030734,
+      "lon": 108.202872,
+      "huong_mui_deg": 263
+    },
+    "tre_sau_khi_tau_den_vuot_them_s": 12,
+    "_tre_ghi_chu": "Moc goc t_cham_banh do bang hieu chuan = luc tau den xuong duoi 50 ft, som hon luc tau den thuc su vuot them 35L 4-11 s (do trong mo phong 2026-12-06). Tre 12 s de tau di chi roi E1 SAU khi tau den da vuot them.",
+    "_uu_tien": "Nguoi dung chon 2026-12-06: chay da dung +30 s sau thoat ly, chap nhan gian cach cat canh dao dong quanh gia tri danh nghia; hai tau di lien tiep (khong co tau den xen giua) van cach nhau dung gian cach cat canh."
+  },
+  "xa_da_thoat_ly": {
+    "_mo_ta": "Yeu cau nguoi dung 2026-12-06 (kich ban 5 phut, roi 4,3 va 4 phut): toc do xa da tai G4/G6 qua nhanh; thoi gian thoat ly khoi 35L qua G6 thong thuong 80-85 s, toc do khi re khoi duong CHC (vacate) duoi 10 kt. Chuoi ban 40 cu de tau toi diem re con 15-24 kt va chay ra 15 kt.",
+    "_cach_lam": "Chuoi ADDWPT tren tim 35L (cu ly doc tim tinh tu dau 35L, m; toc do kt) giam deu de tau xuong <= 12 kt ngay TRUOC diem re (G4 ~35 m, G6 ~25 m); doan ngoai duong CHC giu nguyen chuoi ban 40. Sau khi xong xa da (GS <= 12 kt), lenh MOVE lan tiep doc tim toi diem re roi re ra, chay deu toc_do_vacate_kt cho toi khi DUOI tau vuot moc thoat ly (diem cho tren G4/G6) them 5 m, roi moi ve toc do lan chung.",
+    "_do_thu": "Do bang BlueSky (A321, 140 kt qua nguong): G6 xuong 12 kt ~60 s sau nguong (giam toc ~1,7 m/s2 tu 1.700 m), G4 ~52 s. Ket qua mo phong ca kich ban: xem BaoCao_KiemChung_VVDN_35L_60Min_5Phut.md.",
+    "toc_do_vacate_kt": 9.0,
+    "chuoi": {
+      "G4": {
+        "tren_tim_35L": [
+          [
+            825,
+            118
+          ],
+          [
+            1125,
+            103
+          ],
+          [
+            1425,
+            85
+          ],
+          [
+            1675,
+            66
+          ],
+          [
+            1825,
+            51
+          ],
+          [
+            1925,
+            36
+          ],
+          [
+            1985,
+            24
+          ],
+          [
+            2015,
+            14
+          ],
+          [
+            2035,
+            9
+          ],
+          [
+            2073,
+            9
+          ]
+        ]
+      },
+      "G6": {
+        "tren_tim_35L": [
+          [
+            1000,
+            135
+          ],
+          [
+            1779,
+            118
+          ],
+          [
+            2079,
+            103
+          ],
+          [
+            2379,
+            85
+          ],
+          [
+            2629,
+            66
+          ],
+          [
+            2779,
+            51
+          ],
+          [
+            2879,
+            36
+          ],
+          [
+            2939,
+            24
+          ],
+          [
+            2969,
+            14
+          ],
+          [
+            2989,
+            9
+          ],
+          [
+            3024,
+            9
+          ]
+        ]
+      }
+    },
+    "_duoi_10kt_truoc_diem_re": "Nguoi dung 2026-12-06 (lan 4): duoi 10 kt cach diem giao 35L-G4/G6 khoang 25 m (truoc la 50 m), giu toc do cao lau hon roi phanh ~1,4 m/s2 (gan gioi han phanh tren mat dat cua BlueSky) de tau sau duoc cat canh som hon. Do bang BlueSky (scratch g6test, A321): G4 GS 12 kt o doc 2031 m luc 48 s, G6 GS 12 kt o doc ~2985 m luc ~61 s sau them; sau do lenh MOVE 9 kt.",
+    "cach_diem_re_duoi_10kt_m": 25,
+    "toc_do_sau_khi_re_xong_kt": 15.0,
+    "_toc_do_sau_khi_re_xong": "Nguoi dung 2026-12-06: re khoi 35L duoi 10 kt, re xong (tam tau cach tim 35L >= 30 m) thi tang toc len 15 kt (tang 3 kt moi nhip 2 s)."
   }
 }

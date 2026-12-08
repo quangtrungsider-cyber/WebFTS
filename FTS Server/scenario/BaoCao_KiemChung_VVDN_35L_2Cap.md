@@ -221,3 +221,18 @@ cd "FTS Server/scenario"
 | `_verify_vvdn_35l_2cap.py` | Kiểm chứng độc lập, 19 mục |
 | `VVDN-35L-ONLY-2CAP.scn` | Kịch bản (44,8 KB, 4 tàu bay) |
 | `VVDN-35L-ONLY-2CAP.calib.json` | Bảng hiệu chuẩn (đo được, không ước lượng) |
+
+---
+
+## VIII. Cập nhật 05/12/2026
+
+- **Nhánh lộ trình D đã được kiểm chứng** bằng biến thể `VVDN-35L-ONLY-2CAP-DROUTE`
+  (giãn cách 570 s) — xem `BaoCao_KiemChung_VVDN_35L_2Cap_DRoute.md`. Mục "Nhánh lộ trình D"
+  ở phần V của báo cáo này không còn đúng.
+- **Tái lập trên máy thứ hai:** generator sinh lại `VVDN-35L-ONLY-2CAP.scn` **giống hệt từng
+  byte** (SHA-256 `41042e2a…`); kiểm chứng mô phỏng cho cùng các số đo.
+- **Bộ kiểm chứng nay có 22 mục** (thêm B10 — quy tắc đối đầu trên đoạn E đo trên quỹ đạo;
+  B11 — đi qua nhau trên hai đường lăn song song, chỉ báo số liệu; B3 giới hạn ở hai tàu
+  trên cùng đường lăn). Kết quả bản này: **21/21 ĐẠT + 1 mục số liệu** (B11: không có lần nào).
+- **Generator sửa lỗi giãn cách tàu đến bị lệch khi tàu đi đổi sang tuyến D** — không ảnh
+  hưởng bản này (mọi tàu đi dùng tuyến E nên phép tính trùng bản cũ, file không đổi byte nào).

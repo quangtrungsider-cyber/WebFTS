@@ -61,6 +61,10 @@ TRE_S = RULES["dieu_kien_chuyen_pha"]["B_tau_di_duoc_phep_chay_da"]["tre_30_giay
 MOVE_DT = RULES["tham_so_lan"]["nhip_lenh_MOVE_s"]
 TOR_M = RULES["chay_da_cat_canh"]["cu_ly_roi_dat_m"]
 LAT0 = 16.04
+#: Quy trinh tau di (nguoi dung 2026-12-06): cho o nut E/E1, len 35L khi tau den
+#: vuot them, cho tren 35L, chay da dung luc tau den thoat ly + 30 s.
+QT = RULES.get("quy_trinh_tau_di", {})
+CHO_E1 = QT.get("kieu") == "cho_E1_len_35L_khi_qua_them"
 
 KQ: list[tuple[str, bool | None, str]] = []
 
@@ -377,8 +381,62 @@ def nhom_B(tau):
         f"Tau 'troi' khi con thap (>400 kt duoi 100 ft): "
         f"{'khong co' if not troi else f'{len(troi)} lan, lon nhat {max(x[2] for x in troi):.0f} kt'}")
 
-    # B3 -- xung dot mat dat: nua than hai tau + 20 m
-    va = []
+    # B3 -- xung dot mat dat: nua than hai tau + 20 m, chi ap cho hai tau tren
+    # CUNG mot duong lan.
+    #
+    # Tach ngay 2026-12-05 (bien the DROUTE): VN202 tren duong lan D va VN101
+    # tren duong lan E lan qua nhau o 62,2 m -- dung bang khoang cach hai tim
+    # duong lan song song -- va bi tinh la vi pham 64,5 m. Nguong 64,5 m lay tu
+    # plugin surfacetaxi (khoang cach xep hang sau duoi tau truoc), khong phan
+    # biet chung hay khac duong lan. Nguoi dung chap nhan hai tau di qua nhau
+    # tren hai duong lan song song; truong hop do tach sang B11 va chi BAO SO
+    # LIEU vi chua co nguong khoang ho dau canh co nguon (xem file quy tac).
+    # Neu file quy tac khong co sai canh thi khong phan loai duoc -- moi mau
+    # gan deu tinh vao B3 nhu truoc (cach hieu chat nhat).
+    SPAN = RULES["tau_bay"].get("sai_canh_m")
+    _ss = RULES["phan_cach_mat_dat"].get("di_qua_nhau_tren_hai_duong_lan_song_song", {})
+    _dk = _ss.get("dieu_kien_coi_la_song_song", {})
+    LECH_TIM_MAX = float(_dk.get("lech_tim_moi_tau_toi_da_m", 7.5))
+    GOC_MAX = float(_dk.get("goc_lech_hai_doan_toi_da_deg", 15.0))
+
+    def doan_gan_nhat(p):
+        tot = (1e18, "", None, None)
+        for ten, pts in TWY:
+            for k in range(len(pts) - 1):
+                d = _d_seg(p, pts[k], pts[k + 1])
+                if d < tot[0]:
+                    tot = (d, ten, pts[k], pts[k + 1])
+        return tot
+
+    def ngang_toi_duong(p, a, b):
+        """Khoang cach vuong goc tu p toi DUONG THANG qua a, b (m)."""
+        px, py = xy(*p)
+        ax_, ay_ = xy(*a)
+        bx_, by_ = xy(*b)
+        dx, dy = bx_ - ax_, by_ - ay_
+        return abs((px - ax_) * dy - (py - ay_) * dx) / math.hypot(dx, dy)
+
+    def goc_hai_doan(a1, b1, a2, b2):
+        h1 = math.degrees(math.atan2(xy(*b1)[0] - xy(*a1)[0], xy(*b1)[1] - xy(*a1)[1])) % 180
+        h2 = math.degrees(math.atan2(xy(*b2)[0] - xy(*a2)[0], xy(*b2)[1] - xy(*a2)[1])) % 180
+        g = abs(h1 - h2)
+        return min(g, 180 - g)
+
+    def song_song(pa, pb):
+        """(True, khoang_ho_dau_canh, ten_a, ten_b) neu hai tau o tren hai duong lan song song."""
+        if SPAN is None:
+            return False, None, "", ""
+        da, ta, a1, a2 = doan_gan_nhat(pa)
+        db, tb, b1, b2 = doan_gan_nhat(pb)
+        if ta == tb or da > LECH_TIM_MAX or db > LECH_TIM_MAX:
+            return False, None, ta, tb
+        if goc_hai_doan(a1, a2, b1, b2) > GOC_MAX:
+            return False, None, ta, tb
+        ngang = min(ngang_toi_duong(pb, a1, a2), ngang_toi_duong(pa, b1, b2))
+        ho = ngang - SPAN
+        return ho > 0, ho, ta, tb
+
+    va, ss = [], []
     ids = sorted(vet)
     for i in range(len(ids)):
         for j in range(i + 1, len(ids)):
@@ -390,10 +448,24 @@ def nhom_B(tau):
                     continue
                 d = hav_m((x[1], x[2]), (y[1], y[2]))
                 if d < SEP_M:
-                    va.append((ids[i], ids[j], x[0], d))
+                    la_ss, ho, ta, tb = song_song((x[1], x[2]), (y[1], y[2]))
+                    if la_ss:
+                        ss.append((ids[i], ids[j], x[0], d, ho, ta, tb))
+                    else:
+                        va.append((ids[i], ids[j], x[0], d))
     ghi("B3", not va,
-        f"Xung dot mat dat (<{SEP_M:.1f} m): "
-        f"{'0 cap' if not va else f'{len(va)} mau, gan nhat {min(x[3] for x in va):.1f} m giua {va[0][0]}-{va[0][1]}'}")
+        f"Xung dot mat dat tren CUNG duong lan (<{SEP_M:.1f} m): "
+        f"{'0 cap' if not va else f'{len(va)} mau, gan nhat {min(x[3] for x in va):.1f} m giua {va[0][0]}-{va[0][1]}'}"
+        + (f"; da tach {len(ss)} mau di qua nhau tren hai duong lan song song sang B11" if ss else ""))
+    if ss:
+        cap = sorted({(x[0], x[1], x[5], x[6]) for x in ss})
+        ghi("B11", None,
+            f"Di qua nhau tren hai duong lan song song (CAN XAC NHAN -- chua co nguong khoang ho "
+            f"dau canh co nguon): {len(ss)} giay; gan nhat {min(x[3] for x in ss):.1f} m tam-tam, "
+            f"khoang ho dau canh nho nhat {min(x[4] for x in ss):.1f} m (sai canh {SPAN} m); "
+            + "; ".join(f"{a} tren {ta} / {b} tren {tb}" for a, b, ta, tb in cap))
+    else:
+        ghi("B11", None, f"Di qua nhau tren hai duong lan song song duoi {SEP_M:.1f} m: khong co lan nao")
 
     # B4 -- khong duoc co HAI TAU CUNG CHUYEN DONG tren 35L.
     #
@@ -404,7 +476,13 @@ def nhom_B(tau):
     # hai tau lai gan nhau. Do ca hai.
     tren = {}
     for acid, v in vet.items():
+        # Quy trinh cho o E1: tau di lan len vi tri cho tren 35L khi tau den con
+        # xa da la dung quy trinh; chi tinh tau di tu luc co lenh chay da.
+        tu = ((tau.get(acid, {}).get("roll") or 1e12) - 1
+              if (CHO_E1 and acid.startswith("VN2")) else -1e12)
         for i, (t, la, lo, alt) in enumerate(v):
+            if t < tu:
+                continue
             s, n = truc_35L(la, lo)
             if not (0 <= s <= _L and abs(n) <= 30 and alt < 35):
                 continue
@@ -540,21 +618,26 @@ def nhom_B(tau):
         loi = min(MOC, key=lambda g: min(
             hav_m((la, lo), (MOC[g]["lat"], MOC[g]["lon"])) for _t, la, lo, _a in vet[acid]))
         p = (MOC[loi]["lat"], MOC[loi]["lon"])
-        t_vac, truoc_d = None, None
-        for t, la, lo, alt in vet[acid]:
-            d = hav_m((la, lo), p)
-            if truoc_d is not None and d > truoc_d and d > THAN_M and t_vac is None:
-                t_vac = t
-            truoc_d = d
+        # Tu diem GAN MOC NHAT tren ca quy dao (khong phai cuc tieu cuc bo dau
+        # tien: lan doc tim 35L toi diem re thi khoang cach giam roi tang nhe).
+        v = vet[acid]
+        k_gan = min(range(len(v)), key=lambda k: hav_m(v[k][1:3], p))
+        t_vac = next((t for t, la, lo, _a in v[k_gan:] if hav_m((la, lo), p) > THAN_M), None)
         if t_vac is None or k >= len(dep_ids):
             continue
         d_tau = tau[dep_ids[k]]
         if d_tau["roll"] is None:
             continue
         bao.append((dep_ids[k], acid, loi, d_tau["roll"] - t_vac))
-    ghi("B8", bool(bao) and all(x[3] >= TRE_S - 2.0 for x in bao),
-        f"Chay da sau khi DUOI tau den vuot moc thoat ly it nhat {TRE_S:.0f} s: " + "; ".join(
+    # Quy trinh cho o E1: lenh chay da DUNG +30 s (do bang lenh DELRTE).
+    tren_s = TRE_S + 2.0 if CHO_E1 else 1e9
+    ghi("B8", bool(bao) and all(TRE_S - 2.0 <= x[3] <= tren_s for x in bao),
+        f"Chay da sau khi DUOI tau den vuot moc thoat ly "
+        + (f"{TRE_S:.0f} s (+/- 2 s): " if CHO_E1 else f"it nhat {TRE_S:.0f} s: ")
+        + f"{min(x[3] for x in bao):+.0f}..{max(x[3] for x in bao):+.0f} s -- " + "; ".join(
             f"{a} sau {b} ({loi}) {dt:+.0f} s" for a, b, loi, dt in bao))
+    if CHO_E1:
+        b20(tau, vet, arr_ids, dep_ids)
 
     # B9 -- TAU DI PHAI LEO sau khi cat canh.
     #
@@ -580,7 +663,137 @@ def nhom_B(tau):
         f"Tau di phai leo toi muc bay cuoi SID ({FL_CUOI:,.0f} ft, dung sai "
         f"{DUNG_SAI_FT:.0f} ft): " + "; ".join(f"{a} dat {c:,.0f} ft" for a, c in bao))
 
+    # B10 -- QUY TAC DOI DAU TREN DOAN E, do tren quy dao mo phong.
+    #
+    # Them ngay 2026-12-05 khi kiem chung nhanh lo trinh D (bien the DROUTE).
+    # Truoc do khong muc nao xac nhan tau di THAT SU lan tuyen D: A8 chi do lech
+    # tim duong lan (tuyen E hay D deu nam tren tim), B3 chi do khoang cach. Neu
+    # tau van lan tuyen E ma tinh co khong cham nhau thi ca 20 muc van DAT.
+    # Muc nay KHONG goi generator: toa do doan E va cac diem tuyen D/E doc thang
+    # tu file quy tac, tuyen cua tung tau phan loai tu chinh quy dao.
+    _dd = RULES["tuyen_lan_ra_thay_the_qua_D"]
+    _de = _dd["dieu_kien_kich_hoat"]["doan_E_xet_doi_dau"]
+    E_A, E_B = (_de["tu"]["lat"], _de["tu"]["lon"]), (_de["den"]["lat"], _de["den"]["lon"])
+    DIEM_D = [(x["ten"], (x["lat"], x["lon"])) for x in _dd["diem"]
+              if x["ten"] in ("Nhap D", "D xuong nam", "Noi D sang E", "Nhap E phia nam E4")]
+    NHAP_E = [(x["lat"], x["lon"]) for x in RULES["tuyen_lan_ra_mac_dinh_qua_E"]["diem"]
+              if x["ten"] == "Nhap E"][0]
+    DUNG_SAI_DIEM_M = 15.0     # = nguong lech tim duong lan cua A8
+    DUNG_SAI_DOAN_M = 25.0     # cung be rong "tren doan E" ma quy tac mo ta
+    eax, eay = xy(*E_A)
+    ebx, eby = xy(*E_B)
+    edx, edy = ebx - eax, eby - eay
+    el = math.hypot(edx, edy)
+
+    def tren_doan_E(la, lo):
+        """Tra ve vi tri doc doan E (m) neu tau o tren doan, nguoc lai None."""
+        px, py = xy(la, lo)
+        doc = ((px - eax) * edx + (py - eay) * edy) / el
+        if not (0.0 <= doc <= el):
+            return None
+        ngang = abs((px - eax) * edy - (py - eay) * edx) / el
+        return doc if ngang <= DUNG_SAI_DOAN_M else None
+
+    def chieu_tren_E(v, i):
+        """+1 = di ve phia 'den' cua doan (len bac), -1 = nguoc lai, 0 = dung yen."""
+        j0, j1 = max(0, i - 1), min(len(v) - 1, i + 1)
+        a = tren_doan_E(v[j0][1], v[j0][2])
+        b = tren_doan_E(v[j1][1], v[j1][2])
+        if a is None or b is None or abs(b - a) < 0.5:
+            return 0
+        return 1 if b > a else -1
+
+    tau_di = sorted(a for a in vet if a.startswith("VN2"))
+    tau_den = sorted(a for a in vet if a.startswith("VN1"))
+    doi_dau = []
+    for d in tau_di:
+        md = {int(x[0]): (k, x) for k, x in enumerate(vet[d])}
+        for a in tau_den:
+            va_ = vet[a]
+            for k, y in enumerate(va_):
+                hit = md.get(int(y[0]))
+                if not hit or y[3] > 10 or hit[1][3] > 10:
+                    continue
+                if tren_doan_E(y[1], y[2]) is None or tren_doan_E(hit[1][1], hit[1][2]) is None:
+                    continue
+                cd, ca = chieu_tren_E(vet[d], hit[0]), chieu_tren_E(va_, k)
+                if cd * ca < 0:
+                    doi_dau.append((d, a, y[0], hav_m((y[1], y[2]), (hit[1][1], hit[1][2]))))
+
+    tuyen = {}
+    for d in tau_di:
+        mat_dat = [x for x in vet[d] if x[3] <= 10]
+        def gan_nhat(p):
+            if not mat_dat:
+                return 1e9, 0.0
+            x = min(mat_dat, key=lambda s: hav_m((s[1], s[2]), p))
+            return hav_m((x[1], x[2]), p), x[0]
+        qua_D = [gan_nhat(p) for _t, p in DIEM_D]
+        dung_thu_tu = all(qua_D[i][1] < qua_D[i + 1][1] for i in range(len(qua_D) - 1))
+        if len(qua_D) == 4 and all(kc <= DUNG_SAI_DIEM_M for kc, _ in qua_D) and dung_thu_tu:
+            tuyen[d] = f"D (lech lon nhat {max(kc for kc, _ in qua_D):.1f} m qua 4 diem D)"
+        elif gan_nhat(NHAP_E)[0] <= DUNG_SAI_DIEM_M:
+            tuyen[d] = f"E (qua Nhap E cach {gan_nhat(NHAP_E)[0]:.1f} m)"
+        else:
+            tuyen[d] = None
+    dat = not doi_dau and all(v is not None for v in tuyen.values()) and bool(tuyen)
+    ghi("B10", dat,
+        "Tau di va tau den khong doi dau tren doan E: "
+        + ("khong lan nao" if not doi_dau else
+           f"{len(doi_dau)} giay, gan nhat {min(x[3] for x in doi_dau):.0f} m "
+           f"({doi_dau[0][0]}-{doi_dau[0][1]} luc {doi_dau[0][2]:.0f} s)")
+        + "; tuyen lan ra do tren quy dao: "
+        + "; ".join(f"{d} {v or 'KHONG KHOP tuyen E hay D'}" for d, v in tuyen.items()))
+
     return vet
+
+
+def b20(tau, vet, arr_ids, dep_ids):
+    """Tau di: dung tai diem cho trong quy_trinh_tau_di (diem cho 35R tren E1), roi E1 khi tau den cung cap vuot them, KHONG
+    dung o diem cho 35L tren G1, dung cho tren 35L roi moi chay da."""
+    E1 = (QT["diem_cho"]["lat"], QT["diem_cho"]["lon"])
+    _g1 = [x for x in RULES["tuyen_tu_diem_cho_len_duong_CHC"]["diem"] if x["ten"] == "Diem cho 35L tren G1"][0]
+    CHO_G1 = (_g1["lat"], _g1["lon"])
+
+    def qua_nguong(acid):
+        for t, la, lo, alt in vet[acid]:
+            s_, n_ = truc_35L(la, lo)
+            if s_ >= 0 and abs(n_) < 300 and alt < 500:
+                return t
+        return None
+    loi, bao = [], []
+    for k, d in enumerate(dep_ids):
+        v = [x for x in vet[d] if x[3] < 10]
+        roll = tau[d]["roll"]
+        dung = []
+        for j in range(len(v) - 1):
+            t, la, lo, _a = v[j]
+            if t < roll - 1 and hav_m((la, lo), v[j + 1][1:3]) / max(v[j + 1][0] - t, 1e-6) < 1.0:
+                dung.append((t, la, lo))
+        o_E1 = [t for t, la, lo in dung if hav_m((la, lo), E1) <= 15.0]
+        o_G1 = [t for t, la, lo in dung if hav_m((la, lo), CHO_G1) <= 20.0]
+        o_35L = [t for t, la, lo in dung
+                 if 0 <= truc_35L(la, lo)[0] <= _L and abs(truc_35L(la, lo)[1]) <= 10.0]
+        if not o_E1:
+            loi.append(f"{d} khong dung cho tai diem cho 35R tren E1")
+            continue
+        if o_G1:
+            loi.append(f"{d} dung o diem cho 35L tren G1 {len(o_G1)} s")
+        if not o_35L:
+            loi.append(f"{d} khong dung cho tren 35L truoc chay da")
+        if k < len(arr_ids):
+            tq = qua_nguong(arr_ids[k])
+            roi = max(o_E1) + 1
+            if tq is not None:
+                bao.append((d, arr_ids[k], roi - tq))
+                if roi < tq - 2:
+                    loi.append(f"{d} roi diem cho truoc khi {arr_ids[k]} vuot them ({roi - tq:+.0f} s)")
+    ghi("B20", not loi,
+        "Quy trinh cho o E1: tau di dung cho tai diem cho 35R tren E1, roi diem cho khi tau den vuot them, KHONG dung o diem "
+        "cho 35L tren G1, dung cho tren 35L roi moi chay da: "
+        + (f"dat {len(dep_ids)}/{len(dep_ids)}" if not loi else "; ".join(loi[:6]))
+        + (f"; roi diem cho so voi luc tau den vuot them {min(x[2] for x in bao):+.0f}..{max(x[2] for x in bao):+.0f} s"
+           if bao else ""))
 
 
 def main() -> None:
