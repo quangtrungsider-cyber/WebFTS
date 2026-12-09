@@ -91,17 +91,22 @@ def test_gan_mot_san_bay(tmp_path):
     assert (p["start_fix"], p["start_alt_ft"], p["start_alt_m"], p["start_alt_type"]) == ("TAWAN", 3937, 1200, "AT_OR_ABOVE")
     assert (p["end_fix"], p["alt_type"], p["alt_ft"], p["alt_lower_ft"], p["alt_upper_ft"], p["alt_m"]) == ("DN351", "BETWEEN", 7054, 7054, 8038, 2150)
     assert (p["speed_kt"], p["speed_kmh"], p["speed_type"]) == (251, 465, "AT_OR_BELOW")
-    assert (p["target_alt_ft"], p["target_alt_bound"], p["perf_policy"]) == (8038, "upper", "bien_it_thay_doi_nhat")  # STAR: xuong
+    # STAR: xuong -> bien tren - 300 (chinh sach bien co du tru, Phase 7)
+    assert (p["target_alt_ft"], p["target_alt_bound"], p["target_alt_reserve_ft"], p["perf_policy"]) == (7738, "upper", 300, "bien_co_du_tru")
+    assert (p["target_spd_kt"], p["target_spd_src"]) == (251, "AIP")
     assert p["perf_src"] == "AIRAC-2026-10-29 AD2-VVXX-11-1, 1 JAN 2026"
     assert "end_fix" not in pr["DN351-CADAS"]          # CADAS khong rang buoc trong HUE 1K
     assert pr["CF DOTEN"]["alt_ft"] == 6070 and pr["CF DOTEN"]["target_alt_bound"] == "AT" and pr["CF DOTEN"]["perf_can_xac_nhan"] is True
+    assert (pr["CF DOTEN"]["target_alt_ft"], pr["CF DOTEN"]["target_alt_reserve_ft"]) == (6070, 0)
+    assert (pr["CF DOTEN"]["target_spd_kt"], pr["CF DOTEN"]["target_spd_src"]) == (251, "giu_toc_do")   # giu 251 tu DN351
     assert "end_fix" not in pr["Area"]
     q = pr["CADAS-DN352-#1"]
     assert (q["start_fix"], q["start_alt_ft"]) == ("CADAS", 2592)
-    assert (q["end_fix"], q["alt_type"], q["alt_ft"], q["target_alt_ft"], q["target_alt_bound"]) == ("DN352", "AT_OR_BELOW", 1476, 1476, "upper")
+    assert (q["end_fix"], q["alt_type"], q["alt_ft"], q["target_alt_ft"], q["target_alt_bound"]) == ("DN352", "AT_OR_BELOW", 1476, 1176, "upper")
+    assert "target_spd_kt" not in q                    # RNP Z 35L khong co gioi han toc do nao -> khong bia
     assert (pr["DN352-THR"]["end_fix"], pr["DN352-THR"]["alt_ft"]) == ("RW35L", 75)
-    assert (pr["CA"]["alt_ft"], pr["CA"]["target_alt_bound"]) == (1312, "lower")
-    assert (pr["DF KONGA"]["alt_type"], pr["DF KONGA"]["target_alt_ft"], pr["DF KONGA"]["target_alt_bound"]) == ("BETWEEN", 3000, "lower")
+    assert (pr["CA"]["alt_ft"], pr["CA"]["target_alt_ft"], pr["CA"]["target_alt_bound"]) == (1312, 1612, "lower")
+    assert (pr["DF KONGA"]["alt_type"], pr["DF KONGA"]["target_alt_ft"], pr["DF KONGA"]["target_alt_bound"]) == ("BETWEEN", 3300, "lower")
     h = pr["Holding KONGA"]
     assert (h["alt_ft"], h["alt_type"], h["speed_raw"]) == (3937, "AT_OR_ABOVE", "-425 <= FL140 | -445 > FL140")
     assert "speed_kt" not in h and h["perf_src"] == "AIRAC-2026-10-29 holding VVXX/HOLDING/KONGA"

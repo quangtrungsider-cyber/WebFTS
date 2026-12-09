@@ -25,7 +25,13 @@ from .ptb_resolver import (
     san_bay_co_du_lieu,
     tap_hieu_luc,
 )
-from .ptb_targets import CHINH_SACH, CHINH_SACH_MO_TA, diem_cua_ptb, doc_diem_hien_thi
+from .ptb_targets import (
+    CHINH_SACH,
+    CHINH_SACH_MO_TA,
+    THAM_SO,
+    diem_cua_ptb,
+    doc_diem_hien_thi,
+)
 
 GEOJSON_DIR = Path(__file__).resolve().parents[1] / "static" / "data" / "vatm_kmz" / "procedures_by_airport"
 
@@ -64,7 +70,7 @@ def register_ptb_routes(app: Flask, data_dir: Path = DATA_DIR, geojson_dir: Path
     @app.route("/api/ptb/policy", methods=["GET"])
     @require_permission("aixm.read")
     def ptb_policy():
-        return jsonify({"chinh_sach": CHINH_SACH, "mo_ta": CHINH_SACH_MO_TA})
+        return jsonify({"chinh_sach": CHINH_SACH, "mo_ta": CHINH_SACH_MO_TA, "tham_so": THAM_SO})
 
     @app.route("/api/ptb/airports", methods=["GET"])
     @require_permission("aixm.read")

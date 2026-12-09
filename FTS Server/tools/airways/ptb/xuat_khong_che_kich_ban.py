@@ -2,10 +2,12 @@
 
 Dau ra la mot JSON de bo sinh kich ban (FTS Server/scenario/_gen_*.py) doc vao muc
 `phuong_thuc` cua rules: moi PTB co danh sach `diem` theo thu tu bay, moi diem co lat/lon,
-`khong_che` ({alt_ft, loai: bang|toi_thieu|toi_da|khoang, alt_ft_duoi/alt_ft_tren, spd_kt,
-spd_loai}) theo chinh sach `ptb_targets` (bien it thay doi nhat), va `can_xac_nhan` + `ly_do`
-khi toa do khong lay tu AIP hoac rang buoc co ghi chu. Khong bia gia tri: diem khong co rang
-buoc -> khong co `khong_che`; diem khong co toa do -> lat/lon null + can_xac_nhan.
+`khong_che` ({alt_ft (muc tieu engine), loai: bang|toi_thieu|toi_da|khoang, alt_ft_duoi/alt_ft_tren
+(bien AIP), du_tru_ft, spd_kt, spd_loai, spd_nguon, spd_kt_aip}) theo chinh sach `ptb_targets`
+(bien co du tru, Phase 7), va `can_xac_nhan` + `ly_do` khi toa do khong lay tu AIP hoac rang buoc
+co ghi chu. Khong bia gia tri: diem khong co rang buoc -> khong co `khong_che`; diem khong co toa
+do -> lat/lon null + can_xac_nhan. Toc do "giu" chi bat dau tu gioi han AIP dau tien cua PTB: bo
+sinh kich ban co toc do vao thi tu dat tren cac diem truoc do (xem `ap_dung_chinh_sach`).
 
 Dung:
   python xuat_khong_che_kich_ban.py VVDN [--date 2026-12-09] [--kind STAR] [--name "BUNTA 2K" ...]
@@ -26,6 +28,7 @@ from WebATM.server.ptb_resolver import DATA_DIR, tap_hieu_luc  # noqa: E402
 from WebATM.server.ptb_targets import (  # noqa: E402
     CHINH_SACH,
     CHINH_SACH_MO_TA,
+    THAM_SO,
     diem_cua_ptb,
     doc_diem_hien_thi,
     khong_che_kich_ban,
@@ -43,7 +46,7 @@ def xuat(icao: str, ngay: str, kinds: list[str] | None = None, names: list[str] 
     ten_chon = {n.upper() for n in names} if names else None
     out: dict = {
         "_nguon": {"du_lieu": "FTS Server/data/ptb (schema chuan, resolver base+SUP)", "lop": t.lop, "ngay_hieu_luc": ngay,
-                   "chinh_sach_bien": CHINH_SACH, "mo_ta": CHINH_SACH_MO_TA},
+                   "chinh_sach_bien": CHINH_SACH, "tham_so": dict(THAM_SO), "mo_ta": CHINH_SACH_MO_TA},
         "icao": icao, "phuong_thuc": {}, "tong": {"ptb": 0, "diem": 0, "co_khong_che": 0, "can_xac_nhan": 0, "khong_toa_do": 0},
     }
     for p in t.procedures:

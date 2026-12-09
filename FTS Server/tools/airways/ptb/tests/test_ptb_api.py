@@ -86,9 +86,11 @@ def test_procedure_targets_theo_chinh_sach(client):
     j = r.get_json()
     assert j["procedure"]["id"] == "VVXX/STAR/HUE 1K" and j["procedure"]["lineage"]["layer_id"] == "AIRAC-2026-10-29"
     d = {x["ten"]: x for x in j["targets"]["diem"]}
-    assert j["targets"]["chinh_sach"] == "bien_it_thay_doi_nhat"
-    assert d["TAWAN"]["alt_ft"] == 3937 and d["TAWAN"]["alt_bien"] == "lower"
-    assert d["DN351"]["alt_ft"] == 1476 and d["DN351"]["alt_bien"] == "upper" and d["DN351"]["spd_kt"] == 230  # STAR: xuong
+    assert j["targets"]["chinh_sach"] == "bien_co_du_tru" and j["targets"]["tham_so"]["du_tru_ft"] == 300
+    # TAWAN: bien duoi dang xuong, fix ke tiep thap hon -> +500; DN351: cua so 476 ft < 600 -> trung diem
+    assert (d["TAWAN"]["alt_ft"], d["TAWAN"]["alt_bien"], d["TAWAN"]["du_tru_ft"]) == (4437, "lower", 500)
+    assert (d["DN351"]["alt_ft"], d["DN351"]["alt_bien"], d["DN351"]["spd_kt"], d["DN351"]["spd_nguon"]) == (1238, "giua", 230, "AIP")
+    assert (d["TAWAN"]["spd_kt"], d["TAWAN"]["spd_nguon"]) == (230, "giam_toc_som")
     assert d["XXTHR"]["lat"] is None and d["XXTHR"]["can_xac_nhan"] is True
     r = client.get("/api/ptb/VVXX/procedures/STAR/HUE 1K?date=2027-01-15")
     assert r.status_code == 404 and r.get_json()["withdrawn"] is True
@@ -99,7 +101,8 @@ def test_procedure_targets_theo_chinh_sach(client):
 def test_history_va_policy(client):
     j = client.get("/api/ptb/VVXX/history/STAR/HUE 1K").get_json()
     assert [(h["layer_id"], h["status"]) for h in j["history"]] == [("AIRAC-2026-10-29", "published"), ("SUP-01-2027", "withdrawn")]
-    assert client.get("/api/ptb/policy").get_json()["chinh_sach"] == "bien_it_thay_doi_nhat"
+    j = client.get("/api/ptb/policy").get_json()
+    assert j["chinh_sach"] == "bien_co_du_tru" and j["tham_so"] == {"du_tru_ft": 300, "du_tru_bien_duoi_truoc_xuong_ft": 500}
 
 
 def test_xuat_khong_che_kich_ban(data_dir, tmp_path):
@@ -108,10 +111,13 @@ def test_xuat_khong_che_kich_ban(data_dir, tmp_path):
     p = kq["phuong_thuc"]["VVXX/STAR/HUE 1K"]
     assert p["lineage"]["layer_id"] == "AIRAC-2026-10-29" and p["chang_bo_qua"] == []
     d = {x["ten"]: x for x in p["diem"]}
-    assert d["TAWAN"]["khong_che"] == {"alt_ft": 3937, "loai": "toi_thieu", "alt_raw": "+1200"}
-    assert d["DN351"]["khong_che"] == {"alt_ft": 1476, "loai": "khoang", "alt_ft_duoi": 1000, "alt_ft_tren": 1476,
-                                       "alt_raw": "-450 +305", "spd_kt": 230, "spd_loai": "toi_da"}
-    assert d["XXTHR"]["khong_che"] == {"alt_ft": 75, "loai": "bang", "alt_raw": "@23"}
+    assert kq["_nguon"]["chinh_sach_bien"] == "bien_co_du_tru" and kq["_nguon"]["tham_so"]["du_tru_ft"] == 300
+    assert d["TAWAN"]["khong_che"] == {"alt_ft": 4437, "loai": "toi_thieu", "alt_ft_duoi": 3937, "du_tru_ft": 500, "alt_raw": "+1200",
+                                       "spd_kt": 230, "spd_loai": "toi_da", "spd_nguon": "giam_toc_som"}
+    assert d["DN351"]["khong_che"] == {"alt_ft": 1238, "loai": "khoang", "alt_ft_duoi": 1000, "alt_ft_tren": 1476, "du_tru_ft": 238,
+                                       "alt_raw": "-450 +305", "spd_kt": 230, "spd_loai": "toi_da", "spd_nguon": "AIP", "spd_kt_aip": 230}
+    assert d["XXTHR"]["khong_che"] == {"alt_ft": 75, "loai": "bang", "du_tru_ft": 0, "alt_raw": "@23",
+                                       "spd_kt": 230, "spd_loai": "toi_da", "spd_nguon": "giu_toc_do"}
     assert d["XXTHR"]["toa_do_nguon"] == "nguong_chc" and d["XXTHR"]["can_xac_nhan"] is True
     # loc theo loai/ten
     assert X.xuat("VVXX", "2026-12-09", kinds=["SID"], data_dir=data_dir, geojson_dir=tmp_path / "geo")["tong"]["ptb"] == 0

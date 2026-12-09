@@ -1,4 +1,4 @@
-"""Sinh kich ban VVDN-PTB-RNP-CUASO (Phase 6: kiem chung rang buoc PTB qua engine).
+"""Sinh kich ban VVDN-PTB-RNP-CUASO (Phase 6-7: kiem chung rang buoc PTB qua engine).
 
 Moi PTB RNP cua VVDN dung duong CHC 35L duoc MOT tau bay A320 bay:
   - SID : tao tau tai diem roi dat tren tim 35L, bay het cac fix cua SID.
@@ -7,8 +7,11 @@ Moi PTB RNP cua VVDN dung duong CHC 35L duoc MOT tau bay A320 bay:
   - IAP : IAP khong co STAR nao noi vao (RNP Y 35L) duoc bay rieng tu IAF.
 
 Muc tieu do cao / toc do cua tung diem lay tu WebATM/server/ptb_targets.py
-(chinh sach "bien it thay doi nhat") -- day chinh la doi tuong duoc kiem chung.
-Toa do fix lay tu du lieu PTB chuan (AIP), qua WebATM/server/ptb_resolver.py.
+(chinh sach "bien co du tru", Phase 7; `ap_dung_chinh_sach` chay tren CA chuoi
+STAR -> IAP da noi, voi toc do xuat hien cua kich ban) -- day chinh la doi tuong
+duoc kiem chung. Toa do fix lay tu du lieu PTB chuan (AIP), qua
+WebATM/server/ptb_resolver.py. Ket qua Phase 6 voi chinh sach cu (CS1) va bien
+the CS2 nam trong bao cao BaoCao_KiemChung_VVDN_PTB_RNP_CuaSo.md va commit c6c4776.
 
 Tham so thu nghiem (dieu kien ban dau, dung sai) nam trong
 vvdn_ptb_rnp_cuaso_rules.json, muc gia_dinh_kiem_chung.
@@ -32,19 +35,19 @@ from WebATM.server.ptb_api import GEOJSON_DIR  # noqa: E402
 from WebATM.server.ptb_resolver import tap_hieu_luc  # noqa: E402
 from WebATM.server.ptb_targets import (  # noqa: E402
     CHINH_SACH,
+    THAM_SO,
+    ap_dung_chinh_sach,
     doc_diem_hien_thi,
     huong_bay,
-    muc_tieu_do_cao,
     muc_tieu_toc_do,
 )
 
 RULES = json.loads((HERE / "vvdn_ptb_rnp_cuaso_rules.json").read_text(encoding="utf-8"))
-BIEN_THE = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--bien-the=")), "")
-TEN = RULES["ten_kich_ban"] + (f"-{BIEN_THE}" if BIEN_THE else "")
+TEN = RULES["ten_kich_ban"]
 GD = RULES["gia_dinh_kiem_chung"]
-BT = RULES["bien_the"].get(BIEN_THE) if BIEN_THE else None
-if BIEN_THE and BT is None:
-    raise SystemExit(f"Khong co bien the {BIEN_THE} trong rules")
+if RULES["chinh_sach"]["ten"] != CHINH_SACH or RULES["chinh_sach"]["tham_so"] != THAM_SO:
+    raise SystemExit(f"rules['chinh_sach'] ({RULES['chinh_sach']['ten']}, {RULES['chinh_sach']['tham_so']}) "
+                     f"khac ptb_targets ({CHINH_SACH}, {THAM_SO}): cap nhat rules truoc khi sinh")
 R_EARTH_M = 6371008.8
 NM_M = 1852.0
 
@@ -81,8 +84,9 @@ DIEM_HIEN_THI: dict = {}
 
 
 def diem_tu_legs(legs: list[dict], kind: str, role: str, wps: dict, pid: str) -> tuple[list[dict], list[dict]]:
-    """Moi leg -> mot diem co toa do + muc tieu engine. Toa do: AIP; neu AIP khong co thi lay
-    Point cung ten tren geojson hien thi (KMZ) va danh dau can_xac_nhan. Khong co ca hai -> bo_qua."""
+    """Moi leg -> mot diem co toa do + cua so AIP (muc tieu engine duoc `ap_dung_chinh_sach` dien sau,
+    tren ca chuoi). Toa do: AIP; neu AIP khong co thi lay Point cung ten tren geojson hien thi (KMZ)
+    va danh dau can_xac_nhan. Khong co ca hai -> bo_qua."""
     huong = huong_bay(kind, role)
     ra, bo_qua = [], []
     for lg in legs:
@@ -92,16 +96,14 @@ def diem_tu_legs(legs: list[dict], kind: str, role: str, wps: dict, pid: str) ->
         if wp is None and fix in DIEM_HIEN_THI:
             wp = {"lat": DIEM_HIEN_THI[fix][0], "lon": DIEM_HIEN_THI[fix][1]}
             nguon = "hien_thi"
-        alt = muc_tieu_do_cao(lg.get("alt"), huong)
+        alt = lg.get("alt") or {}
         spd = muc_tieu_toc_do(lg.get("speed"))
         d = {
             "ptb": pid, "ten": fix, "path_terminator": lg["path_terminator"], "fix_role": lg.get("fix_role"),
             "flyover": bool(lg.get("flyover")), "huong": huong,
-            "alt_ft": alt["alt_ft"] if alt else None, "alt_bien": alt["bien"] if alt else None,
-            "alt_type": alt["type"] if alt else None,
-            "lower_ft": alt["lower_ft"] if alt else None, "upper_ft": alt["upper_ft"] if alt else None,
-            "alt_raw": (lg.get("alt") or {}).get("raw"),
-            "spd_kt": spd["spd_kt"] if spd else None, "speed_type": spd["type"] if spd else None,
+            "alt_type": alt.get("type"), "lower_ft": alt.get("lower_ft"), "upper_ft": alt.get("upper_ft"),
+            "alt_raw": alt.get("raw"),
+            "spd_aip_kt": spd["spd_kt"] if spd else None, "speed_type": spd["type"] if spd else None,
             "speed_raw": (lg.get("speed") or {}).get("raw"),
             "can_xac_nhan": bool(lg.get("can_xac_nhan")), "ly_do": lg.get("ly_do"),
         }
@@ -138,7 +140,8 @@ def chuoi_iap_tu(iap: dict, fix_vao: str, wps: dict) -> tuple[list[dict], list[d
 
 
 def ha_cao_do_neu_qua_doc(alt0_ft: float, diem: list[dict]) -> tuple[float, str | None]:
-    """Neu tu diem dau toi bien tren dau tien can doc hon gioi han -> ha cao do xuat hien."""
+    """Neu tu diem dau toi bien tren dau tien can doc hon gioi han -> ha cao do xuat hien.
+    Doc bien tren AIP (upper_ft), khong phu thuoc muc tieu theo chinh sach."""
     gh = GD["STAR"]["do_doc_xuong_toi_da_ft_per_nm"]
     d_nm = 0.0
     for i in range(1, len(diem)):
@@ -153,36 +156,15 @@ def ha_cao_do_neu_qua_doc(alt0_ft: float, diem: list[dict]) -> tuple[float, str 
     return alt0_ft, None
 
 
-# ------------------------------------------------------------------- bien the CS2
-def ap_dung_bien_the(diem: list[dict], spd_xuat_hien: float | None) -> None:
-    """CS2: bien co du tru, giam toc som mot chang, giu toc do (xem rules['bien_the']['CS2'])."""
-    if BT is None:
-        return
-    du = BT["du_tru_do_cao_ft"]
-    for d in diem:
-        lo, hi, t = d["lower_ft"], d["upper_ft"], d["alt_type"]
-        if t == "AT_OR_ABOVE":
-            d["alt_ft"] = lo + du
-        elif t == "AT_OR_BELOW":
-            d["alt_ft"] = hi - du
-        elif t == "BETWEEN":
-            if hi - lo >= 2 * du:
-                d["alt_ft"] = (lo + du) if d["huong"] == "len" else (hi - du)
-            else:
-                d["alt_ft"] = round((lo + hi) / 2)
-        d["alt_bien"] = (d["alt_bien"] + "+du_tru") if d["alt_bien"] and t != "AT" else d["alt_bien"]
-    goc = [d["spd_kt"] for d in diem]
-    hien = spd_xuat_hien
-    for i, d in enumerate(diem):
-        ke = goc[i + 1] if i + 1 < len(diem) else None
-        if goc[i] is not None:
-            hien = goc[i]
-        muc = hien
-        if ke is not None:
-            muc = ke if muc is None else min(muc, ke)
-        d["spd_kt"] = muc
-        if muc is not None and goc[i] is None:
-            d["speed_type"] = "giam_toc_som" if ke is not None else "giu_toc_do"
+def toc_do_xuat_hien(spd_tham_so: float, fix_dau: dict) -> tuple[float, str | None]:
+    """Toc do CRE tai fix xuat hien = min(tham so, muc tieu chinh sach tai fix do).
+
+    Chinh sach dat gioi han cua fix F o fix lien truoc; khi fix lien truoc chinh la diem xuat hien thi
+    gioi han do phai la toc do xuat hien, neu khong tau khong the giam toc kip (NOCKA, Phase 6 muc 5.5)."""
+    mt = fix_dau.get("spd_kt")
+    if mt is None or mt >= spd_tham_so:
+        return spd_tham_so, None
+    return mt, f"toc do xuat hien {spd_tham_so:.0f} -> {mt:.0f} kt: chinh sach dat gioi han cua fix ke tiep tai {fix_dau['ten']}"
 
 
 # ------------------------------------------------------------------- lenh engine
@@ -222,7 +204,7 @@ def main() -> None:
             continue
         legs = [lg for s in p["segments"] for lg in s["legs"]]
         diem, bo = diem_tu_legs(legs, "SID", p["segments"][0].get("role") or "common", wps, p["id"])
-        ap_dung_bien_the(diem, None)
+        ap_dung_chinh_sach(diem)                       # SID: khong co toc do xuat hien (rules chinh_sach.toc_do)
         chuyen.append({
             "acid": f"SID{i:02d}", "loai": "SID", "ptb": [p["id"]], "mo_ta": f"SID {p['name']} 35L",
             "can_xac_nhan_ptb": bool(p.get("can_xac_nhan")),
@@ -246,7 +228,9 @@ def main() -> None:
         d_iap, bo_iap, mo_ta_iap = chuoi_iap_tu(noi[0], cuoi, wps)
         diem_bay = diem + d_iap[1:]           # fix noi chi them mot lan (giu rang buoc cua STAR)
         alt0, ghi = ha_cao_do_neu_qua_doc(GD["STAR"]["cao_do_xuat_hien_ft"], diem_bay)
-        ap_dung_bien_the(diem_bay, GD["STAR"]["toc_do_xuat_hien_kt"])
+        ap_dung_chinh_sach(diem_bay, GD["STAR"]["toc_do_xuat_hien_kt"])   # ca chuoi STAR -> IAP, truoc khi bo fix dau
+        spd0, ghi_spd = toc_do_xuat_hien(GD["STAR"]["toc_do_xuat_hien_kt"], diem_bay[0])
+        ghi = "; ".join(x for x in (ghi, ghi_spd) if x) or None
         chuyen.append({
             "acid": f"STA{i:02d}", "loai": "STAR+IAP", "ptb": [p["id"], noi[0]["id"]],
             "mo_ta": f"STAR {p['name']} -> {mo_ta_iap}" + (" [STAR khong ghi duong CHC, can_xac_nhan]" if not p["runways"] else ""),
@@ -254,7 +238,7 @@ def main() -> None:
             "xuat_hien": {"lat": diem_bay[0]["lat"], "lon": diem_bay[0]["lon"],
                           "hdg_deg": round(bearing_deg((diem_bay[0]["lat"], diem_bay[0]["lon"]),
                                                        (diem_bay[1]["lat"], diem_bay[1]["lon"])), 1),
-                          "alt_ft": alt0, "spd_kt": GD["STAR"]["toc_do_xuat_hien_kt"],
+                          "alt_ft": alt0, "spd_kt": spd0,
                           "ghi_chu": f"tai {diem_bay[0]['ten']}" + (f"; {ghi}" if ghi else "")},
             "diem_bay": diem_bay[1:], "bo_qua": bo + bo_iap, "fix_xuat_hien": diem_bay[0],
             "fix_noi_iap": cuoi,
@@ -269,21 +253,22 @@ def main() -> None:
         d_iap, bo_iap, mo_ta_iap = chuoi_iap_tu(q, iaf[0], wps)
         lo = d_iap[0]["lower_ft"]
         alt0 = (lo + 500) if lo is not None else 4500
-        ap_dung_bien_the(d_iap, GD["IAP_doc_lap"]["toc_do_xuat_hien_kt"])
+        ap_dung_chinh_sach(d_iap, GD["IAP_doc_lap"]["toc_do_xuat_hien_kt"])
+        spd0, ghi_spd = toc_do_xuat_hien(GD["IAP_doc_lap"]["toc_do_xuat_hien_kt"], d_iap[0])
         chuyen.append({
             "acid": f"IAP{i:02d}", "loai": "IAP", "ptb": [q["id"]], "mo_ta": f"IAP {mo_ta_iap} (bay rieng)",
             "can_xac_nhan_ptb": bool(q.get("can_xac_nhan")),
             "xuat_hien": {"lat": d_iap[0]["lat"], "lon": d_iap[0]["lon"],
                           "hdg_deg": round(bearing_deg((d_iap[0]["lat"], d_iap[0]["lon"]), (d_iap[1]["lat"], d_iap[1]["lon"])), 1),
-                          "alt_ft": alt0, "spd_kt": GD["IAP_doc_lap"]["toc_do_xuat_hien_kt"],
-                          "ghi_chu": f"tai IAF {d_iap[0]['ten']}, bien duoi {lo} ft + 500"},
+                          "alt_ft": alt0, "spd_kt": spd0,
+                          "ghi_chu": f"tai IAF {d_iap[0]['ten']}, bien duoi {lo} ft + 500" + (f"; {ghi_spd}" if ghi_spd else "")},
             "diem_bay": d_iap[1:], "bo_qua": bo_iap, "fix_xuat_hien": d_iap[0],
         })
 
     # .scn
     loai_tau = RULES["loai_tau_bay"]["ma"]
     dong = ["00:00:00.000>DTMULT 1", f"00:00:00.000># {TEN}: {len(chuyen)} tau, moi tau mot PTB RNP VVDN 35L; "
-            f"chinh sach {CHINH_SACH}{' + bien the ' + BIEN_THE if BIEN_THE else ''}; lop du lieu {', '.join(t.lop)}"]
+            f"chinh sach {CHINH_SACH} {json.dumps(THAM_SO)}; lop du lieu {', '.join(t.lop)}"]
     for k, cb in enumerate(chuyen):
         t0 = k * 1.0                      # cach 1 s de nhat ky de doc; khong co y nghia phan cach
         dong += [f"{fmt_t(t0)}>{c}" for c in lenh_chuyen(cb, loai_tau)]
@@ -298,7 +283,7 @@ def main() -> None:
     plan = {
         "_nguon": "sinh boi _gen_vvdn_ptb_rnp_cuaso.py; toa do va rang buoc tu data/ptb (AIP), muc tieu tu ptb_targets",
         "ten_kich_ban": TEN, "san_bay": RULES["san_bay"], "ngay_hieu_luc": RULES["ngay_hieu_luc"],
-        "chinh_sach": CHINH_SACH, "bien_the": BIEN_THE or None, "loai_tau_bay": loai_tau, "lop": list(t.lop),
+        "chinh_sach": CHINH_SACH, "tham_so": dict(THAM_SO), "loai_tau_bay": loai_tau, "lop": list(t.lop),
         "chuyen": chuyen,
         "tong": {"tau": len(chuyen), "diem_bay": sum(len(c["diem_bay"]) for c in chuyen),
                  "bo_qua": sum(len(c["bo_qua"]) for c in chuyen),

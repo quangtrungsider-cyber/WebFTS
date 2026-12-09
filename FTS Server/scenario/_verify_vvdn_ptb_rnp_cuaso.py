@@ -1,9 +1,10 @@
-"""Kiem chung DOC LAP kich ban VVDN-PTB-RNP-CUASO (Phase 6).
+"""Kiem chung DOC LAP kich ban VVDN-PTB-RNP-CUASO (Phase 6-7).
 
 DOC LAP (Guide, nguyen tac 3): chi doc file quy tac, du lieu PTB chuan (JSON trong
 FTS Server/data/ptb/base), geojson hien thi, tep .scn va plan.json (chi lay danh sach
 tau -> PTB). KHONG import _gen_vvdn_ptb_rnp_cuaso.py, ptb_targets.py hay ptb_resolver.py:
-chuoi fix, cua so rang buoc va muc tieu theo chinh sach deu duoc tinh lai o day.
+chuoi fix, cua so rang buoc va muc tieu theo chinh sach (`rules['chinh_sach']`: bien co du
+tru 300/500 ft, giam toc som mot chang, giu toc do) deu duoc tinh lai o day tu mo ta chu.
 
   A. Tinh  -- doc tep .scn, so voi chuoi fix / cua so tu tinh.
   B. Dong  -- CHAY MO PHONG THAT, do do cao va toc do tai TUNG FIX co rang buoc,
@@ -28,10 +29,9 @@ REPO = FTS.parent
 sys.stdout.reconfigure(encoding="utf-8")
 
 RULES = json.loads((HERE / "vvdn_ptb_rnp_cuaso_rules.json").read_text(encoding="utf-8"))
-BIEN_THE = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--bien-the=")), "")
-TEN = RULES["ten_kich_ban"] + (f"-{BIEN_THE}" if BIEN_THE else "")
+TEN = RULES["ten_kich_ban"]
 GD = RULES["gia_dinh_kiem_chung"]
-BT = RULES["bien_the"][BIEN_THE] if BIEN_THE else None
+CS = RULES["chinh_sach"]["tham_so"]          # du_tru_ft, du_tru_bien_duoi_truoc_xuong_ft
 TOL = GD["dung_sai_do"]
 PLAN = json.loads((HERE / f"{TEN}.plan.json").read_text(encoding="utf-8"))
 NM_M = 1852.0
@@ -100,39 +100,35 @@ def cua_so(leg: dict) -> dict | None:
 
 
 def muc_tieu_theo_chinh_sach(cs: dict | None, huong: str) -> tuple[float | None, float | None]:
-    """Tai hien chinh sach 'bien it thay doi nhat' tu mo ta trong README data/ptb muc 10."""
+    """Tai hien DOC LAP phan tung-diem cua chinh sach 'bien co du tru' tu rules['chinh_sach'].do_cao
+    (du tru chuan). Phan phu thuoc chuoi (500 ft truoc doan xuong, toc do) o `ap_chinh_sach_chuoi`."""
     if cs is None:
         return None, None
+    du = CS["du_tru_ft"]
+    lo, hi, t = cs["lower_ft"], cs["upper_ft"], cs["alt_type"]
     alt = None
-    t = cs["alt_type"]
     if t == "AT":
-        alt = cs["lower_ft"]
+        alt = lo
     elif t == "AT_OR_ABOVE":
-        alt = cs["lower_ft"]
+        alt = lo + du
     elif t == "AT_OR_BELOW":
-        alt = cs["upper_ft"]
+        alt = hi - du
     elif t == "BETWEEN":
-        alt = cs["lower_ft"] if huong == "len" else cs["upper_ft"]
+        alt = ((lo + du) if huong == "len" else (hi - du)) if hi - lo >= 2 * du else round((lo + hi) / 2)
     spd = cs["spd_kt"] if cs["spd_type"] in ("AT_OR_BELOW", "AT") else None
     return alt, spd
 
 
-def ap_bien_the(ra: list[dict], spd_xuat_hien: float | None) -> None:
-    """Tai hien doc lap bien the CS2 tu mo ta trong rules['bien_the']['CS2'] (do_cao, toc_do)."""
-    if BT is None:
-        return
-    du = BT["du_tru_do_cao_ft"]
-    for f in ra:
+def ap_chinh_sach_chuoi(ra: list[dict], spd_xuat_hien: float | None) -> None:
+    """Tai hien DOC LAP phan theo-chuoi cua chinh sach tu rules['chinh_sach'] (do_cao cau cuoi, toc_do)."""
+    du2 = CS["du_tru_bien_duoi_truoc_xuong_ft"]
+    for i, f in enumerate(ra):
         cs = f["cua_so"]
-        if not cs or not cs["alt_type"]:
+        if not cs or cs["alt_type"] != "AT_OR_ABOVE" or f["huong"] != "xuong":
             continue
-        lo, hi, t = cs["lower_ft"], cs["upper_ft"], cs["alt_type"]
-        if t == "AT_OR_ABOVE":
-            f["muc_tieu_alt"] = lo + du
-        elif t == "AT_OR_BELOW":
-            f["muc_tieu_alt"] = hi - du
-        elif t == "BETWEEN":
-            f["muc_tieu_alt"] = ((lo + du) if f["huong"] == "len" else (hi - du)) if hi - lo >= 2 * du else round((lo + hi) / 2)
+        ke = next((x["muc_tieu_alt"] for x in ra[i + 1:] if x["muc_tieu_alt"] is not None), None)
+        if ke is not None and ke < cs["lower_ft"]:
+            f["muc_tieu_alt"] = cs["lower_ft"] + du2
     goc = [f["cua_so"]["spd_kt"] if f["cua_so"] else None for f in ra]
     giu = spd_xuat_hien
     for i, f in enumerate(ra):
@@ -186,10 +182,14 @@ def chuoi_fix(du_lieu: dict, hien_thi: dict, cb: dict) -> list[dict]:
                    "fix_role": lg.get("fix_role"), "cua_so": cs, "muc_tieu_alt": alt_mt, "muc_tieu_spd": spd_mt,
                    "huong": huong})
     spd0 = None if cb["loai"] == "SID" else (GD["STAR"] if cb["loai"] == "STAR+IAP" else GD["IAP_doc_lap"])["toc_do_xuat_hien_kt"]
-    ap_bien_the(ra, spd0)               # ap dung TRUOC khi bo fix dau: rang buoc tai fix xuat hien (IAF) van duoc giu
+    ap_chinh_sach_chuoi(ra, spd0)       # ap dung TRUOC khi bo fix dau: rang buoc tai fix xuat hien (IAF) van duoc giu
     if cb["loai"] != "SID":
+        FIX_DAU[cb["acid"]] = ra[0]     # de A5 kiem tra toc do CRE = min(tham so, muc tieu chinh sach tai fix xuat hien)
         ra = ra[1:]                     # fix dau = diem xuat hien (CRE), khong co ADDWPT
     return ra
+
+
+FIX_DAU: dict[str, dict] = {}
 
 
 # ------------------------------------------------------------------- A. tinh
@@ -247,7 +247,7 @@ def phan_A(du_lieu: dict, hien_thi: dict) -> dict[str, list[dict]]:
         + (f"; sai: {sai_chuoi[:3]}" if sai_chuoi else ""))
     ghi("A3", not sai_toa_do, f"{dem_wpt} ADDWPT trung toa do AIP (hoac geojson hien thi cho fix AIP khong co) trong 5 m"
         + (f"; sai: {sai_toa_do[:3]}" if sai_toa_do else ""))
-    ghi("A4", not sai_muc_tieu, f"{dem_mt} muc tieu do cao/toc do trong .scn dung chinh sach 'bien it thay doi nhat'{' + bien the ' + BIEN_THE if BIEN_THE else ''} tai hien doc lap"
+    ghi("A4", not sai_muc_tieu, f"{dem_mt} muc tieu do cao/toc do trong .scn dung chinh sach '{RULES['chinh_sach']['ten']}' {CS} tai hien doc lap"
         + (f"; sai: {sai_muc_tieu[:3]}" if sai_muc_tieu else ""))
 
     # A5: diem xuat hien
@@ -268,6 +268,11 @@ def phan_A(du_lieu: dict, hien_thi: dict) -> dict[str, list[dict]]:
             gh = GD["STAR"]["cao_do_xuat_hien_ft"] if cb["loai"] == "STAR+IAP" else None
             if cb["loai"] == "STAR+IAP" and c["alt"] > gh:
                 loi.append(f"{cb['acid']} cao hon {gh}")
+            spd_ts = (GD["STAR"] if cb["loai"] == "STAR+IAP" else GD["IAP_doc_lap"])["toc_do_xuat_hien_kt"]
+            mt0 = FIX_DAU[cb["acid"]]["muc_tieu_spd"]
+            spd_mong = spd_ts if mt0 is None else min(spd_ts, mt0)
+            if c["spd"] != spd_mong:
+                loi.append(f"{cb['acid']} toc do CRE {c['spd']} != {spd_mong}")
             # do doc toi bien tren dau tien phai <= gioi han
             d_nm, ok = 0.0, True
             prev = (dau["lat"], dau["lon"])
@@ -280,7 +285,8 @@ def phan_A(du_lieu: dict, hien_thi: dict) -> dict[str, list[dict]]:
             if not ok:
                 loi.append(f"{cb['acid']} doc qua")
     ghi("A5", not loi, "Diem xuat hien: SID tai diem roi dat tren tim 35L (35 ft, 160 kt); STAR/IAP tai fix dau, "
-        f"do doc toi bien tren dau tien <= {GD['STAR']['do_doc_xuong_toi_da_ft_per_nm']} ft/NM" + (f"; loi: {loi}" if loi else ""))
+        f"do doc toi bien tren dau tien <= {GD['STAR']['do_doc_xuong_toi_da_ft_per_nm']} ft/NM, toc do CRE = min(tham so, "
+        "muc tieu chinh sach tai fix xuat hien)" + (f"; loi: {loi}" if loi else ""))
     return chuoi
 
 

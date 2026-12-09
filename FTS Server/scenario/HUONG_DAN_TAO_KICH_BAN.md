@@ -257,7 +257,9 @@ Mỗi mục dưới đây là một lỗi **đã xảy ra thật và đã đo đ
 
 **Waypoint không có tốc độ: engine tăng tới VMO** (A320: 350 kt CAS) kể cả dưới 10 000 ft — đo trên 11/24 tàu STAR. Luôn truyền tốc độ cho mọi `ADDWPT` (giữ giới hạn trước đó); không có "tốc độ xuống mặc định" hợp lý.
 
-**Mục tiêu độ cao đúng bằng biên dưới (+FLxxx) rồi xuống tiếp: tàu rời độ cao từ điểm bắt đầu rẽ fly-by, trước khi qua fix** → ở ngang fix thấp hơn biên 200–470 ft. **Mục tiêu bằng biên trên sau đoạn bay bằng: ToD tính theo góc cố định 300 ft/NM** (`autopilot.py` dòng 27, 603), không xét V/S đạt được ở GS cao → cao hơn biên 242 ft. Để dự trữ 300 ft về phía trong cửa sổ (biên dưới + 300 / biên trên − 300); với điểm AT engine chính xác (sai số ≤ 72 ft trên 75 điểm).
+**Mục tiêu độ cao đúng bằng biên dưới (+FLxxx) rồi xuống tiếp: tàu rời độ cao từ điểm bắt đầu rẽ fly-by, trước khi qua fix** → ở ngang fix thấp hơn biên 200–470 ft. **Mục tiêu bằng biên trên sau đoạn bay bằng: ToD tính theo góc cố định 300 ft/NM** (`autopilot.py` dòng 27, 603), không xét V/S đạt được ở GS cao → cao hơn biên 242 ft. Để dự trữ 300 ft về phía trong cửa sổ (biên dưới + 300 / biên trên − 300), 500 ft cho biên dưới ngay trước một đoạn xuống; với điểm AT engine chính xác (sai số ≤ 72 ft trên 75 điểm).
+
+> Ba bẫy trên đã được đưa vào chính sách mặc định `bien_co_du_tru` của `WebATM/server/ptb_targets.py` (Phase 7, 2026-12-09): lấy điểm qua `diem_cua_ptb` / `xuat_khong_che_kich_ban.py` là có sẵn dự trữ, giảm tốc sớm và giữ tốc độ. Khi **nối** nhiều PTB thành một chuỗi (STAR → IAP) hãy gọi `ap_dung_chinh_sach(chuoi, toc_do_xuat_hien)` trên chuỗi đã nối, để giới hạn tốc độ đầu IAP được đặt sớm ở fix cuối STAR và tốc độ vào được giữ trước giới hạn đầu tiên. Xem `_gen_vvdn_ptb_rnp_cuaso.py`.
 
 **Ước lượng thời gian bay sai hàng chục giây.** Đã đo: trung bình 52 s, lớn nhất 85 s. Nếu kịch bản cần tàu chạm bánh đúng mốc thì **bắt buộc hiệu chuẩn** (bước 3). Và bù vào *mốc đi qua điểm vào* chứ không bù vào thời điểm tạo tàu — chuyến đầu thường phải sinh ngay tại thời điểm 0 nên giá trị âm bị kẹp và hiệu chuẩn mất tác dụng.
 

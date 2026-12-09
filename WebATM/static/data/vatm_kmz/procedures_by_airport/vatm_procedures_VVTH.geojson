@@ -211,9 +211,10 @@
         "alt_raw": "+150",
         "alt_ft": 492,
         "alt_m": 150,
-        "target_alt_ft": 492,
+        "target_alt_ft": 792,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-6_181056"
       }
     },
@@ -315,7 +316,10 @@
         "alt_ft": 10000,
         "target_alt_ft": 10000,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 216,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-6_181056"
       }
     },
@@ -429,6 +433,9 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-400",
         "speed_kmh": 400,
+        "target_spd_kt": 216,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-6_181056"
       }
     },
@@ -749,9 +756,10 @@
         "alt_raw": "+150",
         "alt_ft": 492,
         "alt_m": 150,
-        "target_alt_ft": 492,
+        "target_alt_ft": 792,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-6_181056"
       }
     },
@@ -877,7 +885,8 @@
         "alt_ft": 11000,
         "target_alt_ft": 11000,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-6_181056"
       }
     },
@@ -991,9 +1000,10 @@
         "alt_raw": "+2450",
         "alt_ft": 8038,
         "alt_m": 2450,
-        "target_alt_ft": 8038,
+        "target_alt_ft": 8338,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-6_181056"
       }
     },
@@ -3733,9 +3743,10 @@
         "alt_raw": "+150",
         "alt_ft": 492,
         "alt_m": 150,
-        "target_alt_ft": 492,
+        "target_alt_ft": 792,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-8_181060"
       }
     },
@@ -3970,9 +3981,10 @@
         "alt_raw": "+150",
         "alt_ft": 492,
         "alt_m": 150,
-        "target_alt_ft": 492,
+        "target_alt_ft": 792,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-9-8_181060"
       }
     },
@@ -7737,9 +7749,10 @@
         "alt_raw": "+1800",
         "alt_ft": 5906,
         "alt_m": 1800,
-        "target_alt_ft": 5906,
+        "target_alt_ft": 6406,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-11-8_181071"
       }
     },
@@ -7778,9 +7791,12 @@
         "alt_raw": "-1800",
         "alt_ft": 5906,
         "alt_m": 1800,
-        "target_alt_ft": 5906,
+        "target_alt_ft": 5606,
         "target_alt_bound": "upper",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 205,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-11-8_181071"
       }
     },
@@ -8006,9 +8022,10 @@
         "alt_type": "AT_OR_ABOVE",
         "alt_raw": "+FL110",
         "alt_ft": 11000,
-        "target_alt_ft": 11000,
+        "target_alt_ft": 11500,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-11-8_181071"
       }
     },
@@ -8089,9 +8106,12 @@
         "alt_raw": "-1800",
         "alt_ft": 5906,
         "alt_m": 1800,
-        "target_alt_ft": 5906,
+        "target_alt_ft": 5606,
         "target_alt_bound": "upper",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 205,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-11-8_181071"
       }
     },
@@ -8130,9 +8150,10 @@
         "alt_raw": "+1800",
         "alt_ft": 5906,
         "alt_m": 1800,
-        "target_alt_ft": 5906,
+        "target_alt_ft": 6406,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-11-8_181071"
       }
     },
@@ -9772,9 +9793,10 @@
         "alt_raw": "+1500",
         "alt_ft": 4921,
         "alt_m": 1500,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5221,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-11-6_181067"
       }
     },
@@ -9812,9 +9834,10 @@
         "alt_raw": "+2150",
         "alt_ft": 7054,
         "alt_m": 2150,
-        "target_alt_ft": 7054,
+        "target_alt_ft": 7554,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-11-6_181067"
       }
     },
@@ -18855,9 +18878,12 @@
         "alt_raw": "+950",
         "alt_ft": 3117,
         "alt_m": 950,
-        "target_alt_ft": 3117,
+        "target_alt_ft": 3617,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-14_181094"
       }
     },
@@ -19050,9 +19076,12 @@
         "alt_raw": "+450",
         "alt_ft": 1476,
         "alt_m": 450,
-        "target_alt_ft": 1476,
+        "target_alt_ft": 1776,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-14_181094"
       }
     },
@@ -19252,7 +19281,10 @@
         "speed_kmh": 445,
         "target_alt_ft": 3937,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 205,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-14_181094"
       }
     },
@@ -20095,9 +20127,12 @@
         "alt_raw": "+950",
         "alt_ft": 3117,
         "alt_m": 950,
-        "target_alt_ft": 3117,
+        "target_alt_ft": 3617,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-16_181097"
       }
     },
@@ -20171,9 +20206,12 @@
         "alt_raw": "+950",
         "alt_ft": 3117,
         "alt_m": 950,
-        "target_alt_ft": 3117,
+        "target_alt_ft": 3617,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-16_181097"
       }
     },
@@ -20398,9 +20436,12 @@
         "alt_raw": "+450",
         "alt_ft": 1476,
         "alt_m": 450,
-        "target_alt_ft": 1476,
+        "target_alt_ft": 1776,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-16_181097"
       }
     },
@@ -20600,7 +20641,10 @@
         "speed_kmh": 445,
         "target_alt_ft": 3937,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 205,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-16_181097"
       }
     },
@@ -21086,9 +21130,12 @@
         "alt_raw": "+950",
         "alt_ft": 3117,
         "alt_m": 950,
-        "target_alt_ft": 3117,
+        "target_alt_ft": 3617,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-12_181092"
       }
     },
@@ -21204,7 +21251,10 @@
         "alt_m": 600,
         "target_alt_ft": 1969,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-12_181092"
       }
     },
@@ -21431,7 +21481,10 @@
         "speed_kmh": 445,
         "target_alt_ft": 3937,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 205,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-12_181092"
       }
     },
@@ -21490,9 +21543,12 @@
         "alt_raw": "+450",
         "alt_ft": 1476,
         "alt_m": 450,
-        "target_alt_ft": 1476,
+        "target_alt_ft": 1776,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-12_181092"
       }
     },
@@ -22397,9 +22453,12 @@
         "alt_raw": "+950",
         "alt_ft": 3117,
         "alt_m": 950,
-        "target_alt_ft": 3117,
+        "target_alt_ft": 3617,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-10_181089"
       }
     },
@@ -22433,9 +22492,12 @@
         "alt_raw": "+950",
         "alt_ft": 3117,
         "alt_m": 950,
-        "target_alt_ft": 3117,
+        "target_alt_ft": 3617,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-10_181089"
       }
     },
@@ -22551,7 +22613,10 @@
         "alt_m": 600,
         "target_alt_ft": 1969,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-10_181089"
       }
     },
@@ -22778,7 +22843,10 @@
         "speed_kmh": 445,
         "target_alt_ft": 3937,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 205,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-10_181089"
       }
     },
@@ -22837,9 +22905,12 @@
         "alt_raw": "+450",
         "alt_ft": 1476,
         "alt_m": 450,
-        "target_alt_ft": 1476,
+        "target_alt_ft": 1776,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 205,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-10_181089"
       }
     },
@@ -23429,9 +23500,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-335",
         "speed_kmh": 335,
-        "target_alt_ft": 2625,
+        "target_alt_ft": 3125,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 181,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-8_181084"
       }
     },
@@ -23501,9 +23575,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-380",
         "speed_kmh": 380,
-        "target_alt_ft": 2953,
+        "target_alt_ft": 3453,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "target_spd_kt": 181,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-8_181084"
       }
     },
@@ -23606,7 +23683,10 @@
         "alt_m": 450,
         "target_alt_ft": 1476,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 181,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-8_181084"
       }
     },
@@ -23714,9 +23794,12 @@
         "alt_raw": "+300",
         "alt_ft": 984,
         "alt_m": 300,
-        "target_alt_ft": 984,
+        "target_alt_ft": 1284,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 181,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-8_181084"
       }
     },
@@ -23961,7 +24044,10 @@
         "speed_kmh": 425,
         "target_alt_ft": 3937,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 200,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-8_181084"
       }
     },
@@ -24531,9 +24617,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-335",
         "speed_kmh": 335,
-        "target_alt_ft": 2625,
+        "target_alt_ft": 2925,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 181,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-6_181078"
       }
     },
@@ -24572,6 +24661,9 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-380",
         "speed_kmh": 380,
+        "target_spd_kt": 181,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-6_181078"
       }
     },
@@ -24689,9 +24781,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-335",
         "speed_kmh": 335,
-        "target_alt_ft": 2625,
+        "target_alt_ft": 2925,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 181,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-6_181078"
       }
     },
@@ -24735,6 +24830,9 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-380",
         "speed_kmh": 380,
+        "target_spd_kt": 181,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-6_181078"
       }
     },
@@ -24846,7 +24944,10 @@
         "alt_m": 450,
         "target_alt_ft": 1476,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 181,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-6_181078"
       }
     },
@@ -24954,9 +25055,12 @@
         "alt_raw": "+300",
         "alt_ft": 984,
         "alt_m": 300,
-        "target_alt_ft": 984,
+        "target_alt_ft": 1284,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 181,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-6_181078"
       }
     },
@@ -25201,7 +25305,10 @@
         "speed_kmh": 425,
         "target_alt_ft": 3937,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 200,
+        "target_spd_src": "giam_toc_som",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVTH-13-6_181078"
       }
     },

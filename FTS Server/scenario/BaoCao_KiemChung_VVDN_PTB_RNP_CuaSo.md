@@ -2,6 +2,12 @@
 
 Ngày: 2026-12-09. Tiếp nối Phase 5 (`FTS Server/tools/airways/output/BaoCao_TichHop_PTB_Phase5.md`).
 
+> **Ghi chú Phase 7 (2026-12-09):** khuyến nghị ở mục 6 đã được chốt thành chính sách mặc định `bien_co_du_tru`
+> (`WebATM/server/ptb_targets.py`), xem `FTS Server/tools/airways/output/BaoCao_ChotChinhSach_PTB_Phase7.md`.
+> Bộ file `VVDN-PTB-RNP-CUASO.*` trong thư mục này nay là kết quả chạy với chính sách mới; kết quả CS1 và biến thể
+> CS2 mô tả dưới đây nằm ở commit `c6c4776` (`VVDN-PTB-RNP-CUASO.*` và `VVDN-PTB-RNP-CUASO-CS2.*`). Tùy chọn
+> `--bien-the=CS2` của bộ sinh và bộ kiểm chứng không còn.
+
 ## 1. Câu hỏi kiểm chứng
 
 Dữ liệu PTB chuẩn (`FTS Server/data/ptb`, AIRAC 2026-10-29) đưa vào engine Vatm-Engine theo chính sách **biên ít thay đổi nhất** (`WebATM/server/ptb_targets.py`): mỗi điểm chỉ nhận MỘT độ cao và MỘT tốc độ (`ADDWPT lat,lon,alt,spd`). Câu hỏi: tàu bay mô phỏng có đi qua từng fix **trong cả cửa sổ ràng buộc của AIP** (biên dưới và biên trên) hay không, không chỉ đạt giá trị mục tiêu.
@@ -22,18 +28,16 @@ Tổng: 260 điểm bay, 192 điểm có ràng buộc độ cao, 35 điểm có 
 
 | File | Vai trò |
 |---|---|
-| `vvdn_ptb_rnp_cuaso_rules.json` | Tham số thử nghiệm (điều kiện ban đầu, dung sai), quy tắc nối STAR→IAP, mô tả biến thể CS2. Ghi rõ từng giả định. |
-| `_gen_vvdn_ptb_rnp_cuaso.py` | Bộ sinh: đọc PTB chuẩn qua resolver, mục tiêu qua `ptb_targets`; `--bien-the=CS2` sinh biến thể. Sinh lại cho cùng md5. |
+| `vvdn_ptb_rnp_cuaso_rules.json` | Tham số thử nghiệm (điều kiện ban đầu, dung sai), quy tắc nối STAR→IAP, mô tả chữ của chính sách `chinh_sach` (Phase 7; trước đó là biến thể CS2). Ghi rõ từng giả định. |
+| `_gen_vvdn_ptb_rnp_cuaso.py` | Bộ sinh: đọc PTB chuẩn qua resolver, mục tiêu qua `ptb_targets.ap_dung_chinh_sach` trên chuỗi STAR→IAP đã nối. Sinh lại cho cùng md5. |
 | `_verify_vvdn_ptb_rnp_cuaso.py` | Kiểm chứng **độc lập**: đọc thẳng JSON PTB chuẩn và geojson, tự dựng lại chuỗi fix, cửa sổ và mục tiêu theo chính sách; không import bộ sinh, `ptb_targets` hay `ptb_resolver`. Chạy mô phỏng headless, ghi `.track.json` (1 mẫu/s), đo tại điểm gần fix nhất. |
-| `VVDN-PTB-RNP-CUASO.scn` / `-CS2.scn`, `.plan.json`, `.ketqua.json` | Kịch bản, kế hoạch (tàu → PTB → điểm → cửa sổ), kết quả đo từng fix |
+| `VVDN-PTB-RNP-CUASO.scn`, `.plan.json`, `.ketqua.json` | Kịch bản, kế hoạch (tàu → PTB → điểm → cửa sổ), kết quả đo từng fix (từ Phase 7: theo chính sách `bien_co_du_tru`) |
 
 Chạy lại:
 
 ```
 .venv\Scripts\python.exe -X utf8 "FTS Server\scenario\_gen_vvdn_ptb_rnp_cuaso.py"
-.venv\Scripts\python.exe -X utf8 "FTS Server\scenario\_verify_vvdn_ptb_rnp_cuaso.py"            # ~5 phút, có mô phỏng
-.venv\Scripts\python.exe -X utf8 "FTS Server\scenario\_gen_vvdn_ptb_rnp_cuaso.py" --bien-the=CS2
-.venv\Scripts\python.exe -X utf8 "FTS Server\scenario\_verify_vvdn_ptb_rnp_cuaso.py" --bien-the=CS2
+.venv\Scripts\python.exe -X utf8 "FTS Server\scenario\_verify_vvdn_ptb_rnp_cuaso.py"            # ~5 phút, có mô phỏng; --static: chỉ phần A
 ```
 
 ## 3. Tiêu chí đo
@@ -97,7 +101,7 @@ Dư so với biên dưới khi xuống: trung vị +300 ft, chỉ 3/90 âm (nh�
 | STA24 | VILOT 2L → RNP Z (TAMLA) | 7 | 7/7 | 0/0 | – |
 | IAP01 | RNP Y 35L từ KONGA | 3 | 3/3 | 0/0 | – |
 
-Chi tiết từng fix (thời điểm, lệch ngang, độ cao, CAS, cửa sổ, mục tiêu) trong `VVDN-PTB-RNP-CUASO.ketqua.json` và `-CS2.ketqua.json`.
+Chi tiết từng fix (thời điểm, lệch ngang, độ cao, CAS, cửa sổ, mục tiêu) trong `VVDN-PTB-RNP-CUASO.ketqua.json` và `VVDN-PTB-RNP-CUASO-CS2.ketqua.json` tại commit `c6c4776`.
 
 ## 5. Nguyên nhân đã đo được (hành vi engine, không phải lỗi dữ liệu)
 

@@ -14,7 +14,8 @@ Thuoc tinh ghi (chi khi AIP cong bo; thieu = AIP khong ghi):
   end_fix, alt_m, alt_ft, alt_type, alt_lower_ft, alt_upper_ft (BETWEEN), alt_raw,
   speed_kmh, speed_kt, speed_type, speed_raw,
   start_fix, start_alt_*, start_speed_* (rang buoc tai diem IF dau PTB, gan vao dau chang ke tiep),
-  target_alt_ft, target_alt_bound (muc tieu engine theo chinh sach ptb_targets),
+  target_alt_ft, target_alt_bound, target_alt_reserve_ft, target_spd_kt, target_spd_src
+  (muc tieu engine theo chinh sach ptb_targets, tinh tren ca chuoi chang cua PTB),
   perf_src ("<layer_id> <trang AIP>, <ngay chart>"), perf_policy, perf_can_xac_nhan
 Moi lan chay xoa het cac thuoc tinh tren roi gan lai -> chay nhieu lan cho cung ket qua.
 
@@ -34,7 +35,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO))
 from WebATM.server.ptb_resolver import DATA_DIR, san_bay_co_du_lieu, tap_hieu_luc  # noqa: E402
-from WebATM.server.ptb_targets import CHINH_SACH, huong_bay, muc_tieu_do_cao  # noqa: E402
+from WebATM.server.ptb_targets import CHINH_SACH, huong_bay, muc_tieu_chuoi_legs  # noqa: E402
 
 sys.path.insert(0, str(HERE))
 from doi_soat_ptb import khop_ten  # noqa: E402  (quy tac R2-R10, cung thu muc)
@@ -47,7 +48,8 @@ PERF_KEYS = (
     "speed_kmh", "speed_kt", "speed_type", "speed_raw",
     "start_fix", "start_alt_m", "start_alt_ft", "start_alt_type", "start_alt_lower_ft", "start_alt_upper_ft",
     "start_speed_kmh", "start_speed_kt", "start_speed_type",
-    "target_alt_ft", "target_alt_bound", "perf_src", "perf_policy", "perf_can_xac_nhan",
+    "target_alt_ft", "target_alt_bound", "target_alt_reserve_ft", "target_spd_kt", "target_spd_src",
+    "perf_src", "perf_policy", "perf_can_xac_nhan",
 )
 
 
@@ -185,6 +187,8 @@ def gan_mot_san_bay(icao: str, ngay: str, alias: dict, geojson_dir: Path = GEOJS
             for leg in seg["legs"]:
                 ds.append((leg, huong_bay(p["kind"], seg.get("role")), seg.get("name")))
         legs_cua[p["id"]] = ds
+    # muc tieu engine tinh tren CA chuoi chang cua PTB (giam toc som, giu toc do, du tru 500 ft truoc doan xuong)
+    muc_tieu_cua = {pid: muc_tieu_chuoi_legs([(lg, h) for lg, h, _ in ds]) for pid, ds in legs_cua.items()}
 
     for f in g["features"]:
         pr = f["properties"]
@@ -250,9 +254,13 @@ def gan_mot_san_bay(icao: str, ngay: str, alias: dict, geojson_dir: Path = GEOJS
             bc["chang_khong_rang_buoc"] += 1
             continue
         add: dict = {"end_fix": l0["fix"] or fix, **thuoc_tinh_alt(l0["alt"]), **thuoc_tinh_speed(l0["speed"])}
-        mt = muc_tieu_do_cao(l0["alt"], huong)
-        if mt:
-            add["target_alt_ft"], add["target_alt_bound"], add["perf_policy"] = mt["alt_ft"], mt["bien"], CHINH_SACH
+        mt = muc_tieu_cua[p["id"]][i0]
+        if mt["alt_ft"] is not None:
+            add["target_alt_ft"], add["target_alt_bound"], add["target_alt_reserve_ft"] = mt["alt_ft"], mt["alt_bien"], mt["du_tru_ft"]
+        if mt["spd_kt"] is not None:
+            add["target_spd_kt"], add["target_spd_src"] = mt["spd_kt"], mt["spd_nguon"]
+        if mt["alt_ft"] is not None or mt["spd_kt"] is not None:
+            add["perf_policy"] = CHINH_SACH
         add["perf_src"] = nguon
         if l0.get("can_xac_nhan"):
             add["perf_can_xac_nhan"] = True
@@ -288,7 +296,7 @@ def gan_mot_san_bay(icao: str, ngay: str, alias: dict, geojson_dir: Path = GEOJS
             pr.update(add)
             bc["holding_gan"] += 1
 
-    for pid in khop_ids:
+    for pid in sorted(khop_ids):          # thu tu on dinh giua cac lan chay (set)
         for i, (lg, _, _doan) in enumerate(legs_cua[pid]):
             if (pid, i) not in used and (lg["alt"] or lg["speed"]):
                 bc["rang_buoc_khong_gan"].append(

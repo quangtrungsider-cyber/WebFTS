@@ -9611,7 +9611,8 @@
         "alt_m": 900,
         "target_alt_ft": 2953,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-13-32_4642, 30 MAR 2021"
       }
     },
@@ -20003,7 +20004,8 @@
         "alt_m": 1850,
         "target_alt_ft": 6070,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-8_4641, 30 JUL 2020"
       }
     },
@@ -20039,7 +20041,8 @@
         "alt_m": 500,
         "target_alt_ft": 1640,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-8_4641, 30 JUL 2020"
       }
     },
@@ -20147,7 +20150,8 @@
         "alt_m": 500,
         "target_alt_ft": 1640,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-8_4641, 30 JUL 2020"
       }
     },
@@ -20343,7 +20347,8 @@
         "alt_m": 1850,
         "target_alt_ft": 6070,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-8_4641, 30 JUL 2020"
       }
     },
@@ -20419,7 +20424,8 @@
         "alt_m": 500,
         "target_alt_ft": 1640,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-8_4641, 30 JUL 2020"
       }
     },
@@ -20615,7 +20621,8 @@
         "alt_m": 1850,
         "target_alt_ft": 6070,
         "target_alt_bound": "AT",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-8_4641, 30 JUL 2020"
       }
     },
@@ -22848,9 +22855,12 @@
         "alt_raw": "+2150",
         "alt_ft": 7054,
         "alt_m": 2150,
-        "target_alt_ft": 7054,
+        "target_alt_ft": 7354,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-6_4640, 30 JUL 2020"
       }
     },
@@ -23035,9 +23045,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-410",
         "speed_kmh": 410,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5221,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-6_4640, 30 JUL 2020"
       }
     },
@@ -23289,9 +23302,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-410",
         "speed_kmh": 410,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5221,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-6_4640, 30 JUL 2020"
       }
     },
@@ -23516,9 +23532,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-440",
         "speed_kmh": 440,
-        "target_alt_ft": 7054,
+        "target_alt_ft": 7354,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-6_4640, 30 JUL 2020"
       }
     },
@@ -23846,9 +23865,12 @@
         "alt_raw": "+2150",
         "alt_ft": 7054,
         "alt_m": 2150,
-        "target_alt_ft": 7054,
+        "target_alt_ft": 7354,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-6_4640, 30 JUL 2020"
       }
     },
@@ -23966,9 +23988,12 @@
         "speed_type": "AT_OR_BELOW",
         "speed_raw": "-410",
         "speed_kmh": 410,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5221,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-6_4640, 30 JUL 2020"
       }
     },
@@ -24301,9 +24326,10 @@
         "alt_raw": "+1850",
         "alt_ft": 6070,
         "alt_m": 1850,
-        "target_alt_ft": 6070,
+        "target_alt_ft": 6370,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-9-6_4640, 30 JUL 2020"
       }
     },
@@ -24397,9 +24423,10 @@
         "alt_raw": "+2150",
         "alt_ft": 7054,
         "alt_m": 2150,
-        "target_alt_ft": 7054,
+        "target_alt_ft": 7554,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-6_4638, 30 JUL 2020"
       }
     },
@@ -24438,9 +24465,10 @@
         "alt_raw": "+1500",
         "alt_ft": 4921,
         "alt_m": 1500,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5221,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-6_4638, 30 JUL 2020"
       }
     },
@@ -25245,9 +25273,10 @@
         "alt_raw": "+2150",
         "alt_ft": 7054,
         "alt_m": 2150,
-        "target_alt_ft": 7054,
+        "target_alt_ft": 7554,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-6_4638, 30 JUL 2020"
       }
     },
@@ -25286,9 +25315,10 @@
         "alt_raw": "+1500",
         "alt_ft": 4921,
         "alt_m": 1500,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5221,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-6_4638, 30 JUL 2020"
       }
     },
@@ -26100,9 +26130,10 @@
         "alt_raw": "+2150",
         "alt_ft": 7054,
         "alt_m": 2150,
-        "target_alt_ft": 7054,
+        "target_alt_ft": 7554,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-6_4638, 30 JUL 2020"
       }
     },
@@ -26136,9 +26167,10 @@
         "alt_raw": "+1500",
         "alt_ft": 4921,
         "alt_m": 1500,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5221,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-6_4638, 30 JUL 2020"
       }
     },
@@ -26777,9 +26809,10 @@
         "alt_raw": "+1500",
         "alt_ft": 4921,
         "alt_m": 1500,
-        "target_alt_ft": 4921,
+        "target_alt_ft": 5421,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-4_4637, 30 JUL 2020"
       }
     },
@@ -26813,9 +26846,10 @@
         "alt_raw": "+1200",
         "alt_ft": 3937,
         "alt_m": 1200,
-        "target_alt_ft": 3937,
+        "target_alt_ft": 4237,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-4_4637, 30 JUL 2020"
       }
     },
@@ -27273,9 +27307,10 @@
         "alt_raw": "+1200",
         "alt_ft": 3937,
         "alt_m": 1200,
-        "target_alt_ft": 3937,
+        "target_alt_ft": 4237,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-4_4637, 30 JUL 2020"
       }
     },
@@ -27706,9 +27741,10 @@
         "alt_raw": "+1200",
         "alt_ft": 3937,
         "alt_m": 1200,
-        "target_alt_ft": 3937,
+        "target_alt_ft": 4237,
         "target_alt_bound": "lower",
-        "perf_policy": "bien_it_thay_doi_nhat",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
         "perf_src": "AIRAC-2026-10-29 AD2-VVVD-11-4_4637, 30 JUL 2020"
       }
     },

@@ -5,8 +5,9 @@
  * The values come from properties added to the procedure features by
  * `FTS Server/tools/airways/ptb/gan_rang_buoc_hien_thi.py` (end_fix, alt_m,
  * alt_ft, alt_type, alt_lower_ft/alt_upper_ft for BETWEEN, speed_kmh, speed_kt,
- * speed_type, start_*, target_alt_ft/target_alt_bound = the single value the
- * engine is given under the agreed policy, perf_src, perf_can_xac_nhan). A leg
+ * speed_type, start_*, target_alt_ft/target_alt_bound/target_alt_reserve_ft and
+ * target_spd_kt/target_spd_src = the single values the engine is given under the
+ * agreed policy "bien co du tru", perf_src, perf_can_xac_nhan). A leg
  * without those properties simply has nothing published / loaded yet, and the
  * popup says so instead of showing a made-up value.
  *
@@ -32,7 +33,18 @@ const TYPE_LABEL: Record<string, string> = {
   AT_OR_BELOW: "tại hoặc dưới",
   BETWEEN: "giữa",
 };
-const BOUND_LABEL: Record<string, string> = { AT: "đúng giá trị", lower: "biên dưới", upper: "biên trên" };
+const BOUND_LABEL: Record<string, string> = {
+  AT: "đúng giá trị",
+  lower: "biên dưới",
+  upper: "biên trên",
+  giua: "giữa cửa sổ",
+};
+const SPD_SRC_LABEL: Record<string, string> = {
+  AIP: "theo AIP",
+  giam_toc_som: "giảm tốc sớm cho fix kế",
+  giu_toc_do: "giữ giới hạn trước đó",
+  xuat_hien: "tốc độ vào",
+};
 const FT_PER_M = 3.28084;
 
 /** "tại hoặc trên 1.850 m (6.070 ft)" -- null when the AIP published no value. */
@@ -110,7 +122,16 @@ function buildSection(p: Props): HTMLElement {
   const target = num(p.target_alt_ft);
   if (target !== null && str(p.alt_type) !== "AT") {
     const bound = BOUND_LABEL[str(p.target_alt_bound)] ?? str(p.target_alt_bound);
-    box.appendChild(row("Engine nhắm", `${fmt(target)} ft (${bound})`));
+    const reserve = num(p.target_alt_reserve_ft);
+    const extra = reserve !== null && reserve > 0 ? `, dự trữ ${fmt(reserve)} ft` : "";
+    box.appendChild(row("Engine nhắm", `${fmt(target)} ft (${bound}${extra})`));
+  }
+  const targetSpd = num(p.target_spd_kt);
+  const spdSrc = str(p.target_spd_src);
+  // Only worth a row when it differs from the AIP line above: carried from an earlier fix,
+  // or set one fix early so the aircraft is already slow at the constrained fix.
+  if (targetSpd !== null && (num(p.speed_kt) === null || spdSrc !== "AIP")) {
+    box.appendChild(row("Engine nhắm tốc độ", `${fmt(targetSpd)} kt (${SPD_SRC_LABEL[spdSrc] ?? spdSrc})`));
   }
   if (p.perf_can_xac_nhan === true) {
     const warn = document.createElement("div");
