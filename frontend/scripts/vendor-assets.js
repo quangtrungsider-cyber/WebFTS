@@ -47,11 +47,25 @@ const jobs = [
         dest: path.join(vendorDir, 'fontawesome/webfonts'),
         kind: 'dir',
     },
+    {
+        // Font Inter (biến thiên, một file) cho giao diện nền tảng; src/index.css khai báo
+        // @font-face trỏ tới vendor/inter/InterVariable.woff2. Gói npm: @fontsource-variable/inter.
+        // Tùy chọn: thiếu gói thì chỉ cảnh báo, trình duyệt rơi về system-ui.
+        name: 'inter variable font',
+        src: path.join(frontendDir, 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
+        dest: path.join(vendorDir, 'inter/InterVariable.woff2'),
+        kind: 'file',
+        optional: true,
+    },
 ];
 
 let missing = [];
 for (const job of jobs) {
     if (!fs.existsSync(job.src)) {
+        if (job.optional) {
+            console.warn(`  vendor-assets: skipped optional ${job.name} (missing ${path.relative(frontendDir, job.src)})`);
+            continue;
+        }
         missing.push(`${job.name}: ${job.src}`);
         continue;
     }
