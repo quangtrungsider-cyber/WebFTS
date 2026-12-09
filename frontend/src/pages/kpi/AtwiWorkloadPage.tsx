@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import '../../styles/pages/atwi.css';
 import {
   AtwiTaskDefinition,
   AtwiWorkloadModel,
@@ -7,7 +8,9 @@ import {
   AtwiTaskInstance,
   AtwiModelStatus,
   AtwiBand,
-  AtwiPosition
+  AtwiPosition,
+  AtwiTaskCategory,
+  AtwiEvidenceLevel
 } from '../../types/atwi';
 import { atwiApi } from '../../services/atwiApi';
 import { recordingApi } from '../../services/recordingApi';
@@ -16,17 +19,58 @@ import {
   buildDefaultContextFactors,
   formatAtwiPercent,
   formatSeconds,
-  getBandLabel,
-  getBandDescription,
-  isModelApprovedForKpi,
   getModelStatusWarning,
   buildSampleVvts52TaskInstances,
   validateAtwiModelClientSide
 } from '../../utils/atwi';
 import { useI18n } from '../../i18n';
+import { formatDateTime } from '../../utils/format';
+import {
+  PageHeader, Toolbar, Panel, DataTable, StatusBadge, EmptyState, LoadingState, Alert, Button,
+  FormField, Input, Select, Textarea, FormGrid, FormActions, Tabs, DefinitionList, Stat, StatRow,
+} from '../../components/ui';
+import type { BadgeTone } from '../../components/ui';
+
+type AtwiLevel = 'low' | 'mid' | 'high' | 'over' | 'none';
+
+const BANDS: AtwiBand[] = ['normal', 'watch', 'high', 'critical'];
+const DEFAULT_THRESHOLDS = { normalMax: 60, watchMax: 75, highMax: 90 };
+
+const TASK_CATEGORIES: AtwiTaskCategory[] = [
+  'surveillance', 'conflict_monitoring', 'communication', 'coordination', 'planning', 'procedure',
+  'system', 'airport_surface', 'weather', 'military_sua', 'other',
+];
+const EVIDENCE_LEVELS: AtwiEvidenceLevel[] = ['assumed', 'local_expert', 'measured', 'validated'];
+const CONTEXT_FACTOR_FIELDS = ['complexity', 'weather', 'military', 'coordination', 'airport', 'degraded'] as const;
+const BIN_SIZES = [60, 120, 300, 600];
+
+const MODEL_STATUS_TONE: Record<string, BadgeTone> = {
+  approved: 'success',
+  draft: 'warning',
+  imported: 'info',
+  under_review: 'info',
+  reviewed: 'info',
+  retired: 'neutral',
+};
+
+/** Mức tải theo band của mô hình: normal = thấp, watch = trung bình, high = cao, critical = quá tải. */
+const bandLevel = (band?: string | null): AtwiLevel => {
+  switch (band) {
+    case 'normal': return 'low';
+    case 'watch': return 'mid';
+    case 'high': return 'high';
+    case 'critical': return 'over';
+    default: return 'none';
+  }
+};
 
 const AtwiWorkloadPage: React.FC = () => {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  /** t() kèm thay thế {tên} trong chuỗi. */
+  const tf = (key: string, vars: Record<string, string | number>): string =>
+    Object.entries(vars).reduce((s, [k, v]) => s.split(`{${k}}`).join(String(v)), t(key));
+  const fmt = (iso?: string | null) => formatDateTime(iso, language);
+
   // Navigation & Tabs
   const [activeTab, setActiveTab] = useState<string>('overview');
 
@@ -50,7 +94,6 @@ const AtwiWorkloadPage: React.FC = () => {
   const [selectedModelId, setSelectedModelId] = useState<string>('');
   const [currentModel, setCurrentModel] = useState<AtwiWorkloadModel | null>(null);
   const [taskIndex, setTaskIndex] = useState<AtwiTaskDefinition[]>([]);
-
 
   // Calculator State
   const [studyId, setStudyId] = useState<string>('study-vvts-25lr-capacity');
@@ -134,7 +177,7 @@ const AtwiWorkloadPage: React.FC = () => {
         await loadModelDetails(defaultModel.id, fetchedTasks);
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to initialize ATWI data');
+      setErrorMsg(err.message || t('atwi.err.init'));
     } finally {
       setLoading(false);
     }
@@ -150,7 +193,7 @@ const AtwiWorkloadPage: React.FC = () => {
       const list = await recordingApi.getRecordings();
       setRecordings(list);
     } catch (err: any) {
-      triggerError(err.message || 'Failed to load recordings');
+      triggerError(err.message || t('atwi.err.loadRecordings'));
     } finally {
       setLoading(false);
     }
@@ -168,7 +211,7 @@ const AtwiWorkloadPage: React.FC = () => {
       const list = await scenarioFileApi.getScenarioFiles();
       setScenarioFiles(list);
     } catch (err: any) {
-      triggerError(err.message || 'Failed to load scenario files');
+      triggerError(err.message || t('atwi.err.loadScenarioFiles'));
     } finally {
       setLoading(false);
     }
@@ -186,7 +229,7 @@ const AtwiWorkloadPage: React.FC = () => {
       const list = await atwiApi.getPositions(icao || undefined);
       setPositionsList(list);
     } catch (err: any) {
-      triggerError(err.message || 'Failed to load controller positions');
+      triggerError(err.message || t('atwi.err.loadPositions'));
     } finally {
       setLoading(false);
     }
@@ -202,8 +245,8 @@ const AtwiWorkloadPage: React.FC = () => {
   // gracefully when scenario binding is missing (e.g. recordings started without selecting
   // a scenario file first).
   const formatRecordingLabel = (r: any): string => {
-    const scenarioLabel = r.scenarioBaseName || r.scenarioFileName || r.scenarioName || 'Chưa gắn kịch bản';
-    const dateLabel = r.startedAt ? new Date(r.startedAt).toLocaleString() : '';
+    const scenarioLabel = r.scenarioBaseName || r.scenarioFileName || r.scenarioName || t('atwi.ev.noScenarioBound');
+    const dateLabel = r.startedAt ? fmt(r.startedAt) : '';
     return dateLabel ? `${scenarioLabel} — ${dateLabel}` : scenarioLabel;
   };
 
@@ -225,11 +268,11 @@ const AtwiWorkloadPage: React.FC = () => {
 
   const handleAnalyzeRecording = async () => {
     if (!selectedRecordingId) {
-      triggerError('Please select a recording.');
+      triggerError(t('atwi.err.selectRecording'));
       return;
     }
     if (!selectedModelId) {
-      triggerError('Please select an active workload model.');
+      triggerError(t('atwi.err.selectModel'));
       return;
     }
     try {
@@ -241,14 +284,13 @@ const AtwiWorkloadPage: React.FC = () => {
         recordingWindowDuration
       );
       setRecordingAnalysisResult(res);
-      triggerSuccess('Simulation recording analyzed successfully!');
+      triggerSuccess(t('atwi.msg.recordingAnalyzed'));
     } catch (err: any) {
-      triggerError(err.message || 'Recording analysis failed');
+      triggerError(err.message || t('atwi.err.recordingAnalysis'));
     } finally {
       setAnalyzingRecording(false);
     }
   };
-
 
   const loadModelDetails = async (id: string, tasksContext?: AtwiTaskDefinition[]) => {
     try {
@@ -266,8 +308,8 @@ const AtwiWorkloadPage: React.FC = () => {
       setEditNotes(detailedModel.metadata.notes || '');
 
       // Initialize Calculator Inputs with zero counts
-      const definitions = detailedModel.taskDefinitions.length > 0 
-        ? detailedModel.taskDefinitions 
+      const definitions = detailedModel.taskDefinitions.length > 0
+        ? detailedModel.taskDefinitions
         : (tasksContext || taskIndex);
 
       const initialInputs = definitions.map(task => ({
@@ -279,7 +321,7 @@ const AtwiWorkloadPage: React.FC = () => {
       setCalculatorInputs(initialInputs);
       setCalculationResult(null);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to load model details');
+      setErrorMsg(err.message || t('atwi.err.loadModel'));
     }
   };
 
@@ -305,11 +347,11 @@ const AtwiWorkloadPage: React.FC = () => {
 
   const handleEvaluateScenario = async () => {
     if (!selectedScenarioFileName) {
-      triggerError('Please select a scenario file.');
+      triggerError(t('atwi.err.selectScenarioFile'));
       return;
     }
     if (!selectedModelId) {
-      triggerError('Please select an active workload model.');
+      triggerError(t('atwi.err.selectModel'));
       return;
     }
     try {
@@ -321,13 +363,52 @@ const AtwiWorkloadPage: React.FC = () => {
         scenarioWindowDuration
       );
       setScenarioAnalysisResult(res);
-      triggerSuccess('Scenario evaluated offline successfully!');
+      triggerSuccess(t('atwi.msg.scenarioEvaluated'));
     } catch (err: any) {
-      triggerError(err.message || 'Scenario evaluation failed');
+      triggerError(err.message || t('atwi.err.scenarioEvaluation'));
     } finally {
       setEvaluatingScenario(false);
     }
   };
+
+  // ---- Hiển thị mức tải / trạng thái mô hình ----
+  const bandLabel = (band?: string | null) => t(`atwi.band.${band || 'unknown'}`);
+  const bandDescription = (band?: string | null) => t(`atwi.bandDesc.${band || 'unknown'}`);
+
+  const renderLevelBadge = (band?: string | null) => (
+    <span className={`ui-badge atwi-level-badge atwi-level--${bandLevel(band)}`}>{bandLabel(band)}</span>
+  );
+
+  const renderModelStatus = (status?: AtwiModelStatus | string | null) => (
+    <StatusBadge
+      status={status}
+      label={t(`atwi.modelStatus.${status || 'unknown'}`)}
+      tone={MODEL_STATUS_TONE[status || ''] || 'neutral'}
+    />
+  );
+
+  const renderKpiApproved = (approved: boolean) => (
+    <StatusBadge
+      status={approved ? 'approved' : 'draft'}
+      tone={approved ? 'success' : 'danger'}
+      label={approved ? t('atwi.kpiApprovedYes') : t('atwi.kpiApprovedNo')}
+    />
+  );
+
+  const thresholds = currentModel?.thresholds || DEFAULT_THRESHOLDS;
+  const bandRange = (band: AtwiBand): string => {
+    switch (band) {
+      case 'normal': return `0% ≤ ATWI < ${thresholds.normalMax}%`;
+      case 'watch': return `${thresholds.normalMax}% ≤ ATWI < ${thresholds.watchMax}%`;
+      case 'high': return `${thresholds.watchMax}% ≤ ATWI < ${thresholds.highMax}%`;
+      case 'critical': return `ATWI ≥ ${thresholds.highMax}%`;
+      default: return '';
+    }
+  };
+
+  const renderBinSizeOptions = () => BIN_SIZES.map(s => (
+    <option key={s} value={s}>{t(`atwi.ev.bin${s}`)}</option>
+  ));
 
   // Per-controller-position workload -- the primary output of the merged
   // Evaluate tab. `result.positions` is populated server-side (see
@@ -337,85 +418,57 @@ const AtwiWorkloadPage: React.FC = () => {
   // show the honest reason instead of fabricating a number.
   const renderPositionBreakdown = (result: any) => {
     const positions: any[] = result?.positions || [];
-    const bandStyle = (band: string) => {
-      switch (band) {
-        case 'normal': return { bg: '#1b5e20', text: '#81c784', label: 'Normal' };
-        case 'watch': return { bg: '#e65100', text: '#ffb74d', label: 'Watch' };
-        case 'high': return { bg: '#b71c1c', text: '#e57373', label: 'High' };
-        case 'critical': return { bg: '#4a0000', text: '#ff1744', label: 'CRITICAL' };
-        default: return { bg: '#333', text: '#aaa', label: 'Unknown' };
-      }
-    };
 
     if (!positions || positions.length === 0) {
       return (
-        <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px' }}>
-          <h3 style={{ margin: '0 0 10px 0', fontSize: '16px', color: '#fff' }}>👤 Per-Controller-Position Workload</h3>
-          <div style={{ backgroundColor: 'rgba(255, 152, 0, 0.08)', border: '1px solid #ff9800', borderRadius: '6px', padding: '14px 18px', fontSize: '13px', color: '#ffb74d', lineHeight: '1.6' }}>
-            ⚠️ No per-position breakdown available{result?.scenarioIcao ? ` for detected airport ${result.scenarioIcao}` : ''}.
+        <Panel title={t('atwi.pos.title')}>
+          <Alert tone="warning">
             {result?.scenarioIcao
-              ? ' Define controller positions for this airport in the Controller Positions tab.'
-              : " Couldn't detect this recording/scenario's airport (no 'airport' metadata field or ICAO prefix in its name)."}
-          </div>
-        </div>
+              ? `${tf('atwi.pos.noneForAirport', { icao: result.scenarioIcao })} ${t('atwi.pos.defineHint')}`
+              : t('atwi.pos.noAirport')}
+          </Alert>
+        </Panel>
       );
     }
 
     return (
-      <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px' }}>
-        <h3 style={{ margin: '0 0 4px 0', fontSize: '16px', color: '#fff' }}>👤 Per-Controller-Position Workload — {result.scenarioIcao}</h3>
-        <p style={{ margin: '0 0 15px 0', fontSize: '12px', color: '#888' }}>
-          Each position's own ATCO count and task mapping, not a slice of the combined figure below.
-        </p>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-            <thead>
-              <tr style={{ backgroundColor: '#2a2a2a', color: '#aaa', textAlign: 'left' }}>
-                <th style={{ padding: '10px' }}>Position</th>
-                <th style={{ padding: '10px', textAlign: 'center' }}>ATCO</th>
-                <th style={{ padding: '10px', textAlign: 'right' }}>Overall ATWI</th>
-                <th style={{ padding: '10px', textAlign: 'right' }}>Peak ATWI</th>
-                <th style={{ padding: '10px' }}>Band</th>
-              </tr>
-            </thead>
-            <tbody>
-              {positions.map((p: any) => (
-                <tr key={p.positionId} style={{ borderBottom: '1px solid #333' }}>
-                  <td style={{ padding: '10px' }}>
-                    <strong style={{ color: '#fff' }}>{p.positionName}</strong>
-                    <div style={{ color: '#888', fontSize: '11px' }}>{p.positionNameEn}</div>
-                    {!p.hasMappedTasks && (
-                      <div style={{ color: '#ff9800', fontSize: '10.5px', marginTop: '2px' }}>⚠️ no tasks mapped yet — workload shown as 0</div>
-                    )}
-                  </td>
-                  <td style={{ padding: '10px', textAlign: 'center', color: '#aaa' }}>{p.atcoCount}</td>
-                  <td style={{ padding: '10px', textAlign: 'right', color: bandStyle(p.overallBand).text, fontWeight: 'bold' }}>
-                    {p.overallAtwiPercent}%
-                  </td>
-                  <td style={{ padding: '10px', textAlign: 'right', color: '#aaa' }}>
-                    {p.peakAtwiPercent}% {p.peakTimeLabel ? `(${p.peakTimeLabel})` : ''}
-                  </td>
-                  <td style={{ padding: '10px' }}>
-                    <span style={{
-                      backgroundColor: bandStyle(p.overallBand).bg, color: bandStyle(p.overallBand).text,
-                      padding: '3px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold', textTransform: 'uppercase'
-                    }}>
-                      {bandStyle(p.overallBand).label}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Panel title={`${t('atwi.pos.title')} — ${result.scenarioIcao}`} subtitle={t('atwi.pos.subtitle')} flush>
+        <DataTable
+          rows={positions}
+          rowKey={(p: any) => p.positionId}
+          columns={[
+            {
+              key: 'position', header: t('atwi.pos.col.position'), wrap: true,
+              render: (p: any) => (
+                <div>
+                  <div className="u-semibold">{p.positionName}</div>
+                  <div className="u-sm u-muted">{p.positionNameEn}</div>
+                  {!p.hasMappedTasks && (
+                    <div className="u-sm u-warning">{t('atwi.pos.noTasksMapped')}</div>
+                  )}
+                </div>
+              ),
+            },
+            { key: 'atco', header: t('atwi.pos.col.atco'), align: 'right', render: (p: any) => p.atcoCount },
+            {
+              key: 'overall', header: t('atwi.pos.col.overall'), align: 'right',
+              render: (p: any) => <span className={`u-semibold atwi-level--${bandLevel(p.overallBand)}`}>{p.overallAtwiPercent}%</span>,
+            },
+            {
+              key: 'peak', header: t('atwi.pos.col.peak'), align: 'right',
+              render: (p: any) => <span className="u-muted">{p.peakAtwiPercent}% {p.peakTimeLabel ? `(${p.peakTimeLabel})` : ''}</span>,
+            },
+            { key: 'band', header: t('atwi.pos.col.band'), render: (p: any) => renderLevelBadge(p.overallBand) },
+          ]}
+        />
+      </Panel>
     );
   };
 
   // Controller Positions admin tab: CRUD over /api/atwi/positions
   const renderPositionsAdmin = () => {
     const AIRPORTS = ['VVDN', 'VVCR', 'VVTS', 'VVNB', 'VVPQ'];
-    const availableTaskCodes = taskIndex.map(t => t.code);
+    const availableTaskCodes = taskIndex.map(td => td.code);
 
     const resetForm = () => {
       setEditingPositionId(null);
@@ -437,22 +490,22 @@ const AtwiWorkloadPage: React.FC = () => {
 
     const handleSavePosition = async () => {
       if (!positionForm.icao || !positionForm.name) {
-        triggerError('ICAO and Name are required.');
+        triggerError(t('atwi.err.positionRequired'));
         return;
       }
       try {
         setLoading(true);
         if (editingPositionId) {
           await atwiApi.updatePosition(editingPositionId, positionForm);
-          triggerSuccess(`Position '${positionForm.name}' updated.`);
+          triggerSuccess(tf('atwi.msg.positionUpdated', { name: positionForm.name }));
         } else {
           await atwiApi.createPosition(positionForm);
-          triggerSuccess(`Position '${positionForm.name}' created.`);
+          triggerSuccess(tf('atwi.msg.positionCreated', { name: positionForm.name }));
         }
         resetForm();
         await loadPositions(positionIcaoFilter || undefined);
       } catch (err: any) {
-        triggerError(err.message || 'Failed to save position');
+        triggerError(err.message || t('atwi.err.savePosition'));
       } finally {
         setLoading(false);
       }
@@ -462,11 +515,11 @@ const AtwiWorkloadPage: React.FC = () => {
       try {
         setLoading(true);
         await atwiApi.deletePosition(p.id);
-        triggerSuccess(`Position '${p.name}' deleted.`);
+        triggerSuccess(tf('atwi.msg.positionDeleted', { name: p.name }));
         if (editingPositionId === p.id) resetForm();
         await loadPositions(positionIcaoFilter || undefined);
       } catch (err: any) {
-        triggerError(err.message || 'Failed to delete position');
+        triggerError(err.message || t('atwi.err.deletePosition'));
       } finally {
         setLoading(false);
       }
@@ -474,448 +527,291 @@ const AtwiWorkloadPage: React.FC = () => {
 
     return (
       <>
-        <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-            <h3 style={{ margin: 0, fontSize: '16px', color: '#fff' }}>📋 Defined Positions</h3>
-            <select
-              value={positionIcaoFilter}
-              onChange={e => setPositionIcaoFilter(e.target.value)}
-              style={{ backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '6px 12px', fontSize: '13px', cursor: 'pointer' }}
-            >
-              <option value="">All airports</option>
+        <Panel
+          title={t('atwi.posAdmin.listTitle')}
+          flush
+          actions={(
+            <Select size="sm" value={positionIcaoFilter} onChange={e => setPositionIcaoFilter(e.target.value)}>
+              <option value="">{t('atwi.posAdmin.allAirports')}</option>
               {AIRPORTS.map(a => <option key={a} value={a}>{a}</option>)}
-            </select>
-          </div>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-              <thead>
-                <tr style={{ backgroundColor: '#2a2a2a', color: '#aaa', textAlign: 'left' }}>
-                  <th style={{ padding: '8px' }}>ICAO</th>
-                  <th style={{ padding: '8px' }}>Position</th>
-                  <th style={{ padding: '8px' }}>Mapped Tasks</th>
-                  <th style={{ padding: '8px', textAlign: 'center' }}>ATCO</th>
-                  <th style={{ padding: '8px', textAlign: 'right' }}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {positionsList.map(p => (
-                  <tr key={p.id} style={{ borderBottom: '1px solid #333' }}>
-                    <td style={{ padding: '8px', color: '#aaa' }}>{p.icao}</td>
-                    <td style={{ padding: '8px' }}>
-                      <strong style={{ color: '#fff' }}>{p.name}</strong>
-                      <div style={{ color: '#888', fontSize: '11px' }}>{p.nameEn}</div>
-                    </td>
-                    <td style={{ padding: '8px', color: p.taskCodes.length ? '#81c784' : '#ff9800', fontSize: '12px' }}>
-                      {p.taskCodes.length ? p.taskCodes.join(', ') : 'none mapped yet'}
-                    </td>
-                    <td style={{ padding: '8px', textAlign: 'center', color: '#aaa' }}>{p.atcoCount}</td>
-                    <td style={{ padding: '8px', textAlign: 'right' }}>
-                      <button onClick={() => startEdit(p)} style={{ backgroundColor: '#444', color: 'white', border: 'none', padding: '5px 10px', borderRadius: '4px', cursor: 'pointer', marginRight: '6px', fontSize: '12px' }}>✏️ Edit</button>
-                      <button onClick={() => handleDeletePosition(p)} style={{ backgroundColor: '#7f1d1d', color: 'white', border: 'none', padding: '5px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}>🗑️ Delete</button>
-                    </td>
-                  </tr>
-                ))}
-                {positionsList.length === 0 && (
-                  <tr><td colSpan={5} style={{ padding: '20px', textAlign: 'center', color: '#666' }}>No positions defined for this filter.</td></tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+            </Select>
+          )}
+        >
+          <DataTable
+            rows={positionsList}
+            rowKey={p => p.id}
+            emptyText={t('atwi.posAdmin.empty')}
+            columns={[
+              { key: 'icao', header: t('atwi.posAdmin.icao'), render: p => <span className="u-mono">{p.icao}</span> },
+              {
+                key: 'position', header: t('atwi.pos.col.position'), wrap: true,
+                render: p => (
+                  <div>
+                    <div className="u-semibold">{p.name}</div>
+                    <div className="u-sm u-muted">{p.nameEn}</div>
+                  </div>
+                ),
+              },
+              {
+                key: 'tasks', header: t('atwi.posAdmin.mappedTasks'), wrap: true,
+                render: p => p.taskCodes.length
+                  ? <span className="u-sm u-mono">{p.taskCodes.join(', ')}</span>
+                  : <span className="u-sm u-warning">{t('atwi.posAdmin.noneMapped')}</span>,
+              },
+              { key: 'atco', header: t('atwi.pos.col.atco'), align: 'right', render: p => p.atcoCount },
+              {
+                key: 'actions', header: t('common.actions'), align: 'right',
+                render: p => (
+                  <span className="u-flex u-gap-1">
+                    <Button size="sm" icon="fa-pen" onClick={() => startEdit(p)}>{t('common.edit')}</Button>
+                    <Button size="sm" variant="danger" icon="fa-trash" onClick={() => handleDeletePosition(p)}>{t('common.delete')}</Button>
+                  </span>
+                ),
+              },
+            ]}
+          />
+        </Panel>
 
-        <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-          <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#fff' }}>{editingPositionId ? '✏️ Edit Position' : '➕ New Position'}</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '15px', marginBottom: '15px' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>ICAO Airport:</label>
-              <input type="text" value={positionForm.icao || ''} onChange={e => setPositionForm({ ...positionForm, icao: e.target.value.toUpperCase() })}
-                placeholder="e.g. VVDN" maxLength={4}
-                style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }} />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Name (Vietnamese):</label>
-              <input type="text" value={positionForm.name || ''} onChange={e => setPositionForm({ ...positionForm, name: e.target.value })}
-                style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }} />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Name (English / abbrev.):</label>
-              <input type="text" value={positionForm.nameEn || ''} onChange={e => setPositionForm({ ...positionForm, nameEn: e.target.value })}
-                placeholder="e.g. APP Executive Controller (EC)"
-                style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }} />
-            </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>ATCO Count:</label>
-              <input type="number" min={1} value={positionForm.atcoCount ?? 1} onChange={e => setPositionForm({ ...positionForm, atcoCount: Math.max(1, parseInt(e.target.value) || 1) })}
-                style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }} />
-            </div>
+        <Panel title={editingPositionId ? t('atwi.posAdmin.editTitle') : t('atwi.posAdmin.newTitle')}>
+          <div className="u-stack">
+            <FormGrid columns={2}>
+              <FormField label={t('atwi.posAdmin.icao')} required>
+                <Input
+                  type="text"
+                  mono
+                  value={positionForm.icao || ''}
+                  onChange={e => setPositionForm({ ...positionForm, icao: e.target.value.toUpperCase() })}
+                  placeholder="VVDN"
+                  maxLength={4}
+                />
+              </FormField>
+              <FormField label={t('atwi.posAdmin.nameVi')} required>
+                <Input type="text" value={positionForm.name || ''} onChange={e => setPositionForm({ ...positionForm, name: e.target.value })} />
+              </FormField>
+              <FormField label={t('atwi.posAdmin.nameEn')}>
+                <Input
+                  type="text"
+                  value={positionForm.nameEn || ''}
+                  onChange={e => setPositionForm({ ...positionForm, nameEn: e.target.value })}
+                  placeholder="APP Executive Controller (EC)"
+                />
+              </FormField>
+              <FormField label={t('atwi.posAdmin.atcoCount')}>
+                <Input
+                  type="number"
+                  min={1}
+                  value={positionForm.atcoCount ?? 1}
+                  onChange={e => setPositionForm({ ...positionForm, atcoCount: Math.max(1, parseInt(e.target.value) || 1) })}
+                />
+              </FormField>
+              <FormField className="is-span-2" label={t('atwi.posAdmin.description')}>
+                <Textarea rows={3} value={positionForm.description || ''} onChange={e => setPositionForm({ ...positionForm, description: e.target.value })} />
+              </FormField>
+            </FormGrid>
+            <FormField label={t('atwi.posAdmin.mappedCodes')}>
+              <div className="u-flex u-wrap u-gap-1">
+                {availableTaskCodes.map(code => {
+                  const active = (positionForm.taskCodes || []).includes(code);
+                  return (
+                    <Button key={code} size="sm" active={active} className="u-mono" onClick={() => toggleTaskCode(code)}>
+                      {code}
+                    </Button>
+                  );
+                })}
+              </div>
+            </FormField>
+            <FormActions>
+              <Button variant="primary" icon={editingPositionId ? 'fa-floppy-disk' : 'fa-plus'} onClick={handleSavePosition}>
+                {editingPositionId ? t('common.save') : t('atwi.posAdmin.create')}
+              </Button>
+              {editingPositionId && <Button onClick={resetForm}>{t('common.cancel')}</Button>}
+            </FormActions>
           </div>
-          <div style={{ marginBottom: '15px' }}>
-            <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Description / Source:</label>
-            <textarea value={positionForm.description || ''} onChange={e => setPositionForm({ ...positionForm, description: e.target.value })}
-              rows={3}
-              style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box', fontFamily: 'inherit', resize: 'vertical' }} />
-          </div>
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '8px' }}>Mapped Task Codes (from Task Index Definition):</label>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              {availableTaskCodes.map(code => {
-                const active = (positionForm.taskCodes || []).includes(code);
-                return (
-                  <button key={code} onClick={() => toggleTaskCode(code)} type="button" style={{
-                    padding: '5px 10px', borderRadius: '4px', fontSize: '11px', cursor: 'pointer',
-                    border: active ? '1px solid #1976d2' : '1px solid #444',
-                    backgroundColor: active ? 'rgba(25, 118, 210, 0.2)' : '#2a2a2a',
-                    color: active ? '#90caf9' : '#888'
-                  }}>
-                    {code}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <button onClick={handleSavePosition} style={{ backgroundColor: '#2e7d32', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}>
-              {editingPositionId ? '💾 Save Changes' : '➕ Create Position'}
-            </button>
-            {editingPositionId && (
-              <button onClick={resetForm} style={{ backgroundColor: '#444', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}>
-                Cancel
-              </button>
-            )}
-          </div>
-        </div>
+        </Panel>
       </>
     );
   };
 
   const renderResultDetails = (result: any) => {
     if (!result) return null;
+    const overallLevel = bandLevel(result.overallBand);
+    const hoveredTop = hoveredWindow
+      ? hoveredWindow.taskResults.filter((tr: any) => tr.count > 0).slice(0, 4)
+      : [];
     return (
       <>
-        {/* KPI Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
-          {/* ATWI Load Card */}
-          <div style={{ 
-            backgroundColor: '#1e1e1e', 
-            border: '1px solid #333', 
-            borderRadius: '8px', 
-            padding: '20px', 
-            textAlign: 'center',
-            boxShadow: '0 4px 10px rgba(0,0,0,0.2)'
-          }}>
-            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '8px' }}>
-              Overall ATWI Workload
+        {/* Số liệu tổng */}
+        <Panel>
+          <StatRow>
+            <div className="ui-stat">
+              <div className="ui-stat__label">{t('atwi.res.overall')}</div>
+              <div className={`ui-stat__value atwi-level--${overallLevel}`}>{result.overallAtwiPercent}%</div>
+              <div className="ui-stat__hint">{renderLevelBadge(result.overallBand)}</div>
             </div>
-            <div style={{ 
-              fontSize: '36px', 
-              fontWeight: 'bold', 
-              color: getBandBadgeClass(result.overallBand).text,
-              marginBottom: '8px'
-            }}>
-              {result.overallAtwiPercent}%
-            </div>
-            <span style={{ 
-              backgroundColor: getBandBadgeClass(result.overallBand).bg, 
-              color: getBandBadgeClass(result.overallBand).text, 
-              padding: '4px 12px', 
-              borderRadius: '4px',
-              fontSize: '12px',
-              fontWeight: 'bold',
-              textTransform: 'uppercase',
-              border: `1px solid ${getBandBadgeClass(result.overallBand).text}`
-            }}>
-              {getBandBadgeClass(result.overallBand).label}
-            </span>
-          </div>
+            <Stat
+              label={t('atwi.res.duration')}
+              value={formatSeconds(result.simulationDurationSec)}
+              hint={tf('atwi.res.binnedIn', { sec: result.windowDurationSec })}
+            />
+            <Stat label={t('atwi.res.capacity')} value={formatSeconds(result.availableCapacitySec)} hint={t('atwi.res.capacityHint')} />
+            <Stat label={t('atwi.res.totalLoad')} value={formatSeconds(result.totalLocalizedLoadSec)} hint={t('atwi.res.totalLoadHint')} />
+          </StatRow>
+        </Panel>
 
-          {/* Total Duration Card */}
-          <div style={{ 
-            backgroundColor: '#1e1e1e', 
-            border: '1px solid #333', 
-            borderRadius: '8px', 
-            padding: '20px', 
-            textAlign: 'center'
-          }}>
-            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '8px' }}>
-              Simulation Duration
-            </div>
-            <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#fff', marginBottom: '8px' }}>
-              {formatSeconds(result.simulationDurationSec)}
-            </div>
-            <div style={{ fontSize: '12px', color: '#666' }}>
-              Binned in {result.windowDurationSec}s windows
-            </div>
-          </div>
+        {/* Biểu đồ dòng thời gian */}
+        <Panel title={t('atwi.chart.title')}>
+          <div className="atwi-chart">
+            <div>
+              {/* Tọa độ/kích thước cột là thuộc tính SVG tính từ dữ liệu; màu theo lớp .atwi-level--* */}
+              <svg viewBox="0 0 1000 350" className="atwi-chart__svg" role="img" aria-label={t('atwi.chart.title')}>
+                <line className="atwi-chart__grid" x1="50" y1="50" x2="950" y2="50" />
+                <line className="atwi-chart__grid" x1="50" y1="125" x2="950" y2="125" />
+                <line className="atwi-chart__grid" x1="50" y1="200" x2="950" y2="200" />
+                <line className="atwi-chart__grid" x1="50" y1="275" x2="950" y2="275" />
+                <line className="atwi-chart__axis" x1="50" y1="300" x2="950" y2="300" />
+                <line className="atwi-chart__axis" x1="50" y1="50" x2="50" y2="300" />
 
-          {/* Controller Capacity Card */}
-          <div style={{ 
-            backgroundColor: '#1e1e1e', 
-            border: '1px solid #333', 
-            borderRadius: '8px', 
-            padding: '20px', 
-            textAlign: 'center'
-          }}>
-            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '8px' }}>
-              Capacity Normalized
-            </div>
-            <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#81c784', marginBottom: '8px' }}>
-              {formatSeconds(result.availableCapacitySec)}
-            </div>
-            <div style={{ fontSize: '12px', color: '#666' }}>
-              Total available budget time
-            </div>
-          </div>
+                <text className="atwi-chart__tick" x="40" y="55" textAnchor="end">120%</text>
+                <text className="atwi-chart__tick" x="40" y="125" textAnchor="end">85%</text>
+                <text className="atwi-chart__tick" x="40" y="200" textAnchor="end">50%</text>
+                <text className="atwi-chart__tick" x="40" y="275" textAnchor="end">15%</text>
 
-          {/* Active Load Card */}
-          <div style={{ 
-            backgroundColor: '#1e1e1e', 
-            border: '1px solid #333', 
-            borderRadius: '8px', 
-            padding: '20px', 
-            textAlign: 'center'
-          }}>
-            <div style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', fontWeight: 'bold', letterSpacing: '1px', marginBottom: '8px' }}>
-              Total Controller Load
-            </div>
-            <div style={{ fontSize: '32px', fontWeight: 'bold', color: '#64b5f6', marginBottom: '8px' }}>
-              {formatSeconds(result.totalLocalizedLoadSec)}
-            </div>
-            <div style={{ fontSize: '12px', color: '#666' }}>
-              Sum of all derived tasks
-            </div>
-          </div>
-        </div>
-
-        {/* Gorgeous SVG Timeline Chart */}
-        <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px' }}>
-          <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#fff' }}>📈 Workload Timeline Chart</h3>
-          
-          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap-reverse' }}>
-            {/* The actual SVG Chart */}
-            <div style={{ flex: 3, minWidth: '300px' }}>
-              <svg viewBox="0 0 1000 350" style={{ width: '100%', height: 'auto', backgroundColor: '#141414', borderRadius: '6px', border: '1px solid #222' }}>
-                {/* Grid Lines */}
-                <line x1="50" y1="50" x2="950" y2="50" stroke="#222" strokeDasharray="4 4" />
-                <line x1="50" y1="125" x2="950" y2="125" stroke="#222" strokeDasharray="4 4" />
-                <line x1="50" y1="200" x2="950" y2="200" stroke="#222" strokeDasharray="4 4" />
-                <line x1="50" y1="275" x2="950" y2="275" stroke="#222" strokeDasharray="4 4" />
-                <line x1="50" y1="300" x2="950" y2="300" stroke="#444" />
-                <line x1="50" y1="50" x2="50" y2="300" stroke="#444" />
-
-                {/* Y-Axis Labels */}
-                <text x="40" y="55" fill="#666" fontSize="11" textAnchor="end">120%</text>
-                <text x="40" y="125" fill="#666" fontSize="11" textAnchor="end">85%</text>
-                <text x="40" y="200" fill="#666" fontSize="11" textAnchor="end">50%</text>
-                <text x="40" y="275" fill="#666" fontSize="11" textAnchor="end">15%</text>
-
-                {/* Dynamic Bins Rendering */}
                 {result.timeseries.map((bin: any, index: number, arr: any[]) => {
                   const totalBins = arr.length;
                   const colWidth = 900 / totalBins;
                   const barWidth = Math.max(12, colWidth * 0.7);
                   const x = 50 + index * colWidth + (colWidth - barWidth) / 2;
-                  
+
                   const scaledAtwi = Math.min(120, bin.atwiPercent);
                   const barHeight = (scaledAtwi / 120) * 250;
                   const y = 300 - barHeight;
-
-                  const colors = getBandBadgeClass(bin.band);
+                  const isHovered = hoveredWindow?.windowIndex === bin.windowIndex;
 
                   return (
-                    <g 
+                    <g
                       key={index}
-                      style={{ cursor: 'pointer' }}
+                      className="atwi-chart__bin"
                       onMouseEnter={() => setHoveredWindow(bin)}
                       onMouseLeave={() => setHoveredWindow(null)}
                     >
-                      {/* Hover highlight bar */}
                       <rect
+                        className={`atwi-chart__hover ${isHovered ? 'is-active' : ''}`.trim()}
                         x={50 + index * colWidth}
                         y="30"
                         width={colWidth}
                         height="270"
-                        fill={hoveredWindow?.windowIndex === bin.windowIndex ? 'rgba(255,255,255,0.03)' : 'transparent'}
                       />
-                      
-                      {/* Workload Bar */}
                       <rect
+                        className={`atwi-chart__bar atwi-level--${bandLevel(bin.band)} ${isHovered ? 'is-active' : ''}`.trim()}
                         x={x}
                         y={y}
                         width={barWidth}
                         height={barHeight}
-                        fill={colors.text}
-                        opacity={hoveredWindow?.windowIndex === bin.windowIndex ? 1 : 0.85}
-                        rx="3"
+                        rx="2"
                       />
-
-                      {/* Label */}
-                      <text
-                        x={50 + index * colWidth + colWidth/2}
-                        y="320"
-                        fill="#888"
-                        fontSize="11"
-                        textAnchor="middle"
-                      >
+                      <text className="atwi-chart__label" x={50 + index * colWidth + colWidth / 2} y="320" textAnchor="middle">
                         {bin.timestampLabel}
                       </text>
                     </g>
                   );
                 })}
               </svg>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginTop: '12px', fontSize: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#81c784', borderRadius: '2px' }}></div> Normal (&lt;60%)</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#ffb74d', borderRadius: '2px' }}></div> Watch (60%-75%)</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#e57373', borderRadius: '2px' }}></div> High (75%-90%)</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><div style={{ width: '12px', height: '12px', backgroundColor: '#ff1744', borderRadius: '2px' }}></div> Critical (&ge;90%)</div>
+              <div className="atwi-legend">
+                {BANDS.map(b => (
+                  <span key={b} className="atwi-legend__item">
+                    <span className={`atwi-legend__swatch atwi-level--${bandLevel(b)}`} aria-hidden="true" />
+                    {bandLabel(b)} ({bandRange(b)})
+                  </span>
+                ))}
               </div>
             </div>
 
-            {/* Interactive Details Sidebar */}
-            <div style={{ flex: 1, minWidth: '220px', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ 
-                backgroundColor: '#141414', 
-                border: '1px solid #222', 
-                borderRadius: '6px', 
-                padding: '16px', 
-                height: '100%', 
-                boxSizing: 'border-box' 
-              }}>
-                <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', borderBottom: '1px solid #222', paddingBottom: '6px', color: '#ff9800' }}>
-                  ℹ️ Bin Details
-                </h4>
-                {hoveredWindow ? (
-                  <div style={{ fontSize: '13px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div><strong>Time:</strong> <span style={{ color: '#fff' }}>{hoveredWindow.timestampLabel} ({hoveredWindow.startTime}s - {hoveredWindow.endTime}s)</span></div>
-                    <div><strong>Workload:</strong> <span style={{ color: getBandBadgeClass(hoveredWindow.band).text, fontWeight: 'bold' }}>{hoveredWindow.atwiPercent}%</span></div>
-                    <div><strong>Aircraft in window:</strong> <span style={{ color: '#fff' }}>{hoveredWindow.activeAircraftCount} callsigns</span></div>
-                    <div><strong>Total derived load:</strong> <span style={{ color: '#fff' }}>{formatSeconds(hoveredWindow.totalLocalizedLoadSec)}</span></div>
-                    <div style={{ marginTop: '8px', borderTop: '1px dashed #222', paddingTop: '8px' }}>
-                      <strong style={{ display: 'block', marginBottom: '4px', fontSize: '11px', color: '#aaa', textTransform: 'uppercase' }}>Top derived counts:</strong>
-                      {hoveredWindow.taskResults.filter((t: any) => t.count > 0).slice(0, 4).map((t: any) => (
-                        <div key={t.taskDefinitionId} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#aaa' }}>
-                          <span>{t.taskCode}:</span>
-                          <span style={{ color: '#fff', fontWeight: 'bold' }}>{t.count}</span>
+            <div className="atwi-chart__side">
+              <div className="u-semibold u-mb-2">{t('atwi.chart.binDetails')}</div>
+              {hoveredWindow ? (
+                <DefinitionList
+                  columns={1}
+                  items={[
+                    { label: t('atwi.chart.time'), value: `${hoveredWindow.timestampLabel} (${hoveredWindow.startTime}s – ${hoveredWindow.endTime}s)` },
+                    {
+                      label: t('atwi.chart.workload'),
+                      value: <span className={`u-semibold atwi-level--${bandLevel(hoveredWindow.band)}`}>{hoveredWindow.atwiPercent}%</span>,
+                    },
+                    { label: t('atwi.chart.aircraft'), value: hoveredWindow.activeAircraftCount },
+                    { label: t('atwi.chart.derivedLoad'), value: formatSeconds(hoveredWindow.totalLocalizedLoadSec) },
+                    {
+                      label: t('atwi.chart.topCounts'),
+                      value: hoveredTop.length ? (
+                        <div className="u-flex-col u-gap-1">
+                          {hoveredTop.map((tr: any) => (
+                            <div key={tr.taskDefinitionId} className="u-flex-between u-sm">
+                              <span className="u-mono u-muted">{tr.taskCode}</span>
+                              <span className="u-num">{tr.count}</span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <div style={{ fontSize: '12px', color: '#666', fontStyle: 'italic', textAlign: 'center', marginTop: '40px' }}>
-                    Hover over any timeline bar on the left chart to view specific window details!
-                  </div>
-                )}
-              </div>
+                      ) : null,
+                    },
+                  ]}
+                />
+              ) : (
+                <div className="u-sm u-muted">{t('atwi.chart.hoverHint')}</div>
+              )}
             </div>
           </div>
-        </div>
+        </Panel>
 
-        {/* Task Breakdown list */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '20px' }}>
-          {/* Left: Task Index Weights & Contributions */}
-          <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px' }}>
-            <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#fff' }}>📋 Aggregated Task Contributions</h3>
-            
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+        {/* Đóng góp theo tác vụ + cảnh báo + quản trị */}
+        <div className="u-grid-2">
+          <Panel title={t('atwi.res.contribTitle')}>
+            <div className="u-flex-col u-gap-3">
               {result.taskResults.map((tr: any) => (
-                <div key={tr.taskDefinitionId} style={{ fontSize: '13px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', color: '#aaa' }}>
-                    <div>
-                      <strong style={{ color: '#fff' }}>{tr.taskCode}</strong> - {tr.taskName}
-                    </div>
-                    <div>
-                      <span style={{ color: '#ff9800', fontWeight: 'bold' }}>{tr.count} counts</span> ({tr.workloadSharePercent}%)
-                    </div>
+                <div key={tr.taskDefinitionId} className="atwi-contrib">
+                  <div className="u-flex-between">
+                    <span>
+                      <span className="u-semibold u-mono">{tr.taskCode}</span>{' '}
+                      <span className="u-muted">{tr.taskName}</span>
+                    </span>
+                    <span className="u-muted u-num u-sm">
+                      {tr.count} {t('atwi.res.counts')} ({tr.workloadSharePercent}%)
+                    </span>
                   </div>
-                  {/* Progress bar */}
-                  <div style={{ width: '100%', height: '6px', backgroundColor: '#222', borderRadius: '3px', overflow: 'hidden' }}>
-                    <div 
-                      style={{ 
-                        width: `${tr.workloadSharePercent}%`, 
-                        height: '100%', 
-                        backgroundColor: tr.category === 'surveillance' ? '#2196f3' : tr.category === 'conflict_monitoring' ? '#f44336' : '#ff9800', 
-                        borderRadius: '3px' 
-                      }}
-                    ></div>
+                  {/* Độ rộng thanh theo dữ liệu */}
+                  <div className="ui-progress">
+                    <div className="ui-progress__bar" style={{ width: `${tr.workloadSharePercent}%` }} />
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </Panel>
 
-          {/* Right: Validation & Analysis Warnings */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            {/* Warnings Card */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px' }}>
-              <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#fff' }}>⚠️ System Warnings & Fallbacks</h3>
+          <div className="u-stack">
+            <Panel title={t('atwi.res.warningsTitle')}>
               {result.warnings && result.warnings.length > 0 ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div className="u-flex-col">
                   {result.warnings.map((w: string, idx: number) => (
-                    <div key={idx} style={{ 
-                      backgroundColor: 'rgba(255, 152, 0, 0.1)', 
-                      border: '1px solid #ff9800', 
-                      borderRadius: '4px', 
-                      padding: '8px 12px', 
-                      color: '#ffb74d', 
-                      fontSize: '12px' 
-                    }}>
-                      🔸 {w}
-                    </div>
+                    <Alert key={idx} tone="warning">{w}</Alert>
                   ))}
                 </div>
               ) : (
-                <div style={{ color: '#81c784', fontSize: '13px' }}>
-                  ✅ Analysis complete with 0 warnings. All primary track, event, conflict, and command log files parsed correctly.
+                <div className="u-flex u-success">
+                  <i className="fa-solid fa-circle-check" aria-hidden="true" />
+                  <span>{t('atwi.res.noWarnings')}</span>
                 </div>
               )}
-            </div>
+            </Panel>
 
-            {/* Governance compliance info */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px' }}>
-              <h3 style={{ margin: '0 0 12px 0', fontSize: '16px', color: '#fff' }}>🛡️ Governance Compliance</h3>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-                <tbody>
-                  <tr style={{ borderBottom: '1px solid #222' }}>
-                    <td style={{ padding: '8px 0', color: '#888' }}>Model Name:</td>
-                    <td style={{ padding: '8px 0', color: '#fff', fontWeight: 'bold' }}>{result.modelName}</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #222' }}>
-                    <td style={{ padding: '8px 0', color: '#888' }}>Version:</td>
-                    <td style={{ padding: '8px 0', color: '#ff9800', fontWeight: 'bold' }}>{result.modelVersion}</td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #222' }}>
-                    <td style={{ padding: '8px 0', color: '#888' }}>Status / Phase:</td>
-                    <td style={{ padding: '8px 0' }}>
-                      <span style={{ 
-                        backgroundColor: getStatusBadge(result.modelStatus).color + '22', 
-                        color: getStatusBadge(result.modelStatus).color, 
-                        border: `1px solid ${getStatusBadge(result.modelStatus).color}`,
-                        padding: '2px 6px', 
-                        borderRadius: '4px',
-                        fontSize: '11px',
-                        fontWeight: 'bold',
-                        textTransform: 'uppercase'
-                      }}>
-                        {getStatusBadge(result.modelStatus).label}
-                      </span>
-                    </td>
-                  </tr>
-                  <tr style={{ borderBottom: '1px solid #222' }}>
-                    <td style={{ padding: '8px 0', color: '#888' }}>Approved for Official KPI:</td>
-                    <td style={{ padding: '8px 0' }}>
-                      {result.approvedForKpi ? (
-                        <span style={{ color: '#4caf50', fontWeight: 'bold' }}>✅ Yes (Approved)</span>
-                      ) : (
-                        <span style={{ color: '#f44336', fontWeight: 'bold' }}>❌ No (Draft/Preview Only)</span>
-                      )}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style={{ padding: '8px 0', color: '#888' }}>Generated At:</td>
-                    <td style={{ padding: '8px 0', color: '#aaa' }}>{new Date(result.generatedAt).toLocaleString()}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+            <Panel title={t('atwi.res.govTitle')}>
+              <DefinitionList
+                items={[
+                  { label: t('atwi.rev.modelName'), value: result.modelName },
+                  { label: t('atwi.rev.version'), value: result.modelVersion, mono: true },
+                  { label: t('atwi.rev.status'), value: renderModelStatus(result.modelStatus) },
+                  { label: t('atwi.rev.approvedForKpi'), value: renderKpiApproved(!!result.approvedForKpi) },
+                  { label: t('atwi.res.generatedAt'), value: fmt(result.generatedAt), span2: true },
+                ]}
+              />
+            </Panel>
           </div>
         </div>
       </>
@@ -938,13 +834,13 @@ const AtwiWorkloadPage: React.FC = () => {
     });
     setBaselineScenarioCounts(baseline);
     setCalculatorInputs(samples);
-    triggerSuccess('Loaded VVTS 52 Movements Sample counts!');
+    triggerSuccess(t('atwi.msg.sampleLoaded'));
   };
 
   const handleLoadFromScenarioFile = async () => {
     if (!calculatorScenarioFile) return;
     if (!selectedModelId) {
-      triggerError('Please select an active workload model at the top right.');
+      triggerError(t('atwi.err.selectModel'));
       return;
     }
     try {
@@ -980,7 +876,7 @@ const AtwiWorkloadPage: React.FC = () => {
         const scenarioBase = calculatorScenarioFile.replace(/\.scn$/i, '');
         setStudyId(`study-${scenarioBase}`);
         setScenarioId(scenarioBase);
-        
+
         if (res.simulationDurationSec) {
           const duration = res.simulationDurationSec;
           const hrs = Math.floor(duration / 3600);
@@ -994,12 +890,12 @@ const AtwiWorkloadPage: React.FC = () => {
           setTimeWindowStart('00:00:00');
           setTimeWindowEnd(formattedEnd);
         }
-        triggerSuccess(`Loaded task counts from scenario file: ${calculatorScenarioFile}`);
+        triggerSuccess(tf('atwi.msg.countsLoaded', { file: calculatorScenarioFile }));
       } else {
-        triggerError('Failed to parse task counts from scenario evaluation.');
+        triggerError(t('atwi.err.parseCounts'));
       }
     } catch (err: any) {
-      triggerError(err.message || 'Failed to load scenario counts.');
+      triggerError(err.message || t('atwi.err.loadCounts'));
     } finally {
       setLoadingScenarioCounts(false);
     }
@@ -1043,9 +939,9 @@ const AtwiWorkloadPage: React.FC = () => {
         calculationMode
       });
       setCalculationResult(result);
-      triggerSuccess('ATWI Workload calculated successfully!');
+      triggerSuccess(t('atwi.msg.calculated'));
     } catch (err: any) {
-      triggerError(err.message || 'Calculation failed');
+      triggerError(err.message || t('atwi.err.calculation'));
     } finally {
       setLoading(false);
     }
@@ -1054,13 +950,13 @@ const AtwiWorkloadPage: React.FC = () => {
   // Task Index Editor Actions
   const handleAddTask = () => {
     if (!newTask.code || !newTask.name) {
-      triggerError('Task Code and Name are required.');
+      triggerError(t('atwi.err.taskRequired'));
       return;
     }
     const codeUpper = newTask.code.toUpperCase().replace(/\s+/g, '_');
-    const existing = editingTasks.find(t => t.code === codeUpper);
+    const existing = editingTasks.find(td => td.code === codeUpper);
     if (existing) {
-      triggerError(`Task code '${codeUpper}' already exists.`);
+      triggerError(tf('atwi.err.taskExists', { code: codeUpper }));
       return;
     }
 
@@ -1090,7 +986,7 @@ const AtwiWorkloadPage: React.FC = () => {
       source: 'manual',
       notes: ''
     });
-    triggerSuccess(`Added temporary task '${codeUpper}' to index.`);
+    triggerSuccess(tf('atwi.msg.taskAdded', { code: codeUpper }));
   };
 
   const handleUpdateTaskField = (index: number, field: keyof AtwiTaskDefinition, value: any) => {
@@ -1106,7 +1002,7 @@ const AtwiWorkloadPage: React.FC = () => {
     const copy = [...editingTasks];
     const removed = copy.splice(index, 1)[0];
     setEditingTasks(copy);
-    triggerSuccess(`Removed task '${removed.code}' from index list.`);
+    triggerSuccess(tf('atwi.msg.taskRemoved', { code: removed.code }));
   };
 
   const handleSaveTaskIndex = async () => {
@@ -1119,9 +1015,9 @@ const AtwiWorkloadPage: React.FC = () => {
       if (selectedModelId) {
         await loadModelDetails(selectedModelId, saved);
       }
-      triggerSuccess('ATWI Task Index successfully saved to server!');
+      triggerSuccess(t('atwi.msg.taskIndexSaved'));
     } catch (err: any) {
-      triggerError(err.message || 'Failed to save Task Index');
+      triggerError(err.message || t('atwi.err.saveTaskIndex'));
     } finally {
       setLoading(false);
     }
@@ -1129,7 +1025,7 @@ const AtwiWorkloadPage: React.FC = () => {
 
   const handleResetTaskIndex = () => {
     setEditingTasks([...taskIndex]);
-    triggerSuccess('Reset changes back to saved Task Index.');
+    triggerSuccess(t('atwi.msg.taskIndexReset'));
   };
 
   // Parameters Edit Actions
@@ -1163,9 +1059,9 @@ const AtwiWorkloadPage: React.FC = () => {
       const fetchedModels = await atwiApi.getAtwiModels();
       setModels(fetchedModels);
       setCurrentModel(updated);
-      triggerSuccess('Model parameters updated successfully!');
+      triggerSuccess(t('atwi.msg.paramsSaved'));
     } catch (err: any) {
-      triggerError(err.message || 'Failed to save parameters');
+      triggerError(err.message || t('atwi.err.saveParams'));
     } finally {
       setLoading(false);
     }
@@ -1183,10 +1079,10 @@ const AtwiWorkloadPage: React.FC = () => {
       setModels(fetchedModels);
       setSelectedModelId(cloned.id);
       await loadModelDetails(cloned.id);
-      triggerSuccess(`Cloned successfully! Switched to new model draft: '${cloned.name}'.`);
+      triggerSuccess(tf('atwi.msg.cloned', { name: cloned.name }));
       setActiveTab('parameters');
     } catch (err: any) {
-      triggerError(err.message || 'Failed to clone model');
+      triggerError(err.message || t('atwi.err.clone'));
     } finally {
       setLoading(false);
     }
@@ -1198,16 +1094,16 @@ const AtwiWorkloadPage: React.FC = () => {
     setImportPreview(null);
     try {
       if (!importJsonText.trim()) {
-        throw new Error('Please paste model JSON string.');
+        throw new Error(t('atwi.err.pasteJson'));
       }
       const parsed = JSON.parse(importJsonText);
       if (!parsed.name) {
-        throw new Error("Missing mandatory field 'name' inside model object.");
+        throw new Error(t('atwi.err.missingName'));
       }
       setImportPreview(parsed);
-      triggerSuccess('JSON format verified! Review the preview below and click Import.');
+      triggerSuccess(t('atwi.msg.jsonValid'));
     } catch (err: any) {
-      setImportError(err.message || 'Invalid JSON format.');
+      setImportError(err.message || t('atwi.err.invalidJson'));
     }
   };
 
@@ -1226,10 +1122,10 @@ const AtwiWorkloadPage: React.FC = () => {
       await loadModelDetails(imported.id);
       setImportJsonText('');
       setImportPreview(null);
-      triggerSuccess(`Imported successfully! Switched to model: ${imported.name}`);
+      triggerSuccess(tf('atwi.msg.imported', { name: imported.name }));
       setActiveTab('calculator');
     } catch (err: any) {
-      triggerError(err.message || 'Failed to import model');
+      triggerError(err.message || t('atwi.err.import'));
     } finally {
       setLoading(false);
     }
@@ -1249,9 +1145,9 @@ const AtwiWorkloadPage: React.FC = () => {
       setModels(fetchedModels);
       setCurrentModel(updated);
       setReviewNotes('');
-      triggerSuccess(`Model governance status successfully transitioned to: ${targetStatus.toUpperCase()}`);
+      triggerSuccess(tf('atwi.msg.statusChanged', { status: t(`atwi.modelStatus.${targetStatus}`) }));
     } catch (err: any) {
-      triggerError(err.message || 'Status transition failed');
+      triggerError(err.message || t('atwi.err.statusTransition'));
     } finally {
       setLoading(false);
     }
@@ -1269,9 +1165,9 @@ const AtwiWorkloadPage: React.FC = () => {
       setModels(fetchedModels);
       setCurrentModel(updated);
       setReviewNotes('');
-      triggerSuccess('Model APPROVED! This model is now approved for official KPI reporting.');
+      triggerSuccess(t('atwi.msg.approved'));
     } catch (err: any) {
-      triggerError(err.message || 'Approval failed');
+      triggerError(err.message || t('atwi.err.approve'));
     } finally {
       setLoading(false);
     }
@@ -1285,1685 +1181,884 @@ const AtwiWorkloadPage: React.FC = () => {
       const fetchedModels = await atwiApi.getAtwiModels();
       setModels(fetchedModels);
       setCurrentModel(updated);
-      triggerSuccess('Model RETIRED and removed from approved status.');
+      triggerSuccess(t('atwi.msg.retired'));
     } catch (err: any) {
-      triggerError(err.message || 'Retire failed');
+      triggerError(err.message || t('atwi.err.retire'));
     } finally {
       setLoading(false);
     }
   };
 
-  // Styles & Classes
-  const getBandBadgeClass = (band: AtwiBand) => {
-    switch (band) {
-      case 'normal':
-        return { bg: '#1b5e20', text: '#81c784', label: 'Normal' };
-      case 'watch':
-        return { bg: '#e65100', text: '#ffb74d', label: 'Watch' };
-      case 'high':
-        return { bg: '#b71c1c', text: '#e57373', label: 'High' };
-      case 'critical':
-        return { bg: '#4a0000', text: '#ff1744', label: 'CRITICAL' };
-      default:
-        return { bg: '#333', text: '#aaa', label: 'Unknown' };
+  // ---- Dẫn xuất cho hiển thị ----
+  const isApproved = currentModel?.metadata.status === 'approved';
+  const modelWarningKey = currentModel && getModelStatusWarning(currentModel)
+    ? (currentModel.metadata.status === 'draft' || currentModel.metadata.status === 'imported'
+      ? 'atwi.warn.draftModel'
+      : 'atwi.warn.notApproved')
+    : null;
+  const calculatorDefinitions = currentModel?.taskDefinitions.length ? currentModel.taskDefinitions : taskIndex;
+  const calculatorRows = calculatorInputs
+    .map((input, idx) => ({ input, idx, taskDef: calculatorDefinitions.find(td => td.id === input.taskDefinitionId) }))
+    .filter((r): r is { input: AtwiTaskInstance; idx: number; taskDef: AtwiTaskDefinition } => !!r.taskDef);
+
+  const updateCalculatorField = (idx: number, taskDef: AtwiTaskDefinition, field: string, val: number) => {
+    const copy = [...calculatorInputs];
+    if (field === 'count') {
+      const newCount = Math.max(0, val);
+      copy[idx].count = newCount;
+
+      setBaselineScenarioCounts(prev => ({
+        ...prev,
+        [taskDef.code.toUpperCase()]: newCount
+      }));
+    } else {
+      copy[idx].contextFactors = {
+        ...copy[idx].contextFactors,
+        [field]: val
+      };
     }
+    setCalculatorInputs(copy);
   };
 
-  const getStatusBadge = (status?: AtwiModelStatus) => {
-    switch (status) {
-      case 'approved':
-        return { label: 'Approved for KPI', color: '#4caf50' };
-      case 'draft':
-        return { label: 'Draft', color: '#ff9800' };
-      case 'imported':
-        return { label: 'Imported Draft', color: '#03a9f4' };
-      case 'under_review':
-        return { label: 'Under Review', color: '#9c27b0' };
-      case 'reviewed':
-        return { label: 'Reviewed', color: '#00bcd4' };
-      case 'retired':
-        return { label: 'Retired', color: '#777777' };
-      default:
-        return { label: 'Unknown', color: '#aaaaaa' };
-    }
-  };
+  const selectedRecording = evalSource === 'recording' && selectedRecordingId
+    ? recordings.find(r => (r.id || r.recordingId) === selectedRecordingId)
+    : null;
+  const selectedScenarioFile = evalSource === 'scenario' && selectedScenarioFileName
+    ? scenarioFiles.find(f => f.fileName === selectedScenarioFileName)
+    : null;
+
+  const renderCategoryOptions = () => TASK_CATEGORIES.map(c => (
+    <option key={c} value={c}>{t(`atwi.category.${c}`)}</option>
+  ));
+  const renderEvidenceOptions = () => EVIDENCE_LEVELS.map(ev => (
+    <option key={ev} value={ev}>{t(`atwi.evidence.${ev}`)}</option>
+  ));
+
+  const tabItems = [
+    { id: 'overview', label: t('atwi.tab.overview') },
+    { id: 'evaluate', label: t('atwi.tab.evaluate') },
+    { id: 'positions', label: t('atwi.tab.positions') },
+    { id: 'calculator', label: t('atwi.tab.calculator') },
+    { id: 'task_index', label: t('atwi.tab.taskIndex') },
+    { id: 'parameters', label: t('atwi.tab.parameters') },
+    { id: 'import_export', label: t('atwi.tab.importExport') },
+    { id: 'review_approval', label: t('atwi.tab.review') },
+  ];
 
   return (
-    <div style={{ maxWidth: '1600px', margin: '0 auto', display: 'flex', flexDirection: 'column', height: '100%', color: 'var(--text)' }}>
-      
-      {/* Disclaimer Box */}
-      <div style={{ 
-        background: 'rgba(211, 47, 47, 0.1)', 
-        border: '1px solid var(--danger)', 
-        borderRadius: '8px', 
-        padding: '12px 18px', 
-        marginBottom: '20px', 
-        fontSize: '13px', 
-        color: 'var(--danger)',
-        lineHeight: '1.6'
-      }}>
-        <strong>⚠️ DISCLAIMER:</strong> ATWI is a simulation workload indicator for decision-support only. It is not an operational ATC tool, not a training simulator, not a safety approval, and not for individual controller performance assessment.
-      </div>
-
-      {/* Header Panel */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px', flexWrap: 'wrap', gap: '15px' }}>
-        <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h1 style={{ margin: 0, fontSize: '28px', color: 'var(--text)' }}>🧠 ATWI Workload Foundation</h1>
-          </div>
-          <p style={{ margin: '6px 0 0 0', color: 'var(--text-muted)', fontSize: '14px' }}>
-            Air Traffic Workload Index model management and manual workload calculations.
-          </p>
-        </div>
-
-        {/* Global Model Selector */}
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', backgroundColor: '#1e1e1e', padding: '10px 16px', borderRadius: '6px', border: '1px solid #333' }}>
-          <label htmlFor="global-model-select" style={{ fontSize: '13px', fontWeight: 'bold', color: '#aaa' }}>Active Workload Model:</label>
-          <select 
-            id="global-model-select"
-            value={selectedModelId} 
-            onChange={handleModelChange}
-            style={{ 
-              backgroundColor: '#2a2a2a', 
-              color: 'white', 
-              border: '1px solid #444', 
-              borderRadius: '4px', 
-              padding: '6px 12px',
-              fontSize: '13px',
-              cursor: 'pointer',
-              minWidth: '220px'
-            }}
-          >
-            <option value="">Select model...</option>
-            {models.map(m => (
-              <option key={m.id} value={m.id}>
-                {m.name} ({m.metadata.version})
-              </option>
-            ))}
-          </select>
-          {currentModel && (
-            <span style={{ 
-              backgroundColor: getStatusBadge(currentModel.metadata.status).color + '22', 
-              color: getStatusBadge(currentModel.metadata.status).color, 
-              border: `1px solid ${getStatusBadge(currentModel.metadata.status).color}`, 
-              fontSize: '11px', 
-              padding: '3px 8px', 
-              borderRadius: '4px',
-              fontWeight: 'bold'
-            }}>
-              {getStatusBadge(currentModel.metadata.status).label}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Notifications */}
-      {successMsg && (
-        <div style={{ backgroundColor: '#1b5e20', color: '#a5d6a7', border: '1px solid #2e7d32', padding: '12px', borderRadius: '6px', marginBottom: '20px' }}>
-          ✅ {successMsg}
-        </div>
-      )}
-      {errorMsg && (
-        <div style={{ backgroundColor: '#c62828', color: '#ef9a9a', border: '1px solid #d32f2f', padding: '12px', borderRadius: '6px', marginBottom: '20px' }}>
-          ❌ {errorMsg}
-        </div>
-      )}
-
-      {/* Model Warnings */}
-      {currentModel && getModelStatusWarning(currentModel) && (
-        <div style={{ backgroundColor: 'rgba(255, 152, 0, 0.1)', color: '#ffb74d', border: '1px solid #ff9800', padding: '12px', borderRadius: '6px', marginBottom: '20px', fontSize: '13px' }}>
-          ⚠️ <strong>Calibration Notice:</strong> {getModelStatusWarning(currentModel)}
-        </div>
-      )}
-
-      {/* Navigation Links back to KPI reports */}
-      <div style={{ display: 'flex', gap: '15px', borderBottom: '1px solid #333', marginBottom: '24px', flexWrap: 'wrap', alignItems: 'center' }}>
-        <Link
-          to={selectedRecordingId ? `/kpi-reports?recordingId=${selectedRecordingId}` : "/kpi-reports"}
-          style={{ padding: '10px 15px', textDecoration: 'none', color: '#888', fontSize: '14px', borderBottom: 'none' }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
-          onMouseLeave={(e) => (e.currentTarget.style.color = '#888')}
-        >
-          📊 KPI Reports Dashboard
-        </Link>
-        {([
-          { id: 'overview', label: 'Overview' },
-          { id: 'evaluate', label: '🎯 Evaluate Workload' },
-          { id: 'positions', label: '👤 Controller Positions' },
-        ] as { id: string; label: string }[]).map(tabDef => (
-          <button
-            key={tabDef.id}
-            style={{
-              padding: '10px 20px',
-              background: 'none',
-              border: 'none',
-              borderBottom: activeTab === tabDef.id ? '3px solid #1976d2' : 'none',
-              color: activeTab === tabDef.id ? '#1976d2' : '#aaa',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              fontSize: '14px'
-            }}
-            onClick={() => setActiveTab(tabDef.id)}
-          >
-            {tabDef.label}
-          </button>
-        ))}
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginLeft: '10px', paddingLeft: '15px', borderLeft: '1px solid #333' }}>
-          <span style={{ fontSize: '11px', color: '#666', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap' }}>⚙️ Model Administration:</span>
-          {([
-            { id: 'calculator', label: 'Manual Calculator' },
-            { id: 'task_index', label: 'Task Index Definition' },
-            { id: 'parameters', label: 'Model Parameters' },
-            { id: 'import_export', label: 'Import / Export JSON' },
-            { id: 'review_approval', label: 'Review & Approval' },
-          ] as { id: string; label: string }[]).map(tabDef => (
-            <button
-              key={tabDef.id}
-              style={{
-                padding: '10px 16px',
-                background: 'none',
-                border: 'none',
-                borderBottom: activeTab === tabDef.id ? '3px solid #757575' : 'none',
-                color: activeTab === tabDef.id ? '#ddd' : '#777',
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                fontSize: '13px',
-                whiteSpace: 'nowrap'
-              }}
-              onClick={() => setActiveTab(tabDef.id)}
+    <div className="fts-page">
+      <PageHeader
+        title={t('atwi.title')}
+        description={t('atwi.description')}
+        actions={(
+          <>
+            <Link
+              to={selectedRecordingId ? `/kpi-reports?recordingId=${selectedRecordingId}` : '/kpi-reports'}
+              className="ui-btn ui-btn--ghost"
             >
-              {tabDef.label}
-            </button>
-          ))}
-        </div>
-      </div>
+              <i className="fa-solid fa-chart-column" aria-hidden="true" />
+              {t('atwi.kpiReports')}
+            </Link>
+            <label htmlFor="global-model-select" className="u-sm u-muted">{t('atwi.activeModel')}</label>
+            <Select id="global-model-select" size="sm" className="atwi-model-select" value={selectedModelId} onChange={handleModelChange}>
+              <option value="">{t('atwi.selectModel')}</option>
+              {models.map(m => (
+                <option key={m.id} value={m.id}>
+                  {m.name} ({m.metadata.version})
+                </option>
+              ))}
+            </Select>
+            {currentModel && renderModelStatus(currentModel.metadata.status)}
+          </>
+        )}
+      />
 
-      {loading && (
-        <div style={{ textAlign: 'center', padding: '40px', color: '#888' }}>
-          🌀 Processing... Please wait.
-        </div>
+      <Alert tone="warning">{t('atwi.disclaimer')}</Alert>
+
+      {successMsg && <Alert tone="success" onClose={() => setSuccessMsg(null)}>{successMsg}</Alert>}
+      {errorMsg && <Alert tone="danger" onClose={() => setErrorMsg(null)}>{errorMsg}</Alert>}
+      {modelWarningKey && (
+        <Alert tone="warning" title={t('atwi.warn.calibrationTitle')}>{t(modelWarningKey)}</Alert>
       )}
 
-      {/* Tab Panels */}
+      <Tabs items={tabItems} value={activeTab} onChange={setActiveTab} />
 
-      {/* TAB 1: OVERVIEW */}
+      {loading && <LoadingState />}
+
+      {/* TAB: TỔNG QUAN */}
       {!loading && activeTab === 'overview' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          
-          <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px' }}>
-            <h3 style={{ margin: '0 0 12px 0', fontSize: '18px', color: '#fff' }}>🎯 What is Air Traffic Workload Index (ATWI)?</h3>
-            <p style={{ margin: 0, lineHeight: '1.6', color: '#aaa', fontSize: '14.5px' }}>
-              ATWI is a simulation workload index used to estimate the work level of an Air Traffic Control Officer (ATCO) within an evaluation time window (typically 1 hour).
-              It dynamically aggregates the estimated workload of distinct actions (e.g. communication instructions, sequencing routing, conflict checking) and localizes those values based on simulation complexity factors (complexity, military airspace operations, degraded procedures, airport layouts, weather severity) to assess controllers limits.
-            </p>
+        <>
+          <Panel title={t('atwi.ov.whatTitle')}>
+            <p className="u-muted">{t('atwi.ov.whatBody')}</p>
+          </Panel>
+
+          <div className="u-grid-2">
+            <Panel title={t('atwi.ov.formulaTitle')}>
+              <div className="u-flex-col u-gap-3">
+                <pre className="ui-code atwi-formula">ATWI % = [ Localized_Load_sec / (ATCO_on_position × Available_Seconds_per_Hour) ] × 100</pre>
+                <DefinitionList
+                  columns={1}
+                  items={[
+                    { label: <span className="u-mono">Localized_Load_sec</span>, value: t('atwi.ov.f.load') },
+                    { label: <span className="u-mono">ATCO_on_position</span>, value: t('atwi.ov.f.atco') },
+                    { label: <span className="u-mono">Available_Seconds</span>, value: t('atwi.ov.f.available') },
+                  ]}
+                />
+              </div>
+            </Panel>
+
+            <Panel title={t('atwi.ov.localizedTitle')}>
+              <div className="u-flex-col u-gap-3">
+                <pre className="ui-code atwi-formula">Localized_Task = Base_Effort × Context_Multiplier × Evidence_Factor</pre>
+                <pre className="ui-code">Context_Multiplier = 1 + c_complexity × Complexity + c_weather × Weather + c_military × Military + c_coordination × Coordination + c_airport × Airport + c_degraded × Degraded</pre>
+                <DefinitionList
+                  columns={1}
+                  items={[
+                    { label: t('atwi.ov.f.contextFactors'), value: t('atwi.ov.f.contextFactorsDesc') },
+                    { label: t('atwi.ov.f.evidenceFactor'), value: t('atwi.ov.f.evidenceFactorDesc') },
+                  ]}
+                />
+              </div>
+            </Panel>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
-            
-            {/* Formula Card */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <h4 style={{ margin: '0 0 12px 0', color: '#1976d2' }}>📊 Core ATWI Formula</h4>
-              <div style={{ 
-                backgroundColor: '#262626', 
-                border: '1px solid #444', 
-                borderRadius: '6px', 
-                padding: '16px', 
-                fontFamily: 'monospace', 
-                fontSize: '14px', 
-                color: '#81c784',
-                textAlign: 'center',
-                marginBottom: '15px'
-              }}>
-                ATWI % = [ Localized_Load_sec / (ATCO_on_position × Available_Seconds_per_Hour) ] × 100
+          <div className="u-grid-2">
+            <Panel title={t('atwi.ov.bandsTitle')} subtitle={currentModel ? tf('atwi.ov.bandsFromModel', { name: currentModel.name }) : t('atwi.ov.bandsDefault')}>
+              <div className="atwi-bands">
+                {BANDS.map(b => (
+                  <div key={b} className="atwi-bands__row">
+                    {renderLevelBadge(b)}
+                    <span className="u-muted">{bandRange(b)} — {bandDescription(b)}</span>
+                  </div>
+                ))}
               </div>
-              <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', color: '#aaa', lineHeight: '1.8' }}>
-                <li><strong>Localized_Load_sec:</strong> Sum of localized task times.</li>
-                <li><strong>ATCO_on_position:</strong> Number of controllers (Default: 1).</li>
-                <li><strong>Available_Seconds:</strong> Operational seconds per hour (Default: 3600).</li>
-              </ul>
-            </div>
+            </Panel>
 
-            {/* Localizing Task Card */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <h4 style={{ margin: '0 0 12px 0', color: '#1976d2' }}>⚙️ Localized Task Seconds</h4>
-              <div style={{ 
-                backgroundColor: '#262626', 
-                border: '1px solid #444', 
-                borderRadius: '6px', 
-                padding: '16px', 
-                fontFamily: 'monospace', 
-                fontSize: '13.5px', 
-                color: '#64b5f6',
-                textAlign: 'center',
-                marginBottom: '15px'
-              }}>
-                Localized_Task = Base_Effort × Context_Multiplier × Evidence_Factor
+            <Panel title={t('atwi.ov.govTitle')}>
+              <div className="u-flex-col u-gap-3">
+                <p className="u-muted">{t('atwi.ov.govBody')}</p>
+                <div className="atwi-flow">
+                  {renderModelStatus('draft')}
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                  {renderModelStatus('under_review')}
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                  {renderModelStatus('reviewed')}
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                  {renderModelStatus('approved')}
+                </div>
+                <Alert tone="info">{t('atwi.ov.govRule')}</Alert>
               </div>
-              <div style={{ fontSize: '11px', color: '#aaa', fontStyle: 'italic', marginBottom: '8px' }}>
-                Context_Multiplier = 1 + c_complexity × Complexity + c_weather × Weather + c_military × Military + c_coordination × Coordination + c_airport × Airport + c_degraded × Degraded
-              </div>
-              <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '13px', color: '#aaa', lineHeight: '1.8' }}>
-                <li><strong>Context Factors:</strong> Input values between 0 (None) and 3 (Critical).</li>
-                <li><strong>Evidence Factor:</strong> Calibration factor (0.5 to 2.0).</li>
-              </ul>
-            </div>
+            </Panel>
           </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
-            
-            {/* Classifications */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <h4 style={{ margin: '0 0 15px 0', color: '#fff' }}>🚦 Workload Classification Bands</h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ backgroundColor: '#1b5e20', color: '#81c784', width: '90px', padding: '4px', textAlign: 'center', fontSize: '12px', fontWeight: 'bold', borderRadius: '4px' }}>NORMAL</span>
-                  <span style={{ fontSize: '13px', color: '#aaa' }}>0% &le; ATWI &lt; 60% — Workload is within comfortable monitoring range.</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ backgroundColor: '#e65100', color: '#ffb74d', width: '90px', padding: '4px', textAlign: 'center', fontSize: '12px', fontWeight: 'bold', borderRadius: '4px' }}>WATCH</span>
-                  <span style={{ fontSize: '13px', color: '#aaa' }}>60% &le; ATWI &lt; 75% — Workload is elevated. Needs focus.</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ backgroundColor: '#b71c1c', color: '#e57373', width: '90px', padding: '4px', textAlign: 'center', fontSize: '12px', fontWeight: 'bold', borderRadius: '4px' }}>HIGH</span>
-                  <span style={{ fontSize: '13px', color: '#aaa' }}>75% &le; ATWI &lt; 90% — Workload is high. Sector splitting or helper suggested.</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <span style={{ backgroundColor: '#4a0000', color: '#ff1744', width: '90px', padding: '4px', textAlign: 'center', fontSize: '12px', fontWeight: 'bold', borderRadius: '4px' }}>CRITICAL</span>
-                  <span style={{ fontSize: '13px', color: '#aaa' }}>ATWI &ge; 90% — Sector capacity limits breached. Urgent mitigation needed.</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Governance Workflow */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <h4 style={{ margin: '0 0 15px 0', color: '#fff' }}>🛡️ Model Governance & Workflow Status</h4>
-              <p style={{ margin: '0 0 15px 0', fontSize: '13px', color: '#aaa', lineHeight: '1.6' }}>
-                Because ATWI task weights can be imported from AI or entered manually, draft models cannot be used for official report filings.
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                <span style={{ border: '1px solid #ff9800', color: '#ff9800', fontSize: '11px', padding: '3px 6px', borderRadius: '4px' }}>1. Draft / Imported</span>
-                <span style={{ color: '#888', alignSelf: 'center' }}>&rarr;</span>
-                <span style={{ border: '1px solid #9c27b0', color: '#9c27b0', fontSize: '11px', padding: '3px 6px', borderRadius: '4px' }}>2. Under Review</span>
-                <span style={{ color: '#888', alignSelf: 'center' }}>&rarr;</span>
-                <span style={{ border: '1px solid #00bcd4', color: '#00bcd4', fontSize: '11px', padding: '3px 6px', borderRadius: '4px' }}>3. Reviewed</span>
-                <span style={{ color: '#888', alignSelf: 'center' }}>&rarr;</span>
-                <span style={{ border: '1px solid #4caf50', color: '#4caf50', fontSize: '11px', padding: '3px 6px', borderRadius: '4px' }}>4. APPROVED</span>
-              </div>
-              <div style={{ 
-                backgroundColor: 'rgba(76, 175, 80, 0.1)', 
-                border: '1px solid #4caf50', 
-                borderRadius: '6px', 
-                padding: '10px 14px', 
-                marginTop: '15px', 
-                fontSize: '12px', 
-                color: '#81c784' 
-              }}>
-                ℹ️ <strong>Rule:</strong> Only <strong>Approved</strong> models with <code>approvedForKpi = true</code> will be used for calculating official reports in subsequent simulation runs.
-              </div>
-            </div>
-          </div>
-
-          {/* Next Steps preview */}
-          <div style={{ background: 'linear-gradient(90deg, #1e3a8a 0%, #1e1e1e 100%)', border: '1px solid #3b82f6', borderRadius: '8px', padding: '20px' }}>
-            <h4 style={{ margin: '0 0 8px 0', color: '#93c5fd' }}>⏩ Next Step: Simulation Automated Tracking (Step 13)</h4>
-            <p style={{ margin: 0, fontSize: '13px', color: '#bfdbfe', lineHeight: '1.6' }}>
-              Currently, this step provides the manual sandbox framework and parameters management. Step 13 will automatically read <code>replay_track.jsonl</code>, <code>event_log.jsonl</code>, <code>command_log.jsonl</code>, and <code>conflict_log.jsonl</code> from simulation recordings to auto-compute all ATWI parameters!
-            </p>
-          </div>
-        </div>
+        </>
       )}
 
-      {/* TAB: EVALUATE WORKLOAD (merged From Recording / From Scenario File) */}
+      {/* TAB: ĐÁNH GIÁ TẢI (bản ghi mô phỏng / tệp kịch bản) */}
       {!loading && activeTab === 'evaluate' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <>
+          <Panel title={t('atwi.ev.title')} subtitle={t('atwi.ev.subtitle')}>
+            <div className="u-stack">
+              <Toolbar>
+                <Toolbar.Group label={t('atwi.ev.source')}>
+                  <Button active={evalSource === 'recording'} icon="fa-video" onClick={() => setEvalSource('recording')}>
+                    {t('atwi.ev.srcRecording')}
+                  </Button>
+                  <Button active={evalSource === 'scenario'} icon="fa-file-lines" onClick={() => setEvalSource('scenario')}>
+                    {t('atwi.ev.srcScenario')}
+                  </Button>
+                </Toolbar.Group>
+              </Toolbar>
 
-          {/* Controls Panel */}
-          <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-            <h3 style={{ margin: '0 0 15px 0', fontSize: '18px', color: '#fff', display: 'flex', alignItems: 'center', gap: '10px' }}>
-              🎯 Evaluate Workload — Real Recording or Offline Scenario File
-            </h3>
-
-            {/* Source toggle */}
-            <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
-              <button
-                onClick={() => setEvalSource('recording')}
-                style={{
-                  flex: 1, padding: '10px', borderRadius: '6px', fontWeight: 'bold', fontSize: '13px', cursor: 'pointer',
-                  border: evalSource === 'recording' ? '2px solid #1976d2' : '1px solid #444',
-                  backgroundColor: evalSource === 'recording' ? 'rgba(25, 118, 210, 0.15)' : '#2a2a2a',
-                  color: evalSource === 'recording' ? '#90caf9' : '#aaa'
-                }}
-              >
-                🎥 From Simulation Recording (Recommended)
-              </button>
-              <button
-                onClick={() => setEvalSource('scenario')}
-                style={{
-                  flex: 1, padding: '10px', borderRadius: '6px', fontWeight: 'bold', fontSize: '13px', cursor: 'pointer',
-                  border: evalSource === 'scenario' ? '2px solid #1976d2' : '1px solid #444',
-                  backgroundColor: evalSource === 'scenario' ? 'rgba(25, 118, 210, 0.15)' : '#2a2a2a',
-                  color: evalSource === 'scenario' ? '#90caf9' : '#aaa'
-                }}
-              >
-                📁 From Offline Scenario File (no run required)
-              </button>
-            </div>
-
-            {evalSource === 'recording' ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '20px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', color: '#aaa', marginBottom: '8px', fontWeight: 'bold' }}>
-                    Choose Simulation Recording:
-                  </label>
-                  <select
-                    value={selectedRecordingId}
-                    onChange={handleRecordingSelectionChange}
-                    style={{
-                      width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444',
-                      borderRadius: '6px', padding: '10px', fontSize: '14px', cursor: 'pointer'
-                    }}
-                  >
-                    <option value="">Select a recording...</option>
-                    {recordings.map((r: any) => {
-                      const recId = r.id || r.recordingId;
-                      if (!recId) return null;
-                      return (
-                        <option key={recId} value={recId}>
-                          {formatRecordingLabel(r)}
+              {evalSource === 'recording' ? (
+                <FormGrid columns={3}>
+                  <FormField label={t('atwi.ev.chooseRecording')}>
+                    <Select value={selectedRecordingId} onChange={handleRecordingSelectionChange}>
+                      <option value="">{t('atwi.ev.selectRecording')}</option>
+                      {recordings.map((r: any) => {
+                        const recId = r.id || r.recordingId;
+                        if (!recId) return null;
+                        return (
+                          <option key={recId} value={recId}>
+                            {formatRecordingLabel(r)}
+                          </option>
+                        );
+                      })}
+                    </Select>
+                  </FormField>
+                  <FormField label={t('atwi.ev.binSize')}>
+                    <Select value={recordingWindowDuration} onChange={e => setRecordingWindowDuration(Number(e.target.value))}>
+                      {renderBinSizeOptions()}
+                    </Select>
+                  </FormField>
+                  <div className="atwi-field-end">
+                    <Button
+                      variant="primary"
+                      icon="fa-play"
+                      onClick={handleAnalyzeRecording}
+                      loading={analyzingRecording}
+                      disabled={analyzingRecording || !selectedRecordingId || !selectedModelId}
+                    >
+                      {analyzingRecording ? t('atwi.ev.analyzing') : t('atwi.ev.runRecording')}
+                    </Button>
+                  </div>
+                </FormGrid>
+              ) : (
+                <FormGrid columns={3}>
+                  <FormField label={t('atwi.ev.chooseScenarioFile')}>
+                    <Select
+                      value={selectedScenarioFileName}
+                      onChange={e => {
+                        setSelectedScenarioFileName(e.target.value);
+                        setScenarioAnalysisResult(null);
+                      }}
+                    >
+                      <option value="">{t('atwi.ev.selectScenarioFile')}</option>
+                      {scenarioFiles.map((sf: any) => (
+                        <option key={sf.fileName} value={sf.fileName}>
+                          {sf.displayName} ({sf.fileName})
                         </option>
-                      );
-                    })}
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', color: '#aaa', marginBottom: '8px', fontWeight: 'bold' }}>
-                    Analysis Interval / Bin Size:
-                  </label>
-                  <select
-                    value={recordingWindowDuration}
-                    onChange={e => setRecordingWindowDuration(Number(e.target.value))}
-                    style={{
-                      width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444',
-                      borderRadius: '6px', padding: '10px', fontSize: '14px', cursor: 'pointer'
-                    }}
-                  >
-                    <option value={60}>60 seconds (1 minute)</option>
-                    <option value={120}>120 seconds (2 minutes)</option>
-                    <option value={300}>300 seconds (5 minutes - Recommended)</option>
-                    <option value={600}>600 seconds (10 minutes)</option>
-                  </select>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                  <button
-                    onClick={handleAnalyzeRecording}
-                    disabled={analyzingRecording || !selectedRecordingId || !selectedModelId}
-                    style={{
-                      width: '100%',
-                      backgroundColor: analyzingRecording || !selectedRecordingId || !selectedModelId ? '#444' : '#1976d2',
-                      color: 'white', border: 'none', borderRadius: '6px', padding: '12px 20px', fontWeight: 'bold',
-                      cursor: analyzingRecording || !selectedRecordingId || !selectedModelId ? 'not-allowed' : 'pointer',
-                      fontSize: '14px', transition: 'background-color 0.2s', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-                    }}
-                  >
-                    {analyzingRecording ? '🌀 Analyzing Recording...' : '📊 Run Workload Analysis'}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '20px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', color: '#aaa', marginBottom: '8px', fontWeight: 'bold' }}>
-                    Choose Scenario File (.scn):
-                  </label>
-                  <select
-                    value={selectedScenarioFileName}
-                    onChange={e => {
-                      setSelectedScenarioFileName(e.target.value);
-                      setScenarioAnalysisResult(null);
-                    }}
-                    style={{
-                      width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444',
-                      borderRadius: '6px', padding: '10px', fontSize: '14px', cursor: 'pointer'
-                    }}
-                  >
-                    <option value="">Select a scenario file...</option>
-                    {scenarioFiles.map((sf: any) => (
-                      <option key={sf.fileName} value={sf.fileName}>
-                        {sf.displayName} ({sf.fileName})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', color: '#aaa', marginBottom: '8px', fontWeight: 'bold' }}>
-                    Analysis Interval / Bin Size:
-                  </label>
-                  <select
-                    value={scenarioWindowDuration}
-                    onChange={e => setScenarioWindowDuration(Number(e.target.value))}
-                    style={{
-                      width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444',
-                      borderRadius: '6px', padding: '10px', fontSize: '14px', cursor: 'pointer'
-                    }}
-                  >
-                    <option value={60}>60 seconds (1 minute)</option>
-                    <option value={120}>120 seconds (2 minutes)</option>
-                    <option value={300}>300 seconds (5 minutes - Recommended)</option>
-                    <option value={600}>600 seconds (10 minutes)</option>
-                  </select>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                  <button
-                    onClick={handleEvaluateScenario}
-                    disabled={evaluatingScenario || !selectedScenarioFileName || !selectedModelId}
-                    style={{
-                      width: '100%',
-                      backgroundColor: evaluatingScenario || !selectedScenarioFileName || !selectedModelId ? '#444' : '#1976d2',
-                      color: 'white', border: 'none', borderRadius: '6px', padding: '12px 20px', fontWeight: 'bold',
-                      cursor: evaluatingScenario || !selectedScenarioFileName || !selectedModelId ? 'not-allowed' : 'pointer',
-                      fontSize: '14px', transition: 'background-color 0.2s', boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-                    }}
-                  >
-                    {evaluatingScenario ? '🌀 Evaluating Scenario...' : '📊 Run Offline Evaluation'}
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Selected Recording Summary */}
-            {evalSource === 'recording' && selectedRecordingId && (
-              (() => {
-                const rec = recordings.find(r => (r.id || r.recordingId) === selectedRecordingId);
-                if (!rec) return null;
-                return (
-                  <div style={{
-                    backgroundColor: '#121212', borderRadius: '6px', padding: '14px 18px', border: '1px solid #222',
-                    fontSize: '13px', color: '#aaa', display: 'flex', flexWrap: 'wrap', gap: '20px'
-                  }}>
-                    <div><strong>Scenario:</strong> <span style={{ color: '#fff' }}>{rec.scenarioBaseName || rec.scenarioName || 'N/A'}</span></div>
-                    <div><strong>Date Run:</strong> <span style={{ color: '#fff' }}>{rec.startTime ? new Date(rec.startTime).toLocaleString() : 'N/A'}</span></div>
-                    <div><strong>Duration:</strong> <span style={{ color: '#fff' }}>{rec.durationSec ? `${Math.round(rec.durationSec)} seconds` : 'N/A'}</span></div>
-                    <div><strong>Status:</strong> <span style={{
-                      color: rec.postRunAnalyticsStatus === 'completed' ? '#4caf50' : '#ff9800',
-                      fontWeight: 'bold'
-                    }}>{rec.postRunAnalyticsStatus === 'completed' ? 'Analyzed' : 'Pending Analysis'}</span></div>
+                      ))}
+                    </Select>
+                  </FormField>
+                  <FormField label={t('atwi.ev.binSize')}>
+                    <Select value={scenarioWindowDuration} onChange={e => setScenarioWindowDuration(Number(e.target.value))}>
+                      {renderBinSizeOptions()}
+                    </Select>
+                  </FormField>
+                  <div className="atwi-field-end">
+                    <Button
+                      variant="primary"
+                      icon="fa-play"
+                      onClick={handleEvaluateScenario}
+                      loading={evaluatingScenario}
+                      disabled={evaluatingScenario || !selectedScenarioFileName || !selectedModelId}
+                    >
+                      {evaluatingScenario ? t('atwi.ev.evaluating') : t('atwi.ev.runScenario')}
+                    </Button>
                   </div>
-                );
-              })()
-            )}
+                </FormGrid>
+              )}
 
-            {/* Selected Scenario Summary */}
-            {evalSource === 'scenario' && selectedScenarioFileName && (
-              (() => {
-                const sf = scenarioFiles.find(f => f.fileName === selectedScenarioFileName);
-                if (!sf) return null;
-                return (
-                  <div style={{
-                    backgroundColor: '#121212', borderRadius: '6px', padding: '14px 18px', border: '1px solid #222',
-                    fontSize: '13px', color: '#aaa', display: 'flex', flexWrap: 'wrap', gap: '20px'
-                  }}>
-                    <div><strong>Scenario Name:</strong> <span style={{ color: '#fff' }}>{sf.displayName}</span></div>
-                    <div><strong>File Size:</strong> <span style={{ color: '#fff' }}>{Math.round(sf.sizeBytes / 1024 * 10) / 10} KB</span></div>
-                    <div><strong>Last Modified:</strong> <span style={{ color: '#fff' }}>{new Date(sf.updatedAt).toLocaleString()}</span></div>
-                    <div><strong>Init Command:</strong> <span style={{ color: '#fff' }}><code>{sf.icCommand}</code></span></div>
-                  </div>
-                );
-              })()
-            )}
-          </div>
+              {selectedRecording && (
+                <DefinitionList
+                  columns={4}
+                  items={[
+                    { label: t('atwi.ev.scenario'), value: selectedRecording.scenarioBaseName || selectedRecording.scenarioName },
+                    { label: t('atwi.ev.dateRun'), value: fmt(selectedRecording.startTime) },
+                    { label: t('atwi.ev.duration'), value: selectedRecording.durationSec ? `${Math.round(selectedRecording.durationSec)} s` : '' },
+                    {
+                      label: t('common.status'),
+                      value: (
+                        <StatusBadge
+                          status={selectedRecording.postRunAnalyticsStatus === 'completed' ? 'completed' : 'pending'}
+                          label={selectedRecording.postRunAnalyticsStatus === 'completed' ? t('atwi.ev.analyzed') : t('atwi.ev.pendingAnalysis')}
+                        />
+                      ),
+                    },
+                  ]}
+                />
+              )}
 
-          {/* Per-Controller-Position Workload (primary output) */}
+              {selectedScenarioFile && (
+                <DefinitionList
+                  columns={4}
+                  items={[
+                    { label: t('atwi.ev.scenarioName'), value: selectedScenarioFile.displayName },
+                    { label: t('atwi.ev.fileSize'), value: `${Math.round(selectedScenarioFile.sizeBytes / 1024 * 10) / 10} KB` },
+                    { label: t('atwi.ev.lastModified'), value: fmt(selectedScenarioFile.updatedAt) },
+                    { label: t('atwi.ev.initCommand'), value: selectedScenarioFile.icCommand, mono: true },
+                  ]}
+                />
+              )}
+            </div>
+          </Panel>
+
+          {/* Tải theo vị trí kiểm soát viên (kết quả chính) */}
           {evalSource === 'recording' && recordingAnalysisResult && renderPositionBreakdown(recordingAnalysisResult)}
           {evalSource === 'scenario' && scenarioAnalysisResult && renderPositionBreakdown(scenarioAnalysisResult)}
 
-          {/* Combined-scenario Results Summary & KPI Cards */}
+          {/* Kết quả gộp toàn kịch bản */}
           {evalSource === 'recording' && recordingAnalysisResult && renderResultDetails(recordingAnalysisResult)}
           {evalSource === 'scenario' && scenarioAnalysisResult && renderResultDetails(scenarioAnalysisResult)}
-        </div>
+        </>
       )}
 
-      {/* TAB: CONTROLLER POSITIONS (admin CRUD) */}
+      {/* TAB: VỊ TRÍ KIỂM SOÁT VIÊN */}
       {!loading && activeTab === 'positions' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <div style={{ backgroundColor: 'rgba(25, 118, 210, 0.08)', border: '1px solid #1976d2', borderRadius: '8px', padding: '16px 20px', fontSize: '13px', color: '#90caf9', lineHeight: '1.6' }}>
-            ℹ️ Define real controller positions (EC/PLC/GCU/TWR) per airport so the <strong>Evaluate Workload</strong> tab can show
-            per-position workload instead of one combined figure. Positions seeded by the system are an honestly-labeled generic
-            template (see each position's description for sourcing) — edit them to match a verified real org chart when available.
-          </div>
+        <>
+          <Alert tone="info">{t('atwi.posAdmin.intro')}</Alert>
           {renderPositionsAdmin()}
-        </div>
+        </>
       )}
 
-      {/* TAB 2: MANUAL CALCULATOR */}
+      {/* TAB: MÁY TÍNH THỦ CÔNG */}
       {!loading && activeTab === 'calculator' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          {!selectedModelId ? (
-            <div style={{ backgroundColor: '#222', border: '1px dashed #444', borderRadius: '8px', padding: '40px', textAlign: 'center', color: '#aaa' }}>
-              Please select a Workload Model in the top-right header selector to start the calculator.
-            </div>
-          ) : (
-            <>
-              {/* Context inputs */}
-              <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-                <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#fff' }}>🛰️ Scenario Context & Time Parameters</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '15px' }}>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Study ID:</label>
-                    <input 
-                      type="text" 
-                      value={studyId} 
-                      onChange={e => setStudyId(e.target.value)} 
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Scenario ID:</label>
-                    <input 
-                      type="text" 
-                      value={scenarioId} 
-                      onChange={e => setScenarioId(e.target.value)} 
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Recording ID (Optional):</label>
-                    <input 
-                      type="text" 
-                      value={recordingId} 
-                      placeholder="e.g. recording_20260528_100000"
-                      onChange={e => setRecordingId(e.target.value)} 
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Time Start (HH:MM:SS):</label>
-                    <input 
-                      type="text" 
-                      value={timeWindowStart} 
-                      onChange={e => setTimeWindowStart(e.target.value)} 
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '12px', color: '#aaa', marginBottom: '5px' }}>Time End (HH:MM:SS):</label>
-                    <input 
-                      type="text" 
-                      value={timeWindowEnd} 
-                      onChange={e => setTimeWindowEnd(e.target.value)} 
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-                </div>
+        !selectedModelId ? (
+          <Panel><EmptyState title={t('atwi.calc.noModel')} /></Panel>
+        ) : (
+          <>
+            <Panel title={t('atwi.calc.contextTitle')}>
+              <div className="u-stack">
+                <FormGrid columns={3}>
+                  <FormField label={t('atwi.calc.studyId')}>
+                    <Input type="text" mono value={studyId} onChange={e => setStudyId(e.target.value)} />
+                  </FormField>
+                  <FormField label={t('atwi.calc.scenarioId')}>
+                    <Input type="text" mono value={scenarioId} onChange={e => setScenarioId(e.target.value)} />
+                  </FormField>
+                  <FormField label={t('atwi.calc.recordingId')}>
+                    <Input type="text" mono value={recordingId} placeholder="recording_20260528_100000" onChange={e => setRecordingId(e.target.value)} />
+                  </FormField>
+                  <FormField label={t('atwi.calc.timeStart')}>
+                    <Input type="text" mono value={timeWindowStart} onChange={e => setTimeWindowStart(e.target.value)} />
+                  </FormField>
+                  <FormField label={t('atwi.calc.timeEnd')}>
+                    <Input type="text" mono value={timeWindowEnd} onChange={e => setTimeWindowEnd(e.target.value)} />
+                  </FormField>
+                </FormGrid>
 
-                <div style={{ marginTop: '15px', backgroundColor: 'rgba(25, 118, 210, 0.1)', border: '1px solid #1976d2', borderRadius: '4px', padding: '10px 15px', fontSize: '13px', color: '#90caf9', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  ℹ️ This calculator is a generic combined what-if sandbox (not tied to a real controller position). For real per-position workload from an actual recording, use the <strong>Evaluate</strong> tab.
-                </div>
-                
-                {/* Loader utilities */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '15px', alignItems: 'center', marginTop: '20px', borderTop: '1px solid #333', paddingTop: '15px' }}>
-                  <button 
-                    onClick={handleLoadSample}
-                    style={{ backgroundColor: '#1976d2', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', height: '38px' }}
-                  >
-                    📂 Load VVTS 52 Movements Sample
-                  </button>
+                <Alert tone="info">{t('atwi.calc.sandboxNote')}</Alert>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderLeft: '1px solid #444', paddingLeft: '15px' }}>
-                    <select
-                      value={calculatorScenarioFile}
-                      onChange={e => setCalculatorScenarioFile(e.target.value)}
-                      style={{
-                        backgroundColor: '#2a2a2a',
-                        color: 'white',
-                        border: '1px solid #444',
-                        borderRadius: '4px',
-                        padding: '6px 10px',
-                        fontSize: '13px',
-                        cursor: 'pointer',
-                        height: '38px',
-                        minWidth: '220px'
-                      }}
-                    >
-                      <option value="">-- Load from Scenario File --</option>
+                <Toolbar>
+                  <Button icon="fa-folder-open" onClick={handleLoadSample}>{t('atwi.calc.loadSample')}</Button>
+                  <Toolbar.Group>
+                    <Select size="sm" className="atwi-model-select" value={calculatorScenarioFile} onChange={e => setCalculatorScenarioFile(e.target.value)}>
+                      <option value="">{t('atwi.calc.fromScenarioFile')}</option>
                       {scenarioFiles.map((sf: any) => (
                         <option key={sf.fileName} value={sf.fileName}>
                           {sf.displayName}
                         </option>
                       ))}
-                    </select>
-                    <button
+                    </Select>
+                    <Button
+                      size="sm"
+                      icon="fa-download"
                       onClick={handleLoadFromScenarioFile}
+                      loading={loadingScenarioCounts}
                       disabled={!calculatorScenarioFile || loadingScenarioCounts || !selectedModelId}
-                      style={{
-                        backgroundColor: !calculatorScenarioFile || loadingScenarioCounts || !selectedModelId ? '#444' : '#ff9800',
-                        color: 'white',
-                        border: 'none',
-                        padding: '8px 16px',
-                        borderRadius: '4px',
-                        fontWeight: 'bold',
-                        cursor: !calculatorScenarioFile || loadingScenarioCounts || !selectedModelId ? 'not-allowed' : 'pointer',
-                        height: '38px',
-                        whiteSpace: 'nowrap'
-                      }}
                     >
-                      {loadingScenarioCounts ? '🌀 Loading...' : '📥 Load Counts'}
-                    </button>
-                  </div>
-
-                  <button 
-                    onClick={handleResetInputs}
-                    style={{ backgroundColor: '#444', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', height: '38px' }}
-                  >
-                    🔄 Reset Inputs
-                  </button>
-
-                  <button 
-                    onClick={handleCalculateAtwi}
-                    style={{ backgroundColor: '#2e7d32', color: 'white', border: 'none', padding: '8px 24px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginLeft: 'auto', height: '38px' }}
-                  >
-                    🧠 Calculate ATWI Workload
-                  </button>
-                </div>
+                      {loadingScenarioCounts ? t('common.loading') : t('atwi.calc.loadCounts')}
+                    </Button>
+                  </Toolbar.Group>
+                  <Button icon="fa-rotate-left" onClick={handleResetInputs}>{t('atwi.calc.resetInputs')}</Button>
+                  <Toolbar.Spacer />
+                  <Button variant="primary" icon="fa-calculator" onClick={handleCalculateAtwi}>{t('atwi.calc.calculate')}</Button>
+                </Toolbar>
               </div>
+            </Panel>
 
-              {/* Task Inputs Table */}
-              <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px', overflowX: 'auto' }}>
-                <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#fff' }}>📋 Tasks Counting & Context Settings</h3>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-                  <thead>
-                    <tr style={{ backgroundColor: '#2a2a2a', color: '#aaa', textAlign: 'left' }}>
-                      <th style={{ padding: '10px' }}>Code / Name</th>
-                      <th style={{ padding: '10px', width: '80px' }}>Base Effort (s)</th>
-                      <th style={{ padding: '10px', width: '100px' }}>Task Count</th>
-                      <th style={{ padding: '10px', width: '70px' }}>Complexity</th>
-                      <th style={{ padding: '10px', width: '70px' }}>Weather</th>
-                      <th style={{ padding: '10px', width: '70px' }}>Military</th>
-                      <th style={{ padding: '10px', width: '70px' }}>Coord.</th>
-                      <th style={{ padding: '10px', width: '70px' }}>Airport</th>
-                      <th style={{ padding: '10px', width: '70px' }}>Degraded</th>
-                      <th style={{ padding: '10px', width: '90px' }}>Evidence F.</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {calculatorInputs.map((input, idx) => {
-                      const definitions = currentModel?.taskDefinitions.length 
-                        ? currentModel.taskDefinitions 
-                        : taskIndex;
-                      const taskDef = definitions.find(t => t.id === input.taskDefinitionId);
-                      if (!taskDef) return null;
+            <Panel title={t('atwi.calc.tasksTitle')} flush>
+              <DataTable
+                compact
+                rows={calculatorRows}
+                rowKey={r => r.input.id}
+                emptyText={t('atwi.calc.noTasks')}
+                columns={[
+                  {
+                    key: 'task', header: t('atwi.calc.col.task'), wrap: true,
+                    render: r => (
+                      <div>
+                        <span className="u-semibold u-mono">{r.taskDef.code}</span>
+                        <div className="u-sm u-muted">{r.taskDef.name}</div>
+                      </div>
+                    ),
+                  },
+                  { key: 'base', header: t('atwi.calc.col.baseEffort'), align: 'right', render: r => `${r.taskDef.baseEffortSec}s` },
+                  {
+                    key: 'count', header: t('atwi.calc.col.count'),
+                    render: r => (
+                      <Input
+                        size="sm"
+                        type="number"
+                        className="atwi-cell-input--wide"
+                        value={r.input.count}
+                        onChange={e => updateCalculatorField(r.idx, r.taskDef, 'count', parseInt(e.target.value) || 0)}
+                        min="0"
+                      />
+                    ),
+                  },
+                  ...CONTEXT_FACTOR_FIELDS.map(field => ({
+                    key: field,
+                    header: t(`atwi.factor.${field}`),
+                    render: (r: typeof calculatorRows[number]) => (
+                      <Input
+                        size="sm"
+                        type="number"
+                        className="atwi-cell-input"
+                        value={r.input.contextFactors[field]}
+                        onChange={e => updateCalculatorField(r.idx, r.taskDef, field, parseFloat(e.target.value) || 0)}
+                        min="0" max="3" step="0.5"
+                      />
+                    ),
+                  })),
+                  {
+                    key: 'evidenceFactor', header: t('atwi.factor.evidenceFactor'),
+                    render: r => (
+                      <Input
+                        size="sm"
+                        type="number"
+                        className="atwi-cell-input"
+                        value={r.input.contextFactors.evidenceFactor}
+                        onChange={e => updateCalculatorField(r.idx, r.taskDef, 'evidenceFactor', parseFloat(e.target.value) || 1.0)}
+                        min="0.5" max="2.0" step="0.1"
+                      />
+                    ),
+                  },
+                ]}
+              />
+            </Panel>
 
-                      const updateInstanceField = (field: string, val: number) => {
-                        const copy = [...calculatorInputs];
-                        if (field === 'count') {
-                          const newCount = Math.max(0, val);
-                          copy[idx].count = newCount;
-
-                          setBaselineScenarioCounts(prev => ({
-                            ...prev,
-                            [taskDef.code.toUpperCase()]: newCount
-                          }));
-                        } else {
-                          copy[idx].contextFactors = {
-                            ...copy[idx].contextFactors,
-                            [field]: val
-                          };
-                        }
-                        setCalculatorInputs(copy);
-                      };
-
-                      return (
-                        <tr key={input.id} style={{ borderBottom: '1px solid #333' }}>
-                          <td style={{ padding: '8px' }}>
-                            <strong style={{ color: '#fff' }}>{taskDef.code}</strong>
-                            <div style={{ color: '#888', fontSize: '11px' }}>{taskDef.name}</div>
-                          </td>
-                          <td style={{ padding: '8px', color: '#03a9f4', fontWeight: 'bold' }}>
-                            {taskDef.baseEffortSec}s
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.count}
-                              onChange={e => updateInstanceField('count', parseInt(e.target.value) || 0)}
-                              style={{ width: '80px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0"
-                            />
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.contextFactors.complexity}
-                              onChange={e => updateInstanceField('complexity', parseFloat(e.target.value) || 0)}
-                              style={{ width: '60px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0" max="3" step="0.5"
-                            />
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.contextFactors.weather}
-                              onChange={e => updateInstanceField('weather', parseFloat(e.target.value) || 0)}
-                              style={{ width: '60px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0" max="3" step="0.5"
-                            />
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.contextFactors.military}
-                              onChange={e => updateInstanceField('military', parseFloat(e.target.value) || 0)}
-                              style={{ width: '60px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0" max="3" step="0.5"
-                            />
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.contextFactors.coordination}
-                              onChange={e => updateInstanceField('coordination', parseFloat(e.target.value) || 0)}
-                              style={{ width: '60px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0" max="3" step="0.5"
-                            />
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.contextFactors.airport}
-                              onChange={e => updateInstanceField('airport', parseFloat(e.target.value) || 0)}
-                              style={{ width: '60px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0" max="3" step="0.5"
-                            />
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.contextFactors.degraded}
-                              onChange={e => updateInstanceField('degraded', parseFloat(e.target.value) || 0)}
-                              style={{ width: '60px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0" max="3" step="0.5"
-                            />
-                          </td>
-                          <td style={{ padding: '8px' }}>
-                            <input 
-                              type="number" 
-                              value={input.contextFactors.evidenceFactor}
-                              onChange={e => updateInstanceField('evidenceFactor', parseFloat(e.target.value) || 1.0)}
-                              style={{ width: '70px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 8px' }}
-                              min="0.5" max="2.0" step="0.1"
-                            />
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Calculation Result Panel */}
-              {calculationResult && (
-                <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px', display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', flexWrap: 'wrap' }}>
-                  
-                  {/* Gauge indicator */}
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', borderRight: '1px solid #333', paddingRight: '20px' }}>
-                    <div style={{ fontSize: '13px', color: '#aaa', textTransform: 'uppercase', fontWeight: 'bold' }}>ATWI Score</div>
-                    <div style={{ 
-                      fontSize: '56px', 
-                      fontWeight: 'bold', 
-                      color: getBandBadgeClass(calculationResult.band).text, 
-                      margin: '10px 0'
-                    }}>
+            {calculationResult && (
+              <Panel title={t('atwi.calc.resultTitle')}>
+                <div className="atwi-result">
+                  <div className="atwi-result__score">
+                    <div className="ui-stat__label">{t('atwi.calc.score')}</div>
+                    <div className={`atwi-result__value atwi-level--${bandLevel(calculationResult.band)}`}>
                       {formatAtwiPercent(calculationResult.atwiPercent)}
                     </div>
-                    <span style={{ 
-                      backgroundColor: getBandBadgeClass(calculationResult.band).bg, 
-                      color: getBandBadgeClass(calculationResult.band).text, 
-                      padding: '6px 16px', 
-                      borderRadius: '20px', 
-                      fontWeight: 'bold', 
-                      fontSize: '14px',
-                      textTransform: 'uppercase',
-                      border: `1px solid ${getBandBadgeClass(calculationResult.band).text}`
-                    }}>
-                      {getBandBadgeClass(calculationResult.band).label}
-                    </span>
-                    <p style={{ textAlign: 'center', fontSize: '12.5px', color: '#888', margin: '15px 0 0 0', lineHeight: '1.5' }}>
-                      {getBandDescription(calculationResult.band)}
-                    </p>
+                    {renderLevelBadge(calculationResult.band)}
+                    <p className="u-muted u-sm">{bandDescription(calculationResult.band)}</p>
                   </div>
 
-                  {/* Math Breakdown details */}
-                  <div>
-                    <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#fff' }}>📊 Localized Effort Breakdown</h3>
-                    
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '15px', marginBottom: '20px' }}>
-                      <div style={{ backgroundColor: '#262626', padding: '12px', borderRadius: '6px', border: '1px solid #333' }}>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#888' }}>Total Localized load</span>
-                        <strong style={{ fontSize: '18px', color: '#81c784' }}>{formatSeconds(calculationResult.totalLocalizedLoadSec)}</strong>
+                  <div className="u-stack">
+                    <StatRow>
+                      <Stat label={t('atwi.calc.totalLoad')} value={formatSeconds(calculationResult.totalLocalizedLoadSec)} />
+                      <Stat label={t('atwi.calc.atcoCapacity')} value={formatSeconds(calculationResult.availableCapacitySec)} />
+                      <div className="ui-stat">
+                        <div className="ui-stat__label">{t('atwi.rev.status')}</div>
+                        <div>{renderModelStatus(calculationResult.modelStatus)}</div>
                       </div>
-                      <div style={{ backgroundColor: '#262626', padding: '12px', borderRadius: '6px', border: '1px solid #333' }}>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#888' }}>ATCO Capacity</span>
-                        <strong style={{ fontSize: '18px', color: '#64b5f6' }}>{formatSeconds(calculationResult.availableCapacitySec)}</strong>
-                      </div>
-                      <div style={{ backgroundColor: '#262626', padding: '12px', borderRadius: '6px', border: '1px solid #333' }}>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#888' }}>Model Status</span>
-                        <strong style={{ fontSize: '14px', color: '#ffb74d', textTransform: 'uppercase' }}>{calculationResult.modelStatus}</strong>
-                      </div>
-                    </div>
+                    </StatRow>
 
-                    <div style={{ backgroundColor: '#181818', borderRadius: '6px', border: '1px solid #2d2d2d', padding: '15px', marginBottom: '20px' }}>
-                      <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>ℹ️ Calculation Details & Scale</h4>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 16px', fontSize: '12.5px', color: '#bbb' }}>
-                        <div><strong>Time Window Start:</strong> <span style={{ color: '#fff' }}>{calculationResult.input.timeWindowStart}</span></div>
-                        <div><strong>Time Window End:</strong> <span style={{ color: '#fff' }}>{calculationResult.input.timeWindowEnd}</span></div>
-                        <div><strong>Duration Sec:</strong> <span style={{ color: '#fff' }}>{calculationResult.durationSec?.toFixed(1) || '0.0'} s</span></div>
-                        <div><strong>Duration Min:</strong> <span style={{ color: '#fff' }}>{calculationResult.durationSec ? `${(calculationResult.durationSec / 60).toFixed(2)} min` : '0.0 min'}</span></div>
-                        <div><strong>ATCO on Position:</strong> <span style={{ color: '#fff' }}>{currentModel?.atcoOnPosition || 1}</span></div>
-                        <div><strong>Available Sec per ATCO per Hour:</strong> <span style={{ color: '#fff' }}>{currentModel?.availableSecondsPerAtcoPerHour || 3600} s</span></div>
-                        <div><strong>Available Capacity Sec:</strong> <span style={{ color: '#fff' }}>{calculationResult.availableCapacitySec.toFixed(1)} s</span></div>
-                        <div><strong>Total Localized Load Sec:</strong> <span style={{ color: '#fff' }}>{calculationResult.totalLocalizedLoadSec.toFixed(1)} s</span></div>
-                        <div><strong>ATWI %:</strong> <span style={{ color: '#fff', fontWeight: 'bold' }}>{formatAtwiPercent(calculationResult.atwiPercent)}</span></div>
+                    <DefinitionList
+                      columns={3}
+                      items={[
+                        { label: t('atwi.calc.timeStart'), value: calculationResult.input.timeWindowStart, mono: true },
+                        { label: t('atwi.calc.timeEnd'), value: calculationResult.input.timeWindowEnd, mono: true },
+                        { label: t('atwi.calc.durationSec'), value: `${calculationResult.durationSec?.toFixed(1) || '0.0'} s` },
+                        { label: t('atwi.calc.durationMin'), value: calculationResult.durationSec ? `${(calculationResult.durationSec / 60).toFixed(2)} min` : '0.0 min' },
+                        { label: t('atwi.par.atcoCount'), value: currentModel?.atcoOnPosition || 1 },
+                        { label: t('atwi.par.capacityPerHour'), value: `${currentModel?.availableSecondsPerAtcoPerHour || 3600} s` },
+                        { label: t('atwi.calc.capacitySec'), value: `${calculationResult.availableCapacitySec.toFixed(1)} s` },
+                        { label: t('atwi.calc.loadSec'), value: `${calculationResult.totalLocalizedLoadSec.toFixed(1)} s` },
+                        { label: 'ATWI %', value: <span className="u-semibold">{formatAtwiPercent(calculationResult.atwiPercent)}</span> },
+                      ]}
+                    />
+                    {calculationResult.durationSec !== 3600 && (
+                      <div className="u-flex u-sm u-muted">
+                        <i className="fa-solid fa-circle-info" aria-hidden="true" />
+                        <span>{t('atwi.calc.capacityScaled')}</span>
                       </div>
-                      {calculationResult.durationSec !== 3600 && (
-                        <div style={{ fontSize: '12px', color: '#ff9800', fontStyle: 'italic', marginTop: '10px' }}>
-                          💡 Capacity is scaled to the selected scenario time window.
-                        </div>
-                      )}
-                      {calculationResult.controllerPositionId === 'COMBINED_TMA' && (
-                        <div style={{ marginTop: '10px', backgroundColor: 'rgba(244, 63, 94, 0.1)', border: '1px solid #f43f5e', borderRadius: '4px', padding: '8px 12px', fontSize: '12.5px', color: '#fda4af' }}>
-                          ⚠️ This result represents combined scenario workload, not a single operational controller position.
-                        </div>
-                      )}
-                    </div>
+                    )}
+                    {calculationResult.controllerPositionId === 'COMBINED_TMA' && (
+                      <Alert tone="warning">{t('atwi.calc.combinedWarning')}</Alert>
+                    )}
 
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
-                      <thead>
-                        <tr style={{ borderBottom: '1px solid #333', color: '#888', textAlign: 'left' }}>
-                          <th style={{ padding: '6px' }}>Task</th>
-                          <th style={{ padding: '6px', textAlign: 'center' }}>Count</th>
-                          <th style={{ padding: '6px', textAlign: 'right' }}>Single (s)</th>
-                          <th style={{ padding: '6px', textAlign: 'right' }}>Total (s)</th>
-                          <th style={{ padding: '6px', textAlign: 'right' }}>Workload Share</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {calculationResult.taskResults.map(tr => (
-                          <tr key={tr.taskDefinitionId} style={{ borderBottom: '1px solid #222' }}>
-                            <td style={{ padding: '6px', color: '#fff' }}>{tr.taskCode} <span style={{ color: '#666', fontSize: '10px' }}>({tr.taskName})</span></td>
-                            <td style={{ padding: '6px', textAlign: 'center' }}>{tr.count}</td>
-                            <td style={{ padding: '6px', textAlign: 'right', color: '#aaa' }}>{tr.localizedSingleTaskSec}s</td>
-                            <td style={{ padding: '6px', textAlign: 'right', color: '#81c784', fontWeight: 'bold' }}>{tr.totalSeconds}s</td>
-                            <td style={{ padding: '6px', textAlign: 'right' }}>
-                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
-                                <div style={{ width: '60px', height: '6px', backgroundColor: '#333', borderRadius: '3px' }}>
-                                  <div style={{ width: `${tr.workloadSharePercent}%`, height: '100%', backgroundColor: '#1976d2', borderRadius: '3px' }}></div>
-                                </div>
-                                <span style={{ width: '35px', textAlign: 'right' }}>{tr.workloadSharePercent}%</span>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                    <DataTable
+                      compact
+                      rows={calculationResult.taskResults}
+                      rowKey={tr => tr.taskDefinitionId}
+                      columns={[
+                        {
+                          key: 'task', header: t('atwi.calc.col.task'), wrap: true,
+                          render: tr => <><span className="u-mono">{tr.taskCode}</span> <span className="u-muted u-sm">({tr.taskName})</span></>,
+                        },
+                        { key: 'count', header: t('atwi.calc.col.count'), align: 'right', render: tr => tr.count },
+                        { key: 'single', header: t('atwi.calc.col.single'), align: 'right', render: tr => `${tr.localizedSingleTaskSec}s` },
+                        { key: 'total', header: t('atwi.calc.col.total'), align: 'right', render: tr => <span className="u-semibold">{tr.totalSeconds}s</span> },
+                        {
+                          key: 'share', header: t('atwi.calc.col.share'), align: 'right',
+                          render: tr => (
+                            <span className="atwi-share">
+                              {/* Độ rộng thanh theo dữ liệu */}
+                              <span className="ui-progress"><span className="ui-progress__bar" style={{ width: `${tr.workloadSharePercent}%`, display: 'block' }} /></span>
+                              <span className="atwi-share__num">{tr.workloadSharePercent}%</span>
+                            </span>
+                          ),
+                        },
+                      ]}
+                    />
 
                     {calculationResult.warnings.length > 0 && (
-                      <div style={{ marginTop: '15px', padding: '10px 14px', border: '1px solid #ff9800', background: 'rgba(255, 152, 0, 0.05)', borderRadius: '4px', fontSize: '11px', color: '#ffb74d' }}>
-                        <strong>⚠️ Warnings:</strong>
-                        <ul style={{ margin: '4px 0 0 0', paddingLeft: '15px' }}>
+                      <Alert tone="warning" title={t('atwi.res.warningsTitle')}>
+                        <ul className="atwi-list">
                           {calculationResult.warnings.map((w, wi) => <li key={wi}>{w}</li>)}
                         </ul>
-                      </div>
+                      </Alert>
                     )}
                   </div>
                 </div>
-              )}
-            </>
-          )}
-        </div>
+              </Panel>
+            )}
+          </>
+        )
       )}
 
-      {/* TAB 3: TASK INDEX */}
+      {/* TAB: CHỈ MỤC TÁC VỤ */}
       {!loading && activeTab === 'task_index' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          
-          <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-            <h3 style={{ margin: '0 0 8px 0', fontSize: '16px', color: '#fff' }}>🛡️ Safety Caution on Task Index Updates</h3>
-            <p style={{ margin: 0, color: '#aaa', fontSize: '13px', lineHeight: '1.5' }}>
-              Modifying task categories, basic effort times, or validation source criteria affects future ATWI calculations. 
-              Always crosscheck assumptions against verified regional expert criteria or previous simulation records before saving.
-            </p>
+        <>
+          <Alert tone="warning" title={t('atwi.ti.cautionTitle')}>{t('atwi.ti.cautionBody')}</Alert>
+
+          <div className="atwi-grid-1-2">
+            <Panel title={t('atwi.ti.addTitle')}>
+              <div className="u-flex-col u-gap-3">
+                <FormField label={t('atwi.ti.code')} required hint={t('atwi.ti.codeHint')}>
+                  <Input type="text" mono placeholder="EMER_DESCENT" value={newTask.code} onChange={e => setNewTask({ ...newTask, code: e.target.value })} />
+                </FormField>
+                <FormField label={t('atwi.ti.name')} required>
+                  <Input type="text" value={newTask.name} onChange={e => setNewTask({ ...newTask, name: e.target.value })} />
+                </FormField>
+                <FormField label={t('atwi.ti.category')}>
+                  <Select value={newTask.category} onChange={e => setNewTask({ ...newTask, category: e.target.value as any })}>
+                    {renderCategoryOptions()}
+                  </Select>
+                </FormField>
+                <FormField label={t('atwi.ti.baseEffort')}>
+                  <Input type="number" min="0" value={newTask.baseEffortSec} onChange={e => setNewTask({ ...newTask, baseEffortSec: parseInt(e.target.value) || 0 })} />
+                </FormField>
+                <FormField label={t('atwi.ti.evidence')}>
+                  <Select value={newTask.evidenceLevel} onChange={e => setNewTask({ ...newTask, evidenceLevel: e.target.value as any })}>
+                    {renderEvidenceOptions()}
+                  </Select>
+                </FormField>
+                <FormField label={t('atwi.ti.source')}>
+                  <Input type="text" placeholder="system_seed" value={newTask.source} onChange={e => setNewTask({ ...newTask, source: e.target.value })} />
+                </FormField>
+                <FormField label={t('common.description')}>
+                  <Textarea rows={3} value={newTask.description} onChange={e => setNewTask({ ...newTask, description: e.target.value })} />
+                </FormField>
+                <FormActions>
+                  <Button variant="primary" icon="fa-plus" onClick={handleAddTask}>{t('atwi.ti.addToList')}</Button>
+                </FormActions>
+              </div>
+            </Panel>
+
+            <Panel
+              title={`${t('atwi.ti.listTitle')} (${editingTasks.length})`}
+              flush
+              actions={(
+                <>
+                  <Button size="sm" onClick={handleResetTaskIndex}>{t('atwi.ti.resetList')}</Button>
+                  <Button size="sm" variant="primary" icon="fa-floppy-disk" onClick={handleSaveTaskIndex}>{t('atwi.ti.save')}</Button>
+                </>
+              )}
+            >
+              <DataTable
+                compact
+                maxHeight={560}
+                rows={editingTasks}
+                rowKey={task => task.id}
+                emptyText={t('atwi.ti.empty')}
+                columns={[
+                  { key: 'code', header: t('atwi.ti.code'), render: task => <span className="u-mono u-semibold">{task.code}</span> },
+                  {
+                    key: 'name', header: t('atwi.ti.nameAndDescription'), wrap: true,
+                    render: (task, idx) => (
+                      <div className="u-flex-col u-gap-1">
+                        <Input size="sm" type="text" value={task.name} onChange={e => handleUpdateTaskField(idx, 'name', e.target.value)} />
+                        <Input size="sm" type="text" value={task.description} placeholder={t('common.description')} onChange={e => handleUpdateTaskField(idx, 'description', e.target.value)} />
+                      </div>
+                    ),
+                  },
+                  {
+                    key: 'category', header: t('atwi.ti.category'),
+                    render: (task, idx) => (
+                      <Select size="sm" value={task.category} onChange={e => handleUpdateTaskField(idx, 'category', e.target.value)}>
+                        {renderCategoryOptions()}
+                      </Select>
+                    ),
+                  },
+                  {
+                    key: 'base', header: t('atwi.ti.baseShort'),
+                    render: (task, idx) => (
+                      <Input size="sm" type="number" min="0" className="atwi-cell-input" value={task.baseEffortSec} onChange={e => handleUpdateTaskField(idx, 'baseEffortSec', e.target.value)} />
+                    ),
+                  },
+                  {
+                    key: 'evidence', header: t('atwi.ti.evidence'),
+                    render: (task, idx) => (
+                      <Select size="sm" value={task.evidenceLevel} onChange={e => handleUpdateTaskField(idx, 'evidenceLevel', e.target.value)}>
+                        {renderEvidenceOptions()}
+                      </Select>
+                    ),
+                  },
+                  {
+                    key: 'delete', header: '', align: 'right',
+                    render: (_task, idx) => (
+                      <Button size="sm" variant="ghost" icon="fa-trash" iconOnly title={t('common.delete')} aria-label={t('common.delete')} onClick={() => handleDeleteTask(idx)} />
+                    ),
+                  },
+                ]}
+              />
+            </Panel>
           </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2.5fr', gap: '24px', flexWrap: 'wrap' }}>
-            
-            {/* Add Task Form */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <h4 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '15px' }}>➕ Add New Task Definition</h4>
-              
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
-                <div>
-                  <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Task Code (Uppercase, No Spaces):</label>
-                  <input 
-                    type="text" 
-                    placeholder="e.g. EMER_DESCENT"
-                    value={newTask.code}
-                    onChange={e => setNewTask({ ...newTask, code: e.target.value })}
-                    style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                  />
-                </div>
-                <div>
-                  <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Name / Short Title:</label>
-                  <input 
-                    type="text" 
-                    placeholder="e.g. Emergency Descent procedure"
-                    value={newTask.name}
-                    onChange={e => setNewTask({ ...newTask, name: e.target.value })}
-                    style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                  />
-                </div>
-                <div>
-                  <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Category:</label>
-                  <select 
-                    value={newTask.category}
-                    onChange={e => setNewTask({ ...newTask, category: e.target.value as any })}
-                    style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px' }}
-                  >
-                    <option value="surveillance">surveillance</option>
-                    <option value="conflict_monitoring">conflict_monitoring</option>
-                    <option value="communication">communication</option>
-                    <option value="coordination">coordination</option>
-                    <option value="planning">planning</option>
-                    <option value="procedure">procedure</option>
-                    <option value="system">system</option>
-                    <option value="airport_surface">airport_surface</option>
-                    <option value="weather">weather</option>
-                    <option value="military_sua">military_sua</option>
-                    <option value="other">other</option>
-                  </select>
-                </div>
-                <div>
-                  <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Base Effort Seconds:</label>
-                  <input 
-                    type="number" 
-                    value={newTask.baseEffortSec}
-                    onChange={e => setNewTask({ ...newTask, baseEffortSec: parseInt(e.target.value) || 0 })}
-                    style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                    min="0"
-                  />
-                </div>
-                <div>
-                  <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Evidence Validation Level:</label>
-                  <select 
-                    value={newTask.evidenceLevel}
-                    onChange={e => setNewTask({ ...newTask, evidenceLevel: e.target.value as any })}
-                    style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px' }}
-                  >
-                    <option value="assumed">assumed</option>
-                    <option value="local_expert">local_expert</option>
-                    <option value="measured">measured</option>
-                    <option value="validated">validated</option>
-                  </select>
-                </div>
-                <div>
-                  <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Source:</label>
-                  <input 
-                    type="text" 
-                    placeholder="e.g. system_seed or AI generated"
-                    value={newTask.source}
-                    onChange={e => setNewTask({ ...newTask, source: e.target.value })}
-                    style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                  />
-                </div>
-                <div>
-                  <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Description:</label>
-                  <textarea 
-                    placeholder="Provide details..."
-                    value={newTask.description}
-                    onChange={e => setNewTask({ ...newTask, description: e.target.value })}
-                    style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box', height: '60px' }}
-                  />
-                </div>
-                <button 
-                  onClick={handleAddTask}
-                  style={{ backgroundColor: '#1976d2', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginTop: '5px' }}
-                >
-                  ➕ Add to Temporary List
-                </button>
-              </div>
-            </div>
-
-            {/* Editing list */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                <h4 style={{ margin: 0, color: '#fff', fontSize: '15px' }}>📋 Current Task List ({editingTasks.length} tasks)</h4>
-                <div style={{ display: 'flex', gap: '10px' }}>
-                  <button 
-                    onClick={handleResetTaskIndex}
-                    style={{ backgroundColor: '#444', color: 'white', border: 'none', padding: '6px 12px', borderRadius: '4px', fontSize: '12px', cursor: 'pointer' }}
-                  >
-                    Reset List
-                  </button>
-                  <button 
-                    onClick={handleSaveTaskIndex}
-                    style={{ backgroundColor: '#2e7d32', color: 'white', border: 'none', padding: '6px 16px', borderRadius: '4px', fontSize: '12px', fontWeight: 'bold', cursor: 'pointer' }}
-                  >
-                    💾 Save Task Index to Server
-                  </button>
-                </div>
-              </div>
-
-              <div style={{ overflowX: 'auto', maxHeight: '550px' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
-                  <thead>
-                    <tr style={{ backgroundColor: '#2a2a2a', color: '#aaa', textAlign: 'left' }}>
-                      <th style={{ padding: '8px' }}>Code</th>
-                      <th style={{ padding: '8px' }}>Name & Description</th>
-                      <th style={{ padding: '8px', width: '120px' }}>Category</th>
-                      <th style={{ padding: '8px', width: '70px' }}>Base (s)</th>
-                      <th style={{ padding: '8px', width: '100px' }}>Evidence</th>
-                      <th style={{ padding: '8px', width: '50px' }}>Delete</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {editingTasks.map((task, idx) => (
-                      <tr key={task.id} style={{ borderBottom: '1px solid #333' }}>
-                        <td style={{ padding: '6px' }}>
-                          <span style={{ fontFamily: 'monospace', fontWeight: 'bold', color: '#ff9800' }}>{task.code}</span>
-                        </td>
-                        <td style={{ padding: '6px' }}>
-                          <input 
-                            type="text" 
-                            value={task.name} 
-                            onChange={e => handleUpdateTaskField(idx, 'name', e.target.value)}
-                            style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 6px', boxSizing: 'border-box', marginBottom: '3px' }}
-                          />
-                          <input 
-                            type="text" 
-                            value={task.description} 
-                            placeholder="Description"
-                            onChange={e => handleUpdateTaskField(idx, 'description', e.target.value)}
-                            style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#888', border: '1px dashed #444', borderRadius: '4px', padding: '2px 4px', fontSize: '11px', boxSizing: 'border-box' }}
-                          />
-                        </td>
-                        <td style={{ padding: '6px' }}>
-                          <select 
-                            value={task.category} 
-                            onChange={e => handleUpdateTaskField(idx, 'category', e.target.value)}
-                            style={{ backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px', fontSize: '11px' }}
-                          >
-                            <option value="surveillance">surveillance</option>
-                            <option value="conflict_monitoring">conflict_monitoring</option>
-                            <option value="communication">communication</option>
-                            <option value="coordination">coordination</option>
-                            <option value="planning">planning</option>
-                            <option value="procedure">procedure</option>
-                            <option value="system">system</option>
-                            <option value="airport_surface">airport_surface</option>
-                            <option value="weather">weather</option>
-                            <option value="military_sua">military_sua</option>
-                            <option value="other">other</option>
-                          </select>
-                        </td>
-                        <td style={{ padding: '6px' }}>
-                          <input 
-                            type="number" 
-                            value={task.baseEffortSec} 
-                            onChange={e => handleUpdateTaskField(idx, 'baseEffortSec', e.target.value)}
-                            style={{ width: '50px', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px 6px' }}
-                            min="0"
-                          />
-                        </td>
-                        <td style={{ padding: '6px' }}>
-                          <select 
-                            value={task.evidenceLevel} 
-                            onChange={e => handleUpdateTaskField(idx, 'evidenceLevel', e.target.value)}
-                            style={{ backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '4px', fontSize: '11px' }}
-                          >
-                            <option value="assumed">assumed</option>
-                            <option value="local_expert">local_expert</option>
-                            <option value="measured">measured</option>
-                            <option value="validated">validated</option>
-                          </select>
-                        </td>
-                        <td style={{ padding: '6px', textAlign: 'center' }}>
-                          <button 
-                            onClick={() => handleDeleteTask(idx)}
-                            style={{ backgroundColor: '#c62828', color: 'white', border: 'none', borderRadius: '4px', padding: '4px 8px', cursor: 'pointer' }}
-                          >
-                            🗑️
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
+        </>
       )}
 
-      {/* TAB 4: MODEL PARAMETERS */}
+      {/* TAB: THAM SỐ MÔ HÌNH */}
       {!loading && activeTab === 'parameters' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          {!currentModel ? (
-            <div style={{ backgroundColor: '#222', border: '1px dashed #444', borderRadius: '8px', padding: '40px', textAlign: 'center', color: '#aaa' }}>
-              Please select a Workload Model in the top-right header selector to edit or review parameters.
+        !currentModel ? (
+          <Panel><EmptyState title={t('atwi.par.noModel')} /></Panel>
+        ) : (
+          <>
+            {isApproved && (
+              <Alert tone="danger" title={t('atwi.par.lockedTitle')}>
+                <div className="u-flex-between u-wrap">
+                  <span>{t('atwi.par.lockedBody')}</span>
+                  <Button size="sm" icon="fa-clone" onClick={handleCloneModelParams}>{t('atwi.par.cloneAsDraft')}</Button>
+                </div>
+              </Alert>
+            )}
+
+            <div className="u-grid-3">
+              <Panel title={t('atwi.par.metaTitle')}>
+                <div className="u-flex-col u-gap-3">
+                  <FormField label={t('atwi.rev.modelName')}>
+                    <Input type="text" value={editModelName} onChange={e => setEditModelName(e.target.value)} disabled={isApproved} />
+                  </FormField>
+                  <FormField label={t('common.description')}>
+                    <Textarea rows={3} value={editModelDesc} onChange={e => setEditModelDesc(e.target.value)} disabled={isApproved} />
+                  </FormField>
+                  <FormGrid>
+                    <FormField label={t('atwi.par.atcoCount')}>
+                      <Input type="number" min="1" value={editAtcoCount} onChange={e => setEditAtcoCount(parseInt(e.target.value) || 1)} disabled={isApproved} />
+                    </FormField>
+                    <FormField label={t('atwi.par.capacityPerHour')}>
+                      <Input type="number" min="1" value={editAvailableSec} onChange={e => setEditAvailableSec(parseInt(e.target.value) || 3600)} disabled={isApproved} />
+                    </FormField>
+                    <FormField label={t('atwi.rev.version')}>
+                      <Input type="text" mono value={editVersion} onChange={e => setEditVersion(e.target.value)} disabled={isApproved} />
+                    </FormField>
+                    <FormField label={t('atwi.par.notes')}>
+                      <Input type="text" value={editNotes} onChange={e => setEditNotes(e.target.value)} disabled={isApproved} />
+                    </FormField>
+                  </FormGrid>
+                </div>
+              </Panel>
+
+              <Panel title={t('atwi.par.coeffTitle')} subtitle={t('atwi.par.coeffSubtitle')}>
+                <div className="u-flex-col u-gap-3">
+                  {Object.keys(editCoeffs).map(coeffName => (
+                    <div key={coeffName} className="atwi-param-row">
+                      <label className="u-mono u-sm u-muted" htmlFor={`coeff-${coeffName}`}>{coeffName}</label>
+                      <Input
+                        id={`coeff-${coeffName}`}
+                        size="sm"
+                        type="number"
+                        value={editCoeffs[coeffName]}
+                        onChange={e => setEditCoeffs({
+                          ...editCoeffs,
+                          [coeffName]: parseFloat(e.target.value) || 0
+                        })}
+                        disabled={isApproved}
+                        min="0" step="0.01"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </Panel>
+
+              <Panel title={t('atwi.par.thresholdTitle')}>
+                <div className="u-flex-col u-gap-3">
+                  {([
+                    { key: 'normalMax', band: 'normal' as AtwiBand },
+                    { key: 'watchMax', band: 'watch' as AtwiBand },
+                    { key: 'highMax', band: 'high' as AtwiBand },
+                  ]).map(th => (
+                    <div key={th.key} className="atwi-param-row">
+                      <label className={`u-semibold atwi-level--${bandLevel(th.band)}`} htmlFor={`th-${th.key}`}>
+                        {tf('atwi.par.thresholdLabel', { band: bandLabel(th.band) })}
+                      </label>
+                      <Input
+                        id={`th-${th.key}`}
+                        size="sm"
+                        type="number"
+                        value={editThresholds[th.key]}
+                        onChange={e => setEditThresholds({
+                          ...editThresholds,
+                          [th.key]: parseFloat(e.target.value) || 0
+                        })}
+                        disabled={isApproved}
+                        min="0" max="200"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </Panel>
             </div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              
-              {/* Lock Alert for approved */}
-              {currentModel.metadata.status === 'approved' && (
-                <div style={{ backgroundColor: 'rgba(211, 47, 47, 0.1)', border: '1px solid #d32f2f', color: '#ff8a80', padding: '16px', borderRadius: '8px', fontSize: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span>🔒 <strong>Approved Model Locked:</strong> Approved parameters are historically preserved for KPI integrity. To change weightings, please clone this model as a draft copy first.</span>
-                  <button 
-                    onClick={handleCloneModelParams}
-                    style={{ backgroundColor: '#1976d2', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                  >
-                    Clone as Draft
-                  </button>
-                </div>
-              )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
-                
-                {/* Core Parameters info */}
-                <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-                  <h4 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '15px' }}>ℹ️ Base Metadata & Sizing</h4>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
-                    <div>
-                      <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Model Name:</label>
-                      <input 
-                        type="text" 
-                        value={editModelName}
-                        onChange={e => setEditModelName(e.target.value)}
-                        disabled={currentModel.metadata.status === 'approved'}
-                        style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                      />
-                    </div>
-                    <div>
-                      <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Description:</label>
-                      <textarea 
-                        value={editModelDesc}
-                        onChange={e => setEditModelDesc(e.target.value)}
-                        disabled={currentModel.metadata.status === 'approved'}
-                        style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box', height: '60px' }}
-                      />
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                      <div>
-                        <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>ATCO count (on position):</label>
-                        <input 
-                          type="number" 
-                          value={editAtcoCount}
-                          onChange={e => setEditAtcoCount(parseInt(e.target.value) || 1)}
-                          disabled={currentModel.metadata.status === 'approved'}
-                          style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                          min="1"
-                        />
-                      </div>
-                      <div>
-                        <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Capacity per hour (s):</label>
-                        <input 
-                          type="number" 
-                          value={editAvailableSec}
-                          onChange={e => setEditAvailableSec(parseInt(e.target.value) || 3600)}
-                          disabled={currentModel.metadata.status === 'approved'}
-                          style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                          min="1"
-                        />
-                      </div>
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                      <div>
-                        <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Model Version:</label>
-                        <input 
-                          type="text" 
-                          value={editVersion}
-                          onChange={e => setEditVersion(e.target.value)}
-                          disabled={currentModel.metadata.status === 'approved'}
-                          style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                        />
-                      </div>
-                      <div>
-                        <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Notes / Version Log:</label>
-                        <input 
-                          type="text" 
-                          value={editNotes}
-                          onChange={e => setEditNotes(e.target.value)}
-                          disabled={currentModel.metadata.status === 'approved'}
-                          style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Coefficients coefficients */}
-                <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-                  <h4 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '15px' }}>📈 Context Multiplier Weightings (Coefficients)</h4>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
-                    {Object.keys(editCoeffs).map(coeffName => (
-                      <div key={coeffName} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <label style={{ color: '#aaa' }}><code>{coeffName}</code>:</label>
-                        <input 
-                          type="number" 
-                          value={editCoeffs[coeffName]}
-                          onChange={e => setEditCoeffs({
-                            ...editCoeffs,
-                            [coeffName]: parseFloat(e.target.value) || 0
-                          })}
-                          disabled={currentModel.metadata.status === 'approved'}
-                          style={{ width: '90px', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '6px 8px', textAlign: 'right' }}
-                          min="0" step="0.01"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Thresholds thresholds */}
-                <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-                  <h4 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '15px' }}>🚦 Classification Limit Thresholds (%)</h4>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <label style={{ color: '#81c784' }}>Normal Max Limit (%):</label>
-                      <input 
-                        type="number" 
-                        value={editThresholds.normalMax}
-                        onChange={e => setEditThresholds({
-                          ...editThresholds,
-                          normalMax: parseFloat(e.target.value) || 0
-                        })}
-                        disabled={currentModel.metadata.status === 'approved'}
-                        style={{ width: '90px', backgroundColor: '#2a2a2a', color: '#81c784', border: '1px solid #444', borderRadius: '4px', padding: '6px 8px', textAlign: 'right', fontWeight: 'bold' }}
-                        min="0" max="200"
-                      />
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <label style={{ color: '#ffb74d' }}>Watch Max Limit (%):</label>
-                      <input 
-                        type="number" 
-                        value={editThresholds.watchMax}
-                        onChange={e => setEditThresholds({
-                          ...editThresholds,
-                          watchMax: parseFloat(e.target.value) || 0
-                        })}
-                        disabled={currentModel.metadata.status === 'approved'}
-                        style={{ width: '90px', backgroundColor: '#2a2a2a', color: '#ffb74d', border: '1px solid #444', borderRadius: '4px', padding: '6px 8px', textAlign: 'right', fontWeight: 'bold' }}
-                        min="0" max="200"
-                      />
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <label style={{ color: '#e57373' }}>High Max Limit (%):</label>
-                      <input 
-                        type="number" 
-                        value={editThresholds.highMax}
-                        onChange={e => setEditThresholds({
-                          ...editThresholds,
-                          highMax: parseFloat(e.target.value) || 0
-                        })}
-                        disabled={currentModel.metadata.status === 'approved'}
-                        style={{ width: '90px', backgroundColor: '#2a2a2a', color: '#e57373', border: '1px solid #444', borderRadius: '4px', padding: '6px 8px', textAlign: 'right', fontWeight: 'bold' }}
-                        min="0" max="200"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              {currentModel.metadata.status !== 'approved' && (
-                <div style={{ display: 'flex', gap: '15px', justifyContent: 'flex-end', borderTop: '1px solid #333', paddingTop: '15px', marginTop: '10px' }}>
-                  <button 
-                    onClick={async () => {
-                      await loadModelDetails(currentModel.id);
-                      triggerSuccess('Discarded changes back to saved parameters.');
-                    }}
-                    style={{ backgroundColor: '#444', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                  >
-                    Reset Changes
-                  </button>
-                  <button 
-                    onClick={handleSaveModelParams}
-                    style={{ backgroundColor: '#2e7d32', color: 'white', border: 'none', padding: '10px 24px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                  >
-                    💾 Save Model Parameters
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+            {!isApproved && (
+              <Toolbar>
+                <Toolbar.Spacer />
+                <Button
+                  onClick={async () => {
+                    await loadModelDetails(currentModel.id);
+                    triggerSuccess(t('atwi.msg.paramsDiscarded'));
+                  }}
+                >
+                  {t('atwi.par.resetChanges')}
+                </Button>
+                <Button variant="primary" icon="fa-floppy-disk" onClick={handleSaveModelParams}>{t('atwi.par.save')}</Button>
+              </Toolbar>
+            )}
+          </>
+        )
       )}
 
-      {/* TAB 5: IMPORT / EXPORT */}
+      {/* TAB: NHẬP / XUẤT JSON */}
       {!loading && activeTab === 'import_export' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
-            
-            {/* Export Panel */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <h3 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '16px' }}>📤 Export Current Model</h3>
-              {!currentModel ? (
-                <p style={{ color: '#888', fontSize: '13px' }}>Select an active model from the top selector to export.</p>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                  <p style={{ margin: 0, color: '#aaa', fontSize: '13px', lineHeight: '1.5' }}>
-                    Download the model file as a JSON block. You can import this file into another WebFTS environment or back it up offline.
-                  </p>
-                  
-                  <div style={{ backgroundColor: '#121212', border: '1px solid #333', borderRadius: '4px', padding: '10px', maxHeight: '180px', overflowY: 'auto', fontSize: '11px', fontFamily: 'monospace', color: '#aaa' }}>
-                    <pre style={{ margin: 0 }}>{JSON.stringify(currentModel, null, 2)}</pre>
-                  </div>
-
-                  <a 
+        <div className="u-grid-2">
+          <Panel title={t('atwi.ie.exportTitle')}>
+            {!currentModel ? (
+              <EmptyState compact title={t('atwi.ie.exportNoModel')} />
+            ) : (
+              <div className="u-flex-col u-gap-3">
+                <p className="u-muted">{t('atwi.ie.exportBody')}</p>
+                <pre className="ui-code atwi-json">{JSON.stringify(currentModel, null, 2)}</pre>
+                <div>
+                  <a
+                    className="ui-btn ui-btn--primary"
                     href={atwiApi.exportAtwiModelJsonUrl(currentModel.id)}
                     download={`${currentModel.id}_export.json`}
-                    style={{ 
-                      backgroundColor: '#1976d2', 
-                      color: 'white', 
-                      textDecoration: 'none', 
-                      padding: '10px 20px', 
-                      borderRadius: '4px', 
-                      fontWeight: 'bold', 
-                      cursor: 'pointer',
-                      textAlign: 'center',
-                      display: 'block'
-                    }}
                   >
-                    💾 Export & Download JSON
+                    <i className="fa-solid fa-download" aria-hidden="true" />
+                    {t('atwi.ie.exportDownload')}
                   </a>
                 </div>
+              </div>
+            )}
+          </Panel>
+
+          <Panel title={t('atwi.ie.importTitle')}>
+            <div className="u-flex-col u-gap-3">
+              <p className="u-muted">{t('atwi.ie.importBody')}</p>
+              <Textarea
+                className="atwi-json-input"
+                value={importJsonText}
+                onChange={e => setImportJsonText(e.target.value)}
+                placeholder={t('atwi.ie.pastePlaceholder')}
+              />
+              <FormGrid>
+                <FormField label={t('atwi.ie.sourceFile')}>
+                  <Input type="text" mono value={importFileName} onChange={e => setImportFileName(e.target.value)} />
+                </FormField>
+                <FormField label={t('atwi.ie.creator')}>
+                  <Input type="text" value={importCreator} onChange={e => setImportCreator(e.target.value)} />
+                </FormField>
+              </FormGrid>
+              <Toolbar>
+                <Button icon="fa-check" onClick={handleValidateImport}>{t('atwi.ie.validate')}</Button>
+                <Toolbar.Spacer />
+                {importPreview && (
+                  <Button variant="primary" icon="fa-file-import" onClick={handleImportJsonModel}>{t('atwi.ie.importDraft')}</Button>
+                )}
+              </Toolbar>
+              {importError && <Alert tone="danger">{importError}</Alert>}
+              {importPreview && (
+                <Alert tone="success" title={t('atwi.ie.previewValid')}>
+                  <DefinitionList
+                    columns={3}
+                    items={[
+                      { label: t('common.name'), value: importPreview.name },
+                      { label: t('atwi.rev.version'), value: importPreview.metadata?.version || '1.0', mono: true },
+                      { label: t('atwi.ie.taskCount'), value: importPreview.taskDefinitions?.length || 0 },
+                    ]}
+                  />
+                </Alert>
               )}
             </div>
-
-            {/* Import Panel */}
-            <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-              <h3 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '16px' }}>📥 Import Model JSON</h3>
-              
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13px' }}>
-                <p style={{ margin: 0, color: '#aaa', fontSize: '13px', lineHeight: '1.5' }}>
-                  Paste a raw ATWI workload model JSON object below to initialize a draft model.
-                </p>
-
-                <textarea 
-                  value={importJsonText}
-                  onChange={e => setImportJsonText(e.target.value)}
-                  placeholder='Paste model JSON string here... e.g. {"name": "Test Model", ...}'
-                  style={{ width: '100%', backgroundColor: '#2a2a2a', color: '#fff', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box', height: '140px', fontFamily: 'monospace', fontSize: '11px' }}
-                />
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                  <div>
-                    <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Original Source Filename:</label>
-                    <input 
-                      type="text" 
-                      value={importFileName}
-                      onChange={e => setImportFileName(e.target.value)}
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '6px 8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-                  <div>
-                    <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Creator / User:</label>
-                    <input 
-                      type="text" 
-                      value={importCreator}
-                      onChange={e => setImportCreator(e.target.value)}
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '6px 8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', gap: '10px', marginTop: '5px' }}>
-                  <button 
-                    onClick={handleValidateImport}
-                    style={{ backgroundColor: '#444', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                  >
-                    🔍 Validate JSON
-                  </button>
-                  {importPreview && (
-                    <button 
-                      onClick={handleImportJsonModel}
-                      style={{ backgroundColor: '#2e7d32', color: 'white', border: 'none', padding: '8px 20px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginLeft: 'auto' }}
-                    >
-                      📥 Import as Draft Model
-                    </button>
-                  )}
-                </div>
-
-                {importError && (
-                  <div style={{ backgroundColor: 'rgba(211, 47, 47, 0.1)', border: '1px solid #d32f2f', color: '#ff8a80', padding: '10px', borderRadius: '4px', fontSize: '11px', marginTop: '10px' }}>
-                    ⚠️ {importError}
-                  </div>
-                )}
-
-                {importPreview && (
-                  <div style={{ backgroundColor: 'rgba(76, 175, 80, 0.1)', border: '1px solid #4caf50', color: '#81c784', padding: '10px', borderRadius: '4px', fontSize: '12px', marginTop: '10px' }}>
-                    <strong>✅ Preview validated:</strong>
-                    <ul style={{ margin: '4px 0 0 0', paddingLeft: '15px' }}>
-                      <li>Name: {importPreview.name}</li>
-                      <li>Version: {importPreview.metadata?.version || '1.0'}</li>
-                      <li>Tasks Count: {importPreview.taskDefinitions?.length || 0} tasks</li>
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Excel Import Placeholder */}
-          <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '24px', textAlign: 'center' }}>
-            <h4 style={{ margin: '0 0 8px 0', color: '#aaa', fontSize: '16px' }}>📊 Spreadsheet / Excel Import Pipeline</h4>
-            <p style={{ margin: '0 auto 15px auto', color: '#888', fontSize: '13px', maxWidth: '600px', lineHeight: '1.6' }}>
-              Excel import will be enabled in future releases after regional ATC sheet columns mapping and specific ATWI weightings are officially standardized.
-              For now, extract excel derived weightings into a JSON file format and use the JSON paste importer above.
-            </p>
-            <span style={{ backgroundColor: '#333', color: '#aaa', padding: '4px 12px', borderRadius: '4px', fontSize: '11px', fontWeight: 'bold', textTransform: 'uppercase' }}>
-              Pipeline Locked (Pending Columns Standardisation)
-            </span>
-          </div>
+          </Panel>
         </div>
       )}
 
-      {/* TAB 6: REVIEW & APPROVAL */}
+      {/* TAB: THẨM ĐỊNH & PHÊ DUYỆT */}
       {!loading && activeTab === 'review_approval' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          {!currentModel ? (
-            <div style={{ backgroundColor: '#222', border: '1px dashed #444', borderRadius: '8px', padding: '40px', textAlign: 'center', color: '#aaa' }}>
-              Please select a Workload Model in the top-right header selector to review governance workflow.
-            </div>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '24px', flexWrap: 'wrap' }}>
-              
-              {/* Metadata display */}
-              <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-                <h3 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '16px' }}>📋 Model Identity & Governance Log</h3>
-                
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', lineHeight: '2.0' }}>
-                  <tbody>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888', width: '150px' }}>Model ID:</td>
-                      <td style={{ color: '#fff', fontFamily: 'monospace' }}>{currentModel.id}</td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Model Name:</td>
-                      <td style={{ color: '#fff', fontWeight: 'bold' }}>{currentModel.name}</td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Version:</td>
-                      <td style={{ color: '#ff9800', fontWeight: 'bold' }}>{currentModel.metadata.version}</td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Status / Phase:</td>
-                      <td>
-                        <span style={{ 
-                          backgroundColor: getStatusBadge(currentModel.metadata.status).color + '22', 
-                          color: getStatusBadge(currentModel.metadata.status).color, 
-                          border: `1px solid ${getStatusBadge(currentModel.metadata.status).color}`,
-                          padding: '2px 8px', 
-                          borderRadius: '4px',
-                          fontSize: '11px',
-                          fontWeight: 'bold',
-                          textTransform: 'uppercase'
-                        }}>
-                          {getStatusBadge(currentModel.metadata.status).label}
-                        </span>
-                      </td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Approved for Official KPI:</td>
-                      <td>
-                        {currentModel.metadata.approvedForKpi ? (
-                          <span style={{ color: '#4caf50', fontWeight: 'bold' }}>✅ Approved (Yes)</span>
-                        ) : (
-                          <span style={{ color: '#f44336', fontWeight: 'bold' }}>❌ Excluded (No / Draft Only)</span>
-                        )}
-                      </td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Import Source:</td>
-                      <td style={{ color: '#aaa', textTransform: 'capitalize' }}>
-                        {currentModel.metadata.source.replace('_', ' ')} 
-                        {currentModel.metadata.sourceFileName && ` (${currentModel.metadata.sourceFileName})`}
-                      </td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Created By:</td>
-                      <td style={{ color: '#aaa' }}>{currentModel.metadata.createdBy || 'Unknown'} <span style={{ fontSize: '11px', color: '#666' }}>({currentModel.metadata.createdAt})</span></td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Reviewed By:</td>
-                      <td style={{ color: '#aaa' }}>
-                        {currentModel.metadata.reviewedBy || 'Not Reviewed Yet'} 
-                        {currentModel.metadata.reviewedAt && ` (${currentModel.metadata.reviewedAt})`}
-                      </td>
-                    </tr>
-                    <tr style={{ borderBottom: '1px solid #222' }}>
-                      <td style={{ color: '#888' }}>Approved By:</td>
-                      <td style={{ color: '#aaa' }}>
-                        {currentModel.metadata.approvedBy || 'Not Approved Yet'} 
-                        {currentModel.metadata.approvedAt && ` (${currentModel.metadata.approvedAt})`}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style={{ color: '#888', verticalAlign: 'top', paddingTop: '5px' }}>Change Notes:</td>
-                      <td style={{ color: '#888', fontSize: '12px', whiteSpace: 'pre-wrap', fontFamily: 'monospace', lineHeight: '1.4', paddingTop: '5px' }}>
-                        {currentModel.metadata.notes || 'No change logs.'}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+        !currentModel ? (
+          <Panel><EmptyState title={t('atwi.rev.noModel')} /></Panel>
+        ) : (
+          <div className="u-grid-2-1">
+            <Panel title={t('atwi.rev.identityTitle')}>
+              <DefinitionList
+                items={[
+                  { label: t('atwi.rev.modelId'), value: currentModel.id, mono: true },
+                  { label: t('atwi.rev.modelName'), value: <span className="u-semibold">{currentModel.name}</span> },
+                  { label: t('atwi.rev.version'), value: currentModel.metadata.version, mono: true },
+                  { label: t('atwi.rev.status'), value: renderModelStatus(currentModel.metadata.status) },
+                  { label: t('atwi.rev.approvedForKpi'), value: renderKpiApproved(!!currentModel.metadata.approvedForKpi) },
+                  {
+                    label: t('atwi.rev.importSource'),
+                    value: `${t(`atwi.source.${currentModel.metadata.source}`)}${currentModel.metadata.sourceFileName ? ` (${currentModel.metadata.sourceFileName})` : ''}`,
+                  },
+                  {
+                    label: t('atwi.rev.createdBy'),
+                    value: currentModel.metadata.createdBy
+                      ? <>{currentModel.metadata.createdBy} <span className="u-sm u-muted">({fmt(currentModel.metadata.createdAt)})</span></>
+                      : null,
+                  },
+                  {
+                    label: t('atwi.rev.reviewedBy'),
+                    value: currentModel.metadata.reviewedBy
+                      ? <>{currentModel.metadata.reviewedBy}{currentModel.metadata.reviewedAt && <span className="u-sm u-muted"> ({fmt(currentModel.metadata.reviewedAt)})</span>}</>
+                      : <span className="u-faint">{t('atwi.rev.notReviewed')}</span>,
+                  },
+                  {
+                    label: t('atwi.rev.approvedBy'),
+                    value: currentModel.metadata.approvedBy
+                      ? <>{currentModel.metadata.approvedBy}{currentModel.metadata.approvedAt && <span className="u-sm u-muted"> ({fmt(currentModel.metadata.approvedAt)})</span>}</>
+                      : <span className="u-faint">{t('atwi.rev.notApproved')}</span>,
+                  },
+                  {
+                    label: t('atwi.rev.changeNotes'), span2: true,
+                    value: currentModel.metadata.notes
+                      ? <pre className="ui-code atwi-notes">{currentModel.metadata.notes}</pre>
+                      : <span className="u-faint">{t('atwi.rev.noNotes')}</span>,
+                  },
+                ]}
+              />
+            </Panel>
+
+            <Panel title={t('atwi.rev.opsTitle')}>
+              <div className="u-flex-col u-gap-3">
+                <FormField label={t('atwi.rev.reviewer')}>
+                  <Input type="text" value={reviewUser} onChange={e => setReviewUser(e.target.value)} />
+                </FormField>
+                <FormField label={t('atwi.rev.notes')}>
+                  <Textarea rows={3} placeholder={t('atwi.rev.notesPlaceholder')} value={reviewNotes} onChange={e => setReviewNotes(e.target.value)} />
+                </FormField>
+
+                <FormActions className="u-wrap">
+                  {(currentModel.metadata.status === 'draft' || currentModel.metadata.status === 'imported') && (
+                    <Button variant="primary" icon="fa-magnifying-glass" onClick={() => handleUpdateStatus('under_review')}>
+                      {t('atwi.rev.submitForReview')}
+                    </Button>
+                  )}
+
+                  {currentModel.metadata.status === 'under_review' && (
+                    <>
+                      <Button variant="primary" icon="fa-check" onClick={() => handleUpdateStatus('reviewed')}>{t('atwi.rev.markReviewed')}</Button>
+                      <Button onClick={() => handleUpdateStatus('draft')}>{t('atwi.rev.rejectToDraft')}</Button>
+                    </>
+                  )}
+
+                  {currentModel.metadata.status === 'reviewed' && (
+                    <>
+                      <Button variant="primary" icon="fa-circle-check" onClick={handleApproveModel}>{t('atwi.rev.approve')}</Button>
+                      <Button onClick={() => handleUpdateStatus('draft')}>{t('atwi.rev.rejectToDraft')}</Button>
+                    </>
+                  )}
+
+                  {currentModel.metadata.status === 'approved' && (
+                    <Button variant="danger" icon="fa-power-off" onClick={handleRetireModel}>{t('atwi.rev.retire')}</Button>
+                  )}
+
+                  {currentModel.metadata.status === 'retired' && (
+                    <Button icon="fa-clone" onClick={handleCloneModelParams}>{t('atwi.rev.cloneRetired')}</Button>
+                  )}
+                </FormActions>
               </div>
-
-              {/* Actions panel */}
-              <div style={{ backgroundColor: '#1e1e1e', border: '1px solid #333', borderRadius: '8px', padding: '20px' }}>
-                <h3 style={{ margin: '0 0 15px 0', color: '#fff', fontSize: '16px' }}>⚙️ Governance Operations</h3>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', fontSize: '13px' }}>
-                  <div>
-                    <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Auditor / Reviewer User:</label>
-                    <input 
-                      type="text" 
-                      value={reviewUser}
-                      onChange={e => setReviewUser(e.target.value)}
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box' }}
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: 'block', color: '#aaa', marginBottom: '4px' }}>Review Audit Notes:</label>
-                    <textarea 
-                      placeholder="Add review log comments..."
-                      value={reviewNotes}
-                      onChange={e => setReviewNotes(e.target.value)}
-                      style={{ width: '100%', backgroundColor: '#2a2a2a', color: 'white', border: '1px solid #444', borderRadius: '4px', padding: '8px', boxSizing: 'border-box', height: '60px' }}
-                    />
-                  </div>
-
-                  {/* Transition actions */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', borderTop: '1px solid #333', paddingTop: '15px', marginTop: '5px' }}>
-                    
-                    {/* Draft/Imported -> Under Review */}
-                    {(currentModel.metadata.status === 'draft' || currentModel.metadata.status === 'imported') && (
-                      <button 
-                        onClick={() => handleUpdateStatus('under_review')}
-                        style={{ backgroundColor: '#9c27b0', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                      >
-                        🔍 Submit Model for Review
-                      </button>
-                    )}
-
-                    {/* Under Review -> Reviewed */}
-                    {currentModel.metadata.status === 'under_review' && (
-                      <div style={{ display: 'flex', gap: '10px' }}>
-                        <button 
-                          onClick={() => handleUpdateStatus('reviewed')}
-                          style={{ flex: 2, backgroundColor: '#00bcd4', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                        >
-                          ✔ Mark as Reviewed
-                        </button>
-                        <button 
-                          onClick={() => handleUpdateStatus('draft')}
-                          style={{ flex: 1, backgroundColor: '#444', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontSize: '12px', cursor: 'pointer' }}
-                        >
-                          Reject to Draft
-                        </button>
-                      </div>
-                    )}
-
-                    {/* Reviewed -> Approved */}
-                    {currentModel.metadata.status === 'reviewed' && (
-                      <div style={{ display: 'flex', gap: '10px' }}>
-                        <button 
-                          onClick={handleApproveModel}
-                          style={{ flex: 2, backgroundColor: '#2e7d32', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                        >
-                          🏆 APPROVE FOR OFFICIAL KPI
-                        </button>
-                        <button 
-                          onClick={() => handleUpdateStatus('draft')}
-                          style={{ flex: 1, backgroundColor: '#444', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontSize: '12px', cursor: 'pointer' }}
-                        >
-                          Reject to Draft
-                        </button>
-                      </div>
-                    )}
-
-                    {/* Approved -> Retire */}
-                    {currentModel.metadata.status === 'approved' && (
-                      <button 
-                        onClick={handleRetireModel}
-                        style={{ backgroundColor: '#d32f2f', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                      >
-                        📴 Retire Approved Model
-                      </button>
-                    )}
-
-                    {/* Retired -> Clone to start again */}
-                    {currentModel.metadata.status === 'retired' && (
-                      <button 
-                        onClick={handleCloneModelParams}
-                        style={{ backgroundColor: '#1976d2', color: 'white', border: 'none', padding: '10px', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer' }}
-                      >
-                        🔄 Clone Retired model as Draft
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
+            </Panel>
+          </div>
+        )
       )}
     </div>
   );

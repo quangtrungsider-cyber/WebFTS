@@ -1,0 +1,246 @@
+/* src/styles/pages/atwi.css — trang Tải công việc ATWI (AtwiWorkloadPage).
+ * Chỉ dùng token trong src/index.css. Tiền tố lớp: .atwi-*.
+ * Mức tải (thấp / trung bình / cao / quá tải) là ngữ nghĩa trạng thái → --success / --warning / --danger. */
+
+/* ---- Bộ chọn mô hình ở PageHeader / Toolbar ---- */
+.atwi-model-select {
+  width: 240px;
+}
+
+/* ---- Mức tải ---- */
+.atwi-level--low { color: var(--success); }
+.atwi-level--mid { color: var(--warning); }
+.atwi-level--high { color: var(--danger); }
+.atwi-level--over { color: var(--danger); }
+.atwi-level--none { color: var(--text-muted); }
+
+.atwi-level-badge {
+  border-color: transparent;
+}
+.atwi-level-badge.atwi-level--low { background-color: var(--success-subtle); }
+.atwi-level-badge.atwi-level--mid { background-color: var(--warning-subtle); }
+.atwi-level-badge.atwi-level--high { background-color: var(--danger-subtle); }
+.atwi-level-badge.atwi-level--over {
+  background-color: var(--danger);
+  color: var(--on-accent);
+}
+.atwi-level-badge.atwi-level--none { background-color: var(--surface-2); }
+
+/* ---- Tổng quan: công thức, bảng mức, luồng phê duyệt ---- */
+.atwi-formula {
+  text-align: center;
+}
+.atwi-bands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.atwi-bands__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-base);
+}
+.atwi-bands__row .ui-badge {
+  width: 104px;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.atwi-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.atwi-flow i {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---- Form: ô nút căn đáy lưới ---- */
+.atwi-field-end {
+  display: flex;
+  align-items: flex-end;
+}
+.atwi-field-end .ui-btn {
+  width: 100%;
+}
+
+/* ---- Biểu đồ dòng thời gian (SVG) ---- */
+.atwi-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+  gap: var(--space-4);
+}
+.atwi-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.atwi-chart__grid {
+  stroke: var(--border);
+  stroke-dasharray: 4 4;
+}
+.atwi-chart__axis {
+  stroke: var(--border-strong);
+}
+.atwi-chart__tick,
+.atwi-chart__label {
+  fill: var(--text-muted);
+  font-size: 12px;
+  font-family: var(--font-sans);
+}
+.atwi-chart__bin {
+  cursor: pointer;
+}
+.atwi-chart__hover {
+  fill: transparent;
+}
+.atwi-chart__hover.is-active {
+  fill: var(--surface-2);
+}
+.atwi-chart__bar {
+  fill: currentColor;
+  opacity: 0.85;
+}
+.atwi-chart__bar.is-active {
+  opacity: 1;
+}
+.atwi-chart__side {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  min-width: 0;
+}
+.atwi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.atwi-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.atwi-legend__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+
+/* ---- Đóng góp theo tác vụ / thanh tỉ lệ ---- */
+.atwi-contrib {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--fs-base);
+}
+.atwi-share {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.atwi-share .ui-progress {
+  width: 60px;
+  flex: 0 0 auto;
+}
+.atwi-share__num {
+  width: 44px;
+  text-align: right;
+}
+
+/* ---- Ô nhập trong bảng ---- */
+.atwi-cell-input {
+  width: 72px;
+}
+.atwi-cell-input--wide {
+  width: 96px;
+}
+
+/* ---- Kết quả máy tính thủ công ---- */
+.atwi-result {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.atwi-result__score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-right: var(--space-4);
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.atwi-result__value {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* ---- Lưới 1/3 + 2/3 (bảng chỉ mục tác vụ) ---- */
+.atwi-grid-1-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.atwi-table-tall {
+  max-height: 560px;
+}
+
+/* ---- Tham số mô hình: nhãn trái, ô số phải ---- */
+.atwi-param-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--fs-base);
+}
+.atwi-param-row .ui-input {
+  width: 96px;
+  text-align: right;
+  flex: 0 0 auto;
+}
+
+/* ---- Nhập / xuất JSON ---- */
+.atwi-json {
+  max-height: 200px;
+}
+.atwi-json-input {
+  min-height: 140px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+.atwi-list {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+}
+.atwi-notes {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 1024px) {
+  .atwi-chart,
+  .atwi-result,
+  .atwi-grid-1-2 {
+    grid-template-columns: 1fr;
+  }
+  .atwi-result__score {
+    border-right: 0;
+    padding-right: 0;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+}

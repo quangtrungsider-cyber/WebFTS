@@ -30,6 +30,17 @@ PAGES = [
     ("scenarios", "/#/scenarios", True),
     ("aixm-manager", "/#/aixm-manager", True),
     ("kpi-reports", "/#/kpi-reports", True),
+    ("replay", "/#/replay", True),
+    ("simulations", "/#/simulations", True),
+    ("monte-carlo", "/#/monte-carlo", True),
+    ("evidence", "/#/evidence", True),
+    ("maturity-gate", "/#/maturity-gate", True),
+    ("settings", "/#/settings", True),
+    ("airports", "/#/scenarios/airports", True),
+    ("sectors", "/#/scenarios/sectors", True),
+    ("waypoints", "/#/scenarios/waypoints", True),
+    ("bada", "/#/scenarios/bada", True),
+    ("atwi-workload", "/#/kpi-reports/atwi-workload", True),
 ]
 
 

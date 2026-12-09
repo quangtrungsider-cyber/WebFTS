@@ -321,6 +321,7 @@
 .ui-toolbar__label {
   font-size: var(--fs-sm);
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 /* ========== Panel ========== */
@@ -661,6 +662,9 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-2);
+}
+.ui-field--inline > .ui-field__label {
+  white-space: nowrap;
 }
 .ui-field__label {
   font-size: var(--fs-base);
