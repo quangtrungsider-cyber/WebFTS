@@ -1,0 +1,137 @@
+/* src/styles/pages/aixm.css — lớp riêng của trang Dữ liệu AIXM (AixmManagerPage, AerodromeLayoutTab).
+ * Chỉ dùng token trong src/index.css. */
+
+/* Nội dung tab (trái) + panel chi tiết bộ dữ liệu (phải, 350 px) khi có mục được chọn. */
+.aixm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.aixm-layout.has-detail {
+  grid-template-columns: minmax(0, 1fr) 350px;
+}
+@media (max-width: 1024px) {
+  .aixm-layout.has-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Vùng kéo thả tệp. */
+.aixm-dropzone {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  transition: border-color var(--transition);
+}
+.aixm-dropzone:hover {
+  border-color: var(--accent);
+}
+.aixm-dropzone > i {
+  font-size: 16px;
+  color: var(--text-faint);
+}
+.aixm-dropzone input[type='file'] {
+  display: none;
+}
+
+/* Danh sách tệp đã chọn (nhiều XML). */
+.aixm-file-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  max-height: 150px;
+  overflow-y: auto;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Dòng tiêu đề tiến trình: giai đoạn (trái) + phần trăm (phải). */
+.aixm-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--space-1);
+}
+
+/* Chín giai đoạn nhập theo hàng ngang. */
+.aixm-stages {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+.aixm-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  text-align: center;
+}
+.aixm-stage__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--text-muted);
+}
+.aixm-stage.is-active {
+  color: var(--text);
+}
+.aixm-stage.is-active .aixm-stage__dot {
+  border-color: var(--accent);
+  background-color: var(--accent-subtle);
+  color: var(--accent);
+}
+.aixm-stage.is-done {
+  color: var(--text-muted);
+}
+.aixm-stage.is-done .aixm-stage__dot {
+  border-color: var(--success);
+  background-color: var(--success-subtle);
+  color: var(--success);
+}
+@media (max-width: 900px) {
+  .aixm-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Nhật ký cảnh báo kiểm tra: danh sách gạch đầu dòng. */
+.aixm-warning-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--fs-base);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Hàng chọn hai bộ dữ liệu + nút So sánh: nút căn theo đáy control. */
+.aixm-compare-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+.aixm-compare-form .ui-field {
+  width: 260px;
+}

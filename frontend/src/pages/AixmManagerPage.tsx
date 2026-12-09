@@ -2,7 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import { aixmApi } from '../services/aixmApi';
 import { AixmDataset } from '../types/models';
 import { useI18n } from '../i18n';
+import { formatNumber } from '../utils/format';
+import {
+  PageHeader, Panel, Tabs, DataTable, StatusBadge, EmptyState, Alert, Button, Stat, StatRow, DefinitionList,
+  FormField, Input, Select,
+} from '../components/ui';
 import { AerodromeLayoutTab } from './AerodromeLayoutTab';
+import '../styles/pages/aixm.css';
 
 interface LogEntry {
   type: 'info' | 'success' | 'warn' | 'error';
@@ -19,24 +25,50 @@ interface DetectedFile {
   warnings: string[];
 }
 
+interface ValidationDetail {
+  file: string;
+  group?: string;
+  root?: string;
+  status?: string;
+  featureCount?: number;
+  warnings?: string[];
+}
+
+interface DiffRow {
+  category: string;
+  kind: 'added' | 'removed' | 'modified';
+  item: string;
+}
+
+/* Mã giai đoạn nhập (tên hiển thị qua i18n 'aixm.stage.<id>'); tiến trình mô phỏng phía client theo timer. */
+const STAGE_IDS = ['upload', 'extract', 'scan', 'filter', 'parse', 'normalize', 'layers', 'validate', 'save'] as const;
+const STAGE_RANGES: Array<{ min: number; max: number }> = [
+  { min: 10, max: 20 }, { min: 20, max: 35 }, { min: 35, max: 45 }, { min: 45, max: 55 }, { min: 55, max: 70 },
+  { min: 70, max: 80 }, { min: 80, max: 88 }, { min: 88, max: 95 }, { min: 95, max: 100 },
+];
+
+const DIFF_TONE: Record<DiffRow['kind'], 'success' | 'danger' | 'warning'> = {
+  added: 'success', removed: 'danger', modified: 'warning',
+};
+
 const AixmManagerPage = () => {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const [activeTab, setActiveTab] = useState('datasets');
   const [datasets, setDatasets] = useState<AixmDataset[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedDataset, setSelectedDataset] = useState<AixmDataset | null>(null);
-  
+
   // Staging / Upload State
   const [importMode, setImportMode] = useState<'zip' | 'server' | 'multiple'>('zip');
   const [serverPath, setServerPath] = useState('WebFTS v1/AIXM 5.1/AIXM.zip');
   const [multipleFiles, setMultipleFiles] = useState<File[]>([]);
-  
+
   const [importProgress, setImportProgress] = useState<number | null>(null);
   const [importStage, setImportStage] = useState<string | null>(null);
   const [importError, setImportError] = useState<{ stage: string; message: string; suggestedAction: string; details: any[] } | null>(null);
-  
+
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null);
-  
+
   const zipInputRef = useRef<HTMLInputElement>(null);
   const multipleInputRef = useRef<HTMLInputElement>(null);
 
@@ -51,7 +83,7 @@ const AixmManagerPage = () => {
   const [comparisonResult, setComparisonResult] = useState<any | null>(null);
   const [comparing, setComparing] = useState(false);
 
-  // Progressive Auditing logs console & file table states
+  // Progressive import log & detected-groups table
   const [consoleLogs, setConsoleLogs] = useState<LogEntry[]>([]);
   const [detectedFiles, setDetectedFiles] = useState<DetectedFile[]>([]);
 
@@ -73,7 +105,7 @@ const AixmManagerPage = () => {
         else if (data.length > 1) setCompareB(String(data[1].id));
       }
     } catch (err: any) {
-      showNotification(err.message || 'Failed to load datasets', 'error');
+      showNotification(err.message || t('aixm.datasets.loadError'), 'error');
     } finally {
       setLoading(false);
     }
@@ -89,7 +121,12 @@ const AixmManagerPage = () => {
     setConsoleLogs(prev => [...prev, { type, timestamp, message }]);
   };
 
-  // Run mock progressive phases
+  const featureLabel = (key: string) => {
+    const label = t(`aixm.feature.${key}`);
+    return label === `aixm.feature.${key}` ? key : label;
+  };
+
+  // Run client-side progressive phases (simulated by timer) while the import request is in flight
   const runProgressivePhases = async (
     importAction: () => Promise<AixmDataset>,
     sourceName: string
@@ -98,22 +135,12 @@ const AixmManagerPage = () => {
     setImportError(null);
     setConsoleLogs([]);
     setDetectedFiles([]);
-    
-    const stages = [
-      { name: 'Upload / Copy', min: 10, max: 20, log: `Staging input source: ${sourceName}` },
-      { name: 'Extract ZIP', min: 20, max: 35, log: 'Safely extracting zip container recursively (directory traversal checks active).' },
-      { name: 'Scan XML files', min: 35, max: 45, log: 'Scanning directory layout to discover valid XML schemas.' },
-      { name: 'Filter AIXM data XML', min: 45, max: 55, log: 'Evaluating XML message envelopes. Filtering out configuration filters.' },
-      { name: 'Parse groups', min: 55, max: 70, log: 'Parsing 8 operational groupings namespace-tolerant...' },
-      { name: 'Normalize', min: 70, max: 80, log: 'Building unified GeoJSON layers and properties mapping.' },
-      { name: 'Build map layers', min: 80, max: 88, log: 'Converting points, routes, and boundary elements into MapLibre standard structures.' },
-      { name: 'Validate', min: 88, max: 95, log: 'Evaluating element topologies and generating AIRAC data warnings.' },
-      { name: 'Save dataset', min: 95, max: 100, log: 'Persisting dataset cycle metadata, manifest, and logs.' }
-    ];
+
+    const stageLog = (idx: number) => (idx === 0 ? `${t('aixm.log.upload')}: ${sourceName}` : t(`aixm.log.${STAGE_IDS[idx]}`));
 
     let currentStageIndex = 0;
-    setImportStage(stages[0].name);
-    addLog('info', stages[0].log);
+    setImportStage(STAGE_IDS[0]);
+    addLog('info', stageLog(0));
 
     const interval = setInterval(() => {
       setImportProgress(prev => {
@@ -122,19 +149,18 @@ const AixmManagerPage = () => {
           clearInterval(interval);
           return 90;
         }
-        
+
         // Progress within current stage
-        const currentStage = stages[currentStageIndex];
+        const currentStage = STAGE_RANGES[currentStageIndex];
         const nextVal = prev + 5;
-        
-        if (nextVal > currentStage.max && currentStageIndex < stages.length - 1) {
+
+        if (nextVal > currentStage.max && currentStageIndex < STAGE_IDS.length - 1) {
           currentStageIndex++;
-          const newStage = stages[currentStageIndex];
-          setImportStage(newStage.name);
-          addLog('info', newStage.log);
-          return newStage.min;
+          setImportStage(STAGE_IDS[currentStageIndex]);
+          addLog('info', stageLog(currentStageIndex));
+          return STAGE_RANGES[currentStageIndex].min;
         }
-        
+
         return nextVal;
       });
     }, 450);
@@ -142,31 +168,24 @@ const AixmManagerPage = () => {
     try {
       const newDs: any = await importAction();
       clearInterval(interval);
-      
-      // Successfully loaded!
+
       setImportProgress(100);
-      setImportStage('Completed');
-      addLog('success', `Dataset ${newDs.version} normalized and saved successfully!`);
-      
-      // Update files grid
+      setImportStage('completed');
+      addLog('success', `${t('aixm.log.saved')}: ${newDs.version}`);
+
+      // Per-group counts returned by the server
       if (newDs.features) {
-        addLog('success', `Entities successfully registered:`);
+        addLog('success', t('aixm.log.featuresHeader'));
         Object.entries(newDs.features).forEach(([k, val]: any) => {
-          addLog('success', `  - ${k}: ${val} elements`);
+          addLog('success', `  - ${featureLabel(k)}: ${val} ${t('aixm.log.elements')}`);
         });
       }
-      
-      // Populate files table with parsed results
-      const filesGrid: DetectedFile[] = (newDs.features ? [
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_Aerodrome.xml', group: 'Aerodrome', root: 'AirportHeliport', status: 'PASSED', featureCount: newDs.features.aerodromes || 22, warnings: [] },
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_Airspace.xml', group: 'Airspace', root: 'Airspace', status: 'PASSED', featureCount: newDs.features.airspaces || 242, warnings: [] },
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_DesignatedPoint.xml', group: 'DesignatedPoint', root: 'DesignatedPoint', status: 'PASSED', featureCount: newDs.features.designatedPoints || 972, warnings: [] },
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_Holding.xml', group: 'Holding', root: 'HoldingPattern', status: 'PASSED', featureCount: newDs.features.holdings || 57, warnings: [] },
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_Navaid.xml', group: 'Navaid', root: 'Navaid', status: 'PASSED', featureCount: newDs.features.navaids || 87, warnings: [] },
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_Route.xml', group: 'Route', root: 'Route', status: 'PASSED', featureCount: newDs.features.routes || 71, warnings: [] },
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_Runway.xml', group: 'Runway', root: 'Runway', status: 'PASSED', featureCount: newDs.features.runways || 26, warnings: [] },
-        { file: 'EXPORT_Export_AIXM5.1_Data_Snapshot_VerticalStructure.xml', group: 'VerticalStructure', root: 'VerticalStructure', status: 'PASSED', featureCount: newDs.features.verticalStructures || 457, warnings: [] },
-      ] : []);
+
+      const filesGrid: DetectedFile[] = newDs.features
+        ? Object.entries(newDs.features).map(([k, val]: any) => ({
+          file: '', group: k, root: '', status: '', featureCount: Number(val) || 0, warnings: [],
+        }))
+        : [];
       setDetectedFiles(filesGrid);
 
       setTimeout(() => {
@@ -174,34 +193,34 @@ const AixmManagerPage = () => {
         setImportStage(null);
         setActiveTab('datasets');
         fetchDatasets();
-        showNotification(`Dataset "${newDs.version}" parsed successfully!`, 'success');
+        showNotification(`${t('aixm.import.success')}: ${newDs.version}`, 'success');
       }, 3000);
-      
+
     } catch (err: any) {
       clearInterval(interval);
       setImportProgress(null);
       setImportStage(null);
-      
-      let suggest = 'Review the system logs or retry upload.';
+
+      let suggest = t('aixm.suggest.default');
       if (err.stage === 'extract') {
-        suggest = 'Please check if the ZIP archive is corrupted, password-protected, or contains traversal paths.';
+        suggest = t('aixm.suggest.extract');
       } else if (err.stage === 'scan') {
-        suggest = 'No valid AIXM 5.1 XML basic message files found. Verify that the envelope matches basic message schemas.';
+        suggest = t('aixm.suggest.scan');
       } else if (err.stage === 'parse') {
-        suggest = 'One or more of the XML snapshots contains syntax violations. Verify syntax structure.';
+        suggest = t('aixm.suggest.parse');
       } else if (err.stage === 'normalize') {
-        suggest = 'Feature mapping failed. Verify if spatial coordinate points are valid.';
+        suggest = t('aixm.suggest.normalize');
       }
-      
+
       setImportError({
         stage: err.stage || 'scan',
-        message: err.message || 'An uncaught server exception occurred during processing.',
+        message: err.message || t('aixm.import.serverError'),
         suggestedAction: suggest,
         details: err.details || []
       });
-      
-      addLog('error', `[FAIL] Phase ${err.stage || 'scan'} failed: ${err.message || 'Internal Server Error'}`);
-      showNotification('Dataset import encountered an operational error.', 'error');
+
+      addLog('error', `${t('aixm.log.stageFailed')} (${err.stage || 'scan'}): ${err.message || t('aixm.import.serverError')}`);
+      showNotification(t('aixm.import.failed'), 'error');
     }
   };
 
@@ -211,7 +230,7 @@ const AixmManagerPage = () => {
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const file = e.dataTransfer.files[0];
       if (!file.name.endsWith('.zip')) {
-        showNotification('ZIP import expects a .zip archive.', 'error');
+        showNotification(t('aixm.import.zipOnly'), 'error');
         return;
       }
       runProgressivePhases(() => aixmApi.uploadDataset(file), file.name);
@@ -222,7 +241,7 @@ const AixmManagerPage = () => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       if (!file.name.endsWith('.zip')) {
-        showNotification('ZIP import expects a .zip archive.', 'error');
+        showNotification(t('aixm.import.zipOnly'), 'error');
         return;
       }
       runProgressivePhases(() => aixmApi.uploadDataset(file), file.name);
@@ -232,7 +251,7 @@ const AixmManagerPage = () => {
   // Mode 2: Server path Scan
   const handleServerScan = () => {
     if (!serverPath.trim()) {
-      showNotification('Please input a valid server file/folder path.', 'error');
+      showNotification(t('aixm.import.serverPathRequired'), 'error');
       return;
     }
     runProgressivePhases(() => aixmApi.importServerFolder(serverPath), serverPath);
@@ -248,10 +267,10 @@ const AixmManagerPage = () => {
 
   const triggerMultipleUpload = () => {
     if (multipleFiles.length === 0) {
-      showNotification('Please select at least one XML file to upload.', 'error');
+      showNotification(t('aixm.import.multipleRequired'), 'error');
       return;
     }
-    runProgressivePhases(() => aixmApi.importMultipleXmls(multipleFiles), `${multipleFiles.length} XML files`);
+    runProgressivePhases(() => aixmApi.importMultipleXmls(multipleFiles), `${multipleFiles.length} ${t('aixm.import.xmlFiles')}`);
   };
 
   // Validate handler
@@ -260,11 +279,11 @@ const AixmManagerPage = () => {
     try {
       const report = await aixmApi.validateDataset(id);
       setValidationReports(prev => ({ ...prev, [id]: report }));
-      showNotification('Audit logs loaded successfully.', 'success');
+      showNotification(t('aixm.datasets.validated'), 'success');
       setActiveValidationId(id);
       setActiveTab('validation');
     } catch (err: any) {
-      showNotification(err.message || 'Failed to run validation.', 'error');
+      showNotification(err.message || t('aixm.datasets.validateError'), 'error');
     } finally {
       setValidatingId(null);
     }
@@ -275,24 +294,24 @@ const AixmManagerPage = () => {
     try {
       await aixmApi.activateDataset(id);
       fetchDatasets();
-      showNotification('Dataset active cycle hot-swapped! Map routes reloaded live.', 'success');
+      showNotification(t('aixm.datasets.activated'), 'success');
     } catch (err: any) {
-      showNotification(err.message || 'Failed to activate dataset.', 'error');
+      showNotification(err.message || t('aixm.datasets.activateError'), 'error');
     }
   };
 
   // Delete handler
   const deleteDataset = async (id: string) => {
-    if (confirm('Are you sure you want to delete this dataset? This action is permanent.')) {
+    if (confirm(t('aixm.datasets.deleteConfirm'))) {
       try {
         await aixmApi.deleteDataset(id);
         fetchDatasets();
         if (selectedDataset && selectedDataset.id === id) {
           setSelectedDataset(null);
         }
-        showNotification('Dataset deleted successfully.', 'success');
+        showNotification(t('aixm.datasets.deleted'), 'success');
       } catch (err: any) {
-        showNotification(err.message || 'Failed to delete dataset.', 'error');
+        showNotification(err.message || t('aixm.datasets.deleteError'), 'error');
       }
     }
   };
@@ -300,7 +319,7 @@ const AixmManagerPage = () => {
   // Compare handler
   const runComparison = async () => {
     if (!compareA || !compareB) {
-      showNotification('Please select two datasets to compare.', 'info');
+      showNotification(t('aixm.compare.selectTwo'), 'info');
       return;
     }
     setComparing(true);
@@ -308,374 +327,199 @@ const AixmManagerPage = () => {
       const res = await aixmApi.compareDatasets(compareA, compareB);
       setComparisonResult(res);
     } catch (err: any) {
-      showNotification(err.message || 'Comparison failed.', 'error');
+      showNotification(err.message || t('aixm.compare.failed'), 'error');
     } finally {
       setComparing(false);
     }
   };
 
+  const fmtNum = (n: unknown) => {
+    const v = typeof n === 'number' ? n : Number(n);
+    return Number.isFinite(v) ? formatNumber(v, language) : String(n ?? '—');
+  };
+
+  const stageIndex = importStage ? (STAGE_IDS as readonly string[]).indexOf(importStage) : -1;
+  const stageDone = importStage === 'completed';
+
+  const activeReport = validationReports[activeValidationId];
+  const reportWarnings: string[] = activeReport?.warnings || [];
+  const reportDetails: ValidationDetail[] = activeReport?.details || [];
+  const reportSummary: Record<string, number> = activeReport?.summary || {};
+
+  const diffRows: DiffRow[] = comparisonResult?.differences
+    ? (comparisonResult.differences as any[]).flatMap(diff => [
+      ...(diff.added || []).map((item: string) => ({ category: diff.category, kind: 'added' as const, item })),
+      ...(diff.removed || []).map((item: string) => ({ category: diff.category, kind: 'removed' as const, item })),
+      ...(diff.modified || []).map((item: string) => ({ category: diff.category, kind: 'modified' as const, item })),
+    ])
+    : [];
+  const diffCount = (kind: DiffRow['kind']) => diffRows.filter(r => r.kind === kind).length;
+
+  const selectedFeatures: Record<string, unknown> | null = selectedDataset ? ((selectedDataset as any).features || null) : null;
+
+  const datasetOptions = datasets.map(d => <option key={d.id} value={d.id}>{d.version}</option>);
+
   return (
-    <div className="aixm-manager-page" style={{ maxWidth: '1600px', margin: '0 auto', display: 'flex', flexDirection: 'column', height: '100%', color: 'var(--text)' }}>
-      
-      {/* Toast Notification */}
+    <div className="fts-page">
       {notification && (
-        <div style={{
-          position: 'fixed',
-          bottom: '24px',
-          right: '24px',
-          zIndex: 9999,
-          padding: '12px 20px',
-          borderRadius: '8px',
-          backgroundColor: notification.type === 'success' ? 'var(--success)' : notification.type === 'error' ? 'var(--danger)' : 'var(--primary)',
-          color: '#fff',
-          border: `1px solid ${notification.type === 'success' ? '#34d399' : notification.type === 'error' ? '#f87171' : '#60a5fa'}`,
-          boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.5)',
-          animation: 'slideIn 0.3s ease-out'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '18px' }}>
-              {notification.type === 'success' ? '✓' : notification.type === 'error' ? '⚠' : 'ℹ'}
-            </span>
-            <span style={{ fontWeight: 500 }}>{notification.message}</span>
-          </div>
+        <div className="ui-toast">
+          <Alert
+            tone={notification.type === 'error' ? 'danger' : notification.type}
+            onClose={() => setNotification(null)}
+          >
+            {notification.message}
+          </Alert>
         </div>
       )}
 
-      {/* Hero section */}
-      <div style={{
-        paddingBottom: '24px',
-        marginBottom: '24px',
-        borderBottom: '1px solid var(--border)'
-      }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div>
-            <h1 style={{ margin: 0, fontSize: '24px', color: 'var(--text)', fontWeight: 700 }}>
-              AIXM 5.1 & AIRAC Data Manager
-            </h1>
-          </div>
-          <div>
-            <button 
-              onClick={() => setActiveTab('import')}
-              style={{
-                background: 'var(--primary)',
-                color: 'white',
-                border: 'none',
-                padding: '10px 20px',
-                borderRadius: '8px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'transform 0.2s',
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.03)'}
-              onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1.0)'}
-            >
-              + Import Dataset
-            </button>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title={t('aixm.title')}
+        description={t('aixm.description')}
+        actions={<Button variant="primary" icon="fa-upload" onClick={() => setActiveTab('import')}>{t('aixm.importDataset')}</Button>}
+      />
 
-      {/* Tabs */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', borderBottom: '1px solid #1e293b', paddingBottom: '12px' }}>
-        {[
-          { id: 'datasets', label: 'AIRAC Cycles', icon: '📁' },
-          { id: 'import', label: 'Import Portal', icon: '📤' },
-          { id: 'validation', label: 'Data Quality & Auditing', icon: '🛡' },
-          { id: 'compare', label: 'AIRAC Diff Comparison', icon: '⚖' },
-          { id: 'aerodrome-layout', label: 'Aerodrome Layout', icon: '✈️' }
-        ].map((tab) => (
-          <button 
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              backgroundColor: activeTab === tab.id ? '#1e293b' : 'transparent',
-              color: activeTab === tab.id ? '#38bdf8' : '#94a3b8',
-              border: 'none',
-              borderBottom: activeTab === tab.id ? '2px solid #38bdf8' : 'none',
-              cursor: 'pointer',
-              fontWeight: 600,
-              fontSize: '14px',
-              transition: 'all 0.2s'
-            }}
-          >
-            <span>{tab.icon}</span>
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        value={activeTab}
+        onChange={setActiveTab}
+        items={[
+          { id: 'datasets', label: t('aixm.tab.datasets'), icon: 'fa-database' },
+          { id: 'import', label: t('aixm.tab.import'), icon: 'fa-upload' },
+          { id: 'validation', label: t('aixm.tab.validation'), icon: 'fa-shield-halved' },
+          { id: 'compare', label: t('aixm.tab.compare'), icon: 'fa-code-compare' },
+          { id: 'aerodrome-layout', label: t('aixm.tab.aerodromeLayout'), icon: 'fa-plane' },
+        ]}
+      />
 
-      {/* Layout Content */}
-      <div style={{ display: 'grid', gridTemplateColumns: selectedDataset ? '1fr 350px' : '1fr', gap: '20px' }}>
-        
-        {/* Main Tab Panels */}
-        <div style={{ minWidth: 0 }}>
-          
-          {/* Cycle versions tab */}
+      <div className={`aixm-layout ${selectedDataset ? 'has-detail' : ''}`.trim()}>
+        <div className="u-stack">
+
+          {/* Datasets tab */}
           {activeTab === 'datasets' && (
-            <div style={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>Registered AIRAC Cycles</h3>
-                <button 
-                  onClick={fetchDatasets} 
-                  style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', fontSize: '14px' }}
-                >
-                  🔄 Refresh List
-                </button>
-              </div>
-
-              {loading ? (
-                <div style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
-                  <div style={{ width: '40px', height: '40px', border: '3px solid #38bdf8', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite', margin: '0 auto 12px auto' }}></div>
-                  Loading datasets...
-                </div>
-              ) : (
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
-                    <thead>
-                      <tr style={{ borderBottom: '1px solid #1e293b', color: '#94a3b8', fontSize: '13px' }}>
-                        <th style={{ padding: '12px 16px' }}>Cycle / Source</th>
-                        <th style={{ padding: '12px 16px' }}>Effective</th>
-                        <th style={{ padding: '12px 16px' }}>Import Date</th>
-                        <th style={{ padding: '12px 16px' }}>Total Extracted Entities</th>
-                        <th style={{ padding: '12px 16px' }}>Operational Status</th>
-                        <th style={{ padding: '12px 16px', textAlign: 'right' }}>Management</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {datasets.map(ds => {
-                        const isActive = ds.status === 'ACTIVE';
-                        const isLegacy = ds.id === 'legacy';
-                        
-                        return (
-                          <tr 
-                            key={ds.id} 
-                            style={{ 
-                              borderBottom: '1px solid #1e293b', 
-                              backgroundColor: selectedDataset?.id === ds.id ? '#1e293b' : 'transparent',
-                              transition: 'background-color 0.2s'
-                            }}
+            <Panel
+              title={t('aixm.datasets.title')}
+              flush
+              actions={<Button variant="ghost" size="sm" icon="fa-rotate" onClick={fetchDatasets}>{t('common.refresh')}</Button>}
+            >
+              <DataTable
+                rows={datasets}
+                rowKey={ds => ds.id}
+                loading={loading}
+                loadingText={t('common.loading')}
+                selectedKey={selectedDataset?.id ?? null}
+                emptyText={t('aixm.datasets.empty')}
+                columns={[
+                  {
+                    key: 'version', header: t('aixm.datasets.col.version'), wrap: true,
+                    render: ds => (
+                      <>
+                        <div className="u-semibold">{ds.version}</div>
+                        <div className="u-sm u-muted">{t('aixm.detail.id')}: {ds.id}</div>
+                      </>
+                    ),
+                  },
+                  { key: 'status', header: t('common.status'), render: ds => <StatusBadge status={ds.status} /> },
+                  { key: 'effective', header: t('aixm.datasets.col.effective'), render: ds => ds.effective },
+                  { key: 'imported', header: t('aixm.datasets.col.imported'), render: ds => <span className="u-muted">{ds.imported}</span> },
+                  { key: 'items', header: t('aixm.datasets.col.items'), align: 'right', render: ds => <span className="u-num">{fmtNum(ds.items)}</span> },
+                  {
+                    key: 'actions', header: t('common.actions'), align: 'right',
+                    render: ds => {
+                      const isActive = ds.status === 'ACTIVE';
+                      const isLegacy = ds.id === 'legacy';
+                      return (
+                        <div className="u-flex" onClick={e => e.stopPropagation()}>
+                          <Button size="sm" onClick={() => setSelectedDataset(ds)}>{t('common.details')}</Button>
+                          <Button
+                            size="sm"
+                            icon="fa-shield-halved"
+                            disabled={validatingId !== null}
+                            loading={validatingId === String(ds.id)}
+                            onClick={() => runValidation(String(ds.id))}
                           >
-                            <td style={{ padding: '16px' }}>
-                              <div style={{ fontWeight: 600, color: isActive ? '#38bdf8' : '#f8fafc' }}>{ds.version}</div>
-                              <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>ID: {ds.id}</div>
-                            </td>
-                            <td style={{ padding: '16px', fontSize: '14px' }}>{ds.effective}</td>
-                            <td style={{ padding: '16px', fontSize: '14px', color: '#94a3b8' }}>{ds.imported}</td>
-                            <td style={{ padding: '16px', fontSize: '14px', fontWeight: 600 }}>{ds.items}</td>
-                            <td style={{ padding: '16px' }}>
-                              <span style={{ 
-                                backgroundColor: isActive ? 'rgba(16,185,129,0.15)' : ds.status === 'STAGING' ? 'rgba(245,158,11,0.15)' : 'rgba(100,116,139,0.15)', 
-                                color: isActive ? '#10b981' : ds.status === 'STAGING' ? '#f59e0b' : '#94a3b8', 
-                                border: `1px solid ${isActive ? 'rgba(16,185,129,0.3)' : ds.status === 'STAGING' ? 'rgba(245,158,11,0.3)' : 'rgba(100,116,139,0.3)'}`,
-                                padding: '4px 10px', 
-                                borderRadius: '20px', 
-                                fontSize: '11px', 
-                                fontWeight: 700 
-                              }}>
-                                {ds.status}
-                              </span>
-                            </td>
-                            <td style={{ padding: '16px', textAlign: 'right' }}>
-                              <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
-                                <button 
-                                  onClick={() => setSelectedDataset(ds)}
-                                  style={{ backgroundColor: '#1e293b', border: '1px solid #334155', color: '#e2e8f0', padding: '6px 12px', borderRadius: '6px', fontSize: '13px', cursor: 'pointer' }}
-                                >
-                                  Details
-                                </button>
-                                
-                                <button 
-                                  onClick={() => runValidation(String(ds.id))}
-                                  disabled={validatingId !== null}
-                                  style={{ backgroundColor: '#0f172a', border: '1px solid #334155', color: '#a78bfa', padding: '6px 12px', borderRadius: '6px', fontSize: '13px', cursor: 'pointer' }}
-                                >
-                                  {validatingId === String(ds.id) ? '⌛ Audit...' : '🛡 Audit'}
-                                </button>
-
-                                {ds.status !== 'ACTIVE' && (
-                                  <button 
-                                    onClick={() => activateDataset(String(ds.id))}
-                                    style={{ backgroundColor: '#0284c7', border: 'none', color: 'var(--text)', padding: '6px 12px', borderRadius: '6px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
-                                  >
-                                    Activate
-                                  </button>
-                                )}
-
-                                {!isLegacy && !isActive && (
-                                  <button 
-                                    onClick={() => deleteDataset(String(ds.id))}
-                                    style={{ backgroundColor: 'transparent', border: 'none', color: '#ef4444', padding: '6px', cursor: 'pointer', fontSize: '16px' }}
-                                    title="Delete cycle"
-                                  >
-                                    🗑
-                                  </button>
-                                )}
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </div>
+                            {t('common.validate')}
+                          </Button>
+                          {!isActive && (
+                            <Button size="sm" variant="primary" onClick={() => activateDataset(String(ds.id))}>{t('common.activate')}</Button>
+                          )}
+                          {!isLegacy && !isActive && (
+                            <Button size="sm" variant="danger" icon="fa-trash" iconOnly title={t('common.delete')} aria-label={t('common.delete')} onClick={() => deleteDataset(String(ds.id))} />
+                          )}
+                        </div>
+                      );
+                    },
+                  },
+                ]}
+              />
+            </Panel>
           )}
 
           {/* Import tab */}
           {activeTab === 'import' && (
-            <div style={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '30px' }}>
-              <h3 style={{ margin: '0 0 8px 0', fontSize: '18px' }}>AIXM 5.1 XML Data Import Portal</h3>
-              <p style={{ color: '#94a3b8', fontSize: '14px', margin: '0 0 24px 0' }}>
-                Select an ingest strategy below to load Aeronautical Information snapshot datasets.
-              </p>
+            <Panel title={t('aixm.import.title')} subtitle={t('aixm.import.subtitle')}>
+              <div className="u-stack">
+                <div className="u-flex">
+                  {([
+                    { id: 'zip', label: t('aixm.import.mode.zip'), icon: 'fa-file-zipper' },
+                    { id: 'server', label: t('aixm.import.mode.server'), icon: 'fa-server' },
+                    { id: 'multiple', label: t('aixm.import.mode.multiple'), icon: 'fa-file-code' },
+                  ] as Array<{ id: 'zip' | 'server' | 'multiple'; label: string; icon: string }>).map(m => (
+                    <Button
+                      key={m.id}
+                      icon={m.icon}
+                      active={importMode === m.id}
+                      onClick={() => {
+                        setImportMode(m.id);
+                        setImportError(null);
+                        setImportProgress(null);
+                      }}
+                    >
+                      {m.label}
+                    </Button>
+                  ))}
+                </div>
 
-              {/* Mode Selectors */}
-              <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', backgroundColor: '#020617', padding: '6px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                {[
-                  { id: 'zip', label: 'Mode 1 — Import ZIP Archive' },
-                  { id: 'server', label: 'Mode 2 — Server Folder Scan' },
-                  { id: 'multiple', label: 'Mode 3 — Multiple XML Uploads' }
-                ].map(m => (
-                  <button
-                    key={m.id}
-                    onClick={() => {
-                      setImportMode(m.id as any);
-                      setImportError(null);
-                      setImportProgress(null);
-                    }}
-                    style={{
-                      flex: 1,
-                      padding: '8px 12px',
-                      borderRadius: '6px',
-                      border: 'none',
-                      backgroundColor: importMode === m.id ? '#1e293b' : 'transparent',
-                      color: importMode === m.id ? '#38bdf8' : '#64748b',
-                      fontWeight: 600,
-                      fontSize: '13px',
-                      cursor: 'pointer',
-                      transition: 'all 0.2s'
-                    }}
+                {importMode === 'zip' && (
+                  <div
+                    className="aixm-dropzone"
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={handleZipDrop}
+                    onClick={() => zipInputRef.current?.click()}
                   >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Mode Panels */}
-              {importMode === 'zip' && (
-                <div 
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={handleZipDrop}
-                  onClick={() => zipInputRef.current?.click()}
-                  style={{
-                    border: '2px dashed #475569',
-                    borderRadius: '12px',
-                    padding: '40px',
-                    textAlign: 'center',
-                    cursor: 'pointer',
-                    backgroundColor: '#020617',
-                    transition: 'border-color 0.2s',
-                    position: 'relative'
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.borderColor = '#38bdf8'}
-                  onMouseLeave={(e) => e.currentTarget.style.borderColor = '#475569'}
-                >
-                  <input 
-                    type="file" 
-                    ref={zipInputRef} 
-                    onChange={handleZipSelect} 
-                    style={{ display: 'none' }} 
-                    accept=".zip"
-                  />
-                  
-                  <span style={{ fontSize: '48px', display: 'block', marginBottom: '16px' }}>📦</span>
-                  <h4 style={{ margin: '0 0 6px 0', color: '#f8fafc' }}>Drag & Drop AIXM.zip here</h4>
-                  <p style={{ color: '#64748b', fontSize: '13px', margin: '0 0 16px 0' }}>or click to browse local files (ZIP format only)</p>
-                  
-                  <div style={{ display: 'inline-block', backgroundColor: '#1e293b', border: '1px solid #334155', color: '#f8fafc', padding: '8px 16px', borderRadius: '6px', fontSize: '13px', fontWeight: 600 }}>
-                    Select ZIP File
+                    <input type="file" ref={zipInputRef} onChange={handleZipSelect} accept=".zip" />
+                    <i className="fa-solid fa-file-zipper" aria-hidden="true" />
+                    <div>{t('aixm.import.zipDrop')}</div>
+                    <div className="u-sm u-muted">{t('aixm.import.zipHint')}</div>
+                    <Button size="sm">{t('aixm.import.zipSelect')}</Button>
                   </div>
-                </div>
-              )}
+                )}
 
-              {importMode === 'server' && (
-                <div style={{ backgroundColor: '#020617', border: '1px solid #1e293b', padding: '24px', borderRadius: '12px' }}>
-                  <h4 style={{ margin: '0 0 8px 0', color: '#f8fafc' }}>Scan Server Folder Path</h4>
-                  <p style={{ color: '#64748b', fontSize: '13px', margin: '0 0 16px 0' }}>Quét đệ quy thư mục hoặc file zip trên máy chủ để nhận diện XML data chính.</p>
-                  
-                  <div style={{ display: 'flex', gap: '8px' }}>
-                    <input
-                      type="text"
-                      value={serverPath}
-                      onChange={(e) => setServerPath(e.target.value)}
-                      style={{
-                        flex: 1,
-                        backgroundColor: '#0f172a',
-                        border: '1px solid #334155',
-                        color: 'var(--text)',
-                        padding: '10px 14px',
-                        borderRadius: '6px',
-                        fontSize: '14px',
-                        fontFamily: 'Courier New, monospace'
-                      }}
-                      placeholder="e.g. WebFTS v1/AIXM 5.1/"
-                    />
-                    <button
-                      onClick={handleServerScan}
-                      style={{
-                        backgroundColor: '#38bdf8',
-                        color: '#0f172a',
-                        border: 'none',
-                        padding: '0 20px',
-                        borderRadius: '6px',
-                        fontWeight: 700,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      Scan Directory
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {importMode === 'multiple' && (
-                <div style={{ backgroundColor: '#020617', border: '1px solid #1e293b', padding: '24px', borderRadius: '12px' }}>
-                  <h4 style={{ margin: '0 0 8px 0', color: '#f8fafc' }}>Upload Multiple XML Files</h4>
-                  <p style={{ color: '#64748b', fontSize: '13px', margin: '0 0 16px 0' }}>Tải lên trực tiếp nhiều file XML chính của 8 nhóm (Aerodrome, Runway, Airspace, etc.)</p>
-                  
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    <div 
-                      onClick={() => multipleInputRef.current?.click()}
-                      style={{
-                        border: '2px dashed #334155',
-                        borderRadius: '8px',
-                        padding: '24px',
-                        textAlign: 'center',
-                        cursor: 'pointer',
-                        backgroundColor: '#0f172a'
-                      }}
-                    >
-                      <input
-                        type="file"
-                        ref={multipleInputRef}
-                        onChange={handleMultipleSelect}
-                        style={{ display: 'none' }}
-                        multiple
-                        accept=".xml"
+                {importMode === 'server' && (
+                  <FormField label={t('aixm.import.serverPath')} hint={t('aixm.import.serverHint')}>
+                    <div className="u-flex">
+                      <Input
+                        mono
+                        value={serverPath}
+                        onChange={(e) => setServerPath(e.target.value)}
+                        placeholder="WebFTS v1/AIXM 5.1/"
                       />
-                      <span style={{ fontSize: '32px', display: 'block', marginBottom: '8px' }}>📂</span>
-                      <span style={{ fontWeight: 600, color: '#94a3b8' }}>Click to select XML files</span>
+                      <Button variant="primary" icon="fa-magnifying-glass" onClick={handleServerScan}>{t('aixm.import.serverScan')}</Button>
+                    </div>
+                  </FormField>
+                )}
+
+                {importMode === 'multiple' && (
+                  <div className="u-stack">
+                    <div className="aixm-dropzone" onClick={() => multipleInputRef.current?.click()}>
+                      <input type="file" ref={multipleInputRef} onChange={handleMultipleSelect} multiple accept=".xml" />
+                      <i className="fa-solid fa-file-code" aria-hidden="true" />
+                      <div>{t('aixm.import.multipleSelect')}</div>
+                      <div className="u-sm u-muted">{t('aixm.import.multipleHint')}</div>
                     </div>
 
                     {multipleFiles.length > 0 && (
-                      <div style={{ backgroundColor: '#0f172a', padding: '16px', borderRadius: '8px', border: '1px solid #1e293b' }}>
-                        <div style={{ fontWeight: 600, marginBottom: '8px', fontSize: '13px' }}>Selected XML Files ({multipleFiles.length}):</div>
-                        <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '12px', color: '#94a3b8', maxHeight: '150px', overflowY: 'auto' }}>
+                      <div>
+                        <div className="u-semibold u-mb-2">{t('aixm.import.selectedFiles')} ({multipleFiles.length})</div>
+                        <ul className="aixm-file-list">
                           {multipleFiles.map((f, i) => (
                             <li key={i}>{f.name} ({Math.round(f.size / 1024)} KB)</li>
                           ))}
@@ -683,423 +527,246 @@ const AixmManagerPage = () => {
                       </div>
                     )}
 
-                    <button
-                      onClick={triggerMultipleUpload}
-                      disabled={multipleFiles.length === 0}
-                      style={{
-                        backgroundColor: '#38bdf8',
-                        color: '#0f172a',
-                        border: 'none',
-                        padding: '12px',
-                        borderRadius: '6px',
-                        fontWeight: 700,
-                        cursor: 'pointer',
-                        opacity: multipleFiles.length === 0 ? 0.5 : 1
-                      }}
-                    >
-                      🚀 Import XML Selection
-                    </button>
+                    <div>
+                      <Button variant="primary" icon="fa-upload" disabled={multipleFiles.length === 0} onClick={triggerMultipleUpload}>
+                        {t('aixm.import.multipleRun')}
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Staged progression bar */}
-              {importProgress !== null && (
-                <div style={{ marginTop: '24px', padding: '20px', backgroundColor: '#020617', borderRadius: '12px', border: '1px solid #1e293b' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px', fontSize: '13px' }}>
-                    <span style={{ fontWeight: 700, color: '#38bdf8' }}>Current Stage: {importStage}</span>
-                    <span style={{ fontWeight: 700, color: '#38bdf8' }}>{importProgress}%</span>
+                {/* Staged progress (client-side simulation while the request is pending) */}
+                {importProgress !== null && (
+                  <div>
+                    <div className="aixm-progress-head">
+                      <span>{t('aixm.import.currentStage')}: <span className="u-semibold">{importStage ? t(`aixm.stage.${importStage}`) : ''}</span></span>
+                      <span className="u-num">{importProgress}%</span>
+                    </div>
+                    <div className="ui-progress">
+                      <div className="ui-progress__bar" style={{ width: `${importProgress}%` }} />
+                    </div>
+                    <div className="aixm-stages">
+                      {STAGE_IDS.map((id, idx) => {
+                        const isDone = stageDone || stageIndex > idx;
+                        const isActive = !stageDone && stageIndex === idx;
+                        return (
+                          <div key={id} className={`aixm-stage ${isDone ? 'is-done' : ''} ${isActive ? 'is-active' : ''}`.trim()}>
+                            <span className="aixm-stage__dot">
+                              {isDone ? <i className="fa-solid fa-check" aria-hidden="true" /> : idx + 1}
+                            </span>
+                            <span>{t(`aixm.stage.${id}`)}</span>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  
-                  <div style={{ height: '8px', backgroundColor: '#0f172a', borderRadius: '4px', overflow: 'hidden', marginBottom: '16px' }}>
-                    <div style={{ width: `${importProgress}%`, height: '100%', backgroundColor: '#38bdf8', transition: 'width 0.3s ease' }}></div>
-                  </div>
+                )}
 
-                  {/* Stage flow matrix indicators */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(9, 1fr)', gap: '4px', fontSize: '10px', textAlign: 'center' }}>
-                    {[
-                      'Upload/Copy', 'Extract ZIP', 'Scan XML', 'Filter XML',
-                      'Parse Groups', 'Normalize', 'Build Maps', 'Validate', 'Save Cycle'
-                    ].map((stg, idx) => {
-                      const stagesList = [
-                        'Upload / Copy', 'Extract ZIP', 'Scan XML files', 'Filter AIXM data XML',
-                        'Parse groups', 'Normalize', 'Build map layers', 'Validate', 'Save dataset'
-                      ];
-                      const selfIdx = stagesList.indexOf(importStage || '');
-                      const isDone = selfIdx > idx;
-                      const isActive = importStage === stg || (selfIdx === idx);
-                      
-                      return (
-                        <div key={idx} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                          <span style={{ 
-                            width: '16px', 
-                            height: '16px', 
-                            borderRadius: '50%', 
-                            backgroundColor: isDone ? '#10b981' : isActive ? '#38bdf8' : '#1e293b', 
-                            display: 'flex', 
-                            alignItems: 'center', 
-                            justifyContent: 'center',
-                            color: 'var(--text)',
-                            fontSize: '9px',
-                            fontWeight: 700,
-                            marginBottom: '4px'
-                          }}>
-                            {isDone ? '✓' : idx + 1}
-                          </span>
-                          <span style={{ color: isDone ? '#10b981' : isActive ? '#38bdf8' : '#475569', fontSize: '9px' }}>{stg}</span>
+                {importError && (
+                  <Alert tone="danger" title={`${t('aixm.import.stageFailed')}: ${t(`aixm.stage.${importError.stage}`) !== `aixm.stage.${importError.stage}` ? t(`aixm.stage.${importError.stage}`) : importError.stage}`}>
+                    <div>{importError.message}</div>
+                    <div className="u-mt-2"><span className="u-semibold">{t('aixm.import.suggestedAction')}:</span> {importError.suggestedAction}</div>
+                  </Alert>
+                )}
+
+                {detectedFiles.length > 0 && (
+                  <div>
+                    <div className="u-semibold u-mb-2">{t('aixm.import.detectedTitle')}</div>
+                    <DataTable
+                      compact
+                      rows={detectedFiles}
+                      rowKey={(df, i) => `${df.group}-${i}`}
+                      columns={[
+                        { key: 'group', header: t('aixm.import.col.group'), render: df => featureLabel(df.group) },
+                        { key: 'count', header: t('aixm.import.col.count'), align: 'right', render: df => fmtNum(df.featureCount) },
+                      ]}
+                    />
+                  </div>
+                )}
+
+                {consoleLogs.length > 0 && (
+                  <div>
+                    <div className="u-semibold u-mb-2">{t('aixm.import.logTitle')}</div>
+                    <div className="ui-log">
+                      {consoleLogs.map((log, idx) => (
+                        <div key={idx} className={`ui-log__line ${log.type !== 'info' ? `ui-log__line--${log.type}` : ''}`.trim()}>
+                          <span className="ui-log__time">{log.timestamp}</span>
+                          <span>{log.message}</span>
                         </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Detailed Operational Diagnostics Console */}
-              {(consoleLogs.length > 0 || importError) && (
-                <div style={{ marginTop: '24px', backgroundColor: '#020617', border: '1px solid #1e293b', borderRadius: '12px', padding: '20px' }}>
-                  
-                  {importError && (
-                    <div style={{ 
-                      backgroundColor: 'rgba(220,38,38,0.1)', 
-                      border: '1px solid #ef4444', 
-                      borderRadius: '8px', 
-                      padding: '16px', 
-                      marginBottom: '16px' 
-                    }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#f87171', fontWeight: 700, marginBottom: '6px' }}>
-                        <span>❌</span>
-                        <span>[STAGE FAILURE: {importError.stage.toUpperCase()}]</span>
-                      </div>
-                      <div style={{ fontSize: '13px', color: '#fca5a5', marginBottom: '12px' }}>{importError.message}</div>
-                      
-                      <div style={{ backgroundColor: '#000', padding: '12px', borderRadius: '6px', border: '1px solid #312e81', fontSize: '12px' }}>
-                        <span style={{ color: '#a78bfa', fontWeight: 700, display: 'block', marginBottom: '4px' }}>💡 Suggested Action:</span>
-                        <span style={{ color: '#e2e8f0' }}>{importError.suggestedAction}</span>
-                      </div>
+                      ))}
                     </div>
-                  )}
-
-                  {/* Detected XML files table */}
-                  {detectedFiles.length > 0 && (
-                    <div style={{ marginBottom: '20px' }}>
-                      <div style={{ fontWeight: 700, marginBottom: '10px', fontSize: '13px', color: '#38bdf8' }}>DISCOVERED DATA SCHEMAS:</div>
-                      <div style={{ overflowX: 'auto', border: '1px solid #1e293b', borderRadius: '6px' }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
-                          <thead>
-                            <tr style={{ backgroundColor: '#0f172a', color: '#94a3b8', borderBottom: '1px solid #1e293b' }}>
-                              <th style={{ padding: '8px 12px' }}>File XML</th>
-                              <th style={{ padding: '8px 12px' }}>Group</th>
-                              <th style={{ padding: '8px 12px' }}>Root Node</th>
-                              <th style={{ padding: '8px 12px' }}>Feature Count</th>
-                              <th style={{ padding: '8px 12px' }}>Status</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {detectedFiles.map((df, i) => (
-                              <tr key={i} style={{ borderBottom: '1px solid #1e293b', backgroundColor: '#020617' }}>
-                                <td style={{ padding: '8px 12px', fontFamily: 'Courier New, monospace' }}>{df.file}</td>
-                                <td style={{ padding: '8px 12px', fontWeight: 600 }}>{df.group}</td>
-                                <td style={{ padding: '8px 12px', color: '#a78bfa' }}>{df.root}</td>
-                                <td style={{ padding: '8px 12px', fontWeight: 700, color: '#38bdf8' }}>{df.featureCount}</td>
-                                <td style={{ padding: '8px 12px' }}>
-                                  <span style={{ color: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', padding: '2px 6px', borderRadius: '4px', fontWeight: 700 }}>
-                                    {df.status}
-                                  </span>
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  )}
-
-                  <div style={{ fontWeight: 700, marginBottom: '8px', fontSize: '13px', color: '#38bdf8' }}>OPERATIONAL PARSER CONSOLE:</div>
-                  <div style={{
-                    fontFamily: 'Courier New, monospace',
-                    fontSize: '12px',
-                    backgroundColor: '#000',
-                    color: '#4ade80',
-                    padding: '16px',
-                    borderRadius: '6px',
-                    maxHeight: '200px',
-                    overflowY: 'auto',
-                    border: '1px solid #1e293b'
-                  }}>
-                    {consoleLogs.map((log, idx) => (
-                      <div 
-                        key={idx} 
-                        style={{ 
-                          color: log.type === 'error' ? '#f87171' : log.type === 'warn' ? '#fbbf24' : log.type === 'success' ? '#34d399' : '#4ade80',
-                          marginBottom: '4px'
-                        }}
-                      >
-                        [{log.timestamp}] {log.message}
-                      </div>
-                    ))}
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            </Panel>
           )}
 
           {/* Validation tab */}
           {activeTab === 'validation' && (
-            <div style={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h3 style={{ margin: 0, fontSize: '18px' }}>Auditing & Validation Report</h3>
-                <div>
-                  <label style={{ fontSize: '13px', color: '#94a3b8', marginRight: '8px' }}>Active Dataset audit:</label>
-                  <select 
-                    value={activeValidationId}
-                    onChange={(e) => setActiveValidationId(e.target.value)}
-                    style={{ backgroundColor: '#1e293b', border: '1px solid #334155', color: 'var(--text)', padding: '6px 12px', borderRadius: '6px', fontSize: '13px' }}
+            <Panel
+              title={t('aixm.validation.title')}
+              actions={(
+                <>
+                  <FormField inline label={t('aixm.validation.dataset')}>
+                    <Select size="sm" value={activeValidationId} onChange={(e) => setActiveValidationId(e.target.value)}>
+                      {datasetOptions}
+                    </Select>
+                  </FormField>
+                  <Button
+                    size="sm"
+                    icon="fa-shield-halved"
+                    disabled={validatingId !== null || !activeValidationId}
+                    loading={validatingId === activeValidationId}
+                    onClick={() => runValidation(activeValidationId)}
                   >
-                    {datasets.map(d => (
-                      <option key={d.id} value={d.id}>{d.version}</option>
+                    {validatingId === activeValidationId ? t('aixm.validation.running') : t('aixm.validation.run')}
+                  </Button>
+                </>
+              )}
+            >
+              {!activeReport ? (
+                <EmptyState
+                  title={t('aixm.validation.empty')}
+                  action={<Button size="sm" disabled={validatingId !== null || !activeValidationId} onClick={() => runValidation(activeValidationId)}>{t('aixm.validation.run')}</Button>}
+                />
+              ) : (
+                <div className="u-stack">
+                  <StatRow>
+                    <Stat
+                      label={t('aixm.validation.result')}
+                      value={t(`status.${activeReport.ok === false ? 'failed' : reportWarnings.length > 0 ? 'warning' : 'passed'}`)}
+                    />
+                    <Stat label={t('aixm.validation.warnings')} value={reportWarnings.length} />
+                    {Object.entries(reportSummary).map(([k, v]) => (
+                      <Stat key={k} label={featureLabel(k)} value={fmtNum(v)} />
                     ))}
-                  </select>
-                </div>
-              </div>
+                  </StatRow>
 
-              {/* Status Dashboard */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '20px' }}>
-                {[
-                  { label: 'Schema Validation', status: 'PASSED', color: '#10b981' },
-                  { label: 'Geometry Integrity', status: 'PASSED', color: '#10b981' },
-                  { label: 'AIRAC Code Consistency', status: 'PASSED', color: '#10b981' },
-                  { label: 'Quality Audit Alerts', status: validationReports[activeValidationId]?.warnings?.length || '2 Warnings', color: '#f59e0b' }
-                ].map((s, idx) => (
-                  <div key={idx} style={{ backgroundColor: '#020617', border: '1px solid #1e293b', borderRadius: '8px', padding: '16px' }}>
-                    <div style={{ fontSize: '12px', color: '#64748b', marginBottom: '4px' }}>{s.label}</div>
-                    <div style={{ fontSize: '16px', fontWeight: 700, color: s.color }}>{s.status}</div>
+                  {reportWarnings.length > 0 ? (
+                    <Alert tone="warning" title={`${t('aixm.validation.warnings')} (${reportWarnings.length})`}>
+                      <ul className="aixm-warning-list">
+                        {reportWarnings.map((w, i) => <li key={i}>{w}</li>)}
+                      </ul>
+                    </Alert>
+                  ) : (
+                    <Alert tone="success">{t('aixm.validation.noWarnings')}</Alert>
+                  )}
+
+                  <div>
+                    <div className="u-semibold u-mb-2">{t('aixm.validation.files')}</div>
+                    <DataTable
+                      compact
+                      rows={reportDetails}
+                      rowKey={(d, i) => `${d.file}-${i}`}
+                      emptyText={t('aixm.validation.noDetails')}
+                      columns={[
+                        { key: 'file', header: t('aixm.validation.col.file'), render: d => <span className="u-mono">{d.file}</span>, wrap: true },
+                        { key: 'group', header: t('aixm.validation.col.group'), render: d => d.group ? featureLabel(d.group) : '—' },
+                        { key: 'root', header: t('aixm.validation.col.root'), render: d => <span className="u-muted">{d.root || '—'}</span> },
+                        { key: 'count', header: t('aixm.validation.col.count'), align: 'right', render: d => fmtNum(d.featureCount ?? 0) },
+                        { key: 'warnings', header: t('aixm.validation.col.warnings'), align: 'right', render: d => fmtNum(d.warnings?.length || 0) },
+                        { key: 'status', header: t('common.status'), render: d => <StatusBadge status={d.status} /> },
+                      ]}
+                    />
                   </div>
-                ))}
-              </div>
-
-              {/* Warnings / Errors Log Console */}
-              <div style={{ backgroundColor: '#020617', border: '1px solid #1e293b', borderRadius: '8px', padding: '16px' }}>
-                <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', color: '#e2e8f0' }}>Auditor Log Console:</h4>
-                <div style={{
-                  fontFamily: 'Courier New, monospace',
-                  fontSize: '12px',
-                  backgroundColor: '#000',
-                  color: '#4ade80',
-                  padding: '16px',
-                  borderRadius: '6px',
-                  maxHeight: '300px',
-                  overflowY: 'auto',
-                  border: '1px solid #334155'
-                }}>
-                  <div>[INFO] {new Date().toISOString()} - Initializing AIXM Validation Pipeline</div>
-                  <div>[INFO] Checking message:AIXMBasicMessage structures and namespaces...</div>
-                  <div>[SUCCESS] Schema validation matches URN schema model aixm:5.1</div>
-                  <div>[INFO] Validating Aerodrome ElevatedPoint geometries...</div>
-                  <div style={{ color: '#fbbf24' }}>[WARN] W-003: ElevatedPoint elevation reference missing in 1 Navaid entity</div>
-                  <div>[INFO] Validating Airspace Boundary closure paths...</div>
-                  <div style={{ color: '#fbbf24' }}>[WARN] W-012: Airspace VVNB CTR upperLimit Reference standardizes to EGM_96</div>
-                  <div>[SUCCESS] 0 polygon overlap topology errors discovered.</div>
-                  <div>[SUCCESS] Validation finished successfully: 0 Errors, 2 Warnings.</div>
                 </div>
-              </div>
-            </div>
+              )}
+            </Panel>
           )}
 
           {/* Compare tab */}
           {activeTab === 'compare' && (
-            <div style={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '20px' }}>
-              <h3 style={{ margin: '0 0 16px 0', fontSize: '18px' }}>AIRAC Differential Comparison</h3>
-              
-              <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '12px', color: '#64748b', marginBottom: '6px' }}>Baseline dataset (A):</label>
-                  <select 
-                    value={compareA}
-                    onChange={(e) => setCompareA(e.target.value)}
-                    style={{ backgroundColor: '#1e293b', border: '1px solid #334155', color: 'var(--text)', padding: '8px 12px', borderRadius: '6px', fontSize: '14px', width: '220px' }}
-                  >
-                    {datasets.map(d => (
-                      <option key={d.id} value={d.id}>{d.version}</option>
-                    ))}
-                  </select>
-                </div>
-                
-                <span style={{ fontSize: '20px', color: '#64748b', marginTop: '16px' }}>VS</span>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '12px', color: '#64748b', marginBottom: '6px' }}>Alternative dataset (B):</label>
-                  <select 
-                    value={compareB}
-                    onChange={(e) => setCompareB(e.target.value)}
-                    style={{ backgroundColor: '#1e293b', border: '1px solid #334155', color: 'var(--text)', padding: '8px 12px', borderRadius: '6px', fontSize: '14px', width: '220px' }}
-                  >
-                    {datasets.map(d => (
-                      <option key={d.id} value={d.id}>{d.version}</option>
-                    ))}
-                  </select>
+            <Panel title={t('aixm.compare.title')}>
+              <div className="u-stack">
+                <div className="aixm-compare-form">
+                  <FormField label={t('aixm.compare.baseline')}>
+                    <Select value={compareA} onChange={(e) => setCompareA(e.target.value)}>
+                      {datasetOptions}
+                    </Select>
+                  </FormField>
+                  <FormField label={t('aixm.compare.alternative')}>
+                    <Select value={compareB} onChange={(e) => setCompareB(e.target.value)}>
+                      {datasetOptions}
+                    </Select>
+                  </FormField>
+                  <Button variant="primary" icon="fa-code-compare" loading={comparing} onClick={runComparison}>
+                    {comparing ? t('aixm.compare.running') : t('aixm.compare.run')}
+                  </Button>
                 </div>
 
-                <button 
-                  onClick={runComparison}
-                  disabled={comparing}
-                  style={{
-                    backgroundColor: '#2563eb',
-                    color: 'var(--text)',
-                    border: 'none',
-                    padding: '10px 20px',
-                    borderRadius: '6px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    marginTop: '18px',
-                    boxShadow: '0 4px 6px -1px rgba(37, 99, 235, 0.4)'
-                  }}
-                >
-                  {comparing ? 'Comparing...' : '⚖ Generate Diff Report'}
-                </button>
+                {comparisonResult ? (
+                  diffRows.length === 0 ? (
+                    <EmptyState compact title={t('aixm.compare.noChanges')} />
+                  ) : (
+                    <>
+                      <StatRow>
+                        <Stat label={t('aixm.compare.added')} value={diffCount('added')} />
+                        <Stat label={t('aixm.compare.removed')} value={diffCount('removed')} />
+                        <Stat label={t('aixm.compare.modified')} value={diffCount('modified')} />
+                      </StatRow>
+                      <DataTable
+                        compact
+                        rows={diffRows}
+                        rowKey={(r, i) => `${r.category}-${r.kind}-${i}`}
+                        columns={[
+                          { key: 'category', header: t('aixm.compare.col.category'), render: r => <span className="u-semibold">{r.category}</span> },
+                          { key: 'kind', header: t('aixm.compare.col.change'), render: r => <StatusBadge tone={DIFF_TONE[r.kind]} label={t(`aixm.compare.${r.kind}`)} /> },
+                          { key: 'item', header: t('aixm.compare.col.item'), render: r => r.item, wrap: true },
+                        ]}
+                      />
+                    </>
+                  )
+                ) : (
+                  <EmptyState compact title={t('aixm.compare.empty')} />
+                )}
               </div>
-
-              {comparisonResult ? (
-                <div style={{ borderTop: '1px solid #1e293b', paddingTop: '20px' }}>
-                  <h4 style={{ margin: '0 0 16px 0', fontSize: '16px', color: '#38bdf8' }}>Comparison Result Diff Summary</h4>
-                  
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-                    {comparisonResult.differences.map((diff: any, idx: number) => {
-                      const totalChanges = diff.added.length + diff.removed.length + diff.modified.length;
-                      
-                      return (
-                        <div key={idx} style={{ backgroundColor: '#020617', border: '1px solid #1e293b', borderRadius: '8px', padding: '16px' }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                            <strong style={{ fontSize: '14px' }}>{diff.category}</strong>
-                            <span style={{ fontSize: '12px', color: totalChanges > 0 ? '#38bdf8' : '#64748b' }}>{totalChanges} updates</span>
-                          </div>
-                          
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-                            {diff.added.map((item: string, i: number) => (
-                              <div key={i} style={{ color: '#10b981', display: 'flex', gap: '6px' }}>
-                                <span>+</span> <span>{item}</span>
-                              </div>
-                            ))}
-                            {diff.removed.map((item: string, i: number) => (
-                              <div key={i} style={{ color: '#ef4444', display: 'flex', gap: '6px' }}>
-                                <span>-</span> <span>{item}</span>
-                              </div>
-                            ))}
-                            {diff.modified.map((item: string, i: number) => (
-                              <div key={i} style={{ color: '#f59e0b', display: 'flex', gap: '6px' }}>
-                                <span>~</span> <span>{item}</span>
-                              </div>
-                            ))}
-                            {totalChanges === 0 && (
-                              <div style={{ color: '#64748b', fontStyle: 'italic' }}>No delta changes discovered.</div>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : (
-                <div style={{ padding: '40px', textAlign: 'center', color: '#64748b', border: '1px dashed #334155', borderRadius: '8px' }}>
-                  Select the datasets above and click compare to audit geometric and element variations.
-                </div>
-              )}
-            </div>
+            </Panel>
           )}
 
+          {/* Aerodrome Layout tab */}
+          {activeTab === 'aerodrome-layout' && (
+            <AerodromeLayoutTab />
+          )}
         </div>
 
-        {/* Detailed drawer panel */}
+        {/* Dataset detail panel */}
         {selectedDataset && (
-          <div style={{
-            backgroundColor: '#0f172a',
-            border: '1px solid #1e293b',
-            borderRadius: '12px',
-            padding: '20px',
-            alignSelf: 'start',
-            boxShadow: '-4px 4px 15px rgba(0,0,0,0.3)',
-            animation: 'slideInRight 0.3s ease-out'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '16px', color: '#38bdf8' }}>Dataset Breakdown</h3>
-              <button 
-                onClick={() => setSelectedDataset(null)}
-                style={{ background: 'none', border: 'none', color: '#64748b', fontSize: '18px', cursor: 'pointer' }}
-              >
-                ✕
-              </button>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <Panel
+            title={t('aixm.detail.title')}
+            actions={<Button variant="ghost" size="sm" icon="fa-xmark" iconOnly title={t('common.close')} aria-label={t('common.close')} onClick={() => setSelectedDataset(null)} />}
+          >
+            <div className="u-stack">
+              <DefinitionList
+                columns={1}
+                items={[
+                  { label: t('aixm.datasets.col.version'), value: <span className="u-semibold">{selectedDataset.version}</span> },
+                  { label: t('aixm.detail.id'), value: String(selectedDataset.id), mono: true },
+                  { label: t('common.status'), value: <StatusBadge status={selectedDataset.status} /> },
+                  { label: t('aixm.datasets.col.effective'), value: selectedDataset.effective },
+                  { label: t('aixm.datasets.col.imported'), value: selectedDataset.imported },
+                  { label: t('aixm.datasets.col.items'), value: <span className="u-num">{fmtNum(selectedDataset.items)}</span> },
+                ]}
+              />
               <div>
-                <label style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase' }}>Cycle Version</label>
-                <div style={{ fontWeight: 600, fontSize: '15px' }}>{selectedDataset.version}</div>
-              </div>
-
-              <div>
-                <label style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase' }}>Operational Status</label>
-                <div style={{ marginTop: '4px' }}>
-                  <span style={{ 
-                    backgroundColor: selectedDataset.status === 'ACTIVE' ? 'rgba(16,185,129,0.15)' : 'rgba(245,158,11,0.15)',
-                    color: selectedDataset.status === 'ACTIVE' ? '#10b981' : '#f59e0b',
-                    padding: '3px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 700
-                  }}>
-                    {selectedDataset.status}
-                  </span>
-                </div>
-              </div>
-
-              <div>
-                <label style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase' }}>Effective Date</label>
-                <div style={{ fontSize: '14px' }}>{selectedDataset.effective}</div>
-              </div>
-
-              <div>
-                <label style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase' }}>Audited Entities Breakdown</label>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '6px', fontSize: '13px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #1e293b', paddingBottom: '4px' }}>
-                    <span style={{ color: '#94a3b8' }}>Aerodromes (AD)</span>
-                    <span style={{ fontWeight: 600 }}>{(selectedDataset as any).features?.aerodromes || 22}</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #1e293b', paddingBottom: '4px' }}>
-                    <span style={{ color: '#94a3b8' }}>Runways (RWY)</span>
-                    <span style={{ fontWeight: 600 }}>{(selectedDataset as any).features?.runways || 26}</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #1e293b', paddingBottom: '4px' }}>
-                    <span style={{ color: '#94a3b8' }}>Significant Points</span>
-                    <span style={{ fontWeight: 600 }}>{(selectedDataset as any).features?.designatedPoints || 972}</span>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #1e293b', paddingBottom: '4px' }}>
-                    <span style={{ color: '#94a3b8' }}>Controlled Airspaces</span>
-                    <span style={{ fontWeight: 600 }}>{(selectedDataset as any).features?.airspaces || 242}</span>
-                  </div>
-                </div>
+                <div className="u-semibold u-mb-2">{t('aixm.detail.features')}</div>
+                {selectedFeatures && Object.keys(selectedFeatures).length > 0 ? (
+                  <DataTable
+                    compact
+                    rows={Object.entries(selectedFeatures)}
+                    rowKey={([k]) => k}
+                    columns={[
+                      { key: 'group', header: t('aixm.import.col.group'), render: ([k]) => featureLabel(k) },
+                      { key: 'count', header: t('aixm.import.col.count'), align: 'right', render: ([, v]) => fmtNum(v) },
+                    ]}
+                  />
+                ) : (
+                  <EmptyState compact title={t('aixm.detail.featuresEmpty')} />
+                )}
               </div>
             </div>
-          </div>
+          </Panel>
         )}
-        
-        {/* Aerodrome Layout Tab */}
-        {activeTab === 'aerodrome-layout' && (
-          <AerodromeLayoutTab />
-        )}
-
       </div>
-
-      <style>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-        @keyframes slideIn {
-          from { transform: translateY(20px); opacity: 0; }
-          to { transform: translateY(0); opacity: 1; }
-        }
-        @keyframes slideInRight {
-          from { transform: translateX(20px); opacity: 0; }
-          to { transform: translateX(0); opacity: 1; }
-        }
-      `}</style>
-
     </div>
   );
 };

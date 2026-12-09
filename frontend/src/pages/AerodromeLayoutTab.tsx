@@ -1,4 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { useI18n } from '../i18n';
+import { formatDateTime, formatNumber } from '../utils/format';
+import {
+  Panel, DataTable, StatusBadge, EmptyState, Alert, Button, FormField, Input, Select,
+} from '../components/ui';
+import '../styles/pages/aixm.css';
 
 interface Dataset {
   id: string;
@@ -12,6 +18,7 @@ interface Dataset {
 }
 
 export const AerodromeLayoutTab = () => {
+  const { t, language } = useI18n();
   const [datasets, setDatasets] = useState<Dataset[]>([]);
   const [activeDatasetId, setActiveDatasetId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -26,7 +33,7 @@ export const AerodromeLayoutTab = () => {
     try {
       const res = await fetch('/api/aerodrome-layout/datasets');
       if (res.ok) setDatasets(await res.json());
-      
+
       const activeRes = await fetch('/api/aerodrome-layout/active');
       if (activeRes.ok) {
         const active = await activeRes.json();
@@ -67,7 +74,7 @@ export const AerodromeLayoutTab = () => {
         body: JSON.stringify({ sourcePath: selectedPath, datasetName })
       });
       if (res.ok) {
-        alert("Import started in background. Refresh datasets later.");
+        alert(t('aixm.layout.importStarted'));
       }
     } catch (e) {
       console.error(e);
@@ -81,7 +88,7 @@ export const AerodromeLayoutTab = () => {
       const res = await fetch(`/api/aerodrome-layout/datasets/${id}/activate`, { method: 'POST' });
       if (res.ok) {
         fetchDatasets();
-        alert("Dataset activated for Live Simulation");
+        alert(t('aixm.layout.activated'));
       }
     } catch (e) {
       console.error(e);
@@ -100,118 +107,116 @@ export const AerodromeLayoutTab = () => {
     }
   };
 
+  const num = (n: unknown) => formatNumber(typeof n === 'number' ? n : Number(n) || 0, language);
+
+  /* Trạng thái bộ dữ liệu sơ đồ: 'ready' chưa có trong status.* dùng chung, dùng nhãn riêng của trang. */
+  const statusBadge = (ds: Dataset) => {
+    if (activeDatasetId === ds.id) return <StatusBadge status="active" />;
+    const key = (ds.status || '').toLowerCase();
+    if (key === 'ready') return <StatusBadge label={t('aixm.layout.status.ready')} tone="neutral" />;
+    return <StatusBadge status={ds.status} />;
+  };
+
   return (
-    <div style={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '20px' }}>
-      <h3 style={{ margin: '0 0 16px 0', fontSize: '18px', fontWeight: 600 }}>Quản lý sơ đồ mặt đất sân bay (Aerodrome Layout)</h3>
-      
-      {/* Discovery Panel */}
-      <div style={{ marginBottom: '24px', padding: '16px', backgroundColor: '#020617', borderRadius: '8px', border: '1px solid #1e293b' }}>
-        <h4 style={{ margin: '0 0 12px 0', color: '#f8fafc' }}>Source Discovery</h4>
-        <button 
-          onClick={handleDiscover} disabled={loading}
-          style={{ padding: '8px 16px', background: '#38bdf8', color: '#0f172a', border: 'none', borderRadius: '6px', fontWeight: 600, cursor: 'pointer', marginBottom: '12px' }}
-        >
-          {loading ? 'Scanning...' : 'Discover X-Plane Data'}
-        </button>
-
-        {discoverResult && (
-          <div style={{ marginTop: '12px' }}>
-            {discoverResult.candidatePaths.length > 0 ? (
-              <div>
-                <p style={{ color: '#94a3b8', fontSize: '13px' }}>Found candidate paths:</p>
-                <select 
-                  value={selectedPath} onChange={e => setSelectedPath(e.target.value)}
-                  style={{ width: '100%', padding: '8px', background: '#0f172a', color: 'white', border: '1px solid #334155', borderRadius: '4px', marginBottom: '12px' }}
-                >
-                  {discoverResult.candidatePaths.map((p: any) => (
-                    <option key={p.path} value={p.path}>{p.path} ({Math.round(p.confidence*100)}% match)</option>
-                  ))}
-                </select>
-                <input 
-                  type="text" value={datasetName} onChange={e => setDatasetName(e.target.value)}
-                  placeholder="Dataset Name"
-                  style={{ width: '100%', padding: '8px', background: '#0f172a', color: 'white', border: '1px solid #334155', borderRadius: '4px', marginBottom: '12px', boxSizing: 'border-box' }}
-                />
-                <button 
-                  onClick={handleImport} disabled={importing}
-                  style={{ padding: '8px 16px', background: '#10b981', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 600, cursor: 'pointer' }}
-                >
-                  {importing ? 'Importing...' : 'Import Vietnam Airports'}
-                </button>
-              </div>
-            ) : (
-              <p style={{ color: '#ef4444', fontSize: '13px' }}>No paths found. Please check your data directory.</p>
-            )}
+    <div className="u-stack">
+      <Panel title={t('aixm.layout.source')} subtitle={t('aixm.layout.title')}>
+        <div className="u-stack">
+          <div>
+            <Button icon="fa-magnifying-glass" loading={loading} onClick={handleDiscover}>
+              {loading ? t('aixm.layout.scanning') : t('aixm.layout.discover')}
+            </Button>
           </div>
-        )}
-      </div>
 
-      {/* Dataset List */}
-      <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-          <h4 style={{ margin: 0, color: '#f8fafc' }}>Extracted Datasets</h4>
-          <button onClick={fetchDatasets} style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', fontSize: '13px' }}>🔄 Refresh</button>
-        </div>
-        
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
-          <thead>
-            <tr style={{ borderBottom: '1px solid #1e293b', color: '#94a3b8' }}>
-              <th style={{ padding: '8px' }}>Name</th>
-              <th style={{ padding: '8px' }}>Airports</th>
-              <th style={{ padding: '8px' }}>Features</th>
-              <th style={{ padding: '8px' }}>Status</th>
-              <th style={{ padding: '8px', textAlign: 'right' }}>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {datasets.map(ds => (
-              <tr key={ds.id} style={{ borderBottom: '1px solid #1e293b' }}>
-                <td style={{ padding: '8px' }}>
-                  <div style={{ fontWeight: 600 }}>{ds.name}</div>
-                  <div style={{ fontSize: '11px', color: '#64748b' }}>{new Date(ds.updatedAt).toLocaleString()}</div>
-                </td>
-                <td style={{ padding: '8px' }}>{ds.vietnamAirportCount}</td>
-                <td style={{ padding: '8px', fontSize: '12px', color: '#94a3b8' }}>
-                  RWY: {ds.featureCounts?.runways || 0} | TWY: {ds.featureCounts?.taxiways || 0}
-                </td>
-                <td style={{ padding: '8px' }}>
-                  {activeDatasetId === ds.id ? (
-                    <span style={{ color: '#10b981', fontWeight: 600 }}>ACTIVE</span>
-                  ) : (
-                    <span style={{ color: '#94a3b8' }}>{ds.status.toUpperCase()}</span>
-                  )}
-                </td>
-                <td style={{ padding: '8px', textAlign: 'right' }}>
-                  <button onClick={() => loadAirports(ds.id)} style={{ marginRight: '8px', padding: '4px 8px', background: '#1e293b', color: '#e2e8f0', border: '1px solid #334155', borderRadius: '4px', cursor: 'pointer' }}>View Airports</button>
-                  {activeDatasetId !== ds.id && (
-                    <button onClick={() => handleActivate(ds.id)} style={{ padding: '4px 8px', background: '#0284c7', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>Activate</button>
-                  )}
-                </td>
-              </tr>
-            ))}
-            {datasets.length === 0 && (
-              <tr><td colSpan={5} style={{ padding: '16px', textAlign: 'center', color: '#64748b' }}>No datasets found</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Airports List */}
-      {selectedDataset && (
-        <div style={{ marginTop: '24px', padding: '16px', backgroundColor: '#020617', borderRadius: '8px', border: '1px solid #1e293b' }}>
-          <h4 style={{ margin: '0 0 12px 0', color: '#f8fafc' }}>Airports in Dataset</h4>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '8px' }}>
-            {airports.map(apt => (
-              <div key={apt.icao} style={{ padding: '8px', border: '1px solid #334155', borderRadius: '4px', backgroundColor: '#0f172a' }}>
-                <div style={{ fontWeight: 600, color: '#facc15' }}>{apt.icao}</div>
-                <div style={{ fontSize: '11px', color: '#cbd5e1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{apt.name}</div>
-                <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '4px' }}>
-                  R: {apt.features?.runways} | A: {apt.features?.aprons} | T: {apt.features?.taxiways}
+          {discoverResult && (
+            discoverResult.candidatePaths.length > 0 ? (
+              <div className="u-stack">
+                <FormField label={t('aixm.layout.candidates')}>
+                  <Select value={selectedPath} onChange={e => setSelectedPath(e.target.value)}>
+                    {discoverResult.candidatePaths.map((p: any) => (
+                      <option key={p.path} value={p.path}>{p.path} ({Math.round(p.confidence * 100)}% {t('aixm.layout.match')})</option>
+                    ))}
+                  </Select>
+                </FormField>
+                <FormField label={t('aixm.layout.datasetName')}>
+                  <Input value={datasetName} onChange={e => setDatasetName(e.target.value)} />
+                </FormField>
+                <div>
+                  <Button variant="primary" icon="fa-download" loading={importing} onClick={handleImport}>
+                    {importing ? t('aixm.layout.importing') : t('aixm.layout.import')}
+                  </Button>
                 </div>
               </div>
-            ))}
-          </div>
+            ) : (
+              <Alert tone="danger">{t('aixm.layout.noPaths')}</Alert>
+            )
+          )}
         </div>
+      </Panel>
+
+      <Panel
+        title={t('aixm.layout.datasets')}
+        flush
+        actions={<Button variant="ghost" size="sm" icon="fa-rotate" onClick={fetchDatasets}>{t('common.refresh')}</Button>}
+      >
+        <DataTable
+          rows={datasets}
+          rowKey={ds => ds.id}
+          selectedKey={selectedDataset}
+          emptyText={t('aixm.layout.datasetsEmpty')}
+          columns={[
+            {
+              key: 'name', header: t('common.name'), wrap: true,
+              render: ds => (
+                <>
+                  <div className="u-semibold">{ds.name}</div>
+                  <div className="u-sm u-muted">{formatDateTime(ds.updatedAt, language)}</div>
+                </>
+              ),
+            },
+            { key: 'airports', header: t('aixm.layout.col.airports'), align: 'right', render: ds => num(ds.vietnamAirportCount) },
+            {
+              key: 'features', header: t('aixm.layout.col.features'),
+              render: ds => (
+                <span className="u-muted u-sm">
+                  {t('aixm.layout.col.runways')}: {num(ds.featureCounts?.runways || 0)} · {t('aixm.layout.col.taxiways')}: {num(ds.featureCounts?.taxiways || 0)}
+                </span>
+              ),
+            },
+            { key: 'status', header: t('common.status'), render: ds => statusBadge(ds) },
+            {
+              key: 'actions', header: t('common.actions'), align: 'right',
+              render: ds => (
+                <div className="u-flex">
+                  <Button size="sm" onClick={() => loadAirports(ds.id)}>{t('aixm.layout.viewAirports')}</Button>
+                  {activeDatasetId !== ds.id && (
+                    <Button size="sm" variant="primary" onClick={() => handleActivate(ds.id)}>{t('common.activate')}</Button>
+                  )}
+                </div>
+              ),
+            },
+          ]}
+        />
+      </Panel>
+
+      {selectedDataset && (
+        <Panel title={t('aixm.layout.airportsTitle')} flush>
+          {airports.length === 0 ? (
+            <EmptyState compact title={t('aixm.layout.airportsEmpty')} />
+          ) : (
+            <DataTable
+              compact
+              rows={airports}
+              rowKey={(apt, i) => apt.icao || String(i)}
+              columns={[
+                { key: 'icao', header: t('aixm.layout.col.icao'), render: apt => <span className="u-mono u-semibold">{apt.icao}</span> },
+                { key: 'name', header: t('common.name'), render: apt => apt.name, wrap: true },
+                { key: 'runways', header: t('aixm.layout.col.runways'), align: 'right', render: apt => num(apt.features?.runways) },
+                { key: 'aprons', header: t('aixm.layout.col.aprons'), align: 'right', render: apt => num(apt.features?.aprons) },
+                { key: 'taxiways', header: t('aixm.layout.col.taxiways'), align: 'right', render: apt => num(apt.features?.taxiways) },
+              ]}
+            />
+          )}
+        </Panel>
       )}
     </div>
   );
