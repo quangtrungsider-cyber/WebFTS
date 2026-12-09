@@ -53,8 +53,8 @@ const LiveSimulationConsoleWrapper: React.FC = () => {
   return (
     <>
       {/* This wrapper acts as a controller for the legacy DOM nodes. */}
-      <div style={{ display: 'none' }} data-testid="live-simulation-controller"></div>
-      
+      <div className="u-hidden" data-testid="live-simulation-controller"></div>
+
       {/* Render the new Scenario Launcher over the legacy simulation */}
       <ScenarioLauncher />
     </>

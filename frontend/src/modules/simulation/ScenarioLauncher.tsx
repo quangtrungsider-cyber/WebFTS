@@ -6,12 +6,32 @@ import { recordingApi } from '../../services/recordingApi';
 import { AircraftTrackSample, SimulationEvent, CommandLogEntry, ConflictLogEntry, RecordingStatus } from '../../types/models';
 import PlaybackTimeline from '../../ui/PlaybackTimeline';
 import { useAuth } from '../../auth/AuthProvider';
+import { useI18n } from '../../i18n';
+import { formatDateTime } from '../../utils/format';
+import {
+  Button, Input, Modal, StatusBadge, Alert, EmptyState, LoadingState, DefinitionList, Stat,
+} from '../../components/ui';
+import type { BadgeTone } from '../../components/ui';
+import '../../styles/pages/scenario-launcher.css';
+
+/** Tông màu badge theo trạng thái ghi (nhãn dịch qua launcher.status.*). */
+const RECORDING_TONE: Record<RecordingStatus, BadgeTone> = {
+  idle: 'neutral',
+  recording: 'danger',
+  stopped: 'warning',
+  saved: 'success',
+  failed: 'danger',
+};
 
 const ScenarioLauncher: React.FC = () => {
   const [searchParams] = useSearchParams();
   const initialFile = searchParams.get('scenarioFile');
   const { hasPermission } = useAuth();
   const isAdmin = hasPermission('scenarios.write');
+  const { t, language } = useI18n();
+  /** t() kèm thay chỗ giữ {name}, {cmd}, {error}, {text}. */
+  const tr = (key: string, vars: Record<string, string> = {}) =>
+    Object.entries(vars).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(v), t(key));
 
   const [files, setFiles] = useState<ScenarioFile[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -138,7 +158,7 @@ const ScenarioLauncher: React.FC = () => {
       };
 
       if (!selectedFile) {
-        alert("Warning: No scenario selected. Recording will be saved without scenario binding.");
+        alert(t('launcher.noScenarioForRecording'));
       }
 
       setRecordingStatus('recording');
@@ -201,7 +221,7 @@ const ScenarioLauncher: React.FC = () => {
       }
     } catch (err: any) {
       setRecordingStatus('failed');
-      alert(`Failed to start recording: ${err.message}`);
+      alert(tr('launcher.startRecordingFailed', { error: err.message }));
     }
   };
 
@@ -232,7 +252,7 @@ const ScenarioLauncher: React.FC = () => {
       setRecordingStatus('stopped');
     } catch (err: any) {
       setRecordingStatus('failed');
-      alert(`Failed to stop recording: ${err.message}`);
+      alert(tr('launcher.stopRecordingFailed', { error: err.message }));
     }
   };
 
@@ -484,7 +504,7 @@ const ScenarioLauncher: React.FC = () => {
 
   const handleDeleteScn = async () => {
     if (!selectedFileName) return;
-    if (!window.confirm(`Xóa kịch bản "${selectedFileName}"? Hành động này không thể hoàn tác.`)) return;
+    if (!window.confirm(tr('launcher.confirmDelete', { name: selectedFileName }))) return;
     try {
       await scenarioFileApi.deleteScenarioFile(selectedFileName);
       setSelectedFileName(null);
@@ -496,24 +516,15 @@ const ScenarioLauncher: React.FC = () => {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text)
-      .then(() => alert(`Copied: ${text}`))
-      .catch(() => alert('Failed to copy'));
+      .then(() => alert(tr('launcher.copied', { text })))
+      .catch(() => alert(t('launcher.copyFailed')));
   };
 
   const getCommandInput = (): HTMLInputElement | null => {
     return document.getElementById('console-input') as HTMLInputElement;
   };
 
-  const formatFileDate = (isoString: string): string => {
-    const d = new Date(isoString);
-    if (isNaN(d.getTime())) return '';
-    const hh = d.getHours().toString().padStart(2, '0');
-    const mm = d.getMinutes().toString().padStart(2, '0');
-    const dd = d.getDate().toString().padStart(2, '0');
-    const mo = (d.getMonth() + 1).toString().padStart(2, '0');
-    const yyyy = d.getFullYear();
-    return `${hh}:${mm} ${dd}/${mo}/${yyyy}`;
-  };
+  const formatFileDate = (isoString: string): string => formatDateTime(isoString, language);
 
   const handleImportScenarioClick = () => {
     fileInputRef.current?.click();
@@ -525,12 +536,12 @@ const ScenarioLauncher: React.FC = () => {
     if (!file) return;
 
     if (!file.name.toLowerCase().endsWith('.scn')) {
-      alert('Chỉ chấp nhận file .scn');
+      alert(t('launcher.onlyScn'));
       return;
     }
 
     const existing = files.find(f => f.fileName.toLowerCase() === file.name.toLowerCase());
-    if (existing && !window.confirm(`Đã tồn tại kịch bản "${file.name}" trên server. Ghi đè?`)) {
+    if (existing && !window.confirm(tr('launcher.confirmOverwrite', { name: file.name }))) {
       return;
     }
 
@@ -540,7 +551,7 @@ const ScenarioLauncher: React.FC = () => {
       loadFiles();
       setSelectedFileName(result.file.fileName);
     } catch (err) {
-      alert(`Import kịch bản thất bại: ${(err as Error).message}`);
+      alert(tr('launcher.importFailed', { error: (err as Error).message }));
     } finally {
       setUploading(false);
     }
@@ -565,14 +576,13 @@ const ScenarioLauncher: React.FC = () => {
       const result = await response.json();
       if (!result.success) {
         alert(
-          `Failed to run scenario "${cleanCmd}":\n\n${result.error || 'Command failed'}\n\n` +
-          `If this persists, check that the simulation engine (Vatm-Engine) is still running -- ` +
-          `it may have crashed. Restarting the application usually resolves this.`
+          tr('launcher.runFailed', { cmd: cleanCmd, error: result.error || t('launcher.commandFailed') }) +
+          '\n\n' + t('launcher.runFailedHint')
         );
         return;
       }
     } catch (err: any) {
-      alert(`Failed to run scenario "${cleanCmd}": ${err.message}`);
+      alert(tr('launcher.runFailed', { cmd: cleanCmd, error: err.message }));
       return;
     }
 
@@ -606,135 +616,47 @@ const ScenarioLauncher: React.FC = () => {
     setShowRunConfirm(true);
   };
 
-  // Render trigger buttons inside legacy sidebar via Portal
+  // Render trigger buttons inside legacy sidebar via Portal.
+  // Khu vực này nằm trong DOM của màn hình bản đồ nên mang data-theme="dark" để token luôn tối.
   const sidebarBtnsPortal = sidebarContainer ? ReactDOM.createPortal(
-    <div style={{ display: 'flex', flexDirection: 'column', width: '100%', gap: '8px', padding: '12px 0 4px 0', boxSizing: 'border-box' }}>
-      
-      {/* Styles for premium sidebar buttons */}
-      <style dangerouslySetInnerHTML={{__html: `
-        .premium-sidebar-btn {
-          width: calc(100% - 24px);
-          margin: 0 12px;
-          padding: 10px 14px;
-          border-radius: 6px;
-          border: 1px solid rgba(255,255,255,0.06);
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          font-weight: bold;
-          font-size: 11px;
-          letter-spacing: 0.3px;
-          transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-          outline: none;
-        }
-
-        .btn-launcher-theme {
-          background: linear-gradient(135deg, rgba(20, 30, 45, 0.95), rgba(10, 15, 25, 0.98));
-          color: #e2e8f0;
-          border-left: 3px solid #00ccff;
-        }
-        .btn-launcher-theme:hover {
-          background: linear-gradient(135deg, rgba(0, 204, 255, 0.1), rgba(10, 15, 25, 0.98));
-          border-left: 3px solid #00e5ff;
-          box-shadow: 0 0 12px rgba(0, 204, 255, 0.25);
-          transform: translateY(-1px);
-        }
-        .btn-launcher-theme.active {
-          background: linear-gradient(135deg, rgba(0, 204, 255, 0.18), rgba(10, 15, 25, 0.98));
-          box-shadow: 0 0 15px rgba(0, 204, 255, 0.35);
-          border-left: 3px solid #00ccff;
-        }
-
-        .btn-recorder-theme {
-          background: linear-gradient(135deg, rgba(20, 30, 45, 0.95), rgba(10, 15, 25, 0.98));
-          color: #e2e8f0;
-          border-left: 3px solid #ff4d4d;
-        }
-        .btn-recorder-theme:hover {
-          background: linear-gradient(135deg, rgba(255, 77, 77, 0.1), rgba(10, 15, 25, 0.98));
-          border-left: 3px solid #ff6666;
-          box-shadow: 0 0 12px rgba(255, 77, 77, 0.25);
-          transform: translateY(-1px);
-        }
-        .btn-recorder-theme.active {
-          background: linear-gradient(135deg, rgba(255, 77, 77, 0.18), rgba(10, 15, 25, 0.98));
-          box-shadow: 0 0 15px rgba(255, 77, 77, 0.35);
-          border-left: 3px solid #ff4d4d;
-        }
-
-        .btn-replay-theme {
-          background: linear-gradient(135deg, rgba(20, 30, 45, 0.95), rgba(10, 15, 25, 0.98));
-          color: #e2e8f0;
-          border-left: 3px solid #ffb900;
-        }
-        .btn-replay-theme:hover {
-          background: linear-gradient(135deg, rgba(255, 185, 0, 0.1), rgba(10, 15, 25, 0.98));
-          border-left: 3px solid #ffd000;
-          box-shadow: 0 0 12px rgba(255, 185, 0, 0.25);
-          transform: translateY(-1px);
-        }
-        .btn-replay-theme.active {
-          background: linear-gradient(135deg, rgba(255, 185, 0, 0.18), rgba(10, 15, 25, 0.98));
-          box-shadow: 0 0 15px rgba(255, 185, 0, 0.35);
-          border-left: 3px solid #ffb900;
-        }
-
-        .pulsing-dot-sidebar {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background-color: #ff4d4d;
-          box-shadow: 0 0 8px #ff4d4d;
-          animation: pulse-dot-sidebar-key 1s infinite alternate;
-        }
-        @keyframes pulse-dot-sidebar-key {
-          from { transform: scale(0.9); opacity: 0.6; }
-          to { transform: scale(1.2); opacity: 1; box-shadow: 0 0 12px #ff4d4d; }
-        }
-      `}} />
-
-      {/* Button 1: Scenario Launcher */}
-      <button
+    <div className="launcher-sidebar" data-theme="dark">
+      <Button
         onClick={() => setIsLauncherOpen(prev => !prev)}
-        className={`premium-sidebar-btn btn-launcher-theme ${isLauncherOpen ? 'active' : ''}`}
+        active={isLauncherOpen}
+        icon="fa-folder-open"
+        aria-expanded={isLauncherOpen}
       >
-        <span style={{ fontSize: '14px', filter: 'drop-shadow(0 0 4px #00ccff)' }}>📁</span>
-        <span style={{ flex: 1 }}>Scenario Launcher</span>
-        <i className={`fa-solid ${isLauncherOpen ? 'fa-chevron-left' : 'fa-chevron-right'}`} style={{ fontSize: '10px', opacity: 0.6 }}></i>
-      </button>
+        <span className="launcher-sidebar__label">{t('launcher.sidebar.launcher')}</span>
+        <i className={`fa-solid ${isLauncherOpen ? 'fa-chevron-left' : 'fa-chevron-right'} launcher-sidebar__chevron`} aria-hidden="true" />
+      </Button>
 
-      {/* Button 2: Simulation Recorder */}
-      <button
+      <Button
         onClick={() => setIsRecorderOpen(prev => !prev)}
-        className={`premium-sidebar-btn btn-recorder-theme ${isRecorderOpen ? 'active' : ''}`}
+        active={isRecorderOpen}
+        icon="fa-circle-dot"
+        aria-expanded={isRecorderOpen}
       >
-        {recordingStatus === 'recording' ? (
-          <div className="pulsing-dot-sidebar" style={{ marginRight: '2px' }} />
-        ) : (
-          <span style={{ fontSize: '14px', filter: 'drop-shadow(0 0 4px #ff4d4d)' }}>🔴</span>
-        )}
-        <span style={{ flex: 1 }}>Simulation Recorder</span>
+        <span className="launcher-sidebar__label">{t('launcher.sidebar.recorder')}</span>
         {recordingStatus === 'recording' && (
-          <span style={{ fontSize: '9px', backgroundColor: 'rgba(255,77,77,0.2)', color: '#ff4d4d', padding: '1px 5px', borderRadius: '4px', marginRight: '4px' }}>REC</span>
+          <StatusBadge tone="danger" dot label={t('launcher.status.recording')} />
         )}
-        <i className={`fa-solid ${isRecorderOpen ? 'fa-chevron-left' : 'fa-chevron-right'}`} style={{ fontSize: '10px', opacity: 0.6 }}></i>
-      </button>
+        <i className={`fa-solid ${isRecorderOpen ? 'fa-chevron-left' : 'fa-chevron-right'} launcher-sidebar__chevron`} aria-hidden="true" />
+      </Button>
 
-      {/* Button 3: Simulation Replay (Playback Timeline) */}
-      <button
+      <Button
         onClick={() => setIsTimelineOpen(prev => !prev)}
-        className={`premium-sidebar-btn btn-replay-theme ${isTimelineOpen ? 'active' : ''}`}
+        active={isTimelineOpen}
+        icon="fa-clock-rotate-left"
+        aria-expanded={isTimelineOpen}
       >
-        <span style={{ fontSize: '14px', filter: 'drop-shadow(0 0 4px #ffb900)' }}>⏱</span>
-        <span style={{ flex: 1 }}>Simulation Replay</span>
-        <i className={`fa-solid ${isTimelineOpen ? 'fa-chevron-down' : 'fa-chevron-up'}`} style={{ fontSize: '10px', opacity: 0.6 }}></i>
-      </button>
-
+        <span className="launcher-sidebar__label">{t('launcher.sidebar.playback')}</span>
+        <i className={`fa-solid ${isTimelineOpen ? 'fa-chevron-down' : 'fa-chevron-up'} launcher-sidebar__chevron`} aria-hidden="true" />
+      </Button>
     </div>,
     sidebarContainer
   ) : null;
+
+  const cleanIcCommand = selectedFile ? selectedFile.icCommand.replace(/\.scn$/i, '') : '';
 
   return (
     <>
@@ -744,630 +666,234 @@ const ScenarioLauncher: React.FC = () => {
       {/* Playback Timeline – fixed bar at bottom of screen */}
       {isTimelineOpen && <PlaybackTimeline onClose={() => setIsTimelineOpen(false)} />}
 
-      {/* Panel 1: Floating Draggable Scenario Launcher */}
-      {isLauncherOpen && (
-        <div style={{
-          position: 'absolute',
-          top: `${launcherPos.y}px`,
-          left: `${launcherPos.x}px`,
-          zIndex: 1000,
-          width: '400px',
-          backgroundColor: 'rgba(20, 20, 20, 0.95)',
-          border: '1px solid rgba(0, 204, 255, 0.25)',
-          borderRadius: '8px',
-          boxShadow: '0 12px 32px rgba(0,0,0,0.6)',
-          display: 'flex',
-          flexDirection: 'column',
-          maxHeight: 'calc(100vh - 120px)',
-          backdropFilter: 'blur(10px)',
-          userSelect: isLauncherDragging ? 'none' : 'auto'
-        }}>
-          {/* Header */}
-          <div
-            onMouseDown={handleLauncherMouseDown}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              padding: '12px 18px',
-              borderBottom: '1px solid rgba(0, 204, 255, 0.15)',
-              backgroundColor: 'rgba(30, 30, 30, 0.8)',
-              borderTopLeftRadius: '8px',
-              borderTopRightRadius: '8px',
-              cursor: 'move'
-            }}
+      {/* Lớp phủ trên màn hình bản đồ: luôn dùng bộ token tối */}
+      <div className="launcher-root" data-theme="dark">
+        {/* Panel 1: Floating Draggable Scenario Launcher */}
+        {isLauncherOpen && (
+          <section
+            className={`launcher-float ${isLauncherDragging ? 'is-dragging' : ''}`.trim()}
+            style={{ top: `${launcherPos.y}px`, left: `${launcherPos.x}px` }}
+            aria-label={t('launcher.title')}
           >
-            <h3 style={{ margin: 0, fontSize: '13px', color: '#00ccff', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold', letterSpacing: '0.5px' }}>
-              <span>📁</span> Scenario Launcher
-            </h3>
-            <button
-              onClick={() => setIsLauncherOpen(false)}
-              style={{
-                backgroundColor: 'transparent',
-                color: '#ff4d4d',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '22px',
-                fontWeight: 'bold',
-                padding: '0 5px',
-                lineHeight: '1',
-                transition: 'color 0.2s'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#ff1a1a'}
-              onMouseLeave={(e) => e.currentTarget.style.color = '#ff4d4d'}
-              title="Close"
-            >
-              &times;
-            </button>
-          </div>
-
-          {/* Search & List */}
-          <div style={{ padding: '15px' }}>
-            <input
-              placeholder="Search scenarios..."
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%', padding: '8px 12px', backgroundColor: '#111', color: 'white',
-                border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', marginBottom: '12px',
-                boxSizing: 'border-box', outline: 'none', fontSize: '12px', transition: 'border-color 0.2s'
-              }}
-              onFocus={(e) => e.currentTarget.style.borderColor = '#00ccff'}
-              onBlur={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'}
-            />
-
-            <div style={{ maxHeight: '220px', overflowY: 'auto', border: '1px solid #333', borderRadius: '6px', backgroundColor: '#141414' }}>
-              {loading ? <div style={{ padding: '12px', color: '#888', fontSize: '12px' }}>Loading...</div> : null}
-              {error ? <div style={{ padding: '12px', color: '#f44336', fontSize: '12px' }}>{error}</div> : null}
-              {!loading && !error && filteredFiles.length === 0 ? (
-                <div style={{ padding: '12px', color: '#888', fontSize: '12px' }}>No scenario files found. Export .scn from Scenario Builder.</div>
-              ) : null}
-              {filteredFiles.map(f => (
-                <div
-                  key={f.fileName}
-                  onClick={() => setSelectedFileName(f.fileName)}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '10px',
-                    padding: '10px 12px',
-                    fontSize: '12px',
-                    cursor: 'pointer',
-                    borderBottom: '1px solid #222',
-                    backgroundColor: selectedFileName === f.fileName ? 'rgba(0, 204, 255, 0.15)' : 'transparent',
-                    color: selectedFileName === f.fileName ? '#00ccff' : '#ccc',
-                    fontWeight: selectedFileName === f.fileName ? 'bold' : 'normal',
-                    transition: 'all 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => {
-                    if (selectedFileName !== f.fileName) {
-                      e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.03)';
-                      e.currentTarget.style.color = '#fff';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (selectedFileName !== f.fileName) {
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                      e.currentTarget.style.color = '#ccc';
-                    }
-                  }}
-                >
-                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.fileName}</span>
-                  <span style={{ flexShrink: 0, fontSize: '10px', color: '#777', fontFamily: 'monospace' }}>
-                    {formatFileDate(f.updatedAt)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Details & Actions */}
-          {selectedFile && (
-            <div style={{ padding: '0 15px 15px 15px', borderTop: '1px solid rgba(255,255,255,0.05)', backgroundColor: 'rgba(255,255,255,0.01)', borderBottomLeftRadius: '8px', borderBottomRightRadius: '8px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '90px 1fr', gap: '6px', fontSize: '12px', color: '#aaa', margin: '12px 0 8px 0' }}>
-                <span style={{ fontWeight: 'bold' }}>Selected file:</span>
-                <span style={{ color: '#fff', fontFamily: 'monospace' }}>{selectedFile.fileName}</span>
-                <span style={{ fontWeight: 'bold' }}>Base name:</span>
-                <span style={{ color: '#fff', fontFamily: 'monospace' }}>{selectedFile.baseName || selectedFile.fileName.replace(/\.scn$/i, '')}</span>
-              </div>
-              <div style={{ fontSize: '11px', color: '#888', margin: '10px 0 6px 0', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Command:</div>
-              <div style={{
-                backgroundColor: '#050505', color: '#00ffcc', fontFamily: 'monospace', padding: '10px 14px',
-                borderRadius: '6px', fontSize: '13px', marginBottom: '15px', border: '1px solid rgba(0, 255, 204, 0.15)',
-                userSelect: 'all', wordBreak: 'break-all'
-              }}>
-                {selectedFile.icCommand.replace(/\.scn$/i, '')}
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                <button
-                  onClick={handleViewScn}
-                  style={{
-                    padding: '8px 12px', backgroundColor: 'rgba(255,255,255,0.05)', color: '#eee',
-                    border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', cursor: 'pointer',
-                    fontSize: '11px', fontWeight: 'bold', transition: 'all 0.2s'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)';
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)';
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                  }}
-                >
-                  {isAdmin ? 'View / Edit .scn' : 'View .scn'}
-                </button>
-
-                {isAdmin ? (
-                  <button
-                    onClick={handleDeleteScn}
-                    style={{
-                      padding: '8px 12px', backgroundColor: 'rgba(244,67,54,0.12)', color: '#ef5350',
-                      border: '1px solid rgba(244,67,54,0.3)', borderRadius: '6px', cursor: 'pointer',
-                      fontSize: '11px', fontWeight: 'bold', transition: 'all 0.2s'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(244,67,54,0.22)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(244,67,54,0.12)';
-                    }}
-                  >
-                    Xóa kịch bản
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => copyToClipboard(selectedFile.icCommand.replace(/\.scn$/i, ''))}
-                    style={{
-                      padding: '8px 12px', backgroundColor: 'rgba(255,255,255,0.05)', color: '#eee',
-                      border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', cursor: 'pointer',
-                      fontSize: '11px', fontWeight: 'bold', transition: 'all 0.2s'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.1)';
-                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)';
-                      e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
-                    }}
-                  >
-                    Copy Command
-                  </button>
-                )}
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".scn"
-                  style={{ display: 'none' }}
-                  onChange={handleImportScenarioFile}
-                />
-                <button
-                  onClick={handleImportScenarioClick}
-                  disabled={uploading}
-                  style={{
-                    padding: '8px 12px', backgroundColor: uploading ? '#0d3a5c' : '#1976d2', color: 'white',
-                    border: 'none', borderRadius: '6px', cursor: uploading ? 'default' : 'pointer',
-                    fontSize: '11px', fontWeight: 'bold', transition: 'background-color 0.2s'
-                  }}
-                  onMouseEnter={(e) => { if (!uploading) e.currentTarget.style.backgroundColor = '#1565c0'; }}
-                  onMouseLeave={(e) => { if (!uploading) e.currentTarget.style.backgroundColor = '#1976d2'; }}
-                >
-                  {uploading ? 'Đang import...' : 'Import kịch bản'}
-                </button>
-                <button
-                  onClick={handleRunIC}
-                  style={{
-                    padding: '8px 12px', backgroundColor: '#2e7d32', color: 'white',
-                    border: 'none', borderRadius: '6px', cursor: 'pointer',
-                    fontSize: '11px', fontWeight: 'bold', transition: 'background-color 0.2s'
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#1b5e20'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#2e7d32'}
-                >
-                  Run IC
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Panel 2: Floating Draggable Simulation Recorder */}
-      {isRecorderOpen && (
-        <div style={{
-          position: 'absolute',
-          top: `${recorderPos.y}px`,
-          left: `${recorderPos.x}px`,
-          zIndex: 1000,
-          width: '400px',
-          backgroundColor: 'rgba(20, 20, 20, 0.95)',
-          border: '1px solid rgba(255, 77, 77, 0.25)',
-          borderRadius: '8px',
-          boxShadow: '0 12px 32px rgba(0,0,0,0.6)',
-          display: 'flex',
-          flexDirection: 'column',
-          backdropFilter: 'blur(10px)',
-          userSelect: isRecorderDragging ? 'none' : 'auto'
-        }}>
-          {/* Styles for recorder pulsing effects */}
-          <style dangerouslySetInnerHTML={{__html: `
-            @keyframes pulse-rec-key {
-              0% { opacity: 0.4; }
-              50% { opacity: 1; }
-              100% { opacity: 0.4; }
-            }
-            .rec-pulsing-effect {
-              animation: pulse-rec-key 1.5s infinite;
-            }
-          `}} />
-
-          {/* Header */}
-          <div
-            onMouseDown={handleRecorderMouseDown}
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              padding: '12px 18px',
-              borderBottom: '1px solid rgba(255, 77, 77, 0.15)',
-              backgroundColor: 'rgba(30, 30, 30, 0.8)',
-              borderTopLeftRadius: '8px',
-              borderTopRightRadius: '8px',
-              cursor: 'move'
-            }}
-          >
-            <h3 style={{ margin: 0, fontSize: '13px', color: '#ff4d4d', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold', letterSpacing: '0.5px' }}>
-              <span className={recordingStatus === 'recording' ? 'rec-pulsing-effect' : ''}>🔴</span> Simulation Recorder
-            </h3>
-            <button
-              onClick={() => setIsRecorderOpen(false)}
-              style={{
-                backgroundColor: 'transparent',
-                color: '#ff4d4d',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '22px',
-                fontWeight: 'bold',
-                padding: '0 5px',
-                lineHeight: '1',
-                transition: 'color 0.2s'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#ff1a1a'}
-              onMouseLeave={(e) => e.currentTarget.style.color = '#ff4d4d'}
-              title="Close"
-            >
-              &times;
-            </button>
-          </div>
-
-          {/* Content Body */}
-          <div style={{ padding: '15px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#fff' }}>Status</span>
-              <span style={{
-                fontSize: '11px',
-                fontWeight: 'bold',
-                padding: '2px 8px',
-                borderRadius: '12px',
-                textTransform: 'uppercase',
-                backgroundColor: 
-                  recordingStatus === 'recording' ? 'rgba(255, 77, 77, 0.15)' :
-                  recordingStatus === 'stopped' ? 'rgba(255, 165, 0, 0.15)' :
-                  recordingStatus === 'failed' ? 'rgba(244, 67, 54, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                color:
-                  recordingStatus === 'recording' ? '#ff4d4d' :
-                  recordingStatus === 'stopped' ? '#ffa500' :
-                  recordingStatus === 'failed' ? '#f44336' : '#888'
-              }}>
-                {recordingStatus}
-              </span>
-            </div>
-
-            {/* Statistics */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '8px',
-              backgroundColor: 'rgba(0,0,0,0.3)',
-              padding: '10px',
-              borderRadius: '6px',
-              marginBottom: '12px',
-              border: '1px solid rgba(255,255,255,0.05)'
-            }}>
-              <div>
-                <div style={{ fontSize: '10px', color: '#666', textTransform: 'uppercase', fontWeight: '500' }}>Duration</div>
-                <div style={{ fontSize: '16px', fontFamily: 'monospace', fontWeight: 'bold', color: '#00ffcc' }}>
-                  {formatDuration(recordingDuration)}
-                </div>
-              </div>
-              <div>
-                <div style={{ fontSize: '10px', color: '#666', textTransform: 'uppercase', fontWeight: '500' }}>Telemetry Samples</div>
-                <div style={{ fontSize: '16px', fontFamily: 'monospace', fontWeight: 'bold', color: '#fff' }}>
-                  {sampleCount} <span style={{ fontSize: '10px', color: '#888', fontWeight: 'normal' }}>({eventCount} evts)</span>
-                </div>
-              </div>
-            </div>
-
-            {currentRecordingId && (
-              <div style={{
-                fontSize: '10px',
-                fontFamily: 'monospace',
-                color: '#888',
-                backgroundColor: 'rgba(0,0,0,0.2)',
-                padding: '6px 8px',
-                borderRadius: '4px',
-                marginBottom: '12px',
-                wordBreak: 'break-all',
-                border: '1px solid rgba(255,255,255,0.02)'
-              }}>
-                ID: {currentRecordingId}
-              </div>
-            )}
-
-            {/* Record buttons */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '12px' }}>
-              <button
-                onClick={startRecording}
-                disabled={recordingStatus === 'recording'}
-                style={{
-                  padding: '8px 6px',
-                  backgroundColor: recordingStatus === 'recording' ? '#1a1a1a' : 'rgba(255, 77, 77, 0.15)',
-                  color: recordingStatus === 'recording' ? '#444' : '#ff4d4d',
-                  border: '1px solid ' + (recordingStatus === 'recording' ? '#222' : 'rgba(255, 77, 77, 0.3)'),
-                  borderRadius: '6px',
-                  cursor: recordingStatus === 'recording' ? 'default' : 'pointer',
-                  fontSize: '11px',
-                  fontWeight: 'bold',
-                  transition: 'all 0.2s',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px'
-                }}
-              >
-                Record
-              </button>
-              
-              <button
-                onClick={stopRecording}
-                disabled={recordingStatus !== 'recording'}
-                style={{
-                  padding: '8px 6px',
-                  backgroundColor: recordingStatus !== 'recording' ? '#1a1a1a' : 'rgba(255, 165, 0, 0.15)',
-                  color: recordingStatus !== 'recording' ? '#444' : '#ffa500',
-                  border: '1px solid ' + (recordingStatus !== 'recording' ? '#222' : 'rgba(255, 165, 0, 0.3)'),
-                  borderRadius: '6px',
-                  cursor: recordingStatus !== 'recording' ? 'default' : 'pointer',
-                  fontSize: '11px',
-                  fontWeight: 'bold',
-                  transition: 'all 0.2s',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px'
-                }}
-              >
-                Stop
-              </button>
-
-              <button
-                onClick={() => window.open('/replay', '_blank')}
-                style={{
-                  padding: '8px 6px',
-                  backgroundColor: 'rgba(0, 204, 255, 0.12)',
-                  color: '#00ccff',
-                  border: '1px solid rgba(0, 204, 255, 0.25)',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  fontWeight: 'bold',
-                  transition: 'all 0.2s',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '4px'
-                }}
-              >
-                Replays
-              </button>
-            </div>
-
-            {recordingStatus === 'stopped' && currentRecordingId && (
-              <button
-                onClick={() => window.open(`/replay?recordingId=${currentRecordingId}`, '_blank')}
-                style={{
-                  width: '100%',
-                  padding: '8px 12px',
-                  backgroundColor: 'rgba(76, 175, 80, 0.2)',
-                  color: '#4caf50',
-                  border: '1px solid rgba(76, 175, 80, 0.4)',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  fontSize: '11px',
-                  fontWeight: 'bold',
-                  textAlign: 'center',
-                  marginBottom: '12px',
-                  transition: 'all 0.2s',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px'
-                }}
-                onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(76, 175, 80, 0.3)'}
-                onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(76, 175, 80, 0.2)'}
-              >
-                <i className="fa-solid fa-circle-play"></i> Open Replay
-              </button>
-            )}
-
-            {/* Strict Watermark Messages */}
-            <div style={{
-              borderTop: '1px solid rgba(255,255,255,0.05)',
-              paddingTop: '8px',
-              fontSize: '9px',
-              color: '#555',
-              lineHeight: '1.4',
-              textAlign: 'center'
-            }}>
-              <div>⚠️ Fast-time simulation recording for decision-support only.</div>
-              <div>Not an operational ATC tool. Not for controller performance assessment.</div>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* Fullscreen Scn View / Edit Modal */}
-      {showScnModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.75)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(5px)' }}>
-          <div style={{ backgroundColor: '#1e1e1e', padding: '20px', borderRadius: '8px', border: '1px solid #444', width: '80%', maxWidth: '900px', maxHeight: '85vh', display: 'flex', flexDirection: 'column', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-              <h3 style={{ margin: 0, color: '#64b5f6', fontSize: '16px', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                {selectedFileName}
-                {isAdmin && <span style={{ fontSize: '11px', color: '#ffa726', fontWeight: 400 }}>(Admin — có thể chỉnh sửa)</span>}
+            <div className="launcher-float__header" onMouseDown={handleLauncherMouseDown}>
+              <h3 className="launcher-float__title">
+                <i className="fa-solid fa-folder-open" aria-hidden="true" />
+                {t('launcher.title')}
               </h3>
-              <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                {isAdmin && (
-                  <button
-                    onClick={handleSaveScn}
-                    disabled={scnSaving || scnEditContent === scnContent}
-                    style={{
-                      padding: '6px 16px', fontSize: '12px', fontWeight: 'bold', borderRadius: '6px',
-                      border: 'none', cursor: scnSaving || scnEditContent === scnContent ? 'default' : 'pointer',
-                      backgroundColor: scnEditContent === scnContent ? '#333' : '#2e7d32',
-                      color: scnEditContent === scnContent ? '#666' : 'white',
-                    }}
-                  >
-                    {scnSaving ? 'Đang lưu…' : 'Lưu'}
-                  </button>
-                )}
-                <button
-                  onClick={() => setShowScnModal(false)}
-                  style={{ backgroundColor: 'transparent', color: '#ff4d4d', border: 'none', cursor: 'pointer', fontSize: '24px', lineHeight: '1' }}
-                  onMouseEnter={(e) => e.currentTarget.style.color = '#ff1a1a'}
-                  onMouseLeave={(e) => e.currentTarget.style.color = '#ff4d4d'}
-                >
-                  &times;
-                </button>
-              </div>
+              <Button variant="ghost" size="sm" iconOnly icon="fa-xmark" title={t('common.close')} aria-label={t('common.close')} onClick={() => setIsLauncherOpen(false)} />
             </div>
-            {scnSaveError && (
-              <div style={{ color: '#f44336', fontSize: '12px', marginBottom: '8px', padding: '6px 10px', backgroundColor: 'rgba(244,67,54,0.1)', borderRadius: '4px' }}>{scnSaveError}</div>
+
+            <div className="launcher-float__body">
+              <Input
+                size="sm"
+                placeholder={t('launcher.searchPlaceholder')}
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                aria-label={t('launcher.searchPlaceholder')}
+              />
+
+              <div className="launcher-files">
+                {loading && <LoadingState />}
+                {!loading && error && <Alert tone="danger" title={t('launcher.loadError')}>{error}</Alert>}
+                {!loading && !error && filteredFiles.length === 0 && (
+                  <EmptyState compact title={files.length === 0 ? t('launcher.empty') : t('launcher.noMatch')} />
+                )}
+                {!loading && !error && filteredFiles.length > 0 && (
+                  <div className="ui-list" role="listbox" aria-label={t('launcher.title')}>
+                    {filteredFiles.map(f => (
+                      <button
+                        type="button"
+                        key={f.fileName}
+                        role="option"
+                        aria-selected={selectedFileName === f.fileName}
+                        className={`ui-list__item ${selectedFileName === f.fileName ? 'is-selected' : ''}`.trim()}
+                        onClick={() => setSelectedFileName(f.fileName)}
+                      >
+                        <div className="ui-list__title">
+                          <span className="launcher-files__name">{f.fileName}</span>
+                          <span className="launcher-files__date">{formatFileDate(f.updatedAt)}</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {selectedFile && (
+                <div className="launcher-float__section">
+                  <DefinitionList
+                    columns={1}
+                    items={[
+                      { label: t('launcher.selectedFile'), value: selectedFile.fileName, mono: true },
+                      { label: t('launcher.baseName'), value: selectedFile.baseName || selectedFile.fileName.replace(/\.scn$/i, ''), mono: true },
+                      { label: t('launcher.command'), value: <pre className="ui-code launcher-command">{cleanIcCommand}</pre> },
+                    ]}
+                  />
+
+                  <div className="launcher-actions">
+                    <Button icon="fa-file-lines" onClick={handleViewScn}>
+                      {isAdmin ? t('launcher.editScn') : t('launcher.viewScn')}
+                    </Button>
+
+                    {isAdmin ? (
+                      <Button variant="danger" icon="fa-trash" onClick={handleDeleteScn}>{t('launcher.deleteScn')}</Button>
+                    ) : (
+                      <Button icon="fa-copy" onClick={() => copyToClipboard(cleanIcCommand)}>{t('launcher.copyCommand')}</Button>
+                    )}
+
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".scn"
+                      className="u-hidden"
+                      onChange={handleImportScenarioFile}
+                    />
+                    <Button icon="fa-upload" onClick={handleImportScenarioClick} disabled={uploading} loading={uploading}>
+                      {uploading ? t('launcher.importing') : t('launcher.import')}
+                    </Button>
+                    <Button variant="primary" icon="fa-play" onClick={handleRunIC}>{t('launcher.run')}</Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* Panel 2: Floating Draggable Simulation Recorder */}
+        {isRecorderOpen && (
+          <section
+            className={`launcher-float ${isRecorderDragging ? 'is-dragging' : ''}`.trim()}
+            style={{ top: `${recorderPos.y}px`, left: `${recorderPos.x}px` }}
+            aria-label={t('launcher.recorder.title')}
+          >
+            <div className="launcher-float__header" onMouseDown={handleRecorderMouseDown}>
+              <h3 className="launcher-float__title">
+                <i className="fa-solid fa-circle-dot" aria-hidden="true" />
+                {t('launcher.recorder.title')}
+              </h3>
+              <Button variant="ghost" size="sm" iconOnly icon="fa-xmark" title={t('common.close')} aria-label={t('common.close')} onClick={() => setIsRecorderOpen(false)} />
+            </div>
+
+            <div className="launcher-float__body">
+              <div className="u-flex-between">
+                <span className="u-semibold">{t('common.status')}</span>
+                <StatusBadge
+                  tone={RECORDING_TONE[recordingStatus]}
+                  dot={recordingStatus === 'recording'}
+                  label={t(`launcher.status.${recordingStatus}`)}
+                />
+              </div>
+
+              <div className="launcher-stats">
+                <Stat label={t('launcher.recorder.duration')} value={formatDuration(recordingDuration)} />
+                <Stat
+                  label={t('launcher.recorder.samples')}
+                  value={sampleCount}
+                  hint={`${eventCount} ${t('launcher.recorder.events')}`}
+                />
+              </div>
+
+              {currentRecordingId && (
+                <DefinitionList
+                  columns={1}
+                  items={[{ label: t('launcher.recorder.id'), value: currentRecordingId, mono: true }]}
+                />
+              )}
+
+              <div className="launcher-actions launcher-actions--3">
+                <Button
+                  variant="danger"
+                  icon="fa-circle-dot"
+                  onClick={startRecording}
+                  disabled={recordingStatus === 'recording'}
+                >
+                  {t('launcher.recorder.record')}
+                </Button>
+                <Button icon="fa-stop" onClick={stopRecording} disabled={recordingStatus !== 'recording'}>
+                  {t('launcher.recorder.stop')}
+                </Button>
+                <Button icon="fa-list" onClick={() => window.open('/replay', '_blank')}>
+                  {t('launcher.recorder.recordings')}
+                </Button>
+              </div>
+
+              {recordingStatus === 'stopped' && currentRecordingId && (
+                <Button
+                  block
+                  icon="fa-circle-play"
+                  onClick={() => window.open(`/replay?recordingId=${currentRecordingId}`, '_blank')}
+                >
+                  {t('launcher.recorder.openReplay')}
+                </Button>
+              )}
+
+              <div className="launcher-disclaimer">{t('launcher.recorder.disclaimer')}</div>
+            </div>
+          </section>
+        )}
+
+        {/* Scn View / Edit Modal */}
+        <div className="launcher-modal-layer launcher-scn-modal">
+          <Modal
+            open={showScnModal}
+            wide
+            onClose={() => setShowScnModal(false)}
+            title={(
+              <span className="u-flex">
+                <span className="u-mono">{selectedFileName}</span>
+                {isAdmin && <StatusBadge tone="warning" label={t('launcher.scn.editable')} />}
+              </span>
             )}
+            footer={isAdmin ? (
+              <>
+                <Button onClick={() => setShowScnModal(false)}>{t('common.close')}</Button>
+                <Button
+                  variant="primary"
+                  icon="fa-floppy-disk"
+                  onClick={handleSaveScn}
+                  disabled={scnSaving || scnEditContent === scnContent}
+                  loading={scnSaving}
+                >
+                  {scnSaving ? t('launcher.scn.saving') : t('common.save')}
+                </Button>
+              </>
+            ) : undefined}
+          >
+            {scnSaveError && <Alert tone="danger" title={t('launcher.scn.saveError')}>{scnSaveError}</Alert>}
             {isAdmin ? (
               <textarea
+                className="ui-textarea launcher-scn-editor"
                 value={scnEditContent}
                 onChange={e => setScnEditContent(e.target.value)}
                 spellCheck={false}
-                style={{
-                  flex: 1, resize: 'none', backgroundColor: '#000', padding: '15px', borderRadius: '6px',
-                  color: '#00ffcc', fontFamily: 'monospace', fontSize: '12px', border: '1px solid #555',
-                  outline: 'none', lineHeight: '1.5', minHeight: '400px',
-                }}
+                aria-label={selectedFileName || ''}
               />
             ) : (
-              <pre style={{ flex: 1, overflowY: 'auto', backgroundColor: '#000', padding: '15px', borderRadius: '6px', color: '#00ffcc', fontFamily: 'monospace', fontSize: '12px', border: '1px solid #333', margin: 0 }}>
-                {scnContent}
-              </pre>
+              <pre className="ui-code launcher-scn-view">{scnContent}</pre>
             )}
-          </div>
+          </Modal>
         </div>
-      )}
 
-      {/* Run Scenario Confirmation Modal */}
-      {showRunConfirm && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          zIndex: 9999,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: 'rgba(0,0,0,0.55)',
-          backdropFilter: 'blur(3px)',
-        }}>
-          <div style={{
-            width: '420px',
-            backgroundColor: '#161616',
-            border: '1px solid rgba(0,204,255,0.3)',
-            borderRadius: '12px',
-            boxShadow: '0 16px 40px rgba(0,0,0,0.7)',
-            overflow: 'hidden',
-          }}>
-            {/* Header */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '14px 16px',
-              backgroundColor: '#1a1a2e',
-              borderBottom: '1px solid rgba(0,204,255,0.15)',
-            }}>
-              <i className="fas fa-play-circle" style={{ color: '#00ccff', fontSize: '16px' }}></i>
-              <span style={{ color: '#00ccff', fontWeight: 600, fontSize: '15px' }}>Chạy kịch bản</span>
-            </div>
-            {/* Body */}
-            <div style={{ padding: '20px 20px 16px', color: '#e0e0e0', fontSize: '13px', lineHeight: 1.6 }}>
-              <p style={{ margin: '0 0 10px' }}>Bạn có muốn chạy kịch bản:</p>
-              <div style={{
-                padding: '10px 14px',
-                backgroundColor: 'rgba(0,204,255,0.07)',
-                border: '1px solid rgba(0,204,255,0.2)',
-                borderRadius: '6px',
-                fontFamily: 'monospace',
-                fontSize: '13px',
-                color: '#00ccff',
-                wordBreak: 'break-all',
-              }}>
-                {pendingRunCmd}
-              </div>
-            </div>
-            {/* Footer */}
-            <div style={{
-              display: 'flex',
-              justifyContent: 'flex-end',
-              gap: '10px',
-              padding: '12px 16px',
-              backgroundColor: '#1a1a1a',
-              borderTop: '1px solid #2a2a2a',
-            }}>
-              <button
-                onClick={() => setShowRunConfirm(false)}
-                style={{
-                  padding: '7px 16px',
-                  fontSize: '12px',
-                  borderRadius: '6px',
-                  border: '1px solid #444',
-                  backgroundColor: 'transparent',
-                  color: '#aaa',
-                  cursor: 'pointer',
-                }}
-              >
-                Hủy
-              </button>
-              <button
-                onClick={() => { setShowRunConfirm(false); doRunIC(pendingRunCmd); }}
-                style={{
-                  padding: '7px 16px',
-                  fontSize: '12px',
-                  borderRadius: '6px',
-                  border: 'none',
-                  backgroundColor: '#00ccff',
-                  color: '#000',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                Chạy
-              </button>
-            </div>
-          </div>
+        {/* Run Scenario Confirmation Modal */}
+        <div className="launcher-modal-layer">
+          <Modal
+            open={showRunConfirm}
+            onClose={() => setShowRunConfirm(false)}
+            title={t('launcher.runConfirm.title')}
+            footer={(
+              <>
+                <Button onClick={() => setShowRunConfirm(false)}>{t('common.cancel')}</Button>
+                <Button variant="primary" icon="fa-play" onClick={() => { setShowRunConfirm(false); doRunIC(pendingRunCmd); }}>
+                  {t('common.run')}
+                </Button>
+              </>
+            )}
+          >
+            <p className="u-mb-2">{t('launcher.runConfirm.body')}</p>
+            <pre className="ui-code launcher-command">{pendingRunCmd}</pre>
+          </Modal>
         </div>
-      )}
+      </div>
     </>
   );
 };

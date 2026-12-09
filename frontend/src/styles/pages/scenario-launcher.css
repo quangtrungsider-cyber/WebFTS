@@ -1,0 +1,193 @@
+/* src/styles/pages/scenario-launcher.css — lớp phủ Mô phỏng trực tiếp (ScenarioLauncher)
+ * nằm trên màn hình bản đồ legacy. Phần tử gốc mang data-theme="dark" nên token luôn là bộ tối.
+ * Chỉ dùng token trong src/index.css; không mã màu cứng. Tiền tố: .launcher-* */
+
+/* Gốc: không sinh hộp để các bảng nổi giữ nguyên phần tử định vị như trước. */
+.launcher-root {
+  display: contents;
+}
+
+/* ===== Nút trong thanh bên trái của màn hình bản đồ (render qua Portal) =====
+ * Chữ của màn hình bản đồ là 12 px; đặt lại cỡ và font cho khu vực này. */
+.launcher-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+}
+.launcher-sidebar .ui-btn {
+  justify-content: flex-start;
+  width: 100%;
+  font-weight: var(--fw-regular);
+}
+.launcher-sidebar__label {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.launcher-sidebar__chevron {
+  font-size: 10px;
+  color: var(--text-faint);
+}
+.launcher-sidebar .ui-btn--active .launcher-sidebar__chevron {
+  color: var(--accent);
+}
+
+/* ===== Bảng nổi kéo được (khởi chạy / ghi) =====
+ * Vị trí top/left là giá trị động (inline); kích thước và z-index giữ nguyên như trước. */
+.launcher-float {
+  position: absolute;
+  z-index: 1000;
+  width: 400px;
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+}
+.launcher-float.is-dragging {
+  user-select: none;
+}
+.launcher-float__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  cursor: move;
+}
+.launcher-float__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.launcher-float__title i {
+  font-size: 14px;
+  color: var(--text-faint);
+}
+.launcher-float__body {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+}
+.launcher-float__section {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Danh sách tệp kịch bản */
+.launcher-files {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+}
+.launcher-files .ui-list__item:last-child {
+  border-bottom: 0;
+}
+.launcher-files .ui-list__title {
+  font-weight: var(--fw-regular);
+}
+.launcher-files .is-selected .ui-list__title {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+.launcher-files__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.launcher-files__date {
+  flex: 0 0 auto;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lệnh khởi chạy: chọn cả dòng khi bấm */
+.launcher-command {
+  user-select: all;
+  word-break: break-all;
+}
+
+/* Lưới nút hành động */
+.launcher-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.launcher-actions--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Bảng ghi: số liệu */
+.launcher-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+}
+.launcher-stats .ui-stat__value {
+  font-family: var(--font-mono);
+}
+.launcher-disclaimer {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* ===== Hộp thoại: phải nằm trên các bảng nổi (z-index 1000) ===== */
+.launcher-modal-layer {
+  display: contents;
+}
+.launcher-modal-layer .ui-modal-backdrop {
+  z-index: 2000;
+}
+.launcher-modal-layer .ui-modal {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+}
+.launcher-scn-modal .ui-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.launcher-scn-editor {
+  min-height: 400px;
+  max-height: 60vh;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  resize: none;
+}
+.launcher-scn-view {
+  min-height: 400px;
+  max-height: 60vh;
+}

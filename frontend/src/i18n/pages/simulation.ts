@@ -1,0 +1,127 @@
+/* Chuỗi của lớp phủ Mô phỏng trực tiếp (ScenarioLauncher: khởi chạy kịch bản, ghi mô phỏng,
+ * tua lại). Chỗ giữ {name} / {cmd} / {error} được thay bằng String.replace trong mã. */
+export const simulation = {
+  vi: {
+    // Nút trong thanh bên của màn hình bản đồ
+    'launcher.sidebar.launcher': 'Khởi chạy kịch bản',
+    'launcher.sidebar.recorder': 'Ghi mô phỏng',
+    'launcher.sidebar.playback': 'Tua lại mô phỏng',
+
+    // Bảng khởi chạy kịch bản
+    'launcher.title': 'Khởi chạy kịch bản',
+    'launcher.searchPlaceholder': 'Tìm tệp kịch bản…',
+    'launcher.loadError': 'Không tải được danh sách tệp kịch bản.',
+    'launcher.empty': 'Chưa có tệp kịch bản (.scn). Xuất kịch bản từ trang Kịch bản để chạy ở đây.',
+    'launcher.noMatch': 'Không có tệp kịch bản nào khớp với từ khóa.',
+    'launcher.selectedFile': 'Tệp đã chọn',
+    'launcher.baseName': 'Tên gốc',
+    'launcher.command': 'Lệnh khởi chạy',
+    'launcher.viewScn': 'Xem .scn',
+    'launcher.editScn': 'Xem / sửa .scn',
+    'launcher.deleteScn': 'Xóa kịch bản',
+    'launcher.copyCommand': 'Sao chép lệnh',
+    'launcher.import': 'Nhập kịch bản',
+    'launcher.importing': 'Đang nhập…',
+    'launcher.run': 'Chạy kịch bản',
+
+    // Thông báo (alert / confirm của trình duyệt — giữ nguyên hành vi)
+    'launcher.confirmDelete': 'Xóa kịch bản "{name}"? Hành động này không thể hoàn tác.',
+    'launcher.copied': 'Đã sao chép: {text}',
+    'launcher.copyFailed': 'Không sao chép được.',
+    'launcher.onlyScn': 'Chỉ chấp nhận tệp .scn.',
+    'launcher.confirmOverwrite': 'Đã có kịch bản "{name}" trên máy chủ. Ghi đè?',
+    'launcher.importFailed': 'Nhập kịch bản thất bại: {error}',
+    'launcher.runFailed': 'Không chạy được kịch bản "{cmd}": {error}',
+    'launcher.runFailedHint': 'Nếu lỗi lặp lại, kiểm tra máy mô phỏng Vatm-Engine còn chạy không; khởi động lại ứng dụng thường khắc phục được.',
+    'launcher.commandFailed': 'Lệnh thất bại.',
+    'launcher.noScenarioForRecording': 'Chưa chọn kịch bản. Bản ghi sẽ được lưu không gắn với kịch bản nào.',
+    'launcher.startRecordingFailed': 'Không bắt đầu ghi được: {error}',
+    'launcher.stopRecordingFailed': 'Không dừng ghi được: {error}',
+
+    // Bảng ghi mô phỏng
+    'launcher.recorder.title': 'Ghi mô phỏng',
+    'launcher.recorder.duration': 'Thời lượng',
+    'launcher.recorder.samples': 'Mẫu vị trí',
+    'launcher.recorder.events': 'sự kiện',
+    'launcher.recorder.id': 'Mã bản ghi',
+    'launcher.recorder.record': 'Bắt đầu ghi',
+    'launcher.recorder.stop': 'Dừng ghi',
+    'launcher.recorder.recordings': 'Danh sách bản ghi',
+    'launcher.recorder.openReplay': 'Mở bản ghi này',
+    'launcher.recorder.disclaimer': 'Bản ghi mô phỏng fast-time chỉ dùng hỗ trợ ra quyết định; không phải công cụ ATC khai thác, không dùng để đánh giá kiểm soát viên.',
+
+    // Trạng thái ghi (RecordingStatus)
+    'launcher.status.idle': 'Chưa ghi',
+    'launcher.status.recording': 'Đang ghi',
+    'launcher.status.stopped': 'Đã dừng',
+    'launcher.status.saved': 'Đã lưu',
+    'launcher.status.failed': 'Lỗi',
+
+    // Hộp thoại xem / sửa .scn
+    'launcher.scn.editable': 'Có quyền chỉnh sửa',
+    'launcher.scn.saving': 'Đang lưu…',
+    'launcher.scn.saveError': 'Không lưu được tệp kịch bản.',
+
+    // Hộp thoại xác nhận chạy
+    'launcher.runConfirm.title': 'Chạy kịch bản',
+    'launcher.runConfirm.body': 'Chạy kịch bản với lệnh sau?',
+  },
+  en: {
+    'launcher.sidebar.launcher': 'Scenario launcher',
+    'launcher.sidebar.recorder': 'Simulation recorder',
+    'launcher.sidebar.playback': 'Playback timeline',
+
+    'launcher.title': 'Scenario launcher',
+    'launcher.searchPlaceholder': 'Search scenario files…',
+    'launcher.loadError': 'Could not load the scenario file list.',
+    'launcher.empty': 'No scenario files (.scn). Export one from the Scenarios page to run it here.',
+    'launcher.noMatch': 'No scenario file matches the search.',
+    'launcher.selectedFile': 'Selected file',
+    'launcher.baseName': 'Base name',
+    'launcher.command': 'Launch command',
+    'launcher.viewScn': 'View .scn',
+    'launcher.editScn': 'View / edit .scn',
+    'launcher.deleteScn': 'Delete scenario',
+    'launcher.copyCommand': 'Copy command',
+    'launcher.import': 'Import scenario',
+    'launcher.importing': 'Importing…',
+    'launcher.run': 'Run scenario',
+
+    'launcher.confirmDelete': 'Delete scenario "{name}"? This cannot be undone.',
+    'launcher.copied': 'Copied: {text}',
+    'launcher.copyFailed': 'Could not copy.',
+    'launcher.onlyScn': 'Only .scn files are accepted.',
+    'launcher.confirmOverwrite': 'A scenario named "{name}" already exists on the server. Overwrite it?',
+    'launcher.importFailed': 'Import failed: {error}',
+    'launcher.runFailed': 'Could not run scenario "{cmd}": {error}',
+    'launcher.runFailedHint': 'If this persists, check that the Vatm-Engine simulation engine is still running; restarting the application usually resolves it.',
+    'launcher.commandFailed': 'Command failed.',
+    'launcher.noScenarioForRecording': 'No scenario selected. The recording will be saved without a scenario binding.',
+    'launcher.startRecordingFailed': 'Could not start recording: {error}',
+    'launcher.stopRecordingFailed': 'Could not stop recording: {error}',
+
+    'launcher.recorder.title': 'Simulation recorder',
+    'launcher.recorder.duration': 'Duration',
+    'launcher.recorder.samples': 'Track samples',
+    'launcher.recorder.events': 'events',
+    'launcher.recorder.id': 'Recording ID',
+    'launcher.recorder.record': 'Start recording',
+    'launcher.recorder.stop': 'Stop recording',
+    'launcher.recorder.recordings': 'Recordings',
+    'launcher.recorder.openReplay': 'Open this recording',
+    'launcher.recorder.disclaimer': 'Fast-time simulation recording for decision support only. Not an operational ATC tool; not for controller performance assessment.',
+
+    'launcher.status.idle': 'Idle',
+    'launcher.status.recording': 'Recording',
+    'launcher.status.stopped': 'Stopped',
+    'launcher.status.saved': 'Saved',
+    'launcher.status.failed': 'Failed',
+
+    'launcher.scn.editable': 'Editable',
+    'launcher.scn.saving': 'Saving…',
+    'launcher.scn.saveError': 'Could not save the scenario file.',
+
+    'launcher.runConfirm.title': 'Run scenario',
+    'launcher.runConfirm.body': 'Run the scenario with this command?',
+  },
+};
