@@ -3,8 +3,9 @@
  * (ví dụ 'studies.col.name'); khóa dùng chung nhiều trang đặt ở vi.ts / en.ts. */
 import { dashboard } from './dashboard';
 import { auth } from './auth';
+import { studies } from './studies';
 
-const PAGES = [dashboard, auth];
+const PAGES = [dashboard, auth, studies];
 
 export const pagesVi: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.vi));
 export const pagesEn: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.en));
