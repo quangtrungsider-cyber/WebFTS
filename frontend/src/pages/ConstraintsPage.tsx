@@ -2,12 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { constraintPresetsApi, ConstraintPreset } from '../services/constraintPresetsApi';
 import { useI18n } from '../i18n';
 import ScenarioDataTabs from '../components/ScenarioDataTabs';
-
-const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '8px 12px', backgroundColor: 'var(--input-bg)',
-  border: '1px solid var(--input-border)', color: 'var(--text)', borderRadius: '6px', outline: 'none',
-};
-const labelStyle: React.CSSProperties = { fontSize: '13px', color: 'var(--text-muted)', marginBottom: '6px', display: 'block', fontWeight: 600 };
+import {
+  PageHeader, Panel, Button, Alert, LoadingState, EmptyState, FormField, Input, FormGrid, FormActions,
+} from '../components/ui';
+import '../styles/pages/scenario-data.css';
 
 function emptyDraft(): Partial<ConstraintPreset> {
   return { name: '', description: '', minArrArrGapSec: 180, depAfterArrGapSec: 30, minRunwayGapSec: 60 };
@@ -65,88 +63,78 @@ const ConstraintsPage = () => {
     }
   };
 
+  const numField = (key: 'minArrArrGapSec' | 'depAfterArrGapSec' | 'minRunwayGapSec', label: string) => (
+    <FormField label={label}>
+      <Input
+        type="number" min={0} value={draft[key] ?? 0}
+        onChange={e => setDraft({ ...draft, [key]: parseInt(e.target.value) || 0 })}
+      />
+    </FormField>
+  );
+
   return (
-    <div>
+    <div className="fts-page">
       <ScenarioDataTabs />
-      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-          <div>
-            <h1 style={{ fontSize: '24px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>Constraints</h1>
-          </div>
-          <button onClick={startNew} style={{ backgroundColor: 'var(--primary)', color: 'white', border: 'none', padding: '10px 18px', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}>
-            + Preset mới
-          </button>
+      <PageHeader
+        title={t('nav.scenariosConstraints')}
+        description={t('constraints.description')}
+        actions={<Button variant="primary" icon="fa-plus" onClick={startNew}>{t('constraints.newPreset')}</Button>}
+      />
+
+      {error && <Alert tone="danger" onClose={() => setError('')}>{error}</Alert>}
+      {loading ? (
+        <LoadingState />
+      ) : (
+        <div className="ui-split">
+          <Panel title={t('constraints.listTitle')} flush>
+            {presets.length === 0 ? (
+              <EmptyState compact title={t('constraints.empty')} />
+            ) : (
+              <div className="ui-list">
+                {presets.map(p => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={`ui-list__item ${selected === p.id && !isNew ? 'is-selected' : ''}`.trim()}
+                    onClick={() => { setIsNew(false); setSelected(p.id); }}
+                  >
+                    <div className="ui-list__title">{p.name}</div>
+                    <div className="ui-list__meta">
+                      <span>ARR-ARR {p.minArrArrGapSec}s · DEP/ARR {p.depAfterArrGapSec}s · RWY {p.minRunwayGapSec}s</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </Panel>
+
+          <Panel title={isNew ? t('constraints.newPreset') : (draft.name || t('common.details'))}>
+            {(selected || isNew) ? (
+              <div className="u-stack">
+                <FormGrid>
+                  <FormField label={t('constraints.field.name')} required className="is-span-2">
+                    <Input value={draft.name ?? ''} onChange={e => setDraft({ ...draft, name: e.target.value })} />
+                  </FormField>
+                  <FormField label={t('common.description')} className="is-span-2">
+                    <Input value={draft.description ?? ''} onChange={e => setDraft({ ...draft, description: e.target.value })} />
+                  </FormField>
+                  {numField('minArrArrGapSec', t('constraints.field.minArrArr'))}
+                  {numField('depAfterArrGapSec', t('constraints.field.depAfterArr'))}
+                  {numField('minRunwayGapSec', t('constraints.field.minRunwayGap'))}
+                </FormGrid>
+                <FormActions>
+                  <Button variant="primary" onClick={handleSave}>{t('common.save')}</Button>
+                  {!isNew && selected && (
+                    <Button variant="danger" onClick={() => handleDelete(selected)}>{t('common.delete')}</Button>
+                  )}
+                </FormActions>
+              </div>
+            ) : (
+              <EmptyState compact title={t('constraints.selectHint')} />
+            )}
+          </Panel>
         </div>
-
-        {error && <div style={{ color: 'var(--danger)', marginBottom: '16px' }}>{error}</div>}
-        {loading ? (
-          <div style={{ color: 'var(--text-muted)' }}>{t('common.loading')}</div>
-        ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: '360px 1fr', gap: '24px' }}>
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', overflow: 'hidden' }}>
-              {presets.map(p => (
-                <div
-                  key={p.id}
-                  onClick={() => { setIsNew(false); setSelected(p.id); }}
-                  style={{
-                    padding: '14px 16px', cursor: 'pointer',
-                    backgroundColor: selected === p.id && !isNew ? 'var(--primary-light)' : 'transparent',
-                    borderLeft: selected === p.id && !isNew ? '3px solid var(--primary)' : '3px solid transparent',
-                    borderBottom: '1px solid var(--border)',
-                  }}
-                >
-                  <div style={{ fontWeight: 600, fontSize: '13.5px', color: selected === p.id && !isNew ? 'var(--primary)' : 'var(--text)' }}>{p.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
-                    ARR-ARR {p.minArrArrGapSec}s · DEP sau ARR {p.depAfterArrGapSec}s · RWY {p.minRunwayGapSec}s
-                  </div>
-                </div>
-              ))}
-              {presets.length === 0 && (
-                <div style={{ padding: '20px', color: 'var(--text-muted)', textAlign: 'center', fontSize: '13px' }}>{t('common.noData')}</div>
-              )}
-            </div>
-
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', padding: '24px' }}>
-              {(selected || isNew) ? (
-                <>
-                  <h3 style={{ margin: '0 0 20px 0', color: 'var(--primary)', fontSize: '18px' }}>{isNew ? 'Preset mới' : draft.name}</h3>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                    <div style={{ gridColumn: 'span 2' }}>
-                      <label style={labelStyle}>Tên preset *</label>
-                      <input value={draft.name ?? ''} onChange={e => setDraft({ ...draft, name: e.target.value })} style={inputStyle} />
-                    </div>
-                    <div style={{ gridColumn: 'span 2' }}>
-                      <label style={labelStyle}>Mô tả</label>
-                      <input value={draft.description ?? ''} onChange={e => setDraft({ ...draft, description: e.target.value })} style={inputStyle} />
-                    </div>
-                    <div>
-                      <label style={labelStyle}>Phân cách đến-đến tối thiểu (giây)</label>
-                      <input type="number" min={0} value={draft.minArrArrGapSec ?? 0} onChange={e => setDraft({ ...draft, minArrArrGapSec: parseInt(e.target.value) || 0 })} style={inputStyle} />
-                    </div>
-                    <div>
-                      <label style={labelStyle}>Cất cánh sau hạ cánh (giây)</label>
-                      <input type="number" min={0} value={draft.depAfterArrGapSec ?? 0} onChange={e => setDraft({ ...draft, depAfterArrGapSec: parseInt(e.target.value) || 0 })} style={inputStyle} />
-                    </div>
-                    <div>
-                      <label style={labelStyle}>Giãn cách runway chung (giây)</label>
-                      <input type="number" min={0} value={draft.minRunwayGapSec ?? 0} onChange={e => setDraft({ ...draft, minRunwayGapSec: parseInt(e.target.value) || 0 })} style={inputStyle} />
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '12px', marginTop: '28px', borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
-                    <button onClick={handleSave} style={{ backgroundColor: 'var(--primary)', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}>{t('common.save')}</button>
-                    {!isNew && selected && (
-                      <button onClick={() => handleDelete(selected)} style={{ backgroundColor: 'transparent', color: 'var(--danger)', border: '1px solid var(--danger)', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}>Xoá</button>
-                    )}
-                  </div>
-                </>
-              ) : (
-                <div style={{ color: 'var(--text-muted)' }}>Chọn một preset để xem/sửa, hoặc tạo mới.</div>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
+      )}
     </div>
   );
 };

@@ -2,21 +2,25 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { airportProceduresApi } from '../services/airportProceduresApi';
 import { proceduresIndexApi, ProceduresIndex, ProcedureType } from '../services/proceduresIndexApi';
-import { AirportRoutes } from '../types/models';
+import { AirportRoutes, RouteWaypoint } from '../types/models';
 import { useI18n } from '../i18n';
 import ScenarioDataTabs from '../components/ScenarioDataTabs';
 import OfflineMapView, { MapLine, MapMarker, GeoJsonOverlay } from '../components/OfflineMapView';
+import {
+  PageHeader, Toolbar, Panel, Tabs, DataTable, Select, Alert, LoadingState, EmptyState,
+} from '../components/ui';
+import '../styles/pages/scenario-data.css';
 
 type SimKind = 'sid' | 'star' | 'iap' | 'holding';
 const PROC_TYPES: ProcedureType[] = ['SID', 'STAR', 'IAP', 'HOLDING'];
-const PROC_TYPE_LABEL: Record<ProcedureType, string> = { SID: 'SID (cất cánh)', STAR: 'STAR (hạ cánh)', IAP: 'IAP (tiếp cận)', HOLDING: 'Holding' };
 const SIM_KIND_TO_PROC_TYPE: Record<SimKind, ProcedureType> = { sid: 'SID', star: 'STAR', iap: 'IAP', holding: 'HOLDING' };
+/** Màu đường SID/STAR có cấu trúc trên bản đồ (dữ liệu hiển thị). */
+const SIM_LINE_COLOR: Record<'sid' | 'star', string> = { sid: '#16a34a', star: '#dc2626' };
 
 const RoutesAirwaysPage = () => {
   const { t } = useI18n();
-  // Lets Airports link straight into a specific airport's procedure list
-  // (e.g. /scenarios/routes?icao=VVBM) instead of dumping the user back on
-  // whatever airport happened to be first alphabetically.
+  // Cho phép trang Sân bay liên kết thẳng tới danh sách phương thức của một sân bay
+  // (ví dụ /scenarios/routes?icao=VVBM) thay vì mở sân bay đầu tiên theo bảng chữ cái.
   const [searchParams] = useSearchParams();
   const requestedIcao = searchParams.get('icao');
 
@@ -26,12 +30,12 @@ const RoutesAirwaysPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Sim-enabled detail (structured waypoint sequences, unchanged from before)
+  // Chi tiết sân bay có cấu trúc (chuỗi waypoint SID/STAR theo thứ tự)
   const [routes, setRoutes] = useState<AirportRoutes | null>(null);
   const [simKind, setSimKind] = useState<SimKind>('sid');
   const [simTransition, setSimTransition] = useState('');
 
-  // Generic (raw nominal-track) detail for every other airport
+  // Chi tiết dạng hình học thô (nominal track) cho các sân bay còn lại
   const [procType, setProcType] = useState<ProcedureType>('SID');
   const [rawTransition, setRawTransition] = useState('');
   const [rawTrack, setRawTrack] = useState<GeoJSON.FeatureCollection | null>(null);
@@ -83,10 +87,9 @@ const RoutesAirwaysPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
 
-  // The airport's structured SID/STAR data (routes) has no IAP/Holding
-  // equivalent -- those only exist as raw geometry in procIndex. So even for
-  // a "SIM" airport (structured SID/STAR), IAP/Holding still has to be
-  // fetched from the raw index whenever that sub-tab is active.
+  // Dữ liệu SID/STAR có cấu trúc không có IAP/Holding — hai loại này chỉ tồn tại
+  // dạng hình học thô trong procIndex, nên ngay cả sân bay "SIM" vẫn phải lấy
+  // IAP/Holding từ chỉ mục thô khi tab tương ứng đang mở.
   const activeRawType: ProcedureType | null = isSim(selected)
     ? (simKind === 'iap' || simKind === 'holding' ? SIM_KIND_TO_PROC_TYPE[simKind] : null)
     : procType;
@@ -101,8 +104,7 @@ const RoutesAirwaysPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, activeRawType, rawTransition]);
 
-  // Which of IAP/Holding actually have raw track data for this sim airport
-  // (VVNB/VVGB have IAP but no transcribed Holding; VVPQ has both).
+  // IAP/Holding nào thực sự có dữ liệu track thô cho sân bay SIM này.
   const simExtraKinds = useMemo(
     () => (['iap', 'holding'] as SimKind[]).filter(
       k => proceduresIndexApi.transitionNamesFor(procIndex, selected, SIM_KIND_TO_PROC_TYPE[k]).length > 0
@@ -125,7 +127,7 @@ const RoutesAirwaysPage = () => {
     label: `${wp.name}${wp.altFt ? ` · ${wp.altFt}ft` : ''}${wp.spdKt ? ` · ${wp.spdKt}kt` : ''}`,
   }));
   const simLines: MapLine[] = simRoute.length > 1
-    ? [{ id: 'route', points: simRoute.map(wp => [wp.lon, wp.lat] as [number, number]), color: simKind === 'sid' ? '#16a34a' : '#dc2626' }]
+    ? [{ id: 'route', points: simRoute.map(wp => [wp.lon, wp.lat] as [number, number]), color: simKind === 'sid' ? SIM_LINE_COLOR.sid : SIM_LINE_COLOR.star }]
     : [];
 
   const switchSimKind = (k: SimKind) => {
@@ -161,186 +163,133 @@ const RoutesAirwaysPage = () => {
     ? [{ id: `raw-${activeRawType}`, data: rawTrack, color: proceduresIndexApi.procedureColor(activeRawType), lineWidth: 2.5, circleRadius: 4 }]
     : [];
 
-  return (
-    <div>
-      <ScenarioDataTabs />
-      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-          <div>
-            <h1 style={{ fontSize: '24px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>Routes / Airways</h1>
-          </div>
-          <select
-            value={selected}
-            onChange={e => setSelected(e.target.value)}
-            style={{ padding: '10px 14px', backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text)', borderRadius: '8px', outline: 'none', fontWeight: 600 }}
+  const procTypeLabel = (pt: ProcedureType) => t(`routes.procType.${pt}`);
+
+  /** Danh sách tên phương thức/chuyển tiếp (cột trái). */
+  const transitionList = (names: string[], current: string, onPick: (name: string) => void) => (
+    names.length === 0 ? (
+      <EmptyState compact title={t('routes.noTransitions')} />
+    ) : (
+      <div className="ui-list">
+        {names.map(name => (
+          <button
+            key={name}
+            type="button"
+            className={`ui-list__item ${current === name ? 'is-selected' : ''}`.trim()}
+            onClick={() => onPick(name)}
           >
-            {icaos.map(icao => <option key={icao} value={icao}>{icao}{isSim(icao) ? ' (SIM)' : ''}</option>)}
-          </select>
-        </div>
-
-        {error && <div style={{ color: 'var(--danger)', marginBottom: '16px' }}>{error}</div>}
-        {loading ? (
-          <div style={{ color: 'var(--text-muted)' }}>{t('common.loading')}</div>
-        ) : isSim(selected) && routes ? (
-          <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '24px' }}>
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', overflow: 'hidden' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', borderBottom: '1px solid var(--border)' }}>
-                {(['sid', 'star', ...simExtraKinds] as SimKind[]).map(k => {
-                  const label = k === 'sid' ? 'SID (cất cánh)' : k === 'star' ? 'STAR (hạ cánh)' : PROC_TYPE_LABEL[SIM_KIND_TO_PROC_TYPE[k]];
-                  const color = k === 'sid' || k === 'star' ? 'var(--primary)' : proceduresIndexApi.procedureColor(SIM_KIND_TO_PROC_TYPE[k]);
-                  return (
-                    <button
-                      key={k}
-                      onClick={() => switchSimKind(k)}
-                      style={{
-                        flex: 1, minWidth: '90px', padding: '12px', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: '13px',
-                        background: simKind === k ? 'var(--primary-light)' : 'transparent',
-                        color: simKind === k ? color : 'var(--text-muted)',
-                        borderBottom: simKind === k ? `2px solid ${color}` : '2px solid transparent',
-                      }}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
-              {simPanelTransitionNames.map(name => (
-                <div
-                  key={name}
-                  onClick={() => (isSimRawKind ? setRawTransition(name) : setSimTransition(name))}
-                  style={{
-                    padding: '12px 16px', cursor: 'pointer', fontWeight: 600, fontSize: '13.5px',
-                    color: (isSimRawKind ? rawTransition : simTransition) === name ? 'var(--primary)' : 'var(--text)',
-                    backgroundColor: (isSimRawKind ? rawTransition : simTransition) === name ? 'var(--primary-light)' : 'transparent',
-                    borderLeft: (isSimRawKind ? rawTransition : simTransition) === name ? '3px solid var(--primary)' : '3px solid transparent',
-                    borderBottom: '1px solid var(--border)',
-                  }}
-                >
-                  {name}
-                </div>
-              ))}
-              {simPanelTransitionNames.length === 0 && (
-                <div style={{ padding: '20px', color: 'var(--text-muted)', textAlign: 'center', fontSize: '13px' }}>{t('common.noData')}</div>
-              )}
-            </div>
-
-            {isSimRawKind ? (
-              <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: '20px' }}>
-                <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', padding: '18px 20px' }}>
-                  <div style={{ fontSize: '13px', color: 'var(--text)' }}>
-                    <strong style={{ color: proceduresIndexApi.procedureColor(SIM_KIND_TO_PROC_TYPE[simKind]) }}>{PROC_TYPE_LABEL[SIM_KIND_TO_PROC_TYPE[simKind]]}</strong>
-                    {rawTransition && <> — <strong>{rawTransition}</strong></>}
-                    {rawTrack && <span style={{ color: 'var(--text-muted)' }}> · {rawTrack.features.length} đoạn track thật</span>}
-                  </div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
-                    Dữ liệu thô từ KMZ AIP — chỉ có hình học track, chưa có bảng waypoint/độ cao/tốc độ theo thứ tự.
-                  </div>
-                </div>
-                <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', padding: '16px' }}>
-                  {detailLoading ? (
-                    <div style={{ color: 'var(--text-muted)', padding: '20px' }}>{t('common.loading')}</div>
-                  ) : (
-                    <OfflineMapView key={`sim-raw-${selected}-${simKind}-${rawTransition}`} overlays={rawOverlays} height="480px" />
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: '20px' }}>
-                <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', overflow: 'hidden' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px' }}>
-                    <thead>
-                      <tr style={{ backgroundColor: 'var(--bg-surface)', textAlign: 'left' }}>
-                        <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>#</th>
-                        <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Waypoint</th>
-                        <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Lat / Lon</th>
-                        <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Altitude</th>
-                        <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Speed</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {simRoute.map((wp, i) => (
-                        <tr key={i} style={{ borderTop: '1px solid var(--border)' }}>
-                          <td style={{ padding: '9px 16px', color: 'var(--text-muted)' }}>{i + 1}</td>
-                          <td style={{ padding: '9px 16px', fontWeight: 600, color: 'var(--text)' }}>{wp.name}</td>
-                          <td style={{ padding: '9px 16px', fontFamily: 'monospace', color: 'var(--text-muted)' }}>{wp.lat.toFixed(4)}, {wp.lon.toFixed(4)}</td>
-                          <td style={{ padding: '9px 16px', color: 'var(--text)' }}>{wp.altFt ? `${wp.altFt.toLocaleString()} ft` : '—'}</td>
-                          <td style={{ padding: '9px 16px', color: 'var(--text)' }}>{wp.spdKt ? `${wp.spdKt} kt` : '—'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', padding: '16px' }}>
-                  <OfflineMapView key={`sim-${selected}`} markers={simMarkers} lines={simLines} height="420px" />
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '24px' }}>
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', overflow: 'hidden' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', borderBottom: '1px solid var(--border)' }}>
-                {rawTypesAvailable.map(pt => (
-                  <button
-                    key={pt}
-                    onClick={() => switchProcType(pt)}
-                    style={{
-                      flex: 1, minWidth: '70px', padding: '10px 6px', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: '12.5px',
-                      background: procType === pt ? 'var(--primary-light)' : 'transparent',
-                      color: procType === pt ? proceduresIndexApi.procedureColor(pt) : 'var(--text-muted)',
-                      borderBottom: procType === pt ? `2px solid ${proceduresIndexApi.procedureColor(pt)}` : '2px solid transparent',
-                    }}
-                  >
-                    {pt}
-                  </button>
-                ))}
-              </div>
-              <div style={{ maxHeight: '560px', overflowY: 'auto' }}>
-                {rawTransitionNames.map(name => (
-                  <div
-                    key={name}
-                    onClick={() => setRawTransition(name)}
-                    style={{
-                      padding: '12px 16px', cursor: 'pointer', fontWeight: 600, fontSize: '13.5px',
-                      color: rawTransition === name ? 'var(--primary)' : 'var(--text)',
-                      backgroundColor: rawTransition === name ? 'var(--primary-light)' : 'transparent',
-                      borderLeft: rawTransition === name ? '3px solid var(--primary)' : '3px solid transparent',
-                      borderBottom: '1px solid var(--border)',
-                    }}
-                  >
-                    {name}
-                  </div>
-                ))}
-                {rawTransitionNames.length === 0 && (
-                  <div style={{ padding: '20px', color: 'var(--text-muted)', textAlign: 'center', fontSize: '13px' }}>{t('common.noData')}</div>
-                )}
-              </div>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateRows: 'auto 1fr', gap: '20px' }}>
-              <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', padding: '18px 20px' }}>
-                <div style={{ fontSize: '13px', color: 'var(--text)' }}>
-                  <strong style={{ color: proceduresIndexApi.procedureColor(procType) }}>{PROC_TYPE_LABEL[procType]}</strong>
-                  {rawTransition && <> — <strong>{rawTransition}</strong></>}
-                  {rawTrack && <span style={{ color: 'var(--text-muted)' }}> · {rawTrack.features.length} đoạn track thật</span>}
-                </div>
-                <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '6px' }}>
-                  Dữ liệu thô từ KMZ AIP — chưa có bảng waypoint/độ cao/tốc độ theo thứ tự như VVNB/VVGB, chỉ có hình học track.
-                </div>
-              </div>
-
-              <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', padding: '16px' }}>
-                {detailLoading ? (
-                  <div style={{ color: 'var(--text-muted)', padding: '20px' }}>{t('common.loading')}</div>
-                ) : (
-                  <OfflineMapView key={`raw-${selected}-${procType}-${rawTransition}`} overlays={rawOverlays} height="480px" />
-                )}
-              </div>
-            </div>
-          </div>
-        )}
+            <div className="ui-list__title"><span className="u-mono">{name}</span></div>
+          </button>
+        ))}
       </div>
+    )
+  );
+
+  /** Panel tiêu đề + bản đồ cho track thô (KMZ AIP). */
+  const rawTrackPanels = (pt: ProcedureType, mapKey: string) => (
+    <div className="u-stack">
+      <Panel
+        title={
+          <span className="u-flex">
+            <span className="sd-dot" style={{ backgroundColor: proceduresIndexApi.procedureColor(pt) }} aria-hidden="true" />
+            {procTypeLabel(pt)}
+            {rawTransition && <> — <span className="u-mono">{rawTransition}</span></>}
+          </span>
+        }
+        subtitle={rawTrack ? `${rawTrack.features.length} ${t('routes.rawSegments')}` : undefined}
+      >
+        <div className="sd-source-note">{t('routes.rawDataNote')}</div>
+      </Panel>
+      <Panel flush>
+        {detailLoading ? (
+          <LoadingState />
+        ) : (
+          <OfflineMapView key={mapKey} overlays={rawOverlays} height="480px" />
+        )}
+      </Panel>
+    </div>
+  );
+
+  return (
+    <div className="fts-page">
+      <ScenarioDataTabs />
+      <PageHeader title={t('nav.scenariosRoutes')} description={t('routes.description')} />
+
+      <Toolbar>
+        <Toolbar.Group label={t('routes.airport')}>
+          <Select value={selected} onChange={e => setSelected(e.target.value)} size="sm">
+            {icaos.map(icao => <option key={icao} value={icao}>{icao}{isSim(icao) ? ` (${t('routes.simSuffix')})` : ''}</option>)}
+          </Select>
+        </Toolbar.Group>
+      </Toolbar>
+
+      {error && <Alert tone="danger">{error}</Alert>}
+      {loading ? (
+        <LoadingState />
+      ) : isSim(selected) && routes ? (
+        <div className="ui-split">
+          <Panel flush>
+            <Tabs
+              value={simKind}
+              onChange={id => switchSimKind(id as SimKind)}
+              items={(['sid', 'star', ...simExtraKinds] as SimKind[]).map(k => ({ id: k, label: procTypeLabel(SIM_KIND_TO_PROC_TYPE[k]) }))}
+            />
+            {transitionList(
+              simPanelTransitionNames,
+              isSimRawKind ? rawTransition : simTransition,
+              name => (isSimRawKind ? setRawTransition(name) : setSimTransition(name)),
+            )}
+          </Panel>
+
+          {isSimRawKind ? (
+            rawTrackPanels(SIM_KIND_TO_PROC_TYPE[simKind], `sim-raw-${selected}-${simKind}-${rawTransition}`)
+          ) : (
+            <div className="u-stack">
+              <Panel
+                title={
+                  <span className="u-flex">
+                    <span className="sd-dot" style={{ backgroundColor: simKind === 'sid' ? SIM_LINE_COLOR.sid : SIM_LINE_COLOR.star }} aria-hidden="true" />
+                    {procTypeLabel(SIM_KIND_TO_PROC_TYPE[simKind])}
+                    {simTransition && <> — <span className="u-mono">{simTransition}</span></>}
+                  </span>
+                }
+                flush
+              >
+                <DataTable<RouteWaypoint>
+                  rows={simRoute}
+                  rowKey={(_wp, i) => i}
+                  emptyText={t('common.noData')}
+                  columns={[
+                    { key: 'idx', header: '#', render: (_wp, i) => <span className="u-muted">{i + 1}</span>, align: 'right', width: 48 },
+                    { key: 'name', header: t('routes.col.waypoint'), render: wp => <span className="u-semibold">{wp.name}</span> },
+                    { key: 'coords', header: t('routes.col.latLon'), render: wp => <span className="u-mono u-muted">{wp.lat.toFixed(4)}, {wp.lon.toFixed(4)}</span> },
+                    { key: 'alt', header: t('routes.col.altitude'), render: wp => (wp.altFt ? `${wp.altFt.toLocaleString()} ft` : '—'), align: 'right' },
+                    { key: 'spd', header: t('routes.col.speed'), render: wp => (wp.spdKt ? `${wp.spdKt} kt` : '—'), align: 'right' },
+                  ]}
+                />
+              </Panel>
+              <Panel flush>
+                <OfflineMapView key={`sim-${selected}`} markers={simMarkers} lines={simLines} height="420px" />
+              </Panel>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="ui-split">
+          <Panel flush>
+            <Tabs
+              value={procType}
+              onChange={id => switchProcType(id as ProcedureType)}
+              items={rawTypesAvailable.map(pt => ({ id: pt, label: pt }))}
+            />
+            <div className="u-scroll sd-list-scroll">
+              {transitionList(rawTransitionNames, rawTransition, setRawTransition)}
+            </div>
+          </Panel>
+
+          {rawTrackPanels(procType, `raw-${selected}-${procType}-${rawTransition}`)}
+        </div>
+      )}
     </div>
   );
 };

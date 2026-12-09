@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import maplibregl, { Map as MapLibreMap } from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { useI18n } from '../i18n';
+import '../styles/pages/scenario-data.css';
 
 // Register the `pmtiles://` protocol once for the page's lifetime -- same
 // guarded pattern as the legacy viewer's MapDisplay.ts, so both can coexist
@@ -32,6 +34,8 @@ const VIETNAM_BOUNDS: [[number, number], [number, number]] = [[99.5, 6.0], [119.
 const DEFAULT_CENTER: [number, number] = [108.0, 16.5]; // Vietnam FIR
 const DEFAULT_ZOOM = 5;
 
+/** Màu lớp FIR trên bản đồ; chú giải dùng lại đúng màu này. */
+const FIR_COLOR = '#38bdf8';
 const FIR_SOURCE_ID = '__context-fir';
 const FIR_FILL_LAYER = '__context-fir-fill';
 const FIR_LINE_LAYER = '__context-fir-line';
@@ -118,6 +122,7 @@ interface Props {
  * tiles needed. New for the React "ops console" pages (Waypoints, Routes/
  * Airways, Sectors...); none of them plotted a map before this. */
 const OfflineMapView: React.FC<Props> = ({ markers = [], lines = [], polygons = [], overlays = [], center, zoom, height = '480px', onMarkerClick, onPolygonClick, showFirContext = true }) => {
+  const { t } = useI18n();
   // Callers (RoutesAirwaysPage etc.) recompute `overlays`/`markers`/etc. as
   // fresh array literals on every one of their own re-renders, even when the
   // actual selection hasn't changed. A cheap content fingerprint (ids +
@@ -177,11 +182,11 @@ const OfflineMapView: React.FC<Props> = ({ markers = [], lines = [], polygons = 
             // competes with the procedure/route geometry drawn on top of it.
             map.addLayer({
               id: FIR_FILL_LAYER, type: 'fill', source: FIR_SOURCE_ID,
-              paint: { 'fill-color': '#38bdf8', 'fill-opacity': 0.06 },
+              paint: { 'fill-color': FIR_COLOR, 'fill-opacity': 0.06 },
             });
             map.addLayer({
               id: FIR_LINE_LAYER, type: 'line', source: FIR_SOURCE_ID,
-              paint: { 'line-color': '#38bdf8', 'line-width': 1.2, 'line-opacity': 0.75, 'line-dasharray': [4, 3] },
+              paint: { 'line-color': FIR_COLOR, 'line-width': 1.2, 'line-opacity': 0.75, 'line-dasharray': [4, 3] },
             });
           }
           setStyleReady(true);
@@ -397,37 +402,23 @@ const OfflineMapView: React.FC<Props> = ({ markers = [], lines = [], polygons = 
   }, [center, zoom]);
 
   return (
-    <div style={{ position: 'relative', width: '100%', height, borderRadius: '12px', overflow: 'hidden' }}>
-      <div ref={containerRef} style={{ width: '100%', height: '100%' }} />
+    <div className="sd-map" style={{ height }}>
+      <div ref={containerRef} className="sd-map__canvas" />
 
       <button
         type="button"
         onClick={showWholeCountry}
-        title="Thu nhỏ về toàn cảnh vùng thông báo bay Việt Nam"
-        style={{
-          position: 'absolute', top: 10, right: 10, zIndex: 2,
-          padding: '6px 10px', fontSize: 12, fontWeight: 600, cursor: 'pointer',
-          color: '#e2e8f0', background: 'rgba(15,23,42,0.82)',
-          border: '1px solid rgba(148,163,184,0.35)', borderRadius: 6,
-          backdropFilter: 'blur(6px)',
-        }}
+        title={t('scenarioMap.wholeCountryHint')}
+        className="ui-btn ui-btn--sm sd-map__btn"
       >
-        Toàn cảnh VN
+        <i className="fa-solid fa-expand" aria-hidden="true" />
+        {t('scenarioMap.wholeCountry')}
       </button>
 
       {showFirContext && (
-        <div
-          style={{
-            position: 'absolute', bottom: 10, right: 10, zIndex: 2,
-            display: 'flex', alignItems: 'center', gap: 6,
-            padding: '4px 8px', fontSize: 11,
-            color: '#e2e8f0', background: 'rgba(15,23,42,0.82)',
-            border: '1px solid rgba(148,163,184,0.35)', borderRadius: 6,
-            backdropFilter: 'blur(6px)', pointerEvents: 'none',
-          }}
-        >
-          <span style={{ width: 16, borderTop: '2px dashed #38bdf8', display: 'inline-block' }} />
-          Vùng trời đường dài ACC (VVHN / VVHM)
+        <div className="sd-map__legend">
+          <span className="sd-map__legend-line" style={{ color: FIR_COLOR }} aria-hidden="true" />
+          {t('scenarioMap.firLegend')}
         </div>
       )}
     </div>

@@ -4,67 +4,61 @@ import { scenarioApi } from '../services/scenarioApi';
 import { studyApi } from '../services/studyApi';
 import { Scenario } from '../types/models';
 import { useI18n } from '../i18n';
+import { formatDateTime } from '../utils/format';
 import ScenarioDataTabs from '../components/ScenarioDataTabs';
+import {
+  PageHeader, Toolbar, Panel, DataTable, StatusBadge, Stat, StatRow, Button, Select, Checkbox, Alert, LoadingState,
+} from '../components/ui';
+import '../styles/pages/scenario-data.css';
 
-const SOURCE_LABEL: Record<string, string> = {
-  manual: 'Manual', fpl_dataset: 'FPL', template: 'Template',
-  procedure_capacity: 'Sức chứa', seasonal_schedule: 'Mùa',
-};
-// Full text kept for the stat cards (unchanged) and for the shortened
-// badge's title tooltip in the table (Cải tiến 3).
-const SOURCE_LABEL_FULL: Record<string, string> = {
-  manual: 'Manual', fpl_dataset: 'FPL Dataset', template: 'Template',
-  procedure_capacity: 'Sức chứa theo thủ tục thực', seasonal_schedule: 'Lịch bay theo mùa',
-};
-const SOURCE_COLOR: Record<string, string> = {
-  manual: '#6b7280', fpl_dataset: '#3b82f6', template: '#8b5cf6',
-  procedure_capacity: '#10b981', seasonal_schedule: '#f59e0b',
-};
+const SOURCES = ['manual', 'fpl_dataset', 'template', 'procedure_capacity', 'seasonal_schedule'] as const;
+type Source = typeof SOURCES[number];
 
 const WARNING_DISMISSED_KEY = 'webf_studio_trafficdemand_warning_dismissed';
 
-function paramsText(s: Scenario): string {
+type Translate = (key: string) => string;
+
+function paramsText(s: Scenario, t: Translate): string {
   const td = s.trafficDemand;
   if (!td) return '—';
   switch (td.source) {
     case 'procedure_capacity': {
       const cfg = td.capacityConfig;
-      if (!cfg) return '(chưa cấu hình SID/STAR mix)';
+      if (!cfg) return t('trafficDemand.params.noMix');
       const dep = Object.values(cfg.sidMix || {}).reduce((a, b) => a + b, 0);
       const arr = Object.values(cfg.starMix || {}).reduce((a, b) => a + b, 0);
-      return `${dep} dep/h · ${arr} arr/h · ${cfg.hours}h · seed ${cfg.seed}${cfg.asasOn ? ' · ASAS ON' : ''}`;
+      return `${dep} dep/h · ${arr} arr/h · ${cfg.hours}h · seed ${cfg.seed}${cfg.asasOn ? ' · ASAS' : ''}`;
     }
     case 'seasonal_schedule':
-      return `${td.seasonalPlanPath ?? '(chưa chọn file)'}${td.scenarioDate ? ` · ngày ${td.scenarioDate}` : ''}`;
+      return `${td.seasonalPlanPath ?? t('trafficDemand.params.noFile')}${td.scenarioDate ? ` · ${td.scenarioDate}` : ''}`;
     case 'fpl_dataset':
-      return `Dataset: ${td.fplDatasetId || '—'}${td.movementCount ? ` · ${td.movementCount} movements` : ''}`;
+      return `${t('trafficDemand.params.dataset')}: ${td.fplDatasetId || '—'}${td.movementCount ? ` · ${td.movementCount} ${t('trafficDemand.params.movements')}` : ''}`;
     default:
-      return `${td.movementCount ?? '—'} movements${td.timeWindowStart ? ` · ${td.timeWindowStart}–${td.timeWindowEnd}` : ''}`;
+      return `${td.movementCount ?? '—'} ${t('trafficDemand.params.movements')}${td.timeWindowStart ? ` · ${td.timeWindowStart}–${td.timeWindowEnd}` : ''}`;
   }
 }
 
-// Cải tiến 4: relative-time formatter for `updatedAt` (the only timestamp
-// the Scenario schema has -- no `createdBy`/author field exists, so no
-// avatar is rendered here, per the Step-0 schema check).
-function relativeTime(iso: string): string {
+/** Thời gian tương đối cho `updatedAt` (mốc thời gian duy nhất của Scenario). */
+function relativeTime(iso: string, t: Translate, language: string): string {
   const then = new Date(iso).getTime();
   if (Number.isNaN(then)) return '—';
-  const diffMs = Date.now() - then;
-  const diffMin = Math.floor(diffMs / 60000);
-  if (diffMin < 1) return 'vừa xong';
-  if (diffMin < 60) return `${diffMin} phút trước`;
+  const diffMin = Math.floor((Date.now() - then) / 60000);
+  if (diffMin < 1) return t('trafficDemand.time.justNow');
+  if (diffMin < 60) return t('trafficDemand.time.minutesAgo').replace('{n}', String(diffMin));
   const diffH = Math.floor(diffMin / 60);
-  if (diffH < 24) return `${diffH} giờ trước`;
+  if (diffH < 24) return t('trafficDemand.time.hoursAgo').replace('{n}', String(diffH));
   const diffD = Math.floor(diffH / 24);
-  if (diffD === 1) return 'hôm qua';
-  if (diffD < 30) return `${diffD} ngày trước`;
-  return new Date(iso).toLocaleDateString('vi-VN');
+  if (diffD === 1) return t('trafficDemand.time.yesterday');
+  if (diffD < 30) return t('trafficDemand.time.daysAgo').replace('{n}', String(diffD));
+  return formatDateTime(iso, language);
 }
 
 type SortMode = 'newest' | 'oldest' | 'name' | 'status';
+type RowAction = 'view' | 'edit' | 'clone' | 'freeze' | 'delete';
+const ROW_ACTIONS: RowAction[] = ['view', 'edit', 'clone', 'freeze', 'delete'];
 
 const TrafficDemandPage = () => {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const navigate = useNavigate();
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [studyNames, setStudyNames] = useState<Record<string, string>>({});
@@ -72,17 +66,19 @@ const TrafficDemandPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Cải tiến 1: per-row "⋮" action menu.
+  // Menu thao tác theo dòng.
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  // Vị trí menu (cố định theo viewport) để không bị vùng cuộn của bảng cắt mất.
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
-  // Cải tiến 2: client-side filter/sort state.
+  // Lọc / sắp xếp phía client.
   const [studyFilter, setStudyFilter] = useState('ALL');
   const [sourceFilter, setSourceFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [sortMode, setSortMode] = useState<SortMode>('newest');
 
-  // Cải tiến 5: dismissible warning box, persisted in localStorage.
+  // Ghi chú có thể ẩn, lưu trong localStorage.
   const [warningDismissed, setWarningDismissed] = useState(
     () => localStorage.getItem(WARNING_DISMISSED_KEY) === '1'
   );
@@ -103,7 +99,7 @@ const TrafficDemandPage = () => {
 
   useEffect(loadScenarios, [includeArchived]);
 
-  // Close the open "⋮" menu on an outside click.
+  // Đóng menu khi bấm ra ngoài.
   useEffect(() => {
     if (!openMenuId) return;
     const onMouseDown = (e: MouseEvent) => {
@@ -163,28 +159,23 @@ const TrafficDemandPage = () => {
     localStorage.removeItem(WARNING_DISMISSED_KEY);
   };
 
-  const handleAction = async (action: 'view' | 'edit' | 'clone' | 'freeze' | 'delete', s: Scenario) => {
+  const handleAction = async (action: RowAction, s: Scenario) => {
     setOpenMenuId(null);
     switch (action) {
       case 'view':
-        // No per-id scenario-detail route exists (ScenariosPage keeps
-        // selection in local React state, not deep-linkable) -- best
-        // effort is the scenario list itself.
+        // Chưa có route chi tiết theo id (ScenariosPage giữ lựa chọn trong state cục bộ).
         navigate('/scenarios');
         break;
       case 'edit':
-        // TODO: wire to a real edit entry point once ScenariosPage exposes
-        // a way to open its edit form for a given scenario id externally
-        // (e.g. a query param it reads on mount). Not done here to avoid
-        // modifying ScenariosPage.tsx outside this task's scope.
-        alert('Chưa hỗ trợ');
+        // Chưa có điểm vào sửa từ bên ngoài ScenariosPage.
+        alert(t('trafficDemand.notSupported'));
         break;
       case 'clone':
         try {
           await scenarioApi.cloneScenario(s.id);
           loadScenarios();
         } catch (e: any) {
-          alert(e?.message || 'Nhân bản thất bại');
+          alert(e?.message || t('trafficDemand.cloneFailed'));
         }
         break;
       case 'freeze':
@@ -192,193 +183,127 @@ const TrafficDemandPage = () => {
           await scenarioApi.freezeScenario(s.id);
           loadScenarios();
         } catch (e: any) {
-          alert(e?.message || 'Đóng băng thất bại');
+          alert(e?.message || t('trafficDemand.freezeFailed'));
         }
         break;
       case 'delete':
-        // TODO: no DELETE /api/scenarios/:id endpoint exists in
-        // scenarioApi.ts -- not fabricated here.
-        alert('Chưa hỗ trợ');
+        // scenarioApi chưa có DELETE /api/scenarios/:id.
+        alert(t('trafficDemand.notSupported'));
         break;
     }
   };
 
-  const selectStyle: React.CSSProperties = {
-    padding: '5px 8px', background: 'var(--bg-surface)', color: 'var(--text)',
-    border: '1px solid var(--card-border)', borderRadius: '6px', fontSize: '12px',
-  };
+  const sourceLabel = (src: string) => t(`trafficDemand.source.${src}`);
+  const sourceShort = (src: string) => t(`trafficDemand.sourceShort.${src}`);
 
   return (
-    <div>
+    <div className="fts-page">
       <ScenarioDataTabs />
-      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-          <div>
-            <h1 style={{ fontSize: '24px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>Traffic Demand</h1>
-          </div>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text-muted)' }}>
-            <input type="checkbox" checked={includeArchived} onChange={e => setIncludeArchived(e.target.checked)} />
-            Bao gồm scenario đã lưu trữ
-          </label>
-        </div>
+      <PageHeader title={t('nav.scenariosTrafficDemand')} description={t('trafficDemand.description')} />
 
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
-          {Object.entries(SOURCE_LABEL_FULL).map(([src, label]) => (
-            <div key={src} style={{
-              padding: '10px 16px', borderRadius: '10px', backgroundColor: 'var(--card-bg)', border: '1px solid var(--card-border)',
-              display: 'flex', alignItems: 'center', gap: '10px', minWidth: '160px',
-            }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: SOURCE_COLOR[src] }} />
-              <div>
-                <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{label}</div>
-                <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text)' }}>{bySource[src] || 0}</div>
-              </div>
-            </div>
+      <Panel title={t('trafficDemand.bySource')}>
+        <StatRow>
+          {SOURCES.map(src => (
+            <Stat key={src} label={sourceLabel(src)} value={bySource[src] || 0} />
           ))}
-        </div>
+        </StatRow>
+      </Panel>
 
-        {!warningDismissed && (
-          <div style={{
-            marginBottom: '20px', padding: '14px 18px', borderRadius: '10px',
-            backgroundColor: 'rgba(251,191,36,0.08)', border: '1px solid var(--warning)', fontSize: '13px', color: 'var(--text)',
-            display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px',
-          }}>
-            <div>
-              <strong style={{ color: 'var(--warning)' }}>Chưa có:</strong> thư viện mẫu (template) nhu cầu bay dùng chung, và
-              trang quản lý tập dữ liệu FPL độc lập — hiện mỗi scenario tự khai báo nhu cầu bay riêng, chưa có kho tái sử dụng
-              giữa các scenario như Weather/Constraints.
-            </div>
-            <button
-              onClick={dismissWarning}
-              title="Ẩn cảnh báo này"
-              style={{ background: 'none', border: 'none', color: 'var(--warning)', cursor: 'pointer', fontSize: '15px', lineHeight: 1, padding: '2px' }}
-            >
-              ✕
-            </button>
-          </div>
+      {!warningDismissed && (
+        <Alert tone="warning" title={t('trafficDemand.noteTitle')} onClose={dismissWarning}>
+          {t('trafficDemand.noteBody')}
+        </Alert>
+      )}
+
+      <Toolbar>
+        <Select value={studyFilter} onChange={e => setStudyFilter(e.target.value)} size="sm">
+          <option value="ALL">{t('trafficDemand.filter.study')}: {t('common.all')}</option>
+          {studyOptions.map(id => <option key={id} value={id}>{studyNames[id] || id}</option>)}
+        </Select>
+        <Select value={sourceFilter} onChange={e => setSourceFilter(e.target.value)} size="sm">
+          <option value="ALL">{t('trafficDemand.filter.source')}: {t('common.all')}</option>
+          {SOURCES.map(src => <option key={src} value={src}>{sourceLabel(src)}</option>)}
+        </Select>
+        <Select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} size="sm">
+          <option value="ALL">{t('common.status')}: {t('common.all')}</option>
+          {statusOptions.map(st => <option key={st} value={st}>{t(`status.${st}`)}</option>)}
+        </Select>
+        <Select value={sortMode} onChange={e => setSortMode(e.target.value as SortMode)} size="sm">
+          <option value="newest">{t('trafficDemand.sort.newest')}</option>
+          <option value="oldest">{t('trafficDemand.sort.oldest')}</option>
+          <option value="name">{t('trafficDemand.sort.name')}</option>
+          <option value="status">{t('trafficDemand.sort.status')}</option>
+        </Select>
+        <Toolbar.Spacer />
+        <Checkbox label={t('common.includeArchived')} checked={includeArchived} onChange={e => setIncludeArchived(e.target.checked)} />
+        {warningDismissed && (
+          <Button variant="link" onClick={restoreWarning}>{t('trafficDemand.restoreNote')}</Button>
         )}
+      </Toolbar>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px', flexWrap: 'wrap' }}>
-          <select value={studyFilter} onChange={e => setStudyFilter(e.target.value)} style={selectStyle}>
-            <option value="ALL">Study: Tất cả</option>
-            {studyOptions.map(id => <option key={id} value={id}>{studyNames[id] || id}</option>)}
-          </select>
-          <select value={sourceFilter} onChange={e => setSourceFilter(e.target.value)} style={selectStyle}>
-            <option value="ALL">Nguồn: Tất cả</option>
-            {Object.keys(SOURCE_LABEL).map(src => <option key={src} value={src}>{SOURCE_LABEL_FULL[src]}</option>)}
-          </select>
-          <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={selectStyle}>
-            <option value="ALL">Trạng thái: Tất cả</option>
-            {statusOptions.map(st => <option key={st} value={st}>{st}</option>)}
-          </select>
-          <select value={sortMode} onChange={e => setSortMode(e.target.value as SortMode)} style={selectStyle}>
-            <option value="newest">Sắp xếp: Mới nhất</option>
-            <option value="oldest">Sắp xếp: Cũ nhất</option>
-            <option value="name">Sắp xếp: Tên A-Z</option>
-            <option value="status">Sắp xếp: Trạng thái</option>
-          </select>
-          {warningDismissed && (
-            <button
-              onClick={restoreWarning}
-              style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontSize: '12px', textDecoration: 'underline', padding: 0 }}
-            >
-              Khôi phục cảnh báo
-            </button>
-          )}
-        </div>
-
-        {error && <div style={{ color: 'var(--danger)', marginBottom: '16px' }}>{error}</div>}
-        {loading ? (
-          <div style={{ color: 'var(--text-muted)' }}>{t('common.loading')}</div>
-        ) : (
-          <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', overflow: 'visible' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px' }}>
-              <thead>
-                <tr style={{ backgroundColor: 'var(--bg-surface)', textAlign: 'left' }}>
-                  <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Scenario</th>
-                  <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Study</th>
-                  <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Nguồn</th>
-                  <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Tham số</th>
-                  <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Cập nhật</th>
-                  <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600 }}>Trạng thái</th>
-                  <th style={{ padding: '10px 16px', color: 'var(--text-muted)', fontWeight: 600, width: '40px' }}></th>
-                </tr>
-              </thead>
-              <tbody>
-                {visibleScenarios.map(s => {
-                  const src = s.trafficDemand?.source || 'manual';
-                  return (
-                    <tr key={s.id} style={{ borderTop: '1px solid var(--border)' }}>
-                      <td style={{ padding: '10px 16px', fontWeight: 600, color: 'var(--text)' }}>{s.name}</td>
-                      <td style={{ padding: '10px 16px', color: 'var(--text-muted)' }}>{studyNames[s.studyId] || s.studyId}</td>
-                      <td style={{ padding: '10px 16px' }}>
-                        <span
-                          title={SOURCE_LABEL_FULL[src] || src}
-                          style={{
-                            padding: '2px 10px', borderRadius: '999px', fontSize: '12px', fontWeight: 600,
-                            backgroundColor: `${SOURCE_COLOR[src]}22`, color: SOURCE_COLOR[src],
-                          }}
-                        >
-                          {SOURCE_LABEL[src] || src}
-                        </span>
-                      </td>
-                      <td
-                        title={paramsText(s)}
-                        style={{ padding: '10px 16px', color: 'var(--text-muted)', fontFamily: 'monospace', fontSize: '12.5px', maxWidth: '260px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                      >
-                        {paramsText(s)}
-                      </td>
-                      <td style={{ padding: '10px 16px', color: 'var(--text-muted)', fontSize: '12.5px' }} title={new Date(s.updatedAt).toLocaleString('vi-VN')}>
-                        {relativeTime(s.updatedAt)}
-                      </td>
-                      <td style={{ padding: '10px 16px', color: 'var(--text-muted)', textTransform: 'uppercase', fontSize: '11.5px', fontWeight: 600 }}>{s.status}</td>
-                      <td style={{ padding: '10px 16px', position: 'relative', textAlign: 'center' }}>
-                        <button
-                          onClick={() => setOpenMenuId(openMenuId === s.id ? null : s.id)}
-                          style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px', padding: '2px 6px' }}
-                        >
-                          ⋮
-                        </button>
-                        {openMenuId === s.id && (
-                          <div
-                            ref={menuRef}
-                            style={{
-                              position: 'absolute', right: '12px', top: '34px', zIndex: 20,
-                              backgroundColor: 'var(--card-bg)', border: '1px solid var(--card-border)', borderRadius: '8px',
-                              boxShadow: '0 8px 20px rgba(0,0,0,0.35)', minWidth: '140px', overflow: 'hidden',
-                            }}
+      {error && <Alert tone="danger">{error}</Alert>}
+      {loading ? (
+        <LoadingState />
+      ) : (
+        <Panel flush>
+          <DataTable
+            rows={visibleScenarios}
+            rowKey={s => s.id}
+            emptyText={t('trafficDemand.empty')}
+            columns={[
+              { key: 'name', header: t('trafficDemand.col.scenario'), render: s => <span className="u-semibold">{s.name}</span>, wrap: true },
+              { key: 'study', header: t('trafficDemand.col.study'), render: s => <span className="u-muted">{studyNames[s.studyId] || s.studyId}</span> },
+              {
+                key: 'source', header: t('trafficDemand.col.source'),
+                render: s => {
+                  const src = (s.trafficDemand?.source || 'manual') as Source;
+                  return <span title={sourceLabel(src)}><StatusBadge tone="info" label={sourceShort(src)} /></span>;
+                },
+              },
+              {
+                key: 'params', header: t('trafficDemand.col.params'),
+                render: s => <span className="u-mono u-sm u-muted sd-cell-truncate" title={paramsText(s, t)}>{paramsText(s, t)}</span>,
+              },
+              {
+                key: 'updatedAt', header: t('common.updatedAt'),
+                render: s => <span className="u-muted" title={formatDateTime(s.updatedAt, language)}>{relativeTime(s.updatedAt, t, language)}</span>,
+              },
+              { key: 'status', header: t('common.status'), render: s => <StatusBadge status={s.status} /> },
+              {
+                key: 'actions', header: '', width: 48, align: 'right',
+                render: s => (
+                  <span className="sd-menu-anchor">
+                    <Button
+                      variant="ghost" size="sm" iconOnly icon="fa-ellipsis-vertical"
+                      aria-label={t('common.actions')}
+                      onClick={e => {
+                        const r = e.currentTarget.getBoundingClientRect();
+                        setMenuPos({ top: r.bottom + 2, left: r.right });
+                        setOpenMenuId(openMenuId === s.id ? null : s.id);
+                      }}
+                    />
+                    {openMenuId === s.id && menuPos && (
+                      <div ref={menuRef} className="sd-menu" role="menu" style={{ top: menuPos.top, left: menuPos.left }}>
+                        {ROW_ACTIONS.map(action => (
+                          <button
+                            key={action}
+                            type="button"
+                            role="menuitem"
+                            className={`sd-menu__item ${action === 'delete' ? 'is-danger' : ''}`.trim()}
+                            onClick={() => handleAction(action, s)}
                           >
-                            {([
-                              ['view', 'Xem'], ['edit', 'Sửa'], ['clone', 'Nhân bản'],
-                              ['freeze', 'Đóng băng'], ['delete', 'Xoá'],
-                            ] as const).map(([action, label]) => (
-                              <div
-                                key={action}
-                                onClick={() => handleAction(action, s)}
-                                style={{
-                                  padding: '8px 14px', fontSize: '12.5px', color: action === 'delete' ? 'var(--danger)' : 'var(--text)',
-                                  cursor: 'pointer', textAlign: 'left',
-                                }}
-                                onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--bg-surface)')}
-                                onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'transparent')}
-                              >
-                                {label}
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-                {visibleScenarios.length === 0 && (
-                  <tr><td colSpan={7} style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('common.noData')}</td></tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
+                            {t(`trafficDemand.action.${action}`)}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </span>
+                ),
+              },
+            ]}
+          />
+        </Panel>
+      )}
     </div>
   );
 };

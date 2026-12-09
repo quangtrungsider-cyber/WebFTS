@@ -11,8 +11,9 @@ import { kpi } from './kpi';
 import { replay } from './replay';
 import { misc } from './misc';
 import { atwi } from './atwi';
+import { scenarioData } from './scenarioData';
 
-const PAGES = [dashboard, auth, studies, simulation, scenarios, aixm, kpi, replay, misc, atwi];
+const PAGES = [dashboard, auth, studies, simulation, scenarios, aixm, kpi, replay, misc, atwi, scenarioData];
 
 export const pagesVi: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.vi));
 export const pagesEn: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.en));

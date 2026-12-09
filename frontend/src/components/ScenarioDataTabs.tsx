@@ -1,43 +1,25 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { useI18n } from '../i18n';
+import { Tabs } from './ui';
 
-const TABS = [
-  { path: '/scenarios/airports', label: 'Airports' },
-  { path: '/scenarios/sectors', label: 'Sectors' },
-  { path: '/scenarios/airways', label: 'Airways' },
-  { path: '/scenarios/waypoints', label: 'Waypoints' },
-  { path: '/scenarios/routes', label: 'Routes / Airways' },
-  { path: '/scenarios/traffic-demand', label: 'Traffic Demand' },
-  { path: '/scenarios/constraints', label: 'Constraints' },
-  { path: '/scenarios/rules', label: 'Rules' },
-  { path: '/scenarios/weather', label: 'Weather' },
-  { path: '/scenarios/bada', label: 'BADA' },
+const TABS: { path: string; key: string }[] = [
+  { path: '/scenarios/airports', key: 'nav.scenariosAirports' },
+  { path: '/scenarios/sectors', key: 'nav.scenariosSectors' },
+  { path: '/scenarios/airways', key: 'nav.scenariosAirways' },
+  { path: '/scenarios/waypoints', key: 'nav.scenariosWaypoints' },
+  { path: '/scenarios/routes', key: 'nav.scenariosRoutes' },
+  { path: '/scenarios/traffic-demand', key: 'nav.scenariosTrafficDemand' },
+  { path: '/scenarios/constraints', key: 'nav.scenariosConstraints' },
+  { path: '/scenarios/rules', key: 'nav.scenariosRules' },
+  { path: '/scenarios/weather', key: 'nav.scenariosWeather' },
+  { path: '/scenarios/bada', key: 'nav.scenariosBada' },
 ];
 
-/** Horizontal switcher between sibling Scenario data-category pages
- * (Airports/Sectors/Waypoints/...) -- lets a user jump directly from one
- * category to another without going back through the sidebar, same pattern
- * shown across all the reference mockups. */
-const ScenarioDataTabs: React.FC = () => (
-  <div style={{ display: 'flex', gap: '4px', borderBottom: '1px solid var(--border)', marginBottom: '20px', overflowX: 'auto' }}>
-    {TABS.map(tab => (
-      <NavLink
-        key={tab.path}
-        to={tab.path}
-        style={({ isActive }) => ({
-          padding: '10px 16px',
-          fontSize: '13.5px',
-          fontWeight: isActive ? 600 : 500,
-          color: isActive ? 'var(--primary)' : 'var(--text-muted)',
-          textDecoration: 'none',
-          borderBottom: isActive ? '2px solid var(--primary)' : '2px solid transparent',
-          whiteSpace: 'nowrap',
-        })}
-      >
-        {tab.label}
-      </NavLink>
-    ))}
-  </div>
-);
+/** Thanh tab ngang giữa các trang dữ liệu kịch bản (Sân bay, Phân khu, …) —
+ * chuyển thẳng giữa các nhóm dữ liệu mà không cần quay lại sidebar. */
+const ScenarioDataTabs: React.FC = () => {
+  const { t } = useI18n();
+  return <Tabs items={TABS.map(tab => ({ id: tab.path, to: tab.path, label: t(tab.key) }))} />;
+};
 
 export default ScenarioDataTabs;

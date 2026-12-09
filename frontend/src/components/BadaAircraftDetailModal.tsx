@@ -1,50 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { badaApi, BadaAircraftDetail } from '../services/badaApi';
+import { useI18n } from '../i18n';
+import { Modal, DefinitionList, StatusBadge, LoadingState, Alert } from './ui';
+import '../styles/pages/scenario-data.css';
 
 interface Props {
   code: string;
   onClose: () => void;
 }
 
-const CONFIG_PHASE_LABEL: Record<string, string> = {
-  CR: 'Clean (cruise)',
-  IC: 'Initial climb',
-  TO: 'Takeoff',
-  AP: 'Approach',
-  LD: 'Landing',
-};
-
-const sectionStyle: React.CSSProperties = {
-  marginBottom: '20px',
-  padding: '16px 18px',
-  borderRadius: '10px',
-  backgroundColor: 'var(--bg-surface)',
-  border: '1px solid var(--card-border)',
-};
-
-const sectionTitleStyle: React.CSSProperties = {
-  fontSize: '13px',
-  fontWeight: 700,
-  color: 'var(--primary)',
-  margin: '0 0 12px 0',
-  textTransform: 'uppercase',
-  letterSpacing: '0.03em',
-};
-
-const fieldGridStyle: React.CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
-  gap: '10px 20px',
-};
-
-function Field({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div>
-      <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{label}</div>
-      <div style={{ fontSize: '14px', color: 'var(--text)', fontFamily: 'monospace' }}>{value ?? '—'}</div>
-    </div>
-  );
-}
+/** Pha cấu hình BADA (CR/IC/TO/AP/LD); nhãn lấy từ khóa bada.phase.<pha>. */
+const CONFIG_PHASES = ['CR', 'IC', 'TO', 'AP', 'LD'];
 
 function fmt(n: number | null | undefined, unit = ''): string {
   if (n === null || n === undefined) return '—';
@@ -52,6 +18,7 @@ function fmt(n: number | null | undefined, unit = ''): string {
 }
 
 const BadaAircraftDetailModal: React.FC<Props> = ({ code, onClose }) => {
+  const { t } = useI18n();
   const [detail, setDetail] = useState<BadaAircraftDetail | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -67,172 +34,154 @@ const BadaAircraftDetailModal: React.FC<Props> = ({ code, onClose }) => {
   const perf = detail?.performance;
   const grid = detail?.climbCruiseDescentGrid ?? [];
 
+  const title = (
+    <span className="u-flex">
+      <span className="u-mono">{code}</span>
+      {detail?.usedInFleetMix && <StatusBadge tone="success" label={t('bada.fleet')} />}
+    </span>
+  );
+
   return (
-    <div
-      style={{
-        position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-        backgroundColor: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', zIndex: 9999,
-        display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px',
-      }}
-      onClick={onClose}
-    >
-      <div
-        style={{
-          backgroundColor: 'var(--card-bg)', padding: '24px', borderRadius: '16px',
-          border: '1px solid var(--card-border)', width: '1100px', maxWidth: '95vw',
-          maxHeight: '90vh', display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-lg)',
-        }}
-        onClick={e => e.stopPropagation()}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '18px' }}>
-          <div>
-            <h3 style={{ margin: 0, fontSize: '20px', color: 'var(--text)' }}>
-              {code}
-              {detail?.usedInFleetMix && (
-                <span style={{ marginLeft: '8px', fontSize: '10px', padding: '2px 7px', borderRadius: '999px', backgroundColor: 'rgba(16,185,129,0.15)', color: 'var(--success)' }}>fleet</span>
-              )}
-            </h3>
-            <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: '2px' }}>
-              {detail?.manufacturerModel} — BADA model {detail?.coeffFile}
-              {detail?.isEquivalent && ' (tương đương)'}
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text)', border: '1px solid var(--border)', cursor: 'pointer', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
-          >
-            &times;
-          </button>
+    <Modal open title={title} onClose={onClose} wide>
+      {detail && (
+        <div className="u-muted u-sm u-mb-4">
+          {detail.manufacturerModel} — {t('bada.detail.badaModel')} <span className="u-mono">{detail.coeffFile}</span>
+          {detail.isEquivalent && ` (${t('bada.equivalent')})`}
         </div>
+      )}
 
-        {error && <div style={{ color: 'var(--danger)' }}>{error}</div>}
-        {loading && <div style={{ color: 'var(--text-muted)' }}>Đang tải…</div>}
+      {error && <Alert tone="danger">{error}</Alert>}
+      {loading && <LoadingState />}
 
-        {detail && perf && (
-          <div style={{ overflowY: 'auto', paddingRight: '4px' }}>
-            {/* General */}
-            <div style={sectionStyle}>
-              <div style={sectionTitleStyle}>Thông tin chung</div>
-              <div style={fieldGridStyle}>
-                <Field label="Loại (Type)" value={detail.code} />
-                <Field label="Wake Turbulence Category" value={perf.weightCategoryLabel} />
-                <Field label="Động cơ" value={`${perf.numEngines}× ${perf.engineType}`} />
-                <Field label="Wing Type" value="Fixed Wing" />
-                <Field label="Reference Mass" value={fmt(perf.mrefT, ' t')} />
-                <Field label="Minimum Mass" value={fmt(perf.mminT, ' t')} />
-                <Field label="Maximum Take-off Weight" value={fmt(perf.mtowT, ' t')} />
-              </div>
+      {detail && perf && (
+        <div>
+          <section className="sd-section">
+            <h3 className="sd-section__title">{t('bada.detail.general')}</h3>
+            <DefinitionList
+              columns={4}
+              items={[
+                { label: t('bada.detail.type'), value: detail.code, mono: true },
+                { label: t('bada.detail.wtc'), value: perf.weightCategoryLabel },
+                { label: t('bada.col.engines'), value: `${perf.numEngines}× ${perf.engineType}` },
+                { label: t('bada.detail.mref'), value: fmt(perf.mrefT, ' t'), mono: true },
+                { label: t('bada.detail.mmin'), value: fmt(perf.mminT, ' t'), mono: true },
+                { label: t('bada.detail.mtow'), value: fmt(perf.mtowT, ' t'), mono: true },
+              ]}
+            />
+          </section>
+
+          <section className="sd-section">
+            <h3 className="sd-section__title">{t('bada.detail.envelope')}</h3>
+            <DefinitionList
+              columns={4}
+              items={[
+                { label: 'VMO', value: fmt(perf.vmoKt, ' kt'), mono: true },
+                { label: 'MMO', value: `M${perf.mmo}`, mono: true },
+                { label: t('bada.detail.maxAlt'), value: fmt(perf.maxAltFt, ' ft'), mono: true },
+                { label: t('bada.detail.tol'), value: fmt(perf.tolM, ' m'), mono: true },
+                { label: t('bada.detail.ldl'), value: fmt(perf.ldlM, ' m'), mono: true },
+                { label: t('bada.col.span'), value: `${perf.wingspanM} × ${perf.lengthM} m`, mono: true },
+              ]}
+            />
+          </section>
+
+          <section className="sd-section">
+            <h3 className="sd-section__title">{t('bada.detail.vstall')}</h3>
+            <DefinitionList
+              columns={4}
+              items={CONFIG_PHASES.map(ph => ({
+                label: `${ph} — ${t(`bada.phase.${ph}`)}`,
+                value: fmt(perf.stallSpeedsKcas[ph], ' kt'),
+                mono: true,
+              }))}
+            />
+          </section>
+
+          {detail.approachSpeeds && (
+            <section className="sd-section">
+              <h3 className="sd-section__title">{t('bada.detail.approach')}</h3>
+              <DefinitionList
+                columns={4}
+                items={[
+                  { label: t('bada.detail.vAppNormal'), value: fmt(detail.approachSpeeds.vAppNormalKt, ' kt'), mono: true },
+                  { label: t('bada.detail.vAppMax'), value: fmt(detail.approachSpeeds.vAppMaxKt, ' kt'), mono: true },
+                  { label: t('bada.detail.vTdNormal'), value: fmt(detail.approachSpeeds.vTouchdownNormalKt, ' kt'), mono: true },
+                  { label: t('bada.detail.vTdMax'), value: fmt(detail.approachSpeeds.vTouchdownMaxKt, ' kt'), mono: true },
+                ]}
+              />
+              <div className="sd-section__note">{detail.approachSpeeds.note}</div>
+            </section>
+          )}
+
+          {detail.climbSchedule && (
+            <section className="sd-section">
+              <h3 className="sd-section__title">{t('bada.detail.climbSchedule')}</h3>
+              <DefinitionList
+                columns={3}
+                items={[
+                  { label: t('bada.detail.casCl1'), value: fmt(detail.climbSchedule.casCl1Kt, ' kt'), mono: true },
+                  { label: t('bada.detail.casCl2'), value: fmt(detail.climbSchedule.casCl2Kt, ' kt'), mono: true },
+                  { label: t('bada.detail.mCl'), value: `M${detail.climbSchedule.mCl}`, mono: true },
+                ]}
+              />
+            </section>
+          )}
+
+          <section className="sd-section">
+            <h3 className="sd-section__title">{t('bada.detail.grid')}</h3>
+            <div className="sd-section__note u-mb-2">
+              {t('bada.detail.gridNote')} {t('bada.detail.descentTier')}: {detail.descentMassTier ?? '—'}
             </div>
-
-            {/* Flight envelope + ground */}
-            <div style={sectionStyle}>
-              <div style={sectionTitleStyle}>Giới hạn bay &amp; mặt đất</div>
-              <div style={fieldGridStyle}>
-                <Field label="VMO" value={fmt(perf.vmoKt, ' kt')} />
-                <Field label="MMO" value={`M${perf.mmo}`} />
-                <Field label="Trần bay (Max Alt.)" value={fmt(perf.maxAltFt, ' ft')} />
-                <Field label="Cự ly cất cánh (TOL)" value={fmt(perf.tolM, ' m')} />
-                <Field label="Cự ly hạ cánh (LDL)" value={fmt(perf.ldlM, ' m')} />
-                <Field label="Sải cánh × Dài" value={`${perf.wingspanM} × ${perf.lengthM} m`} />
-              </div>
-            </div>
-
-            {/* Vstall by config */}
-            <div style={sectionStyle}>
-              <div style={sectionTitleStyle}>Tốc độ mất lực nâng theo cấu hình (Vstall, KCAS) — dữ liệu BADA gốc</div>
-              <div style={fieldGridStyle}>
-                {Object.entries(CONFIG_PHASE_LABEL).map(([ph, label]) => (
-                  <Field key={ph} label={`${ph} — ${label}`} value={fmt(perf.stallSpeedsKcas[ph], ' kt')} />
-                ))}
-              </div>
-            </div>
-
-            {/* Approach/touchdown (derived) */}
-            {detail.approachSpeeds && (
-              <div style={sectionStyle}>
-                <div style={sectionTitleStyle}>Tốc độ tiếp cận &amp; tiếp đất (ước tính, không phải số liệu BADA gốc)</div>
-                <div style={fieldGridStyle}>
-                  <Field label="Normal Speed Final Approach" value={fmt(detail.approachSpeeds.vAppNormalKt, ' kt')} />
-                  <Field label="Maximum Speed Final Approach" value={fmt(detail.approachSpeeds.vAppMaxKt, ' kt')} />
-                  <Field label="Normal Speed Touchdown" value={fmt(detail.approachSpeeds.vTouchdownNormalKt, ' kt')} />
-                  <Field label="Maximum Speed Touchdown" value={fmt(detail.approachSpeeds.vTouchdownMaxKt, ' kt')} />
-                </div>
-                <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '10px' }}>{detail.approachSpeeds.note}</div>
-              </div>
-            )}
-
-            {/* Climb schedule */}
-            {detail.climbSchedule && (
-              <div style={sectionStyle}>
-                <div style={sectionTitleStyle}>Lịch trình tốc độ Climb công bố (APF, mức khối lượng trung bình)</div>
-                <div style={fieldGridStyle}>
-                  <Field label="CAS climb (thấp)" value={fmt(detail.climbSchedule.casCl1Kt, ' kt')} />
-                  <Field label="CAS climb (cao)" value={fmt(detail.climbSchedule.casCl2Kt, ' kt')} />
-                  <Field label="Mach climb" value={`M${detail.climbSchedule.mCl}`} />
-                </div>
-              </div>
-            )}
-
-            {/* Climb/Cruise/Descent grid */}
-            <div style={sectionStyle}>
-              <div style={sectionTitleStyle}>
-                Bảng hiệu năng theo mực bay (Climb 3 mức khối lượng Lo/Nom/Hi · Cruise: TAS không đổi theo khối lượng, chỉ tiêu hao nhiên liệu thay đổi · Descent: chỉ có mức {detail.descentMassTier ?? '—'})
-              </div>
-              <div style={{ overflowX: 'auto', maxHeight: '360px', overflowY: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', fontFamily: 'monospace' }}>
-                  <thead>
-                    <tr style={{ position: 'sticky', top: 0, backgroundColor: 'var(--bg-surface)' }}>
-                      <th rowSpan={2} style={thStyle}>FL</th>
-                      <th colSpan={3} style={thStyle}>Climb Speed (kt)</th>
-                      <th colSpan={3} style={thStyle}>Climb ROC (fpm)</th>
-                      <th colSpan={1} style={thStyle}>Cruise Speed</th>
-                      <th colSpan={3} style={thStyle}>Cruise Fuel (kg/min)</th>
-                      <th colSpan={1} style={thStyle}>Descent Speed</th>
-                      <th colSpan={1} style={thStyle}>Descent ROD</th>
+            <div className="sd-grid-table-wrap">
+              <table className="ui-table ui-table--compact u-mono sd-grid-table">
+                <thead>
+                  <tr>
+                    <th rowSpan={2}>FL</th>
+                    <th colSpan={3} className="is-group">{t('bada.detail.climbSpeed')}</th>
+                    <th colSpan={3} className="is-group">{t('bada.detail.climbRoc')}</th>
+                    <th className="is-group">{t('bada.detail.cruiseSpeed')}</th>
+                    <th colSpan={3} className="is-group">{t('bada.detail.cruiseFuel')}</th>
+                    <th className="is-group">{t('bada.detail.descentSpeed')}</th>
+                    <th className="is-group">{t('bada.detail.descentRod')}</th>
+                  </tr>
+                  <tr>
+                    <th>Lo</th><th>Nom</th><th>Hi</th>
+                    <th>Lo</th><th>Nom</th><th>Hi</th>
+                    <th>kt</th>
+                    <th>Lo</th><th>Nom</th><th>Hi</th>
+                    <th>kt</th>
+                    <th>fpm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {grid.map(row => (
+                    <tr key={row.fl}>
+                      <td className="u-semibold">{row.fl}</td>
+                      <td>{fmt(row.climbSpeedLoKt)}</td>
+                      <td>{fmt(row.climbSpeedNomKt)}</td>
+                      <td>{fmt(row.climbSpeedHiKt)}</td>
+                      <td>{fmt(row.climbRocLoFpm)}</td>
+                      <td>{fmt(row.climbRocNomFpm)}</td>
+                      <td>{fmt(row.climbRocHiFpm)}</td>
+                      <td>{fmt(row.cruiseSpeedKt)}</td>
+                      <td>{fmt(row.cruiseFuelLoKgMin)}</td>
+                      <td>{fmt(row.cruiseFuelNomKgMin)}</td>
+                      <td>{fmt(row.cruiseFuelHiKgMin)}</td>
+                      <td>{fmt(row.descentSpeedKt)}</td>
+                      <td>{fmt(row.descentRodFpm)}</td>
                     </tr>
-                    <tr style={{ position: 'sticky', top: '25px', backgroundColor: 'var(--bg-surface)' }}>
-                      <th style={thSubStyle}>Lo</th><th style={thSubStyle}>Nom</th><th style={thSubStyle}>Hi</th>
-                      <th style={thSubStyle}>Lo</th><th style={thSubStyle}>Nom</th><th style={thSubStyle}>Hi</th>
-                      <th style={thSubStyle}>kt</th>
-                      <th style={thSubStyle}>Lo</th><th style={thSubStyle}>Nom</th><th style={thSubStyle}>Hi</th>
-                      <th style={thSubStyle}>kt</th>
-                      <th style={thSubStyle}>fpm</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {grid.map(row => (
-                      <tr key={row.fl} style={{ borderTop: '1px solid var(--border)' }}>
-                        <td style={{ ...tdStyle, fontWeight: 700 }}>{row.fl}</td>
-                        <td style={tdStyle}>{fmt(row.climbSpeedLoKt)}</td>
-                        <td style={tdStyle}>{fmt(row.climbSpeedNomKt)}</td>
-                        <td style={tdStyle}>{fmt(row.climbSpeedHiKt)}</td>
-                        <td style={tdStyle}>{fmt(row.climbRocLoFpm)}</td>
-                        <td style={tdStyle}>{fmt(row.climbRocNomFpm)}</td>
-                        <td style={tdStyle}>{fmt(row.climbRocHiFpm)}</td>
-                        <td style={tdStyle}>{fmt(row.cruiseSpeedKt)}</td>
-                        <td style={tdStyle}>{fmt(row.cruiseFuelLoKgMin)}</td>
-                        <td style={tdStyle}>{fmt(row.cruiseFuelNomKgMin)}</td>
-                        <td style={tdStyle}>{fmt(row.cruiseFuelHiKgMin)}</td>
-                        <td style={tdStyle}>{fmt(row.descentSpeedKt)}</td>
-                        <td style={tdStyle}>{fmt(row.descentRodFpm)}</td>
-                      </tr>
-                    ))}
-                    {grid.length === 0 && (
-                      <tr><td colSpan={13} style={{ padding: '16px', textAlign: 'center', color: 'var(--text-muted)' }}>Không có dữ liệu .PTD/.PTF cho loại này</td></tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
+                  ))}
+                  {grid.length === 0 && (
+                    <tr><td colSpan={13} className="ui-table__empty">{t('bada.detail.gridEmpty')}</td></tr>
+                  )}
+                </tbody>
+              </table>
             </div>
-          </div>
-        )}
-      </div>
-    </div>
+          </section>
+        </div>
+      )}
+    </Modal>
   );
 };
-
-const thStyle: React.CSSProperties = { padding: '6px 8px', color: 'var(--text-muted)', fontWeight: 600, textAlign: 'center', borderBottom: '1px solid var(--border)' };
-const thSubStyle: React.CSSProperties = { padding: '4px 8px', color: 'var(--text-muted)', fontWeight: 500, textAlign: 'center', borderBottom: '1px solid var(--border)' };
-const tdStyle: React.CSSProperties = { padding: '5px 8px', color: 'var(--text)', textAlign: 'center' };
 
 export default BadaAircraftDetailModal;

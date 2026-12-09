@@ -3,6 +3,10 @@ import { badaApi, BadaAircraft, BadaStatus } from '../services/badaApi';
 import { useI18n } from '../i18n';
 import ScenarioDataTabs from '../components/ScenarioDataTabs';
 import BadaAircraftDetailModal from '../components/BadaAircraftDetailModal';
+import {
+  PageHeader, Toolbar, Panel, DataTable, StatusBadge, Stat, StatRow, Input, Checkbox, Alert, LoadingState,
+} from '../components/ui';
+import '../styles/pages/scenario-data.css';
 
 const BadaPage = () => {
   const { t } = useI18n();
@@ -31,177 +35,118 @@ const BadaPage = () => {
 
   const cmp = status?.comparison;
 
+  type CmpRow = { key: string; check: string; result: string; verdict: React.ReactNode };
+  const cmpRows: CmpRow[] = cmp ? [
+    {
+      key: 'base',
+      check: t('bada.cmp.base'),
+      result: `BADA ${cmp.installedRelease} (${cmp.installedReleaseDate}) — ${cmp.suppliedBaseIdentical ? t('bada.cmp.baseIdentical') : t('bada.cmp.baseDiffers')}`,
+      verdict: cmp.suppliedBaseIdentical
+        ? <StatusBadge tone="success" label={t('bada.cmp.noChange')} />
+        : <StatusBadge tone="warning" label={t('bada.cmp.review')} />,
+    },
+    {
+      key: 'synonym',
+      check: `${t('bada.cmp.synonym')} (${cmp.suppliedSynonymUpdatesAvailableThrough})`,
+      result: `${cmp.newAircraftTypeCodesInLatestUpdate} ${t('bada.cmp.newCodes')}, ${cmp.removedAircraftTypeCodesInLatestUpdate} ${t('bada.cmp.removedCodes')} — ${cmp.newCodesAreFleetRelevant ? t('bada.cmp.fleetRelevant') : t('bada.cmp.notFleetRelevant')}`,
+      verdict: cmp.newCodesAreFleetRelevant
+        ? <StatusBadge tone="warning" label={t('bada.cmp.review')} />
+        : <StatusBadge tone="success" label={t('bada.cmp.noImpact')} />,
+    },
+    {
+      key: 'offisa',
+      check: t('bada.cmp.offIsa'),
+      result: `${cmp.offIsaDataAvailable ? t('bada.cmp.offIsaAvailable') : t('bada.cmp.offIsaMissing')}, ${cmp.offIsaWiredIntoEngine ? t('bada.cmp.offIsaWired') : t('bada.cmp.offIsaNotWired')}`,
+      verdict: cmp.offIsaWiredIntoEngine
+        ? <StatusBadge tone="success" label={t('bada.cmp.integrated')} />
+        : <StatusBadge label={t('bada.cmp.notIntegrated')} />,
+    },
+    {
+      key: 'familyH',
+      check: t('bada.cmp.familyH'),
+      result: cmp.badaFamilyHSampleIsDummyOnly ? t('bada.cmp.familyHDummy') : t('bada.cmp.familyHReal'),
+      verdict: <StatusBadge label={t('bada.cmp.outOfScope')} />,
+    },
+  ] : [];
+
   return (
-    <div>
+    <div className="fts-page">
       <ScenarioDataTabs />
-      <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-        <div style={{ marginBottom: '20px' }}>
-          <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--primary)', marginBottom: '6px' }}>
-            DỮ LIỆU THAM CHIẾU HIỆU NĂNG TÀU BAY
-          </div>
-          <h1 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>
-            BADA — Base of Aircraft Data
-          </h1>
-        </div>
+      <PageHeader title={t('nav.scenariosBada')} description={t('bada.description')} />
 
-        {error && <div style={{ color: 'var(--danger)', marginBottom: '16px' }}>{error}</div>}
+      {error && <Alert tone="danger">{error}</Alert>}
 
-        {status && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', marginBottom: '20px' }}>
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '10px', border: '1px solid var(--card-border)', borderTop: '2px solid var(--primary)', padding: '16px' }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Phiên bản BADA</div>
-              <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text)', marginTop: '4px' }}>{status.release.version}</div>
-              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>Phát hành: {status.release.releaseDate}</div>
-            </div>
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '10px', border: '1px solid var(--card-border)', borderTop: '2px solid var(--primary)', padding: '16px' }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Bộ hệ số hiệu năng</div>
-              <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text)', marginTop: '4px' }}>{status.coeffFileCount}</div>
-              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>Tệp OPF / APF</div>
-            </div>
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '10px', border: '1px solid var(--card-border)', borderTop: '2px solid var(--primary)', padding: '16px' }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Bảng ánh xạ ICAO</div>
-              <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text)', marginTop: '4px' }}>{status.synonymCount}</div>
-              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>Bản ghi Synonym</div>
-            </div>
-            <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '10px', border: '1px solid var(--card-border)', borderTop: '2px solid var(--success)', padding: '16px' }}>
-              <div style={{ fontSize: '11px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Độ phủ Fleet Mix</div>
-              <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--success)', marginTop: '4px' }}>
-                {status.fleetMixCodes.length}/{status.fleetMixCodes.length} <span style={{ fontSize: '13px', fontWeight: 600 }}>(100%)</span>
-              </div>
-              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>Loại tàu bay đã đối chiếu</div>
-            </div>
-          </div>
-        )}
+      {status && (
+        <Panel title={t('bada.statusTitle')}>
+          <StatRow>
+            <Stat label={t('bada.stat.version')} value={status.release.version} hint={`${t('bada.stat.released')}: ${status.release.releaseDate}`} />
+            <Stat label={t('bada.stat.coeffFiles')} value={status.coeffFileCount} hint={t('bada.stat.coeffFilesHint')} />
+            <Stat label={t('bada.stat.synonyms')} value={status.synonymCount} hint={t('bada.stat.synonymsHint')} />
+            <Stat label={t('bada.stat.fleetCodes')} value={status.fleetMixCodes.length} hint={t('bada.stat.fleetCodesHint')} />
+          </StatRow>
+        </Panel>
+      )}
 
-        {cmp && (
-          <div style={{
-            marginBottom: '20px', borderRadius: '10px',
-            backgroundColor: 'var(--card-bg)', border: '1px solid var(--card-border)', overflow: 'hidden',
-          }}>
-            <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--card-border)' }}>
-              <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--text)' }}>Đối chiếu với bản cập nhật BADA mới nhất</div>
-              <div style={{ fontSize: '11.5px', color: 'var(--text-muted)', marginTop: '2px' }}>Nguồn đối chiếu: vietnam_ats_routes_pack/BADA</div>
-            </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px' }}>
-              <thead>
-                <tr style={{ backgroundColor: 'var(--bg-surface)', textAlign: 'left' }}>
-                  <th style={{ padding: '9px 20px', color: 'var(--text-muted)', fontWeight: 600, width: '26%' }}>Nội dung kiểm tra</th>
-                  <th style={{ padding: '9px 14px', color: 'var(--text-muted)', fontWeight: 600, width: '44%' }}>Kết quả đối chiếu</th>
-                  <th style={{ padding: '9px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Đánh giá</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style={{ borderTop: '1px solid var(--border)' }}>
-                  <td style={{ padding: '10px 20px', color: 'var(--text)', fontWeight: 600 }}>Gói dữ liệu nền (Base)</td>
-                  <td style={{ padding: '10px 14px', color: 'var(--text)' }}>
-                    BADA {cmp.installedRelease} ({cmp.installedReleaseDate}) — {cmp.suppliedBaseIdentical ? 'trùng khớp bản đã cài đặt, không có model tàu bay mới' : 'có khác biệt so với bản đã cài đặt'}
-                  </td>
-                  <td style={{ padding: '10px 14px' }}>
-                    <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '999px', backgroundColor: 'rgba(16,185,129,0.15)', color: 'var(--success)', fontWeight: 600 }}>Không có thay đổi</span>
-                  </td>
-                </tr>
-                <tr style={{ borderTop: '1px solid var(--border)' }}>
-                  <td style={{ padding: '10px 20px', color: 'var(--text)', fontWeight: 600 }}>Bảng ánh xạ Synonym ({cmp.suppliedSynonymUpdatesAvailableThrough})</td>
-                  <td style={{ padding: '10px 14px', color: 'var(--text)' }}>
-                    {cmp.newAircraftTypeCodesInLatestUpdate} mã mới, {cmp.removedAircraftTypeCodesInLatestUpdate} mã gỡ bỏ — {cmp.newCodesAreFleetRelevant ? 'có mã thuộc fleet mix đang dùng' : 'toàn bộ thuộc tàu bay nhỏ/GA/quân sự, ngoài fleet mix VATM'}
-                  </td>
-                  <td style={{ padding: '10px 14px' }}>
-                    <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '999px', backgroundColor: cmp.newCodesAreFleetRelevant ? 'rgba(245,158,11,0.15)' : 'rgba(16,185,129,0.15)', color: cmp.newCodesAreFleetRelevant ? 'var(--warning)' : 'var(--success)', fontWeight: 600 }}>
-                      {cmp.newCodesAreFleetRelevant ? 'Cần rà soát' : 'Không ảnh hưởng'}
-                    </span>
-                  </td>
-                </tr>
-                <tr style={{ borderTop: '1px solid var(--border)' }}>
-                  <td style={{ padding: '10px 20px', color: 'var(--text)', fontWeight: 600 }}>Hiệu chỉnh offISA (ISA±10/±20)</td>
-                  <td style={{ padding: '10px 14px', color: 'var(--text)' }}>
-                    {cmp.offIsaDataAvailable ? 'Có trong gói dữ liệu mới' : 'Không có trong gói dữ liệu mới'}, {cmp.offIsaWiredIntoEngine ? 'đã được engine đọc' : 'chưa được engine BlueSky đọc'}
-                  </td>
-                  <td style={{ padding: '10px 14px' }}>
-                    <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '999px', backgroundColor: 'rgba(148,163,184,0.15)', color: 'var(--text-muted)', fontWeight: 600 }}>Chưa tích hợp</span>
-                  </td>
-                </tr>
-                <tr style={{ borderTop: '1px solid var(--border)' }}>
-                  <td style={{ padding: '10px 20px', color: 'var(--text)', fontWeight: 600 }}>Dữ liệu BADA Family H (trực thăng)</td>
-                  <td style={{ padding: '10px 14px', color: 'var(--text)' }}>
-                    {cmp.badaFamilyHSampleIsDummyOnly ? 'Chỉ có mẫu placeholder "DUMH", chưa có dữ liệu riêng theo từng loại trực thăng' : 'Có dữ liệu riêng theo từng loại trực thăng'}
-                  </td>
-                  <td style={{ padding: '10px 14px' }}>
-                    <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '999px', backgroundColor: 'rgba(148,163,184,0.15)', color: 'var(--text-muted)', fontWeight: 600 }}>Ngoài phạm vi fleet dân dụng</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <div style={{ padding: '12px 20px', borderTop: '1px solid var(--card-border)', backgroundColor: 'var(--bg-surface)', fontSize: '12px', color: 'var(--text-muted)' }}>
-              <strong style={{ color: 'var(--text)' }}>Nhận định:</strong> bộ dữ liệu BADA hiện hành đáp ứng đầy đủ yêu cầu tham chiếu hiệu năng cho fleet mix tàu bay dân dụng đang sử dụng trong scenario.
-            </div>
-          </div>
-        )}
-
-        <div style={{ display: 'flex', gap: '12px', marginBottom: '16px', alignItems: 'center' }}>
-          <input
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder="Tìm theo mã ICAO hoặc hãng/model..."
-            style={{ flex: 1, padding: '10px 14px', backgroundColor: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text)', borderRadius: '8px', outline: 'none' }}
+      {cmp && (
+        <Panel title={t('bada.cmp.title')} subtitle={`${t('bada.cmp.source')}: vietnam_ats_routes_pack/BADA`} flush>
+          <DataTable
+            rows={cmpRows}
+            rowKey={r => r.key}
+            columns={[
+              { key: 'check', header: t('bada.cmp.col.check'), render: r => <span className="u-semibold">{r.check}</span>, wrap: true, width: '26%' },
+              { key: 'result', header: t('bada.cmp.col.result'), render: r => r.result, wrap: true },
+              { key: 'verdict', header: t('bada.cmp.col.verdict'), render: r => r.verdict },
+            ]}
           />
-          <span style={{ fontSize: '12px', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>Nhấp một dòng để xem chi tiết đầy đủ (Vstall, tốc độ tiếp cận, bảng climb/cruise/descent)</span>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--text)', whiteSpace: 'nowrap' }}>
-            <input type="checkbox" checked={fleetOnly} onChange={e => setFleetOnly(e.target.checked)} />
-            Chỉ fleet mix WebFTS
-          </label>
-        </div>
+        </Panel>
+      )}
 
+      <Toolbar>
+        <Input value={query} onChange={e => setQuery(e.target.value)} placeholder={t('bada.searchPlaceholder')} size="sm" className="sd-toolbar-search" />
+        <Checkbox label={t('bada.fleetOnly')} checked={fleetOnly} onChange={e => setFleetOnly(e.target.checked)} />
+        <Toolbar.Spacer />
+        <span className="u-sm u-muted">{t('bada.rowHint')}</span>
+      </Toolbar>
+
+      <Panel flush>
         {loading ? (
-          <div style={{ color: 'var(--text-muted)' }}>{t('common.loading')}</div>
+          <LoadingState />
         ) : (
-          <div style={{ backgroundColor: 'var(--card-bg)', borderRadius: '16px', border: '1px solid var(--card-border)', overflow: 'hidden' }}>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
-                <thead>
-                  <tr style={{ backgroundColor: 'var(--bg-surface)', textAlign: 'left' }}>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Mã ICAO</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Hãng / Model</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Model BADA</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Động cơ</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Hạng</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>MTOW (t)</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>VMO/MMO</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Trần bay</th>
-                    <th style={{ padding: '10px 14px', color: 'var(--text-muted)', fontWeight: 600 }}>Sải cánh × Dài (m)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {aircraft.map(a => (
-                    <tr
-                      key={a.code}
-                      onClick={() => setSelectedCode(a.code)}
-                      style={{ borderTop: '1px solid var(--border)', backgroundColor: a.usedInFleetMix ? 'rgba(16,185,129,0.05)' : 'transparent', cursor: 'pointer' }}
-                    >
-                      <td style={{ padding: '9px 14px', fontWeight: 700, color: 'var(--text)' }}>
-                        {a.code}
-                        {a.usedInFleetMix && <span style={{ marginLeft: '6px', fontSize: '10px', padding: '1px 6px', borderRadius: '999px', backgroundColor: 'rgba(16,185,129,0.15)', color: 'var(--success)' }}>fleet</span>}
-                      </td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text)' }}>{a.manufacturerModel}</td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-                        {a.coeffFile}{a.isEquivalent && <span style={{ marginLeft: '6px', fontSize: '10px', color: 'var(--warning)' }}>(tương đương)</span>}
-                      </td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text)' }}>{a.performance ? `${a.performance.numEngines}× ${a.performance.engineType}` : '—'}</td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text)' }}>{a.performance?.weightCategoryLabel ?? '—'}</td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text)', fontFamily: 'monospace' }}>{a.performance?.mtowT ?? '—'}</td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text)', fontFamily: 'monospace' }}>{a.performance ? `${a.performance.vmoKt}kt / M${a.performance.mmo}` : '—'}</td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text)', fontFamily: 'monospace' }}>{a.performance ? `${a.performance.maxAltFt.toLocaleString()} ft` : '—'}</td>
-                      <td style={{ padding: '9px 14px', color: 'var(--text)', fontFamily: 'monospace' }}>{a.performance ? `${a.performance.wingspanM} × ${a.performance.lengthM}` : '—'}</td>
-                    </tr>
-                  ))}
-                  {aircraft.length === 0 && (
-                    <tr><td colSpan={9} style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>{t('common.noData')}</td></tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <DataTable
+            rows={aircraft}
+            rowKey={a => a.code}
+            onRowClick={a => setSelectedCode(a.code)}
+            emptyText={t('bada.empty')}
+            columns={[
+              {
+                key: 'code', header: t('bada.col.code'),
+                render: a => (
+                  <span className="u-flex">
+                    <span className="u-mono u-semibold">{a.code}</span>
+                    {a.usedInFleetMix && <StatusBadge tone="success" label={t('bada.fleet')} />}
+                  </span>
+                ),
+              },
+              { key: 'model', header: t('bada.col.model'), render: a => a.manufacturerModel, wrap: true },
+              {
+                key: 'coeff', header: t('bada.col.badaModel'),
+                render: a => (
+                  <span className="u-mono u-muted">
+                    {a.coeffFile}{a.isEquivalent && <span className="u-sm u-warning"> ({t('bada.equivalent')})</span>}
+                  </span>
+                ),
+              },
+              { key: 'engines', header: t('bada.col.engines'), render: a => (a.performance ? `${a.performance.numEngines}× ${a.performance.engineType}` : '—') },
+              { key: 'wtc', header: t('bada.col.wtc'), render: a => a.performance?.weightCategoryLabel ?? '—' },
+              { key: 'mtow', header: t('bada.col.mtow'), render: a => <span className="u-mono">{a.performance?.mtowT ?? '—'}</span>, align: 'right' },
+              { key: 'vmo', header: 'VMO / MMO', render: a => <span className="u-mono">{a.performance ? `${a.performance.vmoKt} kt / M${a.performance.mmo}` : '—'}</span>, align: 'right' },
+              { key: 'ceiling', header: t('bada.col.ceiling'), render: a => <span className="u-mono">{a.performance ? `${a.performance.maxAltFt.toLocaleString()} ft` : '—'}</span>, align: 'right' },
+              { key: 'span', header: t('bada.col.span'), render: a => <span className="u-mono">{a.performance ? `${a.performance.wingspanM} × ${a.performance.lengthM}` : '—'}</span>, align: 'right' },
+            ]}
+          />
         )}
-      </div>
+      </Panel>
+
       {selectedCode && <BadaAircraftDetailModal code={selectedCode} onClose={() => setSelectedCode(null)} />}
     </div>
   );
