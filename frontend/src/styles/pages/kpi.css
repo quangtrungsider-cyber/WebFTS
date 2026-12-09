@@ -1,0 +1,77 @@
+/* src/styles/pages/kpi.css — lớp riêng trang Báo cáo KPI (KpiReportsPage).
+ * Chỉ dùng token trong src/index.css; không mã màu cứng. Tiền tố .kpi-*. */
+
+/* Hàng chọn bản ghi: select chiếm chỗ, nút xóa bên phải */
+.kpi-recording-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.kpi-recording-row .ui-select {
+  flex: 1;
+}
+
+/* Nhóm checkbox phạm vi tính */
+.kpi-scopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-1) 0;
+}
+
+/* Danh sách trong Alert (cảnh báo, giới hạn) */
+.kpi-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+.kpi-list li + li {
+  margin-top: 2px;
+}
+
+/* Ô phương pháp / mô tả dài trong bảng */
+.kpi-cell-method {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kpi-cell-wrap {
+  max-width: 360px;
+}
+
+/* Báo cáo tuân thủ 9 mục (xem trước, cùng cấu trúc với DOCX xuất ra) */
+.kpi-report__section {
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.kpi-report__section:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.kpi-report__heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.kpi-report__subheading {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+.kpi-report__text {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.kpi-report__table {
+  margin-bottom: var(--space-3);
+}
+.kpi-report__table .ui-table td {
+  white-space: normal;
+}
