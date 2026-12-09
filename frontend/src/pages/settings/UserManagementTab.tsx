@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Box, Button, Typography, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Chip } from '@mui/material';
 import { useAuth } from '../../auth/AuthProvider';
+import { useI18n } from '../../i18n';
+import { Button, DataTable, StatusBadge, Alert, BadgeTone } from '../../components/ui';
 
 interface User {
   id: string;
@@ -10,7 +11,24 @@ interface User {
   role: string;
 }
 
+const ROLE_TONE: Record<string, BadgeTone> = {
+  admin: 'danger',
+  analyst: 'info',
+  reviewer: 'neutral',
+  viewer: 'neutral',
+  demo: 'warning',
+};
+
+const ROLE_LABEL_KEY: Record<string, string> = {
+  admin: 'header.roleAdmin',
+  analyst: 'header.roleAnalyst',
+  reviewer: 'header.roleReviewer',
+  viewer: 'header.roleViewer',
+  demo: 'header.roleDemo',
+};
+
 export const UserManagementTab: React.FC = () => {
+  const { t } = useI18n();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const { hasPermission } = useAuth();
@@ -33,67 +51,56 @@ export const UserManagementTab: React.FC = () => {
     }
   };
 
-  const getRoleColor = (role: string) => {
-    switch(role) {
-      case 'admin': return 'error';
-      case 'analyst': return 'primary';
-      case 'reviewer': return 'secondary';
-      case 'viewer': return 'default';
-      case 'demo': return 'warning';
-      default: return 'default';
-    }
-  };
-
   if (!hasPermission('users.read')) {
-    return <Typography color="error">You do not have permission to view users.</Typography>;
+    return <Alert tone="danger">{t('settings.users.noPermission')}</Alert>;
   }
 
   return (
-    <Box>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 3 }}>
-        <Typography variant="h6">User Management</Typography>
+    <div className="u-stack">
+      <div className="u-flex-between">
+        <h3 className="u-md u-semibold">{t('settings.users.title')}</h3>
         {hasPermission('users.create') && (
-          <Button variant="contained" color="primary">Add User</Button>
+          <Button variant="primary" icon="fa-plus">{t('settings.users.add')}</Button>
         )}
-      </Box>
+      </div>
 
-      <TableContainer component={Paper} sx={{ backgroundColor: '#1e1e1e', border: '1px solid #333' }}>
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell sx={{ color: '#aaa', borderColor: '#333' }}>Username</TableCell>
-              <TableCell sx={{ color: '#aaa', borderColor: '#333' }}>Display Name</TableCell>
-              <TableCell sx={{ color: '#aaa', borderColor: '#333' }}>Email</TableCell>
-              <TableCell sx={{ color: '#aaa', borderColor: '#333' }}>Role</TableCell>
-              <TableCell sx={{ color: '#aaa', borderColor: '#333' }}>Actions</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {loading ? (
-              <TableRow>
-                <TableCell colSpan={5} align="center" sx={{ color: '#fff', borderColor: '#333' }}>Loading...</TableCell>
-              </TableRow>
-            ) : users.map((u) => (
-              <TableRow key={u.id}>
-                <TableCell sx={{ color: '#fff', borderColor: '#333' }}>{u.username}</TableCell>
-                <TableCell sx={{ color: '#fff', borderColor: '#333' }}>{u.displayName}</TableCell>
-                <TableCell sx={{ color: '#fff', borderColor: '#333' }}>{u.email}</TableCell>
-                <TableCell sx={{ borderColor: '#333' }}>
-                  <Chip label={u.role} color={getRoleColor(u.role) as any} size="small" />
-                </TableCell>
-                <TableCell sx={{ borderColor: '#333' }}>
-                  {hasPermission('users.update') && (
-                    <Button size="small" variant="outlined" sx={{ mr: 1 }}>Edit</Button>
-                  )}
-                  {hasPermission('users.delete') && u.username !== 'admin' && (
-                    <Button size="small" variant="outlined" color="error">Delete</Button>
-                  )}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Box>
+      <DataTable
+        rows={users}
+        rowKey={u => u.id}
+        loading={loading}
+        emptyText={t('settings.users.empty')}
+        columns={[
+          { key: 'username', header: t('settings.users.col.username'), render: u => <span className="u-mono">{u.username}</span> },
+          { key: 'displayName', header: t('settings.users.col.displayName'), render: u => u.displayName },
+          { key: 'email', header: t('settings.users.col.email'), render: u => u.email },
+          {
+            key: 'role',
+            header: t('settings.users.col.role'),
+            render: u => (
+              <StatusBadge
+                status={u.role}
+                tone={ROLE_TONE[u.role] || 'neutral'}
+                label={ROLE_LABEL_KEY[u.role] ? t(ROLE_LABEL_KEY[u.role]) : u.role}
+              />
+            ),
+          },
+          {
+            key: 'actions',
+            header: t('common.actions'),
+            align: 'right',
+            render: u => (
+              <span className="u-flex" onClick={e => e.stopPropagation()}>
+                {hasPermission('users.update') && (
+                  <Button size="sm">{t('common.edit')}</Button>
+                )}
+                {hasPermission('users.delete') && u.username !== 'admin' && (
+                  <Button size="sm" variant="danger">{t('common.delete')}</Button>
+                )}
+              </span>
+            ),
+          },
+        ]}
+      />
+    </div>
   );
 };

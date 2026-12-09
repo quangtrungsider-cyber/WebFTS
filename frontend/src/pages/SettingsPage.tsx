@@ -1,27 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { PermissionGate } from '../auth/PermissionGate';
+import '../styles/pages/misc.css';
+import { useAuth } from '../auth/AuthProvider';
 import { UserManagementTab } from './settings/UserManagementTab';
 import { aiScenarioApi } from '../services/aiScenarioApi';
 import { AIProvider, AISettings } from '../types/models';
+import { useI18n } from '../i18n';
+import {
+  PageHeader, Panel, Tabs, TabItem, EmptyState, Alert, Button, FormField, Input, FormActions,
+} from '../components/ui';
 
-const AI_PROVIDERS: { value: AIProvider; label: string; desc: string }[] = [
-  { value: 'rule_based', label: 'Rule-based (no API key)', desc: 'Deterministic generation using airport procedure data. No external API call needed.' },
-  { value: 'claude',     label: 'Claude (Anthropic)',      desc: 'Uses claude-sonnet-4-6 via Anthropic API. Requires a valid API key.' },
-  { value: 'gemini',     label: 'Gemini 2.5 Flash (Google)', desc: 'Uses gemini-2.5-flash via Google AI API. Requires a valid API key.' },
+/** Tên nhà cung cấp là tên sản phẩm (giữ nguyên); mô tả qua i18n `settings.ai.provider.<value>.desc`. */
+const AI_PROVIDERS: { value: AIProvider; label?: string }[] = [
+  { value: 'rule_based' },
+  { value: 'claude', label: 'Claude (Anthropic)' },
+  { value: 'gemini', label: 'Gemini 2.5 Flash (Google)' },
 ];
 
-const inputStyle: React.CSSProperties = {
-  width: '100%', maxWidth: '420px', padding: '10px',
-  backgroundColor: '#2a2a2a', border: '1px solid #555',
-  color: 'white', borderRadius: '4px', fontSize: '14px',
-  fontFamily: 'monospace',
-};
-
-const labelStyle: React.CSSProperties = {
-  display: 'block', fontSize: '13px', color: '#aaa', marginBottom: '6px',
-};
-
 function AIGenerationTab() {
+  const { t } = useI18n();
   const [provider, setProvider] = useState<AIProvider>('rule_based');
   const [claudeKey, setClaudeKey] = useState('');
   const [geminiKey, setGeminiKey] = useState('');
@@ -55,164 +51,101 @@ function AIGenerationTab() {
   };
 
   return (
-    <>
-      <h3 style={{ margin: '0 0 20px 0', borderBottom: '1px solid #333', paddingBottom: '10px' }}>
-        AI Scenario Generation
-      </h3>
-
-      <div style={{ marginBottom: '24px' }}>
-        <label style={labelStyle}>Generation Provider</label>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '480px' }}>
+    <div className="u-stack">
+      <FormField label={t('settings.ai.provider')}>
+        <div className="settings-providers" role="radiogroup">
           {AI_PROVIDERS.map(p => (
-            <label key={p.value} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', cursor: 'pointer',
-              padding: '12px 14px', borderRadius: '6px', border: `1px solid ${provider === p.value ? '#1976d2' : '#444'}`,
-              backgroundColor: provider === p.value ? 'rgba(25,118,210,0.08)' : 'transparent' }}>
+            <label key={p.value} className={`settings-provider ${provider === p.value ? 'is-selected' : ''}`.trim()}>
               <input
                 type="radio"
                 name="provider"
                 value={p.value}
                 checked={provider === p.value}
                 onChange={() => setProvider(p.value)}
-                style={{ marginTop: '2px', accentColor: '#1976d2' }}
               />
               <div>
-                <div style={{ color: provider === p.value ? '#64b5f6' : '#ddd', fontWeight: 500, fontSize: '14px' }}>{p.label}</div>
-                <div style={{ color: '#888', fontSize: '12px', marginTop: '2px' }}>{p.desc}</div>
+                <div className="settings-provider__name">{p.label ?? t(`settings.ai.provider.${p.value}`)}</div>
+                <div className="settings-provider__desc">{t(`settings.ai.provider.${p.value}.desc`)}</div>
               </div>
             </label>
           ))}
         </div>
-      </div>
+      </FormField>
 
       {provider === 'claude' && (
-        <div style={{ marginBottom: '20px' }}>
-          <label style={labelStyle}>Anthropic API Key</label>
-          <input
+        <FormField label={t('settings.ai.claudeKey')} hint={t('settings.ai.keyHint')} className="settings-key" htmlFor="settings-claude-key">
+          <Input
+            id="settings-claude-key"
             type="password"
+            mono
             value={claudeKey}
             onChange={e => setClaudeKey(e.target.value)}
             placeholder="sk-ant-..."
-            style={inputStyle}
             autoComplete="off"
           />
-          <div style={{ fontSize: '12px', color: '#666', marginTop: '4px' }}>
-            Stored server-side only. Never exposed to the browser after save.
-          </div>
-        </div>
+        </FormField>
       )}
 
       {provider === 'gemini' && (
-        <div style={{ marginBottom: '20px' }}>
-          <label style={labelStyle}>Google AI API Key</label>
-          <input
+        <FormField label={t('settings.ai.geminiKey')} hint={t('settings.ai.keyHint')} className="settings-key" htmlFor="settings-gemini-key">
+          <Input
+            id="settings-gemini-key"
             type="password"
+            mono
             value={geminiKey}
             onChange={e => setGeminiKey(e.target.value)}
             placeholder="AIza..."
-            style={inputStyle}
             autoComplete="off"
           />
-          <div style={{ fontSize: '12px', color: '#666', marginTop: '4px' }}>
-            Stored server-side only. Never exposed to the browser after save.
-          </div>
-        </div>
+        </FormField>
       )}
 
-      {error && <div style={{ color: '#f44336', fontSize: '13px', marginBottom: '12px' }}>{error}</div>}
+      {error && <Alert tone="danger">{error}</Alert>}
+      {saved && <Alert tone="success">{t('settings.ai.saved')}</Alert>}
 
-      <button
-        onClick={handleSave}
-        disabled={saving}
-        style={{ backgroundColor: '#1976d2', color: 'white', border: 'none',
-          padding: '10px 24px', borderRadius: '4px', cursor: saving ? 'default' : 'pointer',
-          opacity: saving ? 0.6 : 1, fontSize: '14px' }}
-      >
-        {saving ? 'Saving…' : saved ? 'Saved ✓' : 'Save'}
-      </button>
-    </>
+      <FormActions>
+        <Button variant="primary" onClick={handleSave} disabled={saving} loading={saving}>
+          {saving ? t('settings.ai.saving') : t('common.save')}
+        </Button>
+      </FormActions>
+    </div>
   );
 }
 
 const SettingsPage = () => {
+  const { t } = useI18n();
+  const { hasPermission, isLoading } = useAuth();
   const [activeTab, setActiveTab] = useState('system');
 
-  const tabStyle = (tab: string): React.CSSProperties => ({
-    padding: '15px 20px',
-    borderBottom: '1px solid #333',
-    backgroundColor: activeTab === tab ? 'rgba(25, 118, 210, 0.1)' : 'transparent',
-    color: activeTab === tab ? '#64b5f6' : '#aaaaaa',
-    fontWeight: activeTab === tab ? 'bold' : 'normal',
-    cursor: 'pointer',
-  });
+  // Cùng điều kiện với PermissionGate: ẩn khi đang tải quyền hoặc không có quyền.
+  const canSee = (permission: string) => !isLoading && hasPermission(permission);
+
+  const tabs: TabItem[] = [
+    { id: 'system', label: t('settings.tab.system'), icon: 'fa-sliders' },
+    ...(canSee('users.read') ? [{ id: 'users', label: t('settings.tab.users'), icon: 'fa-users' }] : []),
+    ...(canSee('scenarios.write') ? [{ id: 'ai', label: t('settings.tab.ai'), icon: 'fa-wand-magic-sparkles' }] : []),
+  ];
+
+  const panelTitle = tabs.find(tab => tab.id === activeTab)?.label ?? t('settings.tab.system');
 
   return (
-    <div className="settings-page">
-      <h2>Platform Settings</h2>
+    <div className="fts-page">
+      <PageHeader title={t('settings.title')} description={t('settings.description')} />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '250px 1fr', gap: '30px', marginTop: '20px' }}>
-        <div style={{ backgroundColor: '#1e1e1e', borderRadius: '8px', border: '1px solid #333', overflow: 'hidden' }}>
-          <div onClick={() => setActiveTab('system')} style={tabStyle('system')}>
-            System Configuration
-          </div>
+      <div className="ui-split ui-split--narrow">
+        <Panel flush>
+          <Tabs vertical items={tabs} value={activeTab} onChange={setActiveTab} />
+        </Panel>
 
-          <PermissionGate permission="users.read">
-            <div onClick={() => setActiveTab('users')} style={tabStyle('users')}>
-              User Management
-            </div>
-          </PermissionGate>
-
-          <PermissionGate permission="scenarios.write">
-            <div onClick={() => setActiveTab('ai')} style={tabStyle('ai')}>
-              AI Scenario Generation
-            </div>
-          </PermissionGate>
-
-          <div style={{ padding: '15px 20px', borderBottom: '1px solid #333', color: '#555', cursor: 'default' }}>
-            Roles &amp; RBAC
-          </div>
-          <div style={{ padding: '15px 20px', borderBottom: '1px solid #333', color: '#555', cursor: 'default' }}>
-            Simulation Engine API
-          </div>
-          <div style={{ padding: '15px 20px', color: '#555', cursor: 'default' }}>
-            Storage &amp; Backup
-          </div>
-        </div>
-
-        <div style={{ backgroundColor: '#1e1e1e', padding: '30px', borderRadius: '8px', border: '1px solid #333' }}>
+        <Panel title={panelTitle} fill>
           {activeTab === 'system' && (
-            <>
-              <h3 style={{ margin: '0 0 20px 0', borderBottom: '1px solid #333', paddingBottom: '10px' }}>System Configuration</h3>
-
-              <div style={{ marginBottom: '25px' }}>
-                <label style={{ display: 'block', fontSize: '14px', color: '#aaaaaa', marginBottom: '8px' }}>Simulation Node API URL</label>
-                <input type="text" value="http://localhost:5000" disabled style={{ width: '100%', maxWidth: '400px', padding: '10px', backgroundColor: '#333', border: '1px solid #555', color: 'white', borderRadius: '4px' }} />
-                <div style={{ fontSize: '12px', color: '#888', marginTop: '4px' }}>The URL of the backend engine (Vatm-Engine/Socket.IO)</div>
-              </div>
-
-              <div style={{ marginBottom: '25px' }}>
-                <label style={{ display: 'block', fontSize: '14px', color: '#aaaaaa', marginBottom: '8px' }}>Default Map Style</label>
-                <select disabled style={{ width: '100%', maxWidth: '400px', padding: '10px', backgroundColor: '#333', border: '1px solid #555', color: 'white', borderRadius: '4px' }}>
-                  <option>Dark Matter (No Labels)</option>
-                  <option>Offline Dark (Local PMTiles)</option>
-                </select>
-              </div>
-
-              <div style={{ marginBottom: '25px' }}>
-                <label style={{ display: 'block', fontSize: '14px', color: '#aaaaaa', marginBottom: '8px' }}>Persistent UI State</label>
-                <label style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#ddd' }}>
-                  <input type="checkbox" checked disabled />
-                  Save map viewport and panel sizes locally
-                </label>
-              </div>
-
-              <button style={{ backgroundColor: '#1976d2', color: 'white', border: 'none', padding: '10px 20px', borderRadius: '4px', cursor: 'pointer', opacity: 0.5 }}>Save Changes</button>
-            </>
+            <EmptyState title={t('settings.system.empty')} description={t('settings.system.emptyHint')} />
           )}
 
-          {activeTab === 'users' && <UserManagementTab />}
+          {activeTab === 'users' && canSee('users.read') && <UserManagementTab />}
 
-          {activeTab === 'ai' && <AIGenerationTab />}
-        </div>
+          {activeTab === 'ai' && canSee('scenarios.write') && <AIGenerationTab />}
+        </Panel>
       </div>
     </div>
   );
