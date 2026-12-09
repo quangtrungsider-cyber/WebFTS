@@ -43,6 +43,51 @@ try {
 // Global reference for active map instance
 let activeMapInstance: maplibregl.Map | null = null;
 
+/* ---------- Lọc đường bay ATS theo tên (hộp thoại AirwaysModal) ---------- */
+export const AIRWAYS_SOURCE_ID = "vatm-kmz-ats-routes";
+export const AIRWAYS_SOURCE_URL = "/static/data/vatm_kmz/vatm_ats_routes.geojson";
+/** localStorage: mảng tên đường bay đang bật; không có khóa = bật tất cả. */
+export const AIRWAYS_STORAGE_KEY = "webfts_checked_airways";
+
+/** Đọc lựa chọn đã lưu: null = tất cả. */
+function loadAirwaySelection(): string[] | null {
+  try {
+    const saved = localStorage.getItem(AIRWAYS_STORAGE_KEY);
+    if (!saved) return null;
+    const arr = JSON.parse(saved);
+    return Array.isArray(arr) ? arr.filter(x => typeof x === "string") : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Áp bộ lọc tên lên các lớp đường bay; names = null → không lọc. */
+function applyAirwayFilter(map: maplibregl.Map, names: string[] | null): void {
+  const filter: maplibregl.FilterSpecification | null = names === null
+    ? null
+    : ["in", ["get", "name"], ["literal", names]];
+  ["line", "label"].forEach(suffix => {
+    const id = `${AIRWAYS_SOURCE_ID}-${suffix}`;
+    if (map.getLayer(id)) {
+      try { map.setFilter(id, filter); } catch (e) { console.error("[VietnamKmlAirspaceControls] setFilter airways", e); }
+    }
+  });
+}
+
+/**
+ * Chọn những đường bay hiển thị. names = null → tất cả; [] → ẩn lớp.
+ * Lớp "Đường bay" được bật khi có ít nhất một tên; nút trên thanh công cụ cập nhật theo.
+ */
+export function setAirwayNames(map: maplibregl.Map, names: string[] | null): void {
+  const group = GROUPS.find(g => g.key === "routes");
+  if (!group) return;
+  const visible = names === null || names.length > 0;
+  ensureGroupVisibility(map, group, visible);
+  if (visible) applyAirwayFilter(map, names);
+  syncGroupButton(group);
+  saveGroupStates();
+}
+
 export function installVietnamKmlAirspaceControls(map: maplibregl.Map): void {
   activeMapInstance = map;
 
@@ -52,6 +97,7 @@ export function installVietnamKmlAirspaceControls(map: maplibregl.Map): void {
       if (g.active) {
         g.sources.forEach(s => addSourceAndLayers(map, g.key, s));
         ensureGroupVisibility(map, g, true);
+        if (g.key === "routes") applyAirwayFilter(map, loadAirwaySelection());
       }
     });
 
@@ -545,6 +591,33 @@ function ensureGroupVisibility(map: maplibregl.Map, group: GroupDef, visible: bo
   });
 }
 
+const groupButtons: Record<string, HTMLButtonElement> = {};
+
+/** Cập nhật kiểu nút trên thanh công cụ theo trạng thái bật/tắt của nhóm. */
+function syncGroupButton(group: GroupDef): void {
+  const btn = groupButtons[group.key];
+  if (!btn) return;
+  if (group.active) {
+    btn.style.background = "rgba(20,184,166,.35)";
+    btn.style.borderColor = "#14b8a6";
+    btn.style.boxShadow = "0 0 8px rgba(20,184,166,.3)";
+  } else {
+    btn.style.background = "rgba(15,23,42,.8)";
+    btn.style.borderColor = "rgba(148,163,184,.25)";
+    btn.style.boxShadow = "none";
+  }
+}
+
+function saveGroupStates(): void {
+  try {
+    const activeStates: Record<string, boolean> = {};
+    GROUPS.forEach(g => { activeStates[g.key] = g.active; });
+    localStorage.setItem('webfts_airspace_groups', JSON.stringify(activeStates));
+  } catch (e) {
+    console.error("Failed to save airspace groups state", e);
+  }
+}
+
 function createVatmOverlayToolbar(map: maplibregl.Map): void {
   let toolbar = document.getElementById("vatm-kmz-overlay-toolbar");
   if (toolbar) {
@@ -609,37 +682,22 @@ function createVatmOverlayToolbar(map: maplibregl.Map): void {
     const btn = document.createElement("button");
     btn.textContent = group.label;
     btn.style.cssText = "font:600 11.5px system-ui,sans-serif;color:#dbeafe;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.25);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;transition:all 0.15s ease-in-out;width:100%;";
-    
-    if (group.active) {
-      btn.style.background = "rgba(20,184,166,.35)";
-      btn.style.borderColor = "#14b8a6";
-      btn.style.boxShadow = "0 0 8px rgba(20,184,166,.3)";
+    groupButtons[group.key] = btn;
+    syncGroupButton(group);
+
+    if (group.key === "routes") {
+      // Đường bay: mở hộp thoại chọn từng đường bay / tất cả thay vì bật-tắt cả lớp.
+      btn.title = "Chọn đường bay hiển thị";
+      btn.onclick = () => {
+        import('../modals/AirwaysModal').then(m => m.airwaysModal.open());
+      };
+    } else {
+      btn.onclick = () => {
+        ensureGroupVisibility(map, group, !group.active);
+        syncGroupButton(group);
+        saveGroupStates();
+      };
     }
-
-    btn.onclick = () => {
-      const newState = !group.active;
-      ensureGroupVisibility(map, group, newState);
-      if (newState) {
-        btn.style.background = "rgba(20,184,166,.35)";
-        btn.style.borderColor = "#14b8a6";
-        btn.style.boxShadow = "0 0 8px rgba(20,184,166,.3)";
-      } else {
-        btn.style.background = "rgba(15,23,42,.8)";
-        btn.style.borderColor = "rgba(148,163,184,.25)";
-        btn.style.boxShadow = "none";
-      }
-
-      // Save GROUPS active states to localStorage
-      try {
-        const activeStates: Record<string, boolean> = {};
-        GROUPS.forEach(g => {
-          activeStates[g.key] = g.active;
-        });
-        localStorage.setItem('webfts_airspace_groups', JSON.stringify(activeStates));
-      } catch (e) {
-        console.error("Failed to save airspace groups state", e);
-      }
-    };
     contentContainer.appendChild(btn);
   });
 
