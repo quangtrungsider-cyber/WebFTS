@@ -253,6 +253,14 @@ Mỗi mục dưới đây là một lỗi **đã xảy ra thật và đã đo đ
 
 **Đường lăn E song song 35R chỉ cách 148 m.** MANOP: khi tàu code D/E cất cánh 35R thì chỉ tàu code C trở xuống được ở trên E. Tàu đi lăn trên E khoảng 300 s, còn nhịp cất cánh khoảng 190 s, nên tàu HEAVY phải tới điểm chờ trước khi tàu HEAVY khác chạy đà. Tàu code F (B748) không được nêu trong MANOP. Cách hiểu chặt là không lên E khi có bất kỳ tàu nào cất cánh, buộc phải bỏ trống một khe cất cánh.
 
+**Ràng buộc tốc độ tại fix: engine không "đạt tại fix" mà "bắt đầu đổi tốc độ trước fix một cự ly tính theo gia tốc tối đa"** (`bluesky/traffic/autopilot.py`, `distaccel`). Khi đang xuống ~1 600 ft/phút A320 chỉ giảm được ~0,8 kt/s, nên tới fix vẫn nhanh hơn giới hạn 12–94 kt — đo trên 13/35 fix của VVDN (`BaoCao_KiemChung_VVDN_PTB_RNP_CuaSo.md`). Đặt giới hạn tốc độ ở **cả fix liền trước** đưa về 1/35.
+
+**Waypoint không có tốc độ: engine tăng tới VMO** (A320: 350 kt CAS) kể cả dưới 10 000 ft — đo trên 11/24 tàu STAR. Luôn truyền tốc độ cho mọi `ADDWPT` (giữ giới hạn trước đó); không có "tốc độ xuống mặc định" hợp lý.
+
+**Mục tiêu độ cao đúng bằng biên dưới (+FLxxx) rồi xuống tiếp: tàu rời độ cao từ điểm bắt đầu rẽ fly-by, trước khi qua fix** → ở ngang fix thấp hơn biên 200–470 ft. **Mục tiêu bằng biên trên sau đoạn bay bằng: ToD tính theo góc cố định 300 ft/NM** (`autopilot.py` dòng 27, 603), không xét V/S đạt được ở GS cao → cao hơn biên 242 ft. Để dự trữ 300 ft về phía trong cửa sổ (biên dưới + 300 / biên trên − 300), 500 ft cho biên dưới ngay trước một đoạn xuống; với điểm AT engine chính xác (sai số ≤ 72 ft trên 75 điểm).
+
+> Ba bẫy trên đã được đưa vào chính sách mặc định `bien_co_du_tru` của `WebATM/server/ptb_targets.py` (Phase 7, 2026-12-09): lấy điểm qua `diem_cua_ptb` / `xuat_khong_che_kich_ban.py` là có sẵn dự trữ, giảm tốc sớm và giữ tốc độ. Khi **nối** nhiều PTB thành một chuỗi (STAR → IAP) hãy gọi `ap_dung_chinh_sach(chuoi, toc_do_xuat_hien)` trên chuỗi đã nối, để giới hạn tốc độ đầu IAP được đặt sớm ở fix cuối STAR và tốc độ vào được giữ trước giới hạn đầu tiên. Xem `_gen_vvdn_ptb_rnp_cuaso.py`.
+
 **Ước lượng thời gian bay sai hàng chục giây.** Đã đo: trung bình 52 s, lớn nhất 85 s. Nếu kịch bản cần tàu chạm bánh đúng mốc thì **bắt buộc hiệu chuẩn** (bước 3). Và bù vào *mốc đi qua điểm vào* chứ không bù vào thời điểm tạo tàu — chuyến đầu thường phải sinh ngay tại thời điểm 0 nên giá trị âm bị kẹp và hiệu chuẩn mất tác dụng.
 
 ### 4.4 Bẫy khi **đo đạc** — dễ báo động giả
@@ -284,7 +292,8 @@ Và một lỗi kinh điển: tàu **đã hạ cánh xong** bị báo "đứng y
 | Cần gì | Lấy ở đâu | Độ phủ |
 |---|---|---|
 | SID/STAR/IAP (tên + hình học) | `WebATM/static/data/vatm_kmz/procedures_index.json` + `procedures_all_nominal_tracks.geojson` | **24 sân bay, 1.470 phương thức** |
-| SID/STAR có **cao độ + tốc độ** | `WebATM/server/<icao>_procedures.py` | **7 sân bay**: VVNB, VVGB, VVPQ, VVDN, VVCM, VVDL, VVLT |
+| SID/STAR/IAP RNP có **cao độ + tốc độ + tọa độ AIP** (chuẩn, AIRAC 2026-10-29) | `FTS Server/data/ptb/base/<AIRAC>/<ICAO>.json` qua `WebATM/server/ptb_resolver.py` (`tap_hieu_luc`) + `ptb_targets.diem_cua_ptb` (mục tiêu engine) hoặc `tools/airways/ptb/xuat_khong_che_kich_ban.py` (xuất `khong_che`) | **22 sân bay, 607 PTB RNP, 4 560 chặng**; chưa có PTB truyền thống (ILS/VOR/NDB) |
+| SID/STAR có **cao độ + tốc độ** (số hóa tay, cũ) | `WebATM/server/<icao>_procedures.py` | **7 sân bay**: VVNB, VVGB, VVPQ, VVDN, VVCM, VVDL, VVLT |
 | Tim đường CHC, đường lăn, bãi đỗ | `FTS Server/data/aerodrome_layout/.../airports/<ICAO>/` | VVDN, VVNB, VVTS |
 | Tốc độ tiếp cận theo loại tàu bay | `APPROACH_SPEEDS` trong `_gen_kb5_1hour.py` | 20 loại |
 | Chiều dài thân tàu bay | `AIRCRAFT_LENGTH_M` cùng file | 20 loại |
@@ -292,7 +301,7 @@ Và một lỗi kinh điển: tàu **đã hạ cánh xong** bị báo "đứng y
 
 > **Dữ liệu KMZ không có cao độ và tốc độ** — chỉ hình học 2D. Cao độ/tốc độ nằm trong bảng mã hoá của AIP (docx/PDF). Vì vậy sân bay ngoài 7 cái trên **chưa sinh được kịch bản đầy đủ** nếu chưa số hoá dữ liệu đó.
 >
-> Muốn thêm sân bay: viết `WebATM/server/<icao>_procedures.py` rồi đăng ký vào `PROCEDURE_REGISTRY` trong `capacity_scenario_engine.py` — **không phải sửa engine** (xem chú thích đầu file đó).
+> Muốn thêm sân bay: viết `WebATM/server/<icao>_procedures.py` rồi đăng ký vào `PROCEDURE_REGISTRY` trong `capacity_scenario_engine.py` — **không phải sửa engine** (xem chú thích đầu file đó). Với PTB RNP, lấy điểm và `khong_che` từ dữ liệu chuẩn (`xuat_khong_che_kich_ban.py <ICAO>`) thay vì gõ tay; kịch bản mẫu dùng thẳng dữ liệu chuẩn: `_gen_vvdn_ptb_rnp_cuaso.py` (đọc `FTS Server/data/ptb/README.md` mục 3 về dấu `+`/`-`/`@` trước khi dùng).
 
 ---
 

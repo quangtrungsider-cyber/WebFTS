@@ -3,7 +3,8 @@
 Quy trinh 3 buoc de bo sung do cao / toc do vao PTB hien thi cua 1 san bay:
     1. trich_aip_pdf.py      PDF -> chu + bang        (script nay)
     2. parse_aip_tables.py   bang -> procedures.json
-    3. ../add_perf_from_aip.py   procedures.json -> du lieu PTB (them thuoc tinh)
+    3. ../ptb/chuan_hoa_ptb.py   procedures.json -> data/ptb/base/<AIRAC>/<ICAO>.json (schema chuan)
+    4. ../ptb/gan_rang_buoc_hien_thi.py   data/ptb -> thuoc tinh do cao/toc do tren geojson hien thi
 Dat PDF cua moi san bay trong 1 thu muc ten = ICAO (vd "PDF AIP\\VVBM"; thu muc PDF
 AIP khong nam trong git). Dung python cua venv du an:
     .venv\\Scripts\\python.exe -I "FTS Server\\tools\\airways\\aip_pdf\\trich_aip_pdf.py" "PDF AIP\\VVBM"

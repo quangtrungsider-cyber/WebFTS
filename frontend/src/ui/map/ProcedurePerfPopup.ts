@@ -3,10 +3,13 @@
  * publishes for that leg.
  *
  * The values come from properties added to the procedure features by
- * `FTS Server/tools/airways/add_perf_from_aip.py` (end_fix, alt_m, alt_ft,
- * alt_type, speed_kmh, speed_kt, speed_type, start_*, perf_src). A leg without
- * those properties simply has nothing published / loaded yet, and the popup
- * says so instead of showing a made-up value.
+ * `FTS Server/tools/airways/ptb/gan_rang_buoc_hien_thi.py` (end_fix, alt_m,
+ * alt_ft, alt_type, alt_lower_ft/alt_upper_ft for BETWEEN, speed_kmh, speed_kt,
+ * speed_type, start_*, target_alt_ft/target_alt_bound/target_alt_reserve_ft and
+ * target_spd_kt/target_spd_src = the single values the engine is given under the
+ * agreed policy "bien co du tru", perf_src, perf_can_xac_nhan). A leg
+ * without those properties simply has nothing published / loaded yet, and the
+ * popup says so instead of showing a made-up value.
  *
  * VATM FTS / Decision-support / Non-operational. Not for operational use.
  */
@@ -28,7 +31,21 @@ const TYPE_LABEL: Record<string, string> = {
   AT: "tại",
   AT_OR_ABOVE: "tại hoặc trên",
   AT_OR_BELOW: "tại hoặc dưới",
+  BETWEEN: "giữa",
 };
+const BOUND_LABEL: Record<string, string> = {
+  AT: "đúng giá trị",
+  lower: "biên dưới",
+  upper: "biên trên",
+  giua: "giữa cửa sổ",
+};
+const SPD_SRC_LABEL: Record<string, string> = {
+  AIP: "theo AIP",
+  giam_toc_som: "giảm tốc sớm cho fix kế",
+  giu_toc_do: "giữ giới hạn trước đó",
+  xuat_hien: "tốc độ vào",
+};
+const FT_PER_M = 3.28084;
 
 /** "tại hoặc trên 1.850 m (6.070 ft)" -- null when the AIP published no value. */
 function describe(
@@ -40,15 +57,30 @@ function describe(
   imperialUnit: string,
 ): string | null {
   const metric = num(props[metricKey]);
-  if (metric === null) return null;
   const imperial = num(props[imperialKey]);
-  const kind = TYPE_LABEL[str(props[typeKey])] ?? "";
-  const val = `${fmt(metric)} ${metricUnit}` + (imperial !== null ? ` (${fmt(imperial)} ${imperialUnit})` : "");
+  if (metric === null && imperial === null) return null;
+  const type = str(props[typeKey]);
+  const kind = TYPE_LABEL[type] ?? "";
+  if (type === "BETWEEN" && imperialKey.endsWith("alt_ft")) {
+    // alt_ft carries the lower bound; the upper one sits in <prefix>alt_upper_ft.
+    const prefix = imperialKey.slice(0, -"alt_ft".length);
+    const lo = num(props[`${prefix}alt_lower_ft`]) ?? imperial;
+    const hi = num(props[`${prefix}alt_upper_ft`]);
+    if (lo !== null && hi !== null) {
+      const loM = Math.round(lo / FT_PER_M);
+      const hiM = Math.round(hi / FT_PER_M);
+      return `${kind} ${fmt(loM)} và ${fmt(hiM)} m (${fmt(lo)}–${fmt(hi)} ft)`;
+    }
+  }
+  const val =
+    metric !== null
+      ? `${fmt(metric)} ${metricUnit}` + (imperial !== null ? ` (${fmt(imperial)} ${imperialUnit})` : "")
+      : `${fmt(imperial as number)} ${imperialUnit}`;
   return kind ? `${kind} ${val}` : val;
 }
 
 function hasPerf(p: Props): boolean {
-  return ["alt_m", "speed_kmh", "start_alt_m", "start_speed_kmh"].some((k) => num(p[k]) !== null);
+  return ["alt_ft", "speed_kt", "start_alt_ft", "start_speed_kt"].some((k) => num(p[k]) !== null);
 }
 
 function row(label: string, value: string): HTMLElement {
@@ -87,7 +119,29 @@ function buildSection(p: Props): HTMLElement {
   if (startSpd) box.appendChild(row(`Tốc độ đầu chặng (${startFix})`, startSpd));
   if (endAlt) box.appendChild(row(`Độ cao qua ${endFix}`, endAlt));
   if (endSpd) box.appendChild(row(`Tốc độ qua ${endFix}`, endSpd));
-  if (!hasPerf(p)) {
+  const target = num(p.target_alt_ft);
+  if (target !== null && str(p.alt_type) !== "AT") {
+    const bound = BOUND_LABEL[str(p.target_alt_bound)] ?? str(p.target_alt_bound);
+    const reserve = num(p.target_alt_reserve_ft);
+    const extra = reserve !== null && reserve > 0 ? `, dự trữ ${fmt(reserve)} ft` : "";
+    box.appendChild(row("Engine nhắm", `${fmt(target)} ft (${bound}${extra})`));
+  }
+  const targetSpd = num(p.target_spd_kt);
+  const spdSrc = str(p.target_spd_src);
+  // Only worth a row when it differs from the AIP line above: carried from an earlier fix,
+  // or set one fix early so the aircraft is already slow at the constrained fix.
+  if (targetSpd !== null && (num(p.speed_kt) === null || spdSrc !== "AIP")) {
+    box.appendChild(row("Engine nhắm tốc độ", `${fmt(targetSpd)} kt (${SPD_SRC_LABEL[spdSrc] ?? spdSrc})`));
+  }
+  if (p.perf_can_xac_nhan === true) {
+    const warn = document.createElement("div");
+    warn.style.cssText = "color:#8a5a00;font-size:11px;";
+    warn.textContent = "Cần xác nhận: AIP không ghi đủ hoặc giá trị đọc không chắc.";
+    box.appendChild(warn);
+  }
+  // Temporarily hidden: warning when no altitude/speed is available for the leg.
+  const SHOW_NO_PERF_WARNING = false;
+  if (SHOW_NO_PERF_WARNING && !hasPerf(p)) {
     const none = document.createElement("div");
     none.style.cssText = "color:#8a5a00;";
     none.textContent = "Chưa có độ cao/tốc độ cho chặng này (AIP không ghi hoặc chưa được nạp).";
@@ -120,7 +174,7 @@ function hit(map: maplibregl.Map, e: MapMouseEvent): Props[] {
   for (const f of map.queryRenderedFeatures(box, { layers })) {
     const p = (f.properties ?? {}) as Props;
     // The same leg can come back in several tiles / duplicate variants.
-    const key = [p.procedure_type, p.procedure_name, p.name, p.alt_m, p.speed_kmh, p.start_alt_m].join("|");
+    const key = [p.procedure_type, p.procedure_name, p.name, p.alt_ft, p.speed_kt, p.start_alt_ft].join("|");
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(p);

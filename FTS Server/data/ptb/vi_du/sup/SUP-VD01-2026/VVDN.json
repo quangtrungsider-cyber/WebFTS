@@ -1,0 +1,56 @@
+{
+ "schema_version": "1.0",
+ "icao": "VVDN",
+ "layer": {
+  "kind": "sup",
+  "id": "SUP-VD01-2026",
+  "source_doc": "VI DU AIP SUP 01/2026 (khong co that) -- minh hoa ghi de va rut PTB",
+  "effective_from": "2026-12-15",
+  "effective_to": "2027-02-15",
+  "supersedes": [],
+  "note": "Chi la vi du cho README muc 6. ptb_resolver khong quet thu muc vi_du/."
+ },
+ "generated": {"tool": "manual", "at": "2026-12-08T00:00:00Z"},
+ "waypoints": {
+  "DN999": {"lat": 16.2, "lon": 108.3, "src": ["SUP-VD01-2026 trang 2"], "can_xac_nhan": true, "ly_do": "Diem gia dinh cua vi du"}
+ },
+ "procedures": [
+  {
+   "id": "VVDN/STAR/HUE 2K",
+   "kind": "STAR",
+   "name": "HUE 2K",
+   "runways": ["35L"],
+   "nav_spec": "RNAV 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {"doc": "VI DU AIP SUP 01/2026", "method": "manual", "pages": ["SUP-VD01-2026 trang 2"], "entered_by": "vi du", "entered_at": "2026-12-08"},
+   "segments": [
+    {"name": null, "role": "common", "legs": [
+     {"seq": 10, "path_terminator": "IF", "fix": "HUE", "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "HUE", "alt": "-", "speed": "-"}, "can_xac_nhan": true, "ly_do": "vi du"},
+     {"seq": 20, "path_terminator": "TF", "fix": "DN999", "flyover": false,
+      "alt": {"type": "BETWEEN", "lower_ft": 6070, "upper_ft": 8038,
+              "src": {"lower": {"value": 1850, "unit": "m"}, "upper": {"value": 2450, "unit": "m"}}, "raw": "-2450 +1850"},
+      "speed": {"type": "AT_OR_BELOW", "kt": 229, "src": {"value": 425, "unit": "km/h"}, "raw": "-425"},
+      "raw": {"fix": "DN999", "alt": "-2450 +1850", "speed": "-425"}, "can_xac_nhan": true, "ly_do": "vi du"}
+    ]}
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": ["Fix khong co toa do trong AIP: HUE (vi du: SUP chi them DN999)", "SUP thay NGUYEN PTB HUE 2K cua base trong thoi gian hieu luc."]
+  },
+  {
+   "id": "VVDN/SID/CU 1A",
+   "kind": "SID",
+   "name": "CU 1A",
+   "runways": ["35L"],
+   "nav_spec": null,
+   "category": "RNP",
+   "status": "withdrawn",
+   "source": {"doc": "VI DU AIP SUP 01/2026", "method": "manual", "pages": ["SUP-VD01-2026 trang 1"], "entered_by": "vi du", "entered_at": "2026-12-08"},
+   "segments": [],
+   "can_xac_nhan": false,
+   "ghi_chu": ["Rut PTB khoi tap hieu luc trong thoi gian SUP (vi du)."]
+  }
+ ],
+ "holdings": []
+}

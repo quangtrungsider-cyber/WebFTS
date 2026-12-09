@@ -1,0 +1,2544 @@
+{
+ "schema_version": "1.0",
+ "icao": "VVVD",
+ "layer": {
+  "kind": "base",
+  "id": "AIRAC-2026-10-29",
+  "source_doc": "eAIP Viet Nam AIRAC 2026-10-29",
+  "source_url": "https://aim.vatm.vn/images/stories/vnaic.vn/SanPhamDichVu/AIPVietNam/AIP/2026-10-29-AIRAC/html/index-en-GB.html",
+  "effective_from": "2026-10-29",
+  "effective_to": null
+ },
+ "generated": {
+  "tool": "chuan_hoa_ptb.py",
+  "at": "2026-10-29T00:00:00Z",
+  "inputs": [
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/AD2-VVVD-11-4_4637.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/AD2-VVVD-11-6_4638.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/AD2-VVVD-13-32_4642.tables.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/holdings.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/procedures.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/waypoints.json",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/waypoints_by_page.json"
+  ],
+  "input_sha256": {
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/AD2-VVVD-11-4_4637.tables.json": "c155229d79fd10e85cc4e546f493f443f74422188c0ca98a924ae752017dd2c8",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/AD2-VVVD-11-6_4638.tables.json": "a061edca35d7216bad9f0b7473a7f6d16cced4cf1896b1fd3b29ad65761f0f37",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/AD2-VVVD-13-32_4642.tables.json": "67aca7006baffebab99e889fb8f37383bb590535ca6b1cc5b3d1ebc79361f861",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/holdings.json": "220f8de64c93786d80d6abff1fd15c2385300631221a0d2e88952051a88f0447",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/procedures.json": "70da9ac8ab69cb2838beaa82977234d4dc6e56298603732763bcc230dfaddc59",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/waypoints.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "PDF AIP/eAIP_2026-10-29/_out/VVVD/waypoints_by_page.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  }
+ },
+ "waypoints": {},
+ "procedures": [
+  {
+   "id": "VVVD/SID/CATBA 1C",
+   "kind": "SID",
+   "name": "CATBA 1C",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-9-6_4640"
+    ],
+    "code": "AD2.24-8b-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "SID coding of RNPRWY03 1. RNP 1 RWY 03: CATBA ONE CHARLIE DEPARTURE (CATBA 1C) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "CF",
+       "fix": "VD003",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 28,
+       "course_true": null,
+       "dist_km": 15.5,
+       "dist_nm": 8.37,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD003",
+        "alt": "-",
+        "speed": "-",
+        "course": "028"
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD103",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 118,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD103",
+        "alt": "+1500",
+        "speed": "-410",
+        "course": "118"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VD203",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 208,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD203",
+        "alt": "+2150",
+        "speed": "-",
+        "course": "208"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "CATBA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 238,
+       "course_true": null,
+       "dist_km": 44.8,
+       "dist_nm": 24.19,
+       "turn": "R",
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CATBA",
+        "alt": "-",
+        "speed": "-",
+        "course": "238"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: CATBA, VD003, VD103, VD203"
+   ]
+  },
+  {
+   "id": "VVVD/SID/CATBA 1D",
+   "kind": "SID",
+   "name": "CATBA 1D",
+   "runways": [
+    "21"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-9-8_4641"
+    ],
+    "code": "AD2.24-8c-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "SID and Transitioncoding of RNPRWY 21 1. RNP 1 RWY 21: CATBA ONE DELTA DEPARTURE (CATBA 1D) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "VA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 1640,
+        "upper_ft": 1640,
+        "src": {
+         "lower": {
+          "value": 500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 500,
+          "unit": "m"
+         }
+        },
+        "raw": "500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "DF",
+       "fix": "CATBA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "CATBA",
+        "alt": "@1850",
+        "speed": "-",
+        "course": null
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: CATBA"
+   ]
+  },
+  {
+   "id": "VVVD/SID/DOCHU 1D",
+   "kind": "SID",
+   "name": "DOCHU 1D",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-9-6_4640"
+    ],
+    "code": "AD2.24-8b-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "SID coding of RNPRWY03 1. RNP 1 RWY 03: CATBA ONE CHARLIE DEPARTURE (CATBA 1C) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "CF",
+       "fix": "VD003",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 28,
+       "course_true": null,
+       "dist_km": 15.5,
+       "dist_nm": 8.37,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD003",
+        "alt": "-",
+        "speed": "-",
+        "course": "028"
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD103",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 118,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD103",
+        "alt": "+1500",
+        "speed": "-410",
+        "course": "118"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VD203",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 208,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 238,
+        "src": {
+         "value": 440,
+         "unit": "km/h"
+        },
+        "raw": "-440"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD203",
+        "alt": "+2150",
+        "speed": "-440",
+        "course": "208"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "DOCHU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 271,
+       "course_true": null,
+       "dist_km": 46.0,
+       "dist_nm": 24.84,
+       "turn": "R",
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOCHU",
+        "alt": "-",
+        "speed": "-",
+        "course": "271"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOCHU, VD003, VD103, VD203"
+   ]
+  },
+  {
+   "id": "VVVD/SID/DOCHU 1E",
+   "kind": "SID",
+   "name": "DOCHU 1E",
+   "runways": [
+    "21"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-9-8_4641"
+    ],
+    "code": "AD2.24-8c-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "SID and Transitioncoding of RNPRWY 21 1. RNP 1 RWY 21: CATBA ONE DELTA DEPARTURE (CATBA 1D) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "VA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 1640,
+        "upper_ft": 1640,
+        "src": {
+         "lower": {
+          "value": 500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 500,
+          "unit": "m"
+         }
+        },
+        "raw": "500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "DF",
+       "fix": "DOCHU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOCHU",
+        "alt": "@1850",
+        "speed": "-",
+        "course": null
+       }
+      }
+     ]
+    },
+    {
+     "name": "NAKHA 1A TRANSITION",
+     "role": "transition",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "DOCHU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOCHU",
+        "alt": "@1850",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "NAKHA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 329,
+       "course_true": null,
+       "dist_km": 114.8,
+       "dist_nm": 61.99,
+       "turn": "R",
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NAKHA",
+        "alt": "-",
+        "speed": "-",
+        "course": "329"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOCHU, NAKHA"
+   ]
+  },
+  {
+   "id": "VVVD/SID/HALAM 1D",
+   "kind": "SID",
+   "name": "HALAM 1D",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-9-6_4640"
+    ],
+    "code": "AD2.24-8b-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "SID coding of RNPRWY03 1. RNP 1 RWY 03: CATBA ONE CHARLIE DEPARTURE (CATBA 1C) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "CF",
+       "fix": "VD003",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 28,
+       "course_true": null,
+       "dist_km": 15.5,
+       "dist_nm": 8.37,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD003",
+        "alt": "-",
+        "speed": "-",
+        "course": "028"
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD103",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 118,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": {
+        "type": "AT_OR_BELOW",
+        "kt": 221,
+        "src": {
+         "value": 410,
+         "unit": "km/h"
+        },
+        "raw": "-410"
+       },
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD103",
+        "alt": "+1500",
+        "speed": "-410",
+        "course": "118"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VD203",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 208,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": "R",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD203",
+        "alt": "+2150",
+        "speed": "-",
+        "course": "208"
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "TF",
+       "fix": "HALAM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 253,
+       "course_true": null,
+       "dist_km": 46.4,
+       "dist_nm": 25.05,
+       "turn": "R",
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "HALAM",
+        "alt": "-",
+        "speed": "-",
+        "course": "253"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: HALAM, VD003, VD103, VD203"
+   ]
+  },
+  {
+   "id": "VVVD/SID/HALAM 1E",
+   "kind": "SID",
+   "name": "HALAM 1E",
+   "runways": [
+    "21"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-9-8_4641"
+    ],
+    "code": "AD2.24-8c-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "SID and Transitioncoding of RNPRWY 21 1. RNP 1 RWY 21: CATBA ONE DELTA DEPARTURE (CATBA 1D) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "VA",
+       "fix": null,
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 1640,
+        "upper_ft": 1640,
+        "src": {
+         "lower": {
+          "value": 500,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 500,
+          "unit": "m"
+         }
+        },
+        "raw": "500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": null,
+        "alt": "500",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "DF",
+       "fix": "HALAM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "HALAM",
+        "alt": "@1850",
+        "speed": "-",
+        "course": null
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: HALAM"
+   ]
+  },
+  {
+   "id": "VVVD/SID/SAMSU 1A",
+   "kind": "SID",
+   "name": "SAMSU 1A",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-9-6_4640"
+    ],
+    "code": "AD2.24-8b-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "SID coding of RNPRWY03 1. RNP 1 RWY 03: CATBA ONE CHARLIE DEPARTURE (CATBA 1C) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "CF",
+       "fix": "VD003",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 28,
+       "course_true": null,
+       "dist_km": 15.5,
+       "dist_nm": 8.37,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD003",
+        "alt": "-",
+        "speed": "-",
+        "course": "028"
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "SAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 309,
+       "course_true": null,
+       "dist_km": 15.1,
+       "dist_nm": 8.15,
+       "turn": "L",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 6070,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SAMSU",
+        "alt": "+1850",
+        "speed": "-",
+        "course": "309"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "NAKHA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 309,
+       "course_true": null,
+       "dist_km": 114.2,
+       "dist_nm": 61.66,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NAKHA",
+        "alt": "-",
+        "speed": "-",
+        "course": "309"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: NAKHA, SAMSU, VD003"
+   ]
+  },
+  {
+   "id": "VVVD/STAR/BACHE 1D",
+   "kind": "STAR",
+   "name": "BACHE 1D",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-4_4637"
+    ],
+    "code": "AD2.24-9a-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "STARcoding of RNPRWY 03 1. RNP 1 RWY 03: VAMAP ONE ALPHA ARRIVAL (VAMAP 1A) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "BACHE",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "BACHE",
+        "alt": "@1850",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD033",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": null,
+       "dist_km": 18.8,
+       "dist_nm": 10.15,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD033",
+        "alt": "+1500",
+        "speed": "-",
+        "course": "174"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "VD032",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 174,
+       "course_true": null,
+       "dist_km": 13.0,
+       "dist_nm": 7.02,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD032",
+        "alt": "+1200",
+        "speed": "-",
+        "course": "174"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: BACHE, VD032, VD033"
+   ]
+  },
+  {
+   "id": "VVVD/STAR/DOCHU 1F",
+   "kind": "STAR",
+   "name": "DOCHU 1F",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-4_4637"
+    ],
+    "code": "AD2.24-9a-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "STARcoding of RNPRWY 03 1. RNP 1 RWY 03: VAMAP ONE ALPHA ARRIVAL (VAMAP 1A) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "DOCHU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOCHU",
+        "alt": "@1850",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD032",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 135,
+       "course_true": null,
+       "dist_km": 18.5,
+       "dist_nm": 9.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD032",
+        "alt": "+1200",
+        "speed": "-",
+        "course": "135"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOCHU, VD032"
+   ]
+  },
+  {
+   "id": "VVVD/STAR/DOCHU 1G",
+   "kind": "STAR",
+   "name": "DOCHU 1G",
+   "runways": [
+    "21"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-6_4638"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "STARcoding of RNPRWY 21 1. RNP 1 RWY 21: HALAM ONE FOXTROT ARRIVAL (HALAM 1F) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "DOCHU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "DOCHU",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD213",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 48,
+       "course_true": null,
+       "dist_km": 22.6,
+       "dist_nm": 12.2,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD213",
+        "alt": "+2150",
+        "speed": "-",
+        "course": "048"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "SAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 48,
+       "course_true": null,
+       "dist_km": 16.3,
+       "dist_nm": 8.8,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SAMSU",
+        "alt": "+1500",
+        "speed": "-",
+        "course": "048"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: DOCHU, SAMSU, VD213"
+   ]
+  },
+  {
+   "id": "VVVD/STAR/HALAM 1F",
+   "kind": "STAR",
+   "name": "HALAM 1F",
+   "runways": [
+    "21"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-6_4638"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "STARcoding of RNPRWY 21 1. RNP 1 RWY 21: HALAM ONE FOXTROT ARRIVAL (HALAM 1F) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "HALAM",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "HALAM",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD212",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 34,
+       "course_true": null,
+       "dist_km": 32.5,
+       "dist_nm": 17.55,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD212",
+        "alt": "+2150",
+        "speed": "-",
+        "course": "034"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "SAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 34,
+       "course_true": null,
+       "dist_km": 16.3,
+       "dist_nm": 8.8,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SAMSU",
+        "alt": "+1500",
+        "speed": "-",
+        "course": "034"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: HALAM, SAMSU, VD212"
+   ]
+  },
+  {
+   "id": "VVVD/STAR/NAKHA 1A",
+   "kind": "STAR",
+   "name": "NAKHA 1A",
+   "runways": [
+    "21"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-6_4638"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "STARcoding of RNPRWY 21 1. RNP 1 RWY 21: HALAM ONE FOXTROT ARRIVAL (HALAM 1F) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "NAKHA",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "NAKHA",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD214",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 129,
+       "course_true": null,
+       "dist_km": 97.9,
+       "dist_nm": 52.86,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 7054,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 2150,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+2150"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD214",
+        "alt": "+2150",
+        "speed": "-",
+        "course": "129"
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "TF",
+       "fix": "SAMSU",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 129,
+       "course_true": null,
+       "dist_km": 16.3,
+       "dist_nm": 8.8,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 4921,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1500,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1500"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "SAMSU",
+        "alt": "+1500",
+        "speed": "-",
+        "course": "129"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: NAKHA, SAMSU, VD214"
+   ]
+  },
+  {
+   "id": "VVVD/STAR/VAMAP 1A",
+   "kind": "STAR",
+   "name": "VAMAP 1A",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-4_4637"
+    ],
+    "code": "AD2.24-9a-1",
+    "chart_date": "30 JUL 2020",
+    "chart_title": "STARcoding of RNPRWY 03 1. RNP 1 RWY 03: VAMAP ONE ALPHA ARRIVAL (VAMAP 1A) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "VAMAP",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": {
+        "type": "AT",
+        "lower_ft": 6070,
+        "upper_ft": 6070,
+        "src": {
+         "lower": {
+          "value": 1850,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 1850,
+          "unit": "m"
+         }
+        },
+        "raw": "@1850"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VAMAP",
+        "alt": "@1850",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "TF",
+       "fix": "VD032",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 72,
+       "course_true": null,
+       "dist_km": 18.5,
+       "dist_nm": 9.99,
+       "turn": null,
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 3937,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 1200,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+1200"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD032",
+        "alt": "+1200",
+        "speed": "-",
+        "course": "072"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: VAMAP, VD032"
+   ]
+  },
+  {
+   "id": "VVVD/IAP/ILS U 03",
+   "kind": "IAP",
+   "name": "ILS U 03",
+   "runways": [
+    "03"
+   ],
+   "nav_spec": "RNP 1",
+   "category": "RNP",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-13-32_4642"
+    ],
+    "code": "AD2.24-11o-1",
+    "chart_date": "30 MAR 2021",
+    "chart_title": "APCH procedure coding of ILS U RWY 03 1. ILS U RWY 03: MISSED APPROACH SEGMENT SPEED"
+   },
+   "segments": [
+    {
+     "name": null,
+     "role": "common",
+     "legs": [
+      {
+       "seq": 1,
+       "path_terminator": "IF",
+       "fix": "MAPT",
+       "fix_role": "MAPT",
+       "flyover": true,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "MAPT",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 2,
+       "path_terminator": "DF",
+       "fix": "VD900",
+       "fix_role": null,
+       "flyover": true,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": null,
+       "alt": null,
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD900",
+        "alt": "-",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 3,
+       "path_terminator": "DF",
+       "fix": "VD901",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": null,
+       "course_true": null,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "R",
+       "alt": {
+        "type": "AT",
+        "lower_ft": 2953,
+        "upper_ft": 2953,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": {
+          "value": 900,
+          "unit": "m"
+         }
+        },
+        "raw": "900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD901",
+        "alt": "900",
+        "speed": "-",
+        "course": null
+       }
+      },
+      {
+       "seq": 4,
+       "path_terminator": "HM",
+       "fix": "VD901",
+       "fix_role": null,
+       "flyover": false,
+       "course_mag": 230,
+       "course_true": 228.2,
+       "dist_km": null,
+       "dist_nm": null,
+       "turn": "L",
+       "alt": {
+        "type": "AT_OR_ABOVE",
+        "lower_ft": 2953,
+        "upper_ft": null,
+        "src": {
+         "lower": {
+          "value": 900,
+          "unit": "m"
+         },
+         "upper": null
+        },
+        "raw": "+900"
+       },
+       "speed": null,
+       "vpa_deg": null,
+       "tch_m": null,
+       "climb_gradient_pct": null,
+       "descent_gradient_pct": null,
+       "nav_spec": "RNP 1",
+       "raw": {
+        "fix": "VD901",
+        "alt": "+900",
+        "speed": "-",
+        "course": "230°(228.2°)"
+       }
+      }
+     ]
+    }
+   ],
+   "can_xac_nhan": false,
+   "ghi_chu": [
+    "Fix khong co toa do trong AIP: VD900, VD901",
+    "Doan chung: bang AIP khong in so thu tu chang, seq = thu tu hang"
+   ]
+  }
+ ],
+ "holdings": [
+  {
+   "id": "VVVD/HOLDING/BACHE",
+   "fix": "BACHE",
+   "inbound_mag": 174,
+   "inbound_true": 172.4,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 6070,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1850,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1850"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/STAR/BACHE 1D",
+    "VVVD/STAR/DOCHU 1F",
+    "VVVD/STAR/VAMAP 1A"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-4_4637"
+    ],
+    "code": "AD2.24-9a-1",
+    "chart_date": null,
+    "chart_title": "STARcoding of RNPRWY 03 1. RNP 1 RWY 03: VAMAP ONE ALPHA ARRIVAL (VAMAP 1A) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "raw": {
+    "inbound": "174°(172.4°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+1850",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVVD/HOLDING/DOCHU",
+   "fix": "DOCHU",
+   "inbound_mag": 135,
+   "inbound_true": 132.9,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 6070,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1850,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1850"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/STAR/BACHE 1D",
+    "VVVD/STAR/DOCHU 1F",
+    "VVVD/STAR/VAMAP 1A"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-4_4637"
+    ],
+    "code": "AD2.24-9a-1",
+    "chart_date": null,
+    "chart_title": "STARcoding of RNPRWY 03 1. RNP 1 RWY 03: VAMAP ONE ALPHA ARRIVAL (VAMAP 1A) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "raw": {
+    "inbound": "135°(132.9°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+1850",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVVD/HOLDING/DOCHU#2",
+   "fix": "DOCHU",
+   "inbound_mag": 48,
+   "inbound_true": 46.0,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/STAR/DOCHU 1G",
+    "VVVD/STAR/HALAM 1F",
+    "VVVD/STAR/NAKHA 1A"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-6_4638"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": null,
+    "chart_title": "STARcoding of RNPRWY 21 1. RNP 1 RWY 21: HALAM ONE FOXTROT ARRIVAL (HALAM 1F) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "raw": {
+    "inbound": "048°(046.0°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVVD/HOLDING/HALAM",
+   "fix": "HALAM",
+   "inbound_mag": 34,
+   "inbound_true": 32.1,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 7054,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 2150,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+2150"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/STAR/DOCHU 1G",
+    "VVVD/STAR/HALAM 1F",
+    "VVVD/STAR/NAKHA 1A"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-6_4638"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": null,
+    "chart_title": "STARcoding of RNPRWY 21 1. RNP 1 RWY 21: HALAM ONE FOXTROT ARRIVAL (HALAM 1F) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "raw": {
+    "inbound": "034°(032.1°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+2150",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVVD/HOLDING/SAMSU",
+   "fix": "SAMSU",
+   "inbound_mag": 118,
+   "inbound_true": 115.9,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 4921,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1500,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1500"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/STAR/DOCHU 1G",
+    "VVVD/STAR/HALAM 1F",
+    "VVVD/STAR/NAKHA 1A"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-6_4638"
+    ],
+    "code": "AD2.24-9b-1",
+    "chart_date": null,
+    "chart_title": "STARcoding of RNPRWY 21 1. RNP 1 RWY 21: HALAM ONE FOXTROT ARRIVAL (HALAM 1F) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "raw": {
+    "inbound": "118°(115.9°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+1500",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVVD/HOLDING/VAMAP",
+   "fix": "VAMAP",
+   "inbound_mag": 72,
+   "inbound_true": 70.4,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 6070,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 1850,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+1850"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/STAR/BACHE 1D",
+    "VVVD/STAR/DOCHU 1F",
+    "VVVD/STAR/VAMAP 1A"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-11-4_4637"
+    ],
+    "code": "AD2.24-9a-1",
+    "chart_date": null,
+    "chart_title": "STARcoding of RNPRWY 03 1. RNP 1 RWY 03: VAMAP ONE ALPHA ARRIVAL (VAMAP 1A) Serial Path Waypoint Fly- Course/Track Magnetic Distance Turn Altitude Speed"
+   },
+   "raw": {
+    "inbound": "072°(070.4°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+1850",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVVD/HOLDING/VD031",
+   "fix": "VD031",
+   "inbound_mag": 28,
+   "inbound_true": 25.8,
+   "turn": "R",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 2625,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 800,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+800"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/IAP/ILS U 03"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-13-32_4642"
+    ],
+    "code": "AD2.24-11o-1",
+    "chart_date": null,
+    "chart_title": "APCH procedure coding of ILS U RWY 03 1. ILS U RWY 03: MISSED APPROACH SEGMENT SPEED"
+   },
+   "raw": {
+    "inbound": "028°(025.8°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+800",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  },
+  {
+   "id": "VVVD/HOLDING/VD901",
+   "fix": "VD901",
+   "inbound_mag": 230,
+   "inbound_true": 228.2,
+   "turn": "L",
+   "leg_time_min": [
+    {
+     "value": 1.5,
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "leg_dist_km": [],
+   "alt": {
+    "type": "AT_OR_ABOVE",
+    "lower_ft": 2953,
+    "upper_ft": null,
+    "src": {
+     "lower": {
+      "value": 900,
+      "unit": "m"
+     },
+     "upper": null
+    },
+    "raw": "+900"
+   },
+   "speed": [
+    {
+     "type": "AT_OR_BELOW",
+     "kt": 240,
+     "src": {
+      "value": 445,
+      "unit": "km/h"
+     },
+     "raw": "-445 > FL140",
+     "when": {
+      "fl_op": ">",
+      "fl": 140
+     }
+    }
+   ],
+   "nav_spec": "RNP 1",
+   "procedures": [
+    "VVVD/IAP/ILS U 03"
+   ],
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "table",
+    "pages": [
+     "AD2-VVVD-13-32_4642"
+    ],
+    "code": "AD2.24-11o-1",
+    "chart_date": null,
+    "chart_title": "APCH procedure coding of ILS U RWY 03 1. ILS U RWY 03: MISSED APPROACH SEGMENT SPEED"
+   },
+   "raw": {
+    "inbound": "230°(228.2°)",
+    "time": "(cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140",
+    "alt": "+900",
+    "speed": "-(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19)\n-445 > FL140"
+   },
+   "can_xac_nhan": true,
+   "ly_do": "Thoi gian bi loi font (cid), chi giu phan doc duoc: (cid:20)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) 1.5 > FL140; Toc do bi loi font (cid), chi giu phan doc duoc: -(cid:23)(cid:22)(cid:19)(cid:3)(cid:148)(cid:3)(cid:41)(cid:47)(cid:20)(cid:23)(cid:19) -445 > FL140"
+  }
+ ]
+}

@@ -40,6 +40,7 @@ from .server.weather_presets_api import register_weather_presets_routes
 from .server.constraint_presets_api import register_constraint_presets_routes
 from .server.rules_api import register_rules_routes
 from .server.bada_api import register_bada_routes
+from .server.ptb_api import register_ptb_routes
 
 
 
@@ -182,6 +183,7 @@ def create_app():
 
     # Register AIXM API routes
     register_aixm_routes(app)
+    register_ptb_routes(app)
 
     # Register Dashboard API routes
     from .server.dashboard_api import register_dashboard_routes

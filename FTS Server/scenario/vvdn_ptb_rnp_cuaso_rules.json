@@ -1,0 +1,83 @@
+{
+  "_mo_ta": "Kich ban kiem chung Phase 6: moi PTB RNP cua VVDN duong CHC 35L (SID, STAR noi IAP, IAP) duoc MOT tau bay A320 bay theo cac diem va muc tieu do chinh sach 'bien it thay doi nhat' (WebATM/server/ptb_targets.py) sinh ra tu du lieu PTB chuan (FTS Server/data/ptb). Sau do chay mo phong headless va do xem quy dao co nam trong CA CUA SO rang buoc (bien duoi + bien tren) cua AIP tai tung diem hay khong. Khong co phan cach, khong co lan, khong co lich: chi kiem tra tuan thu rang buoc do cao/toc do.",
+  "_yeu_cau_nguoi_dung": {
+    "2026-12-09": "Bat dau Phase 6: chay kich ban qua engine va kiem tra quy dao so voi ca cua so rang buoc (lower_ft/upper_ft), khong chi gia tri muc tieu. Pham vi 607 PTB RNP; chinh sach bien it thay doi nhat; san bay khop tot nhat la VVDN.",
+    "2026-12-09 (Phase 7)": "Chot chinh sach cuoi theo khuyen nghi muc 6 cua bao cao Phase 6: bien co du tru 300 ft, 500 ft cho bien duoi truoc doan xuong, gioi han toc do dat ca o fix lien truoc, giu toc do tren moi diem. Chinh sach nay tro thanh mac dinh trong WebATM/server/ptb_targets.py (API, hinh hoc hien thi, xuat kich ban); kich ban nay chay lai de kiem chung. Bien the CS2 cua Phase 6 khong con (da thanh chinh sach)."
+  },
+  "_nguon_du_lieu": {
+    "PTB_toa_do_rang_buoc": "FTS Server/data/ptb/base/AIRAC-2026-10-29/VVDN.json qua WebATM/server/ptb_resolver.py (eAIP Viet Nam AIRAC 2026-10-29, bang ma hoa RNP). Toa do fix lay NGUYEN VAN tu AIP, khong lay tu KMZ.",
+    "muc_tieu_engine": "WebATM/server/ptb_targets.py, chinh sach bien_co_du_tru (Phase 7, quyet dinh nguoi dung 2026-12-09; truoc do Phase 5-6 dung bien_it_thay_doi_nhat).",
+    "duong_CHC_35L": "Nguong RW35L tu AIP (waypoints VVDN.json). Huong that 352.0 deg va chieu dai 3 046 m lay tu vvdn_35l_60min_5phut_rules.json (do tren runway_centerlines.geojson)."
+  },
+  "ten_kich_ban": "VVDN-PTB-RNP-CUASO",
+  "san_bay": "VVDN",
+  "ngay_hieu_luc": "2026-12-09",
+  "duong_CHC": {
+    "ten": "35L",
+    "nguong_fix": "RW35L",
+    "huong_that_deg": 352.0,
+    "chieu_dai_m": 3046
+  },
+  "loai_tau_bay": {
+    "ma": "A320",
+    "_nguon_BADA": "bluesky/resources/performance/BADA/A320__.OPF",
+    "_vi_sao": "MEDIUM pho bien nhat tai VVDN (bang gio bay kich ban 5 phut: 7/7 loai deu MEDIUM); mot loai duy nhat de ket qua chi phan anh rang buoc, khong phan anh hieu nang khac nhau."
+  },
+  "gia_dinh_kiem_chung": {
+    "_ghi_chu": "Cac gia tri duoi day la THAM SO THU NGHIEM do nguoi viet kich ban dat, KHONG phai du lieu AIP. Chung chi quyet dinh dieu kien ban dau cua tau bay va do rong dung sai khi do; khong lam thay doi rang buoc nao cua PTB.",
+    "SID": {
+      "diem_xuat_hien": "tren tim 35L, cach nguong RW35L cu_ly_roi_dat_m theo huong 352, da roi dat",
+      "cu_ly_roi_dat_m": 2000,
+      "cao_do_xuat_hien_ft": 35,
+      "toc_do_xuat_hien_kt": 160,
+      "_vi_sao": "Guide muc 4.3: SID VVDN bat dau ngoai duong CHC; tao tau ngay tai diem roi dat (2 000 m, MEDIUM, nhu kich ban 5 phut) de khong phai mo phong pha chay da, von khong phai doi tuong kiem chung cua Phase 6. 160 kt ~ V2+10 cua A320 (gia dinh, can_xac_nhan)."
+    },
+    "STAR": {
+      "diem_xuat_hien": "tai fix dau cua STAR, huong ve fix thu hai",
+      "cao_do_xuat_hien_ft": 16000,
+      "toc_do_xuat_hien_kt": 280,
+      "do_doc_xuong_toi_da_ft_per_nm": 318,
+      "toc_do_xuat_hien_ghi_chu": "Toc do CRE = min(toc_do_xuat_hien_kt, muc tieu toc do theo chinh sach tai fix xuat hien). Chinh sach dat gioi han cua fix ke tiep o fix lien truoc; khi fix lien truoc la diem xuat hien (KUMUN -> NOCKA -410 km/h) thi gioi han do la toc do xuat hien, neu khong tau khong giam toc kip (Phase 6 muc 5.5, 282 kt tai NOCKA). Bo sinh ghi vao plan.json khi ha.",
+      "_vi_sao": "Fix dau cua STAR khong co rang buoc hoac chi co bien duoi (+FL130, +FL110...). 16 000 ft nam tren moi bien duoi dau STAR cua VVDN. Neu tu do cao nay den rang buoc bien tren dau tien can doc hon 318 ft/NM (~3 deg) thi bo sinh HA cao do xuat hien xuong vua du va ghi vao plan.json, de ket qua phan anh rang buoc chu khong phan anh dieu kien ban dau bat kha thi. 280 kt la toc do thuong gap duoi FL100-FL160 (gia dinh)."
+    },
+    "IAP_doc_lap": {
+      "diem_xuat_hien": "tai IAF (fix dau cua phan thu tuc), huong ve fix thu hai",
+      "cao_do_xuat_hien": "bien duoi cua rang buoc tai IAF + 500 ft; neu IAF khong co rang buoc: 4 500 ft",
+      "toc_do_xuat_hien_kt": 210,
+      "toc_do_xuat_hien_ghi_chu": "Nhu STAR: toc do CRE = min(210, muc tieu chinh sach tai IAF).",
+      "_vi_sao": "Dung cho IAP khong co STAR 35L nao ket thuc tai IAF cua no (RNP Y 35L bat dau tai KONGA)."
+    },
+    "noi_STAR_IAP": {
+      "quy_tac": "STAR noi vao doan (segment) cua IAP RNP cung duong CHC co fix dau TRUNG fix cuoi STAR; roi noi tiep doan chua MAPT. Fix trung lap chi them mot lan. Chuoi dung tai MAPT (RW35L): khong bay missed approach.",
+      "_vi_sao": "Phan anh cach bay thuc te STAR -> RNP APCH va kiem tra ca pha xuong cuoi. Missed approach la tinh huong khac, de Phase sau."
+    },
+    "dung_sai_do": {
+      "do_cao_ft": 150,
+      "toc_do_kt": 10,
+      "ban_kinh_qua_diem_fly_by_nm": 2.5,
+      "ban_kinh_qua_diem_fly_over_nm": 1.0,
+      "_vi_sao": "150 ft ~ sai so bay bang tay cho phep thong thuong (ICAO Doc 8168 khong quy dinh cho mo phong; gia dinh). Fly-by: engine cat goc nen diem gan nhat co the cach fix 1-2 km (ghi chu KMZ trong vvdn_35l_60min_5phut_rules.json: lech 1,3-2,2 km)."
+    },
+    "thoi_gian_mo_phong_toi_da_s": 3600,
+    "seed": 20261209
+  },
+  "khong_kiem_tra": {
+    "fix_xuat_hien": "Rang buoc tai fix dau (noi tau duoc tao) khong duoc tinh vi do cao/toc do o do la dieu kien ban dau do bo sinh dat, khong phai ket qua bay.",
+    "holding": "Khong bay vong cho; rang buoc holding kiem tra o Phase sau.",
+    "missed_approach": "Chuoi dung tai MAPT.",
+    "PTB_duong_CHC_khac": "Chi 35L. RNP Y/Z 35R, ILS U/V (PTB truyen thong, ngoai pham vi RNP) khong bay.",
+    "PTB_can_xac_nhan_duong_CHC": "STAR CQ 2K, KUMUN 2K, SADIN 2K khong ghi duong CHC trong bang AIP (can_xac_nhan). Van bay vi ket thuc tai TAMLA nhu cac STAR 35L khac, ket qua danh dau can_xac_nhan."
+  },
+  "chinh_sach": {
+    "ten": "bien_co_du_tru",
+    "_mo_ta": "Chinh sach dua rang buoc co dau vao engine, chot o Phase 7 (2026-12-09) va cai trong WebATM/server/ptb_targets.py. Bo kiem chung TAI HIEN DOC LAP chinh sach nay tu mo ta duoi day (khong import ptb_targets) de so voi .scn.",
+    "tham_so": {
+      "du_tru_ft": 300,
+      "du_tru_bien_duoi_truoc_xuong_ft": 500
+    },
+    "do_cao": "AT -> dung gia tri. AT_OR_ABOVE -> bien duoi + du_tru_ft; AT_OR_BELOW -> bien tren - du_tru_ft. BETWEEN: neu cua so >= 2*du_tru_ft thi theo huong bay (len -> bien duoi + du_tru_ft, xuong -> bien tren - du_tru_ft), hep hon thi trung diem cua so. Rieng AT_OR_ABOVE dang XUONG ma diem co muc tieu ke tiep trong chuoi THAP HON bien duoi (tau se xuong tiep ngay sau fix) -> bien duoi + du_tru_bien_duoi_truoc_xuong_ft.",
+    "toc_do": "Gioi han toc do AIP tai fix F duoc dat o F va o fix lien truoc F (giam toc tren chang truoc; neu fix truoc da co gioi han thap hon thi giu cai thap hon), roi GIU tren moi fix sau cho den khi gap gioi han moi. STAR/IAP: toc do xuat hien duoc dat tren moi fix truoc gioi han dau tien. SID: khong co toc do xuat hien (khong bia).",
+    "_vi_sao": "Do duoc o Phase 6 (BaoCao_KiemChung_VVDN_PTB_RNP_CuaSo.md muc 5): (1) muc tieu dung bang bien -> engine cat goc fly-by va bat dau xuong ngay tai diem re nen o ngang fix thap hon bien duoi toi 474 ft (STA12 LINDA), ToD theo goc co dinh 300 ft/NM nen cao hon bien tren 242 ft (STA20 JUMUP); bien the CS2 (du tru 300) van hut 181-212 ft tai LINDA vi doan xuong dai ngay sau fix -> 500 ft cho truong hop do. (2) Engine bat dau giam toc truoc fix theo gia toc toi da, vua xuong vua giam toc khong kip: 13/35 fix vuot toi 94 kt -> dat gioi han som mot chang dua ve 1/35. (3) Doan khong co moc toc do: engine tang len VMO 350 kt duoi 10 000 ft -> giu toc do. 300 ft = 2 lan dung sai do; 500 ft = gia dinh, can_xac_nhan.",
+    "can_xac_nhan": true
+  }
+}

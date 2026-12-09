@@ -976,7 +976,14 @@
         "folder_path": "VVRG/IAP/RNP Z 08/RNP 08ZY/Holding/Holding RG813",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding RG813"
+        "procedure_name": "Holding RG813",
+        "end_fix": "RG813",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/RG813"
       }
     },
     {
@@ -1328,7 +1335,14 @@
         "folder_path": "VVRG/IAP/RNP Z 08/RNP 08ZY/Holding/Holding RG826",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding RG826"
+        "procedure_name": "Holding RG826",
+        "end_fix": "RG826",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/RG826"
       }
     },
     {
@@ -1475,7 +1489,22 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Initial RG613/RG613-RG612",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "start_alt_raw": "+1200",
+        "start_fix": "RG613",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 3937,
+        "start_alt_m": 1200,
+        "end_fix": "RG612",
+        "alt_type": "AT",
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -1502,7 +1531,24 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Initial AGOBI/AGOBI-RG612",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "start_alt_raw": "-1500 +1200",
+        "start_fix": "AGOBI",
+        "start_alt_type": "BETWEEN",
+        "start_alt_lower_ft": 3937,
+        "start_alt_upper_ft": 4921,
+        "start_alt_ft": 3937,
+        "start_alt_m": 1200,
+        "end_fix": "RG612",
+        "alt_type": "AT",
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -1529,7 +1575,12 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Initial RG826/RG826-RG614",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "start_alt_raw": "+900",
+        "start_fix": "RG826",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 2953,
+        "start_alt_m": 900
       }
     },
     {
@@ -1636,7 +1687,17 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Initial RG826/RG614-RG612",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "end_fix": "RG612",
+        "alt_type": "AT",
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -1703,7 +1764,22 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Intermediate/RG612-RG611",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "start_alt_raw": "@750",
+        "start_fix": "RG612",
+        "start_alt_type": "AT",
+        "start_alt_ft": 2461,
+        "start_alt_m": 750,
+        "end_fix": "RG611",
+        "alt_type": "AT",
+        "alt_raw": "@450",
+        "alt_ft": 1476,
+        "alt_m": 450,
+        "target_alt_ft": 1476,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -1810,7 +1886,22 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Intermediate/RG612-RG611",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "start_alt_raw": "@750",
+        "start_fix": "RG612",
+        "start_alt_type": "AT",
+        "start_alt_ft": 2461,
+        "start_alt_m": 750,
+        "end_fix": "RG611",
+        "alt_type": "AT",
+        "alt_raw": "@450",
+        "alt_ft": 1476,
+        "alt_m": 450,
+        "target_alt_ft": 1476,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -1917,7 +2008,22 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Intermediate/RG612-RG611",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "start_alt_raw": "@750",
+        "start_fix": "RG612",
+        "start_alt_type": "AT",
+        "start_alt_ft": 2461,
+        "start_alt_m": 750,
+        "end_fix": "RG611",
+        "alt_type": "AT",
+        "alt_raw": "@450",
+        "alt_ft": 1476,
+        "alt_m": 450,
+        "target_alt_ft": 1476,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -2056,7 +2162,19 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Missed Approach/RG674-RG826",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "end_fix": "RG826",
+        "alt_type": "AT",
+        "alt_raw": "@900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 2953,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -2275,7 +2393,16 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Missed Approach/RG671-RG674",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Z"
+        "procedure_name": "RNP 26Z",
+        "end_fix": "RG674",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-18_181224"
       }
     },
     {
@@ -2979,7 +3106,14 @@
         "folder_path": "VVRG/IAP/RNP Z 26/RNP 26Z/Holding/Holding RG826",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding RG826"
+        "procedure_name": "Holding RG826",
+        "end_fix": "RG826",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/RG826"
       }
     },
     {
@@ -3266,7 +3400,17 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Initial RG/RG615-RG614",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Y"
+        "procedure_name": "RNP 26Y",
+        "end_fix": "RG614",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4437,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-20_181229"
       }
     },
     {
@@ -3293,7 +3437,12 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Initial RG/RG-RG615",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Y"
+        "procedure_name": "RNP 26Y",
+        "start_alt_raw": "+2750",
+        "start_fix": "RG",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 9022,
+        "start_alt_m": 2750
       }
     },
     {
@@ -3400,7 +3549,17 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Initial RG/RG614-RG612",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Y"
+        "procedure_name": "RNP 26Y",
+        "end_fix": "RG612",
+        "alt_type": "AT",
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-20_181229"
       }
     },
     {
@@ -3507,7 +3666,17 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Intermediate/RG612-RG611",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Y"
+        "procedure_name": "RNP 26Y",
+        "end_fix": "RG611",
+        "alt_type": "AT",
+        "alt_raw": "@450",
+        "alt_ft": 1476,
+        "alt_m": 450,
+        "target_alt_ft": 1476,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-20_181229"
       }
     },
     {
@@ -3758,7 +3927,16 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Missed Approach/RG671-RG674",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Y"
+        "procedure_name": "RNP 26Y",
+        "end_fix": "RG674",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-20_181229"
       }
     },
     {
@@ -3865,7 +4043,19 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Missed Approach/RG674-RG826",
         "airport_icao": "VVRG",
         "procedure_type": "IAP",
-        "procedure_name": "RNP 26Y"
+        "procedure_name": "RNP 26Y",
+        "end_fix": "RG826",
+        "alt_type": "AT",
+        "alt_raw": "@900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 2953,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-13-20_181229"
       }
     },
     {
@@ -4537,7 +4727,14 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Holding/Holding RG",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding RG"
+        "procedure_name": "Holding RG",
+        "end_fix": "RG",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/RG"
       }
     },
     {
@@ -4889,7 +5086,14 @@
         "folder_path": "VVRG/IAP/RNP Y 26/RNP 26Y/Holding/Holding RG826",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding RG826"
+        "procedure_name": "Holding RG826",
+        "end_fix": "RG826",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/RG826"
       }
     },
     {
@@ -10459,7 +10663,14 @@
         "folder_path": "VVRG/IAP/NDB 08/NDB 08 C/Holding/Holding RG",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding RG"
+        "procedure_name": "Holding RG",
+        "end_fix": "RG",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/RG"
       }
     },
     {
@@ -11604,7 +11815,14 @@
         "folder_path": "VVRG/IAP/NDB 26/NDB 26 C/Holding/Holding RG",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding RG"
+        "procedure_name": "Holding RG",
+        "end_fix": "RG",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/RG"
       }
     },
     {
@@ -11681,7 +11899,17 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/​POTIX 1K/RG815-RG813",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "​POTIX 1K"
+        "procedure_name": "​POTIX 1K",
+        "end_fix": "RG813",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11748,7 +11976,17 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/​POTIX 1K/AGOBI-RG815",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "​POTIX 1K"
+        "procedure_name": "​POTIX 1K",
+        "end_fix": "RG815",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7554,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11775,7 +12013,16 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/​POTIX 1K/POTIX-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "​POTIX 1K"
+        "procedure_name": "​POTIX 1K",
+        "end_fix": "AGOBI",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL110",
+        "alt_ft": 11000,
+        "target_alt_ft": 11500,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11812,7 +12059,17 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/TRN 1K/RG815-RG813",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "TRN 1K"
+        "procedure_name": "TRN 1K",
+        "end_fix": "RG813",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11849,7 +12106,17 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/TRN 1K/RG815-RG813",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "TRN 1K"
+        "procedure_name": "TRN 1K",
+        "end_fix": "RG813",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11876,7 +12143,17 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/TRN 1K/AGOBI-RG815",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "TRN 1K"
+        "procedure_name": "TRN 1K",
+        "end_fix": "RG815",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7554,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11903,7 +12180,16 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/TRN 1K/TRN-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "TRN 1K"
+        "procedure_name": "TRN 1K",
+        "end_fix": "AGOBI",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL110",
+        "alt_ft": 11000,
+        "target_alt_ft": 11500,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11930,7 +12216,21 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/DADEM 1K/DADEM-OMDES",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "DADEM 1K"
+        "procedure_name": "DADEM 1K",
+        "start_alt_raw": "@FL110",
+        "start_fix": "DADEM",
+        "start_alt_type": "AT",
+        "start_alt_ft": 11000,
+        "end_fix": "OMDES",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7554,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11957,7 +12257,17 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/DADEM 1K/OMDES-RG813",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "DADEM 1K"
+        "procedure_name": "DADEM 1K",
+        "end_fix": "RG813",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -11984,7 +12294,21 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/KISAN 1K/KISAN-NISUM",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "KISAN 1K"
+        "procedure_name": "KISAN 1K",
+        "start_alt_raw": "@FL110",
+        "start_fix": "KISAN",
+        "start_alt_type": "AT",
+        "start_alt_ft": 11000,
+        "end_fix": "NISUM",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7554,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -12011,7 +12335,17 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/KISAN 1K/NISUM-RG813",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "KISAN 1K"
+        "procedure_name": "KISAN 1K",
+        "end_fix": "RG813",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-8_181179"
       }
     },
     {
@@ -13035,7 +13369,14 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/Holding/Holding OMDES",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding OMDES"
+        "procedure_name": "Holding OMDES",
+        "end_fix": "OMDES",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/OMDES"
       }
     },
     {
@@ -13387,7 +13728,14 @@
         "folder_path": "VVRG/STAR/STAR 08.kmz/Holding/Holding NISUM",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding NISUM"
+        "procedure_name": "Holding NISUM",
+        "end_fix": "NISUM",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/NISUM"
       }
     },
     {
@@ -13614,7 +13962,19 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/​POTIX 1L/POTIX-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "​POTIX 1L"
+        "procedure_name": "​POTIX 1L",
+        "end_fix": "AGOBI",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1500 +1200",
+        "alt_lower_ft": 3937,
+        "alt_upper_ft": 4921,
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4621,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-12_181190"
       }
     },
     {
@@ -13748,7 +14108,19 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/TRN 1L/TRN-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "TRN 1L"
+        "procedure_name": "TRN 1L",
+        "end_fix": "AGOBI",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1500 +1200",
+        "alt_lower_ft": 3937,
+        "alt_upper_ft": 4921,
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4621,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-12_181190"
       }
     },
     {
@@ -13775,7 +14147,21 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/DADEM 1L/DADEM-OMDES",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "DADEM 1L"
+        "procedure_name": "DADEM 1L",
+        "start_alt_raw": "@FL110",
+        "start_fix": "DADEM",
+        "start_alt_type": "AT",
+        "start_alt_ft": 11000,
+        "end_fix": "OMDES",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7554,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-12_181190"
       }
     },
     {
@@ -13807,7 +14193,17 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/DADEM 1L/OMDES-RG613",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "DADEM 1L"
+        "procedure_name": "DADEM 1L",
+        "end_fix": "RG613",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-12_181190"
       }
     },
     {
@@ -13834,7 +14230,21 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/KISAN 1L/KISAN-NISUM",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "KISAN 1L"
+        "procedure_name": "KISAN 1L",
+        "start_alt_raw": "@FL110",
+        "start_fix": "KISAN",
+        "start_alt_type": "AT",
+        "start_alt_ft": 11000,
+        "end_fix": "NISUM",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7554,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-12_181190"
       }
     },
     {
@@ -13861,7 +14271,17 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/KISAN 1L/NISUM-RG613",
         "airport_icao": "VVRG",
         "procedure_type": "STAR",
-        "procedure_name": "KISAN 1L"
+        "procedure_name": "KISAN 1L",
+        "end_fix": "RG613",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-11-12_181190"
       }
     },
     {
@@ -14320,7 +14740,14 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/Holding/Holding OMDES",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding OMDES"
+        "procedure_name": "Holding OMDES",
+        "end_fix": "OMDES",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/OMDES"
       }
     },
     {
@@ -14672,7 +15099,14 @@
         "folder_path": "VVRG/STAR/STAR 26.kmz/Holding/Holding NISUM",
         "airport_icao": "VVRG",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding NISUM"
+        "procedure_name": "Holding NISUM",
+        "end_fix": "NISUM",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVRG/HOLDING/NISUM"
       }
     },
     {
@@ -21159,7 +21593,17 @@
         "folder_path": "VVRG/SID/SID08.kmz/POTIX 1M/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "POTIX 1M"
+        "procedure_name": "POTIX 1M",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21290,7 +21734,19 @@
         "folder_path": "VVRG/SID/SID08.kmz/POTIX 1M/RG871-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "POTIX 1M"
+        "procedure_name": "POTIX 1M",
+        "end_fix": "AGOBI",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1850 +1200",
+        "alt_lower_ft": 3937,
+        "alt_upper_ft": 6070,
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21317,7 +21773,17 @@
         "folder_path": "VVRG/SID/SID08.kmz/TRN 1M/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "TRN 1M"
+        "procedure_name": "TRN 1M",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21478,7 +21944,19 @@
         "folder_path": "VVRG/SID/SID08.kmz/TRN 1M/RG871-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "TRN 1M"
+        "procedure_name": "TRN 1M",
+        "end_fix": "AGOBI",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1850 +1200",
+        "alt_lower_ft": 3937,
+        "alt_upper_ft": 6070,
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21505,7 +21983,17 @@
         "folder_path": "VVRG/SID/SID08.kmz/DADEM 1M/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "DADEM 1M"
+        "procedure_name": "DADEM 1M",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21579,7 +22067,18 @@
         "folder_path": "VVRG/SID/SID08.kmz/DADEM 1M/OMDES-DADEM",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "DADEM 1M"
+        "procedure_name": "DADEM 1M",
+        "end_fix": "DADEM",
+        "alt_type": "AT",
+        "alt_raw": "@FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12000,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21766,7 +22265,16 @@
         "folder_path": "VVRG/SID/SID08.kmz/DADEM 1M/RG871-RG872",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "DADEM 1M"
+        "procedure_name": "DADEM 1M",
+        "end_fix": "RG872",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21798,7 +22306,19 @@
         "folder_path": "VVRG/SID/SID08.kmz/DADEM 1M/RG872-OMDES",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "DADEM 1M"
+        "procedure_name": "DADEM 1M",
+        "end_fix": "OMDES",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 5770,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -21825,7 +22345,17 @@
         "folder_path": "VVRG/SID/SID08.kmz/KISAN 1M/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "KISAN 1M"
+        "procedure_name": "KISAN 1M",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -22039,7 +22569,16 @@
         "folder_path": "VVRG/SID/SID08.kmz/KISAN 1M/RG871-RG872",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "KISAN 1M"
+        "procedure_name": "KISAN 1M",
+        "end_fix": "RG872",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -22106,7 +22645,18 @@
         "folder_path": "VVRG/SID/SID08.kmz/KISAN 1M/NISUM-KISAN",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "KISAN 1M"
+        "procedure_name": "KISAN 1M",
+        "end_fix": "KISAN",
+        "alt_type": "AT",
+        "alt_raw": "@FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12000,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -22213,7 +22763,19 @@
         "folder_path": "VVRG/SID/SID08.kmz/KISAN 1M/RG872-NISUM",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "KISAN 1M"
+        "procedure_name": "KISAN 1M",
+        "end_fix": "NISUM",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 5770,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-10_181153"
       }
     },
     {
@@ -22420,7 +22982,17 @@
         "folder_path": "VVRG/SID/SID26.kmz/​POTIX 1J/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​POTIX 1J"
+        "procedure_name": "​POTIX 1J",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -22554,7 +23126,16 @@
         "folder_path": "VVRG/SID/SID26.kmz/​POTIX 1J/RG671-RG672",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​POTIX 1J"
+        "procedure_name": "​POTIX 1J",
+        "end_fix": "RG672",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -22728,7 +23309,19 @@
         "folder_path": "VVRG/SID/SID26.kmz/​POTIX 1J/RG672-RG673",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​POTIX 1J"
+        "procedure_name": "​POTIX 1J",
+        "end_fix": "RG673",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6370,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -22765,7 +23358,19 @@
         "folder_path": "VVRG/SID/SID26.kmz/​POTIX 1J/RG673-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​POTIX 1J"
+        "procedure_name": "​POTIX 1J",
+        "end_fix": "AGOBI",
+        "alt_type": "AT",
+        "alt_raw": "@2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -22792,7 +23397,17 @@
         "folder_path": "VVRG/SID/SID26.kmz/TRN 1J/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "TRN 1J"
+        "procedure_name": "TRN 1J",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -22926,7 +23541,16 @@
         "folder_path": "VVRG/SID/SID26.kmz/TRN 1J/RG671-RG672",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "TRN 1J"
+        "procedure_name": "TRN 1J",
+        "end_fix": "RG672",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23070,7 +23694,19 @@
         "folder_path": "VVRG/SID/SID26.kmz/TRN 1J/RG672-RG673",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "TRN 1J"
+        "procedure_name": "TRN 1J",
+        "end_fix": "RG673",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6370,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23107,7 +23743,19 @@
         "folder_path": "VVRG/SID/SID26.kmz/TRN 1J/RG673-AGOBI",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "TRN 1J"
+        "procedure_name": "TRN 1J",
+        "end_fix": "AGOBI",
+        "alt_type": "AT",
+        "alt_raw": "@2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23134,7 +23782,17 @@
         "folder_path": "VVRG/SID/SID26.kmz/​DADEM 1J/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​DADEM 1J"
+        "procedure_name": "​DADEM 1J",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23348,7 +24006,16 @@
         "folder_path": "VVRG/SID/SID26.kmz/​DADEM 1J/RG671-RG672",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​DADEM 1J"
+        "procedure_name": "​DADEM 1J",
+        "end_fix": "RG672",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23415,7 +24082,18 @@
         "folder_path": "VVRG/SID/SID26.kmz/​DADEM 1J/OMDES-DADEM",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​DADEM 1J"
+        "procedure_name": "​DADEM 1J",
+        "end_fix": "DADEM",
+        "alt_type": "AT",
+        "alt_raw": "@FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12000,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23522,7 +24200,19 @@
         "folder_path": "VVRG/SID/SID26.kmz/​DADEM 1J/RG672-OMDES",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​DADEM 1J"
+        "procedure_name": "​DADEM 1J",
+        "end_fix": "OMDES",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 5770,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23549,7 +24239,17 @@
         "folder_path": "VVRG/SID/SID26.kmz/​KISAN 1J/CA",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​KISAN 1J"
+        "procedure_name": "​KISAN 1J",
+        "end_fix": null,
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+125",
+        "alt_ft": 410,
+        "alt_m": 125,
+        "target_alt_ft": 710,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23683,7 +24383,16 @@
         "folder_path": "VVRG/SID/SID26.kmz/​KISAN 1J/RG671-RG672",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​KISAN 1J"
+        "procedure_name": "​KISAN 1J",
+        "end_fix": "RG672",
+        "speed_kt": 221,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-410",
+        "speed_kmh": 410,
+        "target_spd_kt": 221,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23730,7 +24439,18 @@
         "folder_path": "VVRG/SID/SID26.kmz/​KISAN 1J/NISUM-KISAN",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​KISAN 1J"
+        "procedure_name": "​KISAN 1J",
+        "end_fix": "KISAN",
+        "alt_type": "AT",
+        "alt_raw": "@FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12000,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {
@@ -23767,7 +24487,19 @@
         "folder_path": "VVRG/SID/SID26.kmz/​KISAN 1J/RG672-NISUM",
         "airport_icao": "VVRG",
         "procedure_type": "SID",
-        "procedure_name": "​KISAN 1J"
+        "procedure_name": "​KISAN 1J",
+        "end_fix": "NISUM",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 5770,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 221,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVRG-9-14_181157"
       }
     },
     {

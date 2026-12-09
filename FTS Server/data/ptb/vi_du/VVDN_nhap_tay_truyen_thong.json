@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "icao": "VVDN",
+ "layer": {
+  "kind": "base",
+  "id": "AIRAC-2026-10-29",
+  "source_doc": "eAIP Viet Nam AIRAC 2026-10-29 (mau nhap tay PTB truyen thong tu chart)",
+  "effective_from": "2026-10-29",
+  "effective_to": null,
+  "note": "VI DU: PTB truyen thong (VOR) chi co chart, chua co ai doc do cao -> moi chang alt null + can_xac_nhan. Khong dien so gia."
+ },
+ "generated": {"tool": "manual", "at": "2026-12-08T00:00:00Z"},
+ "waypoints": {
+  "DR17": {"lat": 16.41998, "lon": 108.02146, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"},
+  "IFD17": {"lat": 16.31972, "lon": 108.15937, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"},
+  "FDR17L": {"lat": 16.20371, "lon": 108.17625, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"},
+  "SDF08": {"lat": 16.16704, "lon": 108.18159, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"},
+  "DN004": {"lat": 16.06025, "lon": 108.19712, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"},
+  "MV17L": {"lat": 16.07533, "lon": 108.19493, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"},
+  "TP17": {"lat": 16.01303, "lon": 108.20398, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"},
+  "10914": {"lat": 15.97363, "lon": 108.4354, "src": ["vatm_procedures_VVDN.geojson"], "can_xac_nhan": true, "ly_do": "Toa do lay tu hinh hoc hien thi (KMZ), chua doi soat voi chart AD 2-VVDN-13-1"}
+ },
+ "procedures": [
+  {
+   "id": "VVDN/IAP/VOR W 17L",
+   "kind": "IAP",
+   "name": "VOR W 17L",
+   "runways": ["17L"],
+   "nav_spec": null,
+   "category": "CONVENTIONAL",
+   "status": "published",
+   "source": {
+    "doc": "eAIP Viet Nam AIRAC 2026-10-29",
+    "method": "manual",
+    "pages": ["AD2-VVDN-13-1_170756"],
+    "code": null,
+    "chart_date": null,
+    "chart_title": "Instrument Approach Chart - ICAO: VOR W RWY 17L",
+    "entered_by": "mau (chua nhap)",
+    "entered_at": "2026-12-08"
+   },
+   "segments": [
+    {"name": "INITIAL APPROACH", "role": "initial", "legs": [
+     {"seq": 1, "path_terminator": "VI", "fix": null, "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "VI", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: doan dau tu DR17 ve IFD17 dang VI; do cao chua doc tu chart"},
+     {"seq": 2, "path_terminator": "CF", "fix": "IFD17", "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "IFD17", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: do cao tai IFD17 chua doc tu chart"}
+    ]},
+    {"name": "INTERMEDIATE APPROACH", "role": "intermediate", "legs": [
+     {"seq": 1, "path_terminator": "TF", "fix": "FDR17L", "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "FDR17L", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: do cao tai FDR17L chua doc tu chart"}
+    ]},
+    {"name": "FINAL APPROACH", "role": "final", "legs": [
+     {"seq": 1, "path_terminator": "TF", "fix": "SDF08", "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "SDF08", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: do cao tai SDF08 chua doc tu chart"},
+     {"seq": 2, "path_terminator": "TF", "fix": "DN004", "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "DN004", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: do cao tai DN004 chua doc tu chart"},
+     {"seq": 3, "path_terminator": "TF", "fix": "MV17L", "fix_role": "MAPT", "flyover": true, "alt": null, "speed": null,
+      "raw": {"fix": "MV17L", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: MAPT; OCA/H chua doc tu chart"}
+    ]},
+    {"name": "MISSED APPROACH", "role": "missed", "legs": [
+     {"seq": 1, "path_terminator": "CF", "fix": "TP17", "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "TP17", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: do cao chua doc tu chart"},
+     {"seq": 2, "path_terminator": "CF", "fix": "10914", "fix_role": "MAHF", "flyover": false, "alt": null, "speed": null,
+      "raw": {"fix": "10914", "alt": null, "speed": null}, "can_xac_nhan": true,
+      "ly_do": "Chart AD 2-VVDN-13-1: diem cho sau tiep can hut; do cao vong cho chua doc tu chart"}
+    ]}
+   ],
+   "can_xac_nhan": true,
+   "ghi_chu": ["MAU NHAP TAY: chuoi diem lay tu hinh hoc hien thi (folder VVDN/IAP/CV/RWY 17L/R/VOR W 17L); moi do cao, toc do, huong, cu ly con phai doc tu chart AD 2-VVDN-13-1 va dien kem ly_do."]
+  }
+ ],
+ "holdings": []
+}

@@ -1,0 +1,1006 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webfts.local/schemas/ptb_canonical-1.0.json",
+  "title": "PTB canonical - mot file cho mot san bay trong mot lop (base AIRAC hoac SUP)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "icao",
+    "layer",
+    "generated",
+    "waypoints",
+    "procedures",
+    "holdings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "icao": {
+      "type": "string",
+      "pattern": "^VV[A-Z]{2}$"
+    },
+    "layer": {
+      "$ref": "#/$defs/layer"
+    },
+    "generated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "at"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "description": "Ten script sinh file (hoac 'manual')"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Duong dan tuong doi cac file dau vao (ngoai git cung ghi)"
+        },
+        "input_sha256": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "waypoints": {
+      "type": "object",
+      "description": "Ten diem -> toa do WGS-84 (do thap phan). Chi diem AIP cong bo toa do; diem chi co trong chang ma khong co toa do thi KHONG xuat hien o day.",
+      "propertyNames": {
+        "pattern": "^[A-Z0-9][A-Z0-9 ()/.-]{0,30}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/waypoint"
+      }
+    },
+    "procedures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/procedure"
+      }
+    },
+    "holdings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/holding"
+      }
+    }
+  },
+  "$defs": {
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "source_doc",
+        "effective_from"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "base",
+            "sup"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^(AIRAC-\\d{4}-\\d{2}-\\d{2}|SUP-[A-Z0-9]+-\\d{4})$",
+          "description": "AIRAC-YYYY-MM-DD cho lop base; SUP-<so>-<nam> cho lop SUP, vd SUP-A12-2026"
+        },
+        "source_doc": {
+          "type": "string",
+          "description": "Van ban goc, vd 'eAIP Viet Nam AIRAC 2026-10-29' hoac 'AIP SUP A12/2026'"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "effective_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "null = khong co han (base, hoac SUP chua co ngay het hieu luc)"
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "id cac lop ma lop nay thay the hoan toan (hiem; SUP thuong chi ghi de tung PTB)"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "waypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon",
+        "src"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 25
+        },
+        "lon": {
+          "type": "number",
+          "minimum": 100,
+          "maximum": 120
+        },
+        "src": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "Trang AIP (page id) cong bo toa do; nhieu trang khi cung mot diem in o nhieu trang"
+        },
+        "precision_s": {
+          "type": "number",
+          "description": "Do phan giai cua toa do goc theo giay cung (1 = lam tron den giay; 0.1 = den 0,1 giay)"
+        },
+        "can_xac_nhan": {
+          "type": "boolean",
+          "default": false
+        },
+        "ly_do": {
+          "type": "string"
+        }
+      }
+    },
+    "procedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "runways",
+        "category",
+        "status",
+        "source",
+        "segments",
+        "can_xac_nhan"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^VV[A-Z]{2}/(SID|STAR|IAP)/[A-Z0-9][A-Z0-9 ._-]*$",
+          "description": "<ICAO>/<kind>/<name>; on dinh qua cac AIRAC va SUP, dung lam khoa ghi de"
+        },
+        "kind": {
+          "enum": [
+            "SID",
+            "STAR",
+            "IAP"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "description": "Ten nhu AIP in, chu hoa, mot dau cach: 'HUE 2K', 'RNP Z 35L', 'ILS Y RWY 27' -> 'ILS Y 27'"
+        },
+        "runways": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-3][0-9][LRC]?$"
+          },
+          "uniqueItems": true,
+          "description": "Rong khi AIP khong ghi duong CHC tren trang bang/chart (phai co can_xac_nhan=true o PTB)"
+        },
+        "nav_spec": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "RNAV 1 / RNP 1 / RNP APCH / null (truyen thong)"
+        },
+        "category": {
+          "enum": [
+            "RNP",
+            "CONVENTIONAL"
+          ],
+          "description": "RNP: co bang mo ta trong AIP. CONVENTIONAL: VOR/ILS/NDB hoac SID/STAR cu, chi co chart -> nhap tay"
+        },
+        "status": {
+          "enum": [
+            "published",
+            "withdrawn"
+          ],
+          "description": "withdrawn chi dung trong lop SUP de rut mot PTB cua base"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "can_xac_nhan": {
+          "type": "boolean"
+        },
+        "ghi_chu": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transition_altitude_m": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "published"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "segments": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "runways": {
+                "maxItems": 0
+              },
+              "status": {
+                "const": "published"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "can_xac_nhan": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc",
+        "method",
+        "pages"
+      ],
+      "properties": {
+        "doc": {
+          "type": "string",
+          "description": "vd 'eAIP Viet Nam AIRAC 2026-10-29'"
+        },
+        "method": {
+          "enum": [
+            "table",
+            "manual"
+          ],
+          "description": "table: doc tu bang mo ta (parser). manual: nguoi nhap tu chart"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "page id eAIP, vd 'AD2-VVDN-11-8_16851'"
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ma muc AIP, vd 'AD 2.24-9c-1'"
+        },
+        "chart_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ngay hieu luc in tren trang, nhu AIP in ('20 APR 2023')"
+        },
+        "chart_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entered_by": {
+          "type": "string",
+          "description": "manual: ai nhap"
+        },
+        "entered_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role",
+        "legs"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Tieu de doan nhu AIP: null (doan chung), 'INITIAL CLIMB', 'RG 1A TRANSITION', 'FROM TS616', 'INITIAL APPROACH', 'RWY 25R'"
+        },
+        "role": {
+          "enum": [
+            "common",
+            "initial_climb",
+            "transition",
+            "from_fix",
+            "runway",
+            "initial",
+            "intermediate",
+            "final",
+            "missed",
+            "unknown"
+          ]
+        },
+        "runways": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-3][0-9][LRC]?$"
+          },
+          "description": "Chi khi doan ap dung cho mot duong CHC rieng (role=runway)"
+        },
+        "legs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/leg"
+          }
+        }
+      }
+    },
+    "leg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "path_terminator",
+        "fix",
+        "flyover",
+        "alt",
+        "speed",
+        "raw"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "So thu tu AIP (010, 020... hoac 1, 2, 3) doi sang so nguyen; tang dan trong mot doan"
+        },
+        "path_terminator": {
+          "enum": [
+            "IF",
+            "TF",
+            "CF",
+            "DF",
+            "RF",
+            "AF",
+            "CA",
+            "FA",
+            "VA",
+            "HM",
+            "HA",
+            "HF",
+            "VI",
+            "VM",
+            "CI",
+            "CD",
+            "CR",
+            "FM",
+            "PI",
+            "VD",
+            "VR",
+            "FC",
+            "FD"
+          ]
+        },
+        "fix": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ten diem ket thuc chang (null cho CA/VA: ket thuc theo do cao). Chuan hoa: chu hoa, bo chu thich MAPT/THR -> fix_role"
+        },
+        "fix_role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "MAPT",
+            "THR",
+            "IAF",
+            "IF",
+            "FAF",
+            "MAHF",
+            null
+          ]
+        },
+        "flyover": {
+          "type": "boolean"
+        },
+        "course_mag": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 360
+        },
+        "course_true": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 360
+        },
+        "dist_km": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Cu ly chang (km). AIP in NM (VVDL) da doi: km = NM x 1.852"
+        },
+        "dist_nm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "= dist_km / 1.852, lam tron 2 chu so"
+        },
+        "turn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "L",
+            "R",
+            null
+          ]
+        },
+        "alt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/alt_constraint"
+            }
+          ]
+        },
+        "speed": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/speed_constraint"
+            }
+          ]
+        },
+        "vpa_deg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tch_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Threshold crossing height (m) in sau dau '/' o cot VPA/TCH cua IAP"
+        },
+        "climb_gradient_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Min CG (%) cua SID (cot 'Min CG (%)' hoac so phan tram o cot VPA/CG)"
+        },
+        "descent_gradient_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Do doc xuong (%) in o cot VPA/CG cua IAP dang '-6.1%' (luu tri so duong 6.1)"
+        },
+        "nav_spec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "alt",
+            "speed"
+          ],
+          "properties": {
+            "fix": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "alt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "speed": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "course": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "description": "Chuoi goc nhu AIP in, de truy nguon va kiem chung doc lap"
+        },
+        "can_xac_nhan": {
+          "type": "boolean",
+          "default": false
+        },
+        "ly_do": {
+          "type": "string"
+        }
+      }
+    },
+    "alt_constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "lower_ft",
+        "upper_ft",
+        "src",
+        "raw"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "AT",
+            "AT_OR_ABOVE",
+            "AT_OR_BELOW",
+            "BETWEEN"
+          ]
+        },
+        "lower_ft": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Bien duoi (ft). null khi AT_OR_BELOW. FL -> ft = FL x 100 (muc bay, khong phai do cao QNH: xem src.unit)"
+        },
+        "upper_ft": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Bien tren (ft). null khi AT_OR_ABOVE. AT: lower_ft == upper_ft"
+        },
+        "src": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lower",
+            "upper"
+          ],
+          "properties": {
+            "lower": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/quantity"
+                }
+              ]
+            },
+            "upper": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/quantity"
+                }
+              ]
+            }
+          },
+          "description": "Gia tri va don vi goc cua tung bien (m / FL / ft)"
+        },
+        "raw": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "AT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lower_ft": {
+                "type": "integer"
+              },
+              "upper_ft": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "AT_OR_ABOVE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lower_ft": {
+                "type": "integer"
+              },
+              "upper_ft": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "AT_OR_BELOW"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lower_ft": {
+                "type": "null"
+              },
+              "upper_ft": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "BETWEEN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lower_ft": {
+                "type": "integer"
+              },
+              "upper_ft": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "FL",
+            "ft",
+            "km/h",
+            "kt"
+          ]
+        }
+      }
+    },
+    "speed_constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "kt",
+        "src",
+        "raw"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "AT",
+            "AT_OR_ABOVE",
+            "AT_OR_BELOW"
+          ]
+        },
+        "kt": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "IAS, kt; km/h -> kt = x 0,539957 lam tron"
+        },
+        "src": {
+          "$ref": "#/$defs/quantity"
+        },
+        "raw": {
+          "type": "string"
+        },
+        "when": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/condition"
+            }
+          ]
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fl_op",
+        "fl"
+      ],
+      "properties": {
+        "fl_op": {
+          "enum": [
+            "<=",
+            "<",
+            ">=",
+            ">",
+            "="
+          ]
+        },
+        "fl": {
+          "type": "integer"
+        }
+      },
+      "description": "Dieu kien theo muc bay, vd '<= FL140'"
+    },
+    "holding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fix",
+        "inbound_mag",
+        "turn",
+        "leg_time_min",
+        "leg_dist_km",
+        "alt",
+        "speed",
+        "source",
+        "raw",
+        "can_xac_nhan"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^VV[A-Z]{2}/HOLDING/[A-Z0-9][A-Z0-9 ._-]*(#\\d+)?$",
+          "description": "<ICAO>/HOLDING/<fix>[#n] khi mot fix co nhieu vong cho khac nhau"
+        },
+        "fix": {
+          "type": "string"
+        },
+        "inbound_mag": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 360
+        },
+        "inbound_true": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 360
+        },
+        "turn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "L",
+            "R",
+            null
+          ]
+        },
+        "leg_time_min": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conditional_value"
+          },
+          "description": "Thoi gian canh outbound (phut) theo dieu kien muc bay; rong khi AIP cho cu ly"
+        },
+        "leg_dist_km": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conditional_value"
+          }
+        },
+        "alt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/alt_constraint"
+            }
+          ]
+        },
+        "speed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/speed_constraint"
+          },
+          "description": "Moi phan tu mot dieu kien ('when'); rong khi AIP khong ghi"
+        },
+        "nav_spec": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "procedures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "id cac PTB ma trang bang holding nay thuoc ve"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "raw": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "inbound": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "time": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "alt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "speed": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "can_xac_nhan": {
+          "type": "boolean"
+        },
+        "ly_do": {
+          "type": "string"
+        }
+      }
+    },
+    "conditional_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "when"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "when": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/condition"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

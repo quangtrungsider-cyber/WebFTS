@@ -1,0 +1,80 @@
+{
+  "arr": [
+    {
+      "id": "VN101",
+      "loai": "A321",
+      "loi_thoat": "G4",
+      "t_cadas": 9.0,
+      "t_cham_banh": 508.0,
+      "t_vuot_them": 508.0,
+      "t_thoat_ly": 581.0,
+      "t_toi_G": 563.0,
+      "diem_xong_xa_da": [
+        16.048664,
+        108.197784
+      ],
+      "ben_ve": "Gate 26"
+    },
+    {
+      "id": "VN102",
+      "loai": "A321",
+      "loi_thoat": "G6",
+      "t_cadas": 579.0,
+      "t_cham_banh": 1078.0,
+      "t_vuot_them": 1078.0,
+      "t_thoat_ly": 1171.0,
+      "t_toi_G": 1153.0,
+      "diem_xong_xa_da": [
+        16.057117,
+        108.19662
+      ],
+      "ben_ve": "Gate 11"
+    }
+  ],
+  "dep": [
+    {
+      "id": "VN201",
+      "loai": "A321",
+      "sid": "BUNTA 2G",
+      "t_roi_ben": 0,
+      "t_toi_cho": 416.0,
+      "t_cat_35R": 513.0,
+      "t_lineup": 581.0,
+      "t_lineup_xong": 591.0,
+      "t_chay_da": 611.0,
+      "tuyen": "E",
+      "_doi_tuyen_vi": null
+    },
+    {
+      "id": "VN202",
+      "loai": "A321",
+      "sid": "BUNTA 2G",
+      "t_roi_ben": 570,
+      "t_toi_cho": 1018.0,
+      "t_cat_35R": 1083.0,
+      "t_lineup": 1171.0,
+      "t_lineup_xong": 1181.0,
+      "t_chay_da": 1201.0,
+      "tuyen": "D",
+      "_doi_tuyen_vi": "doi dau VN101 tren doan E/nga E4 luc 00:10:42.000, cach nhau 3 m < 64.5 m"
+    }
+  ],
+  "t_bay": 499.0,
+  "xong_xa_da": {
+    "G4": {
+      "tre_s": 55.0,
+      "lat": 16.048664,
+      "lon": 108.197784
+    },
+    "G6": {
+      "tre_s": 75.0,
+      "lat": 16.057117,
+      "lon": 108.19662
+    }
+  },
+  "T_RA_E": 416.0,
+  "T_RA_D": 448.0,
+  "T_LEN_CHC": 10.0,
+  "quy_trinh_tau_di": "ba_pha_cho_35R_cho_35L",
+  "tre_qua_them_s": 5
+}

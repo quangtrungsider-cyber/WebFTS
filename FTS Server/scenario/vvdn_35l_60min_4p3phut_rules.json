@@ -1,0 +1,1819 @@
+{
+ "_mo_ta": "Cau hinh kich ban VVDN-35L-ONLY-60MIN-4P3PHUT: 26 chuyen bay THAT (12 den, 14 di) theo bang 'GIO HOAT DONG CAT/HA CANH' cua nguoi dung, CHI dung duong CHC 35L. Tau den dau tien xuat hien tai CADAS; moi tau sau xuat hien tren STAR cach CADAS 4,3 phut (258 s) bay; gian cach tai CADAS 4,3 phut (258 s). Tau di cat canh cach nhau 4,3 phut (258 s). Ha tang san bay, tuyen lan, ba pha len duong CHC va dieu kien chay da KE THUA NGUYEN VAN kich ban 4 phut (VVDN-35L-ONLY-60MIN).",
+ "_yeu_cau_nguoi_dung": {
+  "2026-12-05_lan_1": "Tao kich ban tuong tu kich ban gian cach 4 phut, gian cach 5 phut tai CADAS, callsign, loai tau bay, SID va STAR theo dung thuc te trong bang.",
+  "2026-12-05_lan_2": "Loai tau bay: tra tren internet. SID/STAR da co san trong he thong, chay cho dung. Gian cach tau den tai CADAS 5 phut, hai tau cat canh 5 phut. Tau den xuat hien o dau STAR va bay ca thu tuc.",
+  "_tep_bang_bay": "D:/Coding/WebFTS/Kich ban/Bang_dieu_chinh_gio_bay.docx (trung khop anh nguoi dung gui)",
+  "2026-12-05_lan_3": "Sua: chuyen ve ha canh DAU TIEN phai xuat hien o CADAS, cac chuyen sau gian cach theo phuong thuc STAR 5 phut cach diem CADAS. (Tau dung truoc 35R la do mo nham ban _HIEUCHUAN tren web -- ban nay nay bi xoa sau hieu chuan.)",
+  "2026-12-05_lan_4": "Dua vao kich ban 5 phut, tao kich ban tuong tu 1 gio nhung gian cach 4,3 phut tai CADAS.",
+  "2026-12-05_lan_5": "Giu gian cach cat canh 258 s."
+ },
+ "_nguon_du_lieu": {
+  "ha_tang_san_bay_tuyen_lan": "vvdn_35l_60min_rules.json (kich ban 4 phut) -- giu nguyen tung toa do",
+  "STAR_SID_toa_do_khong_che": "FTS Server/scenario/_gen_kb5_1hour.py (STAR_IAF, STAR_CHAINS, SID_CHAINS) -- ghi chu trong tep: so hoa NGUYEN VAN tu AIP AD 2-VVDN-11-7..11 (STAR) va AD 2-VVDN-9-6..9-8 (SID), AMDT 01/23, AIRAC 01/26",
+  "cao_do_DOTEN_den_nguong": "WebATM/server/vvdn_procedures.py (_WP_COORDS, _ALT_FT) -- cung nguon kich ban 4 phut",
+  "hinh_hoc_doi_chieu": "WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_VVDN.geojson -- moi diem STAR/SID duoc do khoang cach toi duong ve KMZ cua chinh phuong thuc do (xem _lech_toi_duong_KMZ_m)",
+  "loai_tau_bay": "Tra cuu 2026-12-05 tren FlightStats (lich bay ngay 5/12/2026) va Trip.com/VariFlight (may bay thuc bay cac ngay 30/11-6/12/2026). Xem lich_bay[].loai_tau_nguon.",
+  "hieu_nang": "BADA 3.16 (bluesky/resources/performance/BADA/<loai>__.OPF)"
+ },
+ "_ghi_chu_lech_KMZ": "Diem nam tren doan thang trung KMZ <= 35 m. Diem RE (DOTEN, TRACO, CADAS, VIDAN, ESSEN, DN450, DN451...) lech 1,3-2,2 km vi KMZ ve CUNG RE CAT GOC (fly-by), khong ve dinh goc. Vi du CADAS trong KMZ co hai vi tri khac nhau o STAR 2K va 2M -- KMZ khong dung duoc lam toa do diem. Vi vay kich ban dung TOA DO DIEM AIP, con KMZ chi dung de doi chieu dung phuong thuc.",
+ "duong_CHC": {
+  "su_dung": "CHI 35L cho ca cat canh va ha canh (khai thac mot duong CHC che do hon hop)",
+  "nguong_35L": {
+   "lat": 16.030125,
+   "lon": 108.200392
+  },
+  "huong_do_duoc_deg": 352.0,
+  "chieu_dai_m": 3046,
+  "cach_35R_m": 210,
+  "_vi_sao_van_phai_cat_qua_35R": "Tuyen lan ra tu ben 26 di theo E roi E1 -- E1 nam PHIA DONG 35R. Vi vay tau di phai dung cho truoc 35R tai E1, cat qua 35R, roi moi toi 35L. Dieu nay dung voi mo ta cua nguoi dung va khong mau thuan voi viec 'chi su dung 35L de cat ha canh'."
+ },
+ "lich_bay": [
+  {
+   "stt": 1,
+   "callsign": "THA594",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "PAPRA2K",
+   "thu_tuc": "PAPRA 2K",
+   "loai_tau": "A320",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats TG594 (32A); Trip.com A320 ngay 1-5/12",
+   "chang_bay": "BKK -> DAD"
+  },
+  {
+   "stt": 2,
+   "callsign": "HVN180",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "VIDEN2G",
+   "thu_tuc": "VIDEN 2G",
+   "loai_tau": "A20N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VN180 (32N)",
+   "chang_bay": "DAD -> HAN"
+  },
+  {
+   "stt": 3,
+   "callsign": "HVN140",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "LATOM2K",
+   "thu_tuc": "LATOM 2K",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VN140 (321)",
+   "chang_bay": "SGN -> DAD"
+  },
+  {
+   "stt": 4,
+   "callsign": "VAG204",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "VIDEN2G",
+   "thu_tuc": "VIDEN 2G",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "Trip.com VU204: A321 moi ngay 30/11-6/12",
+   "chang_bay": "DAD -> HAN"
+  },
+  {
+   "stt": 5,
+   "callsign": "SPQ929",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "LATOM2K",
+   "thu_tuc": "LATOM 2K",
+   "loai_tau": "A21N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats 9G929 (32Q) -- SPQ = Sun PhuQuoc Airways",
+   "chang_bay": "HAN -> DAD"
+  },
+  {
+   "stt": 6,
+   "callsign": "BAV148",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "VIDEN2G",
+   "thu_tuc": "VIDEN 2G",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "kha_nang",
+   "loai_tau_nguon": "Chi co lich dau 2026 ghi A321; Trip.com ghi chuyen 5/12 bi huy",
+   "chang_bay": "DAD -> HAN"
+  },
+  {
+   "stt": 7,
+   "callsign": "VJC519",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "VIDEN2G",
+   "thu_tuc": "CAHEO 2K",
+   "loai_tau": "A21N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VJC519 (32Q)",
+   "chang_bay": "HAN -> DAD",
+   "thay_the_thu_tuc": {
+    "can_xac_nhan": true,
+    "ly_do": "Bang ghi VIDEN2G cho mot chuyen DEN, nhung VIDEN chi co SID (khong co STAR VIDEN trong he thong). VJ519 la HAN -> DAD; trong CHINH bang nay chuyen HAN -> DAD khac (HVN187, dong 19) dung CAHEO 2K, nen dung CAHEO 2K."
+   }
+  },
+  {
+   "stt": 8,
+   "callsign": "VJC633",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "LATOM2K",
+   "thu_tuc": "SADIN 1G",
+   "loai_tau": "A21N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VJC633 ngay 4/12 (32Q)",
+   "chang_bay": "DAD -> SGN",
+   "thay_the_thu_tuc": {
+    "can_xac_nhan": true,
+    "ly_do": "Bang ghi LATOM2K cho mot chuyen DI, nhung LATOM chi co STAR (khong co SID LATOM trong he thong). VJ633 la DAD -> SGN; trong CHINH bang nay chuyen DAD -> SGN khac (SPQ963, dong 16) dung SADIN 1G, nen dung SADIN 1G."
+   }
+  },
+  {
+   "stt": 9,
+   "callsign": "VJC5885",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "BUNTA2M",
+   "thu_tuc": "BUNTA 2M",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "Trip.com VJ5885 30/11-5/12 (32B = A321 sharklet)",
+   "chang_bay": "MFM -> DAD"
+  },
+  {
+   "stt": 10,
+   "callsign": "VJC729",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "SADIN1G",
+   "thu_tuc": "SADIN 1G",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VJC729 (321)",
+   "chang_bay": "DAD -> DLI"
+  },
+  {
+   "stt": 11,
+   "callsign": "AIQ638",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "PAPRA2K",
+   "thu_tuc": "PAPRA 2K",
+   "loai_tau": "A320",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats FD638 (32A)",
+   "chang_bay": "DMK -> DAD"
+  },
+  {
+   "stt": 12,
+   "callsign": "SJX704",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "BUNTA2G",
+   "thu_tuc": "BUNTA 2G",
+   "loai_tau": "A21N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "Trip.com JX704 (A21N; mot lan A339 ngay 2/12)",
+   "chang_bay": "DAD -> TPE"
+  },
+  {
+   "stt": 13,
+   "callsign": "VAG200",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "CAHEO2K",
+   "thu_tuc": "CAHEO 2K",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "khong_tim_thay",
+   "loai_tau_nguon": "KHONG tim thay chuyen VU200 tren FlightStats/Trip.com. Dung A321 vi Vietravel Airlines khai thac A321 tren cac chuyen DAD-HAN cung ngay (VU204, VU212). CAN XAC NHAN.",
+   "chang_bay": "khong ro"
+  },
+  {
+   "stt": 14,
+   "callsign": "HKE559",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "BUNTA2G",
+   "thu_tuc": "BUNTA 2G",
+   "loai_tau": "A20N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats UO559 (32N)",
+   "chang_bay": "DAD -> HKG"
+  },
+  {
+   "stt": 15,
+   "callsign": "KHV842",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "VILOT2K",
+   "thu_tuc": "VILOT 2K",
+   "loai_tau": "A320",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "Trip.com K6842 (AT76 phan lon; A320 ngay 3/12); FlightStats AT7",
+   "chang_bay": "KTI -> DAD",
+   "_loai_tau_truoc_2026_12_06": "AT76",
+   "_doi_loai": "Nguoi dung 2026-12-06: bo loai tau AT76; doi sang A320 (nguon: chang nay co ngay khai thac A320)."
+  },
+  {
+   "stt": 16,
+   "callsign": "SPQ963",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "SADIN1G",
+   "thu_tuc": "SADIN 1G",
+   "loai_tau": "A21N",
+   "loai_tau_muc_tin_cay": "kha_nang",
+   "loai_tau_nguon": "Khong co loai tau; cac chuyen SPQ khac tai DAD deu A321neo. Trip.com ghi chuyen 5/12 bi huy",
+   "chang_bay": "DAD -> SGN"
+  },
+  {
+   "stt": 17,
+   "callsign": "TTW551",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "BUNTA2M",
+   "thu_tuc": "BUNTA 2M",
+   "loai_tau": "A20N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "Trip.com IT551 (32N x5, 32A x2)",
+   "chang_bay": "TPE -> DAD"
+  },
+  {
+   "stt": 18,
+   "callsign": "VJC520",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "VIDEN2G",
+   "thu_tuc": "VIDEN 2G",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VJC520 (321)",
+   "chang_bay": "DAD -> HAN"
+  },
+  {
+   "stt": 19,
+   "callsign": "HVN187",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "CAHEO2K",
+   "thu_tuc": "CAHEO 2K",
+   "loai_tau": "A20N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VN187 (32N)",
+   "chang_bay": "HAN -> DAD"
+  },
+  {
+   "stt": 20,
+   "callsign": "HVN141",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "LATOM2K",
+   "thu_tuc": "SADIN 1G",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats VN141 (321)",
+   "chang_bay": "DAD -> SGN",
+   "thay_the_thu_tuc": {
+    "can_xac_nhan": true,
+    "ly_do": "Bang ghi LATOM2K cho mot chuyen DI, nhung LATOM chi co STAR. VN141 la DAD -> SGN; dung SADIN 1G nhu SPQ963 (dong 16, DAD -> SGN)."
+   }
+  },
+  {
+   "stt": 21,
+   "callsign": "SIA176",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "LATOM2K",
+   "thu_tuc": "LATOM 2K",
+   "loai_tau": "B38M",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats SQ176 (7M8)",
+   "chang_bay": "SIN -> DAD"
+  },
+  {
+   "stt": 22,
+   "callsign": "KHV841",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "PAPRA2G",
+   "thu_tuc": "PAPRA 2G",
+   "loai_tau": "A320",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "Trip.com K6841 (A320 phan lon; A321 4,6/12; AT76 30/11)",
+   "chang_bay": "DAD -> SAI"
+  },
+  {
+   "stt": 23,
+   "callsign": "TLM164",
+   "loai_hd": "ARR",
+   "thu_tuc_trong_bang": "SADIN2K",
+   "thu_tuc": "SADIN 2K",
+   "loai_tau": "B738",
+   "loai_tau_muc_tin_cay": "khong_tim_thay",
+   "loai_tau_nguon": "KHONG tim thay chuyen SL164/TLM164 toi DAD. Dung B738 vi day la loai chinh cua doi tau Thai Lion Air. CAN XAC NHAN.",
+   "chang_bay": "khong ro"
+  },
+  {
+   "stt": 24,
+   "callsign": "SPQ934",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "SADIN1G",
+   "thu_tuc": "SADIN 1G",
+   "loai_tau": "A21N",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats 9G934 (32Q)",
+   "chang_bay": "DAD -> HAN"
+  },
+  {
+   "stt": 25,
+   "callsign": "AIQ639",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "PAPRA2G",
+   "thu_tuc": "PAPRA 2G",
+   "loai_tau": "A320",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "FlightStats FD639 (32A)",
+   "chang_bay": "DAD -> DMK"
+  },
+  {
+   "stt": 26,
+   "callsign": "VAG212",
+   "loai_hd": "DEP",
+   "thu_tuc_trong_bang": "VIDEN2G",
+   "thu_tuc": "VIDEN 2G",
+   "loai_tau": "A321",
+   "loai_tau_muc_tin_cay": "xac_nhan",
+   "loai_tau_nguon": "Trip.com VU212: A321",
+   "chang_bay": "DAD -> HAN"
+  }
+ ],
+ "_lich_bay_ghi_chu": "Thu tu trong bang = thu tu su dung duong CHC 35L. 12 den o cac dong le 1-23; 14 di o cac dong chan 2-22 va 24, 25, 26 (ba tau di lien tiep cuoi kich ban).",
+ "loai_tau_bay": {
+  "A320": {
+   "vstall_AP_kcas": 105.1,
+   "vstall_LD_kcas": 101.3,
+   "VMO_kcas": 350.0,
+   "hmax_ft": 41000.0,
+   "_nguon_BADA": "bluesky/resources/performance/BADA/A320__.OPF",
+   "toc_do_tiep_can_kt": [
+    205,
+    165,
+    150,
+    130
+   ],
+   "_nguon_toc_do": "MEDIUM_APPROACH_SPEEDS trong _gen_kb5_1hour.py (25NM, 10NM, 5NM, cham banh)",
+   "chieu_dai_than_m": 37.57,
+   "_nguon_chieu_dai": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
+   "ma_code_ICAO": "C",
+   "sai_canh_m": 35.8,
+   "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai",
+   "nhom_nhieu_dong": "MEDIUM"
+  },
+  "A20N": {
+   "vstall_AP_kcas": 106.0,
+   "vstall_LD_kcas": 101.0,
+   "VMO_kcas": 350.0,
+   "hmax_ft": 41100.0,
+   "_nguon_BADA": "bluesky/resources/performance/BADA/A20N__.OPF",
+   "toc_do_tiep_can_kt": [
+    205,
+    165,
+    150,
+    130
+   ],
+   "_nguon_toc_do": "MEDIUM_APPROACH_SPEEDS trong _gen_kb5_1hour.py (25NM, 10NM, 5NM, cham banh)",
+   "chieu_dai_than_m": 37.57,
+   "_nguon_chieu_dai": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
+   "ma_code_ICAO": "C",
+   "sai_canh_m": 35.8,
+   "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai",
+   "nhom_nhieu_dong": "MEDIUM"
+  },
+  "A321": {
+   "vstall_AP_kcas": 106.0,
+   "vstall_LD_kcas": 103.0,
+   "VMO_kcas": 350.0,
+   "hmax_ft": 39100.0,
+   "_nguon_BADA": "bluesky/resources/performance/BADA/A321__.OPF",
+   "toc_do_tiep_can_kt": [
+    205,
+    165,
+    155,
+    135
+   ],
+   "_nguon_toc_do": "MEDIUM_APPROACH_SPEEDS trong _gen_kb5_1hour.py (25NM, 10NM, 5NM, cham banh)",
+   "chieu_dai_than_m": 44.51,
+   "_nguon_chieu_dai": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
+   "ma_code_ICAO": "C",
+   "sai_canh_m": 35.8,
+   "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai",
+   "nhom_nhieu_dong": "MEDIUM"
+  },
+  "A21N": {
+   "vstall_AP_kcas": 115.0,
+   "vstall_LD_kcas": 107.0,
+   "VMO_kcas": 350.0,
+   "hmax_ft": 39800.0,
+   "_nguon_BADA": "bluesky/resources/performance/BADA/A21N__.OPF",
+   "toc_do_tiep_can_kt": [
+    215,
+    170,
+    155,
+    140
+   ],
+   "_nguon_toc_do": "MEDIUM_APPROACH_SPEEDS trong _gen_kb5_1hour.py (25NM, 10NM, 5NM, cham banh)",
+   "chieu_dai_than_m": 44.51,
+   "_nguon_chieu_dai": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
+   "ma_code_ICAO": "C",
+   "sai_canh_m": 35.8,
+   "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai",
+   "nhom_nhieu_dong": "MEDIUM"
+  },
+  "B738": {
+   "vstall_AP_kcas": 109.0,
+   "vstall_LD_kcas": 107.0,
+   "VMO_kcas": 340.0,
+   "hmax_ft": 41000.0,
+   "_nguon_BADA": "bluesky/resources/performance/BADA/B738__.OPF",
+   "toc_do_tiep_can_kt": [
+    210,
+    165,
+    155,
+    140
+   ],
+   "_nguon_toc_do": "MEDIUM_APPROACH_SPEEDS trong _gen_kb5_1hour.py (25NM, 10NM, 5NM, cham banh)",
+   "chieu_dai_than_m": 39.47,
+   "_nguon_chieu_dai": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
+   "ma_code_ICAO": "C",
+   "sai_canh_m": 35.8,
+   "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai",
+   "nhom_nhieu_dong": "MEDIUM"
+  },
+  "B38M": {
+   "vstall_AP_kcas": 130.3,
+   "vstall_LD_kcas": 122.0,
+   "VMO_kcas": 340.0,
+   "hmax_ft": 41000.0,
+   "_nguon_BADA": "bluesky/resources/performance/BADA/B38M__.OPF",
+   "toc_do_tiep_can_kt": [
+    210,
+    165,
+    150,
+    145
+   ],
+   "_nguon_toc_do": "MEDIUM_APPROACH_SPEEDS trong _gen_kb5_1hour.py (25NM, 10NM, 5NM, cham banh)",
+   "chieu_dai_than_m": 39.47,
+   "_nguon_chieu_dai": "AIRCRAFT_LENGTH_M trong _gen_kb5_1hour.py",
+   "ma_code_ICAO": "C",
+   "sai_canh_m": 35.9,
+   "_nguon_sai_canh": "vvdn_xenke_rules.json > han_che_duong_lan_E > ma_chu_theo_loai",
+   "nhom_nhieu_dong": "MEDIUM",
+   "_toc_do_tiep_can_truoc_2026_12_06": [
+    225,
+    175,
+    160,
+    160
+   ],
+   "_khong_che_toc_do_ATC": "Ban 4,3 phut (2026-12-06): khi thoat ly giam duoi 10 kt cach diem re 50 m, cap HVN187 (A20N) -> HVN141 (di) -> SIA176 (B38M) thieu 6 s de tau di qua het 35L truoc khi SIA176 qua nguong. ATC khong che B38M o can duoi cua dai bang nguoi dung (200-230 / 160-180 / 150-160 kt o 25/10/5 NM) de giu gian cach; gia tri cu trong _toc_do_tiep_can_truoc_2026_12_06."
+  },
+  "AT76": {
+   "vstall_AP_kcas": 88.3,
+   "vstall_LD_kcas": 78.6,
+   "VMO_kcas": 250.0,
+   "hmax_ft": 25000.0,
+   "_nguon_BADA": "bluesky/resources/performance/BADA/AT76__.OPF",
+   "toc_do_tiep_can_kt": [
+    200,
+    160,
+    150,
+    100
+   ],
+   "_nguon_toc_do": "Tinh bang DUNG cong thuc ghi trong _gen_kb5_1hour.py: scale(Vstall, vmin, vmax, lo, hi) voi dai 200-230 / 160-180 (Vstall AP, 97-135) va 150-160 (Vstall LD, 94-124), cham banh = 1,3 x Vstall LD. Vstall cua AT76 THAP HON vmin nen roi vao CAN DUOI cua moi dai.",
+   "chieu_dai_than_m": 27.17,
+   "sai_canh_m": 27.05,
+   "ma_code_ICAO": "C",
+   "_nguon_chieu_dai": "ATR 72-600, tai lieu nha san xuat (ATR): dai 27,17 m, sai canh 27,05 m",
+   "_nguon_sai_canh": "ATR 72-600, tai lieu nha san xuat; ma chu C theo Annex 14 Bang 1-1 (24 - <36 m)",
+   "nhom_nhieu_dong": "MEDIUM"
+  }
+ },
+ "_loai_tau_ghi_chu": {
+  "nhom_nhieu_dong": "Ca 7 loai deu MEDIUM (7 000 kg < MTOW < 136 000 kg, ICAO Doc 4444).",
+  "AT76_gioi_han": {
+   "can_xac_nhan": true,
+   "noi_dung": "AT76 co VMO 250 kt va tran bay 25 000 ft (BADA). Toc do khong che tren STAR (280 kt o cac diem xa) VUOT VMO, nen voi AT76 moi khong che toc do duoc kep o VMO - 20 = 230 kt. IAF VILOT 25 000 ft dung bang tran bay -- giu nguyen.",
+   "ly_do": "Kep o VMO - 20 kt la lua chon cua kich ban de tau bay duoc thu tuc trong gioi han hieu nang, khong phai so lieu AIP."
+  }
+ },
+ "tau_den": {
+  "so_luong": 12,
+  "diem_xuat_hien": {
+   "tau_dau_tien": "CADAS (15.618056, 108.262500)",
+   "tau_sau": "Tren STAR cua chinh tau do, tai diem cach CADAS dung 258 s thoi gian bay -- tuc la xuat hien dung luc tau truoc qua CADAS, va bay phan con lai cua STAR toi CADAS.",
+   "cach_xac_dinh": "Do bang mo phong: vong hieu chuan dau cho tau bay ca STAR tu IAF de ghi ho so bay that (cu ly doc STAR, thoi gian, cao do, CAS); diem xuat hien lay tu ho so, roi dich doc duong gay khuc STAR moi vong cho thoi gian xuat hien -> CADAS dung bang gian cach. Cao do va CAS luc xuat hien = gia tri tau thuc su co tai diem do trong ho so (khong tu dat).",
+   "_nguon": "Nguoi dung chi dinh truc tiep 2026-12-05 (lan 3)"
+  },
+  "gian_cach_tai_CADAS_s": 258,
+  "_gian_cach_do_tai": "Thoi diem tau di qua CADAS (15.618056, 108.262500) -- do bang thoi diem GAN CADAS NHAT tren quy dao mo phong. CADAS la diem chung cua ca 6 STAR (STAR 2K qua DOTEN -> TRACO -> CADAS, BUNTA 2M qua ESSEN -> CADAS).",
+  "dung_sai_gian_cach_s": 5,
+  "_dung_sai_ly_do": "Thoi diem qua CADAS chi dat duoc qua hieu chuan (do bang mo phong roi dich diem/gio xuat hien). Dung sai 5 s la nguong hoi tu cua kich ban, khong phai so lieu khai thac.",
+  "STAR": {
+   "PAPRA 2K": {
+    "iaf": "PAPRA",
+    "diem": [
+     {
+      "ten": "PAPRA",
+      "lat": 15.766667,
+      "lon": 107.183333,
+      "alt_ft": 25000,
+      "spd_kt": 280,
+      "_vai_tro": "IAF -- diem xuat hien (CRE)"
+     },
+     {
+      "ten": "MANGA",
+      "lat": 15.748611,
+      "lon": 107.733056,
+      "alt_ft": 14000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "VIDAN",
+      "lat": 15.750833,
+      "lon": 107.998611,
+      "alt_ft": 8500,
+      "spd_kt": 250
+     },
+     {
+      "ten": "DOTEN",
+      "lat": 15.767222,
+      "lon": 108.118333,
+      "alt_ft": 6070,
+      "spd_kt": 250
+     },
+     {
+      "ten": "TRACO",
+      "lat": 15.601667,
+      "lon": 108.142222,
+      "alt_ft": 5548,
+      "spd_kt": 230
+     },
+     {
+      "ten": "CADAS",
+      "lat": 15.618056,
+      "lon": 108.2625,
+      "alt_ft": 5181,
+      "spd_kt": null,
+      "_vai_tro": "diem do gian cach 5 phut; toc do tu day theo loai tau"
+     },
+     {
+      "ten": "MONRY",
+      "lat": 15.700556,
+      "lon": 108.25,
+      "alt_ft": 4921,
+      "spd_kt": null
+     },
+     {
+      "ten": "TAMLA",
+      "lat": 15.788333,
+      "lon": 108.2375,
+      "alt_ft": 4429,
+      "spd_kt": null
+     },
+     {
+      "ten": "KALET",
+      "lat": 15.865171,
+      "lon": 108.224271,
+      "alt_ft": 2592,
+      "spd_kt": null
+     },
+     {
+      "ten": "NB2",
+      "lat": 15.947115,
+      "lon": 108.21241,
+      "alt_ft": 1611,
+      "spd_kt": null
+     },
+     {
+      "ten": "DN351",
+      "lat": 15.957222,
+      "lon": 108.210944,
+      "alt_ft": 1476,
+      "spd_kt": null
+     },
+     {
+      "ten": "RW35L",
+      "lat": 16.030133,
+      "lon": 108.200372,
+      "alt_ft": 0,
+      "spd_kt": null
+     }
+    ],
+    "_lech_toi_duong_KMZ_m": {
+     "PAPRA": 0,
+     "MANGA": 0,
+     "VIDAN": 9,
+     "DOTEN": 1561,
+     "TRACO": 1561,
+     "CADAS": 1575,
+     "MONRY": 0,
+     "TAMLA": 0
+    }
+   },
+   "LATOM 2K": {
+    "iaf": "LATOM",
+    "diem": [
+     {
+      "ten": "LATOM",
+      "lat": 14.879444,
+      "lon": 107.843611,
+      "alt_ft": 25000,
+      "spd_kt": 280,
+      "_vai_tro": "IAF -- diem xuat hien (CRE)"
+     },
+     {
+      "ten": "NOVAN",
+      "lat": 15.2625,
+      "lon": 107.9875,
+      "alt_ft": 20000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "NOCKA",
+      "lat": 15.419444,
+      "lon": 108.046667,
+      "alt_ft": 16000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "DN368",
+      "lat": 15.585278,
+      "lon": 108.0225,
+      "alt_ft": 12000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "VIDAN",
+      "lat": 15.750833,
+      "lon": 107.998611,
+      "alt_ft": 8500,
+      "spd_kt": 250
+     },
+     {
+      "ten": "DOTEN",
+      "lat": 15.767222,
+      "lon": 108.118333,
+      "alt_ft": 6070,
+      "spd_kt": 250
+     },
+     {
+      "ten": "TRACO",
+      "lat": 15.601667,
+      "lon": 108.142222,
+      "alt_ft": 5548,
+      "spd_kt": 230
+     },
+     {
+      "ten": "CADAS",
+      "lat": 15.618056,
+      "lon": 108.2625,
+      "alt_ft": 5181,
+      "spd_kt": null,
+      "_vai_tro": "diem do gian cach 5 phut; toc do tu day theo loai tau"
+     },
+     {
+      "ten": "MONRY",
+      "lat": 15.700556,
+      "lon": 108.25,
+      "alt_ft": 4921,
+      "spd_kt": null
+     },
+     {
+      "ten": "TAMLA",
+      "lat": 15.788333,
+      "lon": 108.2375,
+      "alt_ft": 4429,
+      "spd_kt": null
+     },
+     {
+      "ten": "KALET",
+      "lat": 15.865171,
+      "lon": 108.224271,
+      "alt_ft": 2592,
+      "spd_kt": null
+     },
+     {
+      "ten": "NB2",
+      "lat": 15.947115,
+      "lon": 108.21241,
+      "alt_ft": 1611,
+      "spd_kt": null
+     },
+     {
+      "ten": "DN351",
+      "lat": 15.957222,
+      "lon": 108.210944,
+      "alt_ft": 1476,
+      "spd_kt": null
+     },
+     {
+      "ten": "RW35L",
+      "lat": 16.030133,
+      "lon": 108.200372,
+      "alt_ft": 0,
+      "spd_kt": null
+     }
+    ],
+    "_lech_toi_duong_KMZ_m": {
+     "LATOM": 0,
+     "NOVAN": 0,
+     "NOCKA": 0,
+     "DN368": 0,
+     "VIDAN": 1601,
+     "DOTEN": 1561,
+     "TRACO": 1561,
+     "CADAS": 1575,
+     "MONRY": 0,
+     "TAMLA": 0
+    }
+   },
+   "CAHEO 2K": {
+    "iaf": "CAHEO",
+    "diem": [
+     {
+      "ten": "CAHEO",
+      "lat": 16.536389,
+      "lon": 107.965278,
+      "alt_ft": 24000,
+      "spd_kt": 280,
+      "_vai_tro": "IAF -- diem xuat hien (CRE)"
+     },
+     {
+      "ten": "HINTA",
+      "lat": 16.1675,
+      "lon": 108.048611,
+      "alt_ft": 15000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "DN369",
+      "lat": 16.02,
+      "lon": 108.081667,
+      "alt_ft": 12000,
+      "spd_kt": 250
+     },
+     {
+      "ten": "TAWAN",
+      "lat": 15.854722,
+      "lon": 108.105278,
+      "alt_ft": 8000,
+      "spd_kt": 250
+     },
+     {
+      "ten": "DOTEN",
+      "lat": 15.767222,
+      "lon": 108.118333,
+      "alt_ft": 6070,
+      "spd_kt": 250
+     },
+     {
+      "ten": "TRACO",
+      "lat": 15.601667,
+      "lon": 108.142222,
+      "alt_ft": 5548,
+      "spd_kt": 230
+     },
+     {
+      "ten": "CADAS",
+      "lat": 15.618056,
+      "lon": 108.2625,
+      "alt_ft": 5181,
+      "spd_kt": null,
+      "_vai_tro": "diem do gian cach 5 phut; toc do tu day theo loai tau"
+     },
+     {
+      "ten": "MONRY",
+      "lat": 15.700556,
+      "lon": 108.25,
+      "alt_ft": 4921,
+      "spd_kt": null
+     },
+     {
+      "ten": "TAMLA",
+      "lat": 15.788333,
+      "lon": 108.2375,
+      "alt_ft": 4429,
+      "spd_kt": null
+     },
+     {
+      "ten": "KALET",
+      "lat": 15.865171,
+      "lon": 108.224271,
+      "alt_ft": 2592,
+      "spd_kt": null
+     },
+     {
+      "ten": "NB2",
+      "lat": 15.947115,
+      "lon": 108.21241,
+      "alt_ft": 1611,
+      "spd_kt": null
+     },
+     {
+      "ten": "DN351",
+      "lat": 15.957222,
+      "lon": 108.210944,
+      "alt_ft": 1476,
+      "spd_kt": null
+     },
+     {
+      "ten": "RW35L",
+      "lat": 16.030133,
+      "lon": 108.200372,
+      "alt_ft": 0,
+      "spd_kt": null
+     }
+    ],
+    "_lech_toi_duong_KMZ_m": {
+     "CAHEO": 0,
+     "HINTA": 0,
+     "DN369": 34,
+     "TAWAN": 0,
+     "DOTEN": 0,
+     "TRACO": 1561,
+     "CADAS": 1575,
+     "MONRY": 0,
+     "TAMLA": 0
+    }
+   },
+   "VILOT 2K": {
+    "iaf": "VILOT",
+    "diem": [
+     {
+      "ten": "VILOT",
+      "lat": 15.038611,
+      "lon": 108.111667,
+      "alt_ft": 25000,
+      "spd_kt": 280,
+      "_vai_tro": "IAF -- diem xuat hien (CRE)"
+     },
+     {
+      "ten": "KHUHO",
+      "lat": 15.254444,
+      "lon": 108.074722,
+      "alt_ft": 20000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "NOCKA",
+      "lat": 15.419444,
+      "lon": 108.046667,
+      "alt_ft": 16000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "DN368",
+      "lat": 15.585278,
+      "lon": 108.0225,
+      "alt_ft": 12000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "VIDAN",
+      "lat": 15.750833,
+      "lon": 107.998611,
+      "alt_ft": 8500,
+      "spd_kt": 250
+     },
+     {
+      "ten": "DOTEN",
+      "lat": 15.767222,
+      "lon": 108.118333,
+      "alt_ft": 6070,
+      "spd_kt": 250
+     },
+     {
+      "ten": "TRACO",
+      "lat": 15.601667,
+      "lon": 108.142222,
+      "alt_ft": 5548,
+      "spd_kt": 230
+     },
+     {
+      "ten": "CADAS",
+      "lat": 15.618056,
+      "lon": 108.2625,
+      "alt_ft": 5181,
+      "spd_kt": null,
+      "_vai_tro": "diem do gian cach 5 phut; toc do tu day theo loai tau"
+     },
+     {
+      "ten": "MONRY",
+      "lat": 15.700556,
+      "lon": 108.25,
+      "alt_ft": 4921,
+      "spd_kt": null
+     },
+     {
+      "ten": "TAMLA",
+      "lat": 15.788333,
+      "lon": 108.2375,
+      "alt_ft": 4429,
+      "spd_kt": null
+     },
+     {
+      "ten": "KALET",
+      "lat": 15.865171,
+      "lon": 108.224271,
+      "alt_ft": 2592,
+      "spd_kt": null
+     },
+     {
+      "ten": "NB2",
+      "lat": 15.947115,
+      "lon": 108.21241,
+      "alt_ft": 1611,
+      "spd_kt": null
+     },
+     {
+      "ten": "DN351",
+      "lat": 15.957222,
+      "lon": 108.210944,
+      "alt_ft": 1476,
+      "spd_kt": null
+     },
+     {
+      "ten": "RW35L",
+      "lat": 16.030133,
+      "lon": 108.200372,
+      "alt_ft": 0,
+      "spd_kt": null
+     }
+    ],
+    "_lech_toi_duong_KMZ_m": {
+     "VILOT": 0,
+     "KHUHO": 0,
+     "NOCKA": 0,
+     "DN368": 0,
+     "VIDAN": 1601,
+     "DOTEN": 1561,
+     "TRACO": 1561,
+     "CADAS": 1575,
+     "MONRY": 0,
+     "TAMLA": 0
+    }
+   },
+   "SADIN 2K": {
+    "iaf": "SADIN",
+    "diem": [
+     {
+      "ten": "SADIN",
+      "lat": 15.08,
+      "lon": 108.177222,
+      "alt_ft": 25000,
+      "spd_kt": 280,
+      "_vai_tro": "IAF -- diem xuat hien (CRE)"
+     },
+     {
+      "ten": "HENTA",
+      "lat": 15.262778,
+      "lon": 108.106944,
+      "alt_ft": 20000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "NOCKA",
+      "lat": 15.419444,
+      "lon": 108.046667,
+      "alt_ft": 16000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "DN368",
+      "lat": 15.585278,
+      "lon": 108.0225,
+      "alt_ft": 12000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "VIDAN",
+      "lat": 15.750833,
+      "lon": 107.998611,
+      "alt_ft": 8500,
+      "spd_kt": 250
+     },
+     {
+      "ten": "DOTEN",
+      "lat": 15.767222,
+      "lon": 108.118333,
+      "alt_ft": 6070,
+      "spd_kt": 250
+     },
+     {
+      "ten": "TRACO",
+      "lat": 15.601667,
+      "lon": 108.142222,
+      "alt_ft": 5548,
+      "spd_kt": 230
+     },
+     {
+      "ten": "CADAS",
+      "lat": 15.618056,
+      "lon": 108.2625,
+      "alt_ft": 5181,
+      "spd_kt": null,
+      "_vai_tro": "diem do gian cach 5 phut; toc do tu day theo loai tau"
+     },
+     {
+      "ten": "MONRY",
+      "lat": 15.700556,
+      "lon": 108.25,
+      "alt_ft": 4921,
+      "spd_kt": null
+     },
+     {
+      "ten": "TAMLA",
+      "lat": 15.788333,
+      "lon": 108.2375,
+      "alt_ft": 4429,
+      "spd_kt": null
+     },
+     {
+      "ten": "KALET",
+      "lat": 15.865171,
+      "lon": 108.224271,
+      "alt_ft": 2592,
+      "spd_kt": null
+     },
+     {
+      "ten": "NB2",
+      "lat": 15.947115,
+      "lon": 108.21241,
+      "alt_ft": 1611,
+      "spd_kt": null
+     },
+     {
+      "ten": "DN351",
+      "lat": 15.957222,
+      "lon": 108.210944,
+      "alt_ft": 1476,
+      "spd_kt": null
+     },
+     {
+      "ten": "RW35L",
+      "lat": 16.030133,
+      "lon": 108.200372,
+      "alt_ft": 0,
+      "spd_kt": null
+     }
+    ],
+    "_lech_toi_duong_KMZ_m": {
+     "SADIN": 0,
+     "HENTA": 0,
+     "NOCKA": 0,
+     "DN368": 0,
+     "VIDAN": 1601,
+     "DOTEN": 1561,
+     "TRACO": 1561,
+     "CADAS": 1575,
+     "MONRY": 0,
+     "TAMLA": 0
+    }
+   },
+   "BUNTA 2M": {
+    "iaf": "BUNTA",
+    "diem": [
+     {
+      "ten": "BUNTA",
+      "lat": 16.833333,
+      "lon": 109.395,
+      "alt_ft": 24000,
+      "spd_kt": 280,
+      "_vai_tro": "IAF -- diem xuat hien (CRE)"
+     },
+     {
+      "ten": "KANGU",
+      "lat": 16.354167,
+      "lon": 108.664722,
+      "alt_ft": 24000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "LINDA",
+      "lat": 16.258056,
+      "lon": 108.507222,
+      "alt_ft": 22000,
+      "spd_kt": 280
+     },
+     {
+      "ten": "KONGA",
+      "lat": 15.908611,
+      "lon": 108.5125,
+      "alt_ft": 15000,
+      "spd_kt": 250
+     },
+     {
+      "ten": "ROMIN",
+      "lat": 15.820556,
+      "lon": 108.512778,
+      "alt_ft": 12000,
+      "spd_kt": 240
+     },
+     {
+      "ten": "ZATON",
+      "lat": 15.799722,
+      "lon": 108.358056,
+      "alt_ft": 9500,
+      "spd_kt": 230
+     },
+     {
+      "ten": "ESSEN",
+      "lat": 15.633889,
+      "lon": 108.381667,
+      "alt_ft": 8000,
+      "spd_kt": 225
+     },
+     {
+      "ten": "CADAS",
+      "lat": 15.618056,
+      "lon": 108.2625,
+      "alt_ft": 5181,
+      "spd_kt": null,
+      "_vai_tro": "diem do gian cach 5 phut; toc do tu day theo loai tau"
+     },
+     {
+      "ten": "MONRY",
+      "lat": 15.700556,
+      "lon": 108.25,
+      "alt_ft": 4921,
+      "spd_kt": null
+     },
+     {
+      "ten": "TAMLA",
+      "lat": 15.788333,
+      "lon": 108.2375,
+      "alt_ft": 4429,
+      "spd_kt": null
+     },
+     {
+      "ten": "KALET",
+      "lat": 15.865171,
+      "lon": 108.224271,
+      "alt_ft": 2592,
+      "spd_kt": null
+     },
+     {
+      "ten": "NB2",
+      "lat": 15.947115,
+      "lon": 108.21241,
+      "alt_ft": 1611,
+      "spd_kt": null
+     },
+     {
+      "ten": "DN351",
+      "lat": 15.957222,
+      "lon": 108.210944,
+      "alt_ft": 1476,
+      "spd_kt": null
+     },
+     {
+      "ten": "RW35L",
+      "lat": 16.030133,
+      "lon": 108.200372,
+      "alt_ft": 0,
+      "spd_kt": null
+     }
+    ],
+    "_lech_toi_duong_KMZ_m": {
+     "BUNTA": 0,
+     "KANGU": 400,
+     "LINDA": 772,
+     "KONGA": 0,
+     "ROMIN": 1292,
+     "ZATON": 1602,
+     "ESSEN": 1609,
+     "CADAS": 1581,
+     "MONRY": 0,
+     "TAMLA": 0
+    }
+   }
+  },
+  "_STAR_nguon": "Toa do + khong che cao do/toc do doan IAF -> DOTEN (va BUNTA 2M toi ESSEN): _gen_kb5_1hour.py; doan DOTEN -> nguong: vvdn_procedures.py. Toc do null = theo loai tau (toc_do_tiep_can_kt, noi suy theo cu ly toi nguong 25/10/5/0 NM).",
+  "_STAR_can_xac_nhan": {
+   "can_xac_nhan": true,
+   "noi_dung": "Cao do tai IAF (24 000 / 25 000 ft) va toc do 280 kt o cac diem xa la gia tri _gen_kb5_1hour.py ghi la 'uoc luong hop ly' (chart khong khong che), khong phai so lieu AIP."
+  },
+  "phuong_thuc_tiep_can": "ILS V 35L",
+  "ILS_V_35L_dung_chung_hinh_hoc": {
+   "can_xac_nhan": true,
+   "noi_dung": "Du an moi so hoa MOT chuoi diem tiep can chot cho 35L, dung chung cho ca nhan 'ILS U 35L' va 'ILS V 35L'.",
+   "ly_do_can_xac_nhan": "Day la don gian hoa DA DUOC GHI RO trong docstring cua vvdn_procedures.py (muc KNOWN SIMPLIFICATION), khong phai suy dien moi. Nhung neu ILS V that su co hinh hoc khac ILS U thi quy dao doan tiep can chot trong kich ban nay KHONG dung voi ILS V. Can so hoa bang ma hoa AIP cua ILS V 35L de khang dinh."
+  }
+ },
+ "tau_di": {
+  "so_luong": 14,
+  "ben_do_xuat_phat": {
+   "ten": "Gate 26",
+   "lat": 16.05262199,
+   "lon": 108.2019728
+  },
+  "_ben_do": "Moi tau di xuat phat tu ben 26 nhu kich ban 4 phut (quyet dinh nguoi dung 2026-12-05: giu thiet ke ben dung chung, do va bao cao).",
+  "gian_cach_cat_canh_s": 258,
+  "_gian_cach_do_tai": "Thoi diem BAT DAU CHAY DA cua hai tau di lien tiep (nguoi dung: 'hai tau cat canh cung 5 phut').",
+  "SID": {
+   "VIDEN 2G": {
+    "diem": [
+     {
+      "ten": "DN456",
+      "lat": 16.334167,
+      "lon": 108.1925,
+      "khong_che": {
+       "alt_ft": 8038,
+       "loai": "toi_da",
+       "_nguon": "kb5: 'DN456 -2450m' (AIP)"
+      }
+     },
+     {
+      "ten": "LAIKA",
+      "lat": 16.586667,
+      "lon": 108.135278,
+      "khong_che": {
+       "alt_ft": 11000,
+       "loai": "toi_da",
+       "_nguon": "kb5: 'LAIKA -FL110' (AIP)"
+      }
+     },
+     {
+      "ten": "PHULU",
+      "lat": 16.694722,
+      "lon": 107.888611
+     },
+     {
+      "ten": "TRABE",
+      "lat": 16.895833,
+      "lon": 107.426944
+     },
+     {
+      "ten": "VIDEN",
+      "lat": 17.020556,
+      "lon": 107.365556
+     }
+    ],
+    "muc_bay_ket_thuc_SID_ft": 15000,
+    "_lech_toi_duong_KMZ_m": {
+     "DN456": 32,
+     "LAIKA": 858,
+     "PHULU": 0,
+     "TRABE": 3,
+     "VIDEN": 0
+    }
+   },
+   "BUNTA 2G": {
+    "diem": [
+     {
+      "ten": "DN456",
+      "lat": 16.334167,
+      "lon": 108.1925,
+      "khong_che": {
+       "alt_ft": 8038,
+       "loai": "toi_da",
+       "_nguon": "kb5: 'DN456 -2450m' (AIP)"
+      }
+     },
+     {
+      "ten": "HOKIN",
+      "lat": 16.451111,
+      "lon": 108.578611,
+      "khong_che": {
+       "alt_ft": 11000,
+       "loai": "toi_da",
+       "_nguon": "kb5: 'HOKIN -FL110' (AIP)"
+      }
+     },
+     {
+      "ten": "BINKU",
+      "lat": 16.559722,
+      "lon": 108.973056
+     },
+     {
+      "ten": "BUNTA",
+      "lat": 16.833333,
+      "lon": 109.395
+     }
+    ],
+    "muc_bay_ket_thuc_SID_ft": 15000,
+    "_lech_toi_duong_KMZ_m": {
+     "DN456": 655,
+     "HOKIN": 1,
+     "BINKU": 114,
+     "BUNTA": 0
+    }
+   },
+   "SADIN 1G": {
+    "diem": [
+     {
+      "ten": "DN450",
+      "lat": 16.174444,
+      "lon": 108.194722
+     },
+     {
+      "ten": "DN451",
+      "lat": 16.177222,
+      "lon": 108.387778
+     },
+     {
+      "ten": "DN452",
+      "lat": 16.093333,
+      "lon": 108.388889,
+      "khong_che": {
+       "alt_ft": 8000,
+       "loai": "cua_so_7054_8038",
+       "_nguon": "kb5: 'DN452 window -2450m/+2150m' (AIP); gia tri 8000 ft lay theo scn_generator._VVDN_SIDS_35R, nam trong cua so"
+      }
+     },
+     {
+      "ten": "DN453",
+      "lat": 15.909444,
+      "lon": 108.391389,
+      "khong_che": {
+       "alt_ft": 10000,
+       "loai": "toi_thieu",
+       "_nguon": "kb5: 'DN453 +FL100' (AIP); scn_generator: 10000"
+      }
+     },
+     {
+      "ten": "KEMSY",
+      "lat": 15.543333,
+      "lon": 108.395833
+     },
+     {
+      "ten": "SADIN",
+      "lat": 15.08,
+      "lon": 108.177222
+     }
+    ],
+    "muc_bay_ket_thuc_SID_ft": 15000,
+    "_lech_toi_duong_KMZ_m": {
+     "DN450": 2178,
+     "DN451": 1889,
+     "DN452": 0,
+     "DN453": 0,
+     "KEMSY": 201,
+     "SADIN": 1
+    }
+   },
+   "PAPRA 2G": {
+    "diem": [
+     {
+      "ten": "DN450",
+      "lat": 16.174444,
+      "lon": 108.194722
+     },
+     {
+      "ten": "DN451",
+      "lat": 16.177222,
+      "lon": 108.387778
+     },
+     {
+      "ten": "DN452",
+      "lat": 16.093333,
+      "lon": 108.388889,
+      "khong_che": {
+       "alt_ft": 8000,
+       "loai": "cua_so_7054_8038",
+       "_nguon": "kb5: 'DN452 window -2450m/+2150m' (AIP); gia tri 8000 ft lay theo scn_generator._VVDN_SIDS_35R, nam trong cua so"
+      }
+     },
+     {
+      "ten": "DN453",
+      "lat": 15.909444,
+      "lon": 108.391389,
+      "khong_che": {
+       "alt_ft": 10000,
+       "loai": "toi_thieu",
+       "_nguon": "kb5: 'DN453 +FL100' (AIP); scn_generator: 10000"
+      }
+     },
+     {
+      "ten": "DN454",
+      "lat": 15.906944,
+      "lon": 108.061944,
+      "khong_che": {
+       "alt_ft": 18000,
+       "loai": "toi_thieu",
+       "_nguon": "kb5: 'DN454 +FL180' (AIP); scn_generator: 18000"
+      }
+     },
+     {
+      "ten": "DN455",
+      "lat": 15.905833,
+      "lon": 107.931111
+     },
+     {
+      "ten": "TANNA",
+      "lat": 15.903333,
+      "lon": 107.658889
+     },
+     {
+      "ten": "PAPRA",
+      "lat": 15.766667,
+      "lon": 107.183333
+     }
+    ],
+    "muc_bay_ket_thuc_SID_ft": 18000,
+    "_lech_toi_duong_KMZ_m": {
+     "DN450": 2178,
+     "DN451": 1889,
+     "DN452": 0,
+     "DN453": 5,
+     "DN454": 0,
+     "DN455": 0,
+     "TANNA": 288,
+     "PAPRA": 0
+    }
+   }
+  },
+  "_SID_nguon": "Toa do diem: SID_CHAINS trong _gen_kb5_1hour.py (bo diem _SID_INITIAL vi do la diem tu dat, khong phai diem AIP). CHI giu khong che cao do co ghi nguon AIP; cac cao do khac trong SID_CHAINS ghi la 'gan hop ly' nen KHONG dung.",
+  "muc_bay_ket_thuc_SID": {
+   "can_xac_nhan": true,
+   "quy_tac": "max(15 000 ft, khong che cao do lon nhat tren SID)",
+   "ket_qua": {
+    "VIDEN 2G": 15000,
+    "BUNTA 2G": 15000,
+    "SADIN 1G": 15000,
+    "PAPRA 2G": 18000
+   },
+   "_nguon": "15 000 ft la gia tri NGUOI DUNG chi dinh cho BUNTA 2G ngay 2026-12-05 (khong phai AIP), ap chung cho moi SID. PAPRA 2G co khong che DN454 +FL180 nen muc cuoi phai >= 18 000 ft."
+  },
+  "cu_ly_roi_dat_m": {
+   "MEDIUM": 2000,
+   "_tinh_tu": "vi tri lineup (doc tim 73 m)",
+   "_nguon": "vvdn_35l_60min_rules.json (chay_da_cat_canh) va _gen_vvdn_xenke_60min.py (TOR_MEDIUM_M)"
+  },
+  "cao_do_waypoint_roi_dat_ft": 35,
+  "toc_do_sau_cat_canh_kt": 250,
+  "_gian_cach_cat_canh_ghi_chu": "Gian cach cat canh 258 s, cung nhip voi gian cach tai CADAS (tau den va tau di xen ke). Nguoi dung xac nhan giu 258 s ngay 2026-12-05."
+ },
+ "tuyen_lan_ra_mac_dinh_qua_E": {
+  "_mo_ta": "Lo trinh nguoi dung mo ta cho tau di #1. Moi diem da do lai, deu nam tren tim duong lan.",
+  "diem": [
+   {
+    "ten": "Ben 26",
+    "lat": 16.05262199,
+    "lon": 108.2019728,
+    "ghi_chu": "vi tri do"
+   },
+   {
+    "ten": "Nhap E",
+    "lat": 16.052447,
+    "lon": 108.200545,
+    "ghi_chu": "lan thang tu ben ra, sau do RE TRAI xuong nam theo E"
+   },
+   {
+    "ten": "Giao E - E1",
+    "lat": 16.031055,
+    "lon": 108.203652,
+    "ghi_chu": "cuoi doan E, RE PHAI vao E1"
+   },
+   {
+    "ten": "Diem cho 35R",
+    "lat": 16.030734,
+    "lon": 108.202872,
+    "huong_mui_deg": 263,
+    "ghi_chu": "DUNG CHO tai day cho den khi duoc phep cat qua 35R"
+   }
+  ],
+  "chieu_dai_m": 2646
+ },
+ "tuyen_lan_ra_thay_the_qua_D": {
+  "_mo_ta": "Lo trinh du phong khi tinh toan thay tau di va tau den se DOI DAU tren doan E. Nguoi dung mo ta.",
+  "dieu_kien_kich_hoat": {
+   "doan_E_xet_doi_dau": {
+    "tu": {
+     "lat": 16.049407,
+     "lon": 108.200982
+    },
+    "den": {
+     "lat": 16.052437,
+     "lon": 108.200543
+    }
+   },
+   "_y_nghia": "Tau den thoat ly qua G4/E4 nhap vao E o phia nam doan nay roi di len bac ve ben 26; tau di roi ben 26 di xuong nam -- hai chieu nguoc nhau tren cung mot doan."
+  },
+  "diem": [
+   {
+    "ten": "Ben 26",
+    "lat": 16.05262199,
+    "lon": 108.2019728
+   },
+   {
+    "ten": "Nhap D",
+    "lat": 16.052515,
+    "lon": 108.201103
+   },
+   {
+    "ten": "D xuong nam",
+    "lat": 16.049387,
+    "lon": 108.201566,
+    "ghi_chu": "RE TRAI roi di thang; day la dau nam cua D"
+   },
+   {
+    "ten": "Noi D sang E",
+    "lat": 16.049328,
+    "lon": 108.20117,
+    "ghi_chu": "RE PHAI"
+   },
+   {
+    "ten": "Nhap E phia nam E4",
+    "lat": 16.049008,
+    "lon": 108.20104,
+    "ghi_chu": "RE TRAI; nhap E o PHIA NAM cho E4 do vao E, nho vay khong gap tau den"
+   },
+   {
+    "ten": "Giao E - E1",
+    "lat": 16.031055,
+    "lon": 108.203652
+   },
+   {
+    "ten": "Diem cho 35R",
+    "lat": 16.030734,
+    "lon": 108.202872,
+    "huong_mui_deg": 263
+   }
+  ]
+ },
+ "tuyen_tu_diem_cho_len_duong_CHC": {
+  "_mo_ta": "Chung cho ca hai lo trinh. Chi duoc bat dau sau khi tau den vuot qua dau them 35L.",
+  "diem": [
+   {
+    "ten": "Diem cho 35R tren E1",
+    "lat": 16.030734,
+    "lon": 108.202872
+   },
+   {
+    "ten": "Diem cho 35L tren G1",
+    "lat": 16.030485,
+    "lon": 108.20088
+   },
+   {
+    "ten": "Lineup dau 35L",
+    "lat": 16.030776,
+    "lon": 108.200301,
+    "huong_mui_deg": 352
+   }
+  ],
+  "chieu_dai_m": 285,
+  "_lineup_cach_nguong_m": 73,
+  "_lech_tim_35L_m": 0.37
+ },
+ "dieu_kien_chuyen_pha": {
+  "A_tau_di_duoc_phep_len_35L": {
+   "_mo_ta": "BA PHA TACH BIET, khong gop. Nguoi dung chon phuong an nay ngay 2026-12-04 sau khi do duoc hau qua cua viec len thang long duong CHC.",
+   "pha_1_cat_qua_35R": {
+    "dieu_kien": "Tau den da bay qua them 35L duoc 5 giay",
+    "tre_sau_khi_qua_them_s": 5,
+    "do_bang": "Vi tri tau den di qua vi do cua nguong 35L theo huong 352 do (doc tim >= 0), cong 5 giay",
+    "xuat_phat_tu": "Diem cho tren E1 (16.030734, 108.202872)",
+    "dung_lai_tai": "Diem cho 35L tren G1 (16.030485, 108.200880)",
+    "_y_nghia": "Giu duoc y 'cho tau di chuyen dong som' theo yeu cau nguoi dung, nhung tau CHUA vao long duong CHC."
+   },
+   "pha_2_len_long_duong_CHC": {
+    "dieu_kien": "Tau den da THOAT LY han khoi 35L",
+    "_vi_sao_khong_dung_moc_5_giay": "Da DO bang mo phong: tau den can 52 giay (loi G4) va 71 giay (loi G6) moi xa da xong va re khoi 35L. Neu cho tau di len long duong CHC ngay sau 5 giay thi co 11 giay HAI TAU CUNG CHAY tren 35L, cach nhau 2.007 m -- vi pham quy tac chiem dung mot duong CHC.",
+    "_ghi_chu_quan_trong": "Truoc khi sua loi MOVE keo tau, phep kiem nay VAN DAT -- nhung chi vi tau den bi keo tat khoi duong CHC sau 8 giay. Con so dep den tu chinh cai loi."
+   },
+   "_nguon": "Nguoi dung chi dinh truc tiep 2026-12-04"
+  },
+  "B_tau_di_duoc_phep_chay_da": {
+   "dieu_kien": "Tau den da thoat ly HOAN TOAN duong CHC 35L, cong them 30 giay",
+   "moc_thoat_ly": {
+    "G4": {
+     "lat": 16.048851,
+     "lon": 108.198518,
+     "_doc_tim_35L_m": 2078,
+     "_lech_tim_35L_m": 89.3
+    },
+    "G6": {
+     "lat": 16.057221,
+     "lon": 108.197307,
+     "_doc_tim_35L_m": 3013,
+     "_lech_tim_35L_m": 89.7
+    }
+   },
+   "do_bang": "DUOI tau den (khong phai mui) vuot qua moc -- tuc diem mui tru di chieu dai than CUA CHINH LOAI TAU DO",
+   "tre_30_giay": {
+    "gia_tri_s": 30,
+    "_y_nghia": "Thoi gian cap huan lenh va phan ung cua to lai",
+    "_nguon": "Nguoi dung chi dinh truc tiep"
+   }
+  }
+ },
+ "quy_tac_thoat_ly": {
+  "code_C": {
+   "loi_duoc_phep": [
+    "G4+E4",
+    "G6+E6"
+   ],
+   "_ap_dung_cho_kich_ban_nay": true,
+   "_cach_chon": "Luan phien G4 / G6 theo thu tu tau den (tau den thu 1, 3, 5... qua G4; 2, 4, 6... qua G6), nhu kich ban 4 phut."
+  },
+  "code_D_E": {
+   "loi_duoc_phep": [
+    "G6+E6"
+   ],
+   "_ap_dung_cho_kich_ban_nay": false,
+   "_ly_do": "Ca 12 tau den deu code C."
+  },
+  "_nguon": "Nguoi dung chi dinh truc tiep"
+ },
+ "ben_ve_sau_khi_ha_canh": {
+  "thoat_qua_E4": {
+   "ben": "Gate 26",
+   "lat": 16.05262199,
+   "lon": 108.2019728
+  },
+  "thoat_qua_E6": {
+   "ben": "Gate 11",
+   "lat": 16.05780758,
+   "lon": 108.20133285
+  },
+  "_nguon": "Nguoi dung chi dinh truc tiep"
+ },
+ "tham_so_lan": {
+  "nhip_lenh_MOVE_s": 2.0,
+  "_vi_sao": "Guide muc 4.2: phat theo khoang cach deu lam tau BAY TU DO trong khoang trong giua hai lenh -- da do 350-1138 kt, lech 5,5 km. Phai phat deu theo thoi gian.",
+  "lenh_cuoi_chuoi_toc_do_kt": 0.0,
+  "_vi_sao_lenh_cuoi_0kt": "Guide muc 4.2: lenh ap chot dat 5 kt lam tau vot 674 m. Sau lenh 0 kt tau dung yen tuyet doi.",
+  "toc_do_lan_thang_kt": 15.0,
+  "toc_do_lan_re_kt": 10.0,
+  "toc_do_cat_qua_duong_CHC_kt": 15.0,
+  "thoi_gian_cat_qua_toi_da_s": 45,
+  "_nguon_toc_do": "vvdn_xenke_rules.json (giu nguyen de so sanh duoc giua hai kich ban)"
+ },
+ "dieu_kien_tau_di_lien_tiep": {
+  "_mo_ta": "Ap cho tau di ma truoc no tren duong CHC la MOT TAU DI KHAC (dong 25, 26). Khong co tau den xen giua nen ba pha len duong CHC duoc dieu kien hoa theo tau di truoc.",
+  "dieu_kien": "Chi duoc cat qua 35R va len 35L sau khi tau di truoc da bay qua HET dau dau CHC 35L (doc tim >= chieu dai duong CHC).",
+  "_nguon": "ICAO Doc 4444, chuong 7 (phan cach tren duong CHC): tau cat canh sau chi duoc bat dau cat canh khi tau cat canh truoc da qua het dau duong CHC dang dung hoac da bat dau vong re.",
+  "can_xac_nhan": true,
+  "_ly_do_can_xac_nhan": "Chua doi chieu so muc chinh xac trong Doc 4444 ban hien hanh."
+ },
+ "phan_cach_tau_di_truoc_tau_den": {
+  "dieu_kien": "Tau den chi duoc bay qua nguong 35L khi tau di truoc no da qua HET dau dau CHC 35L.",
+  "_nguon": "ICAO Doc 4444, chuong 7 (phan cach tren duong CHC): tau ha canh khong duoc bay qua nguong cho den khi tau cat canh truoc da qua het dau duong CHC dang dung hoac da bat dau vong re.",
+  "can_xac_nhan": true,
+  "_ly_do_can_xac_nhan": "Chua doi chieu so muc chinh xac trong Doc 4444 ban hien hanh.",
+  "_ly_do_them": "Kich ban 4 phut khong can dieu kien nay vi tau den i+1 luon cach tau di i hon 2 phut. O day gian cach den va gian cach cat canh DEU CO DINH, nen phai kiem rieng."
+ },
+ "phan_cach_tren_khong": {
+  "toi_thieu_ngang_NM": 3.0,
+  "toi_thieu_dung_ft": 1000,
+  "chi_ap_khi_ca_hai_tau_cao_hon_ft": 1000,
+  "_nguon": "vvdn_xenke_rules.json > phan_cach_ha_canh_lien_tiep_35L > radar_toi_thieu (Du thao MANOP APP/TWR Da Nang: toi thieu 03 NM trong ban kinh 40 NM DAN den FL155). Toi thieu dung 1 000 ft: ICAO Doc 4444 (RVSM/duoi FL290).",
+  "_ly_do_chi_tren_1000ft": "Duoi 1 000 ft tau dang cat/ha canh, ap phan cach tren duong CHC (muc rieng), khong ap phan cach giam sat ATS."
+ },
+ "phan_cach_ha_canh_lien_tiep": {
+  "MEDIUM_sau_MEDIUM_NM": 3.0,
+  "do_tai": "Thoi diem tau ha canh truoc cham banh: cu ly tau sau toi nguong 35L",
+  "_nguon": "vvdn_xenke_rules.json > phan_cach_ha_canh_lien_tiep_35L > ma_tran (Du thao MANOP APP/TWR Da Nang, bang 'Truong hop co nhieu dong'; trung ICAO Doc 4444 muc 8.7.3.4). Ca 12 tau den deu MEDIUM."
+ },
+ "phan_cach_mat_dat": {
+  "cong_thuc": "nua chieu dai hai tau + 20 m",
+  "_nguon": "Guide muc 4.2 -- quy tac uu tien cua bluesky/plugins/surfacetaxi.py. Luu y plugin nay KHONG can thiep vao tau dang dieu khien bang MOVE, nen phai tu giai xung dot khi lap lich.",
+  "dem_duoi_m": 20.0,
+  "di_qua_nhau_tren_hai_duong_lan_song_song": {
+   "_mo_ta": "Hai tau di qua nhau tren HAI DUONG LAN SONG SONG (khac ten, gan song song, moi tau nam tren tim duong lan cua minh) khong tinh la vi pham nguong 64,5 m. Nguong do (nua than hai tau + 20 m, plugin surfacetaxi) chi ap cho hai tau tren CUNG mot duong lan.",
+   "quyet_dinh": "Nguoi dung chap nhan ngay 2026-12-05 sau khi xem so do o bien the VVDN-35L-ONLY-2CAP-DROUTE: VN202 tren duong lan D va VN101 tren duong lan E lan qua nhau o 62,2 m (khoang cach hai tim duong lan song song tai doan do), khoang ho dau canh ~26 m. Do tren quy dao: tren tuyen D khong co cho nao de VN202 dung cho ma cach duong VN101 ve ben 26 tu 64,5 m tro len, va VN101 cung khong co cho cho sach (quang duy nhat du xa con nam trong vach dung cho phia dong 35R).",
+   "dieu_kien_coi_la_song_song": {
+    "khac_ten_duong_lan": true,
+    "lech_tim_moi_tau_toi_da_m": 7.5,
+    "goc_lech_hai_doan_toi_da_deg": 15.0,
+    "khoang_cach_ngang_toi_thieu": "lon hon sai canh (khoang ho dau canh duong)"
+   },
+   "can_xac_nhan": true,
+   "ly_do_can_xac_nhan": "Chua co nguong khoang ho dau canh toi thieu trich tu van ban (Annex 14 / MANOP / quy dinh khai thac san). Kiem chung chi BAO SO LIEU (khoang cach tim, khoang ho dau canh, thoi gian) chu khong cham DAT/KHONG DAT cho truong hop nay."
+  }
+ },
+ "chay_da_cat_canh": {
+  "cu_ly_roi_dat_m": 2000,
+  "cao_do_waypoint_roi_dat_ft": 35,
+  "_vi_sao_phai_chen_waypoint_nay": "Guide muc 4.3: moi SID cua VVDN bat dau NGOAI duong CHC, VNAV trai doan leo deu va giu tau o 0 ft suot chang -- tau truot tren mat dat o 180 kt ra ngoai san bay 1.428 m roi moi leo. Phai chen waypoint roi dat TRONG pham vi duong CHC.",
+  "_cu_ly_cho_MEDIUM": "khoang 2.000 m (A321 la MEDIUM)"
+ },
+ "khong_ap_dung": {
+  "ma_tran_phan_cach_2_duong_CHC_song_song": {
+   "ly_do": "Kich ban chi dung MOT duong CHC 35L. Bang phan cach cat canh 35R vs ha canh 35L cua du thao Phuong thuc 2 CHC song song muc 4.2.1 mo ta tinh huong hai duong CHC khac nhau khai thac phu thuoc -- khong ton tai o day. Ap vao se la suy dien sai pham vi.",
+   "_doi_chieu": "Guide muc 4.3 va vvdn_35r_only_rules.json da ghi cung ket luan cho truong hop 35R-only."
+  },
+  "compliance_rulesets_VVDN_json": {
+   "ly_do": "Bo quy tac so hoa nay doc nham bang cat canh-vs-ha canh thanh ma tran ha canh-ha canh (Guide muc 4.3). Khong dung."
+  }
+ },
+ "ben_do_dung_chung": {
+  "can_xac_nhan": true,
+  "noi_dung": "MOI tau di deu xuat phat tu ben 26; tau den thoat ly G4 cung ve ben 26, thoat ly G6 ve ben 11. Voi 15 cap thi ben 26 vua la noi 8 tau di xuat phat vua la noi 8 tau den ve dau.",
+  "_da_tinh_truoc": "ARR1 ve ben 26 luc ~692 s trong khi DEP4 roi ben 26 luc 743 s -- hai tau se cung chiem mot ben.",
+  "quyet_dinh_cua_nguoi_dung": "Giu nguyen thiet ke nay va DO + BAO CAO so lan hai tau cung chiem mot ben, thay vi tu doi sang luan phien nhieu ben. Muc dich: nhin ro diem nghen cua bai do. Nguoi dung chon ngay 2026-12-05.",
+  "_luu_y_khi_doc_ket_qua": "Muc B7 trong bo kiem chung se bao SO LIEU chu khong cham dat/khong dat cho rieng kich ban nay -- xung dot ben la ket qua CAN DO, khong phai loi cua kich ban."
+ },
+ "seed": 20261204,
+ "ten_kich_ban": "VVDN-35L-ONLY-60MIN-4P3PHUT",
+ "quy_trinh_tau_di": {
+  "_mo_ta": "Nguoi dung 2026-12-06: tau di DUNG CHO tai diem cho duong CHC 35R tren duong lan E1 (16.030734, 108.202872) -- KHONG phai nut E/E1 (16.031055, 108.203652). Khi tau den vuot them 35L thi tau di lan len 35L (cat 35R -> G1 -> dau 35L, KHONG dung o diem cho 35L tren G1 16.030485, 108.200880) va dung cho tren 35L (line-up and wait). Chay da DUNG luc tau den thoat ly hoan toan (duoi vuot moc thoat ly G4/G6) + 30 s. THAY THE pha_1/pha_2 trong dieu_kien_chuyen_pha.A_tau_di_duoc_phep_len_35L.",
+  "kieu": "cho_E1_len_35L_khi_qua_them",
+  "diem_cho": {
+   "ten": "Diem cho 35R tren E1",
+   "lat": 16.030734,
+   "lon": 108.202872,
+   "huong_mui_deg": 263
+  },
+  "tre_sau_khi_tau_den_vuot_them_s": 12,
+  "_tre_ghi_chu": "Moc goc t_cham_banh do bang hieu chuan = luc tau den xuong duoi 50 ft, som hon luc tau den thuc su vuot them 35L 4-11 s (do trong mo phong 2026-12-06). Tre 12 s de tau di chi roi E1 SAU khi tau den da vuot them.",
+  "_uu_tien": "Nguoi dung chon 2026-12-06: chay da dung +30 s sau thoat ly, chap nhan gian cach cat canh dao dong quanh gia tri danh nghia; hai tau di lien tiep (khong co tau den xen giua) van cach nhau dung gian cach cat canh."
+ },
+ "xa_da_thoat_ly": {
+  "_mo_ta": "Yeu cau nguoi dung 2026-12-06 (kich ban 5 phut, roi 4,3 va 4 phut): toc do xa da tai G4/G6 qua nhanh; thoi gian thoat ly khoi 35L qua G6 thong thuong 80-85 s, toc do khi re khoi duong CHC (vacate) duoi 10 kt. Chuoi ban 40 cu de tau toi diem re con 15-24 kt va chay ra 15 kt.",
+  "_cach_lam": "Chuoi ADDWPT tren tim 35L (cu ly doc tim tinh tu dau 35L, m; toc do kt) giam deu de tau xuong <= 12 kt ngay TRUOC diem re (G4 ~35 m, G6 ~25 m); doan ngoai duong CHC giu nguyen chuoi ban 40. Sau khi xong xa da (GS <= 12 kt), lenh MOVE lan tiep doc tim toi diem re roi re ra, chay deu toc_do_vacate_kt cho toi khi DUOI tau vuot moc thoat ly (diem cho tren G4/G6) them 5 m, roi moi ve toc do lan chung.",
+  "_do_thu": "Do bang BlueSky (A321, 140 kt qua nguong): G6 xuong 12 kt ~60 s sau nguong (giam toc ~1,7 m/s2 tu 1.700 m), G4 ~52 s. Ket qua mo phong ca kich ban: xem BaoCao_KiemChung_VVDN_35L_60Min_5Phut.md.",
+  "toc_do_vacate_kt": 9.0,
+  "chuoi": {
+   "G4": {
+    "tren_tim_35L": [
+     [
+      825,
+      118
+     ],
+     [
+      1125,
+      103
+     ],
+     [
+      1425,
+      85
+     ],
+     [
+      1675,
+      66
+     ],
+     [
+      1825,
+      51
+     ],
+     [
+      1925,
+      36
+     ],
+     [
+      1985,
+      24
+     ],
+     [
+      2015,
+      14
+     ],
+     [
+      2035,
+      9
+     ],
+     [
+      2073,
+      9
+     ]
+    ]
+   },
+   "G6": {
+    "tren_tim_35L": [
+     [
+      1000,
+      135
+     ],
+     [
+      1779,
+      118
+     ],
+     [
+      2079,
+      103
+     ],
+     [
+      2379,
+      85
+     ],
+     [
+      2629,
+      66
+     ],
+     [
+      2779,
+      51
+     ],
+     [
+      2879,
+      36
+     ],
+     [
+      2939,
+      24
+     ],
+     [
+      2969,
+      14
+     ],
+     [
+      2989,
+      9
+     ],
+     [
+      3024,
+      9
+     ]
+    ]
+   }
+  },
+  "_duoi_10kt_truoc_diem_re": "Nguoi dung 2026-12-06 (lan 4): duoi 10 kt cach diem giao 35L-G4/G6 khoang 25 m (truoc la 50 m), giu toc do cao lau hon roi phanh ~1,4 m/s2 (gan gioi han phanh tren mat dat cua BlueSky) de tau sau duoc cat canh som hon. Do bang BlueSky (scratch g6test, A321): G4 GS 12 kt o doc 2031 m luc 48 s, G6 GS 12 kt o doc ~2985 m luc ~61 s sau them; sau do lenh MOVE 9 kt.",
+  "cach_diem_re_duoi_10kt_m": 25,
+  "toc_do_sau_khi_re_xong_kt": 15.0,
+  "_toc_do_sau_khi_re_xong": "Nguoi dung 2026-12-06: re khoi 35L duoi 10 kt, re xong (tam tau cach tim 35L >= 30 m) thi tang toc len 15 kt (tang 3 kt moi nhip 2 s)."
+ }
+}

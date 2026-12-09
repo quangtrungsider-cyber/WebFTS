@@ -2621,7 +2621,14 @@
         "folder_path": "VVPB (1)/VOR/IAP/ILS Z RWY 27/Holding/Holding PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHUVA"
+        "procedure_name": "Holding PHUVA",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHUVA"
       }
     },
     {
@@ -5444,7 +5451,14 @@
         "folder_path": "VVPB (1)/VOR/IAP/VOR RWY 27/Holding/Holding PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHUVA"
+        "procedure_name": "Holding PHUVA",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHUVA"
       }
     },
     {
@@ -9995,7 +10009,18 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (1)/Departure/NAKHE-SADIN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (1)"
+        "procedure_name": "NAKHE 1B (1)",
+        "end_fix": "SADIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 243,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -10022,7 +10047,25 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (1)/Departure/CF PB109",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (1)"
+        "procedure_name": "NAKHE 1B (1)",
+        "end_fix": "PB109",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1200 +900",
+        "alt_lower_ft": 2953,
+        "alt_upper_ft": 3937,
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_kt": 238,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-440",
+        "speed_kmh": 440,
+        "target_alt_ft": 3253,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -10209,7 +10252,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (1)/Departure/PB109-PB209",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (1)"
+        "procedure_name": "NAKHE 1B (1)",
+        "end_fix": "PB209",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -10316,7 +10371,18 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (1)/Departure/PB309-PB409",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (1)"
+        "procedure_name": "NAKHE 1B (1)",
+        "end_fix": "PB409",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL110",
+        "alt_ft": 11000,
+        "target_alt_ft": 11300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 243,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -10423,7 +10489,23 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (1)/Departure/PB209-PB309",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (1)"
+        "procedure_name": "NAKHE 1B (1)",
+        "end_fix": "PB309",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "speed_kt": 243,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-450",
+        "speed_kmh": 450,
+        "target_alt_ft": 9322,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 243,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -10714,7 +10796,25 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (2)/Departure/CF PB109",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (2)"
+        "procedure_name": "NAKHE 1B (2)",
+        "end_fix": "PB109",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1200 +900",
+        "alt_lower_ft": 2953,
+        "alt_upper_ft": 3937,
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_kt": 238,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-440",
+        "speed_kmh": 440,
+        "target_alt_ft": 3253,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -10901,7 +11001,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (2)/Departure/PB109-PB209",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (2)"
+        "procedure_name": "NAKHE 1B (2)",
+        "end_fix": "PB209",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -11008,7 +11120,18 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (2)/Departure/PB309-PB409",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (2)"
+        "procedure_name": "NAKHE 1B (2)",
+        "end_fix": "PB409",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL110",
+        "alt_ft": 11000,
+        "target_alt_ft": 11300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 243,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -11115,7 +11238,23 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (2)/Departure/PB209-PB309",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (2)"
+        "procedure_name": "NAKHE 1B (2)",
+        "end_fix": "PB309",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "speed_kt": 243,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-450",
+        "speed_kmh": 450,
+        "target_alt_ft": 9322,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 243,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -11222,7 +11361,18 @@
         "folder_path": "VVPB (1)/SID/RWY 09/NAKHE 1B (2)/Departure/NAKHE-VILOT",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1B (2)"
+        "procedure_name": "NAKHE 1B (2)",
+        "end_fix": "VILOT",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 243,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -11513,7 +11663,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/XILGA 1A/Departure/CF PB109",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "XILGA 1A"
+        "procedure_name": "XILGA 1A",
+        "end_fix": "PB109",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1200 +900",
+        "alt_lower_ft": 2953,
+        "alt_upper_ft": 3937,
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 3253,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -11620,7 +11782,23 @@
         "folder_path": "VVPB (1)/SID/RWY 09/XILGA 1A/Departure/XILGA-DAN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "XILGA 1A"
+        "procedure_name": "XILGA 1A",
+        "start_alt_raw": "+1850",
+        "start_fix": "XILGA",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
+        "end_fix": "DAN",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-FL130 +FL120",
+        "alt_lower_ft": 12000,
+        "alt_upper_ft": 13000,
+        "alt_ft": 12000,
+        "target_alt_ft": 12300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -11647,7 +11825,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/XILGA 1A/Departure/PB109-XILGA",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "XILGA 1A"
+        "procedure_name": "XILGA 1A",
+        "end_fix": "XILGA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6370,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-12_8329, 30 JUL 2021"
       }
     },
     {
@@ -11874,7 +12062,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (1)/Departure/CF PB109",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (1)"
+        "procedure_name": "BIPHU 1A (1)",
+        "end_fix": "PB109",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1200 +900",
+        "alt_lower_ft": 2953,
+        "alt_upper_ft": 3937,
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 3253,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -12061,7 +12261,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (1)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (1)"
+        "procedure_name": "BIPHU 1A (1)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -12248,7 +12458,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (1)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (1)"
+        "procedure_name": "BIPHU 1A (1)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -12435,7 +12655,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (1)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (1)"
+        "procedure_name": "BIPHU 1A (1)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -12467,7 +12697,12 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (1)/Departure/BIPHU-HAMIN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (1)"
+        "procedure_name": "BIPHU 1A (1)",
+        "start_alt_raw": "+2150",
+        "start_fix": "BIPHU",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 7054,
+        "start_alt_m": 2150
       }
     },
     {
@@ -12674,7 +12909,25 @@
         "folder_path": "VVPB (1)/SID/RWY 09/HUTRO 2F/Departure/CF PB109",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "HUTRO 2F"
+        "procedure_name": "HUTRO 2F",
+        "end_fix": "PB109",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1200 +900",
+        "alt_lower_ft": 2953,
+        "alt_upper_ft": 3937,
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_kt": 238,
+        "speed_type": "AT_OR_BELOW",
+        "speed_raw": "-440",
+        "speed_kmh": 440,
+        "target_alt_ft": 3253,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "AIP",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -12861,7 +13114,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/HUTRO 2F/Departure/PB109-PB209",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "HUTRO 2F"
+        "procedure_name": "HUTRO 2F",
+        "end_fix": "PB209",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -12968,7 +13233,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/HUTRO 2F/Departure/PB209-PB309",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "HUTRO 2F"
+        "procedure_name": "HUTRO 2F",
+        "end_fix": "PB309",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9322,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -13035,7 +13312,18 @@
         "folder_path": "VVPB (1)/SID/RWY 09/HUTRO 2F/Departure/PB309-HUTRO",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "HUTRO 2F"
+        "procedure_name": "HUTRO 2F",
+        "end_fix": "HUTRO",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL130",
+        "alt_ft": 13000,
+        "target_alt_ft": 13300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "target_spd_kt": 238,
+        "target_spd_src": "giu_toc_do",
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -13242,7 +13530,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (3)/Departure/CF PB109",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (3)"
+        "procedure_name": "BIPHU 1A (3)",
+        "end_fix": "PB109",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1200 +900",
+        "alt_lower_ft": 2953,
+        "alt_upper_ft": 3937,
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 3253,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -13429,7 +13729,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (3)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (3)"
+        "procedure_name": "BIPHU 1A (3)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -13616,7 +13926,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (3)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (3)"
+        "procedure_name": "BIPHU 1A (3)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -13803,7 +14123,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (3)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (3)"
+        "procedure_name": "BIPHU 1A (3)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -13910,7 +14240,21 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (3)/Departure/BIPHU-KONCO",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (3)"
+        "procedure_name": "BIPHU 1A (3)",
+        "start_alt_raw": "+2150",
+        "start_fix": "BIPHU",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 7054,
+        "start_alt_m": 2150,
+        "end_fix": "KONCO",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL100",
+        "alt_ft": 10000,
+        "target_alt_ft": 10300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -13937,7 +14281,19 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (2)/Departure/CF PB109",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (2)"
+        "procedure_name": "BIPHU 1A (2)",
+        "end_fix": "PB109",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1200 +900",
+        "alt_lower_ft": 2953,
+        "alt_upper_ft": 3937,
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 3253,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -14124,7 +14480,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (2)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (2)"
+        "procedure_name": "BIPHU 1A (2)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -14311,7 +14677,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (2)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (2)"
+        "procedure_name": "BIPHU 1A (2)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -14498,7 +14874,17 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (2)/Departure/PB109-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (2)"
+        "procedure_name": "BIPHU 1A (2)",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -14565,7 +14951,16 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (2)/Departure/VIDEN-NIVEN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (2)"
+        "procedure_name": "BIPHU 1A (2)",
+        "end_fix": "NIVEN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL290",
+        "alt_ft": 29000,
+        "target_alt_ft": 29300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-8_8324, 30 JUL 2021"
       }
     },
     {
@@ -14632,7 +15027,12 @@
         "folder_path": "VVPB (1)/SID/RWY 09/BIPHU 1A (2)/Departure/BIPHU-VIDEN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "BIPHU 1A (2)"
+        "procedure_name": "BIPHU 1A (2)",
+        "start_alt_raw": "+2150",
+        "start_fix": "BIPHU",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 7054,
+        "start_alt_m": 2150
       }
     },
     {
@@ -14669,7 +15069,21 @@
         "folder_path": "VVPB (1)/SID/RWY 27/NAKHE 1A/Departure/NAKHE-VILOT",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1A"
+        "procedure_name": "NAKHE 1A",
+        "start_alt_raw": "+2450",
+        "start_fix": "NAKHE",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 8038,
+        "start_alt_m": 2450,
+        "end_fix": "VILOT",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-16_8335, 30 JUL 2021"
       }
     },
     {
@@ -14856,7 +15270,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/NAKHE 1A/Departure/PB501-NAKHE",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1A"
+        "procedure_name": "NAKHE 1A",
+        "end_fix": "NAKHE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8338,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-16_8335, 30 JUL 2021"
       }
     },
     {
@@ -15043,7 +15467,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/NAKHE 1A/Departure/PB501-NAKHE",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1A"
+        "procedure_name": "NAKHE 1A",
+        "end_fix": "NAKHE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8338,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-16_8335, 30 JUL 2021"
       }
     },
     {
@@ -15090,7 +15524,21 @@
         "folder_path": "VVPB (1)/SID/RWY 27/NAKHE 1A/Departure/NAKHE-SADIN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1A"
+        "procedure_name": "NAKHE 1A",
+        "start_alt_raw": "+2450",
+        "start_fix": "NAKHE",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 8038,
+        "start_alt_m": 2450,
+        "end_fix": "SADIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-16_8335, 30 JUL 2021"
       }
     },
     {
@@ -15117,7 +15565,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/NAKHE 1A/Departure/CF PB501",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "NAKHE 1A"
+        "procedure_name": "NAKHE 1A",
+        "end_fix": "PB501",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+600",
+        "alt_ft": 1969,
+        "alt_m": 600,
+        "target_alt_ft": 2269,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-16_8335, 30 JUL 2021"
       }
     },
     {
@@ -15224,7 +15682,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/CF PB502",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "end_fix": "PB502",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -15271,7 +15739,12 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/PHUVA-HAMIN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "start_alt_raw": "-2150",
+        "start_fix": "PHUVA",
+        "start_alt_type": "AT_OR_BELOW",
+        "start_alt_ft": 7054,
+        "start_alt_m": 2150
       }
     },
     {
@@ -15458,7 +15931,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/PB502-PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 6754,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -15645,7 +16128,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/PB502-PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 6754,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -15832,7 +16325,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/PB502-PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 6754,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -15899,7 +16402,12 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/PHUVA-VIDEN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "start_alt_raw": "-2150",
+        "start_fix": "PHUVA",
+        "start_alt_type": "AT_OR_BELOW",
+        "start_alt_ft": 7054,
+        "start_alt_m": 2150
       }
     },
     {
@@ -15936,7 +16444,16 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/VIDEN-NIVEN",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "end_fix": "NIVEN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL290",
+        "alt_ft": 29000,
+        "target_alt_ft": 29300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -16043,7 +16560,21 @@
         "folder_path": "VVPB (1)/SID/RWY 27/PHUVA 1E/Departure/PHUVA-KONCO",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "PHUVA 1E"
+        "procedure_name": "PHUVA 1E",
+        "start_alt_raw": "-2150",
+        "start_fix": "PHUVA",
+        "start_alt_type": "AT_OR_BELOW",
+        "start_alt_ft": 7054,
+        "start_alt_m": 2150,
+        "end_fix": "KONCO",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL100",
+        "alt_ft": 10000,
+        "target_alt_ft": 10300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -16235,7 +16766,23 @@
         "folder_path": "VVPB (1)/SID/RWY 27/HUTRO 1E/Departure/HUTRO-DILAO",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "HUTRO 1E"
+        "procedure_name": "HUTRO 1E",
+        "start_alt_raw": "-FL120 +2150",
+        "start_fix": "HUTRO",
+        "start_alt_type": "BETWEEN",
+        "start_alt_lower_ft": 7054,
+        "start_alt_upper_ft": 12000,
+        "start_alt_ft": 7054,
+        "start_alt_m": 2150,
+        "end_fix": "DILAO",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL120",
+        "alt_ft": 12000,
+        "target_alt_ft": 12300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -16267,7 +16814,19 @@
         "folder_path": "VVPB (1)/SID/RWY 27/HUTRO 1E/Departure/PB502-HUTRO",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "HUTRO 1E"
+        "procedure_name": "HUTRO 1E",
+        "end_fix": "HUTRO",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-FL120 +2150",
+        "alt_lower_ft": 7054,
+        "alt_upper_ft": 12000,
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7354,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -16294,7 +16853,17 @@
         "folder_path": "VVPB (1)/SID/RWY 27/HUTRO 1E/Departure/CF PB502",
         "airport_icao": "VVPB",
         "procedure_type": "SID",
-        "procedure_name": "HUTRO 1E"
+        "procedure_name": "HUTRO 1E",
+        "end_fix": "PB502",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-9-6_8332, 30 JUL 2018"
       }
     },
     {
@@ -19371,7 +19940,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/TORED 1A/Arrival/DILAO-PB888",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "TORED 1A"
+        "procedure_name": "TORED 1A",
+        "end_fix": "PB888",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7554,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-16_8342, 30 JUL 2021"
       }
     },
     {
@@ -19398,7 +19977,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/TORED 1A/Arrival/PB888-HUTRO",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "TORED 1A"
+        "procedure_name": "TORED 1A",
+        "end_fix": "HUTRO",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-16_8342, 30 JUL 2021"
       }
     },
     {
@@ -19425,7 +20014,11 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/TORED 1A/Arrival/TORED-DILAO",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "TORED 1A"
+        "procedure_name": "TORED 1A",
+        "start_alt_raw": "-FL120",
+        "start_fix": "TORED",
+        "start_alt_type": "AT_OR_BELOW",
+        "start_alt_ft": 12000
       }
     },
     {
@@ -19777,7 +20370,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/TORED 1A/Holding/Holding PB888",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB888"
+        "procedure_name": "Holding PB888",
+        "end_fix": "PB888",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB888"
       }
     },
     {
@@ -19884,7 +20484,19 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHUVA 1C/Arrival/HAMIN-PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHUVA 1C"
+        "procedure_name": "PHUVA 1C",
+        "end_fix": "PHUVA",
+        "alt_type": "BETWEEN",
+        "alt_raw": "-1850 +1500",
+        "alt_lower_ft": 4921,
+        "alt_upper_ft": 6070,
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "target_alt_ft": 5770,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-16_8342, 30 JUL 2021"
       }
     },
     {
@@ -19911,7 +20523,24 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHUVA 1C/Arrival/PHUVA-PB093",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHUVA 1C"
+        "procedure_name": "PHUVA 1C",
+        "start_alt_raw": "-1850 +1500",
+        "start_fix": "PHUVA",
+        "start_alt_type": "BETWEEN",
+        "start_alt_lower_ft": 4921,
+        "start_alt_upper_ft": 6070,
+        "start_alt_ft": 4921,
+        "start_alt_m": 1500,
+        "end_fix": "PB093",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-16_8342, 30 JUL 2021"
       }
     },
     {
@@ -20263,7 +20892,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHUVA 1C/Holding/Holding PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHUVA"
+        "procedure_name": "Holding PHUVA",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHUVA"
       }
     },
     {
@@ -20615,7 +21251,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHUVA 1C/Holding/Holding PB093",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB093"
+        "procedure_name": "Holding PB093",
+        "end_fix": "PB093",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB093"
       }
     },
     {
@@ -22011,7 +22654,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1C/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -22363,7 +23013,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1C/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -22715,7 +23372,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1C/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -23067,7 +23731,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1C/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -23419,7 +24090,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1C/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -23771,7 +24449,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1C/Holding/Holding PB093",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB093"
+        "procedure_name": "Holding PB093",
+        "end_fix": "PB093",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB093"
       }
     },
     {
@@ -25233,7 +25918,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1B/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -25585,7 +26277,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1B/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -25937,7 +26636,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1B/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -26289,7 +26995,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1B/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -26641,7 +27354,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 09/PHADE 1B/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -29284,7 +30004,22 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/BIPHU 1A/Arrival/BIPHU-PB402",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "BIPHU 1A"
+        "procedure_name": "BIPHU 1A",
+        "start_alt_raw": "+1850",
+        "start_fix": "BIPHU",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345, 30 NOV 2018"
       }
     },
     {
@@ -29311,7 +30046,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/BIPHU 1A/Arrival/HAMIN-BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "BIPHU 1A"
+        "procedure_name": "BIPHU 1A",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6370,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345, 30 NOV 2018"
       }
     },
     {
@@ -29663,7 +30408,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/BIPHU 1A/Holding/Holding PB402",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB402"
+        "procedure_name": "Holding PB402",
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB402"
       }
     },
     {
@@ -30015,7 +30767,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/BIPHU 1A/Holding/Holding BIPHU",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BIPHU"
+        "procedure_name": "Holding BIPHU",
+        "end_fix": "BIPHU",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/BIPHU"
       }
     },
     {
@@ -30102,7 +30861,21 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/HUTRO 2C/Arrival/HUTRO-PB405",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "HUTRO 2C"
+        "procedure_name": "HUTRO 2C",
+        "start_alt_raw": "+FL130",
+        "start_fix": "HUTRO",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 13000,
+        "end_fix": "PB405",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8538,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345, 30 NOV 2018"
       }
     },
     {
@@ -30129,7 +30902,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/HUTRO 2C/Arrival/PB403-PB402",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "HUTRO 2C"
+        "procedure_name": "HUTRO 2C",
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345, 30 NOV 2018"
       }
     },
     {
@@ -30196,7 +30979,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/HUTRO 2C/Arrival/PB405-PB403",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "HUTRO 2C"
+        "procedure_name": "HUTRO 2C",
+        "end_fix": "PB403",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6570,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345, 30 NOV 2018"
       }
     },
     {
@@ -30868,7 +31661,13 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/HUTRO 2C/Holding/Holding HUTRO",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding HUTRO"
+        "procedure_name": "Holding HUTRO",
+        "end_fix": "HUTRO",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL130",
+        "alt_ft": 13000,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/HUTRO"
       }
     },
     {
@@ -31220,7 +32019,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/HUTRO 2C/Holding/Holding PB402",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB402"
+        "procedure_name": "Holding PB402",
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB402"
       }
     },
     {
@@ -31327,7 +32133,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/KUMUN-NOCKA",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "NOCKA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL100",
+        "alt_ft": 10000,
+        "target_alt_ft": 10300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31354,7 +32169,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/VILOT-NOCKA",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "NOCKA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL100",
+        "alt_ft": 10000,
+        "target_alt_ft": 10300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31386,7 +32210,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/NOCKA-VIDAN",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "VIDAN",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-FL160",
+        "alt_ft": 16000,
+        "target_alt_ft": 15700,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31573,7 +32406,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/NOCKA-VIDAN",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "VIDAN",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-FL160",
+        "alt_ft": 16000,
+        "target_alt_ft": 15700,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31640,7 +32482,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/NOCKA-VIDAN",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "VIDAN",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-FL160",
+        "alt_ft": 16000,
+        "target_alt_ft": 15700,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31747,7 +32598,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/NOCKA-VIDAN",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "VIDAN",
+        "alt_type": "AT_OR_BELOW",
+        "alt_raw": "-FL160",
+        "alt_ft": 16000,
+        "target_alt_ft": 15700,
+        "target_alt_bound": "upper",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31814,7 +32674,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/VIDAN-PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8338,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31881,7 +32751,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/VIDAN-PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8338,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -31948,7 +32828,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/VIDAN-PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8338,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32015,7 +32905,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/VIDAN-PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8338,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32082,7 +32982,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/PB404-PB403",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "PB403",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6570,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32109,7 +33019,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/SADIN-NOCKA",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "NOCKA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL100",
+        "alt_ft": 10000,
+        "target_alt_ft": 10300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32136,7 +33055,22 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/PHADE-PB404",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "start_alt_raw": "+2450",
+        "start_fix": "PHADE",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 8038,
+        "start_alt_m": 2450,
+        "end_fix": "PB404",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8538,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32163,7 +33097,16 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/LATOM-NOCKA",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "NOCKA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+FL100",
+        "alt_ft": 10000,
+        "target_alt_ft": 10300,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32350,7 +33293,17 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/PB403-PB402",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32377,7 +33330,21 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Arrival/DAN-PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "STAR",
-        "procedure_name": "PHADE 2A"
+        "procedure_name": "PHADE 2A",
+        "start_alt_raw": "+FL100",
+        "start_fix": "DAN",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 10000,
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8338,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-11-6_8345 AD2-VVPB-11-7_8347, 30 NOV 2018"
       }
     },
     {
@@ -32729,7 +33696,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -33081,7 +34055,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -33433,7 +34414,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -33785,7 +34773,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -34137,7 +35132,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Holding/Holding PHADE",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHADE"
+        "procedure_name": "Holding PHADE",
+        "end_fix": "PHADE",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHADE"
       }
     },
     {
@@ -34489,7 +35491,14 @@
         "folder_path": "VVPB (1)/STAR/RWY 27/PHADE 2A/Holding/Holding PB402",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB402"
+        "procedure_name": "Holding PB402",
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB402"
       }
     },
     {
@@ -34756,7 +35765,22 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Initial PB093/PB093-PB091",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "start_alt_raw": "+1200",
+        "start_fix": "PB093",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 3937,
+        "start_alt_m": 1200,
+        "end_fix": "PB091",
+        "alt_type": "AT",
+        "alt_raw": "750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -34783,7 +35807,22 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Initial PB092/PB092-SDF",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "start_alt_raw": "+1200",
+        "start_fix": "PB092",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 3937,
+        "start_alt_m": 1200,
+        "end_fix": "SDF",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1000",
+        "alt_ft": 3281,
+        "alt_m": 1000,
+        "target_alt_ft": 3781,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 500,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -34810,7 +35849,17 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Initial PB092/SDF-PB091",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "end_fix": "PB091",
+        "alt_type": "AT",
+        "alt_raw": "750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -34837,7 +35886,22 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Initial HUTRO/HUTRO-PB091",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "start_alt_raw": "+1200",
+        "start_fix": "HUTRO",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 3937,
+        "start_alt_m": 1200,
+        "end_fix": "PB091",
+        "alt_type": "AT",
+        "alt_raw": "750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -35024,7 +36088,17 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Intermediate/PB091-PB090",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "end_fix": "PB090",
+        "alt_type": "AT",
+        "alt_raw": "600",
+        "alt_ft": 1969,
+        "alt_m": 600,
+        "target_alt_ft": 1969,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -35056,7 +36130,17 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Intermediate/PB091-PB090",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "end_fix": "PB090",
+        "alt_type": "AT",
+        "alt_raw": "600",
+        "alt_ft": 1969,
+        "alt_m": 600,
+        "target_alt_ft": 1969,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -35163,7 +36247,17 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Intermediate/PB091-PB090",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "end_fix": "PB090",
+        "alt_type": "AT",
+        "alt_raw": "600",
+        "alt_ft": 1969,
+        "alt_m": 600,
+        "target_alt_ft": 1969,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -35382,7 +36476,17 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Missed Approach/PB701-PB702",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "end_fix": "PB702",
+        "alt_type": "AT",
+        "alt_raw": "600",
+        "alt_ft": 1969,
+        "alt_m": 600,
+        "target_alt_ft": 1969,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -35441,7 +36545,22 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Missed Approach/PB702-PB093",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 09"
+        "procedure_name": "RNP Z RWY 09",
+        "start_alt_raw": "+600",
+        "start_fix": "PB702",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 1969,
+        "start_alt_m": 600,
+        "end_fix": "PB093",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-10_8312, 30 JUL 2021"
       }
     },
     {
@@ -35793,7 +36912,14 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Holding/Holding PB093",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB093"
+        "procedure_name": "Holding PB093",
+        "end_fix": "PB093",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB093"
       }
     },
     {
@@ -36145,7 +37271,14 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 09/Holding/Holding PB702",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB702"
+        "procedure_name": "Holding PB702",
+        "end_fix": "PB702",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+600",
+        "alt_ft": 1969,
+        "alt_m": 600,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB702"
       }
     },
     {
@@ -38948,7 +40081,14 @@
         "folder_path": "VVPB (1)/IAP/ILS Z RWY 27/Holding/Holding PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHUVA"
+        "procedure_name": "Holding PHUVA",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHUVA"
       }
     },
     {
@@ -41771,7 +42911,14 @@
         "folder_path": "VVPB (1)/IAP/VOR RWY 27/Holding/Holding PHUVA",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PHUVA"
+        "procedure_name": "Holding PHUVA",
+        "end_fix": "PHUVA",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PHUVA"
       }
     },
     {
@@ -42722,7 +43869,22 @@
         "folder_path": "VVPB (1)/IAP/ILS Y RWY 27/Initial/PB402-PB401",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "ILS Y RWY 27"
+        "procedure_name": "ILS Y RWY 27",
+        "start_alt_raw": "+1200",
+        "start_fix": "PB402",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 3937,
+        "start_alt_m": 1200,
+        "end_fix": "PB401",
+        "alt_type": "AT",
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-6_8363, 30 JUL 2018"
       }
     },
     {
@@ -43043,7 +44205,17 @@
         "folder_path": "VVPB (1)/IAP/ILS Y RWY 27/Missed Approach/PB601-PB602",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "ILS Y RWY 27"
+        "procedure_name": "ILS Y RWY 27",
+        "end_fix": "PB602",
+        "alt_type": "AT",
+        "alt_raw": "900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 2953,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-6_8363, 30 JUL 2018"
       }
     },
     {
@@ -43070,7 +44242,22 @@
         "folder_path": "VVPB (1)/IAP/ILS Y RWY 27/Missed Approach/PB602-PB402",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "ILS Y RWY 27"
+        "procedure_name": "ILS Y RWY 27",
+        "start_alt_raw": "+900",
+        "start_fix": "PB602",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 2953,
+        "start_alt_m": 900,
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-6_8363, 30 JUL 2018"
       }
     },
     {
@@ -43454,7 +44641,14 @@
         "folder_path": "VVPB (1)/IAP/ILS Y RWY 27/Holding/Holding PB602",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB602"
+        "procedure_name": "Holding PB602",
+        "end_fix": "PB602",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB602"
       }
     },
     {
@@ -43806,7 +45000,14 @@
         "folder_path": "VVPB (1)/IAP/ILS Y RWY 27/Holding/Holding PB402",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB402"
+        "procedure_name": "Holding PB402",
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB402"
       }
     },
     {
@@ -43953,7 +45154,22 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 27/Initial/PB402-PB401",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 27"
+        "procedure_name": "RNP Z RWY 27",
+        "start_alt_raw": "+1200",
+        "start_fix": "PB402",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 3937,
+        "start_alt_m": 1200,
+        "end_fix": "PB401",
+        "alt_type": "AT",
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-8_8318, 30 JUL 2022"
       }
     },
     {
@@ -44060,7 +45276,17 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 27/Intermediate/PB401-PB400",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 27"
+        "procedure_name": "RNP Z RWY 27",
+        "end_fix": "PB400",
+        "alt_type": "AT",
+        "alt_raw": "@500",
+        "alt_ft": 1640,
+        "alt_m": 500,
+        "target_alt_ft": 1640,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-8_8318, 30 JUL 2022"
       }
     },
     {
@@ -44274,7 +45500,17 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 27/Missed Approach/PB601-PB602",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 27"
+        "procedure_name": "RNP Z RWY 27",
+        "end_fix": "PB602",
+        "alt_type": "AT",
+        "alt_raw": "@900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "target_alt_ft": 2953,
+        "target_alt_bound": "AT",
+        "target_alt_reserve_ft": 0,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-8_8318, 30 JUL 2022"
       }
     },
     {
@@ -44333,7 +45569,22 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 27/Missed Approach/PB602-PB402",
         "airport_icao": "VVPB",
         "procedure_type": "IAP",
-        "procedure_name": "RNP Z RWY 27"
+        "procedure_name": "RNP Z RWY 27",
+        "start_alt_raw": "+900",
+        "start_fix": "PB602",
+        "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 2953,
+        "start_alt_m": 900,
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "target_alt_ft": 4237,
+        "target_alt_bound": "lower",
+        "target_alt_reserve_ft": 300,
+        "perf_policy": "bien_co_du_tru",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVPB-13-8_8318, 30 JUL 2022"
       }
     },
     {
@@ -44685,7 +45936,14 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 27/Holding/Holding PB602",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB602"
+        "procedure_name": "Holding PB602",
+        "end_fix": "PB602",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+900",
+        "alt_ft": 2953,
+        "alt_m": 900,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB602"
       }
     },
     {
@@ -45037,7 +46295,14 @@
         "folder_path": "VVPB (1)/IAP/RNP Z RWY 27/Holding/Holding PB402",
         "airport_icao": "VVPB",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding PB402"
+        "procedure_name": "Holding PB402",
+        "end_fix": "PB402",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1200",
+        "alt_ft": 3937,
+        "alt_m": 1200,
+        "speed_raw": "-430 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVPB/HOLDING/PB402"
       }
     },
     {
