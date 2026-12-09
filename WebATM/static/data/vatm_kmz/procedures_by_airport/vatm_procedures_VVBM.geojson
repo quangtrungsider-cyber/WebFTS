@@ -31,15 +31,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 27",
+        "start_alt_raw": "+1850",
         "start_fix": "BM912",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM911",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11y-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-48_8547, 30 OCT 2022"
       }
     },
     {
@@ -67,15 +72,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 27",
+        "start_alt_raw": "+1850",
         "start_fix": "BM913",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM911",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11y-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-48_8547, 30 OCT 2022"
       }
     },
     {
@@ -263,15 +273,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 27",
+        "start_alt_raw": "@1350",
         "start_fix": "BM911",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM910",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11y-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-48_8547, 30 OCT 2022"
       }
     },
     {
@@ -459,15 +474,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 27",
+        "start_alt_raw": "@1350",
         "start_fix": "BM911",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM910",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11y-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-48_8547, 30 OCT 2022"
       }
     },
     {
@@ -533,10 +553,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP X 27",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11y-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-48_8547, 30 OCT 2022"
       }
     },
     {
@@ -885,10 +909,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP X 27",
         "end_fix": "BM912",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11y-1, 30 OCT 2022"
+        "alt_raw": "@1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-48_8547, 30 OCT 2022"
       }
     },
     {
@@ -997,10 +1025,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 27",
         "end_fix": "BM911",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11x-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-46_8539, 30 OCT 2022"
       }
     },
     {
@@ -1033,10 +1065,11 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 27",
+        "start_alt_raw": "+1500",
         "start_fix": "HINTO",
-        "start_alt_m": 1500.0,
+        "start_alt_type": "AT_OR_ABOVE",
         "start_alt_ft": 4921,
-        "start_alt_type": "AT_OR_ABOVE"
+        "start_alt_m": 1500
       }
     },
     {
@@ -1225,10 +1258,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 27",
         "end_fix": "BM910",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11x-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-46_8539, 30 OCT 2022"
       }
     },
     {
@@ -1449,10 +1486,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 27",
         "end_fix": "HINTO",
-        "alt_m": 1500.0,
-        "alt_ft": 4921,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11x-1, 30 OCT 2022"
+        "alt_raw": "@1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "target_alt_ft": 4921,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-46_8539, 30 OCT 2022"
       }
     },
     {
@@ -1486,10 +1527,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 27",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11x-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-46_8539, 30 OCT 2022"
       }
     },
     {
@@ -2545,7 +2590,14 @@
         "folder_path": "VVBM.kmz/IAP 27/RNP Z 27/Holding/Holding BM912",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM912"
+        "procedure_name": "Holding BM912",
+        "end_fix": "BM912",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM912"
       }
     },
     {
@@ -3438,10 +3490,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 27",
         "end_fix": "HINTO",
-        "alt_m": 1500.0,
-        "alt_ft": 4921,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11w-1, 30 OCT 2022"
+        "alt_raw": "@1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "target_alt_ft": 4921,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-44_8534, 30 OCT 2022"
       }
     },
     {
@@ -3475,10 +3531,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 27",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11w-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-44_8534, 30 OCT 2022"
       }
     },
     {
@@ -3698,15 +3758,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 27",
+        "start_alt_raw": "@1350",
         "start_fix": "BM911",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM910",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11w-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-44_8534, 30 OCT 2022"
       }
     },
     {
@@ -3894,15 +3959,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 27",
+        "start_alt_raw": "@1350",
         "start_fix": "BM911",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM910",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11w-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-44_8534, 30 OCT 2022"
       }
     },
     {
@@ -3935,15 +4005,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 27",
+        "start_alt_raw": "+1850",
         "start_fix": "BM912",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM911",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11w-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-44_8534, 30 OCT 2022"
       }
     },
     {
@@ -3971,15 +4046,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 27",
+        "start_alt_raw": "+1850",
         "start_fix": "BM913",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM911",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11w-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-44_8534, 30 OCT 2022"
       }
     },
     {
@@ -6739,7 +6819,14 @@
         "folder_path": "VVBM.kmz/IAP 27/VOR V 27/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -17444,7 +17531,14 @@
         "folder_path": "VVBM.kmz/IAP 27/VOR Y 27/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -25326,7 +25420,14 @@
         "folder_path": "VVBM.kmz/IAP 09/ILS S 09/Holding/Holding BM612",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM612"
+        "procedure_name": "Holding BM612",
+        "end_fix": "BM612",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM612"
       }
     },
     {
@@ -25678,7 +25779,14 @@
         "folder_path": "VVBM.kmz/IAP 09/ILS S 09/Holding/Holding BM613",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM613"
+        "procedure_name": "Holding BM613",
+        "end_fix": "BM613",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM613"
       }
     },
     {
@@ -25706,15 +25814,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "ILS S 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM612",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11s-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-36_8504, 30 OCT 2022"
       }
     },
     {
@@ -25742,15 +25855,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "ILS S 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM613",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11s-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-36_8504, 30 OCT 2022"
       }
     },
     {
@@ -26185,10 +26303,14 @@
         "procedure_type": "IAP",
         "procedure_name": "ILS S 09",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11s-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-36_8504, 30 OCT 2022"
       }
     },
     {
@@ -26537,10 +26659,14 @@
         "procedure_type": "IAP",
         "procedure_name": "ILS S 09",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11s-1, 30 OCT 2022"
+        "alt_raw": "@1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-36_8504, 30 OCT 2022"
       }
     },
     {
@@ -27272,10 +27398,11 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "ILS T 09",
+        "start_alt_raw": "+1500",
         "start_fix": "HINTO",
-        "start_alt_m": 1500.0,
+        "start_alt_type": "AT_OR_ABOVE",
         "start_alt_ft": 4921,
-        "start_alt_type": "AT_OR_ABOVE"
+        "start_alt_m": 1500
       }
     },
     {
@@ -27384,10 +27511,14 @@
         "procedure_type": "IAP",
         "procedure_name": "ILS T 09",
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11r-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-34_8505, 30 OCT 2022"
       }
     },
     {
@@ -27635,10 +27766,14 @@
         "procedure_type": "IAP",
         "procedure_name": "ILS T 09",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11r-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-34_8505, 30 OCT 2022"
       }
     },
     {
@@ -27827,10 +27962,14 @@
         "procedure_type": "IAP",
         "procedure_name": "ILS T 09",
         "end_fix": "HINTO",
-        "alt_m": 1500.0,
-        "alt_ft": 4921,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11r-1, 30 OCT 2022"
+        "alt_raw": "@1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "target_alt_ft": 4921,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-34_8505, 30 OCT 2022"
       }
     },
     {
@@ -28886,7 +29025,14 @@
         "folder_path": "VVBM.kmz/IAP 09/ILS U 09/Holding/Holding BM612",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM612"
+        "procedure_name": "Holding BM612",
+        "end_fix": "BM612",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM612"
       }
     },
     {
@@ -29238,7 +29384,14 @@
         "folder_path": "VVBM.kmz/IAP 09/ILS U 09/Holding/Holding BM613",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM613"
+        "procedure_name": "Holding BM613",
+        "end_fix": "BM613",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM613"
       }
     },
     {
@@ -29266,15 +29419,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "ILS U 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM612",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11q-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-32_8506, 30 OCT 2022"
       }
     },
     {
@@ -29302,15 +29460,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "ILS U 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM613",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11q-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-32_8506, 30 OCT 2022"
       }
     },
     {
@@ -29745,10 +29908,14 @@
         "procedure_type": "IAP",
         "procedure_name": "ILS U 09",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11q-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-32_8506, 30 OCT 2022"
       }
     },
     {
@@ -29937,10 +30104,14 @@
         "procedure_type": "IAP",
         "procedure_name": "ILS U 09",
         "end_fix": "HINTO",
-        "alt_m": 1500.0,
-        "alt_ft": 4921,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11q-1, 30 OCT 2022"
+        "alt_raw": "@1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "target_alt_ft": 4921,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-32_8506, 30 OCT 2022"
       }
     },
     {
@@ -32660,7 +32831,14 @@
         "folder_path": "VVBM.kmz/IAP 09/ILS V 09/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -43125,7 +43303,14 @@
         "folder_path": "VVBM.kmz/IAP 09/ILS Y 09/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -49375,15 +49560,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM612",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11v-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-42_8532, 30 OCT 2022"
       }
     },
     {
@@ -49411,15 +49601,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM613",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11v-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-42_8532, 30 OCT 2022"
       }
     },
     {
@@ -49607,15 +49802,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 09",
+        "start_alt_raw": "@1350",
         "start_fix": "BM611",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM610",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11v-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-42_8532, 30 OCT 2022"
       }
     },
     {
@@ -49803,15 +50003,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP X 09",
+        "start_alt_raw": "@1350",
         "start_fix": "BM611",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM610",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11v-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-42_8532, 30 OCT 2022"
       }
     },
     {
@@ -50192,10 +50397,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP X 09",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11v-1, 30 OCT 2022"
+        "alt_raw": "@1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-42_8532, 30 OCT 2022"
       }
     },
     {
@@ -50229,10 +50438,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP X 09",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11v-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-42_8532, 30 OCT 2022"
       }
     },
     {
@@ -50584,7 +50797,14 @@
         "folder_path": "VVBM.kmz/IAP 09/RNP X 09/Holding/Holding BM612",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM612"
+        "procedure_name": "Holding BM612",
+        "end_fix": "BM612",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM612"
       }
     },
     {
@@ -50936,7 +51156,14 @@
         "folder_path": "VVBM.kmz/IAP 09/RNP X 09/Holding/Holding BM613",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM613"
+        "procedure_name": "Holding BM613",
+        "end_fix": "BM613",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM613"
       }
     },
     {
@@ -50964,10 +51191,11 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 09",
+        "start_alt_raw": "+1500",
         "start_fix": "HINTO",
-        "start_alt_m": 1500.0,
+        "start_alt_type": "AT_OR_ABOVE",
         "start_alt_ft": 4921,
-        "start_alt_type": "AT_OR_ABOVE"
+        "start_alt_m": 1500
       }
     },
     {
@@ -51076,10 +51304,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 09",
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11u-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-40_8511, 30 OCT 2022"
       }
     },
     {
@@ -51268,10 +51500,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 09",
         "end_fix": "BM610",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11u-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-40_8511, 30 OCT 2022"
       }
     },
     {
@@ -51337,10 +51573,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 09",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11u-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-40_8511, 30 OCT 2022"
       }
     },
     {
@@ -51529,10 +51769,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Y 09",
         "end_fix": "HINTO",
-        "alt_m": 1500.0,
-        "alt_ft": 4921,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11u-1, 30 OCT 2022"
+        "alt_raw": "@1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "target_alt_ft": 4921,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-40_8511, 30 OCT 2022"
       }
     },
     {
@@ -52264,15 +52508,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM612",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11t-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-38_8508, 30 OCT 2022"
       }
     },
     {
@@ -52300,15 +52549,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 09",
+        "start_alt_raw": "+1850",
         "start_fix": "BM613",
-        "start_alt_m": 1850.0,
-        "start_alt_ft": 6070,
         "start_alt_type": "AT_OR_ABOVE",
+        "start_alt_ft": 6070,
+        "start_alt_m": 1850,
         "end_fix": "BM611",
-        "alt_m": 1350.0,
-        "alt_ft": 4429,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11t-1, 30 OCT 2022"
+        "alt_raw": "@1350",
+        "alt_ft": 4429,
+        "alt_m": 1350,
+        "target_alt_ft": 4429,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-38_8508, 30 OCT 2022"
       }
     },
     {
@@ -52496,15 +52750,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 09",
+        "start_alt_raw": "@1350",
         "start_fix": "BM611",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM610",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11t-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-38_8508, 30 OCT 2022"
       }
     },
     {
@@ -52692,15 +52951,20 @@
         "airport_icao": "VVBM",
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 09",
+        "start_alt_raw": "@1350",
         "start_fix": "BM611",
-        "start_alt_m": 1350.0,
-        "start_alt_ft": 4429,
         "start_alt_type": "AT",
+        "start_alt_ft": 4429,
+        "start_alt_m": 1350,
         "end_fix": "BM610",
-        "alt_m": 1050.0,
-        "alt_ft": 3445,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11t-1, 30 OCT 2022"
+        "alt_raw": "@1050",
+        "alt_ft": 3445,
+        "alt_m": 1050,
+        "target_alt_ft": 3445,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-38_8508, 30 OCT 2022"
       }
     },
     {
@@ -52766,10 +53030,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 09",
         "end_fix": null,
-        "alt_m": 750.0,
-        "alt_ft": 2461,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11t-1, 30 OCT 2022"
+        "alt_raw": "@750",
+        "alt_ft": 2461,
+        "alt_m": 750,
+        "target_alt_ft": 2461,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-38_8508, 30 OCT 2022"
       }
     },
     {
@@ -52958,10 +53226,14 @@
         "procedure_type": "IAP",
         "procedure_name": "RNP Z 09",
         "end_fix": "HINTO",
-        "alt_m": 1500.0,
-        "alt_ft": 4921,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-11t-1, 30 OCT 2022"
+        "alt_raw": "@1500",
+        "alt_ft": 4921,
+        "alt_m": 1500,
+        "target_alt_ft": 4921,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-13-38_8508, 30 OCT 2022"
       }
     },
     {
@@ -54017,7 +54289,14 @@
         "folder_path": "VVBM.kmz/IAP 09/RNP Z 09/Holding/Holding BM612",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM612"
+        "procedure_name": "Holding BM612",
+        "end_fix": "BM612",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM612"
       }
     },
     {
@@ -54369,7 +54648,14 @@
         "folder_path": "VVBM.kmz/IAP 09/RNP Z 09/Holding/Holding BM613",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding BM613"
+        "procedure_name": "Holding BM613",
+        "end_fix": "BM613",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/BM613"
       }
     },
     {
@@ -57129,7 +57415,14 @@
         "folder_path": "VVBM.kmz/IAP 09/VOR V 09/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -67739,7 +68032,14 @@
         "folder_path": "VVBM.kmz/IAP 09/VOR Y 09/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -75045,10 +75345,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2J",
         "end_fix": "BM913",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -75184,10 +75488,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2J",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -75376,10 +75684,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2K",
         "end_fix": "BM912",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9h-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-30_17103, 28 FEB 2023"
       }
     },
     {
@@ -75445,10 +75757,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2K",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9h-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-30_17103, 28 FEB 2023"
       }
     },
     {
@@ -75674,10 +75990,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2K",
         "end_fix": "BM812",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9h-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-30_17103, 28 FEB 2023"
       }
     },
     {
@@ -75711,10 +76031,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2J",
         "end_fix": "BM912",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -75743,10 +76067,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2J",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -75929,10 +76257,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2K",
         "end_fix": "BM811",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9g-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-26_17101, 28 FEB 2023"
       }
     },
     {
@@ -76121,10 +76453,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2K",
         "end_fix": "BM913",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9g-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-26_17101, 28 FEB 2023"
       }
     },
     {
@@ -76340,10 +76676,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2K",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9g-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-26_17101, 28 FEB 2023"
       }
     },
     {
@@ -76377,10 +76717,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2J",
         "end_fix": "BM912",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -76409,10 +76753,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2J",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -76708,10 +77056,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2K",
         "end_fix": "BM913",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9g-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-26_17101, 28 FEB 2023"
       }
     },
     {
@@ -76969,10 +77321,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2K",
         "end_fix": "BM811",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9g-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-26_17101, 28 FEB 2023"
       }
     },
     {
@@ -77001,10 +77357,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2K",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9g-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-26_17101, 28 FEB 2023"
       }
     },
     {
@@ -77038,10 +77398,14 @@
         "procedure_type": "STAR",
         "procedure_name": "NOBID 2J",
         "end_fix": "BM912",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -77276,10 +77640,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3J",
         "end_fix": "BM913",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -77308,10 +77676,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3J",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -77500,10 +77872,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3K",
         "end_fix": "BM912",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9h-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-30_17103, 28 FEB 2023"
       }
     },
     {
@@ -77599,10 +77975,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3K",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9h-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-30_17103, 28 FEB 2023"
       }
     },
     {
@@ -77828,10 +78208,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3K",
         "end_fix": "BM812",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9h-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-30_17103, 28 FEB 2023"
       }
     },
     {
@@ -78052,10 +78436,14 @@
         "procedure_type": "STAR",
         "procedure_name": "PATMA 2J",
         "end_fix": "BM913",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -78196,10 +78584,14 @@
         "procedure_type": "STAR",
         "procedure_name": "PATMA 2J",
         "end_fix": "BM811",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9f-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-20_17092, 28 FEB 2023"
       }
     },
     {
@@ -80594,7 +80986,14 @@
         "folder_path": "VVBM.kmz/STAR 27/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -81266,7 +81665,14 @@
         "folder_path": "VVBM.kmz/STAR 27/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -85221,7 +85627,14 @@
         "folder_path": "VVBM.kmz/STAR 09/27/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -89537,10 +89950,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2G",
         "end_fix": "BM613",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -89569,10 +89986,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2G",
         "end_fix": "BM613",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -89681,10 +90102,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2G",
         "end_fix": "BM513",
-        "alt_m": 2300.0,
-        "alt_ft": 7546,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+2300",
+        "alt_ft": 7546,
+        "alt_m": 2300,
+        "target_alt_ft": 7546,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -89793,10 +90218,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2G",
         "end_fix": "BM513",
-        "alt_m": 2300.0,
-        "alt_ft": 7546,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+2300",
+        "alt_ft": 7546,
+        "alt_m": 2300,
+        "target_alt_ft": 7546,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -89830,10 +90259,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2G",
         "end_fix": "BM514",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -89862,10 +90295,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2G",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -90081,10 +90518,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2H",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9e-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-16_17089, 28 FEB 2023"
       }
     },
     {
@@ -90273,10 +90714,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2H",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9e-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-16_17089, 28 FEB 2023"
       }
     },
     {
@@ -90372,10 +90817,14 @@
         "procedure_type": "STAR",
         "procedure_name": "DOVIN 2H",
         "end_fix": "BM511",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9e-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-16_17089, 28 FEB 2023"
       }
     },
     {
@@ -90409,10 +90858,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2G",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -90446,10 +90899,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2G",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -90585,10 +91042,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2G",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -90777,10 +91238,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2H",
         "end_fix": "BM513",
-        "alt_m": 2300.0,
-        "alt_ft": 7546,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+2300",
+        "alt_ft": 7546,
+        "alt_m": 2300,
+        "target_alt_ft": 7546,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -90814,10 +91279,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2H",
         "end_fix": "BM613",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -91100,10 +91569,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2H",
         "end_fix": "BM514",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -91132,10 +91605,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ENGIM 2H",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -91807,7 +92284,14 @@
         "folder_path": "VVBM.kmz/STAR 09/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -92479,7 +92963,14 @@
         "folder_path": "VVBM.kmz/STAR 09/Holding/Holding VULIN",
         "airport_icao": "VVBM",
         "procedure_type": "HOLDING",
-        "procedure_name": "Holding VULIN"
+        "procedure_name": "Holding VULIN",
+        "end_fix": "VULIN",
+        "alt_type": "AT_OR_ABOVE",
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "speed_raw": "-425 ≤ FL140 | -445 > FL140",
+        "perf_src": "AIRAC-2026-10-29 holding VVBM/HOLDING/VULIN"
       }
     },
     {
@@ -94881,10 +95372,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2G",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -94918,10 +95413,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2G",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -95057,10 +95556,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2G",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -95249,10 +95752,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2H",
         "end_fix": "BM513",
-        "alt_m": 2300.0,
-        "alt_ft": 7546,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+2300",
+        "alt_ft": 7546,
+        "alt_m": 2300,
+        "target_alt_ft": 7546,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -95286,10 +95793,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2H",
         "end_fix": "BM613",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -95572,10 +96083,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2H",
         "end_fix": "HINTO",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -95624,10 +96139,14 @@
         "procedure_type": "STAR",
         "procedure_name": "MEVON 2H",
         "end_fix": "BM514",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9d-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-12_27138, 28 FEB 2023"
       }
     },
     {
@@ -95843,10 +96362,14 @@
         "procedure_type": "STAR",
         "procedure_name": "NOBID 2G",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96009,10 +96532,14 @@
         "procedure_type": "STAR",
         "procedure_name": "NOBID 2G",
         "end_fix": "BM511",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96228,10 +96755,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3G",
         "end_fix": "BM613",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96260,10 +96791,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3G",
         "end_fix": "BM613",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96372,10 +96907,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3G",
         "end_fix": "BM513",
-        "alt_m": 2300.0,
-        "alt_ft": 7546,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+2300",
+        "alt_ft": 7546,
+        "alt_m": 2300,
+        "target_alt_ft": 7546,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96484,10 +97023,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3G",
         "end_fix": "BM513",
-        "alt_m": 2300.0,
-        "alt_ft": 7546,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+2300",
+        "alt_ft": 7546,
+        "alt_m": 2300,
+        "target_alt_ft": 7546,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96521,10 +97064,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3G",
         "end_fix": "BM514",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96553,10 +97100,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3G",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-6_17076, 28 FEB 2023"
       }
     },
     {
@@ -96585,10 +97136,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3H",
         "end_fix": "VULIN",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9e-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-16_17089, 28 FEB 2023"
       }
     },
     {
@@ -96964,10 +97519,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3H",
         "end_fix": "BM612",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9e-1, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-16_17089, 28 FEB 2023"
       }
     },
     {
@@ -97063,10 +97622,14 @@
         "procedure_type": "STAR",
         "procedure_name": "ONEBI 3H",
         "end_fix": "BM511",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9e-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-16_17089, 28 FEB 2023"
       }
     },
     {
@@ -97162,10 +97725,14 @@
         "procedure_type": "STAR",
         "procedure_name": "PATMA 2G",
         "end_fix": "NUMRO",
-        "alt_m": 2150.0,
-        "alt_ft": 7054,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1a, 28 FEB 2023"
+        "alt_raw": "+2150",
+        "alt_ft": 7054,
+        "alt_m": 2150,
+        "target_alt_ft": 7054,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-7_17077, 28 FEB 2023"
       }
     },
     {
@@ -97199,10 +97766,14 @@
         "procedure_type": "STAR",
         "procedure_name": "PATMA 2G",
         "end_fix": "BM613",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-9c-1a, 28 FEB 2023"
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-11-7_17077, 28 FEB 2023"
       }
     },
     {
@@ -97823,10 +98394,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1a, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-13_17065, 28 FEB 2023"
       }
     },
     {
@@ -98060,10 +98635,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1a, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-13_17065, 28 FEB 2023"
       }
     },
     {
@@ -98297,10 +98876,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1a, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-13_17065, 28 FEB 2023"
       }
     },
     {
@@ -98349,10 +98932,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2F",
         "end_fix": "BM415",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-8e-1a, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-13_17065, 28 FEB 2023"
       }
     },
     {
@@ -98640,10 +99227,14 @@
         "procedure_type": "SID",
         "procedure_name": "DOVIN 2F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -98877,10 +99468,14 @@
         "procedure_type": "SID",
         "procedure_name": "DOVIN 2F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -99114,10 +99709,14 @@
         "procedure_type": "SID",
         "procedure_name": "DOVIN 2F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -99186,10 +99785,14 @@
         "procedure_type": "SID",
         "procedure_name": "DOVIN 2F",
         "end_fix": "DOVIN",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -99450,10 +100053,14 @@
         "procedure_type": "SID",
         "procedure_name": "ONEBI 3F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -99687,10 +100294,14 @@
         "procedure_type": "SID",
         "procedure_name": "ONEBI 3F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -99924,10 +100535,14 @@
         "procedure_type": "SID",
         "procedure_name": "ONEBI 3F",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -100036,10 +100651,14 @@
         "procedure_type": "SID",
         "procedure_name": "ONEBI 3F",
         "end_fix": "ONEBI",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -100337,13 +100956,18 @@
         "procedure_type": "SID",
         "procedure_name": "MEVON 2F",
         "end_fix": "BM712",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "speed_kmh": 463.0,
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
         "speed_kt": 250,
         "speed_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "speed_raw": "-463",
+        "speed_kmh": 463,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -100419,10 +101043,14 @@
         "procedure_type": "SID",
         "procedure_name": "MEVON 2F",
         "end_fix": "MEVON",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -100720,13 +101348,18 @@
         "procedure_type": "SID",
         "procedure_name": "ENGIM 2F",
         "end_fix": "BM712",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "speed_kmh": 463.0,
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
         "speed_kt": 250,
         "speed_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "speed_raw": "-463",
+        "speed_kmh": 463,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -100822,10 +101455,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENGIM 2F",
         "end_fix": "ENGIM",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -100961,10 +101598,14 @@
         "procedure_type": "SID",
         "procedure_name": "NOBID 2F",
         "end_fix": "BM714",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "alt_raw": "@2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "AT",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -101329,13 +101970,18 @@
         "procedure_type": "SID",
         "procedure_name": "NOBID 2F",
         "end_fix": "BM712",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "speed_kmh": 463.0,
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
         "speed_kt": 250,
         "speed_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8e-1, 28 FEB 2023"
+        "speed_raw": "-463",
+        "speed_kmh": 463,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-12_17063, 28 FEB 2023"
       }
     },
     {
@@ -105794,10 +106440,14 @@
         "procedure_type": "SID",
         "procedure_name": "DOVIN 2E",
         "end_fix": "ASUNO",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "-2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -106031,10 +106681,14 @@
         "procedure_type": "SID",
         "procedure_name": "DOVIN 2E",
         "end_fix": "ASUNO",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "-2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -106130,10 +106784,14 @@
         "procedure_type": "SID",
         "procedure_name": "DOVIN 2E",
         "end_fix": "DOVIN",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -106555,10 +107213,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENGIM 2E",
         "end_fix": "BITET",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -106819,13 +107481,18 @@
         "procedure_type": "SID",
         "procedure_name": "ENGIM 2E",
         "end_fix": "BM412",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "speed_kmh": 463.0,
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
         "speed_kt": 250,
         "speed_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "speed_raw": "-463",
+        "speed_kmh": 463,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -106894,10 +107561,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENGIM 2E",
         "end_fix": "ENGIM",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -107584,10 +108255,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2E",
         "end_fix": "KONAO",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8b-1a, 28 FEB 2023"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-5_17059, 28 FEB 2023"
       }
     },
     {
@@ -107683,10 +108358,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2E",
         "end_fix": "BM415",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM AD2.24-8b-1a, 28 FEB 2023"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-5_17059, 28 FEB 2023"
       }
     },
     {
@@ -107920,10 +108599,11 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2E",
         "end_fix": "BM413",
-        "speed_kmh": 360.0,
         "speed_kt": 194,
         "speed_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8b-1a, 28 FEB 2023"
+        "speed_raw": "-360",
+        "speed_kmh": 360,
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-5_17059, 28 FEB 2023"
       }
     },
     {
@@ -108032,10 +108712,14 @@
         "procedure_type": "SID",
         "procedure_name": "ENRIN 2E",
         "end_fix": "BM414",
-        "alt_m": 2000.0,
-        "alt_ft": 6562,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM AD2.24-8b-1a, 28 FEB 2023"
+        "alt_raw": "-2000",
+        "alt_ft": 6562,
+        "alt_m": 2000,
+        "target_alt_ft": 6562,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-5_17059, 28 FEB 2023"
       }
     },
     {
@@ -108564,10 +109248,14 @@
         "procedure_type": "SID",
         "procedure_name": "MEVON 2E",
         "end_fix": "BITET",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -108828,13 +109516,18 @@
         "procedure_type": "SID",
         "procedure_name": "MEVON 2E",
         "end_fix": "BM412",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "speed_kmh": 463.0,
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
         "speed_kt": 250,
         "speed_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "speed_raw": "-463",
+        "speed_kmh": 463,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -108923,10 +109616,14 @@
         "procedure_type": "SID",
         "procedure_name": "MEVON 2E",
         "end_fix": "MEVON",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "+2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -108955,10 +109652,14 @@
         "procedure_type": "SID",
         "procedure_name": "NOBID 2E",
         "end_fix": "BITET",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "-2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -109219,13 +109920,18 @@
         "procedure_type": "SID",
         "procedure_name": "NOBID 2E",
         "end_fix": "BM412",
-        "alt_m": 1850.0,
-        "alt_ft": 6070,
         "alt_type": "AT_OR_ABOVE",
-        "speed_kmh": 463.0,
+        "alt_raw": "+1850",
+        "alt_ft": 6070,
+        "alt_m": 1850,
         "speed_kt": 250,
         "speed_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "speed_raw": "-463",
+        "speed_kmh": 463,
+        "target_alt_ft": 6070,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -109294,10 +110000,14 @@
         "procedure_type": "SID",
         "procedure_name": "NOBID 2E",
         "end_fix": "NOBID",
-        "alt_m": 2450.0,
-        "alt_ft": 8038,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "+2450",
+        "alt_ft": 8038,
+        "alt_m": 2450,
+        "target_alt_ft": 8038,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -110529,10 +111239,14 @@
         "procedure_type": "SID",
         "procedure_name": "ONEBI 3E",
         "end_fix": "ASUNO",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "-2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -110766,10 +111480,14 @@
         "procedure_type": "SID",
         "procedure_name": "ONEBI 3E",
         "end_fix": "ASUNO",
-        "alt_m": 2750.0,
-        "alt_ft": 9022,
         "alt_type": "AT_OR_BELOW",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "-2750",
+        "alt_ft": 9022,
+        "alt_m": 2750,
+        "target_alt_ft": 9022,
+        "target_alt_bound": "upper",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {
@@ -110803,10 +111521,14 @@
         "procedure_type": "SID",
         "procedure_name": "ONEBI 3E",
         "end_fix": "ONEBI",
-        "alt_m": 3050.0,
-        "alt_ft": 10007,
         "alt_type": "AT_OR_ABOVE",
-        "perf_src": "AIP VVBM 17058.pdf"
+        "alt_raw": "+3050",
+        "alt_ft": 10007,
+        "alt_m": 3050,
+        "target_alt_ft": 10007,
+        "target_alt_bound": "lower",
+        "perf_policy": "bien_it_thay_doi_nhat",
+        "perf_src": "AIRAC-2026-10-29 AD2-VVBM-9-4_17058"
       }
     },
     {

@@ -138,7 +138,7 @@ Ví dụ: `vi_du/sup/SUP-VD01-2026/VVDN.json` (ghi đè `HUE 2K`, rút `CU 1A`).
 
 ## 7. Ánh xạ sang consumer hiện có — và chỗ mất thông tin
 
-| Canonical | geojson hiển thị (`add_perf`) | `Waypoint(alt_ft, spd_kt)` (engine năng lực) | `*_rules.json` `khong_che` | Lệnh engine `ADDWPT` |
+| Canonical | geojson hiển thị (`gan_rang_buoc_hien_thi`) | `Waypoint(alt_ft, spd_kt)` (engine năng lực) | `*_rules.json` `khong_che` | Lệnh engine `ADDWPT` |
 |---|---|---|---|---|
 | `AT` | `alt_type: AT`, `alt_ft` | `alt_ft` | `{alt_ft, loai: "bang"}` | `alt` |
 | `AT_OR_ABOVE` | `alt_type`, `alt_ft = lower_ft` | `alt_ft = lower_ft` — **mất dấu** | `loai: "toi_thieu"` | `alt` — **mất dấu** |
@@ -169,14 +169,26 @@ quyết định nghiệp vụ của Phase 5; dữ liệu ở đây không phụ 
 | Đối soát tên / tọa độ với hình học hiển thị | `FTS Server/tools/airways/ptb/doi_soat_ptb.py` |
 | Kiểm chứng độc lập (đọc lại bảng thô, tính lại) | `FTS Server/tools/airways/ptb/_verify_ptb_canonical.py` |
 | Tập hiệu lực base + SUP | `WebATM/server/ptb_resolver.py` |
+| Chính sách đưa ràng buộc có dấu vào engine; dựng danh sách điểm có tọa độ + mục tiêu cho một PTB | `WebATM/server/ptb_targets.py` |
+| REST `/api/ptb/airports`, `/api/ptb/<ICAO>?date=`, `/api/ptb/<ICAO>/procedures/<kind>/<name>`, `/history/...`, `/api/ptb/policy` (quyền `aixm.read`) | `WebATM/server/ptb_api.py` |
+| Gán độ cao/tốc độ vào geojson hiển thị (popup trên bản đồ), chạy lại cho cùng kết quả | `FTS Server/tools/airways/ptb/gan_rang_buoc_hien_thi.py` |
+| Xuất điểm + `khong_che` cho `*_rules.json` của bộ sinh kịch bản | `FTS Server/tools/airways/ptb/xuat_khong_che_kich_ban.py` |
 
 Bất biến ngữ nghĩa mà `kiem_tra_schema.py` kiểm tra ngoài JSON Schema: `id` khớp `icao/kind/name` và
 duy nhất trong file; `seq` tăng dần trong một đoạn; `BETWEEN` có `lower_ft < upper_ft`; `AT` có hai biên
 bằng nhau; `ft` khớp quy đổi từ `src`; `kt` khớp quy đổi; `fix` của chặng `CA`/`VA` là `null`;
 `fix` có tọa độ trong `waypoints` hoặc PTB có ghi chú; holding `speed[]` không có hai điều kiện trùng.
 
-## 10. Quyết định còn mở (cần người dùng)
+## 10. Quyết định đã chốt (người dùng, 2026-12-09) và còn mở
 
-1. Phạm vi đợt này: chỉ RNP (có bảng) hay cả PTB truyền thống (nhập tay ≈ 450 PTB)?
-2. Chính sách áp biên vào engine (Phase 5): mục tiêu theo biên chặt, kiểm tra sau mô phỏng, hay mở rộng engine.
-3. Dựng lại hình học hiển thị cho VVTS / VVNB / VVDL từ waypoint list AIP (tên khác chu kỳ AIRAC) hay giữ.
+Đã chốt:
+1. Phạm vi Phase 5: chỉ 607 PTB RNP có bảng mã hóa. PTB truyền thống (≈ 450) chưa nhập tay.
+2. Chính sách áp biên vào engine: **biên ít thay đổi nhất** — AT_OR_ABOVE → biên dưới, AT_OR_BELOW → biên trên,
+   BETWEEN → biên dưới khi lên (SID, missed approach, chặng sau MAPT), biên trên khi xuống (STAR, IAP);
+   tốc độ AT_OR_BELOW → biên trên. Loại gốc và hai biên đi kèm mỗi điểm để Phase 6 kiểm tra cả cửa sổ
+   (`WebATM/server/ptb_targets.py`).
+3. Hình học hiển thị: chỉ gán ràng buộc cho PTB khớp tên (đúng tên, alias, biến thể); không dựng lại hình học
+   cho VVPQ / VVTS / VVNB / VVCM trong Phase 5 (việc riêng sau).
+
+Còn mở (cần đối chiếu chart): VVVH GUKAL 1H tại IDOTA (`+FL130 -2150`), VVDN KANGU lệch 548 m, VVPQ RNP X/Y/Z 10
+(MIHER 220 m → PQ501 900 m), 119 PTB không ghi đường CHC trên trang bảng.
