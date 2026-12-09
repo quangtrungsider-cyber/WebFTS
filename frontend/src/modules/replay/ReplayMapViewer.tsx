@@ -2,6 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import maplibregl, { Map } from 'maplibre-gl';
 import { ReplayAircraftFrame, ReplayTrackSample } from '../../types/replay';
 import { logger } from '../../utils/Logger';
+import { useI18n } from '../../i18n';
+import { StatusBadge } from '../../components/ui';
 
 interface ReplayMapViewerProps {
   currentFrames: ReplayAircraftFrame[];
@@ -16,6 +18,7 @@ export const ReplayMapViewer: React.FC<ReplayMapViewerProps> = ({
   selectedCallsign,
   onSelectAircraft
 }) => {
+  const { t } = useI18n();
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<Map | null>(null);
 
@@ -351,47 +354,18 @@ export const ReplayMapViewer: React.FC<ReplayMapViewerProps> = ({
   }, [trackSamples.length === 0]); // Trigger when trackSamples are loaded
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: '8px', overflow: 'hidden', border: '1px solid #333' }}>
-      <div ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
+    <div className="replay-map">
+      <div ref={mapContainerRef} className="replay-map__canvas" />
 
-      {/* Decision-Support Watermark */}
-      <div style={{
-        position: 'absolute',
-        top: '15px',
-        right: '15px',
-        backgroundColor: 'rgba(239, 83, 80, 0.85)', // Premium glowing soft red
-        color: '#fff',
-        padding: '5px 12px',
-        borderRadius: '4px',
-        fontSize: '11px',
-        fontWeight: 'bold',
-        textTransform: 'uppercase',
-        letterSpacing: '1px',
-        pointerEvents: 'none',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.5)',
-        border: '1px solid rgba(255,255,255,0.2)',
-        zIndex: 5
-      }}>
-        <i className="fa-solid fa-triangle-exclamation" style={{ marginRight: '6px' }}></i> Non-Operational / Decision Support
+      {/* Nhãn hỗ trợ ra quyết định, không dùng cho khai thác */}
+      <div className="replay-map__badge">
+        <StatusBadge tone="warning" label={t('header.nonOperational')} />
       </div>
 
-      {/* Map details info overlay */}
-      <div style={{
-        position: 'absolute',
-        bottom: '15px',
-        left: '15px',
-        backgroundColor: 'rgba(27,27,27,0.85)',
-        border: '1px solid #444',
-        padding: '8px 12px',
-        borderRadius: '4px',
-        color: '#ccc',
-        fontSize: '11px',
-        fontFamily: 'monospace',
-        pointerEvents: 'none',
-        zIndex: 5
-      }}>
-        <div>Active Targets: {currentFrames.length}</div>
-        {selectedCallsign && <div style={{ color: '#64b5f6', marginTop: '2px' }}>Selected: {selectedCallsign}</div>}
+      {/* Thông tin hiển thị trên bản đồ */}
+      <div className="replay-map__info">
+        <div>{t('replay.activeTargets')}: <strong>{currentFrames.length}</strong></div>
+        {selectedCallsign && <div>{t('replay.selected')}: <strong>{selectedCallsign}</strong></div>}
       </div>
     </div>
   );

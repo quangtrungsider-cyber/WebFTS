@@ -8,8 +8,10 @@ import { simulation } from './simulation';
 import { scenarios } from './scenarios';
 import { aixm } from './aixm';
 import { kpi } from './kpi';
+import { replay } from './replay';
+import { misc } from './misc';
 
-const PAGES = [dashboard, auth, studies, simulation, scenarios, aixm, kpi];
+const PAGES = [dashboard, auth, studies, simulation, scenarios, aixm, kpi, replay, misc];
 
 export const pagesVi: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.vi));
 export const pagesEn: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.en));
