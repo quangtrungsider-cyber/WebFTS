@@ -1,21 +1,12 @@
 import React from 'react';
+import { useI18n } from '../../i18n';
 
+/** Nhãn cố định góc màn hình: nền tảng hỗ trợ ra quyết định, không dùng cho khai thác. */
 const NonOperationalBadge = () => {
+  const { t } = useI18n();
   return (
-    <div style={{
-      position: 'fixed',
-      bottom: '10px',
-      right: '10px',
-      backgroundColor: 'rgba(255, 193, 7, 0.8)',
-      color: '#000',
-      padding: '4px 8px',
-      borderRadius: '4px',
-      fontSize: '12px',
-      fontWeight: 'bold',
-      zIndex: 9999,
-      pointerEvents: 'none'
-    }}>
-      Decision-support / Non-operational
+    <div className="ui-toast">
+      <span className="ui-badge ui-badge--warning">{t('header.nonOperational')}</span>
     </div>
   );
 };

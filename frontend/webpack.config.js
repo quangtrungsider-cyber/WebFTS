@@ -17,7 +17,16 @@ module.exports = (env, argv) => {
         },
         {
           test: /\.css$/,
-          use: ['style-loader', 'css-loader'],
+          use: [
+            'style-loader',
+            {
+              loader: 'css-loader',
+              options: {
+                // url(/static/...) trỏ tới tài sản Flask phục vụ (font vendored), không phải module
+                url: { filter: (url) => !url.startsWith('/static/') },
+              },
+            },
+          ],
         },
       ],
     },

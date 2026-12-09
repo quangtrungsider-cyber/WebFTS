@@ -1,27 +1,46 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
-import { NAVIGATION } from '../../app/navigation';
+import { Link, useLocation } from 'react-router-dom';
+import { NAVIGATION_GROUPS, NavItem } from '../../app/navigation';
 import { useI18n } from '../../i18n';
 
+interface Crumb {
+  label: string;
+  path?: string;
+}
+
+const matches = (item: NavItem, pathname: string) => pathname === item.path || pathname.startsWith(item.path + '/');
+
+/** Trang chủ / nhóm / mục / mục con — dựng từ cây NAVIGATION_GROUPS. */
 const Breadcrumb = () => {
   const location = useLocation();
   const { t } = useI18n();
-  const currentNav = NAVIGATION.find(nav => location.pathname.startsWith(nav.path));
 
-  if (!currentNav) return null;
+  let crumbs: Crumb[] = [];
+  for (const group of NAVIGATION_GROUPS) {
+    for (const item of group.items) {
+      const child = item.children?.find(c => matches(c, location.pathname) && c.path !== item.path);
+      if (child) {
+        crumbs = [{ label: t(item.i18nKey), path: item.path }, { label: t(child.i18nKey) }];
+      } else if (matches(item, location.pathname)) {
+        if (!crumbs.length) crumbs = [{ label: t(item.i18nKey) }];
+      }
+    }
+  }
+
+  if (!crumbs.length) return null;
 
   return (
-    <div style={{ paddingBottom: '16px', fontSize: '13px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-      <i className="fa-solid fa-home"></i>
-      <span>/</span>
-      <span>{t(currentNav.i18nKey)}</span>
-      {location.pathname !== currentNav.path && (
-        <>
-          <span>/</span>
-          <span style={{ color: 'var(--text)' }}>Details</span>
-        </>
-      )}
-    </div>
+    <nav className="fts-breadcrumb" aria-label="breadcrumb">
+      <Link to="/dashboard" title={t('header.home')}>
+        <i className="fa-solid fa-house" aria-hidden="true" />
+      </Link>
+      {crumbs.map((c, i) => (
+        <React.Fragment key={i}>
+          <span className="fts-breadcrumb__sep">/</span>
+          {c.path && i < crumbs.length - 1 ? <Link to={c.path}>{c.label}</Link> : <span className="fts-breadcrumb__current">{c.label}</span>}
+        </React.Fragment>
+      ))}
+    </nav>
   );
 };
 

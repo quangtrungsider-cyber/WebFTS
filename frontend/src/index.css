@@ -61,8 +61,10 @@
   --shadow-lg: none;
 }
 
-/* ---------- Dark (mặc định) ---------- */
-html[data-theme='dark'] {
+/* ---------- Dark (mặc định) ----------
+ * Một phần tử con mang data-theme="dark" (ví dụ lớp phủ trên màn hình bản đồ) luôn tối. */
+html[data-theme='dark'],
+[data-theme='dark'] {
   color-scheme: dark;
   --bg: #15191f;
   --surface: #1c2129;
@@ -93,7 +95,8 @@ html[data-theme='dark'] {
 }
 
 /* ---------- Light ---------- */
-html[data-theme='light'] {
+html[data-theme='light'],
+[data-theme='light'] {
   color-scheme: light;
   --bg: #f6f5f2;
   --surface: #ffffff;
@@ -124,7 +127,8 @@ html[data-theme='light'] {
 }
 
 /* Bí danh cũ theo theme (trang chưa chuyển đổi vẫn đổi theme được) */
-html[data-theme] {
+html[data-theme],
+[data-theme] {
   --bg-surface: var(--surface);
   --bg-surface-elevated: var(--surface-2);
   --primary: var(--accent);
