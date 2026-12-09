@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { weatherPresetsApi, WeatherPreset } from '../services/weatherPresetsApi';
 import { WeatherConfig } from '../types/models';
+import { useI18n } from '../i18n';
+import { FormField, FormGrid, Input, Select } from './ui';
 
-const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '6px 10px', backgroundColor: 'var(--input-bg)',
-  border: '1px solid var(--input-border)', color: 'var(--text)', borderRadius: '6px', outline: 'none',
-};
-const labelStyle: React.CSSProperties = { fontSize: '12px', color: 'var(--text-muted)', display: 'block', marginBottom: '4px' };
+const MODES: WeatherConfig['mode'][] = ['none', 'vfr', 'ifr', 'cb_ts', 'low_visibility', 'custom'];
 
 interface Props {
   value?: WeatherConfig;
@@ -19,6 +17,7 @@ interface Props {
  * so they're kept as reference-only fields (labeled as such below) rather
  * than pretending they affect the simulation. */
 const WeatherConfigEditor: React.FC<Props> = ({ value, onChange }) => {
+  const { t } = useI18n();
   const [presets, setPresets] = useState<WeatherPreset[]>([]);
 
   useEffect(() => {
@@ -41,66 +40,52 @@ const WeatherConfigEditor: React.FC<Props> = ({ value, onChange }) => {
     });
   };
 
+  const numOrUndefined = (v: string) => (v === '' ? undefined : Number(v));
+
   return (
-    <div>
+    <div className="u-stack">
       {presets.length > 0 && (
-        <div style={{ marginBottom: '16px' }}>
-          <label style={labelStyle}>Áp dụng preset có sẵn</label>
-          <select defaultValue="" onChange={e => e.target.value && applyPreset(e.target.value)} style={inputStyle}>
-            <option value="">— Chọn preset —</option>
+        <FormField label={t('scenarios.weather.preset')}>
+          <Select defaultValue="" onChange={e => e.target.value && applyPreset(e.target.value)}>
+            <option value="">{t('scenarios.weather.presetPlaceholder')}</option>
             {presets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-          </select>
-        </div>
+          </Select>
+        </FormField>
       )}
 
-      <div style={{ marginBottom: '16px' }}>
-        <label style={labelStyle}>Mode</label>
-        <select value={cfg.mode} onChange={e => set({ mode: e.target.value as WeatherConfig['mode'] })} style={inputStyle}>
-          <option value="none">Không mô hình hoá (none)</option>
-          <option value="vfr">VFR</option>
-          <option value="ifr">IFR</option>
-          <option value="cb_ts">CB / Dông (cb_ts)</option>
-          <option value="low_visibility">Tầm nhìn thấp</option>
-          <option value="custom">Tùy chỉnh</option>
-        </select>
-      </div>
+      <FormField label={t('scenarios.weather.mode')}>
+        <Select value={cfg.mode} onChange={e => set({ mode: e.target.value as WeatherConfig['mode'] })}>
+          {MODES.map(m => <option key={m} value={m}>{t(`scenarios.weather.mode.${m}`)}</option>)}
+        </Select>
+      </FormField>
 
       {cfg.mode !== 'none' && (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '16px' }}>
-            <div>
-              <label style={labelStyle}>Hướng gió (độ) — sinh lệnh WIND thật</label>
-              <input type="number" min={0} max={359} value={cfg.windDirection ?? ''}
-                onChange={e => set({ windDirection: e.target.value === '' ? undefined : Number(e.target.value) })}
-                style={inputStyle} />
-            </div>
-            <div>
-              <label style={labelStyle}>Tốc độ gió (kt) — sinh lệnh WIND thật</label>
-              <input type="number" min={0} value={cfg.windSpeedKt ?? ''}
-                onChange={e => set({ windSpeedKt: e.target.value === '' ? undefined : Number(e.target.value) })}
-                style={inputStyle} />
-            </div>
-          </div>
+          <FormGrid>
+            <FormField label={t('scenarios.weather.windDirection')} hint={t('scenarios.weather.windHint')}>
+              <Input type="number" min={0} max={359} value={cfg.windDirection ?? ''}
+                onChange={e => set({ windDirection: numOrUndefined(e.target.value) })} />
+            </FormField>
+            <FormField label={t('scenarios.weather.windSpeed')} hint={t('scenarios.weather.windHint')}>
+              <Input type="number" min={0} value={cfg.windSpeedKt ?? ''}
+                onChange={e => set({ windSpeedKt: numOrUndefined(e.target.value) })} />
+            </FormField>
+          </FormGrid>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '16px' }}>
-            <div>
-              <label style={labelStyle}>Tầm nhìn (m) — chỉ tham khảo, chưa ảnh hưởng mô phỏng</label>
-              <input type="number" min={0} value={cfg.visibilityM ?? ''}
-                onChange={e => set({ visibilityM: e.target.value === '' ? undefined : Number(e.target.value) })}
-                style={inputStyle} />
-            </div>
-            <div>
-              <label style={labelStyle}>Trần mây (ft) — chỉ tham khảo, chưa ảnh hưởng mô phỏng</label>
-              <input type="number" min={0} value={cfg.ceilingFt ?? ''}
-                onChange={e => set({ ceilingFt: e.target.value === '' ? undefined : Number(e.target.value) })}
-                style={inputStyle} />
-            </div>
-          </div>
+          <FormGrid>
+            <FormField label={t('scenarios.weather.visibility')} hint={t('scenarios.weather.referenceOnly')}>
+              <Input type="number" min={0} value={cfg.visibilityM ?? ''}
+                onChange={e => set({ visibilityM: numOrUndefined(e.target.value) })} />
+            </FormField>
+            <FormField label={t('scenarios.weather.ceiling')} hint={t('scenarios.weather.referenceOnly')}>
+              <Input type="number" min={0} value={cfg.ceilingFt ?? ''}
+                onChange={e => set({ ceilingFt: numOrUndefined(e.target.value) })} />
+            </FormField>
+          </FormGrid>
 
-          <div>
-            <label style={labelStyle}>Ghi chú</label>
-            <input value={cfg.description ?? ''} onChange={e => set({ description: e.target.value })} style={inputStyle} />
-          </div>
+          <FormField label={t('scenarios.weather.notes')}>
+            <Input value={cfg.description ?? ''} onChange={e => set({ description: e.target.value })} />
+          </FormField>
         </>
       )}
     </div>

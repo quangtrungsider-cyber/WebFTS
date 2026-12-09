@@ -3,17 +3,16 @@ import { airportProceduresApi } from '../services/airportProceduresApi';
 import { scenarioApi } from '../services/scenarioApi';
 import { scenarioScnApi } from '../services/scenarioScnApi';
 import { AirportProcedures, Scenario } from '../types/models';
+import { useI18n } from '../i18n';
+import { Alert, Button, FormField, LoadingState, Select } from './ui';
 
 interface ExportResult {
   icCommand: string;
   scenarioPath: string;
 }
 
-const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 12px', backgroundColor: 'var(--input-bg)',
-  border: '1px solid var(--input-border)', color: 'var(--text)', borderRadius: '8px', outline: 'none',
-};
-const labelStyle: React.CSSProperties = { display: 'block', fontSize: '13px', color: 'var(--text-muted)', marginBottom: '8px', fontWeight: 600 };
+const fill = (s: string, vars: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''));
 
 interface Props {
   studyId: string;
@@ -28,6 +27,7 @@ interface Props {
  * starMix={star: 1} (exactly one arrival) -- not a separate/simpler engine,
  * so the flown route is the real one, not a shortcut. */
 const SimpleScenarioBuilder: React.FC<Props> = ({ studyId, onCreated }) => {
+  const { t } = useI18n();
   const [airports, setAirports] = useState<string[]>([]);
   const [airport, setAirport] = useState('');
   const [procs, setProcs] = useState<AirportProcedures | null>(null);
@@ -67,6 +67,7 @@ const SimpleScenarioBuilder: React.FC<Props> = ({ studyId, onCreated }) => {
     setError('');
     setResult(null);
     try {
+      // Tên bản ghi lưu vào API (dữ liệu), giữ nguyên định dạng cũ.
       const name = `${airport} - 1 tàu bay - STAR ${star}${iap ? ' - ' + iap : ''}`;
       const created = await scenarioApi.createScenario({
         studyId,
@@ -114,65 +115,64 @@ const SimpleScenarioBuilder: React.FC<Props> = ({ studyId, onCreated }) => {
     }
   };
 
-  return (
-    <div>
-      <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '20px' }}>
-        Dựng nhanh một kịch bản 1 chuyến bay: bay đúng theo STAR và IAP đã chọn, hạ cánh tại sân bay.
-        Cùng engine mô phỏng với form Nâng cao, chỉ rút gọn thao tác thiết lập.
-      </div>
+  const savedParts = result ? t('scenarios.simple.saved').split(/(\{path\}|\{cmd\})/) : [];
 
-      {error && <div style={{ color: 'var(--danger)', fontSize: '13px', marginBottom: '16px' }}>{error}</div>}
+  return (
+    <div className="u-stack">
+      <p className="u-muted">{t('scenarios.simple.intro')}</p>
+
+      {error && <Alert tone="danger">{error}</Alert>}
 
       {result && (
-        <div style={{ fontSize: '13px', color: 'var(--success)', marginBottom: '16px', padding: '10px 14px', borderRadius: '8px', backgroundColor: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)' }}>
-          Đã lưu kịch bản vào <code>{result.scenarioPath}</code>. Chạy bằng lệnh <code>{result.icCommand}</code> (hoặc mở qua Trình chạy kịch bản).
-        </div>
+        <Alert tone="success">
+          {savedParts.map((part, i) => {
+            if (part === '{path}') return <code key={i} className="scenarios-code">{result.scenarioPath}</code>;
+            if (part === '{cmd}') return <code key={i} className="scenarios-code">{result.icCommand}</code>;
+            return <React.Fragment key={i}>{part}</React.Fragment>;
+          })}
+        </Alert>
       )}
 
-      <div style={{ marginBottom: '18px' }}>
-        <label style={labelStyle}>Sân bay</label>
-        <select value={airport} onChange={e => setAirport(e.target.value)} style={inputStyle}>
+      <FormField label={t('scenarios.simple.airport')}>
+        <Select value={airport} onChange={e => setAirport(e.target.value)}>
           {airports.map(a => <option key={a} value={a}>{a}</option>)}
-        </select>
-      </div>
+        </Select>
+      </FormField>
 
-      {loadingProcs && <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Đang tải dữ liệu thủ tục…</div>}
+      {loadingProcs && <LoadingState text={t('scenarios.simple.loading')} />}
 
       {procs && (
         <>
-          <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '18px' }}>
-            {procs.icao}: hạ cánh RWY{procs.arrRunway} · cất cánh RWY{procs.depRunway}
+          <div className="u-sm u-muted">
+            {fill(t('scenarios.simple.runways'), { icao: procs.icao, arr: procs.arrRunway, dep: procs.depRunway })}
           </div>
 
-          <div style={{ marginBottom: '18px' }}>
-            <label style={labelStyle}>STAR (điểm bắt đầu tiếp cận)</label>
-            <select value={star} onChange={e => setStar(e.target.value)} style={inputStyle}>
+          <FormField label={t('scenarios.simple.star')}>
+            <Select value={star} onChange={e => setStar(e.target.value)}>
               {procs.starTransitions.map(s => <option key={s} value={s}>{s}</option>)}
-            </select>
-          </div>
+            </Select>
+          </FormField>
 
           {procs.iapOptions && procs.iapOptions.length > 0 && (
-            <div style={{ marginBottom: '18px' }}>
-              <label style={labelStyle}>IAP (phương thức tiếp cận)</label>
-              <select value={iap} onChange={e => setIap(e.target.value)} style={inputStyle}>
+            <FormField label={t('scenarios.simple.iap')}>
+              <Select value={iap} onChange={e => setIap(e.target.value)}>
                 {procs.iapOptions.map(o => <option key={o} value={o}>{o}</option>)}
-              </select>
-            </div>
+              </Select>
+            </FormField>
           )}
         </>
       )}
 
-      <button
-        onClick={handleCreate}
-        disabled={submitting || !studyId || !airport || !star}
-        style={{
-          marginTop: '8px', backgroundColor: 'var(--primary)', color: 'white', border: 'none',
-          padding: '10px 20px', borderRadius: '8px', fontWeight: 600,
-          cursor: submitting || !studyId ? 'not-allowed' : 'pointer', opacity: submitting ? 0.7 : 1,
-        }}
-      >
-        {submitting ? 'Đang tạo…' : 'Tạo & Xuất kịch bản'}
-      </button>
+      <div>
+        <Button
+          variant="primary"
+          loading={submitting}
+          onClick={handleCreate}
+          disabled={submitting || !studyId || !airport || !star}
+        >
+          {submitting ? t('scenarios.simple.creating') : t('scenarios.simple.create')}
+        </Button>
+      </div>
     </div>
   );
 };

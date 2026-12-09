@@ -1,0 +1,75 @@
+/* src/styles/pages/scenarios.css — lớp riêng của trang Kịch bản và các bộ soạn cấu hình
+ * (CapacityConfigEditor, WeatherConfigEditor, SimpleScenarioBuilder). Chỉ dùng token trong src/index.css. */
+
+/* Nhóm cấu hình trong form / chi tiết: tiêu đề 13 px đậm + đường kẻ trên, không lồng panel. */
+.scenarios-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.scenarios-group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.scenarios-group__title {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* Lưới tên SID/STAR + ô số chuyến (CapacityConfigEditor). */
+.scenarios-mix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 80px;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+.scenarios-mix label {
+  font-size: var(--fs-base);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Ô checkbox căn đáy cùng hàng với các ô nhập trong FormGrid. */
+.scenarios-check {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  align-self: end;
+}
+
+/* Danh sách thông điệp kiểm tra trong Alert. */
+.scenarios-validation-list {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+}
+.scenarios-validation-list li + li {
+  margin-top: 2px;
+}
+
+/* Nội dung tệp .scn trong hộp thoại. */
+.scenarios-scn {
+  max-height: 60vh;
+}
+
+/* Lệnh chạy / đường dẫn nội tuyến. */
+.scenarios-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1px var(--space-1);
+  word-break: break-all;
+}

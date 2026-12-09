@@ -5,8 +5,9 @@ import { dashboard } from './dashboard';
 import { auth } from './auth';
 import { studies } from './studies';
 import { simulation } from './simulation';
+import { scenarios } from './scenarios';
 
-const PAGES = [dashboard, auth, studies, simulation];
+const PAGES = [dashboard, auth, studies, simulation, scenarios];
 
 export const pagesVi: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.vi));
 export const pagesEn: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.en));
