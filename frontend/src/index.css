@@ -17,10 +17,12 @@
   /* Chữ */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'JetBrains Mono', monospace;
-  --fs-xl: 20px;   /* tiêu đề trang */
-  --fs-md: 15px;   /* tiêu đề panel, tên bản ghi */
-  --fs-base: 13px; /* nội dung, nhãn, nút */
-  --fs-sm: 12px;   /* chú thích, cột phụ, badge */
+  /* Hệ số cỡ chữ do người dùng chọn (menu tài khoản); đặt qua html[data-font-scale]. */
+  --font-scale: 1;
+  --fs-xl: calc(20px * var(--font-scale));   /* tiêu đề trang */
+  --fs-md: calc(15px * var(--font-scale));   /* tiêu đề panel, tên bản ghi */
+  --fs-base: calc(13px * var(--font-scale)); /* nội dung, nhãn, nút */
+  --fs-sm: calc(12px * var(--font-scale));   /* chú thích, cột phụ, badge */
   --lh: 1.5;
   --fw-regular: 400;
   --fw-semibold: 600;
@@ -63,6 +65,10 @@
 
 /* ---------- Dark (mặc định) ----------
  * Một phần tử con mang data-theme="dark" (ví dụ lớp phủ trên màn hình bản đồ) luôn tối. */
+html[data-font-scale='110'] { --font-scale: 1.1; }
+html[data-font-scale='125'] { --font-scale: 1.25; }
+html[data-font-scale='140'] { --font-scale: 1.4; }
+
 html[data-theme='dark'],
 [data-theme='dark'] {
   color-scheme: dark;

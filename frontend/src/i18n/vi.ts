@@ -105,6 +105,11 @@ const base = {
   'common.themeLight': 'Sáng',
 
   // Header
+  'header.account': 'Tài khoản',
+  'header.openMenu': 'Mở menu tài khoản',
+  'header.fontSize': 'Cỡ chữ',
+  'header.languageVi': 'Tiếng Việt',
+  'header.languageEn': 'English',
   'header.searchPlaceholder': 'Tìm nghiên cứu, kịch bản, bản ghi…',
   'header.logout': 'Đăng xuất',
   'header.toggleTheme': 'Đổi giao diện sáng/tối',

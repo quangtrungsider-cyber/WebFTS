@@ -105,6 +105,11 @@ const base = {
   'common.themeLight': 'Light',
 
   // Header
+  'header.account': 'Account',
+  'header.openMenu': 'Open account menu',
+  'header.fontSize': 'Font size',
+  'header.languageVi': 'Tiếng Việt',
+  'header.languageEn': 'English',
   'header.searchPlaceholder': 'Search studies, scenarios, recordings…',
   'header.logout': 'Sign out',
   'header.toggleTheme': 'Toggle light/dark theme',
