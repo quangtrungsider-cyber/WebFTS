@@ -173,6 +173,7 @@ quyết định nghiệp vụ của Phase 5; dữ liệu ở đây không phụ 
 | REST `/api/ptb/airports`, `/api/ptb/<ICAO>?date=`, `/api/ptb/<ICAO>/procedures/<kind>/<name>`, `/history/...`, `/api/ptb/policy` (quyền `aixm.read`) | `WebATM/server/ptb_api.py` |
 | Gán độ cao/tốc độ vào geojson hiển thị (popup trên bản đồ), chạy lại cho cùng kết quả | `FTS Server/tools/airways/ptb/gan_rang_buoc_hien_thi.py` |
 | Xuất điểm + `khong_che` cho `*_rules.json` của bộ sinh kịch bản | `FTS Server/tools/airways/ptb/xuat_khong_che_kich_ban.py` |
+| Kiểm chứng Phase 6: bay 33 PTB RNP VVDN 35L qua engine, đo độ cao/tốc độ tại fix so với cả cửa sổ | `FTS Server/scenario/_gen_vvdn_ptb_rnp_cuaso.py`, `_verify_vvdn_ptb_rnp_cuaso.py`, báo cáo `scenario/BaoCao_KiemChung_VVDN_PTB_RNP_CuaSo.md` |
 
 Bất biến ngữ nghĩa mà `kiem_tra_schema.py` kiểm tra ngoài JSON Schema: `id` khớp `icao/kind/name` và
 duy nhất trong file; `seq` tăng dần trong một đoạn; `BETWEEN` có `lower_ft < upper_ft`; `AT` có hai biên
@@ -189,6 +190,11 @@ bằng nhau; `ft` khớp quy đổi từ `src`; `kt` khớp quy đổi; `fix` c�
    (`WebATM/server/ptb_targets.py`).
 3. Hình học hiển thị: chỉ gán ràng buộc cho PTB khớp tên (đúng tên, alias, biến thể); không dựng lại hình học
    cho VVPQ / VVTS / VVNB / VVCM trong Phase 5 (việc riêng sau).
+
+4. Kết quả Phase 6 (VVDN 35L, 33 tàu A320, 2026-12-09): chính sách gốc cho độ cao 190/192 fix trong cửa sổ (AT 75/75, sai số
+   ≤ 72 ft) nhưng tốc độ chỉ 22/35 và tàu bay sát biên (dư trung vị 0 ft). Biến thể CS2 (dự trữ 300 ft về phía trong cửa sổ,
+   giới hạn tốc độ đặt thêm ở fix liền trước, giữ tốc độ trên mọi waypoint) cho tốc độ 34/35, biên trên 27/27, biên dưới
+   87/90. **Chưa chốt** chính sách cuối: xem `scenario/BaoCao_KiemChung_VVDN_PTB_RNP_CuaSo.md` mục 6.
 
 Còn mở (cần đối chiếu chart): VVVH GUKAL 1H tại IDOTA (`+FL130 -2150`), VVDN KANGU lệch 548 m, VVPQ RNP X/Y/Z 10
 (MIHER 220 m → PQ501 900 m), 119 PTB không ghi đường CHC trên trang bảng.
