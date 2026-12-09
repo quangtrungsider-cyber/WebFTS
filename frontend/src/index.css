@@ -165,11 +165,16 @@ body {
 
 body {
   font-family: var(--font-sans);
-  font-size: var(--fs-base);
-  line-height: var(--lh);
   background-color: var(--bg);
   color: var(--text);
   overflow: hidden;
+}
+
+/* Cỡ chữ/độ cao dòng chỉ áp cho phần React; màn hình bản đồ (#legacy-simulation-container)
+ * giữ body 12px của style.css. */
+#react-root {
+  font-size: var(--fs-base);
+  line-height: var(--lh);
   -webkit-font-smoothing: antialiased;
 }
 
