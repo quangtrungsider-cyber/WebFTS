@@ -105,6 +105,7 @@ const base = {
   'common.themeLight': 'Sáng',
 
   // Header
+  'sidebar.brandSub': 'Mô phỏng fast-time · VATM',
   'header.account': 'Tài khoản',
   'header.openMenu': 'Mở menu tài khoản',
   'header.fontSize': 'Cỡ chữ',

@@ -105,6 +105,7 @@ const base = {
   'common.themeLight': 'Light',
 
   // Header
+  'sidebar.brandSub': 'Fast-time simulation · VATM',
   'header.account': 'Account',
   'header.openMenu': 'Open account menu',
   'header.fontSize': 'Font size',

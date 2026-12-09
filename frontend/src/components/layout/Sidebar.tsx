@@ -32,7 +32,7 @@ const Sidebar = () => {
       title={collapsed ? t(item.i18nKey) : undefined}
       className={({ isActive }) => `fts-nav__item ${child ? 'fts-nav__item--child' : ''} ${isActive ? 'is-active' : ''}`.trim()}
     >
-      <i className={item.icon} aria-hidden="true" />
+      <span className="fts-nav__icon"><i className={item.icon} aria-hidden="true" /></span>
       {!collapsed && <span className="fts-nav__label">{t(item.i18nKey)}</span>}
     </NavLink>
   );
@@ -52,16 +52,16 @@ const Sidebar = () => {
           className={`fts-nav__item ${active ? 'is-active' : ''}`.trim()}
           aria-expanded={isOpen}
         >
-          <i className={item.icon} aria-hidden="true" />
+          <span className="fts-nav__icon"><i className={item.icon} aria-hidden="true" /></span>
           {!collapsed && (
             <>
               <span className="fts-nav__label">{t(item.i18nKey)}</span>
-              <i className={`fts-nav__chevron fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`} aria-hidden="true" />
+              <i className={`fts-nav__chevron fa-solid fa-chevron-down ${isOpen ? 'is-open' : ''}`.trim()} aria-hidden="true" />
             </>
           )}
         </button>
         {!collapsed && isOpen && (
-          <div>{item.children.map(child => renderLeaf(child, true))}</div>
+          <div className="fts-nav__children">{item.children.map(child => renderLeaf(child, true))}</div>
         )}
       </div>
     );
@@ -70,17 +70,20 @@ const Sidebar = () => {
   return (
     <aside className={`fts-sidebar ${collapsed ? 'collapsed' : ''}`.trim()}>
       <div className="fts-sidebar__brand">
-        <i className="fa-solid fa-plane-departure" aria-hidden="true" />
+        <span className="fts-sidebar__logo" aria-hidden="true">
+          <i className="fa-solid fa-plane-departure" />
+        </span>
         {!collapsed && (
-          <span>
-            WebFTS <span className="fts-sidebar__brand-sub">VATM</span>
+          <span className="fts-sidebar__brand-text">
+            <span className="fts-sidebar__brand-name">WebFTS</span>
+            <span className="fts-sidebar__brand-sub">{t('sidebar.brandSub')}</span>
           </span>
         )}
       </div>
 
       <nav className="fts-nav" aria-label="main">
-        {NAVIGATION_GROUPS.map(group => (
-          <div key={group.key} className="fts-nav__group">
+        {NAVIGATION_GROUPS.map((group, index) => (
+          <div key={group.key} className="fts-nav__group" data-tint={index + 1}>
             {!collapsed && <div className="fts-nav__group-label">{t(group.i18nKey)}</div>}
             {group.items.map(item => renderItem(item))}
           </div>
@@ -91,11 +94,12 @@ const Sidebar = () => {
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
-          className="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon"
+          className="fts-sidebar__collapse"
           title={collapsed ? t('header.expandSidebar') : t('header.collapseSidebar')}
           aria-label={collapsed ? t('header.expandSidebar') : t('header.collapseSidebar')}
         >
           <i className={collapsed ? 'fa-solid fa-angles-right' : 'fa-solid fa-angles-left'} aria-hidden="true" />
+          {!collapsed && <span>{t('header.collapseSidebar')}</span>}
         </button>
       </div>
     </aside>
