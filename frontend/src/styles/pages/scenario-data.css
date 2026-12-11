@@ -201,3 +201,38 @@
 .sd-plain-list li + li {
   border-top: 1px solid var(--border);
 }
+
+/* ========== Tuyến bay SID/STAR — nguồn AIP (lớp PTB chuẩn) ========== */
+.sd-constraint {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+.sd-constraint__raw {
+  font-size: var(--fs-xs, 11px);
+}
+.sd-flag {
+  color: var(--warning);
+  font-size: 12px;
+}
+.sd-list-counts {
+  font-size: var(--fs-xs, 11px);
+  font-variant-numeric: tabular-nums;
+}
+.sd-list-foot {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.sd-chart-title {
+  margin-top: 2px;
+  font-style: italic;
+}
+.sd-table-note {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.sd-map-legend {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--border);
+}

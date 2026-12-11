@@ -58,6 +58,27 @@ def _tom_tat_ptb(p: dict) -> dict:
     }
 
 
+def _toa_do_fix_vong_cho(holdings: list[dict], waypoints: dict, geojson_path: Path) -> dict:
+    """fix vong cho -> {lat, lon, src}: tu waypoint list AIP, khong co thi tu hinh hoc hien thi
+    (src "hien_thi", can_xac_nhan); khong co o dau thi bo qua (khong bia toa do)."""
+    ket_qua: dict[str, dict] = {}
+    diem_phu: dict | None = None
+    for h in holdings:
+        fix = h.get("fix")
+        if not fix or fix in ket_qua:
+            continue
+        w = waypoints.get(fix)
+        if w and w.get("lat") is not None:
+            ket_qua[fix] = {"lat": w["lat"], "lon": w["lon"], "src": "AIP", "can_xac_nhan": False}
+            continue
+        if diem_phu is None:
+            diem_phu = doc_diem_hien_thi(geojson_path)
+        if fix in diem_phu:
+            lat, lon = diem_phu[fix]
+            ket_qua[fix] = {"lat": lat, "lon": lon, "src": "hien_thi", "can_xac_nhan": True}
+    return ket_qua
+
+
 def _lop_json(lop) -> dict:
     return {
         "kind": lop.kind, "id": lop.id, "effective_from": lop.effective_from.isoformat(),
@@ -102,6 +123,10 @@ def register_ptb_routes(app: Flask, data_dir: Path = DATA_DIR, geojson_dir: Path
             "procedures": [_tom_tat_ptb(p) for p in t.procedures],
             "withdrawn": [_tom_tat_ptb(p) for p in t.rut],
             "holdings": t.holdings, "waypoints": len(t.waypoints),
+            # Toa do cac fix vong cho (trang Tuyen bay SID/STAR ve vi tri vong cho). Them sau,
+            # khong doi `waypoints` (van la so dem) de giu tuong thich voi client cu.
+            "holding_fixes": _toa_do_fix_vong_cho(t.holdings, t.waypoints,
+                                                  geojson_dir / f"vatm_procedures_{t.icao}.geojson"),
         })
 
     @app.route("/api/ptb/<icao>/procedures/<kind>/<path:name>", methods=["GET"])
