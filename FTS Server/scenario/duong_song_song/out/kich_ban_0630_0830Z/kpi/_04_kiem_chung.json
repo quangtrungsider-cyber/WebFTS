@@ -1,0 +1,96 @@
+{
+ "tong": "12/13",
+ "kiem_tra": [
+  {
+   "ma": "K1",
+   "ten": "KPI được tính đúng trên bộ npz/csv hiện có",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "md5 npz + chuyen_truc.csv khớp kpi_tong_hop.json",
+   "cach_do": "md5"
+  },
+  {
+   "ma": "K2",
+   "ten": "Cùng 747 chặng, 664 chặng nền giống hệt từng mẫu ở B0/B0'/S1",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "747 chặng, 664 nền, 0 nền khác nhau",
+   "cach_do": "so sánh mảng t/lat/lon/fl"
+  },
+  {
+   "ma": "K3",
+   "ten": "S1: mọi mẫu pha trên đường cách tim đường gán < 0,3 NM và tiến đúng chiều một chiều",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "24531 mẫu, lệch lớn nhất 0.000 NM, sai chiều [], thiếu pha []",
+   "cach_do": "haversine điểm-đoạn theo airways_rnav2_draft.json"
+  },
+  {
+   "ma": "K4",
+   "ten": "S1: mọi mực giữ ≥60 s trên đường đúng khung chẵn/lẻ; mực cao nhất = fl_S1 và ≤ RFL thật",
+   "ket_qua": "KHÔNG ĐẠT",
+   "so_lieu": "2 lỗi [('VJC143', 'Q21', 320, '320', '320', [290]), ('HVN173', 'Q17', 320, '320', '320', [312])]",
+   "cach_do": "unique FL của mẫu pha trên đường"
+  },
+  {
+   "ma": "K5",
+   "ten": "B0'/S1: thời gian tăng chặt; phần giả lập có tốc độ suy ra 100–650 kt và góc đổi hướng ≤ 95°",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "t xấu [], v xấu [], góc lớn nhất 84.9°; cú nhảy >650 kt trong phần ADS-B thật giữ lại (có sẵn ở B0): ['CQN2096', 'CSN8160', 'HVN1396', 'HVN7622', 'MAS753', 'SIA191', 'SIA196', 'VJC467']",
+   "cach_do": "haversine giữa mẫu liên tiếp"
+  },
+  {
+   "ma": "K6",
+   "ten": "Giữ nguyên callsign/ATOT/điểm xuất phát và hình học phần hạ cánh thật",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "0 lỗi []",
+   "cach_do": "so mẫu đầu và đuôi với B0"
+  },
+  {
+   "ma": "K7",
+   "ten": "Gán đường tái suy độc lập từ rules.json khớp CSV (chuyến theo quy tắc người dùng), chuyến suy diễn không khớp quy tắc nào",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "56 chuyến theo quy tắc, 0 lệch []",
+   "cach_do": "duyệt uu_tien theo thứ tự Q16, Q21, Q17, Q20 cùng chiều"
+  },
+  {
+   "ma": "K8",
+   "ten": "Đếm lại xung đột đường dài (cả hai ≥FL200) bằng haversine, duyệt cặp thô",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "độc lập {'B0': 2, 'B0p': 9, 'S1': 13} / KPI {'B0': 2, 'B0p': 9, 'S1': 13}",
+   "cach_do": "lưới 10 s, gộp mốc cách ≤ 2 bước"
+  },
+  {
+   "ma": "K9",
+   "ten": "Khoảng cách tim đường tới biên giới Lào/Campuchia (sai khác < 0,3 km, cùng kết luận ngưỡng 13,7 km)",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "độc lập {'Q16': 11.89, 'Q21': 26.73, 'Q17': 41.55, 'Q20': 56.39} / KPI {'Q16': 11.86, 'Q21': 26.67, 'Q17': 41.44, 'Q20': 56.25}",
+   "cach_do": "haversine tới đỉnh đường biên, điểm làm dày 0,5 km"
+  },
+  {
+   "ma": "K10",
+   "ten": "Số chuyến trục trên từng đường S1 trong cửa sổ",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "độc lập {'Q21': 14, 'Q20': 16, 'Q16': 25, 'Q17': 17} / KPI {'Q16': 25, 'Q17': 17, 'Q20': 16, 'Q21': 14}",
+   "cach_do": "đếm chuyến có mẫu pha trên đường ≥FL200 trong cửa sổ"
+  },
+  {
+   "ma": "K11",
+   "ten": "Chênh thời gian bay S1−B0 từng chuyến khớp Bước 2 (±1 s), trung bình khớp Bước 3",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "0 chuyến lệch, trung bình độc lập 63.97 s / KPI 63.96 s",
+   "cach_do": "t cuối − t đầu từ npz"
+  },
+  {
+   "ma": "K12",
+   "ten": "Nhiên liệu BADA cho mọi chuyến A321 (ba cột) tự tích phân khớp Bước 3 (±2 %)",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "159 phép tính, 0 lệch []",
+   "cach_do": "đọc PTF riêng, hình thang theo thời gian"
+  },
+  {
+   "ma": "K13",
+   "ten": "PIAC ≥FL200 của HAN PK3 và HCM PK1 (shapely, nội suy riêng)",
+   "ket_qua": "ĐẠT",
+   "so_lieu": "độc lập {'B0': {'HAN PK3': 21, 'HCM PK1': 19}, 'B0p': {'HAN PK3': 20, 'HCM PK1': 19}, 'S1': {'HAN PK3': 20, 'HCM PK1': 20}} / KPI {'B0': {'HAN PK3': 21, 'HCM PK1': 19}, 'B0p': {'HAN PK3': 20, 'HCM PK1': 19}, 'S1': {'HAN PK3': 20, 'HCM PK1': 20}}",
+   "cach_do": "point-in-polygon shapely trên lưới 10 s"
+  }
+ ]
+}

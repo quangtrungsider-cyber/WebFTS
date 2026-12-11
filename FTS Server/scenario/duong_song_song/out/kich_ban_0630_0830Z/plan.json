@@ -1,0 +1,62 @@
+{
+ "cua_so": {
+  "t_bat_dau_s": 109800.0,
+  "t_ket_thuc_s": 117000.0,
+  "utc": "05/06/2026 06:30Z-08:30Z",
+  "gio_vn": "13:30-15:30",
+  "ly_do": "Cửa sổ 120 phút có tổng tải chặng trục Q1/Q2 lớn nhất (273 bin-chặng, đỉnh 38 chuyến đồng thời trên FL200) theo _01_tien_xu_ly_adsb.py; người dùng chọn 2026-12-11."
+ },
+ "so_chang": 747,
+ "so_chang_nen": 664,
+ "so_chang_truc": 83,
+ "so_tong_hop_ok": 83,
+ "giu_that": {},
+ "phan_bo_S1": {
+  "Q17": 20,
+  "Q21": 18,
+  "Q20": 19,
+  "Q16": 26
+ },
+ "phan_bo_S1_theo_quy_tac": {
+  "Q17|VVNB -> VVDN/vệ tinh": 12,
+  "Q21|VVNB -> VVTS/Tây Nam": 12,
+  "Q20|mặc định N->B khác (suy diễn)": 3,
+  "Q20|vệ tinh Đông đi Bắc": 6,
+  "Q16|VVTS/Tây Nam đi Bắc khác (suy diễn)": 12,
+  "Q21|VVDN -> VVTS": 3,
+  "Q16|VVTS -> VVNB/VVDN": 11,
+  "Q21|VVNB -> khác (suy diễn)": 2,
+  "Q16|Tây/Tây Nam -> VVNB": 3,
+  "Q17|VVCI/VVVD/Bắc Trung đi Nam": 7,
+  "Q20|VVDN đi Bắc (suy diễn: DAN nằm trên Q20)": 8,
+  "Q17|mặc định B->N khác (suy diễn)": 1,
+  "Q20|Nam/Đông Nam -> VVCI/VVVD": 2,
+  "Q21|khác -> VVTS (suy diễn)": 1
+ },
+ "so_quy_tac_can_xac_nhan": 27,
+ "so_ha_muc_S1": 0,
+ "neo_hat_canh": {
+  "TMA_PROXY_FL150": 21,
+  "STAR": 56,
+  "ROI_HANH_LANG": 6
+ },
+ "truc_tiep_khong_vao_duong_S1": 0,
+ "chenh_quang_duong_toan_tuyen_nm": {
+  "B0p_tru_B0_trung_binh": 5.2,
+  "S1_tru_B0_trung_binh": 6.5
+ },
+ "chenh_thoi_gian_den_s_trung_binh": {
+  "B0p": 53.5,
+  "S1": 64.0
+ },
+ "md5_dau_vao": {
+  "chang_bay_20260605.csv": "553497412747f97b22712ec73c72f1a3",
+  "rules.json": "84642dae69c57a922dd6f82d7667b720"
+ },
+ "ma_pha": {
+  "REAL": 0,
+  "TMA_PROXY": 1,
+  "TRANSITION": 2,
+  "ENROUTE_NEW": 3
+ }
+}

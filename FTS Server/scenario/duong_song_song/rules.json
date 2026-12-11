@@ -1,0 +1,295 @@
+{
+ "ten": "duong_song_song_q16_q21_q17_q20",
+ "mo_ta": "So sánh hiện trạng trục Bắc-Nam (Q1/Q2) với mạng 4 đường RNAV2 song song một chiều Q16 | Q21 | Q17 | Q20 (Tây -> Đông, cách nhau 8 NM) trên dữ liệu ADS-B thật ngày 05/06/2026. Ba cột: B0 = ADS-B thật, B0' = quỹ đạo tổng hợp trên Q1/Q2 cùng phương pháp nối, S1 = 4 đường mới.",
+ "phien_ban": "2026-12-11",
+ "_yeu_cau_nguoi_dung": {
+  "2026-12-11": [
+   "Chỉ dựng kịch bản cho 1-2 giờ đông nhất, không dựng 24 h. Tiền xử lý cả ngày chỉ để chọn cửa sổ cao điểm.",
+   "Báo cáo ba cột B0 / B0' / S1. An toàn và tải so B0' với S1; hiệu quả quãng đường/thời gian so B0 với S1.",
+   "Biên giới Lào-Campuchia dùng nguồn mở (Natural Earth hoặc GADM), ghi rõ nguồn và độ chính xác.",
+   "Cặp sân bay suy từ điểm đầu/cuối quỹ đạo; loại tàu bay khớp callsign với lịch bay 22/02/2026, phần còn lại gán theo hãng và gắn cờ can_xac_nhan.",
+   "Tên gọi: Q1A = Q20, Q2A = Q21."
+  ]
+ },
+ "nguon": {
+  "adsb": {
+   "duong_dan": "D:/OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH/Coding/Code gốc/Dự án FTS/ADSB FPL/r72_tracks_20260605/r72_tracks_20260605.csv",
+   "ngay": "2026-06-05",
+   "ghi_chu": [
+    "Cột fir_id sai gần toàn bộ (4.131.858 VVHN / 9 VVHM) -> không dùng, lọc theo tọa độ.",
+    "Cột ground_speed_kt thực chất là m/s (đã xác nhận trong acc_han_sectorization/_01_extract_tracks.py) -> nhân 1.943844.",
+    "flight_id = callsign-ngày nên một callsign bay 2 lượt trong ngày có cùng flight_id -> tách chặng theo khoảng trống thời gian."
+   ]
+  },
+  "duong_hk_moi": {
+   "file": "WebATM/static/data/airways/airways_rnav2_draft.json",
+   "tai_lieu": "Thông số đường HK RNAV2 và điều kiện sử dụng.docx, dự thảo sau họp 16.9.2026 (chưa công bố AIP)",
+   "ma": [
+    "Q16",
+    "Q21",
+    "Q17",
+    "Q20"
+   ]
+  },
+  "duong_hk_hien_huu": {
+   "file": "WebATM/static/data/vatm_kmz/vatm_ats_routes.geojson",
+   "ma": [
+    "Q1",
+    "Q2"
+   ],
+   "ghi_chu": "Hình học nominal từ KMZ VATM 2026-04-20; không có tên điểm, dùng đỉnh đoạn làm điểm báo cáo."
+  },
+  "san_bay": {
+   "file": "FTS Server/bluesky/resources/navdata/airports.dat",
+   "ghi_chu": "20 sân bay VV có ARP. Thiếu VVVD, VVDH, VVTX, VVCM, VVRG -> lấy trung vị điểm cuối các IAP trong procedures_all_nominal_tracks.geojson (đầu đường CHC) làm điểm tham chiếu.",
+   "san_bay_bo_sung_tu_iap": [
+    "VVVD",
+    "VVDH",
+    "VVTX",
+    "VVCM",
+    "VVRG"
+   ],
+   "can_xac_nhan": true,
+   "ly_do_can_xac_nhan": "Điểm cuối IAP là ngưỡng/MAPt đường CHC, lệch ARP tối đa ~2 km; đủ cho bán kính nhận diện 10 NM nhưng không phải ARP công bố."
+  },
+  "lich_bay": {
+   "file": "WebATM/static/data/traffic/normalized/fpl_20260222_normalized.csv",
+   "ghi_chu": "Lịch bay ngày 22/02/2026, khác ngày ADS-B; chỉ dùng để tra loại tàu bay và đối chiếu cặp sân bay theo callsign.",
+   "can_xac_nhan": true
+  },
+  "phan_khu": {
+   "file": "WebATM/static/data/vatm_kmz/vatm_acc_fir_sectors.geojson",
+   "acc_han": {
+    "PK1": "VATM_000587",
+    "PK2": "VATM_000588",
+    "PK3": "VATM_000589",
+    "PK4": "VATM_000590"
+   },
+   "acc_hcm_ten": [
+    "SECTOR 1",
+    "SECTOR 2",
+    "SECTOR 3",
+    "SECTOR 6",
+    "SECTOR 7"
+   ],
+   "ghi_chu": "Bỏ VATM_000591 (mảnh polygon lỗi, xem _01_extract_tracks.py)."
+  },
+  "bien_gioi": {
+   "nguon": "Natural Earth admin-0 countries 1:10m hoặc GADM 4.1 (VNM, LAO, KHM)",
+   "trang_thai": "chưa tải",
+   "can_xac_nhan": true,
+   "ly_do_can_xac_nhan": "Nguồn mở, không phải đường biên giới pháp lý VATM/Bộ Ngoại giao công bố."
+  }
+ },
+ "tien_xu_ly": {
+  "mui_gio_dia_phuong_h": 7,
+  "khoang_trong_tach_chang_s": 1200,
+  "toc_do_ngam_toi_da_kt": 700,
+  "fl_toi_da_hop_le": 500,
+  "so_diem_toi_thieu_moi_chang": 20,
+  "thoi_gian_toi_thieu_moi_chang_s": 300,
+  "ban_kinh_nhan_dien_san_bay_nm": 10,
+  "fl_toi_da_tai_san_bay": 100,
+  "rfl_thoi_gian_bay_bang_toi_thieu_s": 180,
+  "fl_duong_dai": 200,
+  "hanh_lang_q1_q2_nm": 10,
+  "ty_le_diem_trong_hanh_lang_toi_thieu": 0.5,
+  "buoc_cua_so_cao_diem_min": 15,
+  "do_dai_cua_so_cao_diem_min": [
+   60,
+   120
+  ],
+  "khoang_lap_s": 2.0,
+  "dung_sai_vi_tri_km": 1.5,
+  "_ghi_chu": [
+   "khoang_lap_s: hai điểm cách < 2 s coi là một điểm bị nhiều đầu thu báo lại (150 810 điểm trong 1,5 triệu dòng đầu).",
+   "dung_sai_vi_tri_km: nhiễu vị trí giữa các đầu thu ~1-1,5 km; điểm chỉ bị loại khi quãng đường > v_max*dt + dung sai.",
+   "Đầu mút EXT/UNK_LOW được điền từ lịch bay 22/02 khi đầu mút kia khớp lịch (track bắt đầu giữa trời do mất dữ liệu ADS-B)."
+  ]
+ },
+ "noi_quy_dao": {
+  "fl_thoat_tma_khoi_hanh": 150,
+  "fl_bat_dau_duong_moi": 200,
+  "goc_nhap_toi_da_deg": 90,
+  "diem_dau_star_hien_huu": {
+   "VVNB": {
+    "BIVIM": {
+     "lat": 19.509444,
+     "lon": 106.107778,
+     "nguon": "ptb/base/AIRAC-2026-10-29/VVNB.json"
+    },
+    "BISON": {
+     "lat": 20.433333,
+     "lon": 105.641667,
+     "nguon": "ptb/base/AIRAC-2026-10-29/VVNB.json"
+    }
+   },
+   "VVDN": {
+    "LATOM": {
+     "lat": 14.879444,
+     "lon": 107.843611,
+     "nguon": "ptb/base/AIRAC-2026-10-29/VVDN.json"
+    },
+    "HAMIN": {
+     "lat": 17.129723,
+     "lon": 107.677778,
+     "nguon": "bluesky/resources/navdata/fix.dat"
+    }
+   },
+   "VVTS": {
+    "DOVIN": {
+     "lat": 11.916944,
+     "lon": 108.108056,
+     "nguon": "ptb/base/AIRAC-2026-10-29/VVTS.json"
+    },
+    "AC": {
+     "lat": 10.939167,
+     "lon": 107.188333,
+     "nguon": "đỉnh cuối Q1 trong vatm_ats_routes.geojson (Q1 kết thúc tại NDB AC theo phương án 2024)",
+     "can_xac_nhan": true
+    }
+   }
+  },
+  "ghi_chu": [
+   "Phần khởi hành giữ quỹ đạo thật tới điểm đầu tiên đạt fl_thoat_tma_khoi_hanh; từ đó bay thẳng tới điểm đầu tiên phía trước trên đường được gán có góc nhập <= goc_nhap_toi_da_deg.",
+   "Phần hạ cánh giữ quỹ đạo thật từ điểm thật gần nhất với điểm đầu STAR mà chuyến bay thật đã qua (trong ban_kinh_khop_diem_star_nm); nếu sân bay không có trong danh mục hoặc không khớp thì dùng điểm thật đầu tiên xuống dưới fl_thoat_tma_khoi_hanh trong pha giảm độ cao cuối (ranh TMA proxy).",
+   "Hồ sơ FL và tốc độ mặt đất của đoạn đường dài thật được dùng lại theo tỷ lệ quãng đường; mực bay bằng thay bằng mực đúng khung chẵn/lẻ không cao hơn RFL.",
+   "STAR không được tối ưu lại: dùng đúng điểm đầu STAR mà chuyến thật đã bay (hạn chế đã biết).",
+   "B0' dùng cùng cơ chế với S1 nhưng trên hình học Q1 (B->N) / Q2 (N->B) từ KMZ."
+  ],
+  "ban_kinh_khop_diem_star_nm": 15,
+  "buoc_lay_mau_tong_hop_s": 10,
+  "lam_tron_muc_bay_bang_tren_duong": {
+   "nguong_bay_bang_ft_min": 300,
+   "nua_cua_so_s": 30,
+   "tu_fl": 200,
+   "ly_do": "Hồ sơ FL thật dùng lại cho phần trên đường giữ cả các mực trung gian khi lên tầng dần (FL280->300->320); ADS-B báo các mực đó lệch 100 ft (FL359, FL309). Mẫu bay bằng (|Vz|<=300 ft/min, từ FL200) được làm tròn về mực chẵn trăm để quỹ đạo giả lập đúng khung chẵn/lẻ. Phát hiện bởi _04 K4 ngày 2026-12-11."
+  }
+ },
+ "phan_bo_duong": {
+  "Q16": {
+   "chieu": "N->B",
+   "khung_muc_bay": "le",
+   "uu_tien": [
+    "VVTS->VVNB",
+    "VVTS->VVDN",
+    "{TAY_NAM}->VVNB"
+   ]
+  },
+  "Q21": {
+   "chieu": "B->N",
+   "khung_muc_bay": "chan",
+   "uu_tien": [
+    "VVNB->VVTS",
+    "VVDN->VVTS",
+    "VVNB->{TAY_NAM}"
+   ]
+  },
+  "Q17": {
+   "chieu": "B->N",
+   "khung_muc_bay": "chan",
+   "uu_tien": [
+    "VVNB->VVDN",
+    "VVNB->{VE_TINH}",
+    "{VVCI,VVVD,BAC_TRUNG}->{NAM,DONG,TAY_NAM}"
+   ]
+  },
+  "Q20": {
+   "chieu": "N->B",
+   "khung_muc_bay": "le",
+   "uu_tien": [
+    "{NAM,DONG_NAM}->{VVCI,VVVD}",
+    "{VE_TINH_DONG}->BAC"
+   ]
+  },
+  "nhom_san_bay": {
+   "TAY_NAM": [
+    "VVCT",
+    "VVPQ",
+    "VVCS",
+    "VVDL",
+    "VVBM",
+    "VVPK",
+    "VVRG",
+    "VVCM"
+   ],
+   "NAM": [
+    "VVTS",
+    "VVCT",
+    "VVPQ",
+    "VVCS",
+    "VVCM",
+    "VVRG"
+   ],
+   "DONG_NAM": [
+    "VVCR",
+    "VVNT",
+    "VVPR",
+    "VVTH",
+    "VVPC"
+   ],
+   "BAC_TRUNG": [
+    "VVVH",
+    "VVTX",
+    "VVDH",
+    "VVPB"
+   ],
+   "VE_TINH": [
+    "VVPB",
+    "VVCA",
+    "VVPK",
+    "VVPC",
+    "VVBM",
+    "VVDL",
+    "VVCR",
+    "VVTH",
+    "VVVH",
+    "VVDH",
+    "VVTX"
+   ],
+   "VE_TINH_DONG": [
+    "VVCR",
+    "VVTH",
+    "VVPC",
+    "VVCA",
+    "VVPB"
+   ]
+  },
+  "muc_bay": {
+   "quy_tac": "Lấy mực bay gần nhất đúng khung chẵn/lẻ và không cao hơn RFL của baseline; ghi lại số chuyến bị hạ 1 000 ft.",
+   "can_xac_nhan": true
+  }
+ },
+ "nguong_kpi": {
+  "xung_dot_ngang_nm": 5.0,
+  "xung_dot_cao_ft": 1000,
+  "tiem_can_cap_nguoc_chieu_nm": 7.0,
+  "cap_nguoc_chieu": [
+   [
+    "Q16",
+    "Q21"
+   ],
+   [
+    "Q17",
+    "Q20"
+   ]
+  ],
+  "bien_gioi_toi_thieu_km": 13.7,
+  "fl_loc_duong_dai": 200,
+  "he_so_co2_kg_tren_kg_nhien_lieu": 3.16,
+  "xu_ly_nhieu_do_cao": {
+   "lam_tron_fl_mau_bay_bang": true,
+   "nguong_bay_bang_ft_min": 300,
+   "toc_do_dung_sai_phan_s": 60,
+   "ly_do": "ADS-B báo độ cao theo bậc 25 ft và lệch ±100 ft so với mực bay chỉ định; hai tàu bay bằng cách nhau 1000 ft thường hiện 900-990 ft. Không làm tròn sẽ đếm cặp phân cách đúng chuẩn là xung đột. FL nguyên (bậc 100 ft) với bước 10 s cho tốc độ đứng giả 600 ft/min nên dùng sai phân ±30 s."
+  }
+ },
+ "seed": 20260605,
+ "cua_so_cao_diem": {
+  "t_bat_dau_s": 109800.0,
+  "t_ket_thuc_s": 117000.0,
+  "utc": "05/06/2026 06:30Z-08:30Z",
+  "gio_vn": "13:30-15:30",
+  "ly_do": "Cửa sổ 120 phút có tổng tải chặng trục Q1/Q2 lớn nhất (273 bin-chặng, đỉnh 38 chuyến đồng thời trên FL200) theo _01_tien_xu_ly_adsb.py; người dùng chọn 2026-12-11."
+ }
+}

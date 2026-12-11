@@ -1,0 +1,413 @@
+{
+ "nguon_csv": "D:\\OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH\\Coding\\Code gốc\\Dự án FTS\\ADSB FPL\\r72_tracks_20260605\\r72_tracks_20260605.csv",
+ "so_diem_sach": 3778125,
+ "so_chang": 4660,
+ "qc": {
+  "dong_hong": 6552,
+  "toa_do_hoac_fl_vo_ly": 5,
+  "diem_trung_thoi_gian": 3527,
+  "diem_lap_gan_cung_thoi_diem": 332187,
+  "diem_nhay_vo_ly": 4307,
+  "chang_qua_ngan_bo": 469
+ },
+ "phan_loai": {
+  "NEN": 4159,
+  "TRUC_Q1": 248,
+  "TRUC_Q2": 253
+ },
+ "nguon_loai_tau_bay": {
+  "lich_bay_22_02": 1063,
+  "khong_ro": 3085,
+  "theo_hang(can_xac_nhan)": 512
+ },
+ "nguon_loai_tau_bay_truc": {
+  "theo_hang(can_xac_nhan)": 243,
+  "khong_ro": 44,
+  "lich_bay_22_02": 214
+ },
+ "khop_lich_truc": {
+  "khong_co_lich": 287,
+  "khop": 191,
+  "lech": 23
+ },
+ "cap_san_bay_truc_top": [
+  [
+   "VVTS-VVNB",
+   55
+  ],
+  [
+   "VVNB-VVTS",
+   52
+  ],
+  [
+   "VVNB-VVDN",
+   39
+  ],
+  [
+   "VVDN-VVNB",
+   36
+  ],
+  [
+   "VVTS-VVDN",
+   31
+  ],
+  [
+   "VVDN-VVTS",
+   26
+  ],
+  [
+   "VVNB-EXT",
+   15
+  ],
+  [
+   "VVTS-EXT",
+   14
+  ],
+  [
+   "EXT-VVTS",
+   12
+  ],
+  [
+   "VVPB-VVTS",
+   12
+  ],
+  [
+   "VVCR-VVNB",
+   12
+  ],
+  [
+   "EXT-VVNB",
+   11
+  ],
+  [
+   "VVCI-VVTS",
+   11
+  ],
+  [
+   "VVTS-VVCI",
+   11
+  ],
+  [
+   "VVNB-VVCR",
+   11
+  ],
+  [
+   "VVTS-VVPB",
+   10
+  ],
+  [
+   "VVPC-VVNB",
+   9
+  ],
+  [
+   "VVVH-VVTS",
+   9
+  ],
+  [
+   "EXT-EXT",
+   7
+  ],
+  [
+   "VVTS-VVPC",
+   7
+  ],
+  [
+   "VVNB-VVPC",
+   7
+  ],
+  [
+   "VVCT-VVNB",
+   7
+  ],
+  [
+   "VVTS-VVVH",
+   7
+  ],
+  [
+   "VVNB-VVCT",
+   6
+  ],
+  [
+   "VVNB-VVPB",
+   6
+  ],
+  [
+   "EXT-VVDN",
+   5
+  ],
+  [
+   "VVPB-VVNB",
+   5
+  ],
+  [
+   "VVPK-VVTS",
+   4
+  ],
+  [
+   "VVBM-VVNB",
+   4
+  ],
+  [
+   "VVPK-VVNB",
+   4
+  ],
+  [
+   "VVNB-VVPK",
+   3
+  ],
+  [
+   "VVTS-VVDH",
+   3
+  ],
+  [
+   "VVTX-VVTS",
+   3
+  ],
+  [
+   "VVNB-VVTH",
+   3
+  ],
+  [
+   "VVDH-VVTS",
+   3
+  ],
+  [
+   "VVTS-VVCA",
+   3
+  ],
+  [
+   "VVNB-VVBM",
+   3
+  ],
+  [
+   "VVCA-VVTS",
+   3
+  ],
+  [
+   "VVTS-VVTX",
+   3
+  ],
+  [
+   "VVDN-VVCI",
+   2
+  ]
+ ],
+ "san_bay_tham_chieu": {
+  "VVBM": {
+   "lat": 12.668,
+   "lon": 108.12,
+   "nguon": "airports.dat"
+  },
+  "VVCA": {
+   "lat": 15.406,
+   "lon": 108.706,
+   "nguon": "airports.dat"
+  },
+  "VVCI": {
+   "lat": 20.819,
+   "lon": 106.725,
+   "nguon": "airports.dat"
+  },
+  "VVCM": {
+   "lat": 9.173603343188269,
+   "lon": 105.176728777778,
+   "nguon": "trung_vi_cuoi_IAP_KMZ(can_xac_nhan)"
+  },
+  "VVCR": {
+   "lat": 11.998,
+   "lon": 109.219,
+   "nguon": "airports.dat"
+  },
+  "VVCS": {
+   "lat": 8.732,
+   "lon": 106.633,
+   "nguon": "airports.dat"
+  },
+  "VVCT": {
+   "lat": 10.085,
+   "lon": 105.712,
+   "nguon": "airports.dat"
+  },
+  "VVDB": {
+   "lat": 21.397,
+   "lon": 103.008,
+   "nguon": "airports.dat"
+  },
+  "VVDH": {
+   "lat": 17.5148943213834,
+   "lon": 106.607796378912,
+   "nguon": "trung_vi_cuoi_IAP_KMZ(can_xac_nhan)"
+  },
+  "VVDN": {
+   "lat": 16.044,
+   "lon": 108.199,
+   "nguon": "airports.dat"
+  },
+  "VVGL": {
+   "lat": 21.041,
+   "lon": 105.886,
+   "nguon": "airports.dat"
+  },
+  "VVKP": {
+   "lat": 21.395,
+   "lon": 106.261,
+   "nguon": "airports.dat"
+  },
+  "VVNB": {
+   "lat": 21.221,
+   "lon": 105.807,
+   "nguon": "airports.dat"
+  },
+  "VVNT": {
+   "lat": 12.227,
+   "lon": 109.192,
+   "nguon": "airports.dat"
+  },
+  "VVPB": {
+   "lat": 16.401,
+   "lon": 107.703,
+   "nguon": "airports.dat"
+  },
+  "VVPC": {
+   "lat": 13.955,
+   "lon": 109.042,
+   "nguon": "airports.dat"
+  },
+  "VVPK": {
+   "lat": 14.005,
+   "lon": 108.017,
+   "nguon": "airports.dat"
+  },
+  "VVPQ": {
+   "lat": 10.227,
+   "lon": 103.967,
+   "nguon": "airports.dat"
+  },
+  "VVPR": {
+   "lat": 11.633,
+   "lon": 108.952,
+   "nguon": "airports.dat"
+  },
+  "VVRG": {
+   "lat": 9.95934606930494,
+   "lon": 105.142388032356,
+   "nguon": "trung_vi_cuoi_IAP_KMZ(can_xac_nhan)"
+  },
+  "VVTH": {
+   "lat": 13.05,
+   "lon": 109.334,
+   "nguon": "airports.dat"
+  },
+  "VVTS": {
+   "lat": 10.819,
+   "lon": 106.652,
+   "nguon": "airports.dat"
+  },
+  "VVTX": {
+   "lat": 19.8931264558876,
+   "lon": 105.500760281874,
+   "nguon": "trung_vi_cuoi_IAP_KMZ(can_xac_nhan)"
+  },
+  "VVVD": {
+   "lat": 21.0732926111111,
+   "lon": 107.3909436805555,
+   "nguon": "trung_vi_cuoi_IAP_KMZ(can_xac_nhan)"
+  },
+  "VVVH": {
+   "lat": 18.738,
+   "lon": 105.671,
+   "nguon": "airports.dat"
+  }
+ },
+ "can_xac_nhan": {
+  "san_bay_bo_sung_tu_iap": [
+   "VVVD",
+   "VVDH",
+   "VVTX",
+   "VVCM",
+   "VVRG"
+  ],
+  "so_chang_loai_theo_hang": 512,
+  "so_chang_cap_lech_lich": 786,
+  "so_chang_dau_mut_tu_lich": 30,
+  "khoang_mat_du_lieu": [
+   {
+    "tu": "05/06 00:50Z",
+    "den": "05/06 00:55Z",
+    "t_tu_s": 89400.0,
+    "t_den_s": 89700.0
+   }
+  ],
+  "ghi_chu": [
+   "Cột fir_id sai gần toàn bộ (4.131.858 VVHN / 9 VVHM) -> không dùng, lọc theo tọa độ.",
+   "Cột ground_speed_kt thực chất là m/s (đã xác nhận trong acc_han_sectorization/_01_extract_tracks.py) -> nhân 1.943844.",
+   "flight_id = callsign-ngày nên một callsign bay 2 lượt trong ngày có cùng flight_id -> tách chặng theo khoảng trống thời gian."
+  ]
+ },
+ "top_cua_so": {
+  "60_phut": [
+   {
+    "bat_dau": "05/06 07:00Z (≈14:00 giờ VN)",
+    "t_bat_dau_s": 111600.0,
+    "dinh_15phut": 38,
+    "tong_bin_chang": 150
+   },
+   {
+    "bat_dau": "05/06 07:15Z (≈14:15 giờ VN)",
+    "t_bat_dau_s": 112500.0,
+    "dinh_15phut": 38,
+    "tong_bin_chang": 149
+   },
+   {
+    "bat_dau": "05/06 02:45Z (≈09:45 giờ VN)",
+    "t_bat_dau_s": 96300.0,
+    "dinh_15phut": 39,
+    "tong_bin_chang": 147
+   },
+   {
+    "bat_dau": "05/06 02:30Z (≈09:30 giờ VN)",
+    "t_bat_dau_s": 95400.0,
+    "dinh_15phut": 39,
+    "tong_bin_chang": 146
+   },
+   {
+    "bat_dau": "05/06 06:45Z (≈13:45 giờ VN)",
+    "t_bat_dau_s": 110700.0,
+    "dinh_15phut": 38,
+    "tong_bin_chang": 145
+   }
+  ],
+  "120_phut": [
+   {
+    "bat_dau": "05/06 02:30Z (≈09:30 giờ VN)",
+    "t_bat_dau_s": 95400.0,
+    "dinh_15phut": 39,
+    "tong_bin_chang": 274
+   },
+   {
+    "bat_dau": "05/06 06:30Z (≈13:30 giờ VN)",
+    "t_bat_dau_s": 109800.0,
+    "dinh_15phut": 38,
+    "tong_bin_chang": 273
+   },
+   {
+    "bat_dau": "05/06 02:15Z (≈09:15 giờ VN)",
+    "t_bat_dau_s": 94500.0,
+    "dinh_15phut": 39,
+    "tong_bin_chang": 272
+   },
+   {
+    "bat_dau": "05/06 02:00Z (≈09:00 giờ VN)",
+    "t_bat_dau_s": 93600.0,
+    "dinh_15phut": 39,
+    "tong_bin_chang": 270
+   },
+   {
+    "bat_dau": "05/06 02:45Z (≈09:45 giờ VN)",
+    "t_bat_dau_s": 96300.0,
+    "dinh_15phut": 39,
+    "tong_bin_chang": 270
+   }
+  ]
+ }
+}
