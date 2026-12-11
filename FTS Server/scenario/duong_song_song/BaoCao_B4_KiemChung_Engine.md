@@ -28,7 +28,7 @@ Script không import bộ sinh quỹ đạo, script KPI hay thư viện `traject
 
 ## 2. Kịch bản `.scn` và chạy engine `_05_xuat_scn.py`
 
-Ba file `scn/DSS-{B0,B0P,S1}-0700-0800Z.scn`, 06:55–08:00Z (đệm 5 phút), 536 / 536 / 535 tàu bay, ~102 600 lệnh `MOVE` nhịp 10 s, CAS quy đổi từ GS bằng `windkit.gs_to_cas_kt`, `DEL` khi chặng kết thúc, bỏ 4 mục tiêu mặt đất không bao giờ vượt FL010. S1 thiếu VJC133 vì ở S1 chuyến này hạ cánh sớm 63 s và kết thúc trước 06:55Z. Bộ phát hiện xung đột của engine bật ở chế độ STATEBASED, vùng bảo vệ 5 NM / 1000 ft, không giải quyết. Mỗi cột chạy headless 80–90 s.
+Ba file `FTS Server/scenario/DSS-{B0,B0P,S1}-0700-0800Z.scn` (đặt ở thư mục gốc để trình chọn kịch bản trên web liệt kê được), 06:55–08:00Z (đệm 5 phút), 536 / 536 / 535 tàu bay, ~102 600 lệnh `MOVE` nhịp 10 s, CAS quy đổi từ GS bằng `windkit.gs_to_cas_kt`, `DEL` khi chặng kết thúc, bỏ 4 mục tiêu mặt đất không bao giờ vượt FL010. S1 thiếu VJC133 vì ở S1 chuyến này hạ cánh sớm 63 s và kết thúc trước 06:55Z. Bộ phát hiện xung đột của engine bật ở chế độ STATEBASED, vùng bảo vệ 5 NM / 1000 ft, không giải quyết. Mỗi cột chạy headless 80–90 s.
 
 | 07:00–08:00Z | B0 | B0' | S1 |
 |---|---:|---:|---:|
@@ -47,4 +47,4 @@ Engine đếm gấp đôi Bước 3 vì không làm tròn độ cao (cặp chên
 - Tồn tại cần người dùng quyết: (1) Q16 cách biên giới 11,9 km theo Natural Earth; (2) 27 chuyến gán đường suy diễn; (3) 2 chuyến mực bay thật lệch khung.
 
 ## 4. Tệp
-`_04_kiem_chung_doc_lap.py` → `out/kich_ban_0630_0830Z/kpi/_04_kiem_chung.json`; `_05_xuat_scn.py` → `scn/*.scn`, `scn/*.track.json`, `scn/*.engine.json`, `scn/_run_log.txt`; `_06_so_sanh_engine.py` → `scn/so_sanh_engine.json`. Không commit `out/` và `scn/*.track.json` (lớn).
+`_04_kiem_chung_doc_lap.py` → `out/kich_ban_0630_0830Z/kpi/_04_kiem_chung.json`; `_05_xuat_scn.py` → `../DSS-*.scn`, `scn/*.track.json`, `scn/*.engine.json`, `scn/_run_log.txt`; `_06_so_sanh_engine.py` → `scn/so_sanh_engine.json`. Không commit `out/` và `scn/*.track.json` (lớn).

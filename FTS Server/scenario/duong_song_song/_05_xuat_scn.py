@@ -8,7 +8,7 @@ phát theo nhịp thời gian đều; tốc độ ghi là CAS quy đổi từ GS
 Loại tàu bay: chuyến trục lấy từ chuyen_truc.csv (UNKN -> A320, ghi chú); chuyến nền không có loại -> A320
 (MOVE bỏ qua mô hình hiệu năng nên không ảnh hưởng vị trí/thời gian).
 
-Chạy:  python _05_xuat_scn.py            # xuất 3 file .scn
+Chạy:  python _05_xuat_scn.py            # xuất 3 file FTS Server/scenario/DSS-*.scn
        python _05_xuat_scn.py --run      # xuất rồi chạy headless 3 cột, ghi track + LoS của engine
 """
 from __future__ import annotations
@@ -31,7 +31,8 @@ from windkit import gs_to_cas_kt  # noqa: E402
 
 RULES = json.load(open(HERE / "rules.json", encoding="utf-8"))
 KB = HERE / "out" / "kich_ban_0630_0830Z"
-SCN_DIR = HERE / "scn"
+SCN_DIR = HERE / "scn"            # track/engine json
+SCN_ROOT = HERE.parent            # file .scn đặt ở thư mục gốc scenario/ để trình chọn kịch bản trên web liệt kê được
 T0, T1 = 111600.0 - 300.0, 115200.0   # 06:55Z .. 08:00Z (giây từ 04/06 00:00Z, gốc của Bước 1)
 BUOC = 10.0
 DEFAULT_TYPE = "A320"
@@ -81,7 +82,7 @@ def xuat(ten, z, loai_map):
             lines.append((rel[-1] + BUOC, 3, f"DEL {acid}"))
     lines.sort(key=lambda x: (x[0], x[1]))
     SCN_DIR.mkdir(exist_ok=True)
-    p = SCN_DIR / f"{COT[ten]}.scn"
+    p = SCN_ROOT / f"{COT[ten]}.scn"
     with open(p, "w", encoding="utf-8") as f:
         f.write(f"# Kịch bản 4 đường HK song song -- cột {ten}, 05/06/2026 06:55-08:00Z (đệm 5 phút trước giờ cao điểm 07:00-08:00Z)\n")
         f.write(f"# Sinh bởi _05_xuat_scn.py từ {ten}.npz (Bước 2); {n_cre} tàu bay, {n_move} lệnh MOVE nhịp {BUOC:.0f} s; bỏ {bo_qua} mục tiêu không bao giờ bay quá FL010; loại tàu bay: {dict(loai_dem)}\n")
@@ -98,7 +99,7 @@ def chay_headless(ten, t_end, dt_log=10.0):
     os.chdir(FTS)
     import bluesky as bs
     bs.init(mode="sim", detached=True)
-    bs.stack.stack(f"IC duong_song_song/scn/{COT[ten]}")
+    bs.stack.stack(f"IC {COT[ten]}")   # scenario_path đã là scenario/, không thêm tiền tố (HUONG_DAN 4.1)
     bs.sim.op()
     cd = bs.traf.cd
     track = {}; next_log = 0.0; los_log = []; seen = set()
