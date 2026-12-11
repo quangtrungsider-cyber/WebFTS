@@ -40,7 +40,12 @@ def data_dir(tmp_path):
                  _leg(30, "TF", "XXTHR", _alt("AT", 75, 75, "@23")),
              ]}]},
         ],
-        "holdings": [],
+        "holdings": [
+            {"id": "VVXX/HOLDING/TAWAN", "fix": "TAWAN", "inbound_mag": 180, "turn": "R", "leg_time_min": [], "leg_dist_km": [],
+             "alt": None, "speed": [], "procedures": ["VVXX/STAR/HUE 1K"], "can_xac_nhan": False},
+            {"id": "VVXX/HOLDING/NOWHR", "fix": "NOWHR", "inbound_mag": 90, "turn": "L", "leg_time_min": [], "leg_dist_km": [],
+             "alt": None, "speed": [], "procedures": [], "can_xac_nhan": False},
+        ],
     }
     (base / "VVXX.json").write_text(json.dumps(f), encoding="utf-8")
     sup = tmp_path / "sup" / "SUP-01-2027"
@@ -70,6 +75,9 @@ def test_tap_hieu_luc_theo_ngay(client):
     assert j["layers"] == ["AIRAC-2026-10-29"] and len(j["procedures"]) == 1 and j["withdrawn"] == []
     p = j["procedures"][0]
     assert (p["legs"], p["legs_alt"], p["legs_speed"]) == (3, 3, 1)
+    # Toa do fix vong cho: TAWAN co trong waypoint list AIP; NOWHR khong co o dau -> bo qua, khong bia.
+    assert j["waypoints"] == 2 and len(j["holdings"]) == 2
+    assert j["holding_fixes"] == {"TAWAN": {"lat": 15.85, "lon": 108.3, "src": "AIP", "can_xac_nhan": False}}
     j = client.get("/api/ptb/VVXX?date=2027-01-15").get_json()
     assert j["layers"] == ["AIRAC-2026-10-29", "SUP-01-2027"] and j["procedures"] == [] and len(j["withdrawn"]) == 1
     r = client.get("/api/ptb/VVXX?date=2026-01-01")
