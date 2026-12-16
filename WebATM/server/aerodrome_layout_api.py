@@ -29,6 +29,9 @@ NORMALIZED_LAYERS = [
     "runways", "runway_centerlines", "runway_labels",
     "pavements", "taxiway_centerlines", "taxiway_labels",
     "gates", "ground_markings", "taxiway_signs", "boundaries", "helipads",
+    # Cac lop bo sung tu KML VVLT (import_vvlt_kml_layout.py); san bay khac
+    # khong co file tuong ung -> tra ve FeatureCollection rong, vo hai.
+    "obstacles", "holding_positions", "hotspots", "navaids_ctr",
 ]
 
 

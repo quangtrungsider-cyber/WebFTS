@@ -1,6 +1,75 @@
 import xml.etree.ElementTree as ET
 import json
 import math
+import os
+
+OUT_DIR = 'WebATM/static/data/vatm_kmz'
+OVERLAY_PATH = os.path.join(OUT_DIR, 'aerodromes_overlay.json')
+
+
+def apply_overlay(aerodrome_features, runway_features, index_data):
+    """Merge cac san bay KHONG co trong AIXM tu aerodromes_overlay.json.
+
+    Can thiet vi script nay ghi de toan bo ba file dau ra tu AIXM. San bay chi
+    nam o lop SUP (VVLT, VVGB) se bien mat sau moi lan chay neu khong merge lai
+    -- truoc day phai chen tay va da tung mat du lieu vi the.
+
+    Toa do nguong duong CHC trong overlay la toa do that, nen o day ve thang
+    tu nguong, khong dung phep suy ra tho (lech tim 200 m, huong = so hieu x 10)
+    ap dung cho du lieu AIXM o tren.
+    """
+    if not os.path.exists(OVERLAY_PATH):
+        print(f"[WARN] Khong thay {OVERLAY_PATH}; bo qua cac san bay ngoai AIXM.")
+        return
+
+    with open(OVERLAY_PATH, encoding='utf-8') as f:
+        overlay = json.load(f)
+
+    for apt in overlay.get('aerodromes', []):
+        icao = apt['icao']
+        if icao in index_data:
+            print(f"[WARN] {icao} da co trong AIXM; overlay se ghi de.")
+            aerodrome_features[:] = [x for x in aerodrome_features
+                                     if x['properties'].get('icao') != icao]
+            runway_features[:] = [x for x in runway_features
+                                  if x['properties'].get('airport') != icao]
+
+        aerodrome_features.append({
+            "type": "Feature",
+            "id": apt['id'],
+            "properties": {
+                "id": apt['id'],
+                "name": apt.get('ten_hien_thi', icao),
+                "icao": icao,
+                "type": "aerodrome",
+                **apt.get('properties', {}),
+            },
+            "geometry": {"type": "Point", "coordinates": apt['arp']},
+        })
+
+        index_data[icao] = {'id': apt['id'], 'name': apt['name'], 'runways': {}}
+        for rwy in apt.get('runways', []):
+            index_data[icao]['runways'][rwy['designator']] = rwy['id']
+            a, b = rwy['thu_tu_ve']
+            runway_features.append({
+                "type": "Feature",
+                "properties": {
+                    "id": rwy['id'],
+                    "name": f"RWY {rwy['designator']} ({icao})",
+                    "airport": icao,
+                    "type": "runway",
+                    "nguon": rwy.get('nguon', ''),
+                    "chieu_dai_m": rwy.get('chieu_dai_m'),
+                },
+                "geometry": {
+                    "type": "LineString",
+                    "coordinates": [rwy['nguong'][a], rwy['nguong'][b]],
+                },
+            })
+
+        n = len(apt.get('runways', []))
+        print(f"[overlay] Da them {icao} (ngoai AIXM): ARP + {n} duong CHC.")
+
 
 def calculate_destination(lat, lon, distance_m, bearing_deg):
     R = 6378137.0 # Earth radius in meters
@@ -165,6 +234,9 @@ def process_data():
                 }
             })
 
+    # Cac san bay ngoai AIXM -- phai chay TRUOC khi ghi, neu khong se mat.
+    apply_overlay(aerodrome_features, runway_features, index_data)
+
     aerodromes_geojson = {
         "type": "FeatureCollection",
         "features": aerodrome_features
@@ -175,16 +247,62 @@ def process_data():
         "features": runway_features
     }
 
-    with open('WebATM/static/data/vatm_kmz/vatm_aerodromes.geojson', 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUT_DIR, 'vatm_aerodromes.geojson'), 'w', encoding='utf-8') as f:
         json.dump(aerodromes_geojson, f, indent=2, ensure_ascii=False)
 
-    with open('WebATM/static/data/vatm_kmz/vatm_runways.geojson', 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUT_DIR, 'vatm_runways.geojson'), 'w', encoding='utf-8') as f:
         json.dump(runways_geojson, f, indent=2, ensure_ascii=False)
 
-    with open('WebATM/static/data/vatm_kmz/aerodromes_runways_index.json', 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUT_DIR, 'aerodromes_runways_index.json'), 'w', encoding='utf-8') as f:
         json.dump(index_data, f, indent=2, ensure_ascii=False)
 
-    print("Successfully generated geojson and index files.")
+    print(f"Successfully generated geojson and index files "
+          f"({len(aerodrome_features)} san bay, {len(runway_features)} duong CHC).")
+
+def overlay_only():
+    """Merge lai overlay vao ba file dau ra DA CO, khong can bo AIXM goc.
+
+    Dung khi chi muon cap nhat/bo sung san bay ngoai AIXM (vi du sua ARP cua
+    VVLT) ma khong co san bo EXPORT AIXM de chay lai toan bo.
+    """
+    def load(fn, default):
+        p = os.path.join(OUT_DIR, fn)
+        if not os.path.exists(p):
+            return default
+        with open(p, encoding='utf-8') as f:
+            return json.load(f)
+
+    aerodromes = load('vatm_aerodromes.geojson', {"type": "FeatureCollection", "features": []})
+    runways = load('vatm_runways.geojson', {"type": "FeatureCollection", "features": []})
+    index_data = load('aerodromes_runways_index.json', {})
+
+    with open(OVERLAY_PATH, encoding='utf-8') as f:
+        overlay = json.load(f)
+    khai = {a['icao'] for a in overlay.get('aerodromes', [])}
+
+    # Bo ban ghi cu cua cac san bay co trong overlay roi dung lai tu overlay,
+    # de chay nhieu lan cho ket qua giong nhau.
+    aero_f = [x for x in aerodromes['features'] if x['properties'].get('icao') not in khai]
+    rwy_f = [x for x in runways['features'] if x['properties'].get('airport') not in khai]
+    for icao in khai:
+        index_data.pop(icao, None)
+
+    apply_overlay(aero_f, rwy_f, index_data)
+
+    aerodromes['features'] = aero_f
+    runways['features'] = rwy_f
+    for fn, data in (('vatm_aerodromes.geojson', aerodromes),
+                     ('vatm_runways.geojson', runways),
+                     ('aerodromes_runways_index.json', index_data)):
+        with open(os.path.join(OUT_DIR, fn), 'w', encoding='utf-8') as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+    print(f"Da merge overlay vao ba file dau ra "
+          f"({len(aero_f)} san bay, {len(rwy_f)} duong CHC).")
+
 
 if __name__ == "__main__":
-    process_data()
+    import sys
+    if "--overlay-only" in sys.argv:
+        overlay_only()
+    else:
+        process_data()

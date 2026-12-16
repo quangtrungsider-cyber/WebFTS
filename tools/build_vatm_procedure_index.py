@@ -12,11 +12,19 @@ import re
 
 def load_airports_coordinates(base_dir):
     """Loads all airports and coordinates dynamically from vatm_aerodromes.geojson."""
+    # Chi la gia tri du phong khi thieu vatm_aerodromes.geojson; file geojson
+    # (neu co) se ghi de toan bo o vong lap ben duoi.
+    #
+    # VVLT: gia tri cu 10.741/106.967 la hardcode khong ghi nguon va lech
+    # 9,40 km so voi tam duong CHC that. Da thay bang tam hinh hoc cua 4 nguong
+    # duong CHC trong bang ma hoa PTB Concept V4 (cach deu ca 4 nguong 2010 m),
+    # theo dinh nghia ARP cua ICAO Annex 14. VVLT chua co trong AIXM/AIP base
+    # nen chua co ARP cong bo de doi chieu -- can xac nhan khi co so lieu chinh thuc.
     airports = {
         "VVTS": {"name": "Tân Sơn Nhất", "lat": 10.818, "lon": 106.662},
         "VVNB": {"name": "Nội Bài", "lat": 21.221, "lon": 105.806},
         "VVDN": {"name": "Đà Nẵng", "lat": 16.044, "lon": 108.200},
-        "VVLT": {"name": "Long Thành", "lat": 10.741, "lon": 106.967}
+        "VVLT": {"name": "Long Thành", "lat": 10.7844444, "lon": 107.0411111}
     }
     aerodromes_file = os.path.join(base_dir, "vatm_aerodromes.geojson")
     if os.path.exists(aerodromes_file):

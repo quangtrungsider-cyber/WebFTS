@@ -572,6 +572,54 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "runway-vvlt-05l",
+        "name": "RWY 05L/23R (VVLT)",
+        "airport": "VVLT",
+        "type": "runway",
+        "nguon": "Bang ma hoa PTB Concept V4 + ban ve co so FS MP-000U-V14-1-1010 (RUNWAY 4000x45). Chua co trong SUP -- du lieu thiet ke, can xac nhan khi cong bo.",
+        "chieu_dai_m": 4000.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            107.024019,
+            10.776786
+          ],
+          [
+            107.053633,
+            10.798008
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "runway-vvlt-05r",
+        "name": "RWY 05R/23L (VVLT)",
+        "airport": "VVLT",
+        "type": "runway",
+        "nguon": "CONG BO CHINH THUC: AIP SUP 61/26 muc 2.12-2.13 (THR 05R 104625.89N 1070134.20E ELEV 46.8 M; THR 23L 104742.29N 1070320.81E ELEV 60.2 M; TRUE BRG 054.06/234.07; 4000x45; TORA/TODA/ASDA/LDA 4000; dai bay 4120x300; RESA 180x150). Toa do TRUNG KHOP tung 0,01 giay voi bang ma hoa PTB Concept V4 da nap.",
+        "chieu_dai_m": 4000.0
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            107.026167,
+            10.773858
+          ],
+          [
+            107.055781,
+            10.795081
+          ]
+        ]
+      }
     }
   ]
 }

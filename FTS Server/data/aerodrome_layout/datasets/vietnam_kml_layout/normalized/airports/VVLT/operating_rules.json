@@ -1,0 +1,206 @@
+{
+ "nguon": "AIP SUP 61/26 muc 2.20 (CAAV phe duyet 12 NOV 2026)",
+ "stand_code_limits": {
+  "C": [
+   "1",
+   "135"
+  ],
+  "E": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "16",
+   "130",
+   "131",
+   "132",
+   "133",
+   "134",
+   "136"
+  ],
+  "F": [
+   "15",
+   "1E",
+   "1H",
+   "2H",
+   "3H",
+   "4H"
+  ]
+ },
+ "khoa_san_do": [
+  {
+   "id": "lien_ke",
+   "mo_ta": "Cam day lui/keo/lan dong thoi tren 2 vi tri do lien ke",
+   "loai": "adjacent_stand_lock"
+  },
+  {
+   "id": "cum_9_13",
+   "mo_ta": "Cum 9-13: moi thoi diem chi 01 tau day ra hoac lan vao",
+   "loai": "mutex_group",
+   "stands": [
+    "9",
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "max_dong_thoi": 1
+  },
+  {
+   "id": "stand_15_codeF",
+   "mo_ta": "Stand 15 Code F chi ra/vao qua D25; khoa D24 khi co Code F tren D25",
+   "loai": "conditional_lock",
+   "stand": "15",
+   "dieu_kien_code": "F",
+   "tuyen_bat_buoc": "D25",
+   "khoa_khi_dung": [
+    "D24"
+   ]
+  },
+  {
+   "id": "stand_1_DT1",
+   "mo_ta": "Stand 1: day lui sau den IHP DT1 truoc khi keo ra D28 mui huong Bac",
+   "loai": "pushback_via",
+   "stand": "1",
+   "qua_diem": "DT1",
+   "ra_tuyen": "D28"
+  }
+ ],
+ "khoa_duong_lan": [
+  {
+   "id": "cho_B1",
+   "loai": "hold_blocks",
+   "mo_ta": "Tau dung cho tren B1: cam van hanh TWY B phia sau",
+   "diem_cho": "B1",
+   "chan": [
+    "B"
+   ]
+  },
+  {
+   "id": "cho_B2",
+   "loai": "hold_blocks",
+   "mo_ta": "Tau dung cho tren B2: cam van hanh TWY B phia sau",
+   "diem_cho": "B2",
+   "chan": [
+    "B"
+   ]
+  },
+  {
+   "id": "cho_B3",
+   "loai": "hold_blocks",
+   "mo_ta": "Tau dung cho tren B3: cam van hanh TWY B phia sau",
+   "diem_cho": "B3",
+   "chan": [
+    "B"
+   ]
+  },
+  {
+   "id": "cho_B10",
+   "loai": "hold_blocks",
+   "mo_ta": "Tau dung cho tren B10: cam van hanh TWY B phia sau; chan re vao D27",
+   "diem_cho": "B10",
+   "chan": [
+    "B",
+    "D27"
+   ]
+  },
+  {
+   "id": "cho_B11",
+   "loai": "hold_blocks",
+   "mo_ta": "Tau dung cho tren B11: cam van hanh TWY B phia sau; chan re vao D30",
+   "diem_cho": "B11",
+   "chan": [
+    "B",
+    "D30"
+   ]
+  },
+  {
+   "id": "cho_B12",
+   "loai": "hold_blocks",
+   "mo_ta": "Tau dung cho tren B12: cam van hanh TWY B phia sau; chan re vao D31",
+   "diem_cho": "B12",
+   "chan": [
+    "B",
+    "D31"
+   ]
+  }
+ ],
+ "cap_duong_lan_codeF": {
+  "mo_ta": "Code F tren mot duong trong cap -> cam khai thac dong thoi duong con lai",
+  "cap": [
+   [
+    "D16",
+    "D17"
+   ],
+   [
+    "D18",
+    "D19"
+   ],
+   [
+    "D20",
+    "D21"
+   ],
+   [
+    "D22",
+    "D23"
+   ],
+   [
+    "D24",
+    "D25"
+   ],
+   [
+    "D26",
+    "D27"
+   ],
+   [
+    "D28",
+    "D29"
+   ],
+   [
+    "D30",
+    "D31"
+   ]
+  ]
+ },
+ "cam_re_sau_RET": [
+  {
+   "tu": "B5",
+   "cam_vao": [
+    "D16"
+   ]
+  },
+  {
+   "tu": "B6",
+   "cam_vao": [
+    "D17",
+    "D19"
+   ]
+  },
+  {
+   "tu": "B8",
+   "cam_vao": [
+    "D23"
+   ]
+  },
+  {
+   "tu": "B9",
+   "cam_vao": [
+    "D25"
+   ]
+  }
+ ],
+ "lvp": {
+  "mo_ta": "Normal dung vach CAT I (90 m tu tim CHC); LVP dung vach CAT II/III (107.5 m)",
+  "normal_dist_rcl_m": 90.0,
+  "lvp_dist_rcl_m": 107.5
+ }
+}

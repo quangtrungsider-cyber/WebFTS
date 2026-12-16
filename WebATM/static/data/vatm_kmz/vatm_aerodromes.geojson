@@ -360,13 +360,23 @@
         "id": "aerodrome-vvlt",
         "name": "VVLT",
         "icao": "VVLT",
-        "type": "aerodrome"
+        "type": "aerodrome",
+        "can_xac_nhan": false,
+        "nguon_toa_do": "CONG BO CHINH THUC: AIP SUP 61/26 (CAAV phe duyet, xuat ban 12 NOV 2026), muc 2.2: ARP 104704N 1070228E -- trung diem duong CHC 05R/23L, cach nguong 23L va 05R deu 2 000 m. Gia tri suy ra truoc do (10.785934/107.039899, tam hinh hoc 2 duong) lech ~210 m vi dinh nghia khac (ARP cong bo chi theo duong CHC so 1).",
+        "ad_elev_m": 60,
+        "mag_var": "1 do Tay (2025)",
+        "ngay_cap_nhat": "2026-12-16",
+        "gia_tri_cu": [
+          107.039899,
+          10.785934
+        ],
+        "ghi_chu_gia_tri_cu": "Gia tri suy ra tu tam hinh hoc 4 nguong (2026-12-15), da thay bang ARP cong bo SUP 61/26. Gia tri sai ban dau 106.967/10.741 (lech 9,4 km) da bo tu truoc."
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          106.967,
-          10.741
+          107.0411111,
+          10.7844444
         ]
       }
     }

@@ -1,0 +1,79 @@
+{
+  "_mo_ta": "Lop phu cho cac san bay KHONG co trong bo du lieu AIXM. script/process_aixm_aerodromes.py sinh lai toan bo vatm_aerodromes.geojson, vatm_runways.geojson va aerodromes_runways_index.json tu AIXM; san bay nao chi nam o lop SUP (khong co base) se bi mat neu khong duoc khai o day. Script doc file nay va merge vao SAU khi parse AIXM, truoc khi ghi file.",
+  "_quy_uoc": {
+    "arp": "[kinh do, vi do] - thu tu GeoJSON",
+    "nguong": "[kinh do, vi do]. Thu tu khai trong 'thu_tu_ve' quyet dinh chieu cua LineString, giong quy uoc script sinh tu AIXM (dau mang ten truoc, roi den dau con lai).",
+    "can_xac_nhan": "true = gia tri suy ra, chua co so lieu cong bo doi chieu"
+  },
+  "_cap_nhat_lan_cuoi": "2026-12-16",
+  "aerodromes": [
+    {
+      "icao": "VVLT",
+      "id": "aerodrome-vvlt",
+      "name": "VVLT",
+      "ten_hien_thi": "VVLT",
+      "arp": [107.0411111, 10.7844444],
+      "properties": {
+        "can_xac_nhan": false,
+        "nguon_toa_do": "CONG BO CHINH THUC: AIP SUP 61/26 (CAAV phe duyet, xuat ban 12 NOV 2026), muc 2.2: ARP 104704N 1070228E -- trung diem duong CHC 05R/23L, cach nguong 23L va 05R deu 2 000 m. Gia tri suy ra truoc do (10.785934/107.039899, tam hinh hoc 2 duong) lech ~210 m vi dinh nghia khac (ARP cong bo chi theo duong CHC so 1).",
+        "ad_elev_m": 60,
+        "mag_var": "1 do Tay (2025)",
+        "ngay_cap_nhat": "2026-12-16",
+        "gia_tri_cu": [107.039899, 10.785934],
+        "ghi_chu_gia_tri_cu": "Gia tri suy ra tu tam hinh hoc 4 nguong (2026-12-15), da thay bang ARP cong bo SUP 61/26. Gia tri sai ban dau 106.967/10.741 (lech 9,4 km) da bo tu truoc."
+      },
+      "runways": [
+        {
+          "id": "runway-vvlt-05l",
+          "designator": "05L/23R",
+          "thu_tu_ve": ["05L", "23R"],
+          "nguong": {
+            "05L": [107.024019, 10.776786],
+            "23R": [107.053633, 10.798008]
+          },
+          "chieu_dai_m": 4000.0,
+          "be_rong_m": 45.0,
+          "trang_thai": "GIAI DOAN SAU - chua cong bo khai thac (SUP 61/26 chi cong bo 05R/23L)",
+          "can_xac_nhan": true,
+          "nguon": "Bang ma hoa PTB Concept V4 + ban ve co so FS MP-000U-V14-1-1010 (RUNWAY 4000x45). Chua co trong SUP -- du lieu thiet ke, can xac nhan khi cong bo."
+        },
+        {
+          "id": "runway-vvlt-05r",
+          "designator": "05R/23L",
+          "thu_tu_ve": ["05R", "23L"],
+          "nguong": {
+            "05R": [107.026167, 10.773858],
+            "23L": [107.055781, 10.795081]
+          },
+          "chieu_dai_m": 4000.0,
+          "be_rong_m": 45.0,
+          "huong_that": {"05R": 54.06, "23L": 234.07},
+          "thr_elev_m": {"05R": 46.8, "23L": 60.2},
+          "pcr": "1322/R/A/W/T be tong xi mang",
+          "tora_m": 4000, "toda_m": 4000, "asda_m": 4000, "lda_m": 4000,
+          "swy": null, "cwy": null,
+          "dai_bay_m": [4120, 300],
+          "resa_m": [180, 150],
+          "can_xac_nhan": false,
+          "nguon": "CONG BO CHINH THUC: AIP SUP 61/26 muc 2.12-2.13 (THR 05R 104625.89N 1070134.20E ELEV 46.8 M; THR 23L 104742.29N 1070320.81E ELEV 60.2 M; TRUE BRG 054.06/234.07; 4000x45; TORA/TODA/ASDA/LDA 4000; dai bay 4120x300; RESA 180x150). Toa do TRUNG KHOP tung 0,01 giay voi bang ma hoa PTB Concept V4 da nap."
+        }
+      ],
+      "diem_khac": [
+        {"loai": "TWR", "ten": "Dai kiem soat khong luu", "toa_do": [107.0480444, 10.7769056],
+         "dinh_m": 170, "cao_m": 123, "nguon": "SUP 61/26 muc 2.10 (VVLTOB003: 104636.86N 1070252.96E, ELEV/HGT 170/123, co den)"},
+        {"loai": "GP", "ten": "ILS/GP 05R", "toa_do": [107.0278917, 10.7764333],
+         "dinh_m": 61, "cao_m": 15, "nguon": "SUP 61/26 (VVLTOB001: 104635.16N 1070140.41E)"},
+        {"loai": "GP", "ten": "ILS/GP 23L", "toa_do": [107.0526917, 10.7942083],
+         "dinh_m": 74, "cao_m": 15, "nguon": "SUP 61/26 (VVLTOB002: 104739.15N 1070309.69E)"},
+        {"loai": "RADAR", "ten": "Tram radar", "toa_do": [107.0460722, 10.7974111],
+         "dinh_m": 102, "cao_m": 45, "nguon": "SUP 61/26 (VVLTOB006: 104750.68N 1070245.86E)"},
+        {"loai": "OBST", "ten": "Cot (VVLTOB005)", "toa_do": [107.0399389, 10.7913667],
+         "dinh_m": 78, "cao_m": 20, "nguon": "SUP 61/26 (104728.92N 1070223.78E)"},
+        {"loai": "OBST", "ten": "Ang ten (VVLTOB004)", "toa_do": [107.0845278, 10.8049306],
+         "dinh_m": 114, "cao_m": 44, "nguon": "SUP 61/26 (104817.75N 1070504.30E)"},
+        {"loai": "OBST", "ten": "Ang ten (VVLTOB007)", "toa_do": [107.0672444, 10.8174056],
+         "dinh_m": 123, "cao_m": 61, "nguon": "SUP 61/26 (104902.66N 1070402.08E)"}
+      ]
+    }
+  ]
+}
