@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ReactDOM from 'react-dom';
-import { scenarioFileApi, ScenarioFile } from '../../services/scenarioFileApi';
+import { scenarioFileApi, ScenarioFile, ScenarioFolder } from '../../services/scenarioFileApi';
 import { recordingApi } from '../../services/recordingApi';
 import { AircraftTrackSample, SimulationEvent, CommandLogEntry, ConflictLogEntry, RecordingStatus } from '../../types/models';
 import PlaybackTimeline from '../../ui/PlaybackTimeline';
@@ -34,10 +34,21 @@ const ScenarioLauncher: React.FC = () => {
     Object.entries(vars).reduce((acc, [k, v]) => acc.split(`{${k}}`).join(v), t(key));
 
   const [files, setFiles] = useState<ScenarioFile[]>([]);
+  const [tree, setTree] = useState<ScenarioFolder[]>([]);
+  const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set(['']));
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Chỉnh sửa metadata nội tuyến (Tiêu đề / Nhãn / Mô tả) ở cột chi tiết.
+  const [editingMeta, setEditingMeta] = useState(false);
+  const [metaTitle, setMetaTitle] = useState('');
+  const [metaTags, setMetaTags] = useState('');
+  const [metaDesc, setMetaDesc] = useState('');
+  const [metaSaving, setMetaSaving] = useState(false);
+  const [metaError, setMetaError] = useState('');
+  const [busyAction, setBusyAction] = useState(false);
 
   // Visibility states
   const [isLauncherOpen, setIsLauncherOpen] = useState(false); // Closed by default -- only opens when the "Scenario Launcher" sidebar button is clicked, same as Recorder/Replay below
@@ -466,15 +477,68 @@ const ScenarioLauncher: React.FC = () => {
 
   const loadFiles = () => {
     setLoading(true);
-    scenarioFileApi.getScenarioFiles()
-      .then(data => setFiles(data))
+    setError('');
+    scenarioFileApi.getScenarioTree()
+      .then(data => {
+        const folders = data.folders || [];
+        setTree(folders);
+        // Danh sách phẳng để phần Ghi mô phỏng và đồng bộ ?scenarioFile dùng chung.
+        setFiles(folders.flatMap(fo => fo.scenarios));
+      })
+      .catch(() => {
+        // Dự phòng khi backend chưa có endpoint /tree (dịch vụ chưa khởi động
+        // lại sau khi cập nhật): dựng cây tối giản từ danh sách phẳng, nhóm
+        // theo đoạn thư mục cấp 1. Thiếu metadata/số tàu bay nhưng vẫn chạy được.
+        return scenarioFileApi.getScenarioFiles().then(flat => {
+          const groups: Record<string, ScenarioFile[]> = {};
+          flat.forEach(f => {
+            const segs = f.fileName.split('/');
+            const folder = segs.length > 1 ? segs[0] : '';
+            const enriched: ScenarioFile = {
+              ...f, folder, title: f.baseName, hasTitle: false, tags: [], description: '',
+            };
+            (groups[folder] = groups[folder] || []).push(enriched);
+          });
+          const folders: ScenarioFolder[] = Object.keys(groups)
+            .sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)))
+            .map(path => ({ path, name: path, count: groups[path].length, scenarios: groups[path] }));
+          setTree(folders);
+          setFiles(folders.flatMap(fo => fo.scenarios));
+        });
+      })
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   };
 
   const selectedFile = files.find(f => f.fileName === selectedFileName);
 
-  const filteredFiles = files.filter(f => f.fileName.toLowerCase().includes(searchQuery.toLowerCase()));
+  // Lọc theo từ khoá: khớp tiêu đề / tên tệp / nhãn.
+  const matchesQuery = (f: ScenarioFile): boolean => {
+    const q = searchQuery.toLowerCase().trim();
+    if (!q) return true;
+    return (
+      f.fileName.toLowerCase().includes(q) ||
+      (f.title || '').toLowerCase().includes(q) ||
+      (f.tags || []).some(t => t.toLowerCase().includes(q))
+    );
+  };
+
+  const folderLabel = (path: string) => (path === '' ? t('launcher.rootFolder') : path);
+
+  // Cây đã lọc: bỏ thư mục không còn kịch bản khớp khi đang tìm.
+  const filteredTree = tree
+    .map(fo => ({ ...fo, scenarios: fo.scenarios.filter(matchesQuery) }))
+    .filter(fo => fo.scenarios.length > 0 || (!searchQuery.trim() && fo.count === 0));
+  const totalMatches = filteredTree.reduce((n, fo) => n + fo.scenarios.length, 0);
+  const isSearching = !!searchQuery.trim();
+
+  const toggleFolder = (path: string) => {
+    setExpandedFolders(prev => {
+      const next = new Set(prev);
+      if (next.has(path)) next.delete(path); else next.add(path);
+      return next;
+    });
+  };
 
   const handleViewScn = () => {
     if (!selectedFileName) return;
@@ -616,6 +680,106 @@ const ScenarioLauncher: React.FC = () => {
     setShowRunConfirm(true);
   };
 
+  const formatSize = (bytes: number): string => {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  };
+
+  // ----- Chỉnh sửa metadata nội tuyến -----
+  const beginEditMeta = () => {
+    if (!selectedFile) return;
+    setMetaTitle(selectedFile.hasTitle ? (selectedFile.title || '') : '');
+    setMetaTags((selectedFile.tags || []).join(', '));
+    setMetaDesc(selectedFile.description || '');
+    setMetaError('');
+    setEditingMeta(true);
+  };
+
+  const cancelEditMeta = () => {
+    setEditingMeta(false);
+    setMetaError('');
+  };
+
+  const saveMeta = async () => {
+    if (!selectedFile) return;
+    setMetaSaving(true);
+    setMetaError('');
+    try {
+      await scenarioFileApi.updateScenarioMetadata(selectedFile.fileName, {
+        title: metaTitle.trim(),
+        tags: metaTags.split(',').map(s => s.trim()).filter(Boolean),
+        description: metaDesc,
+      });
+      setEditingMeta(false);
+      loadFiles();
+    } catch (e) {
+      setMetaError((e as Error).message);
+    } finally {
+      setMetaSaving(false);
+    }
+  };
+
+  // ----- Thư mục & tổ chức tệp -----
+  const handleNewFolder = async () => {
+    const name = window.prompt(t('launcher.newFolderPrompt'));
+    if (!name || !name.trim()) return;
+    setBusyAction(true);
+    try {
+      const res = await scenarioFileApi.createFolder(name.trim());
+      loadFiles();
+      setExpandedFolders(prev => new Set(prev).add(res.path));
+    } catch (e) {
+      alert(tr('launcher.actionFailed', { error: (e as Error).message }));
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleRenameFolder = async (path: string) => {
+    const newName = window.prompt(tr('launcher.renameFolderPrompt', { name: path }), path);
+    if (!newName || !newName.trim() || newName.trim() === path) return;
+    setBusyAction(true);
+    try {
+      await scenarioFileApi.renameFolder(path, newName.trim());
+      loadFiles();
+    } catch (e) {
+      alert(tr('launcher.actionFailed', { error: (e as Error).message }));
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleMoveTo = async (targetFolder: string) => {
+    if (!selectedFile) return;
+    setBusyAction(true);
+    try {
+      const moved = await scenarioFileApi.moveScenario(selectedFile.fileName, targetFolder);
+      loadFiles();
+      setSelectedFileName(moved.fileName);
+      setExpandedFolders(prev => new Set(prev).add(moved.folder || ''));
+    } catch (e) {
+      alert(tr('launcher.actionFailed', { error: (e as Error).message }));
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
+  const handleDuplicate = async () => {
+    if (!selectedFile) return;
+    setBusyAction(true);
+    try {
+      const dup = await scenarioFileApi.duplicateScenario(selectedFile.fileName);
+      loadFiles();
+      setSelectedFileName(dup.fileName);
+      setExpandedFolders(prev => new Set(prev).add(dup.folder || ''));
+    } catch (e) {
+      alert(tr('launcher.actionFailed', { error: (e as Error).message }));
+    } finally {
+      setBusyAction(false);
+    }
+  };
+
   // Render trigger buttons inside legacy sidebar via Portal.
   // Khu vực này nằm trong DOM của màn hình bản đồ nên mang data-theme="dark" để token luôn tối.
   const sidebarBtnsPortal = sidebarContainer ? ReactDOM.createPortal(
@@ -671,7 +835,7 @@ const ScenarioLauncher: React.FC = () => {
         {/* Panel 1: Floating Draggable Scenario Launcher */}
         {isLauncherOpen && (
           <section
-            className={`launcher-float ${isLauncherDragging ? 'is-dragging' : ''}`.trim()}
+            className={`launcher-float launcher-manager ${isLauncherDragging ? 'is-dragging' : ''}`.trim()}
             style={{ top: `${launcherPos.y}px`, left: `${launcherPos.x}px` }}
             aria-label={t('launcher.title')}
           >
@@ -683,64 +847,18 @@ const ScenarioLauncher: React.FC = () => {
               <Button variant="ghost" size="sm" iconOnly icon="fa-xmark" title={t('common.close')} aria-label={t('common.close')} onClick={() => setIsLauncherOpen(false)} />
             </div>
 
-            <div className="launcher-float__body">
-              <Input
-                size="sm"
-                placeholder={t('launcher.searchPlaceholder')}
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                aria-label={t('launcher.searchPlaceholder')}
-              />
-
-              <div className="launcher-files">
-                {loading && <LoadingState />}
-                {!loading && error && <Alert tone="danger" title={t('launcher.loadError')}>{error}</Alert>}
-                {!loading && !error && filteredFiles.length === 0 && (
-                  <EmptyState compact title={files.length === 0 ? t('launcher.empty') : t('launcher.noMatch')} />
-                )}
-                {!loading && !error && filteredFiles.length > 0 && (
-                  <div className="ui-list" role="listbox" aria-label={t('launcher.title')}>
-                    {filteredFiles.map(f => (
-                      <button
-                        type="button"
-                        key={f.fileName}
-                        role="option"
-                        aria-selected={selectedFileName === f.fileName}
-                        className={`ui-list__item ${selectedFileName === f.fileName ? 'is-selected' : ''}`.trim()}
-                        onClick={() => setSelectedFileName(f.fileName)}
-                      >
-                        <div className="ui-list__title">
-                          <span className="launcher-files__name">{f.fileName}</span>
-                          <span className="launcher-files__date">{formatFileDate(f.updatedAt)}</span>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {selectedFile && (
-                <div className="launcher-float__section">
-                  <DefinitionList
-                    columns={1}
-                    items={[
-                      { label: t('launcher.selectedFile'), value: selectedFile.fileName, mono: true },
-                      { label: t('launcher.baseName'), value: selectedFile.baseName || selectedFile.fileName.replace(/\.scn$/i, ''), mono: true },
-                      { label: t('launcher.command'), value: <pre className="ui-code launcher-command">{cleanIcCommand}</pre> },
-                    ]}
-                  />
-
-                  <div className="launcher-actions">
-                    <Button icon="fa-file-lines" onClick={handleViewScn}>
-                      {isAdmin ? t('launcher.editScn') : t('launcher.viewScn')}
-                    </Button>
-
-                    {isAdmin ? (
-                      <Button variant="danger" icon="fa-trash" onClick={handleDeleteScn}>{t('launcher.deleteScn')}</Button>
-                    ) : (
-                      <Button icon="fa-copy" onClick={() => copyToClipboard(cleanIcCommand)}>{t('launcher.copyCommand')}</Button>
-                    )}
-
+            <div className="launcher-manager__cols">
+              {/* ===== Cột trái: tìm kiếm + cây thư mục ===== */}
+              <div className="launcher-manager__list">
+                <Input
+                  size="sm"
+                  placeholder={t('launcher.searchPlaceholder')}
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  aria-label={t('launcher.searchPlaceholder')}
+                />
+                {isAdmin && (
+                  <div className="launcher-manager__toolbar">
                     <input
                       ref={fileInputRef}
                       type="file"
@@ -748,13 +866,207 @@ const ScenarioLauncher: React.FC = () => {
                       className="u-hidden"
                       onChange={handleImportScenarioFile}
                     />
-                    <Button icon="fa-upload" onClick={handleImportScenarioClick} disabled={uploading} loading={uploading}>
+                    <Button size="sm" variant="ghost" icon="fa-folder-plus" onClick={handleNewFolder} disabled={busyAction}>
+                      {t('launcher.newFolder')}
+                    </Button>
+                    <Button size="sm" variant="ghost" icon="fa-upload" onClick={handleImportScenarioClick} disabled={uploading} loading={uploading}>
                       {uploading ? t('launcher.importing') : t('launcher.import')}
                     </Button>
-                    <Button variant="primary" icon="fa-play" onClick={handleRunIC}>{t('launcher.run')}</Button>
                   </div>
+                )}
+
+                <div className="launcher-tree">
+                  {loading && <LoadingState />}
+                  {!loading && error && <Alert tone="danger" title={t('launcher.loadError')}>{error}</Alert>}
+                  {!loading && !error && files.length === 0 && (
+                    <EmptyState compact title={t('launcher.empty')} />
+                  )}
+                  {!loading && !error && files.length > 0 && isSearching && totalMatches === 0 && (
+                    <EmptyState compact title={t('launcher.noMatch')} />
+                  )}
+                  {!loading && !error && filteredTree.map(fo => {
+                    const expanded = isSearching || expandedFolders.has(fo.path);
+                    return (
+                      <div className="launcher-folder" key={fo.path || '__root'}>
+                        <div className="launcher-folder__head">
+                          <button
+                            type="button"
+                            className="launcher-folder__toggle"
+                            onClick={() => toggleFolder(fo.path)}
+                            aria-expanded={expanded}
+                          >
+                            <i className={`fa-solid ${expanded ? 'fa-chevron-down' : 'fa-chevron-right'} launcher-folder__chev`} aria-hidden="true" />
+                            <i className="fa-solid fa-folder launcher-folder__icon" aria-hidden="true" />
+                            <span className="launcher-folder__name">{folderLabel(fo.path)}</span>
+                            <span className="launcher-folder__count">{fo.scenarios.length}</span>
+                          </button>
+                          {isAdmin && fo.path !== '' && (
+                            <Button
+                              variant="ghost" size="sm" iconOnly icon="fa-pen"
+                              title={t('launcher.renameFolder')} aria-label={t('launcher.renameFolder')}
+                              onClick={() => handleRenameFolder(fo.path)} disabled={busyAction}
+                            />
+                          )}
+                        </div>
+                        {expanded && (
+                          <div className="launcher-folder__items">
+                            {fo.scenarios.map(f => (
+                              <button
+                                type="button"
+                                key={f.fileName}
+                                className={`launcher-scn ${selectedFileName === f.fileName ? 'is-selected' : ''}`.trim()}
+                                onClick={() => { setSelectedFileName(f.fileName); setEditingMeta(false); }}
+                              >
+                                <span className="launcher-scn__title">{f.title}</span>
+                                <span className="launcher-scn__meta">
+                                  <span className="launcher-scn__ac">
+                                    <i className="fa-solid fa-plane" aria-hidden="true" /> {f.aircraftCount ?? 0}
+                                  </span>
+                                  <span className="launcher-scn__date">{formatFileDate(f.updatedAt)}</span>
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
-              )}
+              </div>
+
+              {/* ===== Cột phải: chi tiết kịch bản ===== */}
+              <div className="launcher-manager__detail">
+                {!selectedFile ? (
+                  <EmptyState compact title={t('launcher.selectPrompt')} />
+                ) : (
+                  <>
+                    <div className="launcher-detail__head">
+                      <h4 className="launcher-detail__title">{selectedFile.title}</h4>
+                      <span className="launcher-detail__base">{selectedFile.baseName}</span>
+                    </div>
+
+                    <div className="launcher-chips">
+                      <span className="launcher-chip">
+                        <i className="fa-solid fa-plane" aria-hidden="true" />
+                        {t('launcher.chipAircraft')}: <b>{selectedFile.aircraftCount ?? 0}</b>
+                      </span>
+                      {selectedFile.startTime && (
+                        <span className="launcher-chip">
+                          <i className="fa-solid fa-clock" aria-hidden="true" />
+                          {t('launcher.chipTime')}: {selectedFile.startTime}–{selectedFile.endTime}
+                        </span>
+                      )}
+                      <span className="launcher-chip">
+                        <i className="fa-solid fa-database" aria-hidden="true" />
+                        {t('launcher.chipSize')}: {formatSize(selectedFile.sizeBytes)}
+                      </span>
+                      <span className="launcher-chip">
+                        <i className="fa-solid fa-folder" aria-hidden="true" />
+                        {t('launcher.chipFolder')}: {folderLabel(selectedFile.folder || '')}
+                      </span>
+                      <span className="launcher-chip">
+                        <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" />
+                        {t('launcher.chipUpdated')}: {formatFileDate(selectedFile.updatedAt)}
+                      </span>
+                    </div>
+
+                    {!editingMeta ? (
+                      <div className="launcher-meta">
+                        <div className="launcher-meta__row">
+                          <span className="launcher-meta__tags">
+                            {(selectedFile.tags || []).length > 0
+                              ? selectedFile.tags!.map(tag => (
+                                  <span className="launcher-tag" key={tag}>{tag}</span>
+                                ))
+                              : <span className="launcher-meta__muted">{t('launcher.noTags')}</span>}
+                          </span>
+                          {isAdmin && (
+                            <Button variant="ghost" size="sm" icon="fa-pen" onClick={beginEditMeta}>
+                              {t('launcher.editMeta')}
+                            </Button>
+                          )}
+                        </div>
+                        <p className="launcher-meta__desc">
+                          {selectedFile.description
+                            ? selectedFile.description
+                            : <span className="launcher-meta__muted">{t('launcher.noDescription')}</span>}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="launcher-meta launcher-meta--edit">
+                        {metaError && <Alert tone="danger" title={t('launcher.scn.saveError')}>{metaError}</Alert>}
+                        <label className="launcher-field">
+                          <span>{t('launcher.metaTitle')}</span>
+                          <Input size="sm" value={metaTitle} onChange={e => setMetaTitle(e.target.value)} placeholder={t('launcher.titlePlaceholder')} />
+                        </label>
+                        <label className="launcher-field">
+                          <span>{t('launcher.metaTags')}</span>
+                          <Input size="sm" value={metaTags} onChange={e => setMetaTags(e.target.value)} placeholder={t('launcher.tagsPlaceholder')} />
+                        </label>
+                        <label className="launcher-field">
+                          <span>{t('launcher.metaDesc')}</span>
+                          <textarea
+                            className="ui-textarea launcher-field__textarea"
+                            value={metaDesc}
+                            onChange={e => setMetaDesc(e.target.value)}
+                            placeholder={t('launcher.descPlaceholder')}
+                            spellCheck={false}
+                          />
+                        </label>
+                        <div className="launcher-meta__actions">
+                          <Button size="sm" onClick={cancelEditMeta} disabled={metaSaving}>{t('common.cancel')}</Button>
+                          <Button size="sm" variant="primary" icon="fa-floppy-disk" onClick={saveMeta} loading={metaSaving} disabled={metaSaving}>
+                            {t('common.save')}
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    <pre className="ui-code launcher-command launcher-detail__cmd">{cleanIcCommand}</pre>
+
+                    {isAdmin && (
+                      <div className="launcher-detail__move">
+                        <label htmlFor="launcher-move-select">{t('launcher.moveTo')}</label>
+                        <select
+                          id="launcher-move-select"
+                          className="launcher-select"
+                          value={selectedFile.folder || ''}
+                          disabled={busyAction}
+                          onChange={e => handleMoveTo(e.target.value)}
+                        >
+                          <option value="">{t('launcher.moveToRoot')}</option>
+                          {tree.filter(fo => fo.path !== '').map(fo => (
+                            <option key={fo.path} value={fo.path}>{fo.path}</option>
+                          ))}
+                        </select>
+                      </div>
+                    )}
+
+                    <div className="launcher-detail__footer">
+                      <div className="launcher-detail__footer-left">
+                        <Button size="sm" icon="fa-file-lines" onClick={handleViewScn}>
+                          {isAdmin ? t('launcher.editScn') : t('launcher.viewScn')}
+                        </Button>
+                        {isAdmin ? (
+                          <>
+                            <Button size="sm" icon="fa-copy" onClick={handleDuplicate} disabled={busyAction}>
+                              {t('launcher.duplicate')}
+                            </Button>
+                            <Button size="sm" variant="danger" icon="fa-trash" onClick={handleDeleteScn} disabled={busyAction}>
+                              {t('launcher.deleteScn')}
+                            </Button>
+                          </>
+                        ) : (
+                          <Button size="sm" icon="fa-copy" onClick={() => copyToClipboard(cleanIcCommand)}>
+                            {t('launcher.copyCommand')}
+                          </Button>
+                        )}
+                      </div>
+                      <Button variant="primary" icon="fa-play" onClick={handleRunIC}>{t('launcher.run')}</Button>
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
           </section>
         )}

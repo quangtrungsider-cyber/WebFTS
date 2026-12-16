@@ -12,6 +12,119 @@ from .ai_scenario_generator import generate_scenario_config
 from .capacity_scenario_engine import PROCEDURE_REGISTRY, get_procedures
 from . import airways_data
 
+# ---------------------------------------------------------------------------
+# Metadata trong phần đầu tệp .scn (trình "Quản lý & Khởi chạy kịch bản").
+#
+# Tiêu đề / nhãn / mô tả do người dùng đặt được lưu thành một KHỐI COMMENT
+# nằm trên cùng tệp, bọc bởi 2 vạch mốc dưới đây. Vì toàn bộ là dòng bắt đầu
+# bằng '#', engine mô phỏng bỏ qua chúng -> ghi metadata KHÔNG ảnh hưởng lệnh.
+# ---------------------------------------------------------------------------
+_META_START = "# @meta-start"
+_META_END = "# @meta-end"
+_META_LINE_RE = re.compile(r"^#\s*@(title|tags|desc)\s*:\s?(.*)$", re.IGNORECASE)
+# Tiền tố thời gian mô phỏng "HH:MM:SS[.ss]>" (tuỳ chọn) trước mỗi lệnh.
+_TIME_PREFIX_RE = re.compile(r"^\s*(\d{1,2}):(\d{2}):(\d{2})(?:\.\d+)?\s*>")
+# Lệnh tạo tàu bay: CRE (có hoặc không tiền tố thời gian).
+_CRE_RE = re.compile(
+    r"^\s*(?:\d{1,2}:\d{2}:\d{2}(?:\.\d+)?\s*>\s*)?CRE\b", re.IGNORECASE
+)
+
+
+def _fmt_hms(total_seconds: int) -> str:
+    h, rem = divmod(int(total_seconds), 3600)
+    m, s = divmod(rem, 60)
+    return f"{h:02d}:{m:02d}:{s:02d}"
+
+
+def parse_scn_metadata(text: str) -> dict:
+    """Đọc tiêu đề/nhãn/mô tả (nếu có) từ khối comment đầu tệp .scn.
+
+    Nhận cả khối có vạch mốc @meta-start/@meta-end lẫn các dòng @title/@tags/
+    @desc rời rạc (để bền với tệp sửa tay). Nhiều dòng @desc được nối bằng \\n."""
+    title, desc_lines, tags = "", [], []
+    for line in text.splitlines():
+        m = _META_LINE_RE.match(line)
+        if not m:
+            # Dừng quét khi gặp dòng lệnh đầu tiên (không phải comment) để không
+            # nhặt nhầm @desc nằm sâu trong phần thân.
+            stripped = line.strip()
+            if stripped and not stripped.startswith("#"):
+                break
+            continue
+        key, val = m.group(1).lower(), m.group(2).rstrip()
+        if key == "title":
+            title = val.strip()
+        elif key == "tags":
+            tags = [t.strip() for t in val.split(",") if t.strip()]
+        elif key == "desc":
+            desc_lines.append(val)
+    # Bỏ các dòng mô tả trống ở hai đầu.
+    while desc_lines and not desc_lines[0].strip():
+        desc_lines.pop(0)
+    while desc_lines and not desc_lines[-1].strip():
+        desc_lines.pop()
+    return {"title": title, "tags": tags, "description": "\n".join(desc_lines)}
+
+
+def scan_scn_stats(text: str) -> dict:
+    """Đếm số lệnh CRE (tàu bay) và mốc thời gian đầu/cuối trong kịch bản."""
+    aircraft = 0
+    seconds = []
+    for line in text.splitlines():
+        if _CRE_RE.match(line):
+            aircraft += 1
+        tm = _TIME_PREFIX_RE.match(line)
+        if tm:
+            h, m, s = int(tm.group(1)), int(tm.group(2)), int(tm.group(3))
+            seconds.append(h * 3600 + m * 60 + s)
+    start = _fmt_hms(min(seconds)) if seconds else None
+    end = _fmt_hms(max(seconds)) if seconds else None
+    return {"aircraftCount": aircraft, "startTime": start, "endTime": end}
+
+
+def _strip_meta_block(lines: list[str]) -> list[str]:
+    """Bỏ khối metadata cũ (vạch mốc + mọi dòng @title/@tags/@desc) ở phần đầu
+    để ghi khối mới sạch. Chỉ xử lý vùng comment đầu tệp, không đụng phần thân."""
+    out = list(lines)
+    # 1) Xoá khối có vạch mốc (first occurrence) nếu có.
+    try:
+        i0 = next(i for i, ln in enumerate(out) if ln.strip() == _META_START)
+        i1 = next(i for i in range(i0 + 1, len(out)) if out[i].strip() == _META_END)
+        del out[i0:i1 + 1]
+    except StopIteration:
+        pass
+    # 2) Xoá các dòng @title/@tags/@desc rời còn sót trong vùng comment đầu.
+    cleaned, in_head = [], True
+    for ln in out:
+        stripped = ln.strip()
+        if in_head and stripped and not stripped.startswith("#"):
+            in_head = False
+        if in_head and _META_LINE_RE.match(ln):
+            continue
+        cleaned.append(ln)
+    return cleaned
+
+
+def _build_meta_block(title: str, tags, desc: str) -> list[str]:
+    """Dựng khối comment metadata; trả [] nếu cả ba trường đều rỗng."""
+    title = (title or "").strip()
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",") if t.strip()]
+    tags = [str(t).strip() for t in (tags or []) if str(t).strip()]
+    desc = (desc or "").rstrip("\n")
+    if not title and not tags and not desc:
+        return []
+    block = [_META_START]
+    if title:
+        block.append(f"# @title: {title}")
+    if tags:
+        block.append(f"# @tags: {', '.join(tags)}")
+    for line in desc.split("\n"):
+        block.append(f"# @desc: {line}")
+    block.append(_META_END)
+    return block
+
+
 def get_scenarios_file():
     root_dir = Path(__file__).parent.parent.parent
     data_dir = root_dir / "FTS Server" / "data"
@@ -847,6 +960,27 @@ def register_scenarios_routes(app):
                     pcalled.add(candidate)
         return pcalled
 
+    def collect_visible_scenarios(scen_dir):
+        """Danh sách (rel_path posix, Path) các .scn hiển thị được: đã loại
+        thư mục Backup, tệp helper tiền tố '_' và tệp chỉ dùng qua PCALL.
+        Dùng chung cho endpoint liệt kê phẳng và endpoint cây thư mục."""
+        entries = []
+        for file_path in scen_dir.rglob("*.scn"):
+            if not file_path.is_file():
+                continue
+            rel_path = file_path.relative_to(scen_dir).as_posix()
+            # Match "Backup" as ANY path segment, not just a top-level prefix.
+            if "Backup" in rel_path.split("/")[:-1]:
+                continue
+            # Tệp tiền tố '_' là helper (taxi route, chặng tiếp cận...) chỉ
+            # dùng qua PCALL, không chạy trực tiếp.
+            if file_path.stem.startswith("_"):
+                continue
+            entries.append((rel_path, file_path))
+        # Tệp thành phần được PCALL nhưng không theo quy ước '_' cũng loại ra.
+        pcalled = find_pcalled_files(scen_dir, [rel for rel, _ in entries])
+        return [(rel, fp) for rel, fp in entries if rel not in pcalled]
+
     @app.route("/api/scenario-files", methods=["GET"])
     @require_permission("scenarios.read")
     def list_scenario_files():
@@ -860,49 +994,8 @@ def register_scenarios_routes(app):
             ):
                 return jsonify(_scenario_files_cache["data"])
 
-            entries = []
-
-            # Recurse into subfolders too (e.g. "VVDN_2A2D_1HOUR_35R/VVDN_2A2D_1HOUR_35R.scn") --
-            # relativePath preserves the subfolder so IC commands and file lookups stay correct;
-            # baseName/displayName stay just the file's own stem for a readable list.
-            # "Backup/" is excluded: it only holds timestamped safety copies made before hand-edits,
-            # never meant to be browsed/launched as scenarios in their own right.
-            for file_path in scen_dir.rglob("*.scn"):
-                if file_path.is_file():
-                    rel_path = file_path.relative_to(scen_dir).as_posix()
-                    # Match "Backup" as ANY path segment, not just a
-                    # top-level prefix -- scenario subfolders sometimes have
-                    # their own nested "Backup/" holding safety copies made
-                    # before hand-edits, which should be excluded the same
-                    # way as the top-level one.
-                    if "Backup" in rel_path.split("/")[:-1]:
-                        continue
-                    # Files named with a leading underscore (e.g.
-                    # "_KB5GEN_ARR_APPROACH_B738.scn", "_ARR_RESUME_G4_GATE26.scn")
-                    # are this project's own convention for component/helper
-                    # files -- taxi routes, per-aircraft approach legs, gate
-                    # taxi-in continuations, etc. -- meant to be pulled in via
-                    # PCALL, never launched directly. Hide these regardless of
-                    # whether anything currently PCALLs them: some become
-                    # orphaned when a scenario is regenerated to reference a
-                    # newer helper file (e.g. gate26 -> gate28), but they're
-                    # still not launcher entries in their own right.
-                    if file_path.stem.startswith("_"):
-                        continue
-                    entries.append((rel_path, file_path))
-
-            # Component scenarios PCALL'd by a main scenario but NOT already
-            # excluded by the leading-underscore convention above (e.g. a
-            # helper that doesn't happen to follow that naming pattern)
-            # aren't independently runnable -- exclude them too so the
-            # launcher only lists scenarios that can actually be clicked and
-            # run via IC.
-            pcalled = find_pcalled_files(scen_dir, [rel for rel, _ in entries])
-
             files_data = []
-            for rel_path, file_path in entries:
-                if rel_path in pcalled:
-                    continue
+            for rel_path, file_path in collect_visible_scenarios(scen_dir):
                 stat = file_path.stat()
                 updated_at = datetime.utcfromtimestamp(stat.st_mtime).isoformat() + "Z"
                 ic_base = str(Path(rel_path).with_suffix("")).replace("\\", "/")
@@ -919,6 +1012,89 @@ def register_scenarios_routes(app):
             _scenario_files_cache["fingerprint"] = fingerprint
             _scenario_files_cache["data"] = files_data
             return jsonify(files_data)
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    # Cache riêng cho cây thư mục: đọc nội dung từng tệp (metadata + thống kê)
+    # nên đắt hơn danh sách phẳng; fingerprint gồm cả số thư mục để khi tạo/
+    # đổi tên/xoá thư mục rỗng cũng làm mới.
+    _scenario_tree_cache = {"fingerprint": None, "data": None}
+
+    def _tree_fingerprint(scen_dir):
+        files_fp = _scenario_dir_fingerprint(scen_dir)
+        dir_count = sum(
+            1 for p in scen_dir.iterdir()
+            if p.is_dir() and p.name not in ("Backup", "__pycache__")
+        )
+        return files_fp + (dir_count,)
+
+    def _scenario_meta_entry(rel_path, file_path):
+        stat = file_path.stat()
+        try:
+            text = file_path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            text = ""
+        meta = parse_scn_metadata(text)
+        stats = scan_scn_stats(text)
+        ic_base = str(Path(rel_path).with_suffix("")).replace("\\", "/")
+        segs = rel_path.split("/")
+        folder = segs[0] if len(segs) > 1 else ""
+        return {
+            "fileName": rel_path,
+            "baseName": file_path.stem,
+            "displayName": file_path.stem,
+            "folder": folder,
+            "title": meta["title"] or file_path.stem,
+            "hasTitle": bool(meta["title"]),
+            "tags": meta["tags"],
+            "description": meta["description"],
+            "aircraftCount": stats["aircraftCount"],
+            "startTime": stats["startTime"],
+            "endTime": stats["endTime"],
+            "sizeBytes": stat.st_size,
+            "updatedAt": datetime.utcfromtimestamp(stat.st_mtime).isoformat() + "Z",
+            "icCommand": f"IC {ic_base}",
+        }
+
+    @app.route("/api/scenario-files/tree", methods=["GET"])
+    @require_permission("scenarios.read")
+    def scenario_files_tree():
+        """Cây thư mục + kịch bản kèm metadata cho trình Quản lý kịch bản.
+        Nhóm theo đoạn thư mục cấp 1 (root -> path ""); thư mục rỗng vẫn liệt
+        kê để có thể chuyển kịch bản vào."""
+        try:
+            scen_dir = get_scenario_dir()
+            fingerprint = _tree_fingerprint(scen_dir)
+            if (
+                _scenario_tree_cache["data"] is not None
+                and _scenario_tree_cache["fingerprint"] == fingerprint
+            ):
+                return jsonify(_scenario_tree_cache["data"])
+
+            groups: dict = {}
+            # Khởi tạo mọi thư mục cấp 1 (kể cả rỗng).
+            for p in scen_dir.iterdir():
+                if p.is_dir() and p.name not in ("Backup", "__pycache__"):
+                    groups[p.name] = []
+            groups.setdefault("", [])  # root
+
+            for rel_path, file_path in collect_visible_scenarios(scen_dir):
+                entry = _scenario_meta_entry(rel_path, file_path)
+                groups.setdefault(entry["folder"], []).append(entry)
+
+            folders = []
+            for folder in sorted(groups.keys(), key=lambda s: (s == "", s.lower())):
+                items = sorted(groups[folder], key=lambda x: x["updatedAt"], reverse=True)
+                folders.append({
+                    "path": folder,
+                    "name": folder,
+                    "count": len(items),
+                    "scenarios": items,
+                })
+            data = {"folders": folders}
+            _scenario_tree_cache["fingerprint"] = fingerprint
+            _scenario_tree_cache["data"] = data
+            return jsonify(data)
         except Exception as e:
             return jsonify({"error": str(e)}), 500
 
@@ -1025,6 +1201,178 @@ def register_scenarios_routes(app):
 
             file_path.unlink()
             return jsonify({"success": True, "deleted": file_name})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    # ======================================================================
+    # Quản lý kịch bản: metadata, thư mục, di chuyển, nhân bản.
+    # ======================================================================
+    _FOLDER_SEG_RE = re.compile(r"[^0-9A-Za-z_\-]+")
+
+    def _sanitize_folder_name(name):
+        """Tên thư mục an toàn cho lệnh IC (IC tách theo dấu cách nên không để
+        dấu cách): bỏ ký tự lạ, thay khoảng trắng bằng '_'."""
+        name = (name or "").strip().replace(" ", "_")
+        name = _FOLDER_SEG_RE.sub("", name)
+        return name.strip("._-")
+
+    def resolve_scenario_folder_path(scen_dir, folder):
+        """Giải đường dẫn thư mục (có thể lồng) trong scen_dir; chặn traversal.
+        Trả về scen_dir khi folder rỗng (gốc)."""
+        folder = (folder or "").strip().strip("/").strip("\\")
+        if not folder:
+            return scen_dir.resolve()
+        if ".." in folder.replace("\\", "/").split("/"):
+            raise ValueError("Invalid folder name")
+        scen_dir_resolved = scen_dir.resolve()
+        candidate = (scen_dir / folder).resolve()
+        if not str(candidate).startswith(str(scen_dir_resolved)):
+            raise ValueError("Path traversal attempt detected")
+        return candidate
+
+    def _invalidate_scenario_caches():
+        _scenario_files_cache["data"] = None
+        _scenario_tree_cache["data"] = None
+
+    @app.route("/api/scenario-files/metadata/<path:file_name>", methods=["PUT"])
+    @require_permission("scenarios.write")
+    def update_scenario_metadata(file_name):
+        """Ghi tiêu đề/nhãn/mô tả vào khối comment đầu tệp .scn — không đụng
+        tới các dòng lệnh mô phỏng bên dưới."""
+        try:
+            scen_dir = get_scenario_dir()
+            try:
+                file_path = resolve_scenario_file_path(scen_dir, file_name)
+            except ValueError as ve:
+                return jsonify({"error": str(ve)}), 400
+            if not file_path.exists():
+                return jsonify({"error": "File not found"}), 404
+
+            data = request.json or {}
+            title = data.get("title", "")
+            tags = data.get("tags", [])
+            desc = data.get("description", "")
+
+            text = file_path.read_text(encoding="utf-8", errors="ignore")
+            lines = text.splitlines()
+            lines = _strip_meta_block(lines)
+            block = _build_meta_block(title, tags, desc)
+            new_lines = block + lines if block else lines
+            file_path.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+
+            _invalidate_scenario_caches()
+            rel_path = file_path.relative_to(scen_dir.resolve()).as_posix()
+            return jsonify({"success": True, **_scenario_meta_entry(rel_path, file_path)})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    @app.route("/api/scenario-files/folders", methods=["POST"])
+    @require_permission("scenarios.write")
+    def create_scenario_folder():
+        try:
+            data = request.json or {}
+            raw = data.get("name", "")
+            name = _sanitize_folder_name(raw)
+            if not name:
+                return jsonify({"error": "Tên thư mục không hợp lệ"}), 400
+            if name in ("Backup", "__pycache__"):
+                return jsonify({"error": "Tên thư mục bị dành riêng"}), 400
+            scen_dir = get_scenario_dir()
+            target = resolve_scenario_folder_path(scen_dir, name)
+            if target.exists():
+                return jsonify({"error": f'Thư mục "{name}" đã tồn tại'}), 409
+            target.mkdir(parents=True, exist_ok=False)
+            _invalidate_scenario_caches()
+            return jsonify({"success": True, "path": name, "name": name}), 201
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    @app.route("/api/scenario-files/folders/rename", methods=["POST"])
+    @require_permission("scenarios.write")
+    def rename_scenario_folder():
+        try:
+            data = request.json or {}
+            scen_dir = get_scenario_dir()
+            try:
+                src = resolve_scenario_folder_path(scen_dir, data.get("path", ""))
+            except ValueError as ve:
+                return jsonify({"error": str(ve)}), 400
+            if src == scen_dir.resolve():
+                return jsonify({"error": "Không thể đổi tên thư mục gốc"}), 400
+            if not src.is_dir():
+                return jsonify({"error": "Thư mục không tồn tại"}), 404
+            new_name = _sanitize_folder_name(data.get("newName", ""))
+            if not new_name:
+                return jsonify({"error": "Tên mới không hợp lệ"}), 400
+            dst = src.parent / new_name
+            if dst.exists():
+                return jsonify({"error": f'Thư mục "{new_name}" đã tồn tại'}), 409
+            src.rename(dst)
+            _invalidate_scenario_caches()
+            return jsonify({"success": True, "path": new_name, "name": new_name})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    def _unique_scn_path(folder_path, stem):
+        """Đường dẫn .scn chưa tồn tại trong folder_path: stem, stem_copy,
+        stem_copy2, ... (không dấu cách để IC chạy được)."""
+        candidate = folder_path / f"{stem}.scn"
+        if not candidate.exists():
+            return candidate
+        base = f"{stem}_copy"
+        n = 1
+        while True:
+            suffix = "" if n == 1 else str(n)
+            candidate = folder_path / f"{base}{suffix}.scn"
+            if not candidate.exists():
+                return candidate
+            n += 1
+
+    @app.route("/api/scenario-files/move", methods=["POST"])
+    @require_permission("scenarios.write")
+    def move_scenario_file():
+        """Chuyển một .scn sang thư mục khác (targetFolder rỗng = gốc)."""
+        try:
+            data = request.json or {}
+            scen_dir = get_scenario_dir()
+            try:
+                src = resolve_scenario_file_path(scen_dir, data.get("fileName", ""))
+                target_folder = resolve_scenario_folder_path(scen_dir, data.get("targetFolder", ""))
+            except ValueError as ve:
+                return jsonify({"error": str(ve)}), 400
+            if not src.exists():
+                return jsonify({"error": "File not found"}), 404
+            target_folder.mkdir(parents=True, exist_ok=True)
+            dst = target_folder / src.name
+            if dst.resolve() == src.resolve():
+                return jsonify({"error": "Kịch bản đã ở thư mục này"}), 400
+            if dst.exists():
+                return jsonify({"error": f'Đã có "{src.name}" trong thư mục đích'}), 409
+            src.rename(dst)
+            _invalidate_scenario_caches()
+            rel = dst.relative_to(scen_dir.resolve()).as_posix()
+            return jsonify({"success": True, **_scenario_meta_entry(rel, dst)})
+        except Exception as e:
+            return jsonify({"error": str(e)}), 500
+
+    @app.route("/api/scenario-files/duplicate", methods=["POST"])
+    @require_permission("scenarios.write")
+    def duplicate_scenario_file():
+        """Nhân bản một .scn trong cùng thư mục (stem_copy...)."""
+        try:
+            data = request.json or {}
+            scen_dir = get_scenario_dir()
+            try:
+                src = resolve_scenario_file_path(scen_dir, data.get("fileName", ""))
+            except ValueError as ve:
+                return jsonify({"error": str(ve)}), 400
+            if not src.exists():
+                return jsonify({"error": "File not found"}), 404
+            dst = _unique_scn_path(src.parent, src.stem)
+            dst.write_bytes(src.read_bytes())
+            _invalidate_scenario_caches()
+            rel = dst.relative_to(scen_dir.resolve()).as_posix()
+            return jsonify({"success": True, **_scenario_meta_entry(rel, dst)}), 201
         except Exception as e:
             return jsonify({"error": str(e)}), 500
 

@@ -1,3 +1,10 @@
+# @meta-start
+# @title: Thử phân cách 3 NM — VVTS 52 lượt/giờ (KHÔNG phải S0)
+# @tags: smoke-test, STCA, 3NM, VVTS, demo
+# @desc: Kịch bản THỬ NGHIỆM ngưỡng cảnh báo phân cách (ZONER 3 NM, wake HEAVY–MEDIUM 6 NM): 52 chuyến tổng hợp giãn đều ~69 giây trong 1 giờ, 25R hạ / 25L cất, đủ các luồng PBN hiện hành (SUP 27/25).
+# @desc: KHÔNG dùng làm đối chứng S0: lịch bay nhân tạo, không phải vết giám sát CAT062. S0 thật = bản 24/02/2026 đã chốt KPI (1.058 chuyến, cả ngày) và chuỗi TSNLT-S0V* (24–26/11/2026).
+# @desc: Giữ làm smoke-test nhanh cho engine/STCA.
+# @meta-end
 # VATM VVTS 52 movements/hour scenario - multiple PBN entry/exit procedures
 # Based on working sample vvts52.scn; expanded beyond PATMA5P/DOVIN5E to cover West, North/East, Southeast, Southwest and South flows.
 # RWY config: 25L departures / 25R arrivals. Arrivals: Vacate via P5 -> Apron.
