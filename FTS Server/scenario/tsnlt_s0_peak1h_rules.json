@@ -1,0 +1,61 @@
+{
+  "kich_ban": "TSNLT-S0-PEAK1H",
+  "mo_ta": "S0 rut gon 1 gio cao diem: trich nguyen van 60 phut co nhieu luot nhat tu kich ban doi chung TSNLT-S0V-20261125 (lich bay THAT tu vet ASTERIX CAT062), dong khung chay nhanh nhu vvts52v3nm. Muc dich: ban S0 nhe de thu nhanh engine/STCA va doi chieu truc tiep voi vvts52v3nm (lich nhan tao 52 luot/gio).",
+  "nguon": {
+    "kich_ban_goc": "TSNLT-S0V-20261125.scn",
+    "manifest_goc": "TSNLT-S0V-20261125.nguon.json",
+    "dieu_khoan": [
+      "Lich bay goc dung lai tu vet ASTERIX CAT062 cua ACC Ho Chi Minh (SAC/SIC 255/238), ngay 2026-11-25 gio VN, cua so 24h bat dau 04:00 VN (gio_sim 0 = 04:00 VN).",
+      "671 luot (345 ha / 326 cat), cau hinh 25 (25R ha / 25L cat), SID/STAR/IAP hien hanh cong bo (bo KMZ VATM).",
+      "Khong che do cao/toc do tai tung diem la trung vi do duoc tu vet 6 ngay -- KHONG phai so bia.",
+      "File nay KHONG sinh du lieu moi: chi TRICH nguyen van va DICH thoi gian. Moi gia tri bay (toa do, do cao, toc do, mốc thoi gian tuong doi giua cac chuyen) giu dung nhu nguon."
+    ],
+    "can_xac_nhan": false
+  },
+  "quy_tac_trich": {
+    "dinh_nghia_cao_diem": "Cua so truot 3600 s co SO LUOT CRE lon nhat; moc bat dau ung vien la tung moc CRE trong nguon; neu nhieu cua so bang nhau, chon cua so SOM nhat.",
+    "don_vi_dem": "So lenh CRE (moc tao tau do duoc tu vet: chuyen ha = qua ranh 40 NM, chuyen cat = roi dat).",
+    "pham_vi_lay_tau": "Moi tau co moc CRE trong [t0, t0+3600). Lay TOAN BO lenh cua tau do (CRE + ADDWPT + LNAV + VNAV; cac lenh nay nam tron trong [t_cre, t_cre+1 s] theo khao sat nguon).",
+    "dich_thoi_gian": "t_moi = t_cu - t0; giu nguyen phan thap phan (dinh dang HH:MM:SS.ss nhu nguon); phan lenh sau dau '>' giu NGUYEN VAN tung ky tu.",
+    "setup_giu_nguyen": "Toan bo lenh thiet lap cua nguon tai 00:00:00.00 (DTMULT, CDMETHOD STATEBASED, RESO OFF, ZONER 3, ZONEDH 1000, DTLOOK 300, TRAILS ON, 86 DEFWPT) giu nguyen van, KHONG them lenh lam doi hanh vi mo phong -- de ket qua doan trich doi chieu duoc voi ban 24 gio.",
+    "ghi_chu_khung_vvts52v3nm": "Nguon da co san ZONER 3 / ZONEDH 1000 / DTLOOK 300 -- cung nguong canh bao 3 NM / 1000 ft nhu vvts52v3nm, nen KHONG can them ASAS ON/RSZONER (them se doi hanh vi so voi S0V goc). Diem ke thua tu vvts52v3nm: pham vi 1 gio chay nhanh + muc dich doi chieu STCA."
+  },
+  "hieu_chinh_kha_thi": {
+    "ly_do": "Mot so khong che do cao trong nguon (vd TP08 14.150 ft tai IAF cach 30 NM) doi hoi chang xuong 376-392 ft/NM, vuot hinh hoc ToD 300 ft/NM cua engine (autopilot.py) -> tau no do cao, lao >5.000 fpm cuoi tiep can, truot diem cham banh va LUON VONG LAI (nhin nhu ha nguoc chieu 07). Trung vi do duoc tai cac diem nay nghi bi nhiem boi luot qua diem o pha bay khac.",
+    "quy_tac": "Duyet nguoc tu cham banh, voi khong che > 3000 ft: alt[i] <= alt[i+1] + 300 ft/NM * d(i,i+1); chi HA thap, lam tron 25 ft; ke ca do cao CRE. Duoi 3000 ft giu nguyen (final 310-328 ft/NM ~ 3 do la chuan cong bo).",
+    "can_xac_nhan": true,
+    "ghi_chu": "Danh sach thay doi cu the ghi trong TSNLT-S0-PEAK1H.plan.json > hieu_chinh_kha_thi.thay_doi; can doi chieu lai voi vet CAT062 goc de xac nhan trung vi tai cac diem nay."
+  },
+  "diem_lech_cong_bo": {
+    "ly_do": "Cac diem sau trong kich ban nguon TSNLT-S0V lech khoi hinh hoc SID/STAR/IAP hien hanh (bo KMZ, da loai V4) qua 0,3 NM. Day la PHAT HIEN ve du lieu nguon, khong sua trong phep trich -- can doi chieu AIRAC/toa do voi don vi thiet ke.",
+    "can_xac_nhan": true,
+    "danh_sach_nm": {
+      "TS442": 1.69,
+      "TS432": 1.53,
+      "ANSUP": 1.01,
+      "VIKEP": 0.86,
+      "X026": 0.46
+    }
+  },
+  "tai_lap": {
+    "ngau_nhien": "Khong dung ngau nhien -- phep trich hoan toan tat dinh, cung nguon cung tham so cho ra cung ket qua tren moi may.",
+    "seed": null
+  },
+  "san_pham": {
+    "scn": "TSNLT-S0-PEAK1H.scn",
+    "plan": "TSNLT-S0-PEAK1H.plan.json"
+  },
+  "kiem_chung": {
+    "script": "_verify_tsnlt_s0_peak1h.py",
+    "doc_lap": "Script kiem chung tu doc rules + nguon, tu tinh lai cua so cuc dai bang thuat toan khac (two-pointer tren danh sach da sap xep), so khop tung dong lenh; khong goi ham cua generator.",
+    "mo_phong": "Chay headless den 6000 s (60 phut trich + 40 phut duoi cho tau cuoi hoan thanh)."
+  },
+  "vuot_rocd_engine": {
+    "ly_do": "HVN1346, VJC362 (A21N, chuyen DI) leo 4.385-4.388 fpm tai ~FL145, vuot bang PTF low-mass ~41%. Kich ban KHONG lenh toc do leo -- day la dac tinh mo hinh nang luong BADA cua engine so voi bang PTF (lich CAS danh dinh), cung lop van de 'kep hieu nang BlueSky' da neu trong bao cao TGD muc I.2. Ghi nhan de doi chieu bo tinh BADA doc lap, khong phai loi kich ban.",
+    "can_xac_nhan": true,
+    "danh_sach": [
+      "HVN1346",
+      "VJC362"
+    ]
+  }
+}

@@ -45,9 +45,24 @@ $act = New-ScheduledTaskAction `
     -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{0}"' -f $Script) `
     -WorkingDirectory $Root
 
-# Cho 30 giay sau khi dang nhap de o dia va mang san sang
-$trg = New-ScheduledTaskTrigger -AtLogOn -User $NguoiDung
-$trg.Delay = 'PT30S'
+# Hai trigger:
+#
+#   1. Khi dang nhap -- cho 30 giay de o dia va mang san sang.
+#
+#   2. CANH GAC: lap lai moi 10 phut. Nho cap "MultipleInstances = IgnoreNew"
+#      ben duoi cong voi viec start_webfts.ps1 chay kieu -Wait (tac vu song
+#      suot thoi gian ung dung song), trigger nay bi BO QUA chung nao ung dung
+#      con chay -- no chi thuc su khoi dong lai khi tac vu da ket thuc, tuc la
+#      khi ung dung da chet. Day la luoi an toan nam ngoai RestartCount: het 3
+#      lan thu lai cua Windows ma van chet thi khong con gi dung ung dung len,
+#      cho toi lan khoi dong may ke tiep.
+$trgDangNhap = New-ScheduledTaskTrigger -AtLogOn -User $NguoiDung
+$trgDangNhap.Delay = 'PT30S'
+
+$trgCanhGac = New-ScheduledTaskTrigger -Once -At (Get-Date).Date `
+    -RepetitionInterval (New-TimeSpan -Minutes 10)
+
+$trg = @($trgDangNhap, $trgCanhGac)
 
 $set = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
@@ -60,7 +75,7 @@ $prc = New-ScheduledTaskPrincipal -UserId $NguoiDung -LogonType Interactive -Run
 
 Register-ScheduledTask -TaskName $TenTacVu `
     -Action $act -Trigger $trg -Settings $set -Principal $prc `
-    -Description 'Khoi dong WebFTS (WebATM.py, cong 8082) khi dang nhap Windows. Cloudflare Tunnel dua ra https://fts.vatmfts.com' `
+    -Description 'Khoi dong WebFTS (WebATM.py, cong 8082) khi dang nhap Windows, va canh gac moi 10 phut de dung lai neu ung dung chet. Vatm-Engine do WebATM tu khoi dong; Cloudflare Tunnel chay rieng bang Windows Service "Cloudflared" va dua ra https://fts.vatmfts.com' `
     -Force | Out-Null
 
 Write-Output ""

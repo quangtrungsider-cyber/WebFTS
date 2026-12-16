@@ -7,6 +7,24 @@
 #     nay "py" tro toi mot ban Python da bi xoa)
 #   - Ghi log ra logs\webfts_startup.log, giu lai 5 ban gan nhat
 #
+# VI SAO CHI KHOI DONG MOT MINH WebATM.py?
+# Khac voi start-webatm.ps1 o thu muc goc (ban chay tay, khoi dong 4 thanh
+# phan), o day chi can mot. Ba thanh phan con lai da duoc lo san -- da kiem
+# chung ngay 2026-12-14, khong phai suy doan:
+#
+#   - Vatm-Engine (BlueSky.py, cong 11000/11001): WebATM.py TU khoi dong no
+#     neu cong 11000 con trong -- xem WebATM/main.py dong 45-71.
+#   - Cloudflare Tunnel (dua ra https://fts.vatmfts.com): da cai thanh
+#     Windows Service ten "Cloudflared", StartType = Automatic, nen Windows
+#     tu chay truoc ca khi dang nhap.
+#   - Node API cong 4000 (FTS Server/server.ts, /api/aerodrome-layout/*):
+#     KHONG can. Giao dien goi duong dan tuong doi '/api/aerodrome-layout'
+#     (frontend/src/services/aerodromeLayoutApi.ts) nen request di vao Flask
+#     cong 8082, va Flask da co du ca 7 endpoint trong
+#     WebATM/server/aerodrome_layout_api.py. Ban Node la ban cu con sot lai.
+#
+# Neu sau nay giao diện doi sang goi thang cong 4000 thi phai them no vao day.
+#
 # QUAN TRONG -- khong dung "& $Python $App *>&1 | ForEach-Object { ... }" de
 # bat output: duoi phien AN cua Task Scheduler (khong co console that), kieu
 # dan output qua pipeline tuong tac nay da lam tien trinh Python TREO CUNG
@@ -60,11 +78,36 @@ if (-not $san_sang) {
 }
 
 # --- Da co ban nao dang chay chua? ---------------------------------------
+# Script nay con duoc goi lai dinh ky (xem trigger lap trong
+# cai_dat_tu_khoi_dong.ps1) de lam nhiem vu canh gac: neu ung dung da chet thi
+# dung no len lai. Nen doan nay phai tra loi dung cau hoi "ung dung co dang
+# PHUC VU khong", chu khong chi "cong co ai giu khong" -- mot tien trinh treo
+# van giu cong nhung khong tra loi request nao.
 $dang_chay = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
 if ($dang_chay) {
-    $p = Get-Process -Id $dang_chay[0].OwningProcess -ErrorAction SilentlyContinue
-    Ghi ("Cong {0} da co tien trinh chiem (PID {1} - {2}). Khong chay them ban nua." -f `
-         $Port, $dang_chay[0].OwningProcess, $(if ($p) { $p.ProcessName } else { '?' }))
+    $pid_giu = $dang_chay[0].OwningProcess
+    $p = Get-Process -Id $pid_giu -ErrorAction SilentlyContinue
+    $ten = if ($p) { $p.ProcessName } else { '?' }
+
+    # Hoi thang bang HTTP. Ma tra ve la gi cung duoc (200, 302 chuyen sang
+    # trang dang nhap...) -- mien la co tra loi thi ung dung con song.
+    $con_song = $false
+    try {
+        Invoke-WebRequest -Uri ("http://127.0.0.1:{0}/" -f $Port) -UseBasicParsing `
+            -TimeoutSec 10 -MaximumRedirection 0 -ErrorAction Stop | Out-Null
+        $con_song = $true
+    } catch {
+        # Loi do ma HTTP (404/401/302...) van chung to ung dung dang tra loi.
+        if ($_.Exception.Response) { $con_song = $true }
+    }
+
+    if ($con_song) {
+        Ghi ("Cong {0} dang duoc phuc vu binh thuong (PID {1} - {2}). Khong chay them ban nua." -f $Port, $pid_giu, $ten)
+    } else {
+        Ghi ("CANH BAO: PID {0} ({1}) van giu cong {2} nhung KHONG tra loi HTTP sau 10 giay -- nhieu kha nang da treo." -f $pid_giu, $ten, $Port)
+        Ghi ("         Script nay KHONG tu giet tien trinh do (tranh giet nham ban dang chay tay)." )
+        Ghi ("         Xu ly bang tay: chay stop-webatm.bat roi start-webatm.bat o thu muc goc.")
+    }
     exit 0
 }
 

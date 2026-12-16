@@ -1,0 +1,89 @@
+{
+  "_mo_ta": "Kiem chung dinh dang luong giam sat sau thong tin tu don vi ky thuat ve 'chuan dinh dang Selex'.",
+  "_nhan_dinh_can_kiem": [
+    "Tin hieu trong tep nay la tin hieu o ACC, da duoc can chinh.",
+    "Len phan he Noi Bai no duoc xu ly lai tiep.",
+    "Ban capture duoc o phan he do khong phai Cat062 ma la dinh dang rieng cua Selex."
+  ],
+  "A_can_bang_do_dai_record": {
+    "so_data_block": 113698,
+    "ket_thuc_dung_bien": 113698,
+    "lech_bien": 0,
+    "ty_le_dung": 1.0,
+    "ket_luan": "Bang UAP Cat062 chuan DUNG. Neu dinh dang khac UAP thi con tro khong the ket thuc dung bien o moi data block."
+  },
+  "B_cac_FRN_xuat_hien": {
+    "I010 Data Source": 1623088,
+    "I015 Service ID": 1623088,
+    "I070 Time of Track": 1623088,
+    "I105 Pos WGS-84": 1623088,
+    "I100 Pos Cartesian": 1623088,
+    "I185 Velocity": 1623088,
+    "I060 Mode 3/A": 1499040,
+    "I380 Aircraft Derived": 1597286,
+    "I040 Track Number": 1623088,
+    "I080 Track Status": 1623088,
+    "I200 Mode of Movement": 599992,
+    "I136 Measured FL": 1593946,
+    "I135 Baro Alt": 9690,
+    "I220 Rate of C/D": 324310,
+    "I390 Flight Plan": 379014,
+    "I340 Measured Info": 1623088,
+    "SP  Special Purpose": 1623088
+  },
+  "B_truong_rieng_nha_san_xuat": {
+    "SP_co_mat_tren_tong_record": "1623088/1623088",
+    "RE_co_mat_tren_tong_record": "0/1623088",
+    "do_dai_SP_octet": null,
+    "ket_luan": "Moi ban ghi deu mang mot truong Special Purpose cua nha san xuat. Dung la luong co phan mo rong rieng -- nhung SP co tien to do dai nen bo qua AN TOAN, va bang chung la phep do A can bang 100%. KHONG co tai lieu dinh dang SP nen KHONG giai ma noi dung."
+  },
+  "C_nguon_gui": {
+    "SAC 94 / SIC 49": 1623088
+  },
+  "C_ket_luan": "Toan bo tep den tu MOT SAC/SIC duy nhat -- dung la luong ACC. Vi vay gia thuyet 'lech thay doi theo phan he' KHONG giai thich duoc so lieu trong tep nay.",
+  "D_tam_he_cartesian": {
+    "lat": 15.98734,
+    "lon": 106.99987,
+    "so_ban_ghi_dung_de_uoc": 400000,
+    "ghi_chu": "Do tu chinh du lieu (I062/100 vs I062/105), khong can moc mat dat. Tam nam gan Da Nang -- giai thich vi sao VVDN lech it nhat."
+  },
+  "E_gia_thuyet_keo_dan_xuyen_tam": {
+    "he_so": 0.998881,
+    "nguon_he_so": "6371,0/6378,137 (ban kinh trung binh / ban truc lon WGS-84) -- hang so trac dia, KHONG fit tu du lieu",
+    "nguon_tim_duong_chc": "runway_centerlines.geojson (so do san bay, doc lap voi pcap)",
+    "ket_qua": [
+      {
+        "san_bay": "VVNB",
+        "duong_chc": "11L",
+        "huong_tiep_can_deg": 107.1,
+        "cu_ly_toi_tam_km": 593,
+        "so_diem": 19404,
+        "lech_truoc_m": -695,
+        "lech_sau_m": -116,
+        "tot_hon": true
+      },
+      {
+        "san_bay": "VVDN",
+        "duong_chc": "35R",
+        "huong_tiep_can_deg": 352.0,
+        "cu_ly_toi_tam_km": 129,
+        "so_diem": 15072,
+        "lech_truoc_m": -99,
+        "lech_sau_m": -242,
+        "tot_hon": false
+      },
+      {
+        "san_bay": "VVTS",
+        "duong_chc": "25L",
+        "huong_tiep_can_deg": 249.1,
+        "cu_ly_toi_tam_km": 572,
+        "so_diem": 19326,
+        "lech_truoc_m": -251,
+        "lech_sau_m": 332,
+        "tot_hon": false
+      }
+    ],
+    "ket_luan": "BAC BO -- mot he so duy nhat khong sua duoc ca ba san bay",
+    "y_nghia": "Phai kiem tren CA BA san bay moi loai duoc trung hop. Neu chi kiem VVNB (695 -> 115 m) thi da ket luan sai rang da tim ra co che."
+  }
+}
