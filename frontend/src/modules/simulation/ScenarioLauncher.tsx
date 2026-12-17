@@ -896,7 +896,7 @@ const ScenarioLauncher: React.FC = () => {
                             aria-expanded={expanded}
                           >
                             <i className={`fa-solid ${expanded ? 'fa-chevron-down' : 'fa-chevron-right'} launcher-folder__chev`} aria-hidden="true" />
-                            <i className="fa-solid fa-folder launcher-folder__icon" aria-hidden="true" />
+                            <i className={`fa-solid ${expanded ? 'fa-folder-open' : 'fa-folder'} launcher-folder__icon`} aria-hidden="true" />
                             <span className="launcher-folder__name">{folderLabel(fo.path)}</span>
                             <span className="launcher-folder__count">{fo.scenarios.length}</span>
                           </button>
@@ -917,7 +917,9 @@ const ScenarioLauncher: React.FC = () => {
                                 className={`launcher-scn ${selectedFileName === f.fileName ? 'is-selected' : ''}`.trim()}
                                 onClick={() => { setSelectedFileName(f.fileName); setEditingMeta(false); }}
                               >
-                                <span className="launcher-scn__title">{f.title}</span>
+                                <span className="launcher-scn__title">
+                                  <i className="fa-solid fa-file-lines launcher-scn__icon" aria-hidden="true" /> {f.title}
+                                </span>
                                 <span className="launcher-scn__meta">
                                   <span className="launcher-scn__ac">
                                     <i className="fa-solid fa-plane" aria-hidden="true" /> {f.aircraftCount ?? 0}

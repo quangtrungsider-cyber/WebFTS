@@ -298,6 +298,14 @@
   color: var(--accent);
   font-weight: var(--fw-semibold);
 }
+.launcher-scn__icon {
+  color: var(--text-faint);
+  font-size: 11px;
+  margin-right: 2px;
+}
+.launcher-scn.is-selected .launcher-scn__icon {
+  color: var(--accent);
+}
 .launcher-scn__title {
   overflow: hidden;
   text-overflow: ellipsis;
