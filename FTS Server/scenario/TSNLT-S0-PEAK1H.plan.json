@@ -1,562 +1,488 @@
 {
  "kich_ban": "TSNLT-S0-PEAK1H",
  "nguon": "TSNLT-S0V-20261125.scn",
- "t0_giay_sim_nguon": 43061.4,
+ "t0_giay_sim_nguon": 33673.3,
  "cua_so_gio_sim_nguon": [
-  "11:57:41.40",
-  "12:57:41.40"
+  "09:21:13.30",
+  "10:21:13.30"
  ],
  "cua_so_gio_VN": [
-  15.9615,
-  16.9615
+  13.3537,
+  14.3537
  ],
- "so_luot": 45,
- "ha": 25,
- "cat": 20,
+ "so_luot": 43,
+ "ha": 24,
+ "cat": 19,
  "hieu_chinh_kha_thi": {
   "quy_tac": "alt[i] <= alt[i+1] + 300 ft/NM * d; chi ap tren 3000 ft; chi HA, lam tron 25 ft",
   "can_xac_nhan": true,
   "thay_doi": [
    {
-    "acid": "VJC149",
+    "acid": "SPQ1561",
+    "wp": "CRE",
+    "alt_cu": 11750.0,
+    "alt_moi": 11200.0
+   },
+   {
+    "acid": "PAL597",
+    "wp": "CRE",
+    "alt_cu": 11725.0,
+    "alt_moi": 11700.0
+   },
+   {
+    "acid": "HVN251",
     "wp": "TS434",
     "alt_cu": 9000.0,
     "alt_moi": 8975.0
    },
    {
-    "acid": "HVN253",
+    "acid": "VJC823",
+    "wp": "CRE",
+    "alt_cu": 13550.0,
+    "alt_moi": 13300.0
+   },
+   {
+    "acid": "HVN307",
     "wp": "TS434",
     "alt_cu": 9000.0,
     "alt_moi": 8975.0
    },
    {
-    "acid": "VJC863",
+    "acid": "HVN307",
     "wp": "CRE",
-    "alt_cu": 12650.0,
-    "alt_moi": 11600.0
+    "alt_cu": 13650.0,
+    "alt_moi": 13625.0
    },
    {
-    "acid": "HVN1832",
-    "wp": "TP08A",
-    "alt_cu": 14625.0,
-    "alt_moi": 12000.0
-   },
-   {
-    "acid": "HVN1832",
+    "acid": "VJC826",
     "wp": "CRE",
-    "alt_cu": 25000.0,
-    "alt_moi": 17625.0
+    "alt_cu": 15375.0,
+    "alt_moi": 8800.0
    },
    {
-    "acid": "SPQ845",
+    "acid": "SPQ841",
     "wp": "CRE",
-    "alt_cu": 11150.0,
-    "alt_moi": 10925.0
+    "alt_cu": 12550.0,
+    "alt_moi": 12100.0
    },
    {
-    "acid": "VJC159",
-    "wp": "CRE",
-    "alt_cu": 12250.0,
-    "alt_moi": 11225.0
+    "acid": "HVN921",
+    "wp": "BUTGA",
+    "alt_cu": 17000.0,
+    "alt_moi": 10725.0
    },
    {
-    "acid": "SPQ1511",
-    "wp": "CRE",
-    "alt_cu": 14350.0,
-    "alt_moi": 14100.0
+    "acid": "VJC802",
+    "wp": "BUTGA",
+    "alt_cu": 20350.0,
+    "alt_moi": 10725.0
    },
    {
-    "acid": "VAG255",
-    "wp": "CRE",
-    "alt_cu": 12775.0,
-    "alt_moi": 11150.0
-   },
-   {
-    "acid": "TGW596",
-    "wp": "CRE",
-    "alt_cu": 25125.0,
-    "alt_moi": 23250.0
-   },
-   {
-    "acid": "HVN503",
-    "wp": "CRE",
-    "alt_cu": 11475.0,
-    "alt_moi": 11450.0
-   },
-   {
-    "acid": "SPQ1970",
-    "wp": "TP08",
-    "alt_cu": 14150.0,
-    "alt_moi": 11975.0
-   },
-   {
-    "acid": "SPQ1970",
-    "wp": "CRE",
-    "alt_cu": 18600.0,
-    "alt_moi": 14700.0
-   },
-   {
-    "acid": "HVN1423",
-    "wp": "CRE",
-    "alt_cu": 12525.0,
-    "alt_moi": 10850.0
-   },
-   {
-    "acid": "VJC326",
-    "wp": "TP08",
-    "alt_cu": 14150.0,
-    "alt_moi": 11975.0
-   },
-   {
-    "acid": "VJC326",
-    "wp": "CRE",
-    "alt_cu": 21375.0,
-    "alt_moi": 17650.0
-   },
-   {
-    "acid": "HVN215",
-    "wp": "CRE",
-    "alt_cu": 13200.0,
-    "alt_moi": 10450.0
-   },
-   {
-    "acid": "VJC129",
-    "wp": "CRE",
-    "alt_cu": 10925.0,
-    "alt_moi": 10625.0
+    "acid": "UAE364",
+    "wp": "BUTGA",
+    "alt_cu": 20350.0,
+    "alt_moi": 10725.0
    }
   ]
  },
  "vong_gap_flyover": [
   {
-   "acid": "VJC149",
+   "acid": "VJC375",
    "wp": "TS432"
   },
   {
-   "acid": "HVN253",
+   "acid": "VFC8088",
+   "wp": "TS426"
+  },
+  {
+   "acid": "VFC8088",
+   "wp": "TS484"
+  },
+  {
+   "acid": "HVN251",
    "wp": "TS432"
   },
   {
-   "acid": "HVN1832",
-   "wp": "IAI25"
-  },
-  {
-   "acid": "VJC894",
+   "acid": "PIC6155",
    "wp": "TS432"
   },
   {
-   "acid": "TGW596",
+   "acid": "HVN307",
+   "wp": "TS432"
+  },
+  {
+   "acid": "VFC8062",
    "wp": "TS426"
   },
   {
-   "acid": "VJC854",
-   "wp": "TS426"
-  },
-  {
-   "acid": "VJC854",
+   "acid": "VFC8062",
    "wp": "TS484"
   },
   {
-   "acid": "SPQ1970",
-   "wp": "IAI25"
+   "acid": "HVN650",
+   "wp": "TS432"
   },
   {
-   "acid": "VJC326",
-   "wp": "IAI25"
-  },
-  {
-   "acid": "VFC8086",
+   "acid": "VJC826",
    "wp": "TS426"
-  },
-  {
-   "acid": "VFC8086",
-   "wp": "TS484"
-  },
-  {
-   "acid": "VFC8092",
-   "wp": "TS426"
-  },
-  {
-   "acid": "VFC8092",
-   "wp": "TS484"
-  },
-  {
-   "acid": "VJC703",
-   "wp": "IAI25"
   }
  ],
  "xoa_sau_ha_canh": [
   {
-   "acid": "VJC149",
-   "t_del_moi": 1765.46
+   "acid": "VJC375",
+   "t_del_moi": 1603.97
   },
   {
-   "acid": "HVN253",
-   "t_del_moi": 1996.07
+   "acid": "VJC309",
+   "t_del_moi": 1250.61
   },
   {
-   "acid": "HVN1395",
-   "t_del_moi": 1950.3
+   "acid": "HVN343",
+   "t_del_moi": 1938.39
   },
   {
-   "acid": "VJC863",
-   "t_del_moi": 2100.27
+   "acid": "HVN321",
+   "t_del_moi": 2098.48
   },
   {
-   "acid": "HVN1832",
-   "t_del_moi": 2849.62
+   "acid": "VJC869",
+   "t_del_moi": 2289.22
   },
   {
-   "acid": "SPQ845",
-   "t_del_moi": 1881.12
+   "acid": "HVN409",
+   "t_del_moi": 2543.87
   },
   {
-   "acid": "SJX713",
-   "t_del_moi": 2131.89
+   "acid": "SPQ1561",
+   "t_del_moi": 2706.28
   },
   {
-   "acid": "VJC159",
-   "t_del_moi": 2685.34
+   "acid": "PAL597",
+   "t_del_moi": 3074.39
   },
   {
-   "acid": "SPQ1511",
-   "t_del_moi": 2914.55
+   "acid": "VFC8088",
+   "t_del_moi": 3607.9
   },
   {
-   "acid": "VAG255",
-   "t_del_moi": 3054.46
+   "acid": "HVN251",
+   "t_del_moi": 3604.93
   },
   {
-   "acid": "VJC894",
-   "t_del_moi": 3379.93
+   "acid": "CSN8465",
+   "t_del_moi": 3490.78
   },
   {
-   "acid": "HVN133",
-   "t_del_moi": 3003.72
+   "acid": "VJC823",
+   "t_del_moi": 3615.68
   },
   {
-   "acid": "T7CAL",
-   "t_del_moi": 3211.69
+   "acid": "PIC6155",
+   "t_del_moi": 3747.63
   },
   {
-   "acid": "TGW596",
-   "t_del_moi": 3889.18
+   "acid": "HVN307",
+   "t_del_moi": 4023.93
   },
   {
-   "acid": "HVN503",
-   "t_del_moi": 3997.93
+   "acid": "VFC8062",
+   "t_del_moi": 4418.21
   },
   {
-   "acid": "VJC854",
-   "t_del_moi": 4577.28
+   "acid": "VJC151",
+   "t_del_moi": 4016.31
   },
   {
-   "acid": "SPQ1970",
-   "t_del_moi": 4075.46
+   "acid": "HVN1665",
+   "t_del_moi": 4234.88
   },
   {
-   "acid": "HVN1423",
-   "t_del_moi": 3812.62
+   "acid": "HVN650",
+   "t_del_moi": 4538.27
   },
   {
-   "acid": "CAL783",
-   "t_del_moi": 4386.86
+   "acid": "VJC826",
+   "t_del_moi": 3936.36
   },
   {
-   "acid": "VJC326",
-   "t_del_moi": 4679.18
+   "acid": "VJC885",
+   "t_del_moi": 4498.11
   },
   {
-   "acid": "HVN215",
-   "t_del_moi": 4132.82
+   "acid": "SPQ841",
+   "t_del_moi": 4675.32
   },
   {
-   "acid": "VFC8086",
-   "t_del_moi": 4947.48
+   "acid": "HVN921",
+   "t_del_moi": 4947.39
   },
   {
-   "acid": "VFC8092",
-   "t_del_moi": 5197.47
+   "acid": "VJC802",
+   "t_del_moi": 5491.09
   },
   {
-   "acid": "VJC129",
-   "t_del_moi": 4808.06
-  },
-  {
-   "acid": "VJC703",
-   "t_del_moi": 4949.03
+   "acid": "UAE364",
+   "t_del_moi": 5729.72
   }
  ],
  "tau": [
   {
-   "acid": "HVN1374",
-   "chieu": "DI",
+   "acid": "VJC375",
+   "chieu": "DEN",
    "t_cre_moi": 0.0,
-   "so_lenh": 13
-  },
-  {
-   "acid": "VJC149",
-   "chieu": "DEN",
-   "t_cre_moi": 53.5,
    "so_lenh": 17
   },
   {
-   "acid": "SPQ854",
+   "acid": "CSN6078",
    "chieu": "DI",
-   "t_cre_moi": 240.5,
-   "so_lenh": 13
+   "t_cre_moi": 132.8,
+   "so_lenh": 18
   },
   {
-   "acid": "HVN253",
+   "acid": "VJC309",
    "chieu": "DEN",
-   "t_cre_moi": 319.0,
-   "so_lenh": 17
-  },
-  {
-   "acid": "SPQ400",
-   "chieu": "DI",
-   "t_cre_moi": 383.5,
-   "so_lenh": 14
-  },
-  {
-   "acid": "HVN1395",
-   "chieu": "DEN",
-   "t_cre_moi": 456.0,
-   "so_lenh": 13
-  },
-  {
-   "acid": "TGW553",
-   "chieu": "DI",
-   "t_cre_moi": 522.6,
-   "so_lenh": 8
-  },
-  {
-   "acid": "VJC860",
-   "chieu": "DI",
-   "t_cre_moi": 678.2,
-   "so_lenh": 14
-  },
-  {
-   "acid": "VJC863",
-   "chieu": "DEN",
-   "t_cre_moi": 700.0,
-   "so_lenh": 13
-  },
-  {
-   "acid": "HVN1832",
-   "chieu": "DEN",
-   "t_cre_moi": 805.2,
-   "so_lenh": 14
-  },
-  {
-   "acid": "HVN920",
-   "chieu": "DI",
-   "t_cre_moi": 853.7,
-   "so_lenh": 5
-  },
-  {
-   "acid": "SPQ845",
-   "chieu": "DEN",
-   "t_cre_moi": 917.4,
+   "t_cre_moi": 158.6,
    "so_lenh": 10
   },
   {
-   "acid": "SJX713",
-   "chieu": "DEN",
-   "t_cre_moi": 974.5,
-   "so_lenh": 10
-  },
-  {
-   "acid": "VJC325",
+   "acid": "HVN1827",
    "chieu": "DI",
-   "t_cre_moi": 1028.8,
+   "t_cre_moi": 248.9,
    "so_lenh": 6
   },
   {
-   "acid": "AXM523",
+   "acid": "HVN343",
+   "chieu": "DEN",
+   "t_cre_moi": 380.2,
+   "so_lenh": 13
+  },
+  {
+   "acid": "HVN7010",
    "chieu": "DI",
-   "t_cre_moi": 1162.0,
+   "t_cre_moi": 489.7,
+   "so_lenh": 18
+  },
+  {
+   "acid": "VAG254",
+   "chieu": "DI",
+   "t_cre_moi": 673.5,
+   "so_lenh": 18
+  },
+  {
+   "acid": "HVN321",
+   "chieu": "DEN",
+   "t_cre_moi": 673.5,
+   "so_lenh": 14
+  },
+  {
+   "acid": "AXM1493",
+   "chieu": "DI",
+   "t_cre_moi": 792.8,
+   "so_lenh": 5
+  },
+  {
+   "acid": "HVN7382",
+   "chieu": "DI",
+   "t_cre_moi": 869.5,
+   "so_lenh": 17
+  },
+  {
+   "acid": "VJC869",
+   "chieu": "DEN",
+   "t_cre_moi": 945.5,
+   "so_lenh": 13
+  },
+  {
+   "acid": "AAR732",
+   "chieu": "DI",
+   "t_cre_moi": 1046.9,
+   "so_lenh": 14
+  },
+  {
+   "acid": "HVN409",
+   "chieu": "DEN",
+   "t_cre_moi": 1193.5,
+   "so_lenh": 13
+  },
+  {
+   "acid": "AXM1503",
+   "chieu": "DI",
+   "t_cre_moi": 1238.2,
+   "so_lenh": 6
+  },
+  {
+   "acid": "SPQ1561",
+   "chieu": "DEN",
+   "t_cre_moi": 1281.5,
+   "so_lenh": 14
+  },
+  {
+   "acid": "PAL597",
+   "chieu": "DEN",
+   "t_cre_moi": 1625.5,
+   "so_lenh": 14
+  },
+  {
+   "acid": "VFC8088",
+   "chieu": "DEN",
+   "t_cre_moi": 1707.4,
+   "so_lenh": 14
+  },
+  {
+   "acid": "HVN594",
+   "chieu": "DI",
+   "t_cre_moi": 1764.1,
+   "so_lenh": 14
+  },
+  {
+   "acid": "HVN251",
+   "chieu": "DEN",
+   "t_cre_moi": 1913.5,
+   "so_lenh": 17
+  },
+  {
+   "acid": "EVA391X2",
+   "chieu": "DI",
+   "t_cre_moi": 1915.7,
+   "so_lenh": 14
+  },
+  {
+   "acid": "VJC274",
+   "chieu": "DI",
+   "t_cre_moi": 1917.6,
    "so_lenh": 8
   },
   {
-   "acid": "VJC159",
+   "acid": "CSN8465",
    "chieu": "DEN",
-   "t_cre_moi": 1258.6,
-   "so_lenh": 14
-  },
-  {
-   "acid": "CSZ114",
-   "chieu": "DI",
-   "t_cre_moi": 1322.4,
-   "so_lenh": 14
-  },
-  {
-   "acid": "SPQ1511",
-   "chieu": "DEN",
-   "t_cre_moi": 1385.6,
+   "t_cre_moi": 1997.5,
    "so_lenh": 13
   },
   {
-   "acid": "VJC1831",
-   "chieu": "DI",
-   "t_cre_moi": 1462.4,
-   "so_lenh": 5
-  },
-  {
-   "acid": "KHV823",
-   "chieu": "DI",
-   "t_cre_moi": 1658.6,
-   "so_lenh": 5
-  },
-  {
-   "acid": "VAG255",
+   "acid": "VJC823",
    "chieu": "DEN",
-   "t_cre_moi": 1677.4,
-   "so_lenh": 13
+   "t_cre_moi": 2089.5,
+   "so_lenh": 14
   },
   {
-   "acid": "VJC894",
+   "acid": "EVA392",
+   "chieu": "DI",
+   "t_cre_moi": 2135.3,
+   "so_lenh": 14
+  },
+  {
+   "acid": "PIC6155",
    "chieu": "DEN",
-   "t_cre_moi": 1775.96,
+   "t_cre_moi": 2143.66,
    "so_lenh": 17
   },
   {
-   "acid": "HVN133",
+   "acid": "HVN307",
    "chieu": "DEN",
-   "t_cre_moi": 2037.4,
-   "so_lenh": 10
-  },
-  {
-   "acid": "VJC1312",
-   "chieu": "DI",
-   "t_cre_moi": 2047.3,
-   "so_lenh": 14
-  },
-  {
-   "acid": "T7CAL",
-   "chieu": "DEN",
-   "t_cre_moi": 2233.7,
-   "so_lenh": 10
-  },
-  {
-   "acid": "HVN1346",
-   "chieu": "DI",
-   "t_cre_moi": 2246.5,
+   "t_cre_moi": 2293.5,
    "so_lenh": 17
   },
   {
-   "acid": "TGW596",
-   "chieu": "DEN",
-   "t_cre_moi": 2273.2,
-   "so_lenh": 12
-  },
-  {
-   "acid": "SPQ640",
+   "acid": "VFC8097",
    "chieu": "DI",
-   "t_cre_moi": 2464.4,
-   "so_lenh": 13
+   "t_cre_moi": 2323.4,
+   "so_lenh": 8
   },
   {
-   "acid": "HVN503",
+   "acid": "VFC8062",
    "chieu": "DEN",
-   "t_cre_moi": 2605.4,
-   "so_lenh": 13
-  },
-  {
-   "acid": "HVN216",
-   "chieu": "DI",
-   "t_cre_moi": 2637.5,
+   "t_cre_moi": 2435.0,
    "so_lenh": 14
   },
   {
-   "acid": "VJC854",
+   "acid": "VJC151",
    "chieu": "DEN",
-   "t_cre_moi": 2698.8,
+   "t_cre_moi": 2436.0,
    "so_lenh": 14
   },
   {
-   "acid": "SPQ1970",
-   "chieu": "DEN",
-   "t_cre_moi": 2724.8,
-   "so_lenh": 13
-  },
-  {
-   "acid": "HVN1423",
-   "chieu": "DEN",
-   "t_cre_moi": 2853.4,
-   "so_lenh": 10
-  },
-  {
-   "acid": "HVN657",
+   "acid": "HVN212",
    "chieu": "DI",
-   "t_cre_moi": 2857.4,
-   "so_lenh": 5
-  },
-  {
-   "acid": "VJC228",
-   "chieu": "DI",
-   "t_cre_moi": 2983.6,
+   "t_cre_moi": 2465.5,
    "so_lenh": 14
   },
   {
-   "acid": "CAL783",
-   "chieu": "DEN",
-   "t_cre_moi": 3021.4,
+   "acid": "CNW9632",
+   "chieu": "DI",
+   "t_cre_moi": 2616.5,
    "so_lenh": 13
   },
   {
-   "acid": "VJC362",
+   "acid": "HVN1665",
+   "chieu": "DEN",
+   "t_cre_moi": 2821.5,
+   "so_lenh": 13
+  },
+  {
+   "acid": "CQH7558",
    "chieu": "DI",
-   "t_cre_moi": 3146.7,
+   "t_cre_moi": 2933.6,
+   "so_lenh": 14
+  },
+  {
+   "acid": "HVN650",
+   "chieu": "DEN",
+   "t_cre_moi": 2934.3,
    "so_lenh": 17
   },
   {
-   "acid": "VJC326",
+   "acid": "HVN1833",
+   "chieu": "DI",
+   "t_cre_moi": 3073.5,
+   "so_lenh": 6
+  },
+  {
+   "acid": "VJC826",
    "chieu": "DEN",
-   "t_cre_moi": 3181.3,
+   "t_cre_moi": 3077.4,
+   "so_lenh": 11
+  },
+  {
+   "acid": "VJC885",
+   "chieu": "DEN",
+   "t_cre_moi": 3130.6,
    "so_lenh": 13
   },
   {
-   "acid": "HVN215",
+   "acid": "SPQ841",
    "chieu": "DEN",
-   "t_cre_moi": 3193.5,
-   "so_lenh": 10
+   "t_cre_moi": 3249.5,
+   "so_lenh": 13
   },
   {
-   "acid": "VFC8086",
-   "chieu": "DEN",
-   "t_cre_moi": 3257.4,
-   "so_lenh": 14
-  },
-  {
-   "acid": "HVN813",
+   "acid": "HVN655",
    "chieu": "DI",
-   "t_cre_moi": 3319.7,
+   "t_cre_moi": 3268.1,
    "so_lenh": 5
   },
   {
-   "acid": "VFC8092",
+   "acid": "HVN921",
    "chieu": "DEN",
-   "t_cre_moi": 3358.9,
-   "so_lenh": 14
+   "t_cre_moi": 3333.4,
+   "so_lenh": 11
   },
   {
-   "acid": "VJC129",
+   "acid": "VJC802",
    "chieu": "DEN",
-   "t_cre_moi": 3457.9,
-   "so_lenh": 13
+   "t_cre_moi": 3486.9,
+   "so_lenh": 11
   },
   {
-   "acid": "CES9634",
+   "acid": "UAE364",
+   "chieu": "DEN",
+   "t_cre_moi": 3516.5,
+   "so_lenh": 11
+  },
+  {
+   "acid": "VJC327",
    "chieu": "DI",
-   "t_cre_moi": 3481.0,
-   "so_lenh": 14
-  },
-  {
-   "acid": "VJC703",
-   "chieu": "DEN",
-   "t_cre_moi": 3585.4,
-   "so_lenh": 13
+   "t_cre_moi": 3521.5,
+   "so_lenh": 6
   }
  ]
 }

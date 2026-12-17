@@ -13,7 +13,7 @@
     "can_xac_nhan": false
   },
   "quy_tac_trich": {
-    "dinh_nghia_cao_diem": "Cua so truot 3600 s co SO LUOT CRE lon nhat; moc bat dau ung vien la tung moc CRE trong nguon; neu nhieu cua so bang nhau, chon cua so SOM nhat.",
+    "dinh_nghia_cao_diem": "Cua so truot 3600 s co SO LUOT CRE lon nhat TRONG SO cac cua so KHONG chua chuyen mang dau hieu VVR19 (diem vao AC/MISAN -- luong Bac bi day vong Bien Hoa); hoa -> cua so som nhat. Gio 16h VN 25/11 (45 luot) bi loai vi AC=6/ANSUP=8/MISAN=2 la dinh tuyet doi ca ngay cua tuyen vong AC -- da tach rieng thanh TSNLT-S0-VVR19ON-1H.",
     "don_vi_dem": "So lenh CRE (moc tao tau do duoc tu vet: chuyen ha = qua ranh 40 NM, chuyen cat = roi dat).",
     "pham_vi_lay_tau": "Moi tau co moc CRE trong [t0, t0+3600). Lay TOAN BO lenh cua tau do (CRE + ADDWPT + LNAV + VNAV; cac lenh nay nam tron trong [t_cre, t_cre+1 s] theo khao sat nguon).",
     "dich_thoi_gian": "t_moi = t_cu - t0; giu nguyen phan thap phan (dinh dang HH:MM:SS.ss nhu nguon); phan lenh sau dau '>' giu NGUYEN VAN tung ky tu.",
@@ -27,14 +27,15 @@
     "ghi_chu": "Danh sach thay doi cu the ghi trong TSNLT-S0-PEAK1H.plan.json > hieu_chinh_kha_thi.thay_doi; can doi chieu lai voi vet CAT062 goc de xac nhan trung vi tai cac diem nay."
   },
   "diem_lech_cong_bo": {
-    "ly_do": "Cac diem sau trong kich ban nguon TSNLT-S0V lech khoi hinh hoc SID/STAR/IAP hien hanh (bo KMZ, da loai V4) qua 0,3 NM. Day la PHAT HIEN ve du lieu nguon, khong sua trong phep trich -- can doi chieu AIRAC/toa do voi don vi thiet ke.",
+    "ly_do": "Cac diem sau trong kich ban nguon TSNLT-S0V lech khoi hinh hoc SID/STAR/IAP hien hanh (bo KMZ, da loai V4) qua 0,3 NM. Day la PHAT HIEN ve du lieu nguon, khong sua trong phep trich -- can doi chieu AIRAC/toa do voi don vi thiet ke. TS462: chi lech 0,22 NM khoi mang chung -- diem nam tren nhanh bi phan loai SID trong KMZ.",
     "can_xac_nhan": true,
     "danh_sach_nm": {
       "TS442": 1.69,
       "TS432": 1.53,
       "ANSUP": 1.01,
       "VIKEP": 0.86,
-      "X026": 0.46
+      "X026": 0.46,
+      "TS462": 1.29
     }
   },
   "tai_lap": {
@@ -51,11 +52,18 @@
     "mo_phong": "Chay headless den 6000 s (60 phut trich + 40 phut duoi cho tau cuoi hoan thanh)."
   },
   "vuot_rocd_engine": {
-    "ly_do": "HVN1346, VJC362 (A21N, chuyen DI) leo 4.385-4.388 fpm tai ~FL145, vuot bang PTF low-mass ~41%. Kich ban KHONG lenh toc do leo -- day la dac tinh mo hinh nang luong BADA cua engine so voi bang PTF (lich CAS danh dinh), cung lop van de 'kep hieu nang BlueSky' da neu trong bao cao TGD muc I.2. Ghi nhan de doi chieu bo tinh BADA doc lap, khong phai loi kich ban.",
+    "ly_do": "Ho A32x (A21N/A20N/A321) leo 4.327-4.386 fpm tai ~FL143-145, vuot bang PTF low-mass 31-38% -- dac tinh mo hinh nang luong BADA cua engine so voi bang PTF (lich CAS danh dinh), cung lop 'kep hieu nang BlueSky' trong bao cao TGD muc I.2. Kich ban KHONG lenh toc do leo.",
     "can_xac_nhan": true,
     "danh_sach": [
-      "HVN1346",
-      "VJC362"
+      "CSN6078",
+      "HVN7010",
+      "VAG254",
+      "HVN7382"
     ]
+  },
+  "vvr19_loai_tru": {
+    "ly_do": "S0 dai dien khai thac BINH THUONG (nguoi dung chot 17/12): gio co dau hieu quan su VVR19 khong dua vao baseline. Bang chung: phan bo cua vao theo gio cua ca ngay 25/11.",
+    "can_xac_nhan": true,
+    "ghi_chu": "Can xac nhan trang thai VVR19 chieu 25/11/2026 bang NOTAM/log hiep dong quan su."
   }
 }

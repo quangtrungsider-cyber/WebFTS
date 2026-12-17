@@ -65,15 +65,20 @@ def parse_nguon(duong_dan: str):
     return setup, blocks, thu_tu
 
 
-def chon_cua_so(cre_moc: list[float], do_dai: float = 3600.0):
-    """Cua so [t0, t0+do_dai) chua nhieu moc CRE nhat; ung vien t0 la tung moc;
-    hoa -> t0 som nhat. Tat dinh."""
-    moc = sorted(cre_moc)
-    best_t0, best_n = moc[0], 0
-    for t0 in moc:
-        n = sum(1 for t in moc if t0 <= t < t0 + do_dai)
-        if n > best_n:
-            best_t0, best_n = t0, n
+def chon_cua_so(moc_co, do_dai: float = 3600.0):
+    """Cua so [t0, t0+do_dai) nhieu moc CRE nhat TRONG SO cac cua so KHONG
+    chua chuyen mang dau hieu VVR19 (vao qua AC/MISAN — luong Bac bi day vong
+    Bien Hoa). moc_co = [(t, co_vvr19)]; hoa -> t0 som nhat. Tat dinh."""
+    moc = sorted(moc_co)
+    best_t0, best_n = None, -1
+    for t0, _ in moc:
+        trong = [(t, co) for t, co in moc if t0 <= t < t0 + do_dai]
+        if any(co for _, co in trong):
+            continue
+        if len(trong) > best_n:
+            best_t0, best_n = t0, len(trong)
+    if best_t0 is None:
+        raise RuntimeError("Khong co cua so nao sach dau hieu VVR19")
     return best_t0, best_n
 
 
@@ -152,7 +157,16 @@ def main():
         if not cmds[0][1].upper().startswith("CRE"):
             raise ValueError(f"Block {a} khong bat dau bang CRE")
 
-    t0, n = chon_cua_so(list(cre_cua.values()))
+    # Chuyen co dau hieu VVR19: diem ADDWPT dau tien la AC hoac MISAN
+    diem_dau = {}
+    for a, cmds in blocks.items():
+        for _, body in cmds[1:]:
+            tok = body.split()
+            if tok[0].upper() == "ADDWPT" and len(tok) >= 3:
+                diem_dau[a] = tok[2]
+                break
+    vvr19 = {a for a, w in diem_dau.items() if w in ("AC", "MISAN")}
+    t0, n = chon_cua_so([(t, a in vvr19) for a, t in cre_cua.items()])
     chon = [a for a in thu_tu if t0 <= cre_cua[a] < t0 + 3600.0]
     assert len(chon) == n
 
@@ -214,8 +228,9 @@ def main():
     dong = []
     # Khoi metadata cho trinh Quan ly kich ban (toan dong '#', engine bo qua)
     dong.append("# @meta-start")
-    dong.append("# @title: S0 rut gon — 1 gio cao diem that (15:57–16:57 VN, 25/11/2026)")
-    dong.append("# @tags: S0, baseline, TSN, cao-diem, CAT062, 1-gio")
+    hh = int(gio_vn_bat_dau); mm = int((gio_vn_bat_dau - hh) * 60)
+    dong.append(f"# @title: S0 rut gon — 1 gio cao diem thuong le ({hh:02d}:{mm:02d}-{hh+1:02d}:{mm:02d} VN, 25/11/2026)")
+    dong.append("# @tags: S0, baseline, TSN, cao-diem, CAT062, 1-gio, VVR19-Off")
     dong.append(f"# @desc: Trich nguyen van 60 phut nhieu luot nhat ({n} luot = {len(arr)} ha / {len(dep)} cat) tu TSNLT-S0V-20261125 (lich that tu vet CAT062). Phuong thuc hien hanh SUP 27/25, 25R ha / 25L cat, khong dan dat.")
     dong.append("# @desc: Thiet lap giu nguyen nguon (ZONER 3 / ZONEDH 1000 / RESO OFF — cung nguong canh bao nhu vvts52v3nm). Ban nhe de thu nhanh va doi chieu; KPI nen chinh thuc van la ban 24 gio.")
     dong.append("# @desc: Sinh boi _gen_tsnlt_s0_peak1h.py (tat dinh); kiem chung 12/12 muc boi _verify_tsnlt_s0_peak1h.py.")

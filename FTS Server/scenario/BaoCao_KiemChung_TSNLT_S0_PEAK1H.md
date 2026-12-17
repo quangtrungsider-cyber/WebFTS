@@ -119,3 +119,17 @@ Ba phát hiện `can_xac_nhan` ghi trong rules để đối chiếu với đơn 
 ANSUP 1,01 / VIKEP 0,86 / X026 0,46 NM so hình học KMZ hiện hành), và
 `vuot_rocd_engine` (A21N leo vượt bảng PTF ~41% — đặc tính engine, cùng lớp
 vấn đề kẹp hiệu năng BlueSky trong báo cáo TGĐ mục I.2).
+
+## 9. Tách giờ VVR19 khỏi baseline (17/12/2026, người dùng chốt)
+
+Phân bố cửa vào theo giờ của cả ngày 25/11 cho thấy giờ 16h VN (cửa sổ cao
+điểm cũ, 45 lượt) có **AC=6 / ANSUP=8 / MISAN=2 — đỉnh tuyệt đối cả ngày của
+luồng vòng qua AC/Biên Hoà**, dấu hiệu đặc trưng giờ quân sự VVR19 hoạt động
+(`can_xac_nhan`: chờ NOTAM/log hiệp đồng xác nhận). Theo chỉ đạo người dùng:
+- **TSNLT-S0-PEAK1H** (baseline) đổi quy tắc: cửa sổ đông nhất **không chứa
+  chuyến vào qua AC/MISAN** → 13:21–14:21 VN, 43 lượt (24 hạ / 19 cất);
+  kiểm chứng lại **V1 12/12 + V2 11/11 ĐẠT** (TS462 và 4 tàu A32x bổ sung vào
+  hai mục phát hiện `can_xac_nhan` sẵn có trong rules).
+- Bản 16h VN giữ nguyên thành **TSNLT-S0-VVR19ON-1H** — mốc đối chứng hiện
+  hành của tình huống VVR19 On, dùng so sánh với kịch bản S2 (concept mới
+  MEPUS + PMS) sau này.

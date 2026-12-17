@@ -73,12 +73,25 @@ def main():
             ng_tau.setdefault(a, []).append((t, body))
     cre_ng = {a: cmds[0][0] for a, cmds in ng_tau.items()}
 
-    # [1] Cua so cuc dai -- two-pointer doc lap
-    moc = sorted(cre_ng.values())
+    # [1] Cua so cuc dai -- two-pointer + prefix-sum doc lap.
+    # Loai cua so chua chuyen dau hieu VVR19 (diem ADDWPT dau = AC/MISAN).
+    def co_vvr19(a):
+        for _, body in ng_tau[a][1:]:
+            tok = body.split()
+            if tok[0].upper() == "ADDWPT" and len(tok) >= 3:
+                return tok[2] in ("AC", "MISAN")
+        return False
+    moc_full = sorted((t, co_vvr19(a)) for a, t in cre_ng.items())
+    moc = [t for t, _ in moc_full]
+    pref = [0]
+    for _, co in moc_full:
+        pref.append(pref[-1] + (1 if co else 0))
     best_n, best_t0, j = 0, moc[0], 0
     for i, t0 in enumerate(moc):
         while j < len(moc) and moc[j] < t0 + 3600.0:
             j += 1
+        if pref[j] - pref[i] > 0:    # co chuyen VVR19 trong cua so
+            continue
         if j - i > best_n:
             best_n, best_t0 = j - i, t0
     kq("1. Cua so cao diem", abs(best_t0 - plan["t0_giay_sim_nguon"]) < 1e-6
