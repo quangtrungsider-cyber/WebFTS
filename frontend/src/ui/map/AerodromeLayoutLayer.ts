@@ -81,7 +81,11 @@ const LAYER_GROUPS: Record<string, string[]> = {
   navaids: ['aero-ctr-line', 'aero-navaids-circle', 'aero-navaids-label'],
 };
 /** Trạng thái bật/tắt từng nhóm lớp — giữ nguyên khi bỏ tick VVLT rồi tick lại. */
-const groupVisibility: Record<string, boolean> = {};
+/** Mặc định gọn mắt: chỉ CHC + đường lăn + bến đỗ + nhà ga 3D.
+ *  Vạch chờ / hotspot / CNV-đài / NAVAID-CTR tắt sẵn (bật lại ở sub-panel VVLT). */
+const groupVisibility: Record<string, boolean> = {
+  holding: false, hotspots: false, obstacles: false, navaids: false,
+};
 export function setAerodromeLayerGroupVisible(group: string, visible: boolean): void {
   groupVisibility[group] = visible;
   if (!activeMap) return;
@@ -453,7 +457,11 @@ async function fetchAndRenderAerodromeLayouts(map: maplibregl.Map, icaos: string
         // (THR/ARP/GP...) chỉ hiện khi zoom gần — phân cấp như sơ đồ sân bay.
         minzoom: 11.5,
         layout: {
-          'text-field': ['get', 'name'],
+          // Nhãn ARP chỉ hiện mã ICAO (4 ký tự đầu của "VVLT ARP (toạ độ)")
+          'text-field': ['case',
+            ['==', ['get', 'type'], 'arp_label'],
+            ['slice', ['get', 'name'], 0, 4],
+            ['get', 'name']] as any,
           'text-size': ['match', ['get', 'type'],
             'rwy_designator', 18, 'arp_label', 13, 10] as any,
           'text-allow-overlap': false
