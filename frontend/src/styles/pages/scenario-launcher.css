@@ -452,7 +452,9 @@
   font-size: var(--fs-base);
 }
 
-/* Chân cột chi tiết: nhóm hành động + nút chạy */
+/* Chân cột chi tiết: nhóm hành động + nút chạy.
+ * Sticky đáy vùng cuộn để nút "Chạy kịch bản" luôn nhìn thấy
+ * kể cả khi phần mô tả dài phải cuộn. */
 .launcher-detail__footer {
   display: flex;
   align-items: center;
@@ -460,7 +462,11 @@
   gap: var(--space-2);
   flex-wrap: wrap;
   margin-top: auto;
-  padding-top: var(--space-3);
+  position: sticky;
+  bottom: calc(-1 * var(--space-3));
+  margin-bottom: calc(-1 * var(--space-3));
+  padding: var(--space-3) 0;
+  background-color: var(--surface);
   border-top: 1px solid var(--border);
 }
 .launcher-detail__footer-left {
