@@ -1,0 +1,172 @@
+"""Kiem chung DOC LAP TSN-2CAP-25LR: do TUNG dieu kien DK1-DK4 tu vet 1 Hz.
+
+Khong goi ham generator; tu doc rules + chay sim rieng (tien trinh con).
+Ne bay do (guide 4.4): van toc tu DICH CHUYEN giua mau, chi xet pha phu hop.
+"""
+from __future__ import annotations
+import json, math, os, subprocess, sys, tempfile
+
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__))
+FTS = os.path.abspath(os.path.join(HERE, ".."))
+R = json.load(open(os.path.join(HERE, "tsn_2cap_25lr_rules.json"), encoding="utf-8"))
+D = R["diem"]
+KQ = []
+
+
+def kq(ten, dat, ct):
+    KQ.append((ten, dat))
+    print(f"[{'DAT' if dat else 'KHONG DAT':9s}] {ten}: {ct}")
+
+
+def dis_m(p, q):
+    dy = (q[0] - p[0]) * 111132.0
+    dx = (q[1] - p[1]) * 111320.0 * math.cos(math.radians(p[0]))
+    return math.hypot(dx, dy)
+
+
+def main():
+    track = os.path.join(tempfile.gettempdir(), "tsn2cap_track.json")
+    if "--reuse" not in sys.argv or not os.path.exists(track):
+        print("Chay mo phong 900 s (3-6 phut)...")
+        ma = (
+            "import os, sys, json\n"
+            "sys.path.insert(0, os.environ['FTS_DIR'])\n"
+            "import bluesky as bs\n"
+            "bs.init(mode='sim', detached=True)\n"
+            "bs.stack.stack('IC TSN-2CAP-25LR')\n"
+            "bs.sim.op()\n"
+            "mau, nl = {}, 0.0\n"
+            "while bs.sim.simt < 900.0:\n"
+            "    bs.sim.step()\n"
+            "    t = float(bs.sim.simt)\n"
+            "    if t >= nl:\n"
+            "        nl += 1.0\n"
+            "        for i, acid in enumerate(bs.traf.id):\n"
+            "            mau.setdefault(acid, []).append((t, float(bs.traf.lat[i]),\n"
+            "                float(bs.traf.lon[i]), float(bs.traf.alt[i])/0.3048))\n"
+            "json.dump(mau, open(os.environ['TRACK'], 'w'))\n"
+        )
+        env = {**os.environ, "FTS_DIR": FTS, "TRACK": track,
+               "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+        r = subprocess.run([sys.executable, "-c", ma], cwd=FTS, env=env,
+                           capture_output=True, text=True, timeout=1800,
+                           encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            print(r.stderr[-400:]); sys.exit(1)
+    mau = json.load(open(track))
+
+    def pos(a):  # [(t, lat, lon, alt)]
+        return mau.get(a, [])
+
+    def v_tu_dich_chuyen(ds, k):
+        if k == 0: return 0.0
+        return dis_m((ds[k-1][1], ds[k-1][2]), (ds[k][1], ds[k][2])) / max(ds[k][0]-ds[k-1][0], 0.5)
+
+    def t_vuot_lon(ds, lon_muc, alt_max=1e9):
+        for t, la, lo, al in ds:
+            if lo <= lon_muc and al < alt_max: return t
+        return None
+
+    def t_bat_dau_di(ds, diem, bk_m=25.0, sau_t=0.0):
+        """Thoi diem roi khoi vung quanh 'diem' sau khi da dung trong vung."""
+        da_dung = False
+        for k, (t, la, lo, al) in enumerate(ds):
+            d = dis_m((la, lo), diem)
+            if t < sau_t: continue
+            if d < bk_m and v_tu_dich_chuyen(ds, k) < 0.6: da_dung = True
+            if da_dung and d > bk_m: return t
+        return None
+
+    L_M = R["lan"]["chieu_dai_tau_m"]
+    tau = {t["acid"]: t for t in R["tau_bay"]}
+
+    # C1: gian cach xuat hien ARR = 150 +- 2 s
+    t_a1, t_a2 = pos("ARR1")[0][0], pos("ARR2")[0][0]
+    kq("C1. ARR2 sau ARR1 150 s tai TS426", abs((t_a2 - t_a1) - 150) <= 2,
+       f"do duoc {t_a2 - t_a1:.1f} s")
+
+    for i, (arr, dep) in enumerate((("ARR1", "DEP1"), ("ARR2", "DEP2"))):
+        da, dd = pos(arr), pos(dep)
+        t_thr = t_vuot_lon(da, D["TS25R"][1], alt_max=400)
+        # DK1: DEP roi diem cho S1 >= t_thr
+        t_len = t_bat_dau_di(dd, D["S1_cho_25L"], 30.0)
+        kq(f"DK1.{i+1} {dep} len CHC sau khi {arr} vuot them",
+           t_len is not None and t_thr is not None and t_len >= t_thr - 1.0,
+           f"t_thr={t_thr and round(t_thr,1)} | {dep} roi cho luc {t_len and round(t_len,1)}")
+        # DK2: roll >= duoi ARR qua moc +30
+        t_moc = None
+        for k, (t, la, lo, al) in enumerate(da):
+            if al < 50 and dis_m((la, lo), D["P5_duoi_moc"]) < 18.0:
+                v = max(v_tu_dich_chuyen(da, k), 2.0)
+                t_moc = t + L_M[tau[arr]["type"]] / v
+                break
+        t_roll = None
+        for k, (t, la, lo, al) in enumerate(dd):
+            if al < 50 and v_tu_dich_chuyen(dd, k) > 20 and lo < D["dau_25L"][1]:
+                t_roll = t; break
+        kq(f"DK2.{i+1} {dep} chay da sau duoi {arr} qua P5 +30s",
+           t_moc is not None and t_roll is not None and t_roll >= t_moc + 30 - 4,
+           f"duoi qua moc ~{t_moc and round(t_moc,1)}s, roll {t_roll and round(t_roll,1)}s"
+           f" (dem {t_moc and t_roll and round(t_roll - t_moc,1)}s)")
+        # DK3: ARR roi P5_cho >= DEP vuot cuoi 25L
+        t_end = t_vuot_lon(dd, D["cuoi_25L"][1], alt_max=2000)
+        t_cross = t_bat_dau_di(da, D["P5_cho"], 25.0)
+        kq(f"DK3.{i+1} {arr} cat qua 25L sau khi {dep} vuot cuoi CHC",
+           t_end is not None and t_cross is not None and t_cross >= t_end - 1.0,
+           f"{dep} vuot cuoi {t_end and round(t_end,1)}s | {arr} bat dau cat {t_cross and round(t_cross,1)}s")
+        # C7: hoan thanh
+        cuoi = da[-1]
+        d_ben = dis_m((cuoi[1], cuoi[2]), R["nguon"]["ben_do"]["stand80"])
+        kq(f"C7.{i+1} {arr} ve toi ben 80 va dung han",
+           d_ben < 40 and v_tu_dich_chuyen(da, len(da)-1) < 0.6,
+           f"cach ben {d_ben:.0f} m tai t={cuoi[0]:.0f}s")
+        alt_max_dep = max(x[3] for x in dd)
+        kq(f"C7.{i+1}b {dep} cat canh leo >3000 ft", alt_max_dep > 3000,
+           f"alt max {alt_max_dep:.0f} ft")
+
+    # C5: khoang cach 2 tau DEP moi thoi diem cung mat dat >= 30 m
+    d1, d2 = pos("DEP1"), pos("DEP2")
+    bang2 = {round(x[0]): x for x in d2}
+    min_d, t_min = 9e9, None
+    for t, la, lo, al in d1:
+        x = bang2.get(round(t))
+        if x and al < 50 and x[3] < 50:
+            d = dis_m((la, lo), (x[1], x[2]))
+            if d < min_d: min_d, t_min = d, t
+    kq("C5. Phan cach DEP1-DEP2 tren mat dat >= 30 m", min_d >= 30,
+       f"min {min_d:.0f} m tai t={t_min and round(t_min)}s")
+
+    # C8: wake HEAVY->MEDIUM >= 120 s giua 2 lan roll
+    rolls = []
+    for dd in (d1, d2):
+        for k, (t, la, lo, al) in enumerate(dd):
+            if al < 50 and v_tu_dich_chuyen(dd, k) > 20 and lo < D["dau_25L"][1]:
+                rolls.append(t); break
+    kq("C8. Wake B78X->A321: 2 lan chay da cach >= 120 s",
+       len(rolls) == 2 and rolls[1] - rolls[0] >= 120,
+       f"do duoc {len(rolls)==2 and round(rolls[1]-rolls[0],1)} s")
+
+    # C6: khong teleport. MOVE pin moi 2 s don 2 giay dich chuyen vao 1 mau
+    # (140 kt lan thuc -> 140 m/mau xen ke 0) va B78X chay da 180 kt = 93 m/s
+    # -> do bang CUA SO 4 s (2 chu ky pin), nguong 100 m/s (194 kt): van bat
+    # cu giat 540 m/s cua loi MOVE-toc-do-khac-0 truoc day.
+    xau = []
+    for a in ("ARR1", "ARR2", "DEP1", "DEP2"):
+        ds = pos(a)
+        for k in range(4, len(ds)):
+            if ds[k][3] < 100:
+                d4 = dis_m((ds[k-4][1], ds[k-4][2]), (ds[k][1], ds[k][2]))
+                if d4 / max(ds[k][0] - ds[k-4][0], 1.0) > 100:
+                    xau.append((a, round(ds[k][0]))); break
+    kq("C6. Khong giat vi tri (MOVE) o mat dat, cua so 4 s", not xau,
+       f"vi pham: {xau}" if xau else "0 tau")
+
+    hong = [t for t, d in KQ if not d]
+    print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
+    if hong:
+        print("Hong:", hong); sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

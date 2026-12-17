@@ -1,0 +1,29 @@
+# Báo cáo kiểm chứng — TSN-2CAP-25LR (17/12/2026)
+
+2 cặp cất/hạ TSN: hạ ILS 25R từ TS426 (giãn 150 s), cất 25L (B78X/PATMA 5P,
+A321/NIXIV 5A) với 4 huấn lệnh điều kiện DK1–DK4 và tuyến lăn người dùng vẽ
+(Stand 14 →N→S1→25L; thoát P5→S8→V→Stand 80). Đặc tả nguyên văn:
+`tsn_2cap_25lr_spec.md`. Decision-support / Non-operational.
+
+## Phương pháp
+- Điều kiện sự kiện quy về **lịch hẹn giờ tuyệt đối sau hiệu chuẩn**
+  (`_calib`: THR 209,5 s; chạm đất 214 s @140 kt; chạy đà vượt cuối CHC
+  B78X 61 s / A321 63 s) — né bẫy ATDIST/DELAY (guide 4.1).
+- Lăn bằng **MOVE nhịp 2 s, tốc độ luôn 0.0** (BlueSky hiểu nhầm đơn vị khi
+  MOVE có tốc độ ≠ 0 — đã tái xác nhận: bay tự do ~1.050 kt trong 2 s).
+- B78X cần **SPD 180 kt** mới xoay đầu (160 kt → lăn mãi 0 ft).
+
+## Kết quả: 14/14 mục ĐẠT (verifier độc lập, đo từ vết 1 Hz)
+C1 giãn cách TS426 đúng 150,0 s · DK1 lên CHC sau vượt thềm (222≥210;
+372≥360) · DK2 chạy đà sau đuôi-qua-P5 +30 s (đệm đo được 45,1 s cả 2 cặp)
+· DK3 cắt qua 25L sau vượt-cuối-CHC (442≥430; 594≥582) · C5 phân cách DEP
+min 145 m ≥ 30 m · C8 wake B78X→A321 150 s ≥ 120 s · C7 ARR về đúng bến 80
+(lệch 0 m) + DEP leo 13.294/6.884 ft · C6 không giật vị trí (cửa sổ 4 s).
+
+## Bẫy mới ghi nhận
+1. MOVE tốc độ ≠0 → vọt ~540 m/s một chu kỳ (đúng ghi chú bộ VVDN_2A2D).
+2. HEAVY không bốc nếu SPD cất cánh đặt đúng 160 kt.
+3. Tiêu chí teleport phải đo cửa sổ ≥2 chu kỳ pin (140 kt lăn thật = 140
+   m/mẫu xen kẽ 0 — không phải lỗi).
+
+Chạy: `IC TSN-2CAP-25LR` (toàn cảnh ~13 phút, ARR2 về bến t=767 s).
