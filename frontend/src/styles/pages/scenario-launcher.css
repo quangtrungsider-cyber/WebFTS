@@ -441,6 +441,10 @@
 
 .launcher-detail__cmd {
   margin: 0;
+  /* Lệnh dài thì xuống dòng — không dùng thanh cuộn ngang đè lên chữ */
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-x: hidden;
 }
 
 /* Chuyển thư mục */
