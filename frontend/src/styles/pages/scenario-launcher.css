@@ -209,9 +209,11 @@
 .launcher-folder:last-child {
   border-bottom: 0;
 }
+/* Hàng thư mục: nền dải riêng + icon vàng hổ phách để phân biệt với file */
 .launcher-folder__head {
   display: flex;
   align-items: center;
+  background-color: var(--surface);
 }
 .launcher-folder__toggle {
   flex: 1;
@@ -238,7 +240,8 @@
   flex: 0 0 auto;
 }
 .launcher-folder__icon {
-  color: var(--text-muted);
+  color: var(--warning, #eab308);   /* vàng hổ phách kiểu icon thư mục OS */
+  font-size: 14px;
   flex: 0 0 auto;
 }
 .launcher-folder__name {
