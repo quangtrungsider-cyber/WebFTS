@@ -206,6 +206,10 @@ export class ProceduresModal {
 
     private async loadData() {
         try {
+            try {
+                const r2 = await fetch(`/static/data/vatm_kmz/procedures_rwy_map.json?v=${Date.now()}`);
+                (this as any).rwyMap = r2.ok ? await r2.json() : {};
+            } catch { (this as any).rwyMap = {}; }
             const res = await fetch(`/static/data/vatm_kmz/procedures_index.json?v=${Date.now()}`);
             if (res.ok) {
                 this.proceduresIndex = await res.json();
@@ -297,7 +301,16 @@ export class ProceduresModal {
                 const procDict = aptData[type];
                 if (!procDict) return;
 
-                const procNames = Object.keys(procDict).sort();
+                // Nhóm theo đường CHC (từ procedures_rwy_map.json — chỉ ghi
+                // khi tên/folder có số CHC thật, không suy diễn); PTB không
+                // rõ CHC xếp trước, sau đó theo từng CHC.
+                const rmType = (((this as any).rwyMap || {})[apt] || {})[type] || {};
+                const procNames = Object.keys(procDict).sort((a, b) => {
+                    const ra = rmType[a]?.rwy || '', rb = rmType[b]?.rwy || '';
+                    if (ra !== rb) return ra.localeCompare(rb);
+                    return a.localeCompare(b);
+                });
+                let rwyHienTai: string | null = null;
                 let typeHasItems = false;
                 
                 const typeDiv = document.createElement('div');
@@ -319,6 +332,18 @@ export class ProceduresModal {
                     typeHasItems = true;
                     aptHasItems = true;
                     totalRendered++;
+
+                    const infoPtb = rmType[pName] || {};
+                    const rwyN = infoPtb.rwy || '';
+                    if (rwyN !== rwyHienTai) {
+                        rwyHienTai = rwyN;
+                        if (rwyN) {
+                            const rh = document.createElement('div');
+                            rh.style.cssText = 'font-size:10px; font-weight:600; color:#7dd3fc; padding:3px 0 1px; margin-left:2px;';
+                            rh.innerText = `— RWY ${rwyN} —`;
+                            typeDiv.appendChild(rh);
+                        }
+                    }
 
                     const lbl = document.createElement('label');
                     lbl.style.cssText = 'display:flex; align-items:flex-start; gap:6px; font-size: 11px; color: #94a3b8; cursor: pointer; padding: 2px 0; user-select: none;';
@@ -342,6 +367,12 @@ export class ProceduresModal {
 
                     const span = document.createElement('span');
                     span.innerText = pName;
+                    if (infoPtb.moi) {
+                        const tagMoi = document.createElement('span');
+                        tagMoi.innerText = ' (PTB mới — SUP mới nhất)';
+                        tagMoi.style.color = '#fbbf24';
+                        span.appendChild(tagMoi);
+                    }
                     
                     lbl.appendChild(cb);
                     lbl.appendChild(span);
