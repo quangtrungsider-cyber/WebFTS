@@ -223,7 +223,8 @@ def main():
             vong_gap.append({"acid": a, "wp": wp})
 
     # Gio VN cua cua so: gio_sim 0 = 04:00 VN (theo manifest nguon)
-    gio_vn_bat_dau = 4.0 + t0 / 3600.0
+    # Nguon da dich som 1206,9 s (tau dau = 00:00:00; xem header nguon 18/12)
+    gio_vn_bat_dau = 4.0 + (t0 + 1206.9) / 3600.0
 
     dong = []
     # Khoi metadata cho trinh Quan ly kich ban (toan dong '#', engine bo qua)
