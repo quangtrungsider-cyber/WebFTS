@@ -2,7 +2,7 @@
   "kich_ban": "TSNLT-S0-PEAK1H",
   "mo_ta": "S0 rut gon 1 gio cao diem: trich nguyen van 60 phut co nhieu luot nhat tu kich ban doi chung TSNLT-S0V-20261125 (lich bay THAT tu vet ASTERIX CAT062), dong khung chay nhanh nhu vvts52v3nm. Muc dich: ban S0 nhe de thu nhanh engine/STCA va doi chieu truc tiep voi vvts52v3nm (lich nhan tao 52 luot/gio).",
   "nguon": {
-    "kich_ban_goc": "TSNLT-S0V-20261125.scn",
+    "kich_ban_goc": "Kich_ban_TSN-LT_NEW/TSNLT-S0V-20261125.scn",
     "manifest_goc": "TSNLT-S0V-20261125.nguon.json",
     "dieu_khoan": [
       "Lich bay goc dung lai tu vet ASTERIX CAT062 cua ACC Ho Chi Minh (SAC/SIC 255/238), ngay 2026-11-25 gio VN, cua so 24h bat dau 04:00 VN (gio_sim 0 = 04:00 VN).",
@@ -43,8 +43,9 @@
     "seed": null
   },
   "san_pham": {
-    "scn": "TSNLT-S0-PEAK1H.scn",
-    "plan": "TSNLT-S0-PEAK1H.plan.json"
+    "scn": "Kich_ban_TSN-LT_NEW/TSNLT-S0-PEAK1H.scn",
+    "plan": "TSNLT-S0-PEAK1H.plan.json",
+    "thu_muc_ghi_chu": "4 kich ban S0 chuyen vao Kich_ban_TSN-LT_NEW (18/12/2026); IC: IC Kich_ban_TSN-LT_NEW/<ten>"
   },
   "kiem_chung": {
     "script": "_verify_tsnlt_s0_peak1h.py",
