@@ -5,35 +5,123 @@
     "dac_ta": "tsn_2cap_25lr_spec.md (nguoi dung cung cap 17/12/2026, toa do taxi + dieu kien nguyen van)",
     "chuoi_sid": "tsn_2cap_25lr_chains.json (trich tu vvts52v3nm.scn dang chay tot)",
     "ils_25r": "Trung vi do duoc tu vet (nhu S0V): TS426 2825ft/180kt -> TS424 2025/162 -> TS25R 50/140 -> TSTD 0/140",
-    "ben_do": {"stand14": [10.81715984, 106.66316149], "stand80": [10.81350833, 106.65250556]},
+    "ben_do": {
+      "stand14": [
+        10.81715984,
+        106.66316149
+      ],
+      "stand80": [
+        10.81350833,
+        106.65250556
+      ]
+    },
     "can_xac_nhan": false
   },
   "tau_bay": [
-    {"acid": "ARR1", "type": "A321", "vai_tro": "ha_1", "t_cre_s": 0.0},
-    {"acid": "ARR2", "type": "A321", "vai_tro": "ha_2", "t_cre_s": 150.0},
-    {"acid": "DEP1", "type": "B78X", "vai_tro": "cat_1", "sid": "PATMA5P", "t_lan_ra_s": 0.0},
-    {"acid": "DEP2", "type": "A321", "vai_tro": "cat_2", "sid": "NIXIV5A", "t_lan_ra_s": 150.0}
+    {
+      "acid": "ARR1",
+      "type": "A321",
+      "vai_tro": "ha_1",
+      "t_cre_s": 0.0
+    },
+    {
+      "acid": "ARR2",
+      "type": "A321",
+      "vai_tro": "ha_2",
+      "t_cre_s": 150.0
+    },
+    {
+      "acid": "DEP1",
+      "type": "B78X",
+      "vai_tro": "cat_1",
+      "sid": "PATMA5P",
+      "t_lan_ra_s": 0.0
+    },
+    {
+      "acid": "DEP2",
+      "type": "A321",
+      "vai_tro": "cat_2",
+      "sid": "NIXIV5A",
+      "t_lan_ra_s": 150.0
+    }
   ],
   "diem": {
-    "TS426":        [10.884028, 106.820083],
-    "TS424":        [10.860778, 106.758361],
-    "TS25R":        [10.824867, 106.663214],
-    "TSTD":         [10.823580, 106.659790],
-    "dau_N":        [10.818246, 106.662750],
-    "giao_N_S1":    [10.820389, 106.668604],
-    "S1_truoc_cho": [10.822160, 106.670262],
-    "S1_cho_25L":   [10.823020, 106.670080],
-    "dau_25L":      [10.823362, 106.668623],
-    "cuoi_25L":     [10.813643, 106.638115],
-    "P5_a":         [10.817871, 106.644707],
-    "P5_b":         [10.816299, 106.643250],
-    "P5_c":         [10.815500, 106.643070],
-    "P5_cho":       [10.814648, 106.643192],
-    "P5_duoi_moc":  [10.816281, 106.643255],
-    "sau_cat_a":    [10.814654, 106.643194],
-    "S8":           [10.812389, 106.644160],
-    "S8_b":         [10.812024, 106.646276],
-    "V_cuoi":       [10.814194, 106.652031]
+    "TS426": [
+      10.884028,
+      106.820083
+    ],
+    "TS424": [
+      10.860778,
+      106.758361
+    ],
+    "TS25R": [
+      10.824867,
+      106.663214
+    ],
+    "TSTD": [
+      10.82358,
+      106.65979
+    ],
+    "dau_N": [
+      10.818246,
+      106.66275
+    ],
+    "giao_N_S1": [
+      10.820389,
+      106.668604
+    ],
+    "S1_truoc_cho": [
+      10.82216,
+      106.670262
+    ],
+    "S1_cho_25L": [
+      10.82302,
+      106.67008
+    ],
+    "dau_25L": [
+      10.823362,
+      106.668623
+    ],
+    "cuoi_25L": [
+      10.813643,
+      106.638115
+    ],
+    "P5_a": [
+      10.817871,
+      106.644707
+    ],
+    "P5_b": [
+      10.816299,
+      106.64325
+    ],
+    "P5_c": [
+      10.8155,
+      106.64307
+    ],
+    "P5_cho": [
+      10.814648,
+      106.643192
+    ],
+    "P5_duoi_moc": [
+      10.816281,
+      106.643255
+    ],
+    "sau_cat_a": [
+      10.814654,
+      106.643194
+    ],
+    "S8": [
+      10.812389,
+      106.64416
+    ],
+    "S8_b": [
+      10.812024,
+      106.646276
+    ],
+    "V_cuoi": [
+      10.814194,
+      106.652031
+    ]
   },
   "huan_lenh_dieu_kien": [
     "DK1: ARR(i) vuot THR 25R  -> DEP(i) duoc lan tu S1_cho_25L len dau_25L (hdg 249, dung cho)",
@@ -44,14 +132,34 @@
   "hien_thuc_dieu_kien": "Lich hen gio TUYET DOI sau hieu chuan (do moc that tu mo phong, _calib_tsn_2cap_25lr.py -> .calib.json); verifier kiem lai TUNG dieu kien bang vet 1 Hz. Khong dung ATDIST/DELAY (bay engine, guide 4.1).",
   "lan": {
     "nhip_move_s": 2.0,
-    "v_thang_kt": 15, "v_re_kt": 8, "v_cat_qua_chc_kt": 15,
-    "hdg_cho_S1": 326, "hdg_dau_25L": 249,
+    "v_thang_kt": 15,
+    "v_re_kt": 8,
+    "v_cat_qua_chc_kt": 15,
+    "hdg_cho_S1": 326,
+    "hdg_dau_25L": 249,
     "phan_cach_hang_cho_m": 30,
-    "chieu_dai_tau_m": {"A321": 44.5, "B78X": 68.3},
-    "chay_da_m": {"MEDIUM": 2000, "HEAVY": 2600},
+    "chieu_dai_tau_m": {
+      "A321": 44.5,
+      "B78X": 68.3
+    },
+    "chay_da_m": {
+      "MEDIUM": 2000,
+      "HEAVY": 2600
+    },
     "ghi_chu": "MOVE 2 s/lenh, lenh cuoi 0 kt (ghim); chuyen sang MOVE tai dung vi tri/thoi diem do duoc khi hieu chuan (guide 4.2)."
   },
-  "tai_lap": {"ngau_nhien": "khong", "seed": null},
-  "san_pham": {"scn": "TSN-2CAP-25LR.scn", "plan": "TSN-2CAP-25LR.plan.json", "calib": "TSN-2CAP-25LR.calib.json"},
-  "kiem_chung": {"script": "_verify_tsn_2cap_25lr.py", "doc_lap": "tu doc rules + scn + chay sim rieng; khong goi ham generator"}
+  "tai_lap": {
+    "ngau_nhien": "khong",
+    "seed": null
+  },
+  "san_pham": {
+    "scn": "Kich_ban_TSN-LT_NEW/TSN-2CAP-25LR.scn",
+    "plan": "TSN-2CAP-25LR.plan.json",
+    "calib": "TSN-2CAP-25LR.calib.json",
+    "thu_muc_ghi_chu": "Chuyen vao thu muc Kich_ban_TSN-LT_NEW (18/12/2026, yeu cau nguoi dung); IC: IC Kich_ban_TSN-LT_NEW/TSN-2CAP-25LR"
+  },
+  "kiem_chung": {
+    "script": "_verify_tsn_2cap_25lr.py",
+    "doc_lap": "tu doc rules + scn + chay sim rieng; khong goi ham generator"
+  }
 }

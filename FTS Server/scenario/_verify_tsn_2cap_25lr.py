@@ -34,7 +34,7 @@ def main():
             "sys.path.insert(0, os.environ['FTS_DIR'])\n"
             "import bluesky as bs\n"
             "bs.init(mode='sim', detached=True)\n"
-            "bs.stack.stack('IC TSN-2CAP-25LR')\n"
+            "bs.stack.stack('IC Kich_ban_TSN-LT_NEW/TSN-2CAP-25LR')\n"
             "bs.sim.op()\n"
             "mau, nl = {}, 0.0\n"
             "while bs.sim.simt < 900.0:\n"
