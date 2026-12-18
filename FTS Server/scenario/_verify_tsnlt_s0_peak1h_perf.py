@@ -27,7 +27,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 FTS = os.path.join(ROOT, "FTS Server")
-SCN = os.path.join(HERE, "TSNLT-S0-PEAK1H.scn")
+SCN = os.path.join(HERE, "Kich_ban_TSN-LT_NEW", "TSNLT-S0-PEAK1H.scn")
 BADA = os.path.join(FTS, "bluesky", "resources", "performance", "BADA")
 PROC_GJ = os.path.join(ROOT, "WebATM", "static", "data", "vatm_kmz",
                        "procedures_by_airport", "vatm_procedures_VVTS.geojson")
@@ -165,7 +165,7 @@ def main():
             "sys.path.insert(0, os.environ['FTS_DIR'])\n"
             "import bluesky as bs\n"
             "bs.init(mode='sim', detached=True)\n"
-            "bs.stack.stack('IC TSNLT-S0-PEAK1H')\n"
+            "bs.stack.stack('IC Kich_ban_TSN-LT_NEW/TSNLT-S0-PEAK1H')\n"
             "bs.sim.op()\n"
             "for _ in range(40): bs.sim.step()\n"
             "wps = {}\n"

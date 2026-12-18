@@ -235,7 +235,7 @@ def main():
         "sys.path.insert(0, os.environ['FTS_DIR'])\n"
         "import bluesky as bs\n"
         "bs.init(mode='sim', detached=True)\n"
-        "bs.stack.stack('IC TSNLT-S0-PEAK1H')\n"
+        "bs.stack.stack('IC Kich_ban_TSN-LT_NEW/TSNLT-S0-PEAK1H')\n"
         "bs.sim.op()\n"
         "mau = {}\n"
         "next_log = 0.0\n"
