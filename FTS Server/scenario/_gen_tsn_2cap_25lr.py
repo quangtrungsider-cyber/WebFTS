@@ -175,6 +175,9 @@ def main():
         mv, t_het, bang = chuoi_move(acid, t0 + 2, duong_lan_ra, 0, 20.0, 0.0,
                                      cat_ngan_cuoi_m=cat_ngan)
         for t, x in mv: em(t, x)
+        # Ghim mui 326 do tai diem cho S1 theo dac ta nguoi dung
+        if cat_ngan == 0:
+            em(t_het + NHIP, f"MOVE {acid},{D['S1_cho_25L'][0]},{D['S1_cho_25L'][1]},0,{R['lan']['hdg_cho_S1']},0.0")
 
         arr_acid = "ARR1" if i == 0 else "ARR2"
         ab = arr_bang[arr_acid]
