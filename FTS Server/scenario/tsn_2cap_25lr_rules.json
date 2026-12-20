@@ -131,7 +131,7 @@
   ],
   "hien_thuc_dieu_kien": "Lich hen gio TUYET DOI sau hieu chuan (do moc that tu mo phong, _calib_tsn_2cap_25lr.py -> .calib.json); verifier kiem lai TUNG dieu kien bang vet 1 Hz. Khong dung ATDIST/DELAY (bay engine, guide 4.1).",
   "lan": {
-    "nhip_move_s": 2.0,
+    "nhip_move_s": 0.5,
     "v_thang_kt": 15,
     "v_re_kt": 8,
     "v_cat_qua_chc_kt": 15,
@@ -146,7 +146,7 @@
       "MEDIUM": 2000,
       "HEAVY": 2600
     },
-    "ghi_chu": "MOVE 2 s/lenh, lenh cuoi 0 kt (ghim); chuyen sang MOVE tai dung vi tri/thoi diem do duoc khi hieu chuan (guide 4.2)."
+    "ghi_chu": "MOVE 0,5 s/lenh (nguoi dung yeu cau 18/12: muot nhu kich ban VVDN; buoc ghim ~2-4 m khi lan, ~18 m luc xa da 140 kt), toc do trong lenh LUON 0.0; lenh cuoi ghim dung yen; chuyen sang MOVE dung vi tri/thoi diem hieu chuan (guide 4.2)."
   },
   "tai_lap": {
     "ngau_nhien": "khong",

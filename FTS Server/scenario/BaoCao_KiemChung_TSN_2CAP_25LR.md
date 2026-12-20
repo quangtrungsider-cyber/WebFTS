@@ -27,3 +27,10 @@ min 145 m ≥ 30 m · C8 wake B78X→A321 150 s ≥ 120 s · C7 ARR về đúng 
    m/mẫu xen kẽ 0 — không phải lỗi).
 
 Chạy: `IC TSN-2CAP-25LR` (toàn cảnh ~13 phút, ARR2 về bến t=767 s).
+
+## Cập nhật 18/12/2026 — nhịp MOVE 0,5 s (yêu cầu người dùng)
+Nhịp 2 s hiển thị giật từng nấc (bước ghim 15 m khi lăn, 140 m lúc xả đà).
+Hạ `nhip_move_s` 2,0 → **0,5 s** (bước ~2–4 m, mượt như bộ VVDN); file từ 608
+→ 2.152 dòng; toàn bộ mốc DK1–DK4 giữ nguyên bản chất, kiểm chứng lại
+**14/14 mục ĐẠT** (DEP1 lên CHC 210,0 s ≥ THR 209,5; roll 367,5 = đuôi+30 s;
+wake 150 s; ARR về bến 80 lúc 602/754 s).
