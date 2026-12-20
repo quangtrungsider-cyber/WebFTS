@@ -9,7 +9,7 @@ from bluesky.core import Entity, Timer
 from bluesky.stack.recorder import savecmd
 from bluesky.tools import geo
 from bluesky.tools.misc import latlon2txt
-from bluesky.tools.aero import casormach2tas, fpm, kts, ft, g0, Rearth, nm, tas2cas,\
+from bluesky.tools.aero import casormach2tas, casmach_thr, fpm, kts, ft, g0, Rearth, nm, tas2cas,\
                          vatmos,  vtas2cas, vtas2mach, vcasormach
 
 
@@ -547,7 +547,16 @@ class Traffic(Entity):
             self.ap.trk[idx] = hdg
 
         if casmach is not None:
-            self.tas[idx], self.selspd[idx], _ = vcasormach(casmach, alt)
+            href = self.alt[idx] if alt is None else alt
+            if casmach < casmach_thr and href < 50.0:
+                # Tau o MAT DAT: so nho la toc do lan (m/s), KHONG phai Mach.
+                # Khong co nhanh nay, MOVE 3 kt (1,6 m/s) bi vcasormach hieu
+                # thanh Mach 1,6 ~ 540 m/s (do duoc 18/12/2026 — trung ghi chu
+                # "MOVE toc do khac 0" cua bo kich ban VVDN_2A2D).
+                self.tas[idx]    = casmach
+                self.selspd[idx] = casmach
+            else:
+                self.tas[idx], self.selspd[idx], _ = vcasormach(casmach, href)
 
         if vspd is not None:
             self.vs[idx]     = vspd

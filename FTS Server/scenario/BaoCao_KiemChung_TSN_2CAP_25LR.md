@@ -42,3 +42,16 @@ Theo người dùng: **DK2 = càng chính chạm 25R + 30 s → chạy đà** (l
 (gia tốc BADA tự tính — B78X vượt cuối CHC 65,5 s, leo 16.578 ft); lăn lên
 CHC 15 kt; cắt-qua chỉ khi tàu hạ đã về P5_cho; **vào bến 80 xoay mũi 161°
 và DEL sau 10 s** (biến mất tại t=542/692). Kiểm chứng lại **14/14 ĐẠT**.
+
+## Cập nhật 18/12/2026 (lần 3) — SID công bố + tốc độ lăn hiển thị: 16/16 ĐẠT
+1. **Vá engine `traffic.move()`** ("hố Mach"): tốc độ 0,1–2 m/s ở mặt đất bị
+   `vcasormach` hiểu thành số Mach (3 kt → Mach 1,6 ≈ 540 m/s — đo được, trùng
+   ghi chú bộ VVDN). Nay MOVE mang **tốc độ thật** → nhãn hiện tốc độ lăn
+   (C9: 4/4 tàu, ≥80% mẫu). Lăn thẳng 20 kt.
+2. **PATMA 5P dựng theo hình học CÔNG BỐ** (người dùng chỉ đúng): chặng CA
+   giữ trục **11,6 NM** + cung rẽ 65 điểm (mẫu 12) → TS638; điểm bốc + cuối
+   CHC + CA-end đều FLYOVER. C10 xác nhận DEP1 giữ trục ≥8,5 NM mới rẽ.
+3. **Bẫy đo mới (4.4)**: trục đầu→cuối 25L theo toạ độ người dùng có bearing
+   252° — lệch ~3° so với track CA 249° công bố → XTK tích luỹ 300 m ở 5,7 NM
+   dù tàu bay thẳng. C10 phải đo theo **trục chặng đầu SID công bố**
+   (`can_xac_nhan`: đề nghị rà lại cặp toạ độ đầu/cuối 25L).

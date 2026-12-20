@@ -132,7 +132,7 @@
   "hien_thuc_dieu_kien": "Lich hen gio TUYET DOI sau hieu chuan (do moc that tu mo phong, _calib_tsn_2cap_25lr.py -> .calib.json); verifier kiem lai TUNG dieu kien bang vet 1 Hz. Khong dung ATDIST/DELAY (bay engine, guide 4.1).",
   "lan": {
     "nhip_move_s": 0.5,
-    "v_thang_kt": 15,
+    "v_thang_kt": 20,
     "v_re_kt": 8,
     "v_cat_qua_chc_kt": 15,
     "hdg_cho_S1": 326,
@@ -146,7 +146,7 @@
       "MEDIUM": 2222,
       "HEAVY": 2222
     },
-    "ghi_chu": "MOVE 0,5 s/lenh (nguoi dung yeu cau 18/12: muot nhu kich ban VVDN; buoc ghim ~2-4 m khi lan, ~18 m luc xa da 140 kt), toc do trong lenh LUON 0.0; lenh cuoi ghim dung yen; chuyen sang MOVE dung vi tri/thoi diem hieu chuan (guide 4.2).",
+    "ghi_chu": "MOVE 0,5 s/lenh voi TOC DO THAT (engine da va ho Mach cua traffic.move 18/12); lan thang 20 kt, len CHC 15 kt, thoat P5 15 kt; diem boc + cuoi 25L FLYOVER de giu truc CHC truoc khi re ve fix SID (TS638 lech 90°).",
     "v_len_chc_kt": 15
   },
   "tai_lap": {
@@ -162,5 +162,9 @@
   "kiem_chung": {
     "script": "_verify_tsn_2cap_25lr.py",
     "doc_lap": "tu doc rules + scn + chay sim rieng; khong goi ham generator"
+  },
+  "der_800ft": {
+    "can_xac_nhan": true,
+    "ghi_chu": "Diem truc CHC tai cuoi 25L gan alt 800 ft (hien thi/giu truc) — can doi chieu chart SID ve do cao re."
   }
 }

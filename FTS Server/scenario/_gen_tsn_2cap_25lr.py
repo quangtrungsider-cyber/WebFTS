@@ -79,9 +79,9 @@ def chuoi_move(acid, t0, path, v_vao_kt, v_chay_kt, v_cuoi_kt=0.0,
         f = min(1.0, du / seg[idx]) if seg[idx] > 0 else 1.0
         pos = noi_suy(path[idx], path[idx + 1], f)
         hdg = bearing(path[idx], path[idx + 1])
-        # BlueSky hieu nham don vi khi MOVE co toc do khac 0 (ghi chu trong bo
-        # VVDN_2A2D) -> LUON phat 0.0; chuyen dong = buoc vi tri moi 2 s.
-        lenh.append((t0 + t, f"MOVE {acid},{pos[0]:.7f},{pos[1]:.7f},0,{hdg:.1f},0.0"))
+        # Toc do THAT trong lenh MOVE: engine da va (traffic.move nhan toc do
+        # mat dat, het "ho Mach" 0,1-2 m/s) -> datablock hien toc do lan.
+        lenh.append((t0 + t, f"MOVE {acid},{pos[0]:.7f},{pos[1]:.7f},0,{hdg:.1f},{v / KT:.1f}"))
         bang.append((t0 + t, s, v))
         if v <= ve + 0.01 and s >= S - 0.05:
             break
@@ -166,13 +166,13 @@ def main():
         if i == 1:
             # DK4: neu DEP1 con o diem cho khi DEP2 toi -> dung cach 30 m + nua
             # than hai tau (muc tieu khong de len nhau)
-            mv_thu, t_thu, _ = chuoi_move(acid, t0 + 2, duong_lan_ra, 0, 15.0, 0.0)
+            mv_thu, t_thu, _ = chuoi_move(acid, t0 + 2, duong_lan_ra, 0, 20.0, 0.0)
             if t_thu > dep_cho["DEP1"]["t_roi_cho"]:
                 pass  # DEP1 da roi cho -> toi thang diem cho
             else:
                 cat_ngan = R["lan"]["phan_cach_hang_cho_m"] + \
                     (L_M[tau["DEP1"]["type"]] + L_M[tau[acid]["type"]]) / 2
-        mv, t_het, bang = chuoi_move(acid, t0 + 2, duong_lan_ra, 0, 15.0, 0.0,
+        mv, t_het, bang = chuoi_move(acid, t0 + 2, duong_lan_ra, 0, 20.0, 0.0,
                                      cat_ngan_cuoi_m=cat_ngan)
         for t, x in mv: em(t, x)
 
@@ -198,9 +198,20 @@ def main():
         lift = diem_theo_hdg(D["dau_25L"], R["lan"]["hdg_dau_25L"], run_m)
         sid = tau[acid]["sid"]
         spd_roll = 180 if tau[acid]["type"] == "B78X" else 160   # HEAVY can > Vr
+        # Giu truc CHC: diem boc + diem cuoi 25L deu FLYOVER -> chi re ve fix
+        # SID dau tien SAU khi qua het duong CHC (TS638 lech 90° khoi truc,
+        # fly-by se nghieng canh ngay luc boc — nguoi dung bao 18/12).
+        em(t_roll, f"ADDWPT {acid} FLYOVER")
         em(t_roll, f"ADDWPT {acid} {lift[0]:.7f},{lift[1]:.7f} 35 {spd_roll}")
+        em(t_roll, f"ADDWPT {acid} {D['cuoi_25L'][0]},{D['cuoi_25L'][1]} 800 {spd_roll}")
+        em(t_roll, f"ADDWPT {acid} FLYBY")
         for leg in CH[sid]["route"]:
             w, alt, spd = leg.split(",")
+            if w == "P5PCA":   # CA-end 11,6 NM: FLYOVER de khong re truoc diem
+                em(t_roll, f"ADDWPT {acid} FLYOVER")
+                em(t_roll, f"ADDWPT {acid} {w} {alt} {spd}")
+                em(t_roll, f"ADDWPT {acid} FLYBY")
+                continue
             em(t_roll, f"ADDWPT {acid} {w} {alt} {spd}")
         em(t_roll, f"LNAV {acid} ON")
         em(t_roll, f"VNAV {acid} ON")
@@ -212,7 +223,7 @@ def main():
 
         # DK3: ARR cat qua 25L ve stand 80
         t_cross = max(t_vuot_cuoi, ab["t_cho_P5"]) + NHIP
-        mv3, t3, _ = chuoi_move(arr_acid, t_cross, duong_cat_qua, 0, 15.0, 0.0)
+        mv3, t3, _ = chuoi_move(arr_acid, t_cross, duong_cat_qua, 0, 20.0, 0.0)
         for t, x in mv3: em(t, x)
         # Vao ben 80: xoay mui huong do 161 do, bien mat sau 10 s (18/12)
         sb80 = R["nguon"]["ben_do"]["stand80"]

@@ -29,3 +29,4 @@ Nguyên văn yêu cầu (đã giữ đúng từng toạ độ):
 - Dat VR, nhac banh mui ~1,2 NM (2.222 m) tu nguong 25L; cac giai doan theo tinh nang BADA.
 - Lap lai tuong tu cap so 2. (Lan len CHC 15 kt de kip moc +30 s.)
 - Bo sung 18/12: vao ben 80 mui xoay 161 do, tau bien mat (DEL) sau 10 s.
+- 18/12 (tiep): va engine traffic.move (so <2 m/s o mat dat la m/s, khong phai Mach) -> MOVE mang toc do that, datablock hien toc do lan; lan thang 20 kt; diem boc + cuoi CHC FLYOVER de DEP giu truc het duong CHC roi moi re ve SID.

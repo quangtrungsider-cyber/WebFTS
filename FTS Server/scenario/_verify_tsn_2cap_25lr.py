@@ -44,7 +44,8 @@ def main():
             "        nl += 1.0\n"
             "        for i, acid in enumerate(bs.traf.id):\n"
             "            mau.setdefault(acid, []).append((t, float(bs.traf.lat[i]),\n"
-            "                float(bs.traf.lon[i]), float(bs.traf.alt[i])/0.3048))\n"
+            "                float(bs.traf.lon[i]), float(bs.traf.alt[i])/0.3048,\n"
+            "                float(bs.traf.gs[i])/0.514444))\n"
             "json.dump(mau, open(os.environ['TRACK'], 'w'))\n"
         )
         env = {**os.environ, "FTS_DIR": FTS, "TRACK": track,
@@ -64,14 +65,14 @@ def main():
         return dis_m((ds[k-1][1], ds[k-1][2]), (ds[k][1], ds[k][2])) / max(ds[k][0]-ds[k-1][0], 0.5)
 
     def t_vuot_lon(ds, lon_muc, alt_max=1e9):
-        for t, la, lo, al in ds:
+        for t, la, lo, al, *_ in ds:
             if lo <= lon_muc and al < alt_max: return t
         return None
 
     def t_bat_dau_di(ds, diem, bk_m=25.0, sau_t=0.0):
         """Thoi diem roi khoi vung quanh 'diem' sau khi da dung trong vung."""
         da_dung = False
-        for k, (t, la, lo, al) in enumerate(ds):
+        for k, (t, la, lo, al, *_) in enumerate(ds):
             d = dis_m((la, lo), diem)
             if t < sau_t: continue
             if d < bk_m and v_tu_dich_chuyen(ds, k) < 0.6: da_dung = True
@@ -95,9 +96,9 @@ def main():
            t_len is not None and t_thr is not None and t_len >= t_thr - 1.0,
            f"t_thr={t_thr and round(t_thr,1)} | {dep} roi cho luc {t_len and round(t_len,1)}")
         # DK2 (18/12): cang chinh cham 25R + 30 s -> chay da
-        t_moc = next((t for t, la, lo, al in da if al < 30), None)
+        t_moc = next((t for t, la, lo, al, *_ in da if al < 30), None)
         t_roll = None
-        for k, (t, la, lo, al) in enumerate(dd):
+        for k, (t, la, lo, al, *_) in enumerate(dd):
             if al < 50 and v_tu_dich_chuyen(dd, k) > 20 and lo < D["dau_25L"][1]:
                 t_roll = t; break
         kq(f"DK2.{i+1} {dep} chay da sau khi {arr} cham banh +30s",
@@ -124,7 +125,7 @@ def main():
     d1, d2 = pos("DEP1"), pos("DEP2")
     bang2 = {round(x[0]): x for x in d2}
     min_d, t_min = 9e9, None
-    for t, la, lo, al in d1:
+    for t, la, lo, al, *_ in d1:
         x = bang2.get(round(t))
         if x and al < 50 and x[3] < 50:
             d = dis_m((la, lo), (x[1], x[2]))
@@ -135,7 +136,7 @@ def main():
     # C8: wake HEAVY->MEDIUM >= 120 s giua 2 lan roll
     rolls = []
     for dd in (d1, d2):
-        for k, (t, la, lo, al) in enumerate(dd):
+        for k, (t, la, lo, al, *_) in enumerate(dd):
             if al < 50 and v_tu_dich_chuyen(dd, k) > 20 and lo < D["dau_25L"][1]:
                 rolls.append(t); break
     kq("C8. Wake B78X->A321: 2 lan chay da cach >= 120 s",
@@ -156,6 +157,54 @@ def main():
                     xau.append((a, round(ds[k][0]))); break
     kq("C6. Khong giat vi tri (MOVE) o mat dat, cua so 4 s", not xau,
        f"vi pham: {xau}" if xau else "0 tau")
+
+    # C9 (18/12): toc do lan HIEN THI tren datablock (sau khi va engine):
+    # mau dang lan (alt<50, dich chuyen 2.6-13 m/s ~ 5-25 kt) phai co gs>3 kt.
+    xau9 = []
+    for a in ("ARR1", "ARR2", "DEP1", "DEP2"):
+        ds = pos(a)
+        lan = [ds[k] for k in range(1, len(ds))
+               if ds[k][3] < 50 and 2.6 < v_tu_dich_chuyen(ds, k) < 13.0]
+        if lan:
+            co_spd = sum(1 for x in lan if x[4] > 3.0) / len(lan)
+            if co_spd < 0.8:
+                xau9.append((a, round(100 * co_spd)))
+    kq("C9. Toc do lan hien thi tren nhan (>=80% mau gs>3kt)", not xau9,
+       f"vi pham (% mau co gs): {xau9}" if xau9 else "ca 4 tau hien toc do khi lan")
+
+    # C10 (18/12): DEP giu truc 25L (XTK<=60m) den khi qua cuoi CHC; rieng
+    # DEP1 (PATMA 5P) giu truc toi >= 8,5 NM tu dau 25L (chang CA cong bo
+    # ~11,6 NM truoc khi vao cung re ve TS638 — nguoi dung xac nhan ~10 NM).
+    # Truc tham chieu = CHANG DAU CONG BO cua tung SID (dau_25L -> P5PCA cho
+    # PATMA 5P / -> TS616 cho NIXIV 5A). KHONG dung dau->cuoi_25L: cap toa do
+    # nguoi dung cap co bearing 252° (lech ~3° so voi track CA 249° cong bo)
+    # -> XTK tich luy 300 m o 5,7 NM du tau bay thang — bao dong gia (4.4).
+    chains = json.load(open(os.path.join(HERE, "tsn_2cap_25lr_chains.json"), encoding="utf-8"))
+    truc_cuoi = {"DEP1": chains["defwpt"]["P5PCA"], "DEP2": chains["defwpt"]["TS616"]}
+
+    def kc_truc_m(p, b):
+        a = D["dau_25L"]
+        ml = 111320.0 * math.cos(math.radians(a[0]))
+        px, py = (p[1] - a[1]) * ml, (p[0] - a[0]) * 111132.0
+        bx, by = (b[1] - a[1]) * ml, (b[0] - a[0]) * 111132.0
+        tt = (px * bx + py * by) / (bx * bx + by * by)   # khong kep: truc keo dai
+        return math.hypot(px - tt * bx, py - tt * by), tt
+    xau10 = []
+    for a, toi_thieu_nm in (("DEP1", 8.5), ("DEP2", 0.9)):
+        # diem bat dau re = mau dau tien lech truc >300 m khi dang bay
+        L_truc = dis_m(D["dau_25L"], truc_cuoi[a])
+        re_nm = None
+        for t, la, lo, al, *_ in pos(a):
+            if al > 10:
+                d, tt = kc_truc_m((la, lo), truc_cuoi[a])
+                if d > 300:
+                    re_nm = tt * L_truc / 1852.0
+                    break
+        if re_nm is not None and re_nm < toi_thieu_nm:
+            xau10.append((a, round(re_nm, 1), toi_thieu_nm))
+    kq("C10. DEP giu truc CHC truoc khi re (DEP1>=8,5NM theo chang CA)",
+       not xau10,
+       f"re som: {xau10} (acid, NM, nguong)" if xau10 else "2/2 giu truc du xa")
 
     hong = [t for t, d in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
