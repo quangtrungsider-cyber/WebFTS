@@ -34,3 +34,11 @@ Hạ `nhip_move_s` 2,0 → **0,5 s** (bước ~2–4 m, mượt như bộ VVDN);
 → 2.152 dòng; toàn bộ mốc DK1–DK4 giữ nguyên bản chất, kiểm chứng lại
 **14/14 mục ĐẠT** (DEP1 lên CHC 210,0 s ≥ THR 209,5; roll 367,5 = đuôi+30 s;
 wake 150 s; ARR về bến 80 lúc 602/754 s).
+
+## Cập nhật 18/12/2026 (lần 2) — DK2 mới + bốc 1,2 NM + vào bến 80
+Theo người dùng: **DK2 = càng chính chạm 25R + 30 s → chạy đà** (lệnh phát
+đúng 244,0/394,0 s = chạm + 30; verifier đo ngưỡng v>39 kt nên hiển thị
+255/405 s); **nhấc bánh mũi ~1,2 NM** (2.222 m) từ ngưỡng 25L cho cả hai loại
+(gia tốc BADA tự tính — B78X vượt cuối CHC 65,5 s, leo 16.578 ft); lăn lên
+CHC 15 kt; cắt-qua chỉ khi tàu hạ đã về P5_cho; **vào bến 80 xoay mũi 161°
+và DEL sau 10 s** (biến mất tại t=542/692). Kiểm chứng lại **14/14 ĐẠT**.

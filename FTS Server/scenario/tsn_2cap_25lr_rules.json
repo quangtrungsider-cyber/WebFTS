@@ -125,7 +125,7 @@
   },
   "huan_lenh_dieu_kien": [
     "DK1: ARR(i) vuot THR 25R  -> DEP(i) duoc lan tu S1_cho_25L len dau_25L (hdg 249, dung cho)",
-    "DK2: duoi ARR(i) vuot P5_duoi_moc + 30 s (huan lenh + phan ung to lai) -> DEP(i) chay da theo SID",
+    "DK2 (sua 18/12): 30 s sau khi CANG CHINH ARR(i) cham duong 25R -> DEP(i) chay da; dat VR va nhac banh mui ~1,2 NM (2222 m) tu nguong 25L; gia toc chay da do BADA tu tinh (khong ep)",
     "DK3: DEP(i) vuot cuoi_25L -> ARR(i) duoc cat qua 25L: P5_cho -> sau_cat_a -> S8 -> S8_b -> V_cuoi -> stand80",
     "DK4: DEP2 lan ra sau DEP1 150 s; neu toi gan diem cho ma DEP1 con do -> dung cach 30 m"
   ],
@@ -143,10 +143,11 @@
       "B78X": 68.3
     },
     "chay_da_m": {
-      "MEDIUM": 2000,
-      "HEAVY": 2600
+      "MEDIUM": 2222,
+      "HEAVY": 2222
     },
-    "ghi_chu": "MOVE 0,5 s/lenh (nguoi dung yeu cau 18/12: muot nhu kich ban VVDN; buoc ghim ~2-4 m khi lan, ~18 m luc xa da 140 kt), toc do trong lenh LUON 0.0; lenh cuoi ghim dung yen; chuyen sang MOVE dung vi tri/thoi diem hieu chuan (guide 4.2)."
+    "ghi_chu": "MOVE 0,5 s/lenh (nguoi dung yeu cau 18/12: muot nhu kich ban VVDN; buoc ghim ~2-4 m khi lan, ~18 m luc xa da 140 kt), toc do trong lenh LUON 0.0; lenh cuoi ghim dung yen; chuyen sang MOVE dung vi tri/thoi diem hieu chuan (guide 4.2).",
+    "v_len_chc_kt": 15
   },
   "tai_lap": {
     "ngau_nhien": "khong",

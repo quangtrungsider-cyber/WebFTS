@@ -186,16 +186,14 @@ def main():
             L_cuoi = dis_m(*seg_cuoi)
             f = max(0.0, (L_cuoi - cat_ngan) / L_cuoi)
             diem_dung = noi_suy(seg_cuoi[0], seg_cuoi[1], f)
-            mv2, t2, _ = chuoi_move(acid, t_dk1, [diem_dung, D["S1_cho_25L"], D["dau_25L"]], 0, 8.0, 0.0)
+            mv2, t2, _ = chuoi_move(acid, t_dk1, [diem_dung, D["S1_cho_25L"], D["dau_25L"]], 0, 15.0, 0.0)
         else:
-            mv2, t2, _ = chuoi_move(acid, t_dk1, [D["S1_cho_25L"], D["dau_25L"]], 0, 8.0, 0.0)
+            mv2, t2, _ = chuoi_move(acid, t_dk1, [D["S1_cho_25L"], D["dau_25L"]], 0, 15.0, 0.0)
         for t, x in mv2: em(t, x)
         em(t2 + NHIP, f"MOVE {acid},{D['dau_25L'][0]},{D['dau_25L'][1]},0,{R['lan']['hdg_dau_25L']},0.0")
 
-        # DK2: duoi ARR qua moc P5 + 30 s -> chay da
-        t_duoi = t_qua_diem(ab["bang"], ab["path"], D["P5_duoi_moc"],
-                            ab["t_cham"], them_m=L_M[tau[arr_acid]["type"]])
-        t_roll = max(t_duoi + 30.0, t2 + 2 * NHIP)
+        # DK2 (sua 18/12): 30 s sau khi CANG CHINH cham 25R -> chay da
+        t_roll = max(ab["t_cham"] + 30.0, t2 + 2 * NHIP)
         run_m = R["lan"]["chay_da_m"]["HEAVY" if tau[acid]["type"] == "B78X" else "MEDIUM"]
         lift = diem_theo_hdg(D["dau_25L"], R["lan"]["hdg_dau_25L"], run_m)
         sid = tau[acid]["sid"]
@@ -213,9 +211,13 @@ def main():
         plan_ev[acid] = dep_cho[acid]
 
         # DK3: ARR cat qua 25L ve stand 80
-        t_cross = t_vuot_cuoi + NHIP
+        t_cross = max(t_vuot_cuoi, ab["t_cho_P5"]) + NHIP
         mv3, t3, _ = chuoi_move(arr_acid, t_cross, duong_cat_qua, 0, 15.0, 0.0)
         for t, x in mv3: em(t, x)
+        # Vao ben 80: xoay mui huong do 161 do, bien mat sau 10 s (18/12)
+        sb80 = R["nguon"]["ben_do"]["stand80"]
+        em(t3 + NHIP, f"MOVE {arr_acid},{sb80[0]},{sb80[1]},0,161.0,0.0")
+        em(t3 + NHIP + 10.0, f"DEL {arr_acid}")
         plan_ev[arr_acid] = {**{k: round(v, 1) for k, v in ab.items()
                                 if isinstance(v, float)},
                              "t_cat_qua": round(t_cross, 1),

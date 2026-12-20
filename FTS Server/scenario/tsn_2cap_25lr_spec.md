@@ -23,3 +23,9 @@ Nguyên văn yêu cầu (đã giữ đúng từng toạ độ):
 - SID: **Cất 1 = PATMA 5P** (Bắc), **Cất 2 = NIXIV 5A** (Nam).
 - Loại tàu: **có 1 HEAVY** → chọn Cất 1 = **B78X (HEAVY)** để thử wake HEAVY→MEDIUM 120 s với Cất 2 = A321; Hạ 1 = A321, Hạ 2 = A321 (MEDIUM). (can_xac_nhan: vị trí tàu HEAVY do đội FTS chọn)
 - Toạ độ bến (gates.geojson VVTS): **Stand 14 = 10.81715984, 106.66316149**; **Stand 80 = 10.81350833, 106.65250556**.
+
+## Sua doi 18/12/2026 (nguoi dung):
+- DK2 moi: 30 s sau khi CANG CHINH tau ha (i) cham 25R -> tau cat (i) chay da tren 25L.
+- Dat VR, nhac banh mui ~1,2 NM (2.222 m) tu nguong 25L; cac giai doan theo tinh nang BADA.
+- Lap lai tuong tu cap so 2. (Lan len CHC 15 kt de kip moc +30 s.)
+- Bo sung 18/12: vao ben 80 mui xoay 161 do, tau bien mat (DEL) sau 10 s.

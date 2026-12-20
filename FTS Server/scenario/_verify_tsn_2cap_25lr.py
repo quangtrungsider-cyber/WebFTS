@@ -94,20 +94,15 @@ def main():
         kq(f"DK1.{i+1} {dep} len CHC sau khi {arr} vuot them",
            t_len is not None and t_thr is not None and t_len >= t_thr - 1.0,
            f"t_thr={t_thr and round(t_thr,1)} | {dep} roi cho luc {t_len and round(t_len,1)}")
-        # DK2: roll >= duoi ARR qua moc +30
-        t_moc = None
-        for k, (t, la, lo, al) in enumerate(da):
-            if al < 50 and dis_m((la, lo), D["P5_duoi_moc"]) < 18.0:
-                v = max(v_tu_dich_chuyen(da, k), 2.0)
-                t_moc = t + L_M[tau[arr]["type"]] / v
-                break
+        # DK2 (18/12): cang chinh cham 25R + 30 s -> chay da
+        t_moc = next((t for t, la, lo, al in da if al < 30), None)
         t_roll = None
         for k, (t, la, lo, al) in enumerate(dd):
             if al < 50 and v_tu_dich_chuyen(dd, k) > 20 and lo < D["dau_25L"][1]:
                 t_roll = t; break
-        kq(f"DK2.{i+1} {dep} chay da sau duoi {arr} qua P5 +30s",
+        kq(f"DK2.{i+1} {dep} chay da sau khi {arr} cham banh +30s",
            t_moc is not None and t_roll is not None and t_roll >= t_moc + 30 - 4,
-           f"duoi qua moc ~{t_moc and round(t_moc,1)}s, roll {t_roll and round(t_roll,1)}s"
+           f"cham banh {t_moc and round(t_moc,1)}s, roll {t_roll and round(t_roll,1)}s"
            f" (dem {t_moc and t_roll and round(t_roll - t_moc,1)}s)")
         # DK3: ARR roi P5_cho >= DEP vuot cuoi 25L
         t_end = t_vuot_lon(dd, D["cuoi_25L"][1], alt_max=2000)
