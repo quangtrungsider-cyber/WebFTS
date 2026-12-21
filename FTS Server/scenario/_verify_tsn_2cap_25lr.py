@@ -237,6 +237,25 @@ def main():
     kq("C12. IAS cong 10NM [160-180] / 5NM [150-160] (3.10.2, +-5kt)",
        not xau12, f"vi pham: {xau12}" if xau12 else "2/2 ARR dat ca 2 cong")
 
+    # C13 (21/12): vacate P5 — <=52 kt tai P5_a, giam DAN (don dieu, jitter
+    # <=1,5 m/s) ve 0 tai P5_cho (do tu dich chuyen giua mau).
+    xau13 = []
+    for a in ("ARR1", "ARR2"):
+        ds = pos(a)
+        doan = [(k, v_tu_dich_chuyen(ds, k)) for k, (t, la, lo, al, *_) in enumerate(ds)
+                if al < 30 and dis_m((la, lo), D["P5_a"]) < 600
+                and dis_m((la, lo), D["P5_cho"]) > 5]
+        if not doan:
+            xau13.append((a, "khong co mau")); continue
+        v_tai_a = next((v for k, v in doan
+                        if dis_m((ds[k][1], ds[k][2]), D["P5_a"]) < 20), None)
+        tang = sum(1 for j in range(1, len(doan))
+                   if doan[j][1] > doan[j-1][1] + 1.5)
+        if (v_tai_a is not None and v_tai_a > 52 * 0.514444) or tang > 2:
+            xau13.append((a, f"vP5a={v_tai_a and round(v_tai_a/0.514444)}kt, lan tang={tang}"))
+    kq("C13. Vacate: <=52kt tai P5_a, giam dan ve 0 tai P5_cho", not xau13,
+       f"vi pham: {xau13}" if xau13 else "2/2 dat")
+
     hong = [t for t, d in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
     if hong:

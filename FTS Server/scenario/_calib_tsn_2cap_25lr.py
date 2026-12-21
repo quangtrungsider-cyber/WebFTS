@@ -74,27 +74,34 @@ def bearing_(p, q):
 
 def main():
     g5 = diem_theo_hdg(D["TS25R"], bearing_(D["TS25R"], D["TS424"]), 5*1852.0)
-    # ---- Probe A: ha canh ------------------------------------------------
-    arr = "\n".join([
-        "00:00:00.00>DTMULT 1",
-        f"00:00:00.00>DEFWPT TS424,{D['TS424'][0]},{D['TS424'][1]}",
-        f"00:00:00.00>DEFWPT TS25R,{D['TS25R'][0]},{D['TS25R'][1]}",
-        f"00:00:00.00>DEFWPT TSTD,{D['TSTD'][0]},{D['TSTD'][1]}",
-        f"00:00:00.00>CRE PROBA,A321,{D['TS426'][0]},{D['TS426'][1]},249,2825,180",
-        "00:00:01.00>ADDWPT PROBA TS424 2025 162",
-        f"00:00:01.00>DEFWPT GATE5NM,{g5[0]:.7f},{g5[1]:.7f}",
-        "00:00:01.00>ADDWPT PROBA GATE5NM 1600 158",
-        "00:00:01.00>ADDWPT PROBA TS25R 50 140",
-        "00:00:01.00>ADDWPT PROBA TSTD 0 140",
-        "00:00:01.00>LNAV PROBA ON",
-        "00:00:01.00>VNAV PROBA ON",
-    ]) + "\n"
-    mau = chay_sim(arr, "ARR", 600)["PROBA"]
-    t_thr = next(t for t, la, lo, alt, gs, h in mau
-                 if lo <= D["TS25R"][1] and alt < 400)
-    cham = next((t, la, lo, h, gs) for t, la, lo, alt, gs, h in mau if alt < 20)
-    print(f"[A] vuot THR 25R: t={t_thr:.1f}s | cham dat: t={cham[0]:.1f}s "
-          f"({cham[1]:.6f},{cham[2]:.6f}) hdg={cham[3]:.0f} gs={cham[4]:.0f}kt")
+    calib = {}
+    for t in R["tau_bay"]:
+        if "toc_do_tiep_can" not in t:
+            continue
+        v = t["toc_do_tiep_can"]
+        arr = "\n".join([
+            "00:00:00.00>DTMULT 1",
+            f"00:00:00.00>DEFWPT TS424,{D['TS424'][0]},{D['TS424'][1]}",
+            f"00:00:00.00>DEFWPT TS25R,{D['TS25R'][0]},{D['TS25R'][1]}",
+            f"00:00:00.00>DEFWPT TSTD,{D['TSTD'][0]},{D['TSTD'][1]}",
+            f"00:00:00.00>DEFWPT GATE5NM,{g5[0]:.7f},{g5[1]:.7f}",
+            f"00:00:00.00>CRE PROBA,{t['type']},{D['TS426'][0]},{D['TS426'][1]},249,2825,{v['g10']}",
+            f"00:00:01.00>ADDWPT PROBA TS424 2025 {v['giua']}",
+            f"00:00:01.00>ADDWPT PROBA GATE5NM 1600 {v['g5']}",
+            f"00:00:01.00>ADDWPT PROBA TS25R 50 {v['thr']}",
+            f"00:00:01.00>ADDWPT PROBA TSTD 0 {v['thr']}",
+            "00:00:01.00>LNAV PROBA ON",
+            "00:00:01.00>VNAV PROBA ON",
+        ]) + "\n"
+        mau = chay_sim(arr, f"ARR{t['acid']}", 600)["PROBA"]
+        t_thr = next(tt for tt, la, lo, alt, gs, h in mau
+                     if lo <= D["TS25R"][1] and alt < 400)
+        cham = next((tt, la, lo, h, gs) for tt, la, lo, alt, gs, h in mau if alt < 20)
+        calib[t["acid"].lower()] = {
+            "t_thr_s": round(t_thr, 1), "t_cham_s": round(cham[0], 1),
+            "cham": {"lat": round(cham[1], 7), "lon": round(cham[2], 7),
+                     "hdg": round(cham[3], 1), "gs_kt": round(cham[4], 1)}}
+        print(f"[A/{t['acid']}] THR t={t_thr:.1f}s | cham t={cham[0]:.1f}s gs={cham[4]:.0f}kt")
 
     # ---- Probe B: chay da tung loai --------------------------------------
     chains = json.load(open(os.path.join(HERE, "tsn_2cap_25lr_chains.json"), encoding="utf-8"))
@@ -123,12 +130,7 @@ def main():
         assert alt_max > 1000, f"{typ} khong boc len (alt_max={alt_max:.0f} ft)"
         print(f"[B] {typ}: bat dau lan t={t_roll:.1f}s, vuot cuoi 25L sau {dep_pass[typ]:.1f}s")
 
-    calib = {
-        "arr": {"t_thr_s": round(t_thr, 1), "t_cham_s": round(cham[0], 1),
-                 "cham": {"lat": round(cham[1], 7), "lon": round(cham[2], 7),
-                          "hdg": round(cham[3], 1), "gs_kt": round(cham[4], 1)}},
-        "dep_vuot_cuoi_25L_s": dep_pass,
-    }
+    calib["dep_vuot_cuoi_25L_s"] = dep_pass
     json.dump(calib, open(os.path.join(HERE, R["san_pham"]["calib"]), "w",
                           encoding="utf-8"), ensure_ascii=False, indent=1)
     print("Da ghi", R["san_pham"]["calib"])

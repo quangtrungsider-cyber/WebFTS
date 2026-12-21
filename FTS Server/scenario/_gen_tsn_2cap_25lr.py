@@ -131,35 +131,41 @@ def main():
     plan_ev = {}
 
     # ========== HA CANH ==========
-    cham = CAL["arr"]["cham"]
-    duong_lan_vao = [[cham["lat"], cham["lon"]], D["P5_a"], D["P5_b"],
-                     D["P5_c"], D["P5_cho"]]
     duong_cat_qua = [D["P5_cho"], D["sau_cat_a"], D["S8"], D["S8_b"],
                      D["V_cuoi"], R["nguon"]["ben_do"]["stand80"]]
     arr_bang = {}
     for i, acid in enumerate(("ARR1", "ARR2")):
         t0 = tau[acid]["t_cre_s"]
-        em(t0, f"CRE {acid},{tau[acid]['type']},{D['TS426'][0]},{D['TS426'][1]},249,2825,180")
-        em(t0 + 1, f"ADDWPT {acid} TS424 2025 162")
-        em(t0 + 1, f"ADDWPT {acid} GATE5NM 1600 158")
-        em(t0 + 1, f"ADDWPT {acid} TS25R 50 140")
+        v = tau[acid]["toc_do_tiep_can"]
+        em(t0, f"CRE {acid},{tau[acid]['type']},{D['TS426'][0]},{D['TS426'][1]},249,2825,{v['g10']}")
+        em(t0 + 1, f"ADDWPT {acid} TS424 2025 {v['giua']}")
+        em(t0 + 1, f"ADDWPT {acid} GATE5NM 1600 {v['g5']}")
+        em(t0 + 1, f"ADDWPT {acid} TS25R 50 {v['thr']}")
         em(t0 + 1, f"ADDWPT {acid} TSTD 0 140")
         em(t0 + 1, f"LNAV {acid} ON")
         em(t0 + 1, f"VNAV {acid} ON")
         # ban giao MOVE ngay khi cham dat (truoc waypoint cuoi -> khong bi xoa;
         # van DELRTE cho chac)
-        t_cham = t0 + CAL["arr"]["t_cham_s"]
+        t_cham = t0 + CAL[acid.lower()]["t_cham_s"]
         em(t_cham, f"DELRTE {acid}")
-        # 21/12: xa da 2 doan — thoat nhanh P5 ~50 kt (ROT<=65 s toi moc
-        # P5_duoi_moc), sau P5_b moi giam ve 0 tai diem cho.
+        # 21/12 (sua lan 2 theo nguoi dung): xa da ve 50 kt truoc diem vacate;
+        # tu 20 m TRUOC P5_a giam DAN LIEN TUC 50 kt -> 0 kt tai P5_cho
+        # (quang ~443 m => decel ~0,75 m/s2, em nhu thuc te).
+        cham = CAL[acid.lower()]["cham"]
+        L_ab = dis_m([cham["lat"], cham["lon"]], D["P5_a"])
+        p20 = noi_suy([cham["lat"], cham["lon"]], D["P5_a"], (L_ab - 20.0) / L_ab)
         mv_a, t_a, _ = chuoi_move(acid, t_cham,
-                                  [[cham["lat"], cham["lon"]], D["P5_a"], D["P5_b"]],
+                                  [[cham["lat"], cham["lon"]], p20],
                                   cham["gs_kt"], 50.0, 50.0, decel_ms2=1.6)
-        mv_b, t_het, _ = chuoi_move(acid, t_a, [D["P5_b"], D["P5_c"], D["P5_cho"]],
-                                    50.0, 20.0, 0.0, decel_ms2=1.6)
+        S_b = 20.0 + dis_m(D["P5_a"], D["P5_b"]) + dis_m(D["P5_b"], D["P5_c"]) \
+              + dis_m(D["P5_c"], D["P5_cho"])
+        decel_b = (50.0 * KT) ** 2 / (2 * S_b)   # giam dan suot quang ve 0
+        mv_b, t_het, _ = chuoi_move(acid, t_a,
+                                    [p20, D["P5_a"], D["P5_b"], D["P5_c"], D["P5_cho"]],
+                                    50.0, 50.0, 0.0, decel_ms2=decel_b)
         for t, x in mv_a[:-1] + mv_b: em(t, x)
         arr_bang[acid] = {"t_cham": t_cham, "t_cho_P5": t_het,
-                          "t_thr": t0 + CAL["arr"]["t_thr_s"]}
+                          "t_thr": t0 + CAL[acid.lower()]["t_thr_s"]}
 
     # ========== CAT CANH: lan ra + xep hang ==========
     stand14 = R["nguon"]["ben_do"]["stand14"]

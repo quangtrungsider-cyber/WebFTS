@@ -55,3 +55,14 @@ và DEL sau 10 s** (biến mất tại t=542/692). Kiểm chứng lại **14/14 
    252° — lệch ~3° so với track CA 249° công bố → XTK tích luỹ 300 m ở 5,7 NM
    dù tàu bay thẳng. C10 phải đo theo **trục chặng đầu SID công bố**
    (`can_xac_nhan`: đề nghị rà lại cặp toạ độ đầu/cuối 25L).
+
+## Cập nhật 21/12/2026 (lần 2) — 19/19 ĐẠT
+1. **Tốc độ tiếp cận biến thiên trong dải 3.10.2** (người dùng): ARR1
+   178/164/156/140 kt — ARR2 168/160/152/137 kt tại 10NM/6NM/5NM/thềm;
+   hiệu chuẩn mốc chạm RIÊNG từng profile (218,5 s vs 226,0 s sau CRE).
+2. **cuoi_25L sửa về tim CHC dataset** (toạ độ cũ lệch tim 186 m → trục hoá
+   252°; trục mới = 249,0° khớp track CA công bố — hết "lệch SID").
+3. **Vacate theo yêu cầu mới**: 50 kt trước điểm vacate, từ 20 m trước P5_a
+   giảm DẦN liên tục (~0,75 m/s²) về 0 kt tại P5_cho; C13 đo tính đơn điệu.
+4. Ảnh người dùng gửi: tàu khoanh là DEP1/PATMA 5P — vệt PATMA chưa tick
+   trong Procedures Manager nên trông "lệch" so với vệt ELSAS/NIXIV đang vẽ.
