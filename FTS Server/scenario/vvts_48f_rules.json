@@ -22,174 +22,323 @@
   "can_xac_nhan": true,
   "ghi_chu": "Loai tau bay la GIA DINH hop ly theo hang/duong bay, khong phai du lieu khai thac that -- can doi chieu lich bay."
  },
+ "toc_do_tiep_can_3_10_2": {
+  "nguon": "Quy dinh 3.10.2: 25NM 200-230 kt IAS; 10NM 160-180; 5NM 150-160; thoat ly <= 100 s.",
+  "cach_ap": "Moi chuyen co profile RIENG, bien thien quanh nen theo loai tau (than rong (174, 164, 156, 142), than hep (168, 160, 152, 136)) voi bien do +-(4, 3, 2, 2) kt, kep lai trong dai quy dinh. Khong ghim sat tran (truoc day moi chuyen deu 180 kt tai 10 NM).",
+  "can_xac_nhan": false
+ },
  "arr": [
   {
    "callsign": "HVN307",
    "type": "A321",
    "star": "PTH 5D",
    "thu_tu": 1,
-   "T_target_TS426_s": 0.0
+   "T_target_TS426_s": 0.0,
+   "toc_do_tiep_can": {
+    "g10": 172,
+    "g6": 159,
+    "g5": 151,
+    "thr": 134
+   }
   },
   {
    "callsign": "HVN650",
    "type": "A21N",
    "star": "NIXIV 5B",
    "thu_tu": 2,
-   "T_target_TS426_s": 150.0
+   "T_target_TS426_s": 150.0,
+   "toc_do_tiep_can": {
+    "g10": 166,
+    "g6": 160,
+    "g5": 151,
+    "thr": 138
+   }
   },
   {
    "callsign": "HVN1345",
    "type": "A21N",
    "star": "DOVIN 5D",
    "thu_tu": 3,
-   "T_target_TS426_s": 300.0
+   "T_target_TS426_s": 300.0,
+   "toc_do_tiep_can": {
+    "g10": 170,
+    "g6": 161,
+    "g5": 151,
+    "thr": 138
+   }
   },
   {
    "callsign": "HVN1177",
    "type": "A359",
    "star": "DOVIN 5D",
    "thu_tu": 4,
-   "T_target_TS426_s": 450.0
+   "T_target_TS426_s": 450.0,
+   "toc_do_tiep_can": {
+    "g10": 173,
+    "g6": 165,
+    "g5": 155,
+    "thr": 140
+   }
   },
   {
    "callsign": "HVN1265",
    "type": "A321",
    "star": "DOVIN 5D",
    "thu_tu": 5,
-   "T_target_TS426_s": 600.0
+   "T_target_TS426_s": 600.0,
+   "toc_do_tiep_can": {
+    "g10": 164,
+    "g6": 159,
+    "g5": 151,
+    "thr": 134
+   }
   },
   {
    "callsign": "QDA6189",
    "type": "A320",
    "star": "DOVIN 5D",
    "thu_tu": 6,
-   "T_target_TS426_s": 750.0
+   "T_target_TS426_s": 750.0,
+   "toc_do_tiep_can": {
+    "g10": 167,
+    "g6": 163,
+    "g5": 152,
+    "thr": 135
+   }
   },
   {
    "callsign": "HVN1371",
    "type": "A321",
    "star": "DOVIN 5D",
    "thu_tu": 7,
-   "T_target_TS426_s": 900.0
+   "T_target_TS426_s": 900.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 158,
+    "g5": 150,
+    "thr": 134
+   }
   },
   {
    "callsign": "HVN213",
    "type": "A359",
    "star": "DOVIN 5D",
    "thu_tu": 8,
-   "T_target_TS426_s": 1050.0
+   "T_target_TS426_s": 1050.0,
+   "toc_do_tiep_can": {
+    "g10": 177,
+    "g6": 164,
+    "g5": 156,
+    "thr": 142
+   }
   },
   {
    "callsign": "BAV1123",
    "type": "A321",
    "star": "DOVIN 5D",
    "thu_tu": 9,
-   "T_target_TS426_s": 1200.0
+   "T_target_TS426_s": 1200.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 162,
+    "g5": 152,
+    "thr": 135
+   }
   },
   {
    "callsign": "VJC135",
    "type": "A321",
    "star": "DOVIN 5D",
    "thu_tu": 10,
-   "T_target_TS426_s": 1350.0
+   "T_target_TS426_s": 1350.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 163,
+    "g5": 153,
+    "thr": 137
+   }
   },
   {
    "callsign": "HVN123",
    "type": "A321",
    "star": "DOVIN 5D",
    "thu_tu": 11,
-   "T_target_TS426_s": 1500.0
+   "T_target_TS426_s": 1500.0,
+   "toc_do_tiep_can": {
+    "g10": 172,
+    "g6": 161,
+    "g5": 153,
+    "thr": 138
+   }
   },
   {
    "callsign": "PIC6221",
    "type": "A320",
    "star": "DOVIN 5D",
    "thu_tu": 12,
-   "T_target_TS426_s": 1650.0
+   "T_target_TS426_s": 1650.0,
+   "toc_do_tiep_can": {
+    "g10": 166,
+    "g6": 162,
+    "g5": 151,
+    "thr": 137
+   }
   },
   {
    "callsign": "VJC804",
    "type": "A321",
    "star": "SAPEN 5B",
    "thu_tu": 13,
-   "T_target_TS426_s": 1800.0
+   "T_target_TS426_s": 1800.0,
+   "toc_do_tiep_can": {
+    "g10": 170,
+    "g6": 161,
+    "g5": 154,
+    "thr": 134
+   }
   },
   {
    "callsign": "HVN409",
    "type": "A359",
    "star": "PTH 5D",
    "thu_tu": 14,
-   "T_target_TS426_s": 1950.0
+   "T_target_TS426_s": 1950.0,
+   "toc_do_tiep_can": {
+    "g10": 170,
+    "g6": 161,
+    "g5": 157,
+    "thr": 142
+   }
   },
   {
    "callsign": "VJC307",
    "type": "A321",
    "star": "DOVIN 5D",
    "thu_tu": 15,
-   "T_target_TS426_s": 2100.0
+   "T_target_TS426_s": 2100.0,
+   "toc_do_tiep_can": {
+    "g10": 165,
+    "g6": 163,
+    "g5": 154,
+    "thr": 138
+   }
   },
   {
    "callsign": "VJC812",
    "type": "A21N",
    "star": "NIXIV 5B",
    "thu_tu": 16,
-   "T_target_TS426_s": 2250.0
+   "T_target_TS426_s": 2250.0,
+   "toc_do_tiep_can": {
+    "g10": 165,
+    "g6": 161,
+    "g5": 154,
+    "thr": 137
+   }
   },
   {
    "callsign": "VJC826",
    "type": "A320",
    "star": "ANBOV 5A",
    "thu_tu": 17,
-   "T_target_TS426_s": 2400.0
+   "T_target_TS426_s": 2400.0,
+   "toc_do_tiep_can": {
+    "g10": 167,
+    "g6": 162,
+    "g5": 153,
+    "thr": 135
+   }
   },
   {
    "callsign": "HVN1858",
    "type": "A321",
    "star": "NIXIV 5B",
    "thu_tu": 18,
-   "T_target_TS426_s": 2550.0
+   "T_target_TS426_s": 2550.0,
+   "toc_do_tiep_can": {
+    "g10": 166,
+    "g6": 162,
+    "g5": 150,
+    "thr": 136
+   }
   },
   {
    "callsign": "SIA184",
    "type": "A359",
    "star": "NIXIV 5B",
    "thu_tu": 19,
-   "T_target_TS426_s": 2700.0
+   "T_target_TS426_s": 2700.0,
+   "toc_do_tiep_can": {
+    "g10": 171,
+    "g6": 166,
+    "g5": 155,
+    "thr": 140
+   }
   },
   {
    "callsign": "TGW306",
    "type": "A320",
    "star": "NIXIV 5B",
    "thu_tu": 20,
-   "T_target_TS426_s": 2850.0
+   "T_target_TS426_s": 2850.0,
+   "toc_do_tiep_can": {
+    "g10": 171,
+    "g6": 158,
+    "g5": 152,
+    "thr": 136
+   }
   },
   {
    "callsign": "VJC217",
    "type": "A21N",
    "star": "DOVIN 5D",
    "thu_tu": 21,
-   "T_target_TS426_s": 3000.0
+   "T_target_TS426_s": 3000.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 157,
+    "g5": 154,
+    "thr": 135
+   }
   },
   {
    "callsign": "HVN921",
    "type": "A21N",
    "star": "SAPEN 5B",
    "thu_tu": 22,
-   "T_target_TS426_s": 3150.0
+   "T_target_TS426_s": 3150.0,
+   "toc_do_tiep_can": {
+    "g10": 164,
+    "g6": 162,
+    "g5": 154,
+    "thr": 138
+   }
   },
   {
    "callsign": "CSN373",
    "type": "A333",
    "star": "DOVIN 5D",
    "thu_tu": 23,
-   "T_target_TS426_s": 3300.0
+   "T_target_TS426_s": 3300.0,
+   "toc_do_tiep_can": {
+    "g10": 172,
+    "g6": 161,
+    "g5": 156,
+    "thr": 144
+   }
   },
   {
    "callsign": "VJC863",
    "type": "A321",
    "star": "PTH 5D",
    "thu_tu": 24,
-   "T_target_TS426_s": 3450.0
+   "T_target_TS426_s": 3450.0,
+   "toc_do_tiep_can": {
+    "g10": 165,
+    "g6": 162,
+    "g5": 151,
+    "thr": 135
+   }
   }
  ],
  "dep": [

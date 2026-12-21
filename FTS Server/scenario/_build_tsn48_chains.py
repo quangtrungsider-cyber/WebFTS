@@ -39,6 +39,11 @@ RA = os.path.join(HERE, "tsn48_chains.json")
 
 # PTH 5D khong co trong KMZ -> nguoi dung chot thay bang PTH 5E (21/12/2026)
 THAY_THE = {"PTH 5D": "PTH 5E"}
+# SOKAN (ten trong KMZ) = SULUK (ten trong cac kich ban cua du an): trung toa
+# do trong 3 m. Truoc khi co alias nay, SOKAN khong tra duoc khong che nao ->
+# ca doan 25,8 NM -> 14,5 NM khong co alt/spd -> engine tang toc toi VMO
+# (bay 4.3 cua guide) va lao qua cong 10 NM o 290 kt.
+ALIAS_TEN = {"SOKAN": "SULUK"}
 CAN = ["DOVIN 5D", "NIXIV 5B", "PTH 5D", "SAPEN 5B", "ANBOV 5A",
        "PATMA 5P", "BIXEX 5C", "SAPEN 5K", "NIXIV 5A", "PTH 5C",
        "BACHU 5A", "ELSAS 5A"]
@@ -213,7 +218,10 @@ def main():
         # gan khong che + toa do chuan tu kich ban du an (neu co)
         thieu = []
         for i, w in enumerate(goi):
-            t = w["ten"]
+            t = ALIAS_TEN.get(w["ten"], w["ten"])
+            if t != w["ten"]:
+                w["ten_kmz"] = w["ten"]
+                w["ten"] = t          # dung ten cua du an de tra khong che
             if t and t in toa_do_scn:
                 d = kc_m((w["lat"], w["lon"]), toa_do_scn[t])
                 if d < 400:            # cung mot diem -> dung toa do du an

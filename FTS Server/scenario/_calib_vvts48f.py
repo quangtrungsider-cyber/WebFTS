@@ -29,7 +29,10 @@ from _tsn48_common import (HERE, KT, TS426, bearing, chuoi_day_du, doc_du_lieu,
                            dong_addwpt, dong_defwpt, kc_m, so_alt)
 
 FTS = os.path.abspath(os.path.join(HERE, ".."))
-T_END = 2800.0
+# Probe phai bay den khi CHAM BANH thi moi do duoc moc ban giao sang pha lan.
+# ETE dai nhat (DOVIN 5D) ~2.620 s + ~200 s tiep can = ~2.820 s -> 2.800 s cu
+# cat mat 15/24 chuyen (do duoc 21/12), de 3.600 s cho du du tru.
+T_END = 3600.0
 
 
 def chay_sim(scn_text, ten, t_end):
@@ -70,18 +73,24 @@ def chay_sim(scn_text, ten, t_end):
 
 def main():
     rules, chains = doc_du_lieu()
-    cap = sorted({(a["star"], a["type"]) for a in rules["arr"]})
-    print(f"So cap (STAR, loai tau) can hieu chuan: {len(cap)}")
+    # 21/12: moi CHUYEN co profile toc do tiep can rieng (quy dinh 3.10.2)
+    # -> hieu chuan theo tung chuyen, khong gop theo cap (STAR, loai tau).
+    cap = [(a["callsign"], a["star"], a["type"], a.get("toc_do_tiep_can"))
+           for a in rules["arr"]]
+    print(f"So chuyen can hieu chuan: {len(cap)}")
 
     dong, da_co, ten_probe = ["00:00:00.00>DTMULT 1",
                               "00:00:00.00>CDMETHOD STATEBASED",
                               "00:00:00.00>RESO OFF"], set(), {}
-    for star, typ in cap:
-        wps = chuoi_day_du(star, chains)
+    for cs, star, typ, td in cap:
+        wps = chuoi_day_du(star, chains, td)
+        acid = f"P{len(ten_probe):02d}"
+        # Ten DEFWPT phai RIENG cho tung chuyen vi toc do khac nhau
+        for w in wps:
+            w["ten_scn"] = f"{acid}{w['ten_scn']}"[:8]
         for d in dong_defwpt(wps, da_co):
             dong.append(f"00:00:00.00>{d}")
-        acid = f"P{len(ten_probe):02d}"
-        ten_probe[(star, typ)] = acid
+        ten_probe[cs] = (acid, star, typ, td)
         w0, w1 = wps[0], wps[1]
         hdg = bearing((w0["lat"], w0["lon"]), (w1["lat"], w1["lon"]))
         alt0 = so_alt(w0["alt"]) or 20000
@@ -92,20 +101,22 @@ def main():
             dong.append(f"00:00:01.00>{d}")
         dong.append(f"00:00:01.00>LNAV {acid} ON")
         dong.append(f"00:00:01.00>VNAV {acid} ON")
-        dong.append(f"00:00:01.00>SPD {acid} {spd0}")
+        # KHONG phat SPD cho tau DANG BAY: lenh SPD khoa quan ly toc do cua
+        # VNAV -> tau giu nguyen toc do vao, bo qua moi khong che (do duoc
+        # 21/12: 240 kt qua diem khong che 172 kt). CRE da dat toc do ban dau.
 
     print("Chay mo phong hieu chuan (1 luot, co the 10-20 phut)...")
     mau = chay_sim("\n".join(dong) + "\n", "VVTS48ARR", T_END)
 
     # --- do ETE + moc qua tung waypoint ---
     do_duoc = {}
-    for (star, typ), acid in ten_probe.items():
+    for cs, (acid, star, typ, td_prof) in ten_probe.items():
         ds = mau.get(acid)
         if not ds:
-            print(f"  !! {star}/{typ}: probe {acid} khong co vet"); continue
+            print(f"  !! {cs} ({star}/{typ}): probe {acid} khong co vet"); continue
         k426 = min(range(len(ds)), key=lambda k: kc_m((ds[k][1], ds[k][2]), TS426))
         d426 = kc_m((ds[k426][1], ds[k426][2]), TS426)
-        wps = chuoi_day_du(star, chains)
+        wps = chuoi_day_du(star, chains, td_prof)
         t_wp = []
         for w in wps:
             kk = min(range(len(ds)), key=lambda k: kc_m((ds[k][1], ds[k][2]), (w["lat"], w["lon"])))
@@ -118,10 +129,10 @@ def main():
             t, la, lo, alt, cas, hdg = ds[k_td]
             td = {"dt_tu_TS426_s": round(t - ds[k426][0], 1), "lat": la, "lon": lo,
                   "hdg": hdg, "gs_kt": cas}
-        do_duoc[f"{star}|{typ}"] = {"ete_s": ds[k426][0], "sai_so_m": round(d426),
-                                    "t_waypoint": t_wp, "vet": ds, "cham": td}
-        print(f"  {star:10s} {typ:5s}: ETE toi TS426 = {ds[k426][0]:7.1f} s "
-              f"(lech {d426:4.0f} m) | cham banh sau TS426 "
+        do_duoc[cs] = {"ete_s": ds[k426][0], "sai_so_m": round(d426),
+                       "t_waypoint": t_wp, "vet": ds, "cham": td}
+        print(f"  {cs:8s} {star:10s} {typ:5s} {td_prof['g10']}/{td_prof['g5']}kt: "
+              f"ETE {ds[k426][0]:7.1f} s (lech {d426:4.0f} m) | cham sau TS426 "
               f"{td['dt_tu_TS426_s'] if td else '?'} s")
 
     # --- suy ra lich tha cho tung chuyen ARR ---
@@ -134,8 +145,7 @@ def main():
     ra["chay_da"] = _calib_vvts48f_dep.do_chay_da(rules, chay_sim)
 
     for a in rules["arr"]:
-        key = f"{a['star']}|{a['type']}"
-        v = do_duoc.get(key)
+        v = do_duoc.get(a["callsign"])
         if not v:
             continue
         tgt, ete, ds = a["T_target_TS426_s"], v["ete_s"], v["vet"]

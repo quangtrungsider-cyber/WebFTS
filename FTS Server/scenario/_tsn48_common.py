@@ -24,6 +24,13 @@ TIEP_CAN_CHUNG = [
     {"ten": "G5NM",  "lat": None,      "lon": None,        "alt": "1600", "spd": "158"},
     {"ten": "TS25R", "lat": 10.824867, "lon": 106.663214, "alt": "50",   "spd": "140"},
     {"ten": "TSTD",  "lat": 10.823580, "lon": 106.659790, "alt": "0",    "spd": "140"},
+    # TSRO: diem chay xa tren tim CHC, 1.600 m sau TSTD. Khong phai moc khai
+    # thac -- chi de tau KHONG bi xoa tai waypoint cuoi (bay guide muc 2) truoc
+    # khi kip tiep dat: do duoc 21/12, 6/24 chuyen bi xoa tai TSTD khi con
+    # 20-24 ft nen calib khong bat duoc moc cham banh -> mat ca pha lan.
+    # Trong kich ban that, gen phat DELRTE ngay tai moc cham nen khong bao gio
+    # bay toi diem nay.
+    {"ten": "TSRO",  "lat": None,      "lon": None,        "alt": "0",    "spd": "140"},
 ]
 DAU_25L = (10.823362, 106.668623)
 HDG_25L = 249.0
@@ -66,7 +73,7 @@ def doc_du_lieu():
     return rules, chains
 
 
-def chuoi_day_du(ten_ptb, chains):
+def chuoi_day_du(ten_ptb, chains, toc_do=None):
     """Danh sach waypoint day du cua mot PTB.
 
     STAR : <chuoi KMZ ... SOKAN> + TS426 -> TS424 -> G5NM -> TS25R -> TSTD
@@ -86,11 +93,33 @@ def chuoi_day_du(ten_ptb, chains):
             bearing((TIEP_CAN_CHUNG[3]["lat"], TIEP_CAN_CHUNG[3]["lon"]),
                     (TIEP_CAN_CHUNG[1]["lat"], TIEP_CAN_CHUNG[1]["lon"])),
             5 * 1852.0)
+        # toc_do: profile RIENG cua tung chuyen (quy dinh 3.10.2) -- neu khong
+        # truyen thi dung gia tri trung vi do duoc trong TIEP_CAN_CHUNG.
+        tstd = (TIEP_CAN_CHUNG[4]["lat"], TIEP_CAN_CHUNG[4]["lon"])
+        tsro = diem_theo_hdg(tstd, HDG_25L, 1600.0)
+        thay = {"TS426": "g10", "TS424": "g6", "G5NM": "g5",
+                "TS25R": "thr", "TSTD": "thr", "TSRO": "thr"}
+        tinh = {"G5NM": g5, "TSRO": tsro}
         for j, w in enumerate(TIEP_CAN_CHUNG):
-            la, lo = (g5 if w["ten"] == "G5NM" else (w["lat"], w["lon"]))
+            la, lo = tinh.get(w["ten"], (w["lat"], w["lon"]))
+            spd = w["spd"]
+            if toc_do and w["ten"] in thay:
+                spd = str(toc_do[thay[w["ten"]]])
             ra.append({"ten_scn": w["ten"], "ten_goc": w["ten"], "lat": la, "lon": lo,
-                       "alt": w["alt"], "spd": w["spd"],
+                       "alt": w["alt"], "spd": spd,
                        "flyover": bool(w.get("flyover"))})
+
+    # DIEN NGUOC tren chuoi DA NOI DU: moi waypoint phai co alt+spd. Bay 4.3
+    # cua guide: waypoint khong co toc do -> engine tang toi VMO (do duoc
+    # 290 kt tai cong 10 NM, 21/12) roi khong kip giam ve gioi han.
+    sau_alt = sau_spd = None
+    for w in reversed(ra):
+        if w.get("alt") is None and sau_alt is not None:
+            w["alt"], w["ke_thua"] = sau_alt, True
+        if w.get("spd") is None and sau_spd is not None:
+            w["spd"], w["ke_thua"] = sau_spd, True
+        sau_alt = w.get("alt") if w.get("alt") is not None else sau_alt
+        sau_spd = w.get("spd") if w.get("spd") is not None else sau_spd
     return ra
 
 

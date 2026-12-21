@@ -35,6 +35,27 @@ THEO_HANG = {
 MAC_DINH = "A320"
 
 
+# Toc do tiep can theo quy dinh 3.10.2 (IAS): 25NM 200-230, 10NM 160-180,
+# 5NM 150-160. BIEN THIEN theo tung chuyen + theo loai tau (than rong bay
+# nhanh hon mot chut) va KHONG ghim sat tran -- nguoi dung 21/12: "toc do
+# tiep can dang qua cao".
+THAN_RONG = {"A332", "A333", "A359", "B77W", "B789", "B78X"}
+NEN_TOC_DO = {           # (10NM, 6NM, 5NM, nguong)
+    "rong": (174, 164, 156, 142),
+    "hep":  (168, 160, 152, 136),
+}
+BIEN_DO = (4, 3, 2, 2)   # +-kt, van nam trong dai quy dinh
+
+
+def toc_do_tiep_can(typ: str, idx: int, rnd: random.Random) -> dict:
+    nen = NEN_TOC_DO["rong" if typ in THAN_RONG else "hep"]
+    g10, g6, g5, thr = (n + rnd.randint(-b, b) for n, b in zip(nen, BIEN_DO))
+    # ep ve dung dai quy dinh cho chac
+    g10 = max(160, min(180, g10)); g5 = max(150, min(160, g5))
+    g6 = max(g5 + 2, min(g10 - 2, g6)); thr = max(130, min(145, thr))
+    return {"g10": g10, "g6": g6, "g5": g5, "thr": thr}
+
+
 def loai_tau(callsign: str, idx: int) -> str:
     for pre, ds in THEO_HANG.items():
         if callsign.startswith(pre):
@@ -89,8 +110,18 @@ def main():
             "ghi_chu": "Loai tau bay la GIA DINH hop ly theo hang/duong bay, "
                        "khong phai du lieu khai thac that -- can doi chieu lich bay.",
         },
+        "toc_do_tiep_can_3_10_2": {
+            "nguon": "Quy dinh 3.10.2: 25NM 200-230 kt IAS; 10NM 160-180; 5NM 150-160; "
+                     "thoat ly <= 100 s.",
+            "cach_ap": "Moi chuyen co profile RIENG, bien thien quanh nen theo loai tau "
+                       f"(than rong {NEN_TOC_DO['rong']}, than hep {NEN_TOC_DO['hep']}) "
+                       f"voi bien do +-{BIEN_DO} kt, kep lai trong dai quy dinh. "
+                       "Khong ghim sat tran (truoc day moi chuyen deu 180 kt tai 10 NM).",
+            "can_xac_nhan": False,
+        },
         "arr": [{"callsign": r["callsign"], "type": r["type"], "star": r["ptb"],
-                 "thu_tu": i + 1, "T_target_TS426_s": i * 150.0}
+                 "thu_tu": i + 1, "T_target_TS426_s": i * 150.0,
+                 "toc_do_tiep_can": toc_do_tiep_can(r["type"], i, rnd)}
                 for i, r in enumerate(thu_tu_arr)],
         "dep": [{"callsign": r["callsign"], "type": r["type"], "sid": r["ptb"],
                  "thu_tu": i + 1, "t_cat_canh_s": i * 150.0}

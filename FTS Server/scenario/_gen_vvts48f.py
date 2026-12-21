@@ -25,6 +25,10 @@ from _tsn48_common import (DAU_25L, HDG_25L, HERE, MA_PTB, bearing, chuoi_day_du
                            dong_addwpt, dong_defwpt, in_gio, kc_m, so_alt)
 
 
+BADA_TO = json.load(open(os.path.join(HERE, "tsn48_bada_toc_do_cat_canh.json"),
+                        encoding="utf-8"))
+
+
 def main():
     rules, chains = doc_du_lieu()
     calib = json.load(open(os.path.join(HERE, rules["san_pham"]["calib"]), encoding="utf-8"))
@@ -39,11 +43,22 @@ def main():
         em(0.0, x)
 
     # ---------- DEFWPT cho moi PTB duoc dung ----------
-    dung = {a["star"] for a in rules["arr"]} | {d["sid"] for d in rules["dep"]}
-    chuoi = {p: chuoi_day_du(p, chains) for p in dung}
-    for p in sorted(dung):
-        for d in dong_defwpt(chuoi[p], da_co):
+    chuoi = {}
+    # ARR: moi chuyen co chuoi RIENG vi toc do tiep can khac nhau (3.10.2)
+    for a in rules["arr"]:
+        w = chuoi_day_du(a["star"], chains, a.get("toc_do_tiep_can"))
+        ma = MA_PTB[a["star"]]
+        for x in w:                       # ten DEFWPT rieng tung chuyen
+            x["ten_scn"] = f"A{a['thu_tu']:02d}{x['ten_scn'][len(ma):] if x['ten_scn'].startswith(ma) else x['ten_scn']}"[:8]
+        chuoi[("ARR", a["callsign"])] = w
+        for d in dong_defwpt(w, da_co):
             em(0.0, d)
+    for d_ in rules["dep"]:
+        if ("DEP", d_["sid"]) not in chuoi:
+            w = chuoi_day_du(d_["sid"], chains)
+            chuoi[("DEP", d_["sid"])] = w
+            for d in dong_defwpt(w, da_co):
+                em(0.0, d)
 
     # ---------- Hinh hoc mat dat (dung chung voi TSN-2CAP-25LR) ----------
     D, LAN, BEN = doc_mat_dat()
@@ -59,7 +74,7 @@ def main():
 
     # ---------- LUONG DEN ----------
     for a in rules["arr"]:
-        acid, wps = a["callsign"], chuoi[a["star"]]
+        acid, wps = a["callsign"], chuoi[("ARR", a["callsign"])]
         c = calib["chuyen"].get(acid)
         if not c:
             print(f"  !! {acid}: thieu hieu chuan, bo qua"); continue
@@ -83,11 +98,10 @@ def main():
             em(t0 + 1, d)
         em(t0 + 1, f"LNAV {acid} ON")
         em(t0 + 1, f"VNAV {acid} ON")
-        em(t0 + 1, f"SPD {acid} {spd0}")
+        # KHONG phat SPD cho tau dang bay (xem ghi chu trong _calib_vvts48f.py)
 
         # ----- PHA MAT DAT (giong TSN-2CAP-25LR) -----
-        cap = calib["cap"].get(f"{a['star']}|{a['type']}", {})
-        cham = cap.get("cham")
+        cham = calib["cap"].get(acid, {}).get("cham")
         if cham:
             t_td = a["T_target_TS426_s"] + cham["dt_tu_TS426_s"]
             em(t_td, f"DELRTE {acid}")
@@ -121,10 +135,13 @@ def main():
     # ARR cham banh +30 s; DK3 ARR cat qua 25L sau khi DEP vuot cuoi CHC.
     t_ra_truoc = None
     for d in rules["dep"]:
-        acid, wps = d["callsign"], chuoi[d["sid"]]
+        acid, wps = d["callsign"], chuoi[("DEP", d["sid"])]
         i = d["thu_tu"]
         m = moc.get(i)
-        spd_roll = 180 if d["type"] in ("B77W", "B789", "A359", "A333", "B78X") else 160
+        # Toc do cat canh theo BADA 3: 1,2 x VstallTO + 5 kt (trich tu file
+        # .OPF, xem tsn48_bada_toc_do_cat_canh.json). Truoc day dat tay
+        # 160/180 kt -- lech toi 41 kt so voi BADA (A333 139 vs 180).
+        spd_roll = BADA_TO.get(d["type"], {}).get("v_cat_canh_kt", 150)
         # thu lan ra de biet mat bao lau tu ben 14 den diem cho
         _thu, t_thu = chuoi_move(acid, 0.0, duong_lan_ra, 0, float(LAN["v_thang_kt"]),
                                  0.0, nhip=NHIP)

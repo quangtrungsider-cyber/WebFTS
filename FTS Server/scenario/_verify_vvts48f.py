@@ -240,6 +240,29 @@ def main():
        f"min {min_d:.0f} m" + (f" giua {cap_min[0]}-{cap_min[1]} tai t={cap_min[2]}s"
                                if cap_min else ""))
 
+    # [13] Toc do tiep can theo quy dinh 3.10.2, do IAS THAT tu vet:
+    #      cong 10 NM 160-180 kt, cong 5 NM 150-160 kt (dung sai +-5 kt).
+    THR_RWY = (10.824867, 106.663214)
+    xau13, bang13 = [], []
+    for c in arr:
+        ds = mau.get(c, [])
+        for ten, d_nm, lo_, hi in (("10NM", 10.0, 155, 185), ("5NM", 5.0, 145, 165)):
+            best = min((x for x in ds if x[3] > 100),
+                       key=lambda x: abs(dis_m((x[1], x[2]), THR_RWY) / 1852.0 - d_nm),
+                       default=None)
+            if best is None:
+                continue
+            cas = best[4]
+            bang13.append((c, ten, cas))
+            if not (lo_ <= cas <= hi):
+                xau13.append((c, ten, cas))
+    c10 = [v for _, t, v in bang13 if t == "10NM"]
+    c5 = [v for _, t, v in bang13 if t == "5NM"]
+    kq("13. IAS cong 10NM [160-180] / 5NM [150-160] (3.10.2)", not xau13,
+       f"10NM: {min(c10)}-{max(c10)} kt (TB {sum(c10)//len(c10)}) | "
+       f"5NM: {min(c5)}-{max(c5)} kt (TB {sum(c5)//len(c5)})"
+       + (f"; vi pham: {xau13[:5]}" if xau13 else ""))
+
     # ---------------- CSV ----------------
     plan = json.load(open(os.path.join(HERE, R["san_pham"]["plan"]), encoding="utf-8"))
     pl = {p["callsign"]: p for p in plan["arr"]}
