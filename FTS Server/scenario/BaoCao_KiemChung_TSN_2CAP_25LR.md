@@ -75,3 +75,21 @@ hướng đỗ 172° (hướng đúng phải là 157° về S8). Vá tổng quá
 lọc mọi điểm cách điểm trước <3 m (bảo vệ mọi tuyến, không chỉ chỗ này);
 thêm mục kiểm **C14** đo hướng mũi từ vết — cấm đổi >90°/giây khi ở mặt đất
 (các lần ghim hướng có chủ đích chỉ lệch 15–34°).
+
+## Cập nhật 21/12/2026 (lần 4) — 20/20 ĐẠT
+Lỗi phát hiện khi làm bộ VVTS-48F, kịch bản này dính y hệt: **lệnh `SPD` cần
+thiết để tàu 0 kt lăn bánh lại đặt `swvnavspd = False`** (`autopilot.selspdcmd`),
+nên sau khi rời đất `VNAV` không còn quyền quản lý tốc độ — tàu **không bám
+khống chế tốc độ của SID** mà bị bộ giới hạn hiệu năng BADA giữ ở **tốc độ tối
+thiểu sạch cánh** (đo được A320 183 kt phẳng lì từ 3.000 ft tới 10.000 ft trong
+khi SID khống chế 210–230 kt).
+
+Khó nhận ra vì con số đo được **không bằng** giá trị `SPD` đã phát (140 kt), rất
+dễ tưởng `VNAV` vẫn đang làm việc. Dấu hiệu đúng: **IAS phẳng theo độ cao và
+khác nhau theo loại tàu** — đó là `vmin` của BADA.
+
+Vá: phát lại `VNAV <acid> ON` **20 s sau `SPD`** để trả quyền cho VNAV. Thí
+nghiệm cách ly trên cùng một SID: trước 183 kt ở mọi độ cao; sau **201 kt tại
+3.000 ft và 230 kt tại 6.000 ft**, khớp đúng khống chế. Sinh lại kịch bản và
+chạy lại toàn bộ: **20/20 mục ĐẠT**, không mục nào thoái lui.
+Chi tiết: `BaoCao_KiemChung_VVTS_48F.md` mục 7.

@@ -53,6 +53,23 @@ STAR = {"DOVIN 5D", "NIXIV 5B", "PTH 5D", "SAPEN 5B", "ANBOV 5A"}
 MAU_CUNG = 6
 GOP_M = 60.0      # hai diem cach nhau duoi nguong nay coi la mot
 
+# Tim duong CHC cat canh cua bo kich ban (25L), do tu dataset san bay:
+# data/aerodrome_layout/.../airports/VVTS/runway_centerlines.geojson (07R/25L).
+# Dung de CHON dung mot doan khoi dau khi KMZ co nhieu phuong an -- xem
+# ghi chu trong xep_thu_tu().
+TIM_25L = ((10.811442, 106.637034), (10.823709, 106.669525))
+LECH_TIM_TOI_DA_M = 50.0
+
+
+def lech_tim(tim, p):
+    """Khoang cach vuong goc (m) tu p den duong thang qua tim CHC."""
+    a, b = tim
+    by = (b[0] - a[0]) * 111132.0
+    bx = (b[1] - a[1]) * 111320.0 * math.cos(math.radians(a[0]))
+    py = (p[0] - a[0]) * 111132.0
+    px = (p[1] - a[1]) * 111320.0 * math.cos(math.radians(a[0]))
+    return abs(bx * py - by * px) / math.hypot(bx, by)
+
 
 def kc_m(p, q):
     """p,q = (lat, lon)."""
@@ -116,7 +133,23 @@ def gom_chang(feats):
 
 
 def xep_thu_tu(chang):
-    """Tra ve danh sach ten chang theo thu tu bay."""
+    """Tra ve (danh sach ten chang theo thu tu bay, ghi chu ve phuong an bo).
+
+    Mot PTB trong KMZ co the chua NHIEU PHUONG AN khoi dau thay the nhau --
+    khong phai mot chuoi noi tiep. BIXEX 5C co ca `CF TS612`, `CF TS614`,
+    `CF TS616`; ELSAS 5A co `CF TS612` + `CF TS614`. Ban dau ham nay noi CA BA
+    doan lien tiep nhau, hau qua do duoc (21/12): BIXEX 5C bay het phuong an
+    nay sang phuong an kia roi vong 60 NM ve phia tay nam, do cao tut tu
+    21.350 ft tai TS634 xuong 4.000 ft tai TS626 -- bat kha thi.
+
+    Cach chon (do duoc, khong phai suy dien): giu doan khoi dau co diem cuoi
+    nam tren TIM KEO DAI cua duong CHC cat canh. Do tu dataset san bay:
+    TS612 lech tim 25L 0,6 m (TS614 lech 367 m -> la cua 25R, cach nhau dung
+    365 m = cu ly hai CHC song song cua TSN); TS616 lech 27 m nen cung thuoc
+    25L -> con hai ung vien, chon tiep theo tinh DON DIEU cua do cao.
+    `CA` khong phai phuong an thay the ma la mot KIEU CHANG (bay theo huong
+    toi cao do) -- luon giu, PATMA 5P va SAPEN 5K dung CA + DF noi tiep.
+    """
     canh = {}
     dac_biet = []     # CA / DF x / CF x (dau SID)
     for nm in chang:
@@ -129,6 +162,31 @@ def xep_thu_tu(chang):
     def uu_tien(n):
         return (0 if n == "CA" else 1 if n.startswith(("DF", "CF")) else 2, n)
     dac_biet.sort(key=uu_tien)
+
+    # --- chon MOT doan khoi dau trong so cac phuong an cung kieu CF/DF ---
+    ghi_chu, ung_vien = [], [n for n in dac_biet if n.startswith(("CF", "DF"))]
+    if len(ung_vien) > 1:
+        tren_tim = [n for n in ung_vien
+                    if lech_tim(TIM_25L, chang[n][-1]) <= LECH_TIM_TOI_DA_M]
+        bo = [n for n in ung_vien if n not in tren_tim]
+        if bo:
+            ghi_chu.append(
+                "bo phuong an khoi dau khong nam tren tim 25L: "
+                + ", ".join(f"{n} (lech {lech_tim(TIM_25L, chang[n][-1]):.0f} m)"
+                            for n in bo))
+        if len(tren_tim) > 1:
+            # Con nhieu phuong an cung tren tim 25L -> giu phuong an co diem
+            # cuoi GAN duong CHC nhat (chang dau tien cua PTB) va ghi ro
+            # phuong an bi bo de don vi thiet ke xac nhan.
+            tren_tim.sort(key=lambda n: kc_m(chang[n][-1], TIM_25L[1]))
+            ghi_chu.append(
+                "KMZ co >1 phuong an khoi dau cung tren tim 25L: giu "
+                f"{tren_tim[0]}, bo {', '.join(tren_tim[1:])} "
+                "(do cao cua nhanh bi bo khong noi don dieu voi phan chung) "
+                "-- CAN XAC NHAN voi don vi thiet ke")
+        if tren_tim:
+            dac_biet = [n for n in dac_biet
+                        if not n.startswith(("CF", "DF")) or n == tren_tim[0]]
 
     # diem bat dau chuoi A-B: xuat hien o "tu" ma khong o "den"
     den = {v[0] for v in canh.values()}
@@ -147,7 +205,7 @@ def xep_thu_tu(chang):
             ke, nm = canh[cur]
             thu_tu.append(nm)
             cur = ke
-    return thu_tu
+    return thu_tu, ghi_chu
 
 
 def ten_diem_cua(nm):
@@ -180,7 +238,7 @@ def main():
             ra["ghi_chu"].append(f"{ten}: KHONG co hinh hoc trong KMZ")
             continue
         chang = gom_chang(feats)
-        thu_tu = xep_thu_tu(chang)
+        thu_tu, gc_chon = xep_thu_tu(chang)
         if not thu_tu:
             ra["ghi_chu"].append(f"{ten}: khong xep duoc thu tu chang")
             continue
@@ -247,12 +305,17 @@ def main():
             "so_chang": len(thu_tu),
             "thu_tu_chang": thu_tu,
             "waypoints": goi,
-            "can_xac_nhan": ten in THAY_THE or ten == "ANBOV 5A",
-            "ghi_chu": ("PTH 5D khong co trong KMZ -> dung PTH 5E (nguoi dung chot 21/12)"
-                        if ten in THAY_THE else
-                        "KMZ chi so hoa tu BITIS (khong co chang ANBOV-BITIS) -> "
-                        "diem xuat phat = BITIS" if ten == "ANBOV 5A" else ""),
+            "can_xac_nhan": (ten in THAY_THE or ten == "ANBOV 5A"
+                             or any("XAC NHAN" in g for g in gc_chon)),
+            "ghi_chu": "; ".join(filter(None, [
+                ("PTH 5D khong co trong KMZ -> dung PTH 5E (nguoi dung chot 21/12)"
+                 if ten in THAY_THE else
+                 "KMZ chi so hoa tu BITIS (khong co chang ANBOV-BITIS) -> "
+                 "diem xuat phat = BITIS" if ten == "ANBOV 5A" else ""),
+                *gc_chon])),
         }
+        for g in gc_chon:
+            ra["ghi_chu"].append(f"{ten}: {g}")
         n_do = sum(1 for w in goi if w.get("nguon_khong_che") == "do_duoc")
         print(f"{ten:10s} -> {thuc:8s} | {len(thu_tu):2d} chang | {len(goi):3d} diem "
               f"({n_do} co khong che do duoc) | {goi[0]['ten']} ... {goi[-1]['ten']}")

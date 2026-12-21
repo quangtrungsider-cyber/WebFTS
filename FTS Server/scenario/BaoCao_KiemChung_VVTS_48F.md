@@ -15,11 +15,11 @@ Chạy: `IC Kich_ban_TSN-LT_NEW/VVTS-48F-TS426`
 | `_build_tsn48_rules.py` → `vvts_48f_rules.json` | Loại tàu bay + tham số + lịch mục tiêu |
 | `_tsn48_common.py` | Hàm dùng chung (calib + gen); verifier KHÔNG dùng |
 | `_calib_vvts48f.py` → `.calib.json` | Đo ETE tới TS426 + tính ngược mốc thả |
-| `_gen_vvts48f.py` → `VVTS-48F-TS426.scn` | Sinh kịch bản (17.176 dòng) |
-| `_verify_vvts48f.py` → `.kiemchung.csv` | Kiểm chứng độc lập 13 mục + CSV |
+| `_gen_vvts48f.py` → `VVTS-48F-TS426.scn` | Sinh kịch bản (19.715 dòng) |
+| `_verify_vvts48f.py` → `.kiemchung.csv` | Kiểm chứng độc lập 14 mục + CSV |
 | `tsn48_bada_toc_do_cat_canh.json` | Tốc độ cất cánh trích từ file `.OPF` của BADA 3.16 |
 
-## 2. Ba phát hiện về dữ liệu nguồn (đo được, không phải giả định)
+## 2. Bốn phát hiện về dữ liệu nguồn (đo được, không phải giả định)
 
 1. **Hình học KMZ vẽ NGƯỢC chiều bay**: chặng tên `A-B` (bay A→B) có toạ độ
    đi từ B về A; mỗi chặng còn có 2 bản (thẳng 2 điểm + cung rẽ ở đầu chặng).
@@ -30,6 +30,16 @@ Chạy: `IC Kich_ban_TSN-LT_NEW/VVTS-48F-TS426`
    chốt dùng **PTH 5E** thay thế, gắn `can_xac_nhan` trong rules.
    **ANBOV 5A** trong KMZ chỉ số hoá từ **BITIS** (không có chặng ANBOV–BITIS)
    → điểm thả của STAR này là BITIS, cũng gắn `can_xac_nhan`.
+4. **Một phương thức trong KMZ có thể chứa NHIỀU phương án khởi đầu thay thế
+   nhau, không phải một chuỗi nối tiếp.** BIXEX 5C có cả `CF TS612`, `CF TS614`
+   và `CF TS616`; ELSAS 5A có `CF TS612` + `CF TS614`. Phân biệt được bằng cách
+   đo độ lệch vuông góc so với tim kéo dài của đường CHC (lấy từ dataset sân bay
+   `runway_centerlines.geojson`): **TS612 lệch tim 25L 0,6 m**, còn **TS614 lệch
+   367 m** so với 25L nhưng chỉ **1,1 m** so với 25R — đúng bằng cự ly hai đường
+   CHC song song của Tân Sơn Nhất (365 m). Vậy TS612 là của **25L**, TS614 là của
+   **25R**. Xem mục 7, phát hiện 6 về hậu quả khi nối nhầm.
+   Lưu ý: `CA` **không** phải phương án thay thế mà là một *kiểu chặng* (bay theo
+   hướng tới cao độ) — PATMA 5P và SAPEN 5K dùng `CA` + `DF` nối tiếp hợp lệ.
 
 ## 3. Hiệu chuẩn (bước 3) — một lượt mô phỏng, 24 chuyến
 
@@ -56,7 +66,7 @@ mục 6) nên phải hiệu chuẩn theo từng chuyến, không gộp theo cặ
   ETE dài nhất 2.619 s + 229 s tiếp cận = 2.848 s. Mốc 2.800 s ban đầu cắt mất
   15/24 chuyến; nay để **3.600 s**.
 
-## 4. Kết quả kiểm chứng — 13/13 mục ĐẠT
+## 4. Kết quả kiểm chứng — 14/14 mục ĐẠT
 
 | # | Mục | Kết quả |
 |---|---|---|
@@ -69,6 +79,7 @@ mục 6) nên phải hiệu chuẩn theo từng chuyến, không gộp theo cặ
 | 7 | Chuyến đi cất cánh + leo > 3.000 ft | 24/24 |
 | 8 | Không tàu kẹt trên không | 0 |
 | 13 | **IAS cổng 10 NM / 5 NM theo quy định 3.10.2** | **10 NM: 167–179 kt (TB 171) · 5 NM: 150–157 kt (TB 153)** |
+| 14 | **Chuyến đi bám khống chế tốc độ SID khi leo** | 22/24 chuyến có khống chế tăng dần, **IAS tăng 25–93 kt**; không chuyến nào vượt trần quá 15 kt |
 
 Mục 13 đo **IAS thật trích từ vết**, không đọc lại lệnh trong kịch bản: cả 24
 chuyến nằm trong dải quy định (10 NM 160–180 kt, 5 NM 150–160 kt) và phân tán
@@ -115,24 +126,25 @@ Hiệu chuẩn bổ sung (đo thật, không đặt tay):
   khi kịp ghi mẫu vượt cuối CHC → phải thêm điểm xa 20 NM mới đo được. Bẫy này
   quay lại lần hai ở phía tàu đến — xem mục 7, phát hiện 4.
 
-File kịch bản từ 1.495 → **19.748 dòng** (phần tăng là chuỗi MOVE lăn 0,5 s/lệnh).
+File kịch bản từ 1.495 → **19.715 dòng** (phần tăng là chuỗi MOVE lăn 0,5 s/lệnh).
 
-### Kết quả: 12/12 mục ĐẠT (thêm 4 mục mặt đất)
+### Bốn mục kiểm chứng mặt đất
 | # | Mục | Kết quả |
 |---|---|---|
 | 9 | ARR về bến 80 và biến mất sau ~10 s | 24/24 |
 | 10 | DEP lăn ra từ bến 14 | 24/24 |
 | 11 | ARR cắt qua 25L chỉ sau khi DEP cùng cặp vượt cuối CHC | 24/24 cặp |
-| 12 | Phân cách trên mặt đất ≥ 30 m | **min 302 m** (VJC226–RBA382) |
+| 12 | Phân cách trên mặt đất ≥ 30 m | **min 302 m** (VJC1630–VJC134) |
 
 Mục 12 đáng chú ý: dù 48 tàu dùng chung hai tuyến lăn, khoảng cách gần nhất
 vẫn **302 m** — nhịp 150 s đủ rộng để không có hai tàu cùng lúc trên một tuyến.
 
-## 7. Bốn phát hiện khi sửa tốc độ tiếp cận và tốc độ chạy đà (21/12)
+## 7. Sáu phát hiện khi sửa tốc độ tiếp cận và tốc độ chạy đà (21/12)
 
 Người dùng báo hai lỗi: *tốc độ tiếp cận quá cao so với quy định* và *tốc độ
-chạy đà chưa đúng BADA*. Truy nguyên ra bốn nguyên nhân độc lập, ba trong số đó
-là bẫy của engine chưa có trong `HUONG_DAN_TAO_KICH_BAN.md`.
+chạy đà chưa đúng BADA*. Truy nguyên ra năm nguyên nhân độc lập, bốn trong số đó
+là bẫy của engine chưa có trong `HUONG_DAN_TAO_KICH_BAN.md`; phát hiện thứ sáu
+lộ ra khi mục kiểm chứng mới chạy lần đầu.
 
 **1. Lệnh `SPD` khoá quyền quản lý tốc độ của VNAV.** Đây là nguyên nhân nặng
 nhất. Khi phát `SPD` cho một tàu **đang bay**, tàu giữ nguyên tốc độ đó và bỏ
@@ -177,7 +189,86 @@ phải mốc khai thác, chỉ để tàu sống đủ lâu mà tiếp đất th
 chính thức, `DELRTE` phát ngay tại mốc chạm bánh nên tàu không bao giờ bay tới
 điểm này.
 
-**Bài học phương pháp:** cả bốn lỗi đều **vô hình với kiểm tra tĩnh** — kịch bản
+**5. Cùng khoá `SPD` đó kéo dài sang pha leo của tàu cất cánh.** Phát hiện khi
+soi lại IAS leo sau khi đã sửa xong bốn lỗi trên. Tàu đi *bắt buộc* cần `SPD`
+để rời vị trí 0 kt, nhưng khoá vẫn còn sau khi rời đất nên tàu **không bám khống
+chế tốc độ của SID** mà bị bộ giới hạn hiệu năng BADA đẩy lên đúng **tốc độ tối
+thiểu sạch cánh** rồi giữ phẳng ở đó:
+
+| Loại | IAS đo được 3.000 → 10.000 ft | SID khống chế |
+|---|---|---|
+| A320 | 183 kt (phẳng) | 210 → 230 kt |
+| A333 | 174 kt (phẳng) | — |
+| A21N | 202 kt (phẳng) | — |
+| B77W | 229–231 kt | — |
+
+Rất khó nhận ra vì con số **không bằng** giá trị `SPD` đã phát (140 kt), dễ
+tưởng `VNAV` vẫn đang làm việc. Dấu hiệu đúng là **IAS phẳng lì theo độ cao và
+khác nhau theo loại tàu** — đó là `vmin` của BADA, không phải tốc độ kịch bản.
+Khắc phục: phát lại `VNAV <acid> ON` **20 s sau `SPD`** (lúc tàu đã lăn) để trả
+quyền cho VNAV. Thí nghiệm cách ly trên cùng một SID: **trước 183 kt tại mọi độ
+cao; sau 201 kt tại 3.000 ft và 230 kt tại 6.000 ft** — khớp đúng khống chế
+Q704 (6.000 ft / 230 kt). Kịch bản TSN-2CAP-25LR dính cùng lỗi, đã vá chung và
+chạy lại đủ **20/20 mục ĐẠT**. Thêm **mục kiểm chứng 14** đọc lại khống chế
+tốc độ từ chính file `.scn` rồi đối chiếu với IAS đo được, để lỗi này không
+tái diễn âm thầm. Sau khi vá, IAS tăng **25–93 kt** dọc chặng leo (trước là
+0 kt — phẳng lì).
+
+> **Hai lần sửa tiêu chí của chính mục 14** (đúng bẫy 4.4 của guide: nghi tiêu
+> chí trước, nhưng phải chứng minh bằng số liệu).
+> *Lần 1* — dóng khống chế theo **độ cao**: sai, vì một độ cao ứng với nhiều
+> waypoint (SID có điểm 4.000 ft nằm *sau* điểm 6.000 ft). Đổi sang dóng theo
+> **vị trí waypoint**.
+> *Lần 2* — đòi "IAS phải tăng dọc chặng leo" cho mọi chuyến: sai với **SAPEN
+> 5K**, vì SID này khống chế **220 kt ở mọi điểm** nên IAS phẳng mới là đúng.
+> Chỉ xét điều kiện này khi chính khống chế có tăng (≥ 20 kt).
+> Cùng lúc đó, QTR970 (B77W) đo được **231 kt tại các điểm khống chế 220 kt**.
+> Em đã nghi là **sàn tốc độ hiệu năng** và **thử bác bỏ trước**: ép `SPD 200`
+> ở chế độ **bay bằng** tại 8.000 ft thì B77W giữ đúng 200 kt → giả thuyết
+> *"B77W không bay nổi dưới 231 kt"* **bị bác bỏ**. Thử lại ở chế độ **đang
+> leo**: B77W vẫn bay **231 kt** dù bị ép 200, còn A321 tuân đúng 200 kt. Vết
+> QTR970 xác nhận: **231 kt suốt đoạn leo 3.000 → 8.000 ft, rồi về đúng 220 kt
+> ngay khi bay bằng**. Kết luận đúng: đó là **sàn tốc độ khi LEO** của B77W
+> trong BADA (không phải sàn khi bay bằng) — giới hạn vật lý, không phải lỗi
+> kịch bản. 5 chuyến vượt khống chế, nhiều nhất 11 kt, đều do nguyên nhân này.
+
+**6. Đường bay đi của 4/24 chuyến nối nhầm cả ba phương án khởi đầu thành một
+chuỗi.** Phát hiện ngay khi mục kiểm chứng 14 chạy lần đầu: nó báo waypoint
+`Q718` khống chế **4.000 ft** lại nằm **sau** `Q717` ở **16.212 ft**. Soi ngược
+lên hình học mới thấy chuỗi `BIXEX 5C` bay hết `CF TS612` sang `CF TS614` rồi
+`CF TS616`, sau đó vòng ~60 NM xuống tây nam (tới 106,08°E) rồi quay lại qua
+sân bay để đi tiếp về đông — và độ cao **tụt từ 21.350 ft tại TS634 xuống 4.000
+ft tại TS626**, bất khả thi với một đường bay đi.
+
+Nguyên nhân: `xep_thu_tu()` coi mọi chặng `CF`/`DF` là phần mở đầu **nối tiếp**
+nhau, trong khi chúng là **phương án thay thế** theo đường CHC (phát hiện 4 ở
+mục 2). Khắc phục: giữ đúng một phương án — phương án có điểm cuối nằm trên tim
+kéo dài của đường CHC cất cánh (25L). Kết quả: BIXEX 5C từ 27 còn **16 điểm**,
+PTH 5C 26 → 15, ELSAS 5A 17 → 16; cả **7/7 SID nay đều có hình thái leo đơn
+điệu**:
+
+| SID | Chuyến | Độ cao đầu → cuối | Dài |
+|---|---|---|---|
+| PATMA 5P | 15 | 11.000 → 29.000 ft | 139,9 NM |
+| BIXEX 5C | 2 | 3.000 → 29.000 ft | 127,7 NM |
+| PTH 5C | 1 | 3.000 → 13.500 ft | 102,1 NM |
+| ELSAS 5A | 1 | 3.000 → 13.500 ft | 81,5 NM |
+| NIXIV 5A | 2 | 4.000 → 20.000 ft | 88,7 NM |
+| BACHU 5A | 1 | 4.000 → 9.000 ft | 20,8 NM |
+| SAPEN 5K | 2 | 8.000 → 8.000 ft | 37,8 NM |
+
+Năm STAR và bốn SID còn lại **không đổi một byte nào**, nên hiệu chuẩn tàu đến
+vẫn hợp lệ (không phải chạy lại 70 phút).
+
+> **Còn một điểm cần xác nhận với đơn vị thiết kế.** Với BIXEX 5C và PTH 5C, sau
+> khi loại nhánh 25R vẫn còn **hai** phương án cùng nằm trên tim 25L: `CF TS612`
+> (3,8 NM, lệch tim 0,6 m) và `CF TS616` (6,3 NM, lệch 27 m). Em giữ `CF TS612`
+> vì chỉ nhánh này cho hình thái độ cao nối đơn điệu với phần chung, và đã ghi
+> `can_xac_nhan: true` kèm lý do trong `tsn48_chains.json`. **Đây là suy diễn từ
+> hình học, không phải dữ liệu công bố** — cần đối chiếu sơ đồ gốc BIXEX 5C /
+> PTH 5C để chốt.
+
+**Bài học phương pháp:** cả sáu lỗi đều **vô hình với kiểm tra tĩnh** — kịch bản
 ghi đúng khống chế 172 kt, lịch bay đúng, nhưng tàu bay 290 kt. Chỉ có đo IAS
 thật từ vết (mục 13) mới lộ ra. Lần đầu mục 13 cho hai cổng trùng số y hệt nhau,
 dễ tưởng lỗi đo — soi vết 1 Hz thì đúng là lỗi thật.

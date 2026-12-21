@@ -244,7 +244,13 @@ def main():
             em(t_roll, f"ADDWPT {acid} {w} {alt} {spd}")
         em(t_roll, f"LNAV {acid} ON")
         em(t_roll, f"VNAV {acid} ON")
+        # Tau DUNG YEN 0 kt bat buoc can SPD moi lan banh, nhung SPD dat
+        # swvnavspd=False (autopilot.selspdcmd) -> VNAV mat quyen quan ly toc
+        # do, tau kep o toc do toi thieu sach canh cua BADA suot pha leo
+        # (do duoc A320 183 kt) thay vi bam khong che SID. Phat LAI VNAV ON
+        # sau khi da lan de tra quyen -- do duoc 230 kt tai 6.000 ft, dung SID.
         em(t_roll, f"SPD {acid} {spd_roll}")
+        em(t_roll + 20.0, f"VNAV {acid} ON")
         t_vuot_cuoi = t_roll + CAL["dep_vuot_cuoi_25L_s"][tau[acid]["type"]]
         dep_cho[acid] = {"t_toi_cho": t_het, "t_roi_cho": t_dk1,
                          "t_roll": t_roll, "t_vuot_cuoi": t_vuot_cuoi}

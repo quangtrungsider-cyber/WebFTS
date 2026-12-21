@@ -78,7 +78,7 @@ def main():
 
     # ---- doc lai .scn de biet moc tha + chuoi lenh (khong dung generator) ----
     scn = os.path.join(HERE, R["san_pham"]["scn"])
-    t_cre, so_dong = {}, 0
+    t_cre, so_dong, kc_scn, toa_do = {}, 0, {}, {}
     for ln in open(scn, encoding="utf-8"):
         if ln.startswith("#") or not ln.strip():
             continue
@@ -87,6 +87,20 @@ def main():
         if m:
             t_cre[m.group(4)] = (int(m.group(1)) * 3600 + int(m.group(2)) * 60
                                  + float(m.group(3)), m.group(5))
+        m = re.match(r"^[\d:.]+>DEFWPT (\w+),([-\d.]+),([-\d.]+)", ln)
+        if m:
+            toa_do[m.group(1)] = (float(m.group(2)), float(m.group(3)))
+        # Khong che alt+spd ghi trong kich ban -- doc lai de doi chieu voi IAS
+        # thuc do (muc 14). Bo qua dong FLYOVER/FLYBY (khong co so).
+        # Doi chieu theo VI TRI waypoint chu khong theo do cao: mot do cao co
+        # the ung voi nhieu waypoint (SID co diem 4.000 ft nam SAU diem 6.000
+        # ft), dong theo do cao thi so sanh nham moc.
+        m = re.match(r"^[\d:.]+>ADDWPT (\w+) (\S+) (FL\d+|\d+) (\d+)\s*$", ln)
+        if m:
+            a = m.group(3).upper()
+            alt = float(a[2:]) * 100 if a.startswith("FL") else float(a)
+            kc_scn.setdefault(m.group(1), []).append(
+                (m.group(2), alt, int(m.group(4))))
 
     arr = {a["callsign"]: a for a in R["arr"]}
     dep = {d["callsign"]: d for d in R["dep"]}
@@ -262,6 +276,64 @@ def main():
        f"10NM: {min(c10)}-{max(c10)} kt (TB {sum(c10)//len(c10)}) | "
        f"5NM: {min(c5)}-{max(c5)} kt (TB {sum(c5)//len(c5)})"
        + (f"; vi pham: {xau13[:5]}" if xau13 else ""))
+
+    # [14] DEP phai BAM khong che toc do cua SID trong pha leo.
+    # Bay da gap: lenh SPD (can thiet de tau 0 kt lan banh) dat
+    # swvnavspd=False (autopilot.selspdcmd) nen VNAV mat quyen dieu khien ->
+    # tau kep o toc do toi thieu sach canh cua BADA suot pha leo (do duoc A320
+    # 183 kt PHANG LI tu 3.000 den 10.000 ft) thay vi tang theo SID.
+    #
+    # Do IAS tai VI TRI tung waypoint co khong che (khong dong theo do cao).
+    # Hai dieu kien, tach bach y nghia:
+    #   (a) Khong VUOT khong che qua 15 kt. Toc do SID la gioi han tren, nhung
+    #       phai tru hai thu: bay distaccel (engine doi toc do truoc fix mot cu
+    #       ly theo gia toc toi da) va GIOI HAN HIEU NANG KHI LEO. Da chung
+    #       minh bang thi nghiem cach ly (21/12): ep `SPD TEST 200` cho B77W
+    #       DANG LEO thi no van bay 231 kt, trong khi A321 tuan dung 200 kt;
+    #       cung B77W do o che do BAY BANG tai 8.000 ft lai giu dung 200 kt.
+    #       Tuc 231 kt la SAN TOC DO KHI LEO cua B77W trong BADA, nen no khong
+    #       the bam khong che 220 kt cua SAPEN 5K luc dang leo -- do la su that
+    #       vat ly, khong phai loi kich ban. Do lai tren vet QTR970: 231 kt
+    #       suot doan leo 3.000-8.000 ft roi ve dung 220 kt ngay khi bay bang.
+    #   (b) Khong KEP o toc do toi thieu: IAS phai TANG doc chang leo -- nhung
+    #       CHI xet khi chinh khong che cua SID co tang (>= 20 kt). SAPEN 5K
+    #       khong che 220 kt o MOI diem nen IAS phang la dung; doi IAS tang la
+    #       tieu chi sai (bay 4.4 cua guide: bao dong gia).
+    #       Khong the dung "IAS >= khong che" lam tieu chi vi khi tang len moc
+    #       cao hon, tau chua kip dat tri so tai fix (KAL470 do 255 kt tai moc
+    #       290 kt) -- duoi gioi han tren thi khong phai vi pham.
+    xau14, bien_thien, vuot_hieu_nang = [], [], []
+    for c in dep:
+        ds = mau.get(c, [])
+        do_duoc, kc_dung = [], []
+        for ten, alt_kc, spd_kc in kc_scn.get(c, []):
+            if not (3000 <= alt_kc <= 15000) or ten not in toa_do:
+                continue
+            p = toa_do[ten]
+            x = min(ds, key=lambda x: dis_m((x[1], x[2]), p), default=None)
+            if x is None or dis_m((x[1], x[2]), p) > 3 * 1852.0:
+                continue
+            do_duoc.append(x[4]); kc_dung.append(spd_kc)
+            if x[4] > spd_kc + 15:
+                xau14.append((c, ten, f"dat {spd_kc}", f"do {x[4]}"))
+            elif x[4] > spd_kc:
+                vuot_hieu_nang.append((c, spd_kc, x[4]))
+        if len(do_duoc) >= 2 and max(kc_dung) - min(kc_dung) >= 20:
+            bt = max(do_duoc) - min(do_duoc)
+            bien_thien.append(bt)
+            if bt < 20:
+                xau14.append((c, "IAS phang li", f"bien thien {bt} kt",
+                              "nghi kep o toc do toi thieu BADA"))
+    ct = (f"{len(bien_thien)}/{len(dep)} chuyen co khong che tang, IAS tang "
+          f"{min(bien_thien)}-{max(bien_thien)} kt; khong chuyen nao vuot qua 15 kt"
+          if bien_thien else "khong do duoc moc nao")
+    if vuot_hieu_nang:
+        n = len({v[0] for v in vuot_hieu_nang})
+        lv = max(v[2] - v[1] for v in vuot_hieu_nang)
+        ct += (f" | {n} chuyen vuot khong che toi da {lv} kt do SAN TOC DO KHI LEO "
+               f"cua BADA (B77W 231 kt), khong phai loi kich ban")
+    kq("14. DEP bam khong che toc do SID khi leo", not xau14, ct
+       + (f"; vi pham: {xau14[:5]}" if xau14 else ""))
 
     # ---------------- CSV ----------------
     plan = json.load(open(os.path.join(HERE, R["san_pham"]["plan"]), encoding="utf-8"))
