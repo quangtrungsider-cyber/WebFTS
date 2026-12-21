@@ -334,7 +334,7 @@ async function setupDynamicProcedureAndHoldingLayers(map: maplibregl.Map): Promi
           filter: emptyFilter,
           layout: {
               "symbol-placement": "point",
-              "text-field": ["get", "name"],
+              "text-field": ["coalesce", ["get", "icao"], ["slice", ["get", "name"], 0, 4]],
               "text-size": 11,
               "text-offset": [0, 1.2],
               "text-allow-overlap": false

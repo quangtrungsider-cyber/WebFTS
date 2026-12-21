@@ -212,7 +212,8 @@ export class VietnameseAirports {
                 type: 'symbol',
                 source: sourceId,
                 layout: {
-                    'text-field': ['concat', ['get', 'icao'], '\n', ['get', 'name']],
+                    // Chỉ hiện mã ICAO — bỏ tên đầy đủ cho đỡ rối (21/12)
+                    'text-field': ['get', 'icao'],
                     'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
                     'text-size': [
                         'interpolate',
