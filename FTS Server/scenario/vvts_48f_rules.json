@@ -1,0 +1,375 @@
+{
+ "kich_ban": "VVTS-48F-TS426",
+ "mo_ta": "48 chuyen VVTS (24 ARR / 24 DEP) theo SID-STAR trong Bang_SID_STAR.docx; luong den hoi tu tai TS426 gian cach 150 s; sau TS426 tha tu do theo tinh nang BADA.",
+ "nguon": {
+  "danh_sach_chuyen": "Bang_SID_STAR.docx (nguoi dung cung cap 21/12/2026) -> tsn48_nguon_docx.json",
+  "hinh_hoc_ptb": "tsn48_chains.json (_build_tsn48_chains.py doc KMZ cong bo + khong che do duoc tu vvts52v3nm/S0V)",
+  "tiep_can_chung": "SOKAN(=SULUK) -> TS426 -> TS424 -> GATE5NM -> TS25R -> TSTD (trung vi do duoc tu vet, nhu TSN-2CAP-25LR)",
+  "can_xac_nhan": false
+ },
+ "tham_so": {
+  "random_seed": 20261221,
+  "gian_cach_TS426_s": 150.0,
+  "che_do_spawn": "A",
+  "che_do_A": "T_spawn<0 -> noi suy vi tri/cao do/toc do/huong tren quy dao STAR tai T=0 sao cho thoi gian con lai toi TS426 = T_target.",
+  "dep_start_time_s": 0.0,
+  "dep_interval_s": 150.0,
+  "chay_da_m": 2222,
+  "nguong_sai_so_TS426_s": 2.0
+ },
+ "loai_tau_bay": {
+  "quy_tac": "Gan tat dinh theo hang khai thac (bang THEO_HANG trong _build_tsn48_rules.py); moi loai deu co trong BADA 3.16.",
+  "can_xac_nhan": true,
+  "ghi_chu": "Loai tau bay la GIA DINH hop ly theo hang/duong bay, khong phai du lieu khai thac that -- can doi chieu lich bay."
+ },
+ "arr": [
+  {
+   "callsign": "HVN307",
+   "type": "A321",
+   "star": "PTH 5D",
+   "thu_tu": 1,
+   "T_target_TS426_s": 0.0
+  },
+  {
+   "callsign": "HVN650",
+   "type": "A21N",
+   "star": "NIXIV 5B",
+   "thu_tu": 2,
+   "T_target_TS426_s": 150.0
+  },
+  {
+   "callsign": "HVN1345",
+   "type": "A21N",
+   "star": "DOVIN 5D",
+   "thu_tu": 3,
+   "T_target_TS426_s": 300.0
+  },
+  {
+   "callsign": "HVN1177",
+   "type": "A359",
+   "star": "DOVIN 5D",
+   "thu_tu": 4,
+   "T_target_TS426_s": 450.0
+  },
+  {
+   "callsign": "HVN1265",
+   "type": "A321",
+   "star": "DOVIN 5D",
+   "thu_tu": 5,
+   "T_target_TS426_s": 600.0
+  },
+  {
+   "callsign": "QDA6189",
+   "type": "A320",
+   "star": "DOVIN 5D",
+   "thu_tu": 6,
+   "T_target_TS426_s": 750.0
+  },
+  {
+   "callsign": "HVN1371",
+   "type": "A321",
+   "star": "DOVIN 5D",
+   "thu_tu": 7,
+   "T_target_TS426_s": 900.0
+  },
+  {
+   "callsign": "HVN213",
+   "type": "A359",
+   "star": "DOVIN 5D",
+   "thu_tu": 8,
+   "T_target_TS426_s": 1050.0
+  },
+  {
+   "callsign": "BAV1123",
+   "type": "A321",
+   "star": "DOVIN 5D",
+   "thu_tu": 9,
+   "T_target_TS426_s": 1200.0
+  },
+  {
+   "callsign": "VJC135",
+   "type": "A321",
+   "star": "DOVIN 5D",
+   "thu_tu": 10,
+   "T_target_TS426_s": 1350.0
+  },
+  {
+   "callsign": "HVN123",
+   "type": "A321",
+   "star": "DOVIN 5D",
+   "thu_tu": 11,
+   "T_target_TS426_s": 1500.0
+  },
+  {
+   "callsign": "PIC6221",
+   "type": "A320",
+   "star": "DOVIN 5D",
+   "thu_tu": 12,
+   "T_target_TS426_s": 1650.0
+  },
+  {
+   "callsign": "VJC804",
+   "type": "A321",
+   "star": "SAPEN 5B",
+   "thu_tu": 13,
+   "T_target_TS426_s": 1800.0
+  },
+  {
+   "callsign": "HVN409",
+   "type": "A359",
+   "star": "PTH 5D",
+   "thu_tu": 14,
+   "T_target_TS426_s": 1950.0
+  },
+  {
+   "callsign": "VJC307",
+   "type": "A321",
+   "star": "DOVIN 5D",
+   "thu_tu": 15,
+   "T_target_TS426_s": 2100.0
+  },
+  {
+   "callsign": "VJC812",
+   "type": "A21N",
+   "star": "NIXIV 5B",
+   "thu_tu": 16,
+   "T_target_TS426_s": 2250.0
+  },
+  {
+   "callsign": "VJC826",
+   "type": "A320",
+   "star": "ANBOV 5A",
+   "thu_tu": 17,
+   "T_target_TS426_s": 2400.0
+  },
+  {
+   "callsign": "HVN1858",
+   "type": "A321",
+   "star": "NIXIV 5B",
+   "thu_tu": 18,
+   "T_target_TS426_s": 2550.0
+  },
+  {
+   "callsign": "SIA184",
+   "type": "A359",
+   "star": "NIXIV 5B",
+   "thu_tu": 19,
+   "T_target_TS426_s": 2700.0
+  },
+  {
+   "callsign": "TGW306",
+   "type": "A320",
+   "star": "NIXIV 5B",
+   "thu_tu": 20,
+   "T_target_TS426_s": 2850.0
+  },
+  {
+   "callsign": "VJC217",
+   "type": "A21N",
+   "star": "DOVIN 5D",
+   "thu_tu": 21,
+   "T_target_TS426_s": 3000.0
+  },
+  {
+   "callsign": "HVN921",
+   "type": "A21N",
+   "star": "SAPEN 5B",
+   "thu_tu": 22,
+   "T_target_TS426_s": 3150.0
+  },
+  {
+   "callsign": "CSN373",
+   "type": "A333",
+   "star": "DOVIN 5D",
+   "thu_tu": 23,
+   "T_target_TS426_s": 3300.0
+  },
+  {
+   "callsign": "VJC863",
+   "type": "A321",
+   "star": "PTH 5D",
+   "thu_tu": 24,
+   "T_target_TS426_s": 3450.0
+  }
+ ],
+ "dep": [
+  {
+   "callsign": "VJC890",
+   "type": "A320",
+   "sid": "BIXEX 5C",
+   "thu_tu": 1,
+   "t_cat_canh_s": 0.0
+  },
+  {
+   "callsign": "KAL470",
+   "type": "A333",
+   "sid": "PTH 5C",
+   "thu_tu": 2,
+   "t_cat_canh_s": 150.0
+  },
+  {
+   "callsign": "QTR970",
+   "type": "B77W",
+   "sid": "SAPEN 5K",
+   "thu_tu": 3,
+   "t_cat_canh_s": 300.0
+  },
+  {
+   "callsign": "VJC354",
+   "type": "A21N",
+   "sid": "PATMA 5P",
+   "thu_tu": 4,
+   "t_cat_canh_s": 450.0
+  },
+  {
+   "callsign": "VJC1378",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 5,
+   "t_cat_canh_s": 600.0
+  },
+  {
+   "callsign": "VJC1282",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 6,
+   "t_cat_canh_s": 750.0
+  },
+  {
+   "callsign": "HVN1346",
+   "type": "A321",
+   "sid": "BIXEX 5C",
+   "thu_tu": 7,
+   "t_cat_canh_s": 900.0
+  },
+  {
+   "callsign": "VFC8093",
+   "type": "A320",
+   "sid": "NIXIV 5A",
+   "thu_tu": 8,
+   "t_cat_canh_s": 1050.0
+  },
+  {
+   "callsign": "HVN1885",
+   "type": "A321",
+   "sid": "NIXIV 5A",
+   "thu_tu": 9,
+   "t_cat_canh_s": 1200.0
+  },
+  {
+   "callsign": "BAV170",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 10,
+   "t_cat_canh_s": 1350.0
+  },
+  {
+   "callsign": "VJC1630",
+   "type": "A321",
+   "sid": "PATMA 5P",
+   "thu_tu": 11,
+   "t_cat_canh_s": 1500.0
+  },
+  {
+   "callsign": "VJC134",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 12,
+   "t_cat_canh_s": 1650.0
+  },
+  {
+   "callsign": "HVN214",
+   "type": "A21N",
+   "sid": "PATMA 5P",
+   "thu_tu": 13,
+   "t_cat_canh_s": 1800.0
+  },
+  {
+   "callsign": "HVN250",
+   "type": "A359",
+   "sid": "PATMA 5P",
+   "thu_tu": 14,
+   "t_cat_canh_s": 1950.0
+  },
+  {
+   "callsign": "VJC1144",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 15,
+   "t_cat_canh_s": 2100.0
+  },
+  {
+   "callsign": "BAV254",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 16,
+   "t_cat_canh_s": 2250.0
+  },
+  {
+   "callsign": "HVN1394",
+   "type": "A21N",
+   "sid": "PATMA 5P",
+   "thu_tu": 17,
+   "t_cat_canh_s": 2400.0
+  },
+  {
+   "callsign": "HVN1829",
+   "type": "A321",
+   "sid": "BACHU 5A",
+   "thu_tu": 18,
+   "t_cat_canh_s": 2550.0
+  },
+  {
+   "callsign": "VJC248",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 19,
+   "t_cat_canh_s": 2700.0
+  },
+  {
+   "callsign": "HVN1266",
+   "type": "A21N",
+   "sid": "PATMA 5P",
+   "thu_tu": 20,
+   "t_cat_canh_s": 2850.0
+  },
+  {
+   "callsign": "VJC226",
+   "type": "A320",
+   "sid": "PATMA 5P",
+   "thu_tu": 21,
+   "t_cat_canh_s": 3000.0
+  },
+  {
+   "callsign": "RBA382",
+   "type": "B789",
+   "sid": "ELSAS 5A",
+   "thu_tu": 22,
+   "t_cat_canh_s": 3150.0
+  },
+  {
+   "callsign": "CSN8466",
+   "type": "A333",
+   "sid": "PATMA 5P",
+   "thu_tu": 23,
+   "t_cat_canh_s": 3300.0
+  },
+  {
+   "callsign": "RLH5052",
+   "type": "B738",
+   "sid": "SAPEN 5K",
+   "thu_tu": 24,
+   "t_cat_canh_s": 3450.0
+  }
+ ],
+ "san_pham": {
+  "scn": "Kich_ban_TSN-LT_NEW/VVTS-48F-TS426.scn",
+  "plan": "VVTS-48F-TS426.plan.json",
+  "calib": "VVTS-48F-TS426.calib.json",
+  "csv": "VVTS-48F-TS426.kiemchung.csv"
+ },
+ "kiem_chung": {
+  "script": "_verify_vvts48f.py",
+  "doc_lap": "tu doc rules + scn + chay sim rieng"
+ }
+}
