@@ -100,7 +100,6 @@ def main():
         spd_roll = 180 if typ == "B78X" else 160
         dong.append("00:00:01.00>ADDWPT PROBB FLYOVER")
         dong.append(f"00:00:01.00>ADDWPT PROBB {lift[0]},{lift[1]} 35 {spd_roll}")
-        dong.append(f"00:00:01.00>ADDWPT PROBB {D['cuoi_25L'][0]},{D['cuoi_25L'][1]} 800 {spd_roll}")
         dong.append("00:00:01.00>ADDWPT PROBB FLYBY")
         for leg in chains[sid]["route"]:
             w, alt, spd = leg.split(",")

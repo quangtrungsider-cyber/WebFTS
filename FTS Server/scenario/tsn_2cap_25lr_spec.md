@@ -30,3 +30,7 @@ Nguyên văn yêu cầu (đã giữ đúng từng toạ độ):
 - Lap lai tuong tu cap so 2. (Lan len CHC 15 kt de kip moc +30 s.)
 - Bo sung 18/12: vao ben 80 mui xoay 161 do, tau bien mat (DEL) sau 10 s.
 - 18/12 (tiep): va engine traffic.move (so <2 m/s o mat dat la m/s, khong phai Mach) -> MOVE mang toc do that, datablock hien toc do lan; lan thang 20 kt; diem boc + cuoi CHC FLYOVER de DEP giu truc het duong CHC roi moi re ve SID.
+
+## Sua doi 21/12/2026 (nguoi dung):
+- DEP khong duoc re tai diem boc (10.816299,106.649612): BO diem trung gian cuoi-CHC (toa do lech ~3 do khoi truc -> bearing 257 gay re phai 8 do); tu diem boc bay THANG toi P5PCA/TS616 (deu tren truc 249).
+- ARR xa da som qua: ROT toi khi vuot (10.816292,106.643245) tren P5 phai <= 65 s. Profile moi: giu toc cao, thoat cung P5 ~50 kt (rapid exit), sau P5_b moi giam ve diem cho. Them muc kiem C11 ROT<=66s.

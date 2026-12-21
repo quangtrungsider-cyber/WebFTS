@@ -146,11 +146,15 @@ def main():
         # van DELRTE cho chac)
         t_cham = t0 + CAL["arr"]["t_cham_s"]
         em(t_cham, f"DELRTE {acid}")
-        mv, t_het, bang = chuoi_move(acid, t_cham, duong_lan_vao,
-                                     cham["gs_kt"], 15.0, 0.0, decel_ms2=1.8)
-        for t, x in mv: em(t, x)
+        # 21/12: xa da 2 doan — thoat nhanh P5 ~50 kt (ROT<=65 s toi moc
+        # P5_duoi_moc), sau P5_b moi giam ve 0 tai diem cho.
+        mv_a, t_a, _ = chuoi_move(acid, t_cham,
+                                  [[cham["lat"], cham["lon"]], D["P5_a"], D["P5_b"]],
+                                  cham["gs_kt"], 50.0, 50.0, decel_ms2=1.6)
+        mv_b, t_het, _ = chuoi_move(acid, t_a, [D["P5_b"], D["P5_c"], D["P5_cho"]],
+                                    50.0, 20.0, 0.0, decel_ms2=1.6)
+        for t, x in mv_a[:-1] + mv_b: em(t, x)
         arr_bang[acid] = {"t_cham": t_cham, "t_cho_P5": t_het,
-                          "bang": bang, "path": duong_lan_vao,
                           "t_thr": t0 + CAL["arr"]["t_thr_s"]}
 
     # ========== CAT CANH: lan ra + xep hang ==========
@@ -206,7 +210,8 @@ def main():
         # fly-by se nghieng canh ngay luc boc — nguoi dung bao 18/12).
         em(t_roll, f"ADDWPT {acid} FLYOVER")
         em(t_roll, f"ADDWPT {acid} {lift[0]:.7f},{lift[1]:.7f} 35 {spd_roll}")
-        em(t_roll, f"ADDWPT {acid} {D['cuoi_25L'][0]},{D['cuoi_25L'][1]} 800 {spd_roll}")
+        # 21/12: BO diem cuoi-CHC (toa do lech ~3 do khoi truc -> re phai 8 do
+        # ngay diem boc); P5PCA/TS616 deu tren truc 249 nen bay thang tu lift.
         em(t_roll, f"ADDWPT {acid} FLYBY")
         for leg in CH[sid]["route"]:
             w, alt, spd = leg.split(",")

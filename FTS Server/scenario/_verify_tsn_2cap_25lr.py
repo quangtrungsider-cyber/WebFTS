@@ -206,6 +206,20 @@ def main():
        not xau10,
        f"re som: {xau10} (acid, NM, nguong)" if xau10 else "2/2 giu truc du xa")
 
+    # C11 (21/12): ROT — tu cham banh den khi vuot moc P5 (10.816292,
+    # 106.643245) phai <= 66 s (muc tieu nguoi dung 65 s, +1 s mau 1 Hz).
+    xau11 = []
+    for a in ("ARR1", "ARR2"):
+        ds = pos(a)
+        t_td = next((t for t, la, lo, al, *_ in ds if al < 30), None)
+        t_p5 = next((t for t, la, lo, al, *_ in ds
+                     if al < 30 and dis_m((la, lo), (10.816292, 106.643245)) < 25
+                     and t > (t_td or 0)), None)
+        if t_td is None or t_p5 is None or t_p5 - t_td > 66:
+            xau11.append((a, t_td and t_p5 and round(t_p5 - t_td, 1)))
+    kq("C11. ROT cham banh -> vuot moc P5 <= 66 s", not xau11,
+       f"vi pham: {xau11}" if xau11 else "2/2 dat")
+
     hong = [t for t, d in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
     if hong:
