@@ -187,11 +187,22 @@
 }
 .launcher-manager__toolbar {
   display: flex;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
+/* Nút có nhãn chia đều phần còn lại; nhãn không được vỡ sang dòng (21/12:
+   "Nhập kịch bản" tràn khi thanh có 3 nút trong cột 42%). */
 .launcher-manager__toolbar .ui-btn {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   justify-content: center;
+  white-space: nowrap;
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+}
+/* Nút chỉ-icon (Tải lại) giữ bề ngang tối thiểu, không giành chỗ của nhãn */
+.launcher-manager__toolbar .ui-btn--icon {
+  flex: 0 0 auto;
 }
 .launcher-tree {
   flex: 1;

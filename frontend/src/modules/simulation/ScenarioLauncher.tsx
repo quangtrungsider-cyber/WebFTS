@@ -866,12 +866,11 @@ const ScenarioLauncher: React.FC = () => {
                 <div className="launcher-manager__toolbar">
                   {/* Tải lại danh sách mà không phải F5 cả trang (21/12) */}
                   <Button
-                    size="sm" variant="ghost" icon="fa-rotate"
+                    size="sm" variant="ghost" icon="fa-rotate" iconOnly
                     onClick={loadFiles} disabled={loading} loading={loading}
                     title={t('launcher.refreshHint')}
-                  >
-                    {t('launcher.refresh')}
-                  </Button>
+                    aria-label={t('launcher.refresh')}
+                  />
                   {isAdmin && (
                     <>
                       <input
