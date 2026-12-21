@@ -66,3 +66,12 @@ và DEL sau 10 s** (biến mất tại t=542/692). Kiểm chứng lại **14/14 
    giảm DẦN liên tục (~0,75 m/s²) về 0 kt tại P5_cho; C13 đo tính đơn điệu.
 4. Ảnh người dùng gửi: tàu khoanh là DEP1/PATMA 5P — vệt PATMA chưa tick
    trong Procedures Manager nên trông "lệch" so với vệt ELSAS/NIXIV đang vẽ.
+
+## Cập nhật 21/12/2026 (lần 3) — 20/20 ĐẠT
+Người dùng phát hiện ARR2 (~00:07:55) và ARR1 "quay ngoắt mũi ~1 giây" khi
+rời điểm chờ P5. Đo được: `sau_cat_a` cách `P5_cho` **0,7 m và lệch về phía
+sau** → đoạn đầu chuỗi cắt qua mang hướng **18°**, ngược **154°** so với
+hướng đỗ 172° (hướng đúng phải là 157° về S8). Vá tổng quát: `chuoi_move()`
+lọc mọi điểm cách điểm trước <3 m (bảo vệ mọi tuyến, không chỉ chỗ này);
+thêm mục kiểm **C14** đo hướng mũi từ vết — cấm đổi >90°/giây khi ở mặt đất
+(các lần ghim hướng có chủ đích chỉ lệch 15–34°).

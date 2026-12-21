@@ -45,7 +45,7 @@ def main():
             "        for i, acid in enumerate(bs.traf.id):\n"
             "            mau.setdefault(acid, []).append((t, float(bs.traf.lat[i]),\n"
             "                float(bs.traf.lon[i]), float(bs.traf.alt[i])/0.3048,\n"
-            "                float(bs.traf.gs[i])/0.514444))\n"
+            "                float(bs.traf.gs[i])/0.514444, float(bs.traf.hdg[i])))\n"
             "json.dump(mau, open(os.environ['TRACK'], 'w'))\n"
         )
         env = {**os.environ, "FTS_DIR": FTS, "TRACK": track,
@@ -255,6 +255,22 @@ def main():
             xau13.append((a, f"vP5a={v_tai_a and round(v_tai_a/0.514444)}kt, lan tang={tang}"))
     kq("C13. Vacate: <=52kt tai P5_a, giam dan ve 0 tai P5_cho", not xau13,
        f"vi pham: {xau13}" if xau13 else "2/2 dat")
+
+    # C14 (21/12, nguoi dung phat hien): khong "quay ngoat" mui khi o mat dat
+    # — doi huong giua 2 mau 1 Hz <= 90 do. Cac lan ghim huong co chu dich
+    # (326 tai S1, 249 tai dau 25L, 161 tai ben 80) chi lech 15-34 do.
+    xau14 = []
+    for a in ("ARR1", "ARR2", "DEP1", "DEP2"):
+        ds = pos(a)
+        for k in range(1, len(ds)):
+            if len(ds[k]) < 6 or ds[k][3] > 50:
+                continue
+            dh = abs((ds[k][5] - ds[k - 1][5] + 540) % 360 - 180)
+            if dh > 90:
+                xau14.append((a, round(ds[k][0]), round(dh)))
+                break
+    kq("C14. Khong quay ngoat mui khi lan (<=90 do/giay)", not xau14,
+       f"vi pham: {xau14} (acid, t, do)" if xau14 else "4/4 tau dat")
 
     hong = [t for t, d in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")

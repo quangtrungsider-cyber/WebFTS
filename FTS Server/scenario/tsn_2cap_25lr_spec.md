@@ -35,3 +35,7 @@ Nguyên văn yêu cầu (đã giữ đúng từng toạ độ):
 - DEP khong duoc re tai diem boc (10.816299,106.649612): BO diem trung gian cuoi-CHC (toa do lech ~3 do khoi truc -> bearing 257 gay re phai 8 do); tu diem boc bay THANG toi P5PCA/TS616 (deu tren truc 249).
 - ARR xa da som qua: ROT toi khi vuot (10.816292,106.643245) tren P5 phai <= 65 s. Profile moi: giu toc cao, thoat cung P5 ~50 kt (rapid exit), sau P5_b moi giam ve diem cho. Them muc kiem C11 ROT<=66s.
 - 21/12 (tiep): ap toc do tiep can theo quy dinh 3.10.2 — them cong GATE5NM (5NM/1600ft/158kt); 10NM giu 180kt (bien tren); ROT<=65s (chuan 100s); muc kiem C12.
+- 21/12 (tiep 2): sau_cat_a cach P5_cho 0,7 m va LECH VE PHIA SAU -> doan dau
+  cua chuoi cat qua mang huong 18 do (nguoc 154 do voi huong dung cho 172 do),
+  tau quay ngoat 1 nhip (nguoi dung thay luc ~00:07:55 tren ARR2, ARR1 tuong tu).
+  Vá: chuoi_move loc moi diem cach nhau <3 m; them muc kiem C14 (<=90 do/giay).

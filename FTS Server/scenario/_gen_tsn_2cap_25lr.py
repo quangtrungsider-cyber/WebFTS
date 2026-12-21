@@ -55,6 +55,17 @@ def chuoi_move(acid, t0, path, v_vao_kt, v_chay_kt, v_cuoi_kt=0.0,
     vao o v_vao_kt, giam/giu v_chay_kt (re cham hon xu ly boi caller tach doan),
     cuoi doan giam ve v_cuoi_kt va GHIM 0 kt. cat_ngan_cuoi_m: dung som (hang cho).
     Tra ve (lenh[], t_ket_thuc, bang_s_t: [(t, s_m, v_ms)])."""
+    # 21/12: BO diem trung/qua gan (<3 m). Vi du that: sau_cat_a cach P5_cho
+    # 0,7 m va nam LECH VE PHIA SAU -> doan dau mang huong 18 do, nguoc 154
+    # do voi huong dung cho 172 do, lam tau "quay ngoat" dung mot nhip roi
+    # moi di tiep (nguoi dung phat hien tren ARR1/ARR2).
+    loc = [path[0]]
+    for p in path[1:]:
+        if dis_m(loc[-1], p) >= 3.0:
+            loc.append(p)
+    if len(loc) < 2:
+        loc = [path[0], path[-1]]
+    path = loc
     seg = [dis_m(path[i], path[i + 1]) for i in range(len(path) - 1)]
     S = sum(seg) - cat_ngan_cuoi_m
     v0, vc, ve = v_vao_kt * KT, v_chay_kt * KT, v_cuoi_kt * KT
