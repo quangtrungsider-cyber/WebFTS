@@ -335,6 +335,32 @@ def main():
     kq("14. DEP bam khong che toc do SID khi leo", not xau14, ct
        + (f"; vi pham: {xau14[:5]}" if xau14 else ""))
 
+    # [15] Khi tau DI dang lineup tren duong CHC thi tau DI ke tiep PHAI da roi
+    #      ben va dang lan. Nguoi dung phat hien 21/12: tau sau chi hien ra SAU
+    #      moc lineup cua tau truoc 2,5-6,5 s -> nhin tren ban do thay moi luc
+    #      chi co mot tau tren mat dat. Nguyen nhan: tong hanh trinh mat dat
+    #      162 s DAI HON nhip 150 s, ma tau lai duoc tao dung 150 s mot lan.
+    #      Do doc lap tu vet: moc lineup = mau dau tien nam trong 60 m quanh
+    #      dau duong CHC 25L.
+    DAU25L = tuple(md["diem"]["dau_25L"])
+    thu_tu_dep = sorted(dep, key=lambda c: mau[c][0][0] if mau.get(c) else 9e9)
+    xau15, som = [], []
+    for k in range(len(thu_tu_dep) - 1):
+        c, ke = thu_tu_dep[k], thu_tu_dep[k + 1]
+        ds = mau.get(c, [])
+        t_lineup = next((x[0] for x in ds if dis_m((x[1], x[2]), DAU25L) < 60), None)
+        if t_lineup is None or not mau.get(ke):
+            continue
+        t_hien = mau[ke][0][0]
+        if t_hien >= t_lineup:
+            xau15.append((c, ke, f"hien sau lineup {t_hien - t_lineup:.1f}s"))
+        else:
+            som.append(round(t_lineup - t_hien, 1))
+    kq("15. Tau DI ke tiep da lan truoc khi tau truoc lineup", not xau15,
+       (f"{len(som)}/{len(thu_tu_dep)-1} cap dat, tau sau da lan duoc "
+        f"{min(som):.0f}-{max(som):.0f} s truoc moc lineup" if som else "khong do duoc")
+       + (f"; loi: {xau15[:4]}" if xau15 else ""))
+
     # ---------------- CSV ----------------
     plan = json.load(open(os.path.join(HERE, R["san_pham"]["plan"]), encoding="utf-8"))
     pl = {p["callsign"]: p for p in plan["arr"]}

@@ -16,7 +16,7 @@ Chạy: `IC Kich_ban_TSN-LT_NEW/VVTS-48F-TS426`
 | `_tsn48_common.py` | Hàm dùng chung (calib + gen); verifier KHÔNG dùng |
 | `_calib_vvts48f.py` → `.calib.json` | Đo ETE tới TS426 + tính ngược mốc thả |
 | `_gen_vvts48f.py` → `VVTS-48F-TS426.scn` | Sinh kịch bản (19.715 dòng) |
-| `_verify_vvts48f.py` → `.kiemchung.csv` | Kiểm chứng độc lập 14 mục + CSV |
+| `_verify_vvts48f.py` → `.kiemchung.csv` | Kiểm chứng độc lập 15 mục + CSV |
 | `tsn48_bada_toc_do_cat_canh.json` | Tốc độ cất cánh trích từ file `.OPF` của BADA 3.16 |
 
 ## 2. Bốn phát hiện về dữ liệu nguồn (đo được, không phải giả định)
@@ -66,7 +66,7 @@ mục 6) nên phải hiệu chuẩn theo từng chuyến, không gộp theo cặ
   ETE dài nhất 2.619 s + 229 s tiếp cận = 2.848 s. Mốc 2.800 s ban đầu cắt mất
   15/24 chuyến; nay để **3.600 s**.
 
-## 4. Kết quả kiểm chứng — 14/14 mục ĐẠT
+## 4. Kết quả kiểm chứng — 15/15 mục ĐẠT
 
 | # | Mục | Kết quả |
 |---|---|---|
@@ -80,6 +80,7 @@ mục 6) nên phải hiệu chuẩn theo từng chuyến, không gộp theo cặ
 | 8 | Không tàu kẹt trên không | 0 |
 | 13 | **IAS cổng 10 NM / 5 NM theo quy định 3.10.2** | **10 NM: 167–179 kt (TB 171) · 5 NM: 150–157 kt (TB 153)** |
 | 14 | **Chuyến đi bám khống chế tốc độ SID khi leo** | 22/24 chuyến có khống chế tăng dần, **IAS tăng 25–93 kt**; không chuyến nào vượt trần quá 15 kt |
+| 15 | **Tàu đi kế tiếp đã lăn trước khi tàu trước lineup** | 23/23 cặp đạt, tàu sau đã lăn được **105 s** trước mốc lineup |
 
 Mục 13 đo **IAS thật trích từ vết**, không đọc lại lệnh trong kịch bản: cả 24
 chuyến nằm trong dải quy định (10 NM 160–180 kt, 5 NM 150–160 kt) và phân tán
@@ -134,10 +135,12 @@ File kịch bản từ 1.495 → **19.715 dòng** (phần tăng là chuỗi MOVE
 | 9 | ARR về bến 80 và biến mất sau ~10 s | 24/24 |
 | 10 | DEP lăn ra từ bến 14 | 24/24 |
 | 11 | ARR cắt qua 25L chỉ sau khi DEP cùng cặp vượt cuối CHC | 24/24 cặp |
-| 12 | Phân cách trên mặt đất ≥ 30 m | **min 302 m** (VJC1630–VJC134) |
+| 12 | Phân cách trên mặt đất ≥ 30 m | **min 173 m** (VJC890–KAL470, t=258 s) |
 
-Mục 12 đáng chú ý: dù 48 tàu dùng chung hai tuyến lăn, khoảng cách gần nhất
-vẫn **302 m** — nhịp 150 s đủ rộng để không có hai tàu cùng lúc trên một tuyến.
+Mục 12: khoảng cách gần nhất **173 m**, giữa hai chuyến đi liên tiếp lúc t=258 s
+(tàu trước đang trên đường CHC, tàu sau đang lăn tới điểm chờ) — vẫn gấp gần 6
+lần ngưỡng 30 m. Trước khi dời mốc rời bến (mục 8) con số này là 302 m, vì khi
+ấy mặt đất mỗi lúc chỉ có một tàu.
 
 ## 7. Sáu phát hiện khi sửa tốc độ tiếp cận và tốc độ chạy đà (21/12)
 
@@ -272,3 +275,38 @@ vẫn hợp lệ (không phải chạy lại 70 phút).
 ghi đúng khống chế 172 kt, lịch bay đúng, nhưng tàu bay 290 kt. Chỉ có đo IAS
 thật từ vết (mục 13) mới lộ ra. Lần đầu mục 13 cho hai cổng trùng số y hệt nhau,
 dễ tưởng lỗi đo — soi vết 1 Hz thì đúng là lỗi thật.
+
+## 8. Thời điểm rời bến của chuyến đi (21/12, người dùng phát hiện)
+
+Người dùng quan sát trên bản đồ: *"tàu bay đã lineup lên đường CHC rồi mà tàu
+sau chưa xuất hiện"*, và hỏi lại nhịp 2,5 phút có đúng không.
+
+**Nhịp thì đúng.** Đo lại: giãn cách chạy đà giữa hai chuyến đi liên tiếp
+**140–158 s, trung bình 150,1 s**; nhịp xuất hiện tại bến 149–153 s.
+
+**Nhưng quan sát cũng đúng, và nó chỉ ra một điểm chưa thực tế.** Một chuyến đi
+mất **162 giây** từ lúc hiện ở bến 14 tới lúc chạy đà (lăn 127,5 s + chờ/lên
+đường CHC 34,5 s) — **dài hơn nhịp 150 s**. Mốc rời bến khi ấy đặt theo công
+thức *"tới điểm chờ đúng lúc được phép vào đường CHC"*, tức tàu **không chờ giây
+nào** tại S1. Hệ quả đo được: tàu sau chỉ hiện ra **sau** mốc lineup của tàu
+trước **2,5–6,5 giây**, nên mặt đất lúc nào cũng chỉ có một tàu.
+
+Theo quyết định của người dùng, nay **tàu sau rời bến ngay khi tàu trước đã lên
+đường CHC** (cộng lề 10 s để không có hai tàu cùng ở vị trí dừng chờ — đường lăn
+chưa mô hình hoá hàng chờ nhiều vị trí). Đây là mức sớm tối đa mà vẫn chỉ cần
+một vị trí dừng chờ.
+
+| | Trước | Sau |
+|---|---|---|
+| Tàu sau rời bến | **sau** mốc lineup 2,5–6,5 s | **trước** mốc lineup 99–117 s |
+| Chờ tại điểm chờ S1 | ~0 s | 99–117 s (chuyến đầu 0,5 s) |
+| Nhịp chạy đà | 145–157 s (TB 150,1) | 140–158 s (TB 150,1) — **không đổi** |
+| Số tàu trên mặt đất | 1 | 1 đang lăn/chờ + 1 trên đường CHC |
+
+Thêm **mục kiểm chứng 15**: đo mốc lineup từ vết (mẫu đầu tiên nằm trong 60 m
+quanh đầu đường CHC 25L) rồi đòi tàu đi kế tiếp phải đã xuất hiện trước đó.
+Kết quả đo thật: **23/23 cặp đạt, tàu sau đã lăn được 105 giây** trước mốc
+lineup của tàu trước.
+
+Kịch bản TSN-2CAP-25LR **không** dính lỗi này: DEP2 hiện lúc 150 s và đã lăn
+khoảng 95 giây trước khi DEP1 lineup.

@@ -63,6 +63,10 @@ def main():
     # ---------- Hinh hoc mat dat (dung chung voi TSN-2CAP-25LR) ----------
     D, LAN, BEN = doc_mat_dat()
     NHIP = float(LAN["nhip_move_s"])
+    # Le an toan: tau DI ke tiep chi toi vi tri dung cho S1 sau khi tau truoc
+    # da ra khoi S1 (len duong CHC) it nhat chung nay giay. Chi co MOT vi tri
+    # dung cho nen day la rang buoc cung.
+    LE_VAO_CHO_S = 10.0
     duong_lan_ra = [tuple(BEN["stand14"]), tuple(D["dau_N"]), tuple(D["giao_N_S1"]),
                     tuple(D["S1_truoc_cho"]), tuple(D["S1_cho_25L"])]
     duong_len_chc = [tuple(D["S1_cho_25L"]), tuple(D["dau_25L"])]
@@ -133,7 +137,7 @@ def main():
     # Cap i: DEP(i) di cung nhip voi ARR(i), lap lai dung bien dao cua
     # TSN-2CAP-25LR: DK1 vao CHC sau khi ARR vuot them; DK2 chay da sau khi
     # ARR cham banh +30 s; DK3 ARR cat qua 25L sau khi DEP vuot cuoi CHC.
-    t_ra_truoc = None
+    t_ra_truoc = t_tren_chc_truoc = None
     for d in rules["dep"]:
         acid, wps = d["callsign"], chuoi[("DEP", d["sid"])]
         i = d["thu_tu"]
@@ -147,9 +151,21 @@ def main():
                                  0.0, nhip=NHIP)
         T_ra = t_thu
         t_lineup_can = (m["t_thr"] if m else d["t_cat_canh_s"])
-        t_bat_dau = max(0.0, t_lineup_can - T_ra - 2.0)
-        if t_ra_truoc is not None:          # giu nhip roi ben, khong chong cho
-            t_bat_dau = max(t_bat_dau, t_ra_truoc + float(tp["dep_interval_s"]) - 1.0)
+        # Moc MUON NHAT: toi diem cho dung luc duoc phep vao CHC (DK1).
+        t_muon_nhat = max(0.0, t_lineup_can - T_ra - 2.0)
+        # Truoc 21/12 lay dung moc nay -> tau khong cho giay nao tai S1, va vi
+        # tong hanh trinh mat dat (162 s) DAI HON nhip 150 s nen tau sau chi
+        # hien ra SAU khi tau truoc da len duong CHC 2,5-6,5 s: nhin tren ban
+        # do thay moi luc chi co mot tau, khong giong thuc te.
+        # Nay (nguoi dung chot 21/12): tau sau ROI BEN ngay khi tau truoc da
+        # len duong CHC, cong le an toan -- luon co 1 tau dang lan + 1 tau tren
+        # CHC. Day la muc som toi da ma van chi can MOT vi tri dung cho: neu
+        # som hon nua thi hai tau cung o S1 (duong lan chua mo hinh hang cho).
+        t_bat_dau = t_muon_nhat
+        if t_tren_chc_truoc is not None:
+            t_bat_dau = min(t_muon_nhat,
+                            max(0.0, t_tren_chc_truoc + LE_VAO_CHO_S - T_ra))
+            t_bat_dau = max(t_bat_dau, t_ra_truoc + NHIP)   # giu thu tu roi ben
         t_ra_truoc = t_bat_dau
 
         hdg0 = bearing(tuple(BEN["stand14"]), tuple(D["dau_N"]))
@@ -189,10 +205,13 @@ def main():
         t_vuot_cuoi = t_roll + float(calib.get("chay_da", {}).get(d["type"], 62.0))
         if m:
             m["t_vuot_cuoi"] = t_vuot_cuoi
+        t_tren_chc_truoc = t_tren_chc
         plan["dep"].append({"callsign": acid, "type": d["type"], "sid": d["sid"],
                             "t_lan_ra_s": round(t_bat_dau, 1),
                             "t_toi_cho_s": round(t_toi_cho, 1),
-                            "t_chay_da_s": round(t_roll, 1)})
+                            "t_len_chc_s": round(t_tren_chc, 1),
+                            "t_chay_da_s": round(t_roll, 1),
+                            "t_cho_tai_S1_s": round(t_len - t_toi_cho, 1)})
 
     # ---------- DK3: ARR cat qua 25L -> ben 80 -> xoay 161 -> DEL sau 10 s ----------
     for a in rules["arr"]:
