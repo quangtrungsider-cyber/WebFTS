@@ -75,3 +75,35 @@ CHC — thông tin trực tiếp phục vụ bài toán sequencing.
   khai thác thật — cần đối chiếu lịch bay thực tế nếu dùng cho báo cáo chính thức.
 - Khống chế alt/speed tại các điểm cung rẽ kế thừa từ điểm có số liệu phía sau
   (`nguon_khong_che: ke_thua_diem_sau`, `can_xac_nhan: true`).
+
+## 6. Bổ sung pha mặt đất — nhân biên đạo TSN-2CAP-25LR cho 24 cặp (21/12)
+
+Theo yêu cầu người dùng, kịch bản 48 chuyến nay **lặp đúng biên đạo của
+TSN-2CAP-25LR** cho từng cặp i = 1…24:
+
+| Pha | Diễn biến |
+|---|---|
+| DEP(i) | Lăn từ **bến 14** → đường N → S1 → dừng chờ **mũi 326°** |
+| DK1 | ARR(i) vượt thềm 25R → DEP(i) vào đường CHC, mũi **249°** |
+| DK2 | ARR(i) chạm bánh **+30 s** → DEP(i) chạy đà, bốc tại 1,2 NM, bay SID |
+| ARR(i) | Thoát P5 ~50 kt → giảm dần về 0 tại điểm chờ trước 25L |
+| DK3 | DEP(i) vượt cuối CHC → ARR(i) **cắt qua 25L** → S8 → V → **bến 80**, xoay **161°**, **DEL sau 10 s** |
+
+Hiệu chuẩn bổ sung (đo thật, không đặt tay):
+- **Chạm bánh sau TS426**: DOVIN 116 s · NIXIV 120 s · PTH 124 s · SAPEN 162 s.
+- **Chạy đà vượt cuối 25L**: 63 s (thân rộng A333/A359/B77W/B789) · 65 s (thân hẹp).
+- Bẫy ghi nhận: probe cất cánh **bị engine xoá ngay tại waypoint cuối** trước
+  khi kịp ghi mẫu vượt cuối CHC → phải thêm điểm xa 20 NM mới đo được.
+
+File kịch bản từ 1.495 → **17.618 dòng** (phần tăng là chuỗi MOVE lăn 0,5 s/lệnh).
+
+### Kết quả: 12/12 mục ĐẠT (thêm 4 mục mặt đất)
+| # | Mục | Kết quả |
+|---|---|---|
+| 9 | ARR về bến 80 và biến mất sau ~10 s | 24/24 |
+| 10 | DEP lăn ra từ bến 14 | 24/24 |
+| 11 | ARR cắt qua 25L chỉ sau khi DEP cùng cặp vượt cuối CHC | 24/24 cặp |
+| 12 | Phân cách trên mặt đất ≥ 30 m | **min 302 m** (VJC226–RBA382) |
+
+Mục 12 đáng chú ý: dù 48 tàu dùng chung hai tuyến lăn, khoảng cách gần nhất
+vẫn **302 m** — nhịp 150 s đủ rộng để không có hai tàu cùng lúc trên một tuyến.

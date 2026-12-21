@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import math
-import os
+import os  # noqa: F401  (dung trong doc_du_lieu/doc_mat_dat)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KT = 0.514444
@@ -118,6 +118,55 @@ def dong_addwpt(acid, wps):
         if w.get("flyover"):
             ra.append(f"ADDWPT {acid} FLYBY")
     return ra
+
+
+# ===================== PHA MAT DAT (lay tu TSN-2CAP-25LR) =====================
+# Dung CHUNG mot nguon su that: tsn_2cap_25lr_rules.json (toa do taxi + tham so
+# do nguoi dung cung cap va da kiem chung 20/20 muc).
+def doc_mat_dat():
+    r = json.load(open(os.path.join(HERE, "tsn_2cap_25lr_rules.json"), encoding="utf-8"))
+    return r["diem"], r["lan"], r["nguon"]["ben_do"]
+
+
+def chuoi_move(acid, t0, path, v_vao_kt, v_chay_kt, v_cuoi_kt=0.0,
+               decel_ms2=1.2, nhip=0.5, cat_ngan_cuoi_m=0.0):
+    """Phat MOVE moi `nhip` giay doc path [(lat,lon)...]; toc do THAT trong
+    lenh (engine da va ho-Mach 18/12). Loc diem cach nhau <3 m (bay quay ngoat
+    21/12). Tra ve (lenh[], t_ket_thuc)."""
+    loc = [path[0]]
+    for p in path[1:]:
+        if kc_m(loc[-1], p) >= 3.0:
+            loc.append(p)
+    if len(loc) < 2:
+        loc = [path[0], path[-1]]
+    path = loc
+    seg = [kc_m(path[i], path[i + 1]) for i in range(len(path) - 1)]
+    S = sum(seg) - cat_ngan_cuoi_m
+    v0, vc, ve = v_vao_kt * KT, v_chay_kt * KT, v_cuoi_kt * KT
+    lenh, t, s, v = [], 0.0, 0.0, v0
+    while s < S - 0.05:
+        d_phanh = max(0.0, (v * v - ve * ve) / (2 * decel_ms2))
+        if S - s <= d_phanh + v * nhip:
+            v_moi = max(ve, math.sqrt(max(0.0, v * v - 2 * decel_ms2 * v * nhip)))
+        elif v > vc:
+            v_moi = max(vc, v - decel_ms2 * nhip)
+        else:
+            v_moi = min(vc, v + 0.8 * nhip)
+        s = min(S, s + (v + v_moi) / 2 * nhip)
+        v = v_moi
+        t += nhip
+        du, idx = s, 0
+        while idx < len(seg) - 1 and du > seg[idx]:
+            du -= seg[idx]; idx += 1
+        f = min(1.0, du / seg[idx]) if seg[idx] > 0 else 1.0
+        pos = (path[idx][0] + (path[idx + 1][0] - path[idx][0]) * f,
+               path[idx][1] + (path[idx + 1][1] - path[idx][1]) * f)
+        hdg = bearing(path[idx], path[idx + 1])
+        lenh.append((t0 + t, f"MOVE {acid},{pos[0]:.7f},{pos[1]:.7f},0,{hdg:.1f},{v / KT:.1f}"))
+        if v <= ve + 0.01 and s >= S - 0.05:
+            break
+    lenh.append((t0 + t + nhip, lenh[-1][1].rsplit(",", 1)[0] + ",0.0"))
+    return lenh, t0 + t + nhip
 
 
 def so_alt(a):

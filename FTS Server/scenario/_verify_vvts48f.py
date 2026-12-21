@@ -170,6 +170,76 @@ def main():
                 lien = 0
     kq("8. Khong tau ket tren khong", not ket, f"ket: {ket[:5]}" if ket else "0 tau")
 
+    # ---------- PHA MAT DAT (giong TSN-2CAP-25LR) ----------
+    md = json.load(open(os.path.join(HERE, "tsn_2cap_25lr_rules.json"), encoding="utf-8"))
+    BEN80 = tuple(md["nguon"]["ben_do"]["stand80"])
+    BEN14 = tuple(md["nguon"]["ben_do"]["stand14"])
+    P5CHO = tuple(md["diem"]["P5_cho"])
+    S1CHO = tuple(md["diem"]["S1_cho_25L"])
+
+    # [9] ARR ve toi ben 80 va BIEN MAT (DEL) trong 10-30 s sau khi do
+    xau9, ve_ben = [], 0
+    for c in arr:
+        ds = mau.get(c, [])
+        if not ds:
+            continue
+        k = next((i for i, x in enumerate(ds) if dis_m((x[1], x[2]), BEN80) < 40), None)
+        if k is None:
+            xau9.append((c, "khong toi ben 80")); continue
+        ve_ben += 1
+        ton = ds[-1][0] - ds[k][0]
+        if ton > 30:
+            xau9.append((c, f"nam lai {ton:.0f}s sau khi do"))
+    kq("9. ARR ve ben 80 va bien mat sau ~10 s", not xau9,
+       f"{ve_ben}/{len(arr)} tau ve ben" + (f"; loi: {xau9[:4]}" if xau9 else ""))
+
+    # [10] DEP xuat phat tu ben 14
+    xau10 = [c for c in dep if not mau.get(c)
+             or dis_m((mau[c][0][1], mau[c][0][2]), BEN14) > 60]
+    kq("10. DEP lan ra tu ben 14", not xau10,
+       f"{len(dep)-len(xau10)}/{len(dep)} dat" + (f"; loi: {xau10[:4]}" if xau10 else ""))
+
+    # [11] ARR chi cat qua 25L SAU khi DEP cung cap vuot cuoi CHC
+    cuoi25L_lon = 106.636825
+    xau11 = []
+    dep_theo_tt = {d["thu_tu"]: d["callsign"] for d in R["dep"]}
+    arr_theo_tt = {a["thu_tu"]: a["callsign"] for a in R["arr"]}
+    for i, ca in arr_theo_tt.items():
+        cd = dep_theo_tt.get(i)
+        if not cd or ca not in mau or cd not in mau:
+            continue
+        t_end = next((x[0] for x in mau[cd] if x[2] <= cuoi25L_lon and x[3] < 2000), None)
+        da_dung = False
+        t_cross = None
+        for k, x in enumerate(mau[ca]):
+            d = dis_m((x[1], x[2]), P5CHO)
+            if d < 25 and x[3] < 30:
+                da_dung = True
+            elif da_dung and d > 25:
+                t_cross = x[0]; break
+        if t_end is not None and t_cross is not None and t_cross < t_end - 1.0:
+            xau11.append((ca, round(t_cross), round(t_end)))
+    kq("11. ARR cat qua 25L sau khi DEP vuot cuoi CHC", not xau11,
+       f"{len(arr_theo_tt)-len(xau11)}/{len(arr_theo_tt)} cap dat"
+       + (f"; som: {xau11[:4]}" if xau11 else ""))
+
+    # [12] Phan cach tren mat dat giua MOI cap tau >= 30 m
+    tren_dat = {}
+    for c, ds in mau.items():
+        for x in ds:
+            if x[3] < 30:
+                tren_dat.setdefault(round(x[0]), []).append((c, x[1], x[2]))
+    min_d, cap_min = 9e9, None
+    for t, ds in tren_dat.items():
+        for i in range(len(ds)):
+            for j in range(i + 1, len(ds)):
+                d = dis_m((ds[i][1], ds[i][2]), (ds[j][1], ds[j][2]))
+                if d < min_d:
+                    min_d, cap_min = d, (ds[i][0], ds[j][0], t)
+    kq("12. Phan cach tren mat dat >= 30 m", min_d >= 30,
+       f"min {min_d:.0f} m" + (f" giua {cap_min[0]}-{cap_min[1]} tai t={cap_min[2]}s"
+                               if cap_min else ""))
+
     # ---------------- CSV ----------------
     plan = json.load(open(os.path.join(HERE, R["san_pham"]["plan"]), encoding="utf-8"))
     pl = {p["callsign"]: p for p in plan["arr"]}

@@ -110,15 +110,28 @@ def main():
         for w in wps:
             kk = min(range(len(ds)), key=lambda k: kc_m((ds[k][1], ds[k][2]), (w["lat"], w["lon"])))
             t_wp.append(ds[kk][0])
+        # Moc CHAM BANH + trang thai luc cham: de ban giao sang pha lan MOVE
+        # giong TSN-2CAP-25LR (alt < 20 ft, tinh tu sau khi qua TS426).
+        k_td = next((k for k in range(k426, len(ds)) if ds[k][3] < 20), None)
+        td = None
+        if k_td is not None:
+            t, la, lo, alt, cas, hdg = ds[k_td]
+            td = {"dt_tu_TS426_s": round(t - ds[k426][0], 1), "lat": la, "lon": lo,
+                  "hdg": hdg, "gs_kt": cas}
         do_duoc[f"{star}|{typ}"] = {"ete_s": ds[k426][0], "sai_so_m": round(d426),
-                                    "t_waypoint": t_wp, "vet": ds}
+                                    "t_waypoint": t_wp, "vet": ds, "cham": td}
         print(f"  {star:10s} {typ:5s}: ETE toi TS426 = {ds[k426][0]:7.1f} s "
-              f"(lech {d426:4.0f} m)")
+              f"(lech {d426:4.0f} m) | cham banh sau TS426 "
+              f"{td['dt_tu_TS426_s'] if td else '?'} s")
 
     # --- suy ra lich tha cho tung chuyen ARR ---
     ra = {"cap": {}, "chuyen": {}}
     for k, v in do_duoc.items():
-        ra["cap"][k] = {"ete_s": v["ete_s"], "sai_so_m": v["sai_so_m"]}
+        ra["cap"][k] = {"ete_s": v["ete_s"], "sai_so_m": v["sai_so_m"],
+                        "cham": v["cham"]}
+    # Chay da cua tung loai tau DI do boi script rieng (nhanh, 400 s sim)
+    import _calib_vvts48f_dep
+    ra["chay_da"] = _calib_vvts48f_dep.do_chay_da(rules, chay_sim)
 
     for a in rules["arr"]:
         key = f"{a['star']}|{a['type']}"

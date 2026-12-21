@@ -21,8 +21,8 @@ from datetime import datetime
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _tsn48_common import (DAU_25L, HDG_25L, HERE, MA_PTB, bearing, chuoi_day_du,
-                           diem_theo_hdg, doc_du_lieu, dong_addwpt, dong_defwpt,
-                           in_gio, kc_m, so_alt)
+                           chuoi_move, diem_theo_hdg, doc_du_lieu, doc_mat_dat,
+                           dong_addwpt, dong_defwpt, in_gio, kc_m, so_alt)
 
 
 def main():
@@ -44,6 +44,18 @@ def main():
     for p in sorted(dung):
         for d in dong_defwpt(chuoi[p], da_co):
             em(0.0, d)
+
+    # ---------- Hinh hoc mat dat (dung chung voi TSN-2CAP-25LR) ----------
+    D, LAN, BEN = doc_mat_dat()
+    NHIP = float(LAN["nhip_move_s"])
+    duong_lan_ra = [tuple(BEN["stand14"]), tuple(D["dau_N"]), tuple(D["giao_N_S1"]),
+                    tuple(D["S1_truoc_cho"]), tuple(D["S1_cho_25L"])]
+    duong_len_chc = [tuple(D["S1_cho_25L"]), tuple(D["dau_25L"])]
+    duong_cat_qua = [tuple(D["P5_cho"]), tuple(D["sau_cat_a"]), tuple(D["S8"]),
+                     tuple(D["S8_b"]), tuple(D["V_cuoi"]), tuple(BEN["stand80"])]
+    lift = diem_theo_hdg(DAU_25L, HDG_25L, float(tp["chay_da_m"]))
+    cap_dep = {d["thu_tu"]: d for d in rules["dep"]}
+    moc = {}            # thu_tu -> cac moc thoi gian cua cap
 
     # ---------- LUONG DEN ----------
     for a in rules["arr"]:
@@ -72,30 +84,109 @@ def main():
         em(t0 + 1, f"LNAV {acid} ON")
         em(t0 + 1, f"VNAV {acid} ON")
         em(t0 + 1, f"SPD {acid} {spd0}")
-        # Luoi an toan: xoa sau khi da cham banh (tranh tau nam lai tren CHC)
-        em(a["T_target_TS426_s"] + 600.0, f"DEL {acid}")
+
+        # ----- PHA MAT DAT (giong TSN-2CAP-25LR) -----
+        cap = calib["cap"].get(f"{a['star']}|{a['type']}", {})
+        cham = cap.get("cham")
+        if cham:
+            t_td = a["T_target_TS426_s"] + cham["dt_tu_TS426_s"]
+            em(t_td, f"DELRTE {acid}")
+            # Xa da: ve 50 kt truoc diem vacate, tu 20 m truoc P5_a giam DAN ve 0
+            p_cham = (cham["lat"], cham["lon"])
+            L_ab = kc_m(p_cham, tuple(D["P5_a"]))
+            f20 = max(0.0, (L_ab - 20.0) / L_ab)
+            p20 = (p_cham[0] + (D["P5_a"][0] - p_cham[0]) * f20,
+                   p_cham[1] + (D["P5_a"][1] - p_cham[1]) * f20)
+            mv_a, t_a = chuoi_move(acid, t_td, [p_cham, p20], cham["gs_kt"],
+                                   50.0, 50.0, decel_ms2=1.6, nhip=NHIP)
+            duong_vao = [p20, tuple(D["P5_a"]), tuple(D["P5_b"]),
+                         tuple(D["P5_c"]), tuple(D["P5_cho"])]
+            S_b = sum(kc_m(duong_vao[i], duong_vao[i + 1]) for i in range(len(duong_vao) - 1))
+            mv_b, t_cho = chuoi_move(acid, t_a, duong_vao, 50.0, 50.0, 0.0,
+                                     decel_ms2=(50.0 * 0.514444) ** 2 / (2 * S_b),
+                                     nhip=NHIP)
+            for t, x in mv_a[:-1] + mv_b:
+                em(t, x)
+            moc[a["thu_tu"]] = {"t_td": t_td, "t_thr": t_td - 4.5, "t_cho_P5": t_cho,
+                                "acid_arr": acid}
         plan["arr"].append({"callsign": acid, "type": a["type"], "star": a["star"],
                             "diem_tha": diem_tha, "t_spawn_s": round(t0, 1),
                             "ete_s": c["ete_s"], "t_target_TS426_s": a["T_target_TS426_s"],
-                            "che_do": c["che_do"]})
+                            "che_do": c["che_do"],
+                            "t_cham_banh_s": round(moc.get(a["thu_tu"], {}).get("t_td", 0), 1)})
 
-    # ---------- LUONG DI ----------
-    lift = diem_theo_hdg(DAU_25L, HDG_25L, float(tp["chay_da_m"]))
+    # ---------- LUONG DI: lan tu ben 14 -> cho S1 -> vao CHC -> chay da ----------
+    # Cap i: DEP(i) di cung nhip voi ARR(i), lap lai dung bien dao cua
+    # TSN-2CAP-25LR: DK1 vao CHC sau khi ARR vuot them; DK2 chay da sau khi
+    # ARR cham banh +30 s; DK3 ARR cat qua 25L sau khi DEP vuot cuoi CHC.
+    t_ra_truoc = None
     for d in rules["dep"]:
         acid, wps = d["callsign"], chuoi[d["sid"]]
-        t0 = d["t_cat_canh_s"] + tp["dep_start_time_s"]
+        i = d["thu_tu"]
+        m = moc.get(i)
         spd_roll = 180 if d["type"] in ("B77W", "B789", "A359", "A333", "B78X") else 160
-        em(t0, f"CRE {acid},{d['type']},{DAU_25L[0]},{DAU_25L[1]},{HDG_25L},0,0")
-        em(t0 + 1, f"ADDWPT {acid} FLYOVER")
-        em(t0 + 1, f"ADDWPT {acid} {lift[0]:.7f},{lift[1]:.7f} 35 {spd_roll}")
-        em(t0 + 1, f"ADDWPT {acid} FLYBY")
+        # thu lan ra de biet mat bao lau tu ben 14 den diem cho
+        _thu, t_thu = chuoi_move(acid, 0.0, duong_lan_ra, 0, float(LAN["v_thang_kt"]),
+                                 0.0, nhip=NHIP)
+        T_ra = t_thu
+        t_lineup_can = (m["t_thr"] if m else d["t_cat_canh_s"])
+        t_bat_dau = max(0.0, t_lineup_can - T_ra - 2.0)
+        if t_ra_truoc is not None:          # giu nhip roi ben, khong chong cho
+            t_bat_dau = max(t_bat_dau, t_ra_truoc + float(tp["dep_interval_s"]) - 1.0)
+        t_ra_truoc = t_bat_dau
+
+        hdg0 = bearing(tuple(BEN["stand14"]), tuple(D["dau_N"]))
+        em(t_bat_dau, f"CRE {acid},{d['type']},{BEN['stand14'][0]},{BEN['stand14'][1]},"
+                      f"{hdg0:.1f},0,0")
+        mv, t_toi_cho = chuoi_move(acid, t_bat_dau + 2.0, duong_lan_ra, 0,
+                                   float(LAN["v_thang_kt"]), 0.0, nhip=NHIP)
+        for t, x in mv:
+            em(t, x)
+        em(t_toi_cho + NHIP, f"MOVE {acid},{D['S1_cho_25L'][0]},{D['S1_cho_25L'][1]},"
+                             f"0,{LAN['hdg_cho_S1']},0.0")
+        # DK1: vao duong CHC sau khi ARR vuot them
+        t_len = max(t_lineup_can, t_toi_cho) + NHIP
+        mv2, t_tren_chc = chuoi_move(acid, t_len, duong_len_chc, 0,
+                                     float(LAN["v_len_chc_kt"]), 0.0, nhip=NHIP)
+        for t, x in mv2:
+            em(t, x)
+        em(t_tren_chc + NHIP, f"MOVE {acid},{DAU_25L[0]},{DAU_25L[1]},0,{HDG_25L},0.0")
+        # DK2: chay da 30 s sau khi ARR cham banh
+        t_roll = max((m["t_td"] + 30.0) if m else d["t_cat_canh_s"],
+                     t_tren_chc + 2 * NHIP)
+        em(t_roll, f"ADDWPT {acid} FLYOVER")
+        em(t_roll, f"ADDWPT {acid} {lift[0]:.7f},{lift[1]:.7f} 35 {spd_roll}")
+        em(t_roll, f"ADDWPT {acid} FLYBY")
         for x in dong_addwpt(acid, wps[1:]):     # bo diem DER, bay thang tu lift
-            em(t0 + 1, x)
-        em(t0 + 1, f"LNAV {acid} ON")
-        em(t0 + 1, f"VNAV {acid} ON")
-        em(t0 + 1, f"SPD {acid} {spd_roll}")
+            em(t_roll, x)
+        em(t_roll, f"LNAV {acid} ON")
+        em(t_roll, f"VNAV {acid} ON")
+        em(t_roll, f"SPD {acid} {spd_roll}")
+        t_vuot_cuoi = t_roll + float(calib.get("chay_da", {}).get(d["type"], 62.0))
+        if m:
+            m["t_vuot_cuoi"] = t_vuot_cuoi
         plan["dep"].append({"callsign": acid, "type": d["type"], "sid": d["sid"],
-                            "t_cat_canh_s": t0})
+                            "t_lan_ra_s": round(t_bat_dau, 1),
+                            "t_toi_cho_s": round(t_toi_cho, 1),
+                            "t_chay_da_s": round(t_roll, 1)})
+
+    # ---------- DK3: ARR cat qua 25L -> ben 80 -> xoay 161 -> DEL sau 10 s ----------
+    for a in rules["arr"]:
+        m = moc.get(a["thu_tu"])
+        if not m:
+            continue
+        acid = m["acid_arr"]
+        t_cross = max(m.get("t_vuot_cuoi", m["t_cho_P5"]), m["t_cho_P5"]) + NHIP
+        mv3, t_ben = chuoi_move(acid, t_cross, duong_cat_qua, 0,
+                                float(LAN["v_thang_kt"]), 0.0, nhip=NHIP)
+        for t, x in mv3:
+            em(t, x)
+        em(t_ben + NHIP, f"MOVE {acid},{BEN['stand80'][0]},{BEN['stand80'][1]},0,161.0,0.0")
+        em(t_ben + NHIP + 10.0, f"DEL {acid}")
+        for p in plan["arr"]:
+            if p["callsign"] == acid:
+                p["t_cat_qua_s"] = round(t_cross, 1)
+                p["t_ve_ben80_s"] = round(t_ben, 1)
 
     # ---------- xuat ----------
     lenh.sort(key=lambda x: x[0])
