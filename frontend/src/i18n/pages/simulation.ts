@@ -26,6 +26,8 @@ export const simulation = {
 
     // Trình quản lý (2 cột): cây thư mục + chi tiết
     'launcher.rootFolder': 'Mặc định / Chưa phân loại',
+    'launcher.refresh': 'Tải lại',
+    'launcher.refreshHint': 'Tải lại danh sách kịch bản (không cần F5 cả trang)',
     'launcher.newFolder': 'Thư mục mới',
     'launcher.newFolderPrompt': 'Tên thư mục mới (không dấu cách, chữ/số/_/-):',
     'launcher.renameFolder': 'Đổi tên thư mục',
@@ -119,6 +121,8 @@ export const simulation = {
     'launcher.run': 'Run scenario',
 
     'launcher.rootFolder': 'Default / Uncategorized',
+    'launcher.refresh': 'Refresh',
+    'launcher.refreshHint': 'Reload the scenario list (no full page refresh needed)',
     'launcher.newFolder': 'New folder',
     'launcher.newFolderPrompt': 'New folder name (no spaces; letters/digits/_/-):',
     'launcher.renameFolder': 'Rename folder',

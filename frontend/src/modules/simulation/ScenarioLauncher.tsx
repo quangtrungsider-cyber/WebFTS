@@ -461,6 +461,12 @@ const ScenarioLauncher: React.FC = () => {
     loadFiles();
   }, []);
 
+  // Mo panel la tu lam moi danh sach (kich ban vua sinh/doi ten o noi khac
+  // se hien ngay, khong phai F5 ca trang) -- bo sung 21/12.
+  useEffect(() => {
+    if (isLauncherOpen) loadFiles();
+  }, [isLauncherOpen]);
+
   // Sync selectedFileName with initialFile parameter (handles both .scn and bare stem name)
   useEffect(() => {
     if (initialFile && files.length > 0) {
@@ -857,23 +863,33 @@ const ScenarioLauncher: React.FC = () => {
                   onChange={e => setSearchQuery(e.target.value)}
                   aria-label={t('launcher.searchPlaceholder')}
                 />
-                {isAdmin && (
-                  <div className="launcher-manager__toolbar">
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".scn"
-                      className="u-hidden"
-                      onChange={handleImportScenarioFile}
-                    />
-                    <Button size="sm" variant="ghost" icon="fa-folder-plus" onClick={handleNewFolder} disabled={busyAction}>
-                      {t('launcher.newFolder')}
-                    </Button>
-                    <Button size="sm" variant="ghost" icon="fa-upload" onClick={handleImportScenarioClick} disabled={uploading} loading={uploading}>
-                      {uploading ? t('launcher.importing') : t('launcher.import')}
-                    </Button>
-                  </div>
-                )}
+                <div className="launcher-manager__toolbar">
+                  {/* Tải lại danh sách mà không phải F5 cả trang (21/12) */}
+                  <Button
+                    size="sm" variant="ghost" icon="fa-rotate"
+                    onClick={loadFiles} disabled={loading} loading={loading}
+                    title={t('launcher.refreshHint')}
+                  >
+                    {t('launcher.refresh')}
+                  </Button>
+                  {isAdmin && (
+                    <>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept=".scn"
+                        className="u-hidden"
+                        onChange={handleImportScenarioFile}
+                      />
+                      <Button size="sm" variant="ghost" icon="fa-folder-plus" onClick={handleNewFolder} disabled={busyAction}>
+                        {t('launcher.newFolder')}
+                      </Button>
+                      <Button size="sm" variant="ghost" icon="fa-upload" onClick={handleImportScenarioClick} disabled={uploading} loading={uploading}>
+                        {uploading ? t('launcher.importing') : t('launcher.import')}
+                      </Button>
+                    </>
+                  )}
+                </div>
 
                 <div className="launcher-tree">
                   {loading && <LoadingState />}
