@@ -75,9 +75,11 @@ export class MapDisplay {
             return;
         }
 
-        // Get saved style from storage, or use default
-        const savedStyle = storage.get<string>(this.STORAGE_KEY_STYLE);
-        const initialStyle = savedStyle || this.DEFAULT_STYLE;
+        // 21/12 (yêu cầu người dùng): LUÔN khởi động bằng MapTiler Satellite
+        // + key mặc định — bỏ qua style đã lưu (style offline do fallback
+        // phiên trước hoặc URL thiếu key từng làm mỗi lần F5 báo lỗi rồi
+        // rơi về offline). Đổi style giữa phiên vẫn hoạt động bình thường.
+        const initialStyle = this.DEFAULT_STYLE;
         this.currentStyle = initialStyle;
 
         // Get saved view settings (center and zoom) from storage
@@ -262,7 +264,11 @@ export class MapDisplay {
                 `Reason: ${detail}. Usually a network/TLS issue reaching the host, or an invalid/inactive API key. ` +
                 'Falling back to the offline basemap.'
             );
-            this.changeMapStyle(this.OFFLINE_STYLE);
+            // Chuyển TẠM sang offline, KHÔNG lưu vào storage — trước đây
+            // changeMapStyle() ghi đè style đã chọn bằng offline, khiến lựa
+            // chọn Satellite bị mất sau một lần rớt mạng thoáng qua.
+            this.currentStyle = this.OFFLINE_STYLE;
+            this.map?.setStyle(this.OFFLINE_STYLE);
             return;
         }
 
