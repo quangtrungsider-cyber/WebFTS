@@ -220,6 +220,23 @@ def main():
     kq("C11. ROT cham banh -> vuot moc P5 <= 66 s", not xau11,
        f"vi pham: {xau11}" if xau11 else "2/2 dat")
 
+    # C12 (21/12, quy dinh 3.10.2): IAS tai cong 10NM trong [155,185] va
+    # 5NM trong [145,165] (CAS xap xi GS/(1+0.02*alt_kft), khong gio; +-5kt).
+    xau12 = []
+    for a in ("ARR1", "ARR2"):
+        ds = pos(a)
+        for ten, d_nm, lo_, hi in (("10NM", 10.0, 155, 185), ("5NM", 5.0, 145, 165)):
+            best = min((x for x in ds if x[3] > 100),
+                       key=lambda x: abs(dis_m((x[1], x[2]),
+                           (D["TS25R"][0], D["TS25R"][1])) / 1852.0 - d_nm),
+                       default=None)
+            if best is None: xau12.append((a, ten, None)); continue
+            cas = best[4] / (1 + 0.02 * best[3] / 1000.0)
+            if not (lo_ <= cas <= hi):
+                xau12.append((a, ten, round(cas)))
+    kq("C12. IAS cong 10NM [160-180] / 5NM [150-160] (3.10.2, +-5kt)",
+       not xau12, f"vi pham: {xau12}" if xau12 else "2/2 ARR dat ca 2 cong")
+
     hong = [t for t, d in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
     if hong:

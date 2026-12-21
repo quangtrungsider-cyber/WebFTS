@@ -120,6 +120,9 @@ def main():
         em(0.0, x)
     for w in ("TS424", "TS25R", "TSTD"):
         em(0.0, f"DEFWPT {w},{D[w][0]},{D[w][1]}")
+    # Cong 5NM theo quy dinh 3.10.2: tren truc final, 1600ft (3 do), 158kt
+    gate5 = diem_theo_hdg(D["TS25R"], bearing(D["TS25R"], D["TS424"]), 5 * 1852.0)
+    em(0.0, f"DEFWPT GATE5NM,{gate5[0]:.7f},{gate5[1]:.7f}")
     for w, (la, lo) in CH["defwpt"].items():
         em(0.0, f"DEFWPT {w},{la},{lo}")
 
@@ -138,6 +141,7 @@ def main():
         t0 = tau[acid]["t_cre_s"]
         em(t0, f"CRE {acid},{tau[acid]['type']},{D['TS426'][0]},{D['TS426'][1]},249,2825,180")
         em(t0 + 1, f"ADDWPT {acid} TS424 2025 162")
+        em(t0 + 1, f"ADDWPT {acid} GATE5NM 1600 158")
         em(t0 + 1, f"ADDWPT {acid} TS25R 50 140")
         em(t0 + 1, f"ADDWPT {acid} TSTD 0 140")
         em(t0 + 1, f"LNAV {acid} ON")

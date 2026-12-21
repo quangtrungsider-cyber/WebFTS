@@ -66,7 +66,14 @@ def chay_sim(scn_text, ten, t_end):
     return out
 
 
+def bearing_(p, q):
+    import math as m
+    dy=(q[0]-p[0])*111132.0; dx=(q[1]-p[1])*111320.0*m.cos(m.radians(p[0]))
+    return (m.degrees(m.atan2(dx,dy))+360)%360
+
+
 def main():
+    g5 = diem_theo_hdg(D["TS25R"], bearing_(D["TS25R"], D["TS424"]), 5*1852.0)
     # ---- Probe A: ha canh ------------------------------------------------
     arr = "\n".join([
         "00:00:00.00>DTMULT 1",
@@ -75,6 +82,8 @@ def main():
         f"00:00:00.00>DEFWPT TSTD,{D['TSTD'][0]},{D['TSTD'][1]}",
         f"00:00:00.00>CRE PROBA,A321,{D['TS426'][0]},{D['TS426'][1]},249,2825,180",
         "00:00:01.00>ADDWPT PROBA TS424 2025 162",
+        f"00:00:01.00>DEFWPT GATE5NM,{g5[0]:.7f},{g5[1]:.7f}",
+        "00:00:01.00>ADDWPT PROBA GATE5NM 1600 158",
         "00:00:01.00>ADDWPT PROBA TS25R 50 140",
         "00:00:01.00>ADDWPT PROBA TSTD 0 140",
         "00:00:01.00>LNAV PROBA ON",
