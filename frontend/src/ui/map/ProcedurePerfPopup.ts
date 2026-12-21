@@ -162,7 +162,26 @@ function procLayerIds(map: maplibregl.Map): string[] {
   return layers.filter((l) => PROC_LINE_LAYER.test(l.id)).map((l) => l.id);
 }
 
+/** Con tro dang tren mot tau bay? Tau bay LUON duoc uu tien hon duong bay:
+ *  bam vao tau bay nam de len duong PTB khong duoc mo bang thong tin PTB
+ *  (nguoi dung bao 21/12/2026). Dung ban kinh rong hon mot chut so voi icon
+ *  de bat ca phan nhan ben canh. */
+function trungTauBay(map: maplibregl.Map, e: MapMouseEvent): boolean {
+  if (!map.getLayer("aircraft-points")) return false;
+  const r = HIT_PX + 4;
+  const box: [maplibregl.PointLike, maplibregl.PointLike] = [
+    [e.point.x - r, e.point.y - r],
+    [e.point.x + r, e.point.y + r],
+  ];
+  try {
+    return map.queryRenderedFeatures(box, { layers: ["aircraft-points"] }).length > 0;
+  } catch {
+    return false;
+  }
+}
+
 function hit(map: maplibregl.Map, e: MapMouseEvent): Props[] {
+  if (trungTauBay(map, e)) return [];
   const layers = procLayerIds(map);
   if (layers.length === 0) return [];
   const box: [maplibregl.PointLike, maplibregl.PointLike] = [
