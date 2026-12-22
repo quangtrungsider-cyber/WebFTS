@@ -127,7 +127,17 @@ def main():
         raise SystemExit("[LOI] chua co calib -- chay _calib_vvlt_2cap.py truoc")
     cal = G.doc(CALIB)
 
-    cao_ft = round(r["duong_chc"]["23L"]["nguong_elev_m"] * 3.280839895)
+    # Cao do MAT DAT dung chung cho moi pha lan: 50 m = 164 ft (dac ta nguoi
+    # dung 2026-12-22, trung voi nguong 23R trong bo quy tac).
+    #
+    # KHONG lay tu `duong_chc.23L.nguong_elev_m`: truong do ghi 60,2 m (198 ft),
+    # cao hon nguong 23R toi 10 m du hai duong CHC song song chi cach ~400 m
+    # tren dia hinh bang phang. 28 ben do cung trai 26,90-57,34 m (88-188 ft)
+    # tren cung mot san do. Day la gia tri z THO tu KML (do cao mo hinh/dia
+    # hinh), khong phai cao do san bay khao sat -> can don vi thiet ke xac nhan
+    # truoc khi dung lam cao do khai thac.
+    cao_ft = round(r["duong_chc"]["23R"]["nguong_elev_m"] * 3.280839895)
+    assert cao_ft == 164, f"cao do mat dat phai la 164 ft, dang la {cao_ft}"
     thr23r = (r["duong_chc"]["23R"]["nguong_lat"], r["duong_chc"]["23R"]["nguong_lon"])
     der23l = (r["duong_chc"]["23L"]["der_lat"], r["duong_chc"]["23L"]["der_lon"])
     hdg_chc = G.brg([r["duong_chc"]["23L"]["nguong_lon"], r["duong_chc"]["23L"]["nguong_lat"]],
