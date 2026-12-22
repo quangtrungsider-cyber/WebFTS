@@ -54,6 +54,15 @@ def create_app():
         static_folder=Path(__file__).parent / "static",
     )
     app.config["SECRET_KEY"] = "WebATM_ui_secret_key"
+    # Nạp lại template khi tệp .html đổi, không phải khởi động lại dịch vụ.
+    # Mặc định Flask chỉ tự nạp lại khi debug=True; ở chế độ thường Jinja giữ
+    # template trong bộ nhớ nên mọi sửa đổi index.html chỉ hiện sau khi khởi
+    # động lại — đã làm mất thời gian nhiều lần (22/12). Máy này vừa là máy
+    # phát triển vừa là máy chạy thật nên việc sửa template là thường xuyên.
+    # Chi phí: Jinja kiểm tra thời điểm sửa tệp mỗi lần kết xuất, không đáng kể
+    # so với một lần gián đoạn dịch vụ.
+    app.config["TEMPLATES_AUTO_RELOAD"] = True
+    app.jinja_env.auto_reload = True
 
     # Configure Flask and Werkzeug logging to use WebATM logger
     logger = get_logger("app")
