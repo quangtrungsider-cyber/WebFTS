@@ -93,3 +93,35 @@ nghiệm cách ly trên cùng một SID: trước 183 kt ở mọi độ cao; sa
 3.000 ft và 230 kt tại 6.000 ft**, khớp đúng khống chế. Sinh lại kịch bản và
 chạy lại toàn bộ: **20/20 mục ĐẠT**, không mục nào thoái lui.
 Chi tiết: `BaoCao_KiemChung_VVTS_48F.md` mục 7.
+
+## Cập nhật 22/12/2026 (lần 5) — 21/21 ĐẠT: đính chính DK1
+Người dùng định chính **đặc tả do chính mình đưa ra trước đó**: *"Sau khi tàu bay
+hạ cánh thứ 1 vượt qua đầu thềm đường CHC 25R thì tàu bay cất cánh thứ 1 được
+phép lăn đến điểm 10.823362, 106.668623 và dừng chờ…"* — điều kiện này **sai**.
+
+**25L và 25R là hai đường CHC riêng biệt** (tim cách 365 m). Tàu bay vào 25L và
+dừng chờ tại đầu 25L **không xung đột** với tàu đang hạ cánh trên 25R; sự phụ
+thuộc giữa hai đường CHC là về **tiếp cận song song**, không phải về việc vào vị
+trí chờ. Không có cơ sở khai thác nào buộc tàu đi phải chờ tàu đến vượt thềm.
+
+**Ràng buộc thật sự bắt buộc** là một đường CHC không thể có hai tàu cùng lúc.
+DK1 nay: *DEP vào đường CHC 25L và dừng chờ mũi 249° ngay khi tới điểm chờ, chỉ
+đợi nếu tàu cất cánh trước chưa vượt cuối đường CHC* (lề 10 giây).
+
+| | Trước | Sau |
+|---|---|---|
+| DEP1 rời điểm chờ | 223 s (sau mốc ARR1 vượt thềm 214 s) | **137 s** — trước 77 s |
+| DEP2 rời điểm chờ | 381 s (sau mốc ARR2 vượt thềm 371 s) | **330 s** — trước 41 s |
+| Chạy đà DEP1 / DEP2 | 259 / 417 s | 259 / 417 s — **không đổi** (DK2 giữ nguyên) |
+
+Hai mục kiểm chứng đổi/thêm:
+- **DK1.1 / DK1.2** đảo chiều: nay kiểm *tàu đi lên đường CHC **không phải chờ**
+  tàu đến vượt thềm*. Nếu ràng buộc cũ lẻn lại thì tàu đi luôn rời chờ **sau**
+  mốc đó và mục kiểm báo hỏng. (DK1.1 chỉ ghi nhận số đo vì chuyến đầu lăn từ
+  bến lúc t=0; DK1.2 mới là mục chặn lỗi — đo được **330 s < 371 s**.)
+- **C15 mới**: không có hai tàu đi cùng lúc trên đường CHC 25L — đo khoảng chiếm
+  dụng 25L từ vết, cách nhau **44,0 giây**.
+
+Không mục nào thoái lui: ROT, vacate, wake, phân cách mặt đất, tốc độ tiếp cận
+đều giữ nguyên kết quả. Bộ 48 lần chuyến đã sửa cùng lúc (xem
+`BaoCao_KiemChung_VVTS_48F.md` mục 10).

@@ -90,11 +90,25 @@ def main():
     for i, (arr, dep) in enumerate((("ARR1", "DEP1"), ("ARR2", "DEP2"))):
         da, dd = pos(arr), pos(dep)
         t_thr = t_vuot_lon(da, D["TS25R"][1], alt_max=400)
-        # DK1: DEP roi diem cho S1 >= t_thr
+        # DK1 (sua 22/12): tau DI KHONG phai cho tau DEN vuot them 25R moi duoc
+        # len dau 25L -- 25L va 25R la hai duong CHC rieng (tim cach 365 m), tau
+        # vao 25L khong xung dot voi tau ha 25R. Muc kiem nay nay CHAN LOI TAI
+        # DIEN theo chieu NGUOC LAI: neu rang buoc cu len lai thi tau DI luon
+        # roi diem cho SAU moc t_thr.
         t_len = t_bat_dau_di(dd, D["S1_cho_25L"], 30.0)
-        kq(f"DK1.{i+1} {dep} len CHC sau khi {arr} vuot them",
-           t_len is not None and t_thr is not None and t_len >= t_thr - 1.0,
-           f"t_thr={t_thr and round(t_thr,1)} | {dep} roi cho luc {t_len and round(t_len,1)}")
+        som = (t_len is not None and t_thr is not None and t_len < t_thr)
+        if i == 0:
+            # DEP1 lan tu ben luc t=0 nen roi cho sau t_thr la do THOI GIAN LAN
+            # RA chu khong phai do rang buoc -> chi ghi nhan, khong danh gia.
+            kq(f"DK1.{i+1} {dep} len CHC khong phu thuoc {arr}", t_len is not None,
+               f"roi cho luc {t_len and round(t_len,1)}s "
+               f"(t_thr={t_thr and round(t_thr,1)}s; chuyen dau lan tu ben luc "
+               f"t=0 nen tre hon la binh thuong)")
+        else:
+            kq(f"DK1.{i+1} {dep} len CHC khong phai cho {arr} vuot them", som,
+               f"roi cho luc {t_len and round(t_len,1)}s, "
+               f"{'TRUOC' if som else 'SAU'} moc {arr} vuot them "
+               f"{t_thr and round(t_thr,1)}s")
         # DK2 (18/12): cang chinh cham 25R + 30 s -> chay da
         t_moc = next((t for t, la, lo, al, *_ in da if al < 30), None)
         t_roll = None
@@ -271,6 +285,32 @@ def main():
                 break
     kq("C14. Khong quay ngoat mui khi lan (<=90 do/giay)", not xau14,
        f"vi pham: {xau14} (acid, t, do)" if xau14 else "4/4 tau dat")
+
+    # C15 (them 22/12): KHONG duoc co hai tau DI cung luc tren duong CHC 25L.
+    # Day la rang buoc BAT BUOC thay cho DK1 cu ("cho ARR vuot them 25R" -- dac
+    # ta sai). Do khoang chiem dung 25L tu vet: tau o mat dat (alt < 50 ft),
+    # lech tim 25L < 30 m va nam trong pham vi duong CHC.
+    def lech_tim_25l(la, lo):
+        a, b = D["dau_25L"], D["cuoi_25L"]
+        by = (b[0] - a[0]) * 111132.0
+        bx = (b[1] - a[1]) * 111320.0 * math.cos(math.radians(a[0]))
+        py = (la - a[0]) * 111132.0
+        px = (lo - a[1]) * 111320.0 * math.cos(math.radians(a[0]))
+        return abs(bx * py - by * px) / math.hypot(bx, by)
+    khoang = {}
+    for acid in ("DEP1", "DEP2"):
+        ts = [t for t, la, lo, al, *_ in pos(acid)
+              if al < 50 and lech_tim_25l(la, lo) < 30 and lo >= D["cuoi_25L"][1] - 1e-4]
+        if ts:
+            khoang[acid] = (min(ts), max(ts))
+    cach = None
+    if len(khoang) == 2:
+        (t1a, t1b), (t2a, t2b) = khoang["DEP1"], khoang["DEP2"]
+        cach = t2a - t1b if t2a >= t1a else t1a - t2b
+    kq("C15. Khong co hai tau DI cung luc tren duong CHC 25L",
+       cach is not None and cach > 0,
+       f"khoang chiem dung cach nhau {cach:.1f} s" if cach is not None
+       else f"khong do duoc ({len(khoang)}/2 tau)")
 
     hong = [t for t, d in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")

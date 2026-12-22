@@ -19,6 +19,11 @@ CH = json.load(open(os.path.join(HERE, "tsn_2cap_25lr_chains.json"), encoding="u
 CAL = json.load(open(os.path.join(HERE, R["san_pham"]["calib"]), encoding="utf-8"))
 D = R["diem"]
 NHIP = R["lan"]["nhip_move_s"]
+# Le an toan: tau DI ke tiep chi VAO duong CHC 25L sau khi tau DI truoc da
+# vuot cuoi duong CHC chung nay giay (mot duong CHC khong the co hai tau cung
+# luc). Day la rang buoc thay cho dieu kien cu "cho ARR vuot them 25R" -- xem
+# ghi chu tai DK1 trong main().
+LE_VAO_CHC_S = 10.0
 KT = 0.514444  # kt -> m/s
 
 
@@ -206,8 +211,16 @@ def main():
 
         arr_acid = "ARR1" if i == 0 else "ARR2"
         ab = arr_bang[arr_acid]
-        # DK1: ARR vuot THR -> len dau 25L (khong som hon luc da toi diem cho)
-        t_dk1 = max(ab["t_thr"], t_het) + NHIP
+        # DK1 (sua 22/12 -- nguoi dung dinh chinh dac ta): len dau 25L va dung
+        # cho mui 249 NGAY KHI toi diem cho. KHONG cho ARR vuot them 25R: dac
+        # ta ban dau buoc cho la SAI vi 25L va 25R la HAI duong CHC rieng (tim
+        # cach 365 m) -- tau vao 25L khong xung dot voi tau ha 25R; phu thuoc
+        # giua hai duong CHC la ve TIEP CAN SONG SONG, khong phai ve viec vao
+        # vi tri cho. Rang buoc that su bat buoc: mot duong CHC khong the co
+        # hai tau cung luc -> DEP2 chi vao khi DEP1 da vuot cuoi duong CHC.
+        t_dk1 = t_het + NHIP
+        if i == 1 and "t_vuot_cuoi" in dep_cho.get("DEP1", {}):
+            t_dk1 = max(t_dk1, dep_cho["DEP1"]["t_vuot_cuoi"] + LE_VAO_CHC_S)
         if cat_ngan > 0:
             # Xuat phat tu DIEM DUNG THAT (cach S1_cho cat_ngan m) -> khong giat vi tri
             seg_cuoi = [D["S1_truoc_cho"], D["S1_cho_25L"]]
