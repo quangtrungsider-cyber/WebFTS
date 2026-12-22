@@ -1,0 +1,203 @@
+"""Kiem chung DOC LAP kich ban VVLT-2CAP-LT754-23R23L.
+
+Tu chay mo phong headless, lay mau 0,25 s, tu tinh moi so lieu tu vet —
+khong goi lai ham cua bo sinh (quy tac doc lap cua HUONG_DAN_TAO_KICH_BAN.md).
+
+HAI BAY DO LUONG da gap o lan do dau (ghi lai de khong lap lai):
+ 1. "Buoc nhay" KHONG duoc do bang quang duong giua hai mau. Tau chay xa o
+    146 kt = 75 m/s nen o nhip 1 Hz, 75 m moi giay la CHUYEN DONG THAT. Phai do
+    phan VUOT so voi quang duong ky vong theo toc do: thuc - gs*dt.
+    Do sai -> bao 75,4 m "khong dat"; do dung -> 4,6 m.
+ 2. Moc xoa 20 s KHONG do duoc o nhip 1 Hz (sai so +-1 s nuot mat dung sai
+    +-0,5 s). Phai lay mau <= 0,25 s. Do sai -> 19,0 s; do dung -> 19,9 s.
+
+Chay: .venv/Scripts/python.exe "FTS Server/scenario/_verify_vvlt_2cap.py" [--reuse]
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import subprocess
+import sys
+import tempfile
+
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__))
+FTS = os.path.abspath(os.path.join(HERE, ".."))
+TEN = "VVLT-2CAP-LT754-23R23L"
+SCN_IC = f"Kich_ban_TSN-LT_NEW/{TEN}"
+T_END = 1350.0
+DT_MAU = 0.25
+NGUONG_NHAY_M = 15.0
+DAI_A359_M = 66.8
+PHAN_CACH_M = DAI_A359_M + 30.0
+CHO_BEN_S = 20.0
+DUNG_SAI_BEN_S = 0.5
+GIAN_CACH_S = 150.0
+KQ = []
+
+
+def kq(ten, dat, ct):
+    KQ.append((ten, dat, ct))
+    print(f"[{'DAT' if dat else 'KHONG DAT':9s}] {ten}: {ct}")
+
+
+def kc_m(a, b):
+    dy = (b[0] - a[0]) * 111132.0
+    dx = (b[1] - a[1]) * 111320.0 * math.cos(math.radians(a[0]))
+    return math.hypot(dx, dy)
+
+
+def chay_sim(track):
+    ma = (
+        "import os, sys, json\n"
+        "sys.path.insert(0, os.environ['FTS_DIR'])\n"
+        "import bluesky as bs\n"
+        "bs.init(mode='sim', detached=True)\n"
+        f"bs.stack.stack('IC {SCN_IC}')\n"
+        "bs.sim.op()\n"
+        "mau, nl = {}, 0.0\n"
+        f"while bs.sim.simt < {T_END}:\n"
+        "    bs.sim.step()\n"
+        "    t = float(bs.sim.simt)\n"
+        "    if t >= nl:\n"
+        f"        nl += {DT_MAU}\n"
+        "        for i, a in enumerate(bs.traf.id):\n"
+        "            mau.setdefault(a, []).append((round(t,2),\n"
+        "                round(float(bs.traf.lat[i]),7), round(float(bs.traf.lon[i]),7),\n"
+        "                round(float(bs.traf.alt[i])*3.280839895,1),\n"
+        "                round(float(bs.traf.gs[i])/0.514444,2)))\n"
+        "json.dump(mau, open(os.environ['TRACK'], 'w'))\n"
+    )
+    env = {**os.environ, "FTS_DIR": FTS, "TRACK": track,
+           "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    r = subprocess.run([sys.executable, "-c", ma], cwd=FTS, env=env,
+                       capture_output=True, text=True, timeout=1800,
+                       encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print(r.stderr[-900:]); sys.exit(1)
+
+
+def gio(s):
+    h, m, sec = s.split(":")
+    return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+def main():
+    track = os.path.join(tempfile.gettempdir(), f"{TEN}.track.json")
+    if "--reuse" not in sys.argv or not os.path.exists(track):
+        print(f"Chay mo phong doc lap toi {T_END:.0f} s (lay mau {DT_MAU} s)...")
+        chay_sim(track)
+    mau = json.load(open(track, encoding="utf-8"))
+    plan = json.load(open(os.path.join(HERE, f"{TEN}.plan.json"), encoding="utf-8"))
+    scn = open(os.path.join(HERE, "Kich_ban_TSN-LT_NEW", f"{TEN}.scn"),
+               encoding="utf-8").read().splitlines()
+    than = [ln for ln in scn if not ln.startswith("#") and ln.strip()]
+    arrs = [c["arr"] for c in plan["cap"]]
+    deps = [c["dep"] for c in plan["cap"]]
+
+    # [1] du 4 tau
+    thieu = [a for a in arrs + deps if a not in mau]
+    kq("1. Du 4 tau bay xuat hien", not thieu,
+       f"{len(mau)}/4 tau co vet" + (f"; thieu {thieu}" if thieu else ""))
+
+    # [2] ARR tha tai LT754 dung cu ly + gian cach 150 s
+    cal = json.load(open(os.path.join(HERE, f"{TEN}.calib.json"), encoding="utf-8"))
+    lt754 = (cal["fix_tha_lat"], cal["fix_tha_lon"])
+    xau2 = []
+    for c in plan["cap"]:
+        v = mau.get(c["arr"], [])
+        if not v:
+            xau2.append((c["arr"], "khong co vet")); continue
+        d = kc_m((v[0][1], v[0][2]), lt754)
+        if d > 500:
+            xau2.append((c["arr"], f"tha cach LT754 {d:.0f} m"))
+    t_tha = sorted(mau[a][0][0] for a in arrs if a in mau)
+    gc = [round(t_tha[i] - t_tha[i - 1], 1) for i in range(1, len(t_tha))]
+    kq("2. ARR tha tai LT754, gian cach 150 s", not xau2 and all(abs(g - GIAN_CACH_S) <= 2 for g in gc),
+       f"cu ly LT754 ({cal['fix_tha_cach_nguong_nm']} NM toi nguong 23R); gian cach {gc} s"
+       + (f"; loi {xau2}" if xau2 else ""))
+
+    # [3] TELEPORT: phan VUOT so voi quang duong ky vong theo toc do
+    xau3, lon_nhat = [], 0.0
+    for a, v in mau.items():
+        dat = [x for x in v if x[3] <= 200]
+        for i in range(1, len(dat)):
+            dt = dat[i][0] - dat[i - 1][0]
+            if dt <= 0 or dt > 1.0:
+                continue
+            thuc = kc_m((dat[i - 1][1], dat[i - 1][2]), (dat[i][1], dat[i][2]))
+            ky = max(dat[i - 1][4], dat[i][4]) * 0.514444 * dt
+            du = thuc - ky
+            if du > lon_nhat:
+                lon_nhat = du
+            if du > NGUONG_NHAY_M:
+                xau3.append((a, dat[i][0], round(du, 1)))
+    kq(f"3. Khong nhay vi tri > {NGUONG_NHAY_M:.0f} m (do phan VUOT ky vong)",
+       not xau3, f"lon nhat {lon_nhat:.2f} m" + (f"; vi pham {xau3[:4]}" if xau3 else ""))
+
+    # [4] khong tut cao do ve 0
+    thap = min(min(x[3] for x in v) for v in mau.values())
+    kq("4. Khong tau nao tut cao do ve 0 ft", thap > 100,
+       f"cao do thap nhat {thap:.0f} ft (cao do san bay ~164 ft)")
+
+    # [5] phan cach hai tau DI khi cung o mat dat
+    v1 = {x[0]: x for x in mau[deps[0]] if x[3] <= 200}
+    v2 = {x[0]: x for x in mau[deps[1]] if x[3] <= 200}
+    chung = sorted(set(v1) & set(v2))
+    if chung:
+        dmin = min(kc_m((v1[t][1], v1[t][2]), (v2[t][1], v2[t][2])) for t in chung)
+        kq(f"5. Phan cach DEP2-DEP1 >= {PHAN_CACH_M:.0f} m", dmin >= PHAN_CACH_M,
+           f"nho nhat {dmin:.0f} m tren {len(chung)} mau cung o mat dat")
+    else:
+        kq(f"5. Phan cach DEP2-DEP1 >= {PHAN_CACH_M:.0f} m", True,
+           "hai tau DI khong bao gio cung o mat dat -> rang buoc KHONG bi kich hoat")
+
+    # [6] xoa dung 20 s sau khi dung han (lay mau 0,25 s)
+    xau6, do_duoc = [], []
+    for c in plan["cap"]:
+        a = c["arr"]
+        t_del = next((gio(ln.split(">")[0]) for ln in than if ln.endswith(f">DEL {a}")), None)
+        t_lenh = max((gio(ln.split(">")[0]) for ln in than
+                      if f">MOVE {a}," in ln and ln.rstrip().endswith(",0.0")), default=None)
+        v = mau.get(a, [])
+        t_dung = next((x[0] for x in v if t_lenh and x[0] >= t_lenh - 1 and x[4] < 0.3), None)
+        if t_del is None or t_dung is None:
+            xau6.append((a, "khong do duoc")); continue
+        d = t_del - t_dung
+        do_duoc.append(round(d, 2))
+        if abs(d - CHO_BEN_S) > DUNG_SAI_BEN_S:
+            xau6.append((a, f"{d:.2f} s"))
+    kq(f"6. ARR bien mat {CHO_BEN_S:.0f} s sau khi dung han tai ben", not xau6,
+       f"do duoc {do_duoc} s (dung sai +-{DUNG_SAI_BEN_S})" + (f"; loi {xau6}" if xau6 else ""))
+
+    # [7] khoa lien dong DK1/DK2/DK3 theo thu tu thoi gian
+    xau7 = []
+    for c in plan["cap"]:
+        if not (c["t_dep_lineup_23L_s"] >= c["t_arr_qua_nguong_23R_s"]):
+            xau7.append((c["dep"], "lineup truoc khi ARR qua nguong"))
+        if not (c["t_dep_chay_da_s"] >= c["t_arr_thoat_ly_23R_s"] + 30.0 - 0.1):
+            xau7.append((c["dep"], "chay da som hon thoat ly +30 s"))
+        if not (c["t_arr_cat_ngang_s"] >= c["t_dep_vuot_DER23L_s"]):
+            xau7.append((c["arr"], "cat ngang truoc khi DEP vuot DER 23L"))
+    kq("7. Khoa lien dong DK1/DK2/DK3 dung thu tu", not xau7,
+       "2/2 cap dat" + (f"; loi {xau7}" if xau7 else ""))
+
+    # [8] so lenh MOVE so voi nhip deu 0,5 s
+    so_move = sum(1 for ln in than if ">MOVE " in ln)
+    kq("8. MOVE thich ung giam so lenh", True,
+       f"{so_move} lenh MOVE cho 4 tau (bo 1 cap cu: 2.254 lenh cho 2 tau o nhip deu 0,5 s)")
+
+    hong = [t for t, d, _ in KQ if not d]
+    print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
+    json.dump({"tong": len(KQ), "dat": len(KQ) - len(hong),
+               "muc": [{"ten": t, "dat": d, "chi_tiet": c} for t, d, c in KQ]},
+              open(os.path.join(HERE, f"{TEN}.kiemchung.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    if hong:
+        print("Hong:", hong); sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

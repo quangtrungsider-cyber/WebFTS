@@ -1,0 +1,321 @@
+"""Sinh kich ban VVLT-2CAP-LT754-23R23L — 2 CAP cat/ha phu thuoc tai Long Thanh.
+
+Cau hinh LT2_C2_23R_ARR_23L_DEP (ConOps V4):
+  ha canh 23R (duong ngoai/Bac)  |  cat canh 23L (duong trong/Nam, sat T1)
+
+  Cap 1: HVN1230 (ARR1, A359) ha 23R -> ben 2 | HVN1231 (DEP1) ben 3 -> cat 23L
+  Cap 2: HVN1232 (ARR2, A359) ha 23R -> ben 6 | HVN1233 (DEP2) ben 4 -> cat 23L
+
+KHONG go tay toa do nao: moi diem doc tu routing_network.json (mang dinh tuyen
+lan VVLT), vatm_procedures_VVLT.geojson (SID/STAR/IAP) va BADA .OPF.
+
+Pha lan dung MOVE THICH UNG (_move_thich_ung.py): 322 lenh thay cho 1.277 lenh
+nhip deu 0,5 s ma lech tim duong lan van 3,98 m — xem bang do trong module do.
+
+Khoa lien dong (tinh tu moc DO DUOC, khong chot cung giay tinh):
+  DK1  DEP lineup 23L   <- ngay sau khi ARR cung cap qua nguong 23R
+  DK2  DEP chay da      <- duoi ARR thoat ly han 23R + 30 s
+  DK3  ARR cat ngang 23L<- sau khi DEP vuot DER 23L (TX08, nhanh A2->B10)
+  DK4  ARR bien mat     <- 20 s sau khi dung han tai ben
+
+Chay:  .venv/Scripts/python.exe "FTS Server/scenario/_gen_vvlt_2cap_23R23L.py"
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.insert(0, REPO)
+sys.path.insert(0, HERE)
+
+from WebATM.server.taxi_kinematics import integrate_path  # noqa: E402
+import _gen_vvlt_2chuyen as G  # noqa: E402
+import _calib_vvlt_2cap as C  # noqa: E402
+import _move_thich_ung as M  # noqa: E402
+
+TEN = "VVLT-2CAP-LT754-23R23L"
+SCN = os.path.join(HERE, "Kich_ban_TSN-LT_NEW", f"{TEN}.scn")
+CALIB = os.path.join(HERE, f"{TEN}.calib.json")
+PLAN = os.path.join(HERE, f"{TEN}.plan.json")
+
+GIAN_CACH_S = 150.0        # 2,5 phut giua hai cap
+TRE_CHAY_DA_S = 30.0       # DK2: sau khi duoi ARR thoat ly han 23R
+CHO_TAI_BEN_S = 20.0       # DK4: bien mat sau khi dung han
+LE_LINEUP_S = 2.0          # DK1: do tre cap huan lenh
+LE_CAT_NGANG_S = 2.0       # DK3
+NUA_THAN_A359_M = 33.4     # nua chieu dai A359 (66,8 m) -- tinh moc "duoi tau"
+DAI_A359_M = 66.8
+PHAN_CACH_HANG_CHO_M = 30.0
+
+CAP = [
+    {"arr": "HVN1230", "dep": "HVN1231", "ben_arr": "2", "ben_dep": "3"},
+    {"arr": "HVN1232", "dep": "HVN1233", "ben_arr": "6", "ben_dep": "4"},
+]
+LOAI = "A359"
+
+
+def nut(net, nid, stands):
+    """(lat, lon) — CHU Y: G.toa_do_nut tra [lon, lat], dao lai o day cho
+    thong nhat voi moi cho khac trong file nay (CRE, integrate_path deu
+    dung lat truoc)."""
+    p = G.toa_do_nut(net, nid, stands)
+    return (p[1], p[0])
+
+
+def chuoi_arr_toi_ben(r, net, ben):
+    """Chuoi nut lan vao cua tau DEN, doi duoi cho dung bai lan vao cua tung ben.
+
+    Chuoi mau trong bo quy tac di toi ben 2 qua lan D29. Ben 6 dung lan D26
+    (truong `vet_lan_vao` trong routing_network.json) nen phai doi doan duoi:
+    di tiep tren TWY D tu D29 ve D26 roi re vao TXL cua ben do.
+    """
+    goc = list(r["lan_mat_dat"]["den_23R"]["ghep_tuyen"]["chuoi_nut_ket_qua"])
+    lan = net["stands"][ben]["vet_lan_vao"]          # vd 'D29' / 'D26'
+    if goc[-1].startswith("STAND_"):
+        goc = goc[:-1]
+    # cat tu N_D_D29 tro di roi noi lai theo lan cua ben dich
+    try:
+        i = goc.index("N_D_D29")
+    except ValueError:
+        raise SystemExit("[LOI] chuoi mau khong co N_D_D29")
+    dau = goc[: i + 1]
+    if lan == "D29":
+        duoi = []
+    else:
+        so = int(lan[1:])
+        duoi = [f"N_D_D{k}" for k in range(28, so - 1, -1)]
+    return dau + duoi + [f"N_TXL_{lan}_M", f"N_TXL_{lan}_E", f"STAND_{ben}"]
+
+
+def chuoi_dep_tu_ben(r, net, ben):
+    """Chuoi nut lan ra cua tau DI, bat dau tu bai lan ra cua tung ben."""
+    goc = list(r["lan_mat_dat"]["di_23L"]["ghep_tuyen"]["chuoi_nut_ket_qua"])
+    lan = net["stands"][ben]["vet_lan_ra"]            # vd 'D28'
+    if goc[0].startswith("STAND_"):
+        goc = goc[1:]
+    i = goc.index(f"N_D_{lan}") if f"N_D_{lan}" in goc else None
+    if i is None:
+        raise SystemExit(f"[LOI] chuoi mau khong co N_D_{lan} cho ben {ben}")
+    return [f"STAND_{ben}", f"N_TXL_{lan}_E", f"N_TXL_{lan}_M"] + goc[i:]
+
+
+def tach_tai(chuoi, moc):
+    """Tach chuoi nut tai `moc`: tra (phan truoc ke ca moc, phan sau ke ca moc)."""
+    i = chuoi.index(moc)
+    return chuoi[: i + 1], chuoi[i:]
+
+
+def mau_lan(net, chuoi, bang, stands, v0, dec):
+    """Chuoi mau (t, lat, lon, hdg, spd) DA RUT GON theo nhip thich ung."""
+    wp = G.chuoi_lan(net, chuoi, bang, stands)
+    day = integrate_path(wp, v0_kt=v0, dt=0.5, max_dec_mps2=dec)
+    return M.rut_gon(day), wp
+
+
+def main():
+    r = G.doc(G.RULES)
+    net = G.doc(G.NET)
+    proc = G.doc(G.PROC)
+    stands = net["stands"]
+    bang = r["lan_mat_dat"]["bang_toc_do_kt"]
+    if not os.path.exists(CALIB):
+        raise SystemExit("[LOI] chua co calib -- chay _calib_vvlt_2cap.py truoc")
+    cal = G.doc(CALIB)
+
+    cao_ft = round(r["duong_chc"]["23L"]["nguong_elev_m"] * 3.280839895)
+    thr23r = (r["duong_chc"]["23R"]["nguong_lat"], r["duong_chc"]["23R"]["nguong_lon"])
+    der23l = (r["duong_chc"]["23L"]["der_lat"], r["duong_chc"]["23L"]["der_lon"])
+    hdg_chc = G.brg([r["duong_chc"]["23L"]["nguong_lon"], r["duong_chc"]["23L"]["nguong_lat"]],
+                    [der23l[1], der23l[0]])
+
+    bay_den = C.chuoi_tu_LT754(proc, r)
+    bay_di = G.chuoi_di(proc, r)
+    v_cat = G.vstall_to(LOAI) * 1.2 + 5.0
+
+    # --- do thoi gian lan cua tung chuyen (tat dinh, tu hinh hoc that) -------
+    lich = []
+    for k, cap in enumerate(CAP):
+        c_dep = chuoi_dep_tu_ben(r, net, cap["ben_dep"])
+        G.kiem_lien_tuc(net, c_dep)
+        d1, d2 = tach_tai(c_dep, "N_B1_HOLD")
+        m_ra, _ = mau_lan(net, d1, bang, stands, bang["Pushback"], G.DEC_TAXI)
+        m_lineup, _ = mau_lan(net, d2, bang, stands, 5.0, G.DEC_TAXI)
+
+        c_arr = chuoi_arr_toi_ben(r, net, cap["ben_arr"])
+        G.kiem_lien_tuc(net, c_arr)
+        a1, a2 = tach_tai(c_arr, "N_A2_HOLD_N")
+        # chay xa tu diem cham banh that (calib) vao dau RET
+        p_cham = (cal["lat_cham_banh"], cal["lon_cham_banh"])
+        p_ret = nut(net, a1[0], stands)
+        wp_roll = [(p_cham[0], p_cham[1], cal["gs_cham_banh_kt"]),
+                   (p_ret[0], p_ret[1], bang["RET"])]
+        m_roll = M.rut_gon(integrate_path(wp_roll, v0_kt=cal["gs_cham_banh_kt"],
+                                          dt=0.5, max_dec_mps2=G.DEC_ROLLOUT))
+        m_vao, _ = mau_lan(net, a1, bang, stands, bang["RET"], G.DEC_TAXI)
+        m_cat, _ = mau_lan(net, a2, bang, stands, bang["Crossing"], G.DEC_TAXI)
+        lich.append({"cap": k, **cap, "c_dep": c_dep, "c_arr": c_arr,
+                     "m_ra": m_ra, "m_lineup": m_lineup, "m_roll": m_roll,
+                     "m_vao": m_vao, "m_cat": m_cat,
+                     "T_ra": m_ra[-1][0], "T_lineup": m_lineup[-1][0],
+                     "T_roll": m_roll[-1][0], "T_vao": m_vao[-1][0],
+                     "T_cat": m_cat[-1][0]})
+
+    T_ra = lich[0]["T_ra"]
+    # Tau DEN bay LT754 -> cham banh het `t_cham`; qua nguong truoc do `dt_thr`
+    t_cham = cal["t_cham_banh_s"]
+    dt_thr = cal["cu_ly_ngang_toi_nguong_m"] / (cal["gs_cham_banh_kt"] * 0.514444)
+
+    # DEP1 roi ben luc 0; ARR1 tha sao cho qua nguong NGAY SAU khi DEP1 toi B1
+    t_dep0 = 0.0
+    t_arr0 = max(0.0, t_dep0 + T_ra + LE_LINEUP_S - (t_cham - dt_thr))
+
+    L, A = [], None
+    A = L.append
+    A("# @meta-start")
+    A(f"# @title: VVLT 2 cap — ha 23R tu LT754 / cat 23L (ConOps V4, TX08)")
+    A("# @tags: VVLT, 23R-23L, LT754, TX08, 2cap, MOVE-thich-ung")
+    A(f"# @desc: 2 cap cat/ha phu thuoc tai Long Thanh. ARR tha tai LT754 "
+      f"(10,50 NM truoc nguong 23R), gian cach {GIAN_CACH_S:.0f} s. DK1 lineup sau khi "
+      f"ARR qua nguong; DK2 chay da sau khi duoi ARR thoat ly 23R +{TRE_CHAY_DA_S:.0f} s; "
+      f"DK3 cat ngang 23L qua A2->B10 sau khi DEP vuot DER; DK4 bien mat sau "
+      f"{CHO_TAI_BEN_S:.0f} s tai ben. MOVE thich ung.")
+    A("# @meta-end")
+    A("00:00:00.00>DTMULT 1")
+    A("00:00:00.00>CDMETHOD STATEBASED")
+    A("00:00:00.00>RESO OFF")
+
+    plan = {"ten": TEN, "gian_cach_s": GIAN_CACH_S, "cao_do_ft": cao_ft,
+            "t_cham_banh_tu_LT754_s": t_cham, "cap": []}
+
+    for k, x in enumerate(lich):
+        t_dep = t_dep0 + k * GIAN_CACH_S
+        t_arr = t_arr0 + k * GIAN_CACH_S
+        dep, arr = x["dep"], x["arr"]
+        p0 = nut(net, x["c_dep"][0], stands)
+        hdg_day = 0.0 if stands[x["ben_dep"]]["day_lui_huong_mui"] == "NORTH" else 180.0
+
+        # ---------- DEP: day lui + lan ra toi B1 ----------
+        A(f"{G.fmt_t(t_dep)}>CRE {dep},{LOAI},{p0[0]:.7f},{p0[1]:.7f},"
+          f"{hdg_day:.1f},{cao_ft},0")
+        A(f"{G.fmt_t(t_dep + 0.5)}>SPD {dep} {bang['Pushback']}")
+        L.extend(M.lenh_move(dep, x["m_ra"], t_dep, cao_ft, G.fmt_t))
+        t_b1 = t_dep + x["T_ra"]
+        L.extend(M.lenh_dung(dep, x["m_ra"][-1], t_b1 + 0.5, cao_ft, G.fmt_t))
+
+        # ---------- ARR: bay LT754 -> cham banh ----------
+        t0, lon0, lat0, alt0, spd0, _ = bay_den[0]
+        hdg0 = G.brg([lon0, lat0], [bay_den[1][1], bay_den[1][2]])
+        A(f"{G.fmt_t(t_arr)}>CRE {arr},{LOAI},{lat0:.7f},{lon0:.7f},"
+          f"{hdg0:.1f},{alt0:.0f},{spd0 or 210:.0f}")
+        for ten, lon, lat, a, s, _src in bay_den[1:]:
+            nm = f"{lat:.7f},{lon:.7f}"
+            if a is not None and s is not None:
+                A(f"{G.fmt_t(t_arr + 1)}>ADDWPT {arr} {nm} {a:.0f} {s:.0f}")
+            elif a is not None:
+                A(f"{G.fmt_t(t_arr + 1)}>ADDWPT {arr} {nm} {a:.0f}")
+            else:
+                A(f"{G.fmt_t(t_arr + 1)}>ADDWPT {arr} {nm}")
+        A(f"{G.fmt_t(t_arr + 1)}>LNAV {arr} ON")
+        A(f"{G.fmt_t(t_arr + 1)}>VNAV {arr} ON")
+
+        t_thr = t_arr + t_cham - dt_thr          # moc qua nguong 23R
+        t_td = t_arr + t_cham                    # cham banh
+
+        # ---------- DK1: DEP lineup 23L ----------
+        t_lineup = max(t_thr + LE_LINEUP_S, t_b1 + 1.0)
+        L.extend(M.lenh_move(dep, x["m_lineup"], t_lineup, cao_ft, G.fmt_t))
+        t_tren_chc = t_lineup + x["T_lineup"]
+        L.extend(M.lenh_dung(dep, x["m_lineup"][-1], t_tren_chc + 0.5, cao_ft, G.fmt_t))
+
+        # ---------- ARR: chay xa + thoat ly RET2 + vao cho A2 ----------
+        A(f"{G.fmt_t(t_td + 0.5)}>DELRTE {arr}")
+        L.extend(M.lenh_move(arr, x["m_roll"], t_td + 0.5, cao_ft, G.fmt_t))
+        t_ret = t_td + 0.5 + x["T_roll"]
+        L.extend(M.lenh_move(arr, x["m_vao"], t_ret, cao_ft, G.fmt_t))
+        t_a2 = t_ret + x["T_vao"]
+        L.extend(M.lenh_dung(arr, x["m_vao"][-1], t_a2 + 0.5, cao_ft, G.fmt_t))
+        # duoi tau vuot han ranh gioi 23R: cong nua than tau o toc do RET
+        t_vacated = t_ret + NUA_THAN_A359_M / (bang["RET"] * 0.514444)
+
+        # ---------- DK2: DEP chay da ----------
+        t_roll_dep = max(t_vacated + TRE_CHAY_DA_S, t_tren_chc + 2.0)
+        A(f"{G.fmt_t(t_roll_dep)}>ADDWPT {dep} FLYOVER")
+        for ten, lon, lat, a, s, _src in bay_di:
+            nm = f"{lat:.7f},{lon:.7f}"
+            if a is not None and s is not None:
+                A(f"{G.fmt_t(t_roll_dep)}>ADDWPT {dep} {nm} {a:.0f} {s:.0f}")
+            else:
+                A(f"{G.fmt_t(t_roll_dep)}>ADDWPT {dep} {nm}")
+        A(f"{G.fmt_t(t_roll_dep)}>ADDWPT {dep} FLYBY")
+        A(f"{G.fmt_t(t_roll_dep)}>LNAV {dep} ON")
+        A(f"{G.fmt_t(t_roll_dep)}>VNAV {dep} ON")
+        A(f"{G.fmt_t(t_roll_dep)}>SPD {dep} {v_cat:.0f}")
+        # Tra quyen cho VNAV sau khi da lan: SPD dat swvnavspd=False nen neu
+        # khong phat lai, tau leo o toc do toi thieu BADA (bai hoc VVTS-48F).
+        A(f"{G.fmt_t(t_roll_dep + 20.0)}>VNAV {dep} ON")
+        t_der = t_roll_dep + float(r["lan_mat_dat"].get("thoi_gian_chay_da_s", 62.0))
+
+        # ---------- DK3: ARR cat ngang 23L qua A2->B10 ----------
+        t_cross = max(t_der + LE_CAT_NGANG_S, t_a2 + 1.0)
+        L.extend(M.lenh_move(arr, x["m_cat"], t_cross, cao_ft, G.fmt_t))
+        t_ben = t_cross + x["T_cat"]
+        L.extend(M.lenh_dung(arr, x["m_cat"][-1], t_ben + 0.5, cao_ft, G.fmt_t))
+
+        # ---------- DK4: bien mat sau 20 s tai ben ----------
+        A(f"{G.fmt_t(t_ben + 0.5 + CHO_TAI_BEN_S)}>DEL {arr}")
+
+        plan["cap"].append({
+            "cap": k + 1, "arr": arr, "dep": dep,
+            "ben_arr": x["ben_arr"], "ben_dep": x["ben_dep"],
+            "t_dep_roi_ben_s": round(t_dep, 1),
+            "t_dep_toi_B1_s": round(t_b1, 1),
+            "t_arr_spawn_LT754_s": round(t_arr, 1),
+            "t_arr_qua_nguong_23R_s": round(t_thr, 1),
+            "t_dep_lineup_23L_s": round(t_lineup, 1),
+            "t_dep_tren_CHC_s": round(t_tren_chc, 1),
+            "t_arr_cham_banh_s": round(t_td, 1),
+            "t_arr_thoat_ly_23R_s": round(t_vacated, 1),
+            "t_dep_chay_da_s": round(t_roll_dep, 1),
+            "t_dep_vuot_DER23L_s": round(t_der, 1),
+            "t_arr_cat_ngang_s": round(t_cross, 1),
+            "t_arr_toi_ben_s": round(t_ben, 1),
+            "t_arr_bien_mat_s": round(t_ben + 0.5 + CHO_TAI_BEN_S, 1),
+            "so_nut_arr": len(x["c_arr"]), "so_nut_dep": len(x["c_dep"]),
+        })
+
+    # sap xep theo thoi gian (lenh trong .scn phai tang dan)
+    def gio(ln):
+        h, m, s = ln.split(">", 1)[0].split(":")
+        return int(h) * 3600 + int(m) * 60 + float(s)
+    dau = [ln for ln in L if ln.startswith("#")]
+    than = sorted([ln for ln in L if not ln.startswith("#")], key=gio)
+    open(SCN, "w", encoding="utf-8", newline="\n").write("\n".join(dau + than) + "\n")
+
+    so_move = sum(1 for ln in than if ">MOVE " in ln)
+    plan["so_lenh"] = len(than)
+    plan["so_lenh_move"] = so_move
+    json.dump(plan, open(PLAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    print(f"{TEN}.scn: {len(than)} lenh ({so_move} MOVE), "
+          f"{os.path.getsize(SCN):,} byte")
+    for c in plan["cap"]:
+        print(f"  Cap {c['cap']}: {c['arr']}(ben {c['ben_arr']}) / "
+              f"{c['dep']}(ben {c['ben_dep']})")
+        print(f"     DEP roi ben {G.fmt_t(c['t_dep_roi_ben_s'])} -> B1 "
+              f"{G.fmt_t(c['t_dep_toi_B1_s'])} -> lineup {G.fmt_t(c['t_dep_lineup_23L_s'])} "
+              f"-> chay da {G.fmt_t(c['t_dep_chay_da_s'])}")
+        print(f"     ARR tha {G.fmt_t(c['t_arr_spawn_LT754_s'])} -> nguong "
+              f"{G.fmt_t(c['t_arr_qua_nguong_23R_s'])} -> cham "
+              f"{G.fmt_t(c['t_arr_cham_banh_s'])} -> cat ngang "
+              f"{G.fmt_t(c['t_arr_cat_ngang_s'])} -> ben "
+              f"{G.fmt_t(c['t_arr_toi_ben_s'])} -> DEL "
+              f"{G.fmt_t(c['t_arr_bien_mat_s'])}")
+
+
+if __name__ == "__main__":
+    main()
