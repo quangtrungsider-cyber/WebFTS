@@ -1,0 +1,2835 @@
+{
+ "ten": "VVLT-48CHUYEN-LT754-23R23L",
+ "mo_ta": "48 chuyen tai Long Thanh (VVLT) theo cau hinh LT2_C2_23R_ARR_23L_DEP: 24 chuyen ha canh CHC 23R theo STAR + IAP RNP Z RWY23R (ca 4 transition hoi tu tai LT754, gian cach 150,0 s) roi lan ve ben; 24 chuyen day lui khoi ben, lan ra CHC 23L va cat canh theo SID. BUOC 2 cua quy trinh 7 buoc trong FTS Server/scenario/HUONG_DAN_TAO_KICH_BAN.md — ho so luat, CHUA sinh kich ban.",
+ "buoc": "2/7 — ho so luat (rules). Buoc 3 (generator), 4 (hieu chuan), 5 (kiem chung doc lap), 6 (chay headless), 7 (bao cao) CHUA lam.",
+ "seed": 20261222,
+ "ngay_tao": "2026-12-22",
+ "nguon": {
+  "danh_sach_chuyen": "Bang_SID_STAR_VVLT.docx (nguoi dung cung cap) — 'D:/OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH/Coding/Code goc/Du an FTS/Tao kich ban/Kich ban TSN-LT/Bang_SID_STAR_VVLT.docx'; bang 0: 49 hang x 8 cot (hang 0 la tieu de), doc bang python-docx. Da kiem: dung 48 chuyen, 24 ARR + 24 DEP.",
+  "phuong_thuc_SID_STAR_IAP": "WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_VVLT.geojson, lop VVLT/PTB-CONCEPT-V4 (150 feature; nguon goc VVLT_PTB_3D.kmz; perf_src 'Bang ma hoa PTB Concept V4 + KMZ 3D nhom thiet ke (12/2026, du thao)')",
+  "phuong_thuc_KHONG_dung": "FTS Server/data/aixm/ — bo AIXM KHONG co phuong thuc 9M/9P va KHONG co CHC 23R. WebATM/server/vvlt_procedures.py cung KHONG dung: module do gan SID cho 23R va STAR cho 23L, NGUOC voi cau hinh nay.",
+  "hinh_hoc_san_bay": "FTS Server/data/aerodrome_layout/datasets/vietnam_kml_layout/normalized/airports/VVLT/ — routing_network.json (68 nut / 78 canh / 18 tuyen mau / 28 ben), runways.geojson, runway_labels.geojson, runway_centerlines.geojson, holding_positions.geojson (13), gates.geojson (28), taxiway_centerlines.geojson; nguon goc LongThanh_VVLT_FTS_Routing_v2.kml",
+  "khuon_mau_cau_truc": "FTS Server/scenario/vvlt_2chuyen_rules.json (kich ban 2 chuyen / 2 cap VVLT da nghiem thu)",
+  "loai_tau_bay": "Bang nguoi dung cung cap 2026-12-22 (48 chuyen / 7 loai); da kiem 10 loai nguoi dung neu deu co du 4 file BADA",
+  "quy_tac_engine": "FTS Server/scenario/HUONG_DAN_TAO_KICH_BAN.md phan 4 (bay cua engine mo phong)",
+  "chinh_sach_lan_mat_dat": "FTS Server/scenario/vvlt_conops_v4_overrides.json"
+ },
+ "cau_hinh": {
+  "id": "LT2_C2_23R_ARR_23L_DEP",
+  "ha_canh": "23R",
+  "cat_canh": "23L",
+  "giai_doan": "LT-2",
+  "nguon": "routing_network.json > cau_hinh_hieu_luc = 'LT2_C2_23R_ARR_23L_DEP'; goc la 09d_FTS_Ground_Rules (Active_Config) trong LongThanh_VVLT_FTS_Routing_v2.kml; nguoi dung xac nhan 2026-12-22",
+  "ghi_chu_quy_hoach": "CHC 23R (05L/23R) thuoc pha quy hoach 2CHC_BAC — CHUA XAY. Chi 05R/23L la GD1 (da xay). Kich ban nay mo phong cau hinh TUONG LAI hai duong CHC song song.",
+  "ghi_chu_xung_dot_du_lieu": "WebATM/server/vvlt_procedures.py dung quy uoc NGUOC LAI ('Departures use the R-end, arrivals the L-end' -> SID_RUNWAY_OF=23R, STAR_RUNWAY_OF=23L). Kich ban nay KHONG dung module do ma lay phuong thuc tu lop PTB-CONCEPT-V4, noi SID/IAP gan dung theo cap CHC trong chinh thu muc nguon."
+ },
+ "duong_chc": {
+  "23R": {
+   "vai_tro": "ha canh",
+   "nguong_lat": 10.7980091,
+   "nguong_lon": 107.0536339,
+   "nguong_elev_m": 50.0,
+   "der_lat": 10.7767867,
+   "der_lon": 107.0240198,
+   "der_elev_m": 50.0,
+   "dai_m": 4000.0,
+   "rong_m": 45.0,
+   "true_brg": 234.1,
+   "pha_quy_hoach": "2CHC_BAC (Runway B 05L/23R — quy hoach, chua xay)",
+   "nguon_toa_do": "runway_labels.geojson (THR 23R / THR 05L); do lai cu ly nguong-DER bang Vincenty WGS-84 = 4000,0 m, khop runways.geojson; doi chieu DOC LAP voi diem cuoi chang 'LT752-RW23R' cua IAP RNP Z RWY23R: lech 0,0 m",
+   "nguon_true_brg": "course_true cua chang 'LT752-RW23R' va 'LT754-LT752' = 234,1 do; CHC 05R/23L cong bo True_BRG 234,07 — lech 0,03 do",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "nguong_elev_m va der_elev_m = 50,0 m la GIA TRI MAC DINH cua KML quy hoach (moi nguong 'Master Plan' deu ghi tron 50,0 m, khong co thuoc tinh Elev_m). Xem muc cao_do_mat_dat."
+  },
+  "23L": {
+   "vai_tro": "cat canh",
+   "nguong_lat": 10.7950806,
+   "nguong_lon": 107.0557806,
+   "nguong_elev_m": 60.2,
+   "der_lat": 10.7738583,
+   "der_lon": 107.0261667,
+   "der_elev_m": 46.8,
+   "dai_m": 4000.0,
+   "rong_m": 45.0,
+   "true_brg": 234.07,
+   "pha_quy_hoach": "GD1 (da xay)",
+   "tora_toda_asda_lda_m": 4000,
+   "pcr": "1322/R/A/W/T",
+   "nguon_toa_do": "runway_labels.geojson (THR 23L Elev_m 60,2 / THR 05R Elev_m 46,8 — cao do THAT); DER 23L trung diem dau chang 'CF LT800' (Initial climb RWY 23L) cua ca 5 SID *9M; runways.geojson cho TORA/TODA/ASDA/LDA/PCR",
+   "can_xac_nhan": false
+  },
+  "tim_cach_nhau_m": 400.1,
+  "nguon_hinh_hoc": "Do lai bang Vincenty WGS-84 tu bon nguong trong runway_labels.geojson: hai CHC deu dai 4000,0 m, tim cach nhau 400,1 m",
+  "he_qua_khai_thac": {
+   "noi_dung": "400,1 m nho hon nguong 1.035 m nen KHONG the khai thac tiep can song song DOC LAP theo ICAO Doc 4444. Moi cap cat/ha deu la khai thac PHU THUOC — day la ly do ton tai cua toan bo chuoi DK1-DK5.",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Nguong 1.035 m la tri so ICAO Doc 4444 do nguoi lap ho so dan ra; du an KHONG co ban sao van ban nay de trich dan nguyen van. Can doi chieu van ban goc."
+  }
+ },
+ "cao_do_mat_dat": {
+  "nguon": "runway_labels.geojson (THR/DER — thuoc tinh Elev_m hoac z cua Point) + routing_network.json stands[].cao_do_m (goc: 04b_Aircraft_Stands_FTS, truong Elevation_m) — dataset vietnam_kml_layout/normalized/airports/VVLT",
+  "canh_bao_de_bai": {
+   "de_bai_ghi": "cao do mat dat luon 164 ft (50 m), tuyet doi khong tut 0 ft",
+   "thuc_te_do_duoc": "164 ft = 50,0 m DUNG voi nguong 23R, nhung do la GIA TRI MAC DINH cua KML quy hoach chu khong phai cao do khao sat. Hai dau CHC 23L co cao do THAT va KHAC NHAU: THR 23L 60,2 m (197,51 ft), DER 23L 46,8 m (153,54 ft). Cao do mat dat tai VVLT bien thien 26,9-60,2 m (88,2-197,51 ft) tren cac diem co so lieu that.",
+   "he_qua": "Khong the dong thoi 'luon 164 ft' va 'bam cao do that'. Phai chon MOT: (a) ghim 50,0 m cho toan bo pha mat dat — don gian, nhat quan voi 23R, nhung sai 10,2 m tai THR 23L va 3,2 m tai DER 23L; (b) noi suy cao do theo tung diem that. Can nguoi dung quyet.",
+   "yeu_cau_khong_tut_0_ft": "Yeu cau 'tuyet doi khong tut 0 ft' la DUNG va can thiet: runway_centerlines.geojson va cac nut cua routing_network.json deu co z = 0.0, nen neu lay cao do tu do thi tau se o 0 ft.",
+   "can_xac_nhan": true
+  },
+  "thr_23R": {
+   "m": 50.0,
+   "ft": 164.04,
+   "co_thuoc_tinh_Elev_m": false,
+   "trang_thai_kml": "Master Plan / pha 2CHC_BAC (quy hoach, chua xay)",
+   "nguon": "runway_labels.geojson, feature 'THR 23R' (folder 08a Runway B 05L/23R - Quy hoach), z cua Point = 50.0; KHONG co truong Elev_m",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "50,0 m la gia tri z MAC DINH ma KML gan cho MOI nguong thuoc quy hoach: 05L/23R, 06L/24R, 06R/24L deu ghi tron 50,0 m. Khong phai cao do khao sat. 164 ft trong de bai chinh la con so nay."
+  },
+  "der_23R": {
+   "ten_khac": "THR 05L",
+   "m": 50.0,
+   "ft": 164.04,
+   "co_thuoc_tinh_Elev_m": false,
+   "trang_thai_kml": "Master Plan / pha 2CHC_BAC",
+   "nguon": "runway_labels.geojson, feature 'THR 05L' (ten_day_du 'THR 05L / DER 23R (Quy hoach)')",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Cung gia tri mac dinh 50,0 m nhu THR 23R — khong co Elev_m."
+  },
+  "thr_23L": {
+   "m": 60.2,
+   "ft": 197.51,
+   "co_thuoc_tinh_Elev_m": true,
+   "trang_thai_kml": "GD1 (da xay)",
+   "nguon": "runway_labels.geojson, feature 'THR 23L', Elev_m = '60.2' (Point_Type 'THR_23L / DER_05R')",
+   "can_xac_nhan": false
+  },
+  "der_23L": {
+   "ten_khac": "THR 05R",
+   "m": 46.8,
+   "ft": 153.54,
+   "co_thuoc_tinh_Elev_m": true,
+   "trang_thai_kml": "GD1 (da xay)",
+   "nguon": "runway_labels.geojson, feature 'THR 05R', Elev_m = '46.8' (Point_Type 'THR_05R / DER_23L')",
+   "can_xac_nhan": false
+  },
+  "arp": {
+   "m": 60.0,
+   "ft": 196.85,
+   "nguon": "runway_labels.geojson, arp_label 'VVLT ARP', AD_Elev_m = '60'",
+   "can_xac_nhan": false
+  },
+  "doc_duong_chc_23L": {
+   "noi_dung": "Cao do giam 13,4 m tu THR 23L (60,2 m) ve DER 23L (46,8 m) tren 4.000 m — doc trung binh -0,335 %.",
+   "nguon": "Hai gia tri Elev_m that trong runway_labels.geojson; do dai 4.000,0 m do lai bang Vincenty WGS-84",
+   "can_xac_nhan": false
+  },
+  "khu_ben": {
+   "co_du_lieu": true,
+   "nguon": "routing_network.json stands[].cao_do_m — goc la truong Elevation_m cua 04b_Aircraft_Stands_FTS (toa do INS tung bai do); 28/28 ben deu co gia tri",
+   "terminal_apron_1_16": {
+    "so_ben": 16,
+    "min_m": 49.462,
+    "max_m": 50.204,
+    "min_ft": 162.28,
+    "max_ft": 164.71
+   },
+   "terminal_apron_remote_130_136": {
+    "so_ben": 7,
+    "min_m": 45.643,
+    "max_m": 49.433,
+    "min_ft": 149.75,
+    "max_ft": 162.18
+   },
+   "maintenance_apron_1H_4H": {
+    "so_ben": 4,
+    "min_m": 57.302,
+    "max_m": 57.336,
+    "min_ft": 188.0,
+    "max_ft": 188.11
+   },
+   "isolated_apron_1E": {
+    "so_ben": 1,
+    "min_m": 26.897,
+    "max_m": 26.897,
+    "min_ft": 88.24,
+    "max_ft": 88.24
+   },
+   "chi_tiet_tung_ben_m": {
+    "1": 50.077,
+    "2": 50.109,
+    "3": 50.13,
+    "4": 50.204,
+    "5": 49.462,
+    "6": 50.091,
+    "7": 50.131,
+    "8": 50.095,
+    "9": 50.112,
+    "10": 50.101,
+    "11": 50.106,
+    "12": 50.119,
+    "13": 50.105,
+    "14": 50.073,
+    "15": 50.125,
+    "16": 50.094,
+    "1E": 26.897,
+    "1H": 57.302,
+    "2H": 57.327,
+    "3H": 57.336,
+    "4H": 57.335,
+    "130": 46.545,
+    "131": 46.066,
+    "132": 45.643,
+    "133": 48.169,
+    "134": 49.008,
+    "135": 49.047,
+    "136": 49.433
+   },
+   "can_xac_nhan": false,
+   "ghi_chu": "Khu ben KHONG phai 50,0 m dong deu: 16 ben tiep xuc 49,462-50,204 m; 7 ben xa 45,643-49,433 m; 4 ben bao duong 57,302-57,336 m; ben cach ly 1E chi 26,897 m (thap hon nguong 23R toi 23,1 m)."
+  },
+  "diem_cuoi_IAP_RW23R": {
+   "m": 204.2,
+   "ft": 670.0,
+   "nguon": "vatm_procedures_VVLT.geojson, chang 'LT752-RW23R', alt_raw '@670', z diem cuoi 204,2 m",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "204,2 m = 670 ft, cao hon nguong 23R (50,0 m) toi 154,2 m (506 ft). Dung nguyen van thi tau KHONG tiep dat. Nhieu kha nang day la DA/OCA cua ban du thao chu khong phai cao do vuot nguong. Can bang ma hoa IAP chinh thuc."
+  },
+  "diem_dau_chang_CF_cua_SID": {
+   "m": 47.0,
+   "ft": 154.2,
+   "nguon": "vatm_procedures_VVLT.geojson, z diem dau chang 'CF LT800' (Initial climb RWY 23L) cua ca 5 SID *9M",
+   "lech_so_voi_DER_23L_m": 0.2,
+   "can_xac_nhan": false,
+   "ghi_chu": "47,0 m chenh 0,2 m so voi Elev_m that cua DER 23L (46,8 m) — khop tot, xac nhan phuong an khoi dau 23L la dung."
+  }
+ },
+ "fix_hoi_tu": {
+  "ten": "LT754",
+  "lat": 10.9010472,
+  "lon": 107.1975,
+  "cao_do_rang_buoc": "+3000 ft (toi thieu 3.000 ft) — alt_raw cua chang 'TEGAR-LT754' va start_alt_raw cua chang 'LT754-LT752'",
+  "toc_do_rang_buoc": null,
+  "ghi_chu_toc_do": "KHONG co speed_raw tai LT754 trong nguon. Hai chang duy nhat co speed_raw tren IAP la 'DUKEK-LT760' va 'LT482-LT760' (deu '-210').",
+  "cu_ly_den_nguong_23R": {
+   "vincenty_wgs84_nm": 10.489,
+   "vincenty_wgs84_m": 19425.6,
+   "tong_hai_chang_cong_bo_nm": 10.49,
+   "de_bai_ghi_nm": 10.51,
+   "giai_thich_lech": "10,51 NM la ket qua haversine voi BAN KINH XICH DAO 6.378,137 km (do lai duoc dung 10,5113 NM). Vincenty tren ellipsoid WGS-84 cho 10,489 NM; tong hai chang cong bo cua IAP (5,00 + 5,49) cho 10,49 NM — khop Vincenty. Lech 0,02 NM = khoang 41 m. DUNG tri Vincenty / tri cong bo (10,49 NM), khong dung 10,51.",
+   "can_xac_nhan": false
+  },
+  "vai_tro": "Diem hoi tu CUOI CUNG cua ca 4 transition IAP RNP Z RWY23R. Ca 24 chuyen den deu di qua LT754 roi chung doan LT754 -> LT752 -> RW23R.",
+  "nguon": "vatm_procedures_VVLT.geojson, IAP 'RNP Z RWY23R'",
+  "can_xac_nhan": false
+ },
+ "gian_cach_s": {
+  "tai_LT754_s": 150.0,
+  "nguon": "Quyet dinh nguoi dung (chot 2026-12-22); giong gian cach tai TS426 cua VVTS-48F-TS426 (vvts_48f_rules.json > tham_so.gian_cach_TS426_s = 150.0)",
+  "tong_thoi_gian_luong_den_s": 3450.0,
+  "tong_thoi_gian_luong_den_phut": 57.5,
+  "nguong_sai_so_s": 2.0,
+  "nguon_nguong_sai_so": "vvts_48f_rules.json > tham_so.nguong_sai_so_TS426_s = 2.0 (ke thua)",
+  "nhip_tau_di": {
+   "cach_xac_dinh": "KHONG phai tham so tu do. Thoi diem cat canh cua tung chuyen di do chuoi khoa DK1-DK2-DK5 quyet dinh, bam theo cap tau den tuong ung (giong _gen_vvlt_2cap_23R23L.py).",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Cach ghep cap 1-den / 1-di la suy dien tu kich ban 2 cap. Voi 24 ARR va 24 DEP thi ghep 1-1 la kha di, nhung THU TU ghep (chuyen di nao di voi chuyen den nao) va THU TU luong den (chuyen nao qua LT754 truoc) CHUA duoc chot."
+  },
+  "can_xac_nhan": false
+ },
+ "phuong_thuc": {
+  "nguon": "WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_VVLT.geojson, lop VVLT/PTB-CONCEPT-V4",
+  "perf_src_nguyen_van": "Bang ma hoa PTB Concept V4 + KMZ 3D nhom thiet ke (12/2026, du thao)",
+  "can_xac_nhan": true,
+  "ly_do_suy_dien": "Toan bo lop PTB-CONCEPT-V4 duoc CHINH NGUON danh dau la DU THAO cua nhom thiet ke 12/2026, chua phai AIP cong bo chinh thuc.",
+  "tong_feature_VVLT_trong_du_lieu": 150,
+  "star": {
+   "AGSIS 9P": {
+    "so_chang_trong_du_lieu": 1,
+    "fix_vao": "AGSIS",
+    "fix_ket_thuc": "TEGAR",
+    "tong_dist_nm": 72.59,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "AGSIS-TEGAR",
+      "den_fix": "TEGAR",
+      "dist_nm": 72.59,
+      "course_true": 272.8,
+      "alt_raw": "@7000",
+      "start_alt_raw": "+FL135",
+      "speed_raw": null
+     }
+    ]
+   },
+   "SAPEN 9P": {
+    "so_chang_trong_du_lieu": 3,
+    "fix_vao": "SAPEN",
+    "fix_ket_thuc": "DUKEK",
+    "tong_dist_nm": 61.45,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "SAPEN-MOXEB",
+      "den_fix": "MOXEB",
+      "dist_nm": 18.0,
+      "course_true": 113.6,
+      "alt_raw": "+FL130",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "MOXEB-LT600",
+      "den_fix": "LT600",
+      "dist_nm": 19.32,
+      "course_true": 112.3,
+      "alt_raw": "@FL120",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "040",
+      "path": "TF",
+      "ten": "LT600-DUKEK",
+      "den_fix": "DUKEK",
+      "dist_nm": 24.13,
+      "course_true": 110.2,
+      "alt_raw": "@7000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   },
+   "DOVIN 9P": {
+    "so_chang_trong_du_lieu": 2,
+    "fix_vao": "DOVIN",
+    "fix_ket_thuc": "TEGAR",
+    "tong_dist_nm": 59.26,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "DOVIN-UNVOR",
+      "den_fix": "UNVOR",
+      "dist_nm": 38.07,
+      "course_true": 202.8,
+      "alt_raw": "+FL130",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "UNVOR-TEGAR",
+      "den_fix": "TEGAR",
+      "dist_nm": 21.19,
+      "course_true": 225.3,
+      "alt_raw": "@7000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   },
+   "BIXEX 9P": {
+    "so_chang_trong_du_lieu": 2,
+    "fix_vao": "BIXEX",
+    "fix_ket_thuc": "TEGAR",
+    "tong_dist_nm": 44.49,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "BIXEX-UNVOR",
+      "den_fix": "UNVOR",
+      "dist_nm": 23.3,
+      "course_true": 225.4,
+      "alt_raw": "+FL130",
+      "start_alt_raw": "+FL135",
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "UNVOR-TEGAR",
+      "den_fix": "TEGAR",
+      "dist_nm": 21.19,
+      "course_true": 225.3,
+      "alt_raw": "@7000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   },
+   "NIXIV 9P": {
+    "so_chang_trong_du_lieu": 2,
+    "fix_vao": "NIXIV",
+    "fix_ket_thuc": "AKVUK",
+    "tong_dist_nm": 59.77,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "NIXIV-XOBAV",
+      "den_fix": "XOBAV",
+      "dist_nm": 44.61,
+      "course_true": 0.7,
+      "alt_raw": "+FL130",
+      "start_alt_raw": "+7000",
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "XOBAV-AKVUK",
+      "den_fix": "AKVUK",
+      "dist_nm": 15.16,
+      "course_true": 45.2,
+      "alt_raw": "@7000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   },
+   "ANHOA 9P": {
+    "so_chang_trong_du_lieu": 2,
+    "fix_vao": "ANHOA",
+    "fix_ket_thuc": "AKVUK",
+    "tong_dist_nm": 63.47,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "ANHOA-XOBAV",
+      "den_fix": "XOBAV",
+      "dist_nm": 48.31,
+      "course_true": 64.1,
+      "alt_raw": "+FL130",
+      "start_alt_raw": "+FL135",
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "XOBAV-AKVUK",
+      "den_fix": "AKVUK",
+      "dist_nm": 15.16,
+      "course_true": 45.2,
+      "alt_raw": "@7000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   }
+  },
+  "iap": {
+   "ten": "RNP Z RWY23R",
+   "nav_spec": "RNP APCH",
+   "so_feature_trong_du_lieu": 13,
+   "transition": {
+    "Transition TEGAR": {
+     "so_chang": 1,
+     "tong_dist_toi_LT754_nm": 26.16,
+     "chang": [
+      {
+       "serial": "020",
+       "path": "TF",
+       "ten": "TEGAR-LT754",
+       "den_fix": "LT754",
+       "dist_nm": 26.16,
+       "course_true": 246.0,
+       "alt_raw": "+3000",
+       "start_alt_raw": "@7000",
+       "speed_raw": null
+      }
+     ]
+    },
+    "Transition AKVUK (@7000)": {
+     "so_chang": 3,
+     "tong_dist_toi_LT754_nm": 45.16,
+     "chang": [
+      {
+       "serial": "020",
+       "path": "TF",
+       "ten": "AKVUK-LT482",
+       "den_fix": "LT482",
+       "dist_nm": 23.13,
+       "course_true": 46.3,
+       "alt_raw": "@5000",
+       "start_alt_raw": "@7000",
+       "speed_raw": null
+      },
+      {
+       "serial": "030",
+       "path": "TF",
+       "ten": "LT482-LT760",
+       "den_fix": "LT760",
+       "dist_nm": 16.81,
+       "course_true": 30.0,
+       "alt_raw": "+4000",
+       "start_alt_raw": null,
+       "speed_raw": "-210"
+      },
+      {
+       "serial": "040",
+       "path": "TF",
+       "ten": "LT760-LT754",
+       "den_fix": "LT754",
+       "dist_nm": 5.22,
+       "course_true": 323.9,
+       "alt_raw": "+3000",
+       "start_alt_raw": null,
+       "speed_raw": null
+      }
+     ]
+    },
+    "Transition AKVUK (+5000)": {
+     "so_chang": 3,
+     "tong_dist_toi_LT754_nm": 45.16,
+     "chang": [
+      {
+       "serial": "020",
+       "path": "TF",
+       "ten": "AKVUK-LT482",
+       "den_fix": "LT482",
+       "dist_nm": 23.13,
+       "course_true": 46.3,
+       "alt_raw": "@5000",
+       "start_alt_raw": "@7000",
+       "speed_raw": null
+      },
+      {
+       "serial": "030",
+       "path": "TF",
+       "ten": "LT482-LT760",
+       "den_fix": "LT760",
+       "dist_nm": 16.81,
+       "course_true": 30.0,
+       "alt_raw": "+4000",
+       "start_alt_raw": null,
+       "speed_raw": "-210"
+      },
+      {
+       "serial": "040",
+       "path": "TF",
+       "ten": "LT760-LT754",
+       "den_fix": "LT754",
+       "dist_nm": 5.22,
+       "course_true": 323.9,
+       "alt_raw": "+3000",
+       "start_alt_raw": null,
+       "speed_raw": null
+      }
+     ]
+    },
+    "Transition DUKEK": {
+     "so_chang": 2,
+     "tong_dist_toi_LT754_nm": 18.2,
+     "chang": [
+      {
+       "serial": "020",
+       "path": "TF",
+       "ten": "DUKEK-LT760",
+       "den_fix": "LT760",
+       "dist_nm": 12.98,
+       "course_true": 27.2,
+       "alt_raw": "+4000",
+       "start_alt_raw": "@7000",
+       "speed_raw": "-210"
+      },
+      {
+       "serial": "030",
+       "path": "TF",
+       "ten": "LT760-LT754",
+       "den_fix": "LT754",
+       "dist_nm": 5.22,
+       "course_true": 323.9,
+       "alt_raw": "+3000",
+       "start_alt_raw": null,
+       "speed_raw": null
+      }
+     ]
+    }
+   },
+   "final_approach": [
+    {
+     "serial": "020",
+     "path": "TF",
+     "ten": "LT754-LT752",
+     "den_fix": "LT752",
+     "dist_nm": 5.0,
+     "course_true": 234.1,
+     "alt_raw": "+2000",
+     "start_alt_raw": "+3000",
+     "speed_raw": null
+    },
+    {
+     "serial": "030",
+     "path": "TF",
+     "ten": "LT752-RW23R",
+     "den_fix": "RW23R",
+     "dist_nm": 5.49,
+     "course_true": 234.1,
+     "alt_raw": "@670",
+     "start_alt_raw": null,
+     "speed_raw": null
+    }
+   ],
+   "missed_approach": [
+    {
+     "serial": "050",
+     "path": "DF",
+     "ten": "RW23R-LT780",
+     "den_fix": "LT780",
+     "dist_nm": null,
+     "course_true": null,
+     "alt_raw": null,
+     "start_alt_raw": null,
+     "speed_raw": null
+    },
+    {
+     "serial": "060",
+     "path": "TF",
+     "ten": "LT780-AKVUK",
+     "den_fix": "AKVUK",
+     "dist_nm": 24.81,
+     "course_true": 196.3,
+     "alt_raw": "@5000",
+     "start_alt_raw": null,
+     "speed_raw": null
+    }
+   ],
+   "chon_transition_AKVUK": {
+    "van_de": "Du lieu co HAI transition AKVUK ten khac nhau nhung HINH HOC NGANG GIONG HET: 'Transition AKVUK (@7000)' va 'Transition AKVUK (+5000)'. Khac nhau o cao do diem DAU: @7000 bat dau o 2.133,6 m (7.000 ft), +5000 bat dau o 1.524,0 m (5.000 ft). Ca hai lai deu ghi alt_raw '@5000' va start_alt_raw '@7000' — tu mau thuan voi chinh ten no.",
+    "chon": "Transition AKVUK (@7000)",
+    "ly_do": "Hai STAR ket thuc tai AKVUK (NIXIV 9P, ANHOA 9P) deu co alt_raw '@7000' tai AKVUK, khop diem dau cua bien the @7000.",
+    "can_xac_nhan": true,
+    "ly_do_suy_dien": "Nguon KHONG ghi dieu kien ap dung cho tung bien the. Chon theo cao do ban giao cua STAR la suy dien hop ly nhung khong phai quy dinh. Can bang ma hoa IAP chinh thuc."
+   },
+   "doan_ha_cuoi": {
+    "van_de": "Ba diem cuoi cua chang 'LT752-RW23R' nam PHANG o 204,2 m (= @670 ft) suot khoang 1,5 NM cuoi, trong khi nguong 23R o 50,0 m. Dung nguyen van thi tau qua nguong cao hon khoang 506 ft va KHONG tiep dat.",
+    "cach_xu_ly": "Giu NGUYEN hinh hoc ngang da cong bo; chi thay doan phang cuoi bang duong ha 3,0 do toi chieu cao vuot nguong 50 ft tren THR 23R.",
+    "goc_ha_do": 3.0,
+    "tch_ft": 50,
+    "can_xac_nhan": true,
+    "ly_do_suy_dien": "Goc 3,0 do va TCH 50 ft la tri so TIEU CHUAN ICAO cho RNP APCH, KHONG phai so lieu cong bo cua VVLT. @670 ft nhieu kha nang la DA/OCA cua ban du thao. Nguoi dung chap thuan cach suy dien nay 2026-12-22 (da ghi trong vvlt_2chuyen_rules.json)."
+   },
+   "diem_chay_xa_sau_cham_banh": {
+    "can_xac_nhan": true,
+    "ly_do_suy_dien": "Theo bay muc 4.1, waypoint cuoi dat dung diem cham banh thi tau bi xoa TRUOC khi tiep dat. Phai noi them mot diem chay xa sau diem cham banh tren tim CHC 23R (kieu TSRO cua VVTS-48F, 1.600 m sau diem cham banh). Cu ly nay KHONG co trong nguon."
+   },
+   "toc_do_tren_IAP": {
+    "van_de": "Chi hai chang co speed_raw ('DUKEK-LT760' va 'LT482-LT760', deu '-210'). Doan chung LT754 -> LT752 -> RW23R KHONG co speed_raw. Transition TEGAR — duong cua 16/24 chuyen den — KHONG co speed_raw nao.",
+    "cach_xu_ly": "Truyen toc do cho MOI ADDWPT theo bay muc 4.3 ('Waypoint khong co toc do: engine tang toi VMO'); dung lich toc do tiep can theo loai tau bay.",
+    "can_xac_nhan": true,
+    "ly_do_suy_dien": "Toc do tren phan lon chang IAP khong co trong nguon. Lich toc do tiep can phai lay tu BADA (Vstall) hoac tu bang MEDIUM/HEAVY_APPROACH_SPEEDS trong _gen_kb5_1hour.py — CHUA chot o buoc nay."
+   }
+  },
+  "sid": {
+   "PTH 9M": {
+    "so_chang_trong_du_lieu": 5,
+    "so_chang_chuoi_23L": 4,
+    "phuong_an_khoi_dau": {
+     "chon": "Initial climb RWY 23L",
+     "diem_dau_chon": [
+      107.0261667,
+      10.7738583,
+      47.0
+     ],
+     "bo": "Initial climb RWY 23R",
+     "diem_dau_bo": [
+      107.0240194,
+      10.7767861,
+      47.0
+     ],
+     "cach_phan_biet": "Truong `segment` cua KMZ ghi ro CHC cho tung phuong an; doi chieu them bang toa do diem dau = DER tuong ung (khop tuyet doi). KHAC voi bay muc 4.3 cua huong dan: o day KHONG phai suy dien.",
+     "can_xac_nhan": false
+    },
+    "fix_ket_thuc": "PTH",
+    "tong_dist_nm": 83.29,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": true,
+    "chang": [
+     {
+      "serial": "010",
+      "path": "CF",
+      "ten": "CF LT800",
+      "den_fix": "LT800",
+      "dist_nm": 5.0,
+      "course_true": 234.1,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "LT800-LT801",
+      "den_fix": "LT801",
+      "dist_nm": 5.04,
+      "course_true": 144.1,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": "-250"
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "LT801-LOVBA",
+      "den_fix": "LOVBA",
+      "dist_nm": 24.93,
+      "course_true": 114.9,
+      "alt_raw": "-6000",
+      "start_alt_raw": null,
+      "speed_raw": "-250"
+     },
+     {
+      "serial": "040",
+      "path": "TF",
+      "ten": "LOVBA-PTH",
+      "den_fix": "PTH",
+      "dist_nm": 48.32,
+      "course_true": 56.4,
+      "alt_raw": "+FL135",
+      "start_alt_raw": null,
+      "speed_raw": "-250"
+     }
+    ]
+   },
+   "DADEM 9M": {
+    "so_chang_trong_du_lieu": 7,
+    "so_chang_chuoi_23L": 6,
+    "phuong_an_khoi_dau": {
+     "chon": "Initial climb RWY 23L",
+     "diem_dau_chon": [
+      107.0261667,
+      10.7738583,
+      47.0
+     ],
+     "bo": "Initial climb RWY 23R",
+     "diem_dau_bo": [
+      107.0240194,
+      10.7767861,
+      47.0
+     ],
+     "cach_phan_biet": "Truong `segment` cua KMZ ghi ro CHC cho tung phuong an; doi chieu them bang toa do diem dau = DER tuong ung (khop tuyet doi). KHAC voi bay muc 4.3 cua huong dan: o day KHONG phai suy dien.",
+     "can_xac_nhan": false
+    },
+    "fix_ket_thuc": "DADEM",
+    "tong_dist_nm": 124.96,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "010",
+      "path": "CF",
+      "ten": "CF LT800",
+      "den_fix": "LT800",
+      "dist_nm": 5.0,
+      "course_true": 234.1,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "LT800-LT810",
+      "den_fix": "LT810",
+      "dist_nm": 20.53,
+      "course_true": 234.1,
+      "alt_raw": "@6000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "LT810-LT811",
+      "den_fix": "LT811",
+      "dist_nm": 13.62,
+      "course_true": 234.0,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "040",
+      "path": "TF",
+      "ten": "LT811-SARIP",
+      "den_fix": "SARIP",
+      "dist_nm": 23.61,
+      "course_true": 311.7,
+      "alt_raw": "@6000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "050",
+      "path": "TF",
+      "ten": "SARIP-MUKUG",
+      "den_fix": "MUKUG",
+      "dist_nm": 52.2,
+      "course_true": 276.6,
+      "alt_raw": "+8000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "060",
+      "path": "TF",
+      "ten": "MUKUG-DADEM",
+      "den_fix": "DADEM",
+      "dist_nm": 10.0,
+      "course_true": 329.8,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   },
+   "NIXIV 9M": {
+    "so_chang_trong_du_lieu": 5,
+    "so_chang_chuoi_23L": 4,
+    "phuong_an_khoi_dau": {
+     "chon": "Initial climb RWY 23L",
+     "diem_dau_chon": [
+      107.0261667,
+      10.7738583,
+      47.0
+     ],
+     "bo": "Initial climb RWY 23R",
+     "diem_dau_bo": [
+      107.0240194,
+      10.7767861,
+      47.0
+     ],
+     "cach_phan_biet": "Truong `segment` cua KMZ ghi ro CHC cho tung phuong an; doi chieu them bang toa do diem dau = DER tuong ung (khop tuyet doi). KHAC voi bay muc 4.3 cua huong dan: o day KHONG phai suy dien.",
+     "can_xac_nhan": false
+    },
+    "fix_ket_thuc": "NIXIV",
+    "tong_dist_nm": 89.18,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "010",
+      "path": "CF",
+      "ten": "CF LT800",
+      "den_fix": "LT800",
+      "dist_nm": 5.0,
+      "course_true": 234.1,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "LT800-LT820",
+      "den_fix": "LT820",
+      "dist_nm": 30.94,
+      "course_true": 208.1,
+      "alt_raw": "@6000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "LT820-XOBAV",
+      "den_fix": "XOBAV",
+      "dist_nm": 8.63,
+      "course_true": 208.1,
+      "alt_raw": "@6000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "040",
+      "path": "TF",
+      "ten": "XOBAV-NIXIV",
+      "den_fix": "NIXIV",
+      "dist_nm": 44.61,
+      "course_true": 180.7,
+      "alt_raw": "+7000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   },
+   "ANHOA 9M": {
+    "so_chang_trong_du_lieu": 5,
+    "so_chang_chuoi_23L": 4,
+    "phuong_an_khoi_dau": {
+     "chon": "Initial climb RWY 23L",
+     "diem_dau_chon": [
+      107.0261667,
+      10.7738583,
+      47.0
+     ],
+     "bo": "Initial climb RWY 23R",
+     "diem_dau_bo": [
+      107.0240194,
+      10.7767861,
+      47.0
+     ],
+     "cach_phan_biet": "Truong `segment` cua KMZ ghi ro CHC cho tung phuong an; doi chieu them bang toa do diem dau = DER tuong ung (khop tuyet doi). KHAC voi bay muc 4.3 cua huong dan: o day KHONG phai suy dien.",
+     "can_xac_nhan": false
+    },
+    "fix_ket_thuc": "ANHOA",
+    "tong_dist_nm": 92.88,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": false,
+    "chang": [
+     {
+      "serial": "010",
+      "path": "CF",
+      "ten": "CF LT800",
+      "den_fix": "LT800",
+      "dist_nm": 5.0,
+      "course_true": 234.1,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "LT800-LT820",
+      "den_fix": "LT820",
+      "dist_nm": 30.94,
+      "course_true": 208.1,
+      "alt_raw": "@6000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "LT820-XOBAV",
+      "den_fix": "XOBAV",
+      "dist_nm": 8.63,
+      "course_true": 208.1,
+      "alt_raw": "@6000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "040",
+      "path": "TF",
+      "ten": "XOBAV-ANHOA",
+      "den_fix": "ANHOA",
+      "dist_nm": 48.31,
+      "course_true": 244.2,
+      "alt_raw": "+FL135",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   },
+   "ELSAS 9M": {
+    "so_chang_trong_du_lieu": 5,
+    "so_chang_chuoi_23L": 4,
+    "phuong_an_khoi_dau": {
+     "chon": "Initial climb RWY 23L",
+     "diem_dau_chon": [
+      107.0261667,
+      10.7738583,
+      47.0
+     ],
+     "bo": "Initial climb RWY 23R",
+     "diem_dau_bo": [
+      107.0240194,
+      10.7767861,
+      47.0
+     ],
+     "cach_phan_biet": "Truong `segment` cua KMZ ghi ro CHC cho tung phuong an; doi chieu them bang toa do diem dau = DER tuong ung (khop tuyet doi). KHAC voi bay muc 4.3 cua huong dan: o day KHONG phai suy dien.",
+     "can_xac_nhan": false
+    },
+    "fix_ket_thuc": "ELSAS",
+    "tong_dist_nm": 57.54,
+    "nav_spec": "RNP 1",
+    "co_speed_raw": true,
+    "chang": [
+     {
+      "serial": "010",
+      "path": "CF",
+      "ten": "CF LT800",
+      "den_fix": "LT800",
+      "dist_nm": 5.0,
+      "course_true": 234.1,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "020",
+      "path": "TF",
+      "ten": "LT800-LT801",
+      "den_fix": "LT801",
+      "dist_nm": 5.04,
+      "course_true": 144.1,
+      "alt_raw": null,
+      "start_alt_raw": null,
+      "speed_raw": "-250"
+     },
+     {
+      "serial": "030",
+      "path": "TF",
+      "ten": "LT801-LOVBA",
+      "den_fix": "LOVBA",
+      "dist_nm": 24.93,
+      "course_true": 114.9,
+      "alt_raw": "-6000",
+      "start_alt_raw": null,
+      "speed_raw": null
+     },
+     {
+      "serial": "040",
+      "path": "TF",
+      "ten": "LOVBA-ELSAS",
+      "den_fix": "ELSAS",
+      "dist_nm": 22.57,
+      "course_true": 155.5,
+      "alt_raw": "+FL135",
+      "start_alt_raw": null,
+      "speed_raw": null
+     }
+    ]
+   }
+  },
+  "toc_do_tren_STAR": {
+   "van_de": "Moi chang cua ca 6 STAR *9P dang dung deu KHONG co speed_raw (da kiem tung chang).",
+   "cach_xu_ly": "Truyen toc do cho MOI ADDWPT, giu gioi han gan nhat da biet thay vi de trong.",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Gia tri toc do tren cac chang STAR khong co trong nguon."
+  },
+  "toc_do_tren_SID": {
+   "van_de": "Chi PTH 9M va ELSAS 9M co speed_raw '-250' tren mot so chang. DADEM 9M, NIXIV 9M, ANHOA 9M KHONG co speed_raw nao — ma ba SID nay phuc vu 4/24 chuyen di.",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Thieu khong che toc do tren 3/5 SID. Phai ap gioi han 250 kt duoi FL100 theo ICAO (suy dien) hoac giu gioi han gan nhat — CHUA chot."
+  },
+  "diem_roi_dat": {
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Chang CF dau cua moi SID dai 5,0 NM, ket thuc NGOAI pham vi CHC. Theo bay muc 4.3 ('Chuoi SID bat dau ngoai duong CHC') phai chen waypoint roi dat TRONG pham vi CHC, neu khong VNAV giu tau o 0 ft va tau truot tren mat dat ra ngoai san bay. Cu ly chay da (MEDIUM khoang 2.000 m, HEAVY khoang 2.600 m) va cao do 35 ft lay theo huong dan, khong co so lieu cong bo rieng cho VVLT. Tri chinh xac phai lay tu BADA Vstall(TO) theo tung loai tau bay.",
+   "cach_lay_dung": "Doc Vstall(TO) tu file .OPF cua BADA roi ap lich toc do cat canh jet 1,2 x Vstall(TO) + 5 kt; leo qua 1.500 ft dung 1,3 x Vstall(TO) + 10 (bay muc 4.3: dat tay 160/180 kt lech toi 41 kt so voi BADA)"
+  },
+  "do_cao_don_dieu_phai_kiem": {
+   "noi_dung": "Phep kiem re tien bat bay 'nhieu phuong an khoi dau noi nham thanh chuoi': do cao doc chuoi SID phai DON DIEU KHONG GIAM.",
+   "da_kiem": "DADEM 9M co hai chang alt_raw = null (LT810-LT811 va MUKUG-DADEM) nam GIUA cac chang @6000 va +8000 — z hinh hoc cua chung bang chang truoc (1.828,8 m / 2.438,4 m) nen khong giam. KHONG phat hien chuoi nao giam do cao.",
+   "can_xac_nhan": false
+  }
+ },
+ "thong_ke_phuong_thuc": {
+  "so_chuyen_theo_STAR": {
+   "AGSIS 9P": 3,
+   "SAPEN 9P": 2,
+   "DOVIN 9P": 12,
+   "BIXEX 9P": 1,
+   "NIXIV 9P": 5,
+   "ANHOA 9P": 1
+  },
+  "so_chuyen_theo_SID": {
+   "PTH 9M": 18,
+   "DADEM 9M": 2,
+   "NIXIV 9M": 2,
+   "ANHOA 9M": 1,
+   "ELSAS 9M": 1
+  },
+  "so_chuyen_theo_transition_IAP": {
+   "Transition TEGAR": 16,
+   "Transition DUKEK": 2,
+   "Transition AKVUK (@7000)": 6
+  },
+  "so_chuyen_theo_loai_tau": {
+   "A321": 23,
+   "B789": 2,
+   "B77W": 2,
+   "A359": 4,
+   "A320": 14,
+   "AT76": 1,
+   "E190": 2
+  },
+  "so_arr": 24,
+  "so_dep": 24,
+  "tong": 48
+ },
+ "chuyen_bay": [
+  {
+   "stt": 1,
+   "callsign": "VJC890",
+   "loai": "DEP",
+   "chang": "SGN → KHH (Cao Hùng, Đài Loan)*",
+   "huong_bay": "Đông Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "BIXEX 5C",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Chặng gốc từ TP.HCM đi Cao Hùng; cuối 2026 mã VJ890 tái dùng cho SIN→DAD",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 2,
+   "callsign": "HVN307",
+   "loai": "ARR",
+   "chang": "NRT → SGN (Tokyo Narita, Nhật)",
+   "huong_bay": "Đông / ĐB",
+   "phuong_thuc_vvlt": "AGSIS 9P",
+   "phuong_thuc_vvts_cu": "PTH 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "B789",
+   "ghi_chu": "Luồng Đông Bắc qua Biển Đông trục AGSIS → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 72.59,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 98.75
+  },
+  {
+   "stt": 3,
+   "callsign": "KAL470",
+   "loai": "DEP",
+   "chang": "SGN → ICN (Seoul Incheon, Hàn Quốc)",
+   "huong_bay": "Đông Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PTH 5C",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "B77W",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 4,
+   "callsign": "HVN409",
+   "loai": "ARR",
+   "chang": "ICN → SGN (Seoul Incheon, Hàn Quốc)",
+   "huong_bay": "Đông / ĐB",
+   "phuong_thuc_vvlt": "AGSIS 9P",
+   "phuong_thuc_vvts_cu": "PTH 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A359",
+   "ghi_chu": "Luồng Đông Bắc qua Biển Đông trục AGSIS → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 72.59,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 98.75
+  },
+  {
+   "stt": 5,
+   "callsign": "VJC863",
+   "loai": "ARR",
+   "chang": "ICN → SGN (Seoul Incheon, Hàn Quốc)",
+   "huong_bay": "Đông / ĐB",
+   "phuong_thuc_vvlt": "AGSIS 9P",
+   "phuong_thuc_vvts_cu": "PTH 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Luồng Đông Bắc qua Biển Đông trục AGSIS → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 72.59,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 98.75
+  },
+  {
+   "stt": 6,
+   "callsign": "QTR970",
+   "loai": "DEP",
+   "chang": "SGN → KTI (Phnom Penh, Campuchia)",
+   "huong_bay": "Tây / Tây Bắc",
+   "phuong_thuc_vvlt": "DADEM 9M",
+   "phuong_thuc_vvts_cu": "SAPEN 5K",
+   "iaf_hoac_end_fix": "DADEM",
+   "aircraft_type": "B77W",
+   "ghi_chu": "Chặng tiếp nối DOH→SGN→KTI; qua SARIP → MUKUG → DADEM",
+   "dist_sid_nm": 124.96
+  },
+  {
+   "stt": 7,
+   "callsign": "HVN921",
+   "loai": "ARR",
+   "chang": "KTI → SGN (Phnom Penh, Campuchia)",
+   "huong_bay": "Tây Bắc",
+   "phuong_thuc_vvlt": "SAPEN 9P",
+   "phuong_thuc_vvts_cu": "SAPEN 5B",
+   "iaf_hoac_end_fix": "DUKEK",
+   "aircraft_type": "A321",
+   "ghi_chu": "Chặng HAN→VTE→KTI→SGN; qua SAPEN → MOXEB → LT600 → DUKEK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition DUKEK",
+   "dist_star_nm": 61.45,
+   "dist_transition_toi_LT754_nm": 18.2,
+   "dist_tong_toi_LT754_nm": 79.65
+  },
+  {
+   "stt": 8,
+   "callsign": "VJC804",
+   "loai": "ARR",
+   "chang": "BKK → SGN (Bangkok, Thái Lan)",
+   "huong_bay": "Tây Bắc",
+   "phuong_thuc_vvlt": "SAPEN 9P",
+   "phuong_thuc_vvts_cu": "SAPEN 5B",
+   "iaf_hoac_end_fix": "DUKEK",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua SAPEN → MOXEB → LT600 → DUKEK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition DUKEK",
+   "dist_star_nm": 61.45,
+   "dist_transition_toi_LT754_nm": 18.2,
+   "dist_tong_toi_LT754_nm": 79.65
+  },
+  {
+   "stt": 9,
+   "callsign": "VJC354",
+   "loai": "DEP",
+   "chang": "SGN → BMV (Buôn Ma Thuột)",
+   "huong_bay": "Bắc / ĐB",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A320",
+   "ghi_chu": "Luồng đi nội địa Bắc/Tây Nguyên của LT 23 gom qua PTH 9M",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 10,
+   "callsign": "VJC1378",
+   "loai": "DEP",
+   "chang": "SGN → VCL (Chu Lai)",
+   "huong_bay": "Bắc / ĐB",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 11,
+   "callsign": "PIC6221",
+   "loai": "ARR",
+   "chang": "VCL → SGN (Chu Lai)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A320",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 12,
+   "callsign": "HVN1177",
+   "loai": "ARR",
+   "chang": "HPH → SGN (Hải Phòng)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 13,
+   "callsign": "VJC1282",
+   "loai": "DEP",
+   "chang": "SGN → HPH (Hải Phòng)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 14,
+   "callsign": "HVN1346",
+   "loai": "DEP",
+   "chang": "SGN → CXR (Cam Ranh)",
+   "huong_bay": "Đông Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "BIXEX 5C",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 15,
+   "callsign": "HVN1345",
+   "loai": "ARR",
+   "chang": "CXR → SGN (Cam Ranh)",
+   "huong_bay": "Đông Bắc",
+   "phuong_thuc_vvlt": "BIXEX 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Chuẩn hướng ven biển W15 từ Cam Ranh qua BIXEX → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 44.49,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 70.65
+  },
+  {
+   "stt": 16,
+   "callsign": "VFC8093",
+   "loai": "DEP",
+   "chang": "SGN → VCS (Côn Đảo)",
+   "huong_bay": "Nam",
+   "phuong_thuc_vvlt": "NIXIV 9M",
+   "phuong_thuc_vvts_cu": "NIXIV 5A",
+   "iaf_hoac_end_fix": "NIXIV",
+   "aircraft_type": "AT76",
+   "ghi_chu": "Qua LT820 → XOBAV → NIXIV",
+   "dist_sid_nm": 89.18
+  },
+  {
+   "stt": 17,
+   "callsign": "HVN1858",
+   "loai": "ARR",
+   "chang": "VCS → SGN (Côn Đảo)",
+   "huong_bay": "Nam",
+   "phuong_thuc_vvlt": "NIXIV 9P",
+   "phuong_thuc_vvts_cu": "NIXIV 5B",
+   "iaf_hoac_end_fix": "AKVUK",
+   "aircraft_type": "E190",
+   "ghi_chu": "Qua NIXIV → XOBAV → AKVUK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition AKVUK (@7000)",
+   "dist_star_nm": 59.77,
+   "dist_transition_toi_LT754_nm": 45.16,
+   "dist_tong_toi_LT754_nm": 104.93
+  },
+  {
+   "stt": 18,
+   "callsign": "HVN1885",
+   "loai": "DEP",
+   "chang": "SGN → VCS (Côn Đảo)",
+   "huong_bay": "Nam",
+   "phuong_thuc_vvlt": "NIXIV 9M",
+   "phuong_thuc_vvts_cu": "NIXIV 5A",
+   "iaf_hoac_end_fix": "NIXIV",
+   "aircraft_type": "E190",
+   "ghi_chu": "Qua LT820 → XOBAV → NIXIV",
+   "dist_sid_nm": 89.18
+  },
+  {
+   "stt": 19,
+   "callsign": "BAV170",
+   "loai": "DEP",
+   "chang": "SGN → DAD (Đà Nẵng)",
+   "huong_bay": "Bắc / ĐB",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 20,
+   "callsign": "VJC1630",
+   "loai": "DEP",
+   "chang": "SGN → DAD (Đà Nẵng)",
+   "huong_bay": "Bắc / ĐB",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 21,
+   "callsign": "HVN123",
+   "loai": "ARR",
+   "chang": "DAD → SGN (Đà Nẵng)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 22,
+   "callsign": "VJC134",
+   "loai": "DEP",
+   "chang": "SGN → HAN (Hà Nội)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 23,
+   "callsign": "HVN214",
+   "loai": "DEP",
+   "chang": "SGN → HAN (Hà Nội)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "B789",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 24,
+   "callsign": "HVN250",
+   "loai": "DEP",
+   "chang": "SGN → HAN (Hà Nội)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A359",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 25,
+   "callsign": "VJC1144",
+   "loai": "DEP",
+   "chang": "SGN → HAN (Hà Nội)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 26,
+   "callsign": "VJC135",
+   "loai": "ARR",
+   "chang": "HAN → SGN (Hà Nội)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 27,
+   "callsign": "BAV254",
+   "loai": "DEP",
+   "chang": "SGN → HAN (Hà Nội)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 28,
+   "callsign": "HVN213",
+   "loai": "ARR",
+   "chang": "HAN → SGN (Hà Nội)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A359",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 29,
+   "callsign": "VJC307",
+   "loai": "ARR",
+   "chang": "HUI → SGN (Huế)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A320",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 30,
+   "callsign": "HVN1371",
+   "loai": "ARR",
+   "chang": "HUI → SGN (Huế)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 31,
+   "callsign": "HVN1394",
+   "loai": "DEP",
+   "chang": "SGN → UIH (Quy Nhơn / Phù Cát)",
+   "huong_bay": "Bắc / ĐB",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 32,
+   "callsign": "BAV1123",
+   "loai": "ARR",
+   "chang": "UIH → SGN (Quy Nhơn / Phù Cát)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A320",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 33,
+   "callsign": "HVN1829",
+   "loai": "DEP",
+   "chang": "SGN → PQC (Phú Quốc)",
+   "huong_bay": "Tây Nam",
+   "phuong_thuc_vvlt": "ANHOA 9M",
+   "phuong_thuc_vvts_cu": "BACHU 5A",
+   "iaf_hoac_end_fix": "ANHOA",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LT820 → XOBAV → ANHOA",
+   "dist_sid_nm": 92.88
+  },
+  {
+   "stt": 34,
+   "callsign": "VJC248",
+   "loai": "DEP",
+   "chang": "SGN → THD (Thanh Hóa)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 35,
+   "callsign": "HVN1266",
+   "loai": "DEP",
+   "chang": "SGN → VII (Vinh)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 36,
+   "callsign": "VJC217",
+   "loai": "ARR",
+   "chang": "VII → SGN (Vinh)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 37,
+   "callsign": "VJC226",
+   "loai": "DEP",
+   "chang": "SGN → VII (Vinh)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 38,
+   "callsign": "HVN1265",
+   "loai": "ARR",
+   "chang": "VII → SGN (Vinh)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Trục nội địa Q1/W1 qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 39,
+   "callsign": "RBA382",
+   "loai": "DEP",
+   "chang": "SGN → BWN (Brunei)",
+   "huong_bay": "Đông Nam",
+   "phuong_thuc_vvlt": "ELSAS 9M",
+   "phuong_thuc_vvts_cu": "ELSAS 5A",
+   "iaf_hoac_end_fix": "ELSAS",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua LOVBA → ELSAS",
+   "dist_sid_nm": 57.54
+  },
+  {
+   "stt": 40,
+   "callsign": "VJC826",
+   "loai": "ARR",
+   "chang": "KUL → SGN (Kuala Lumpur, Malaysia)",
+   "huong_bay": "Tây Nam",
+   "phuong_thuc_vvlt": "ANHOA 9P",
+   "phuong_thuc_vvts_cu": "ANBOV 5A",
+   "iaf_hoac_end_fix": "AKVUK",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua ANHOA → XOBAV → AKVUK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition AKVUK (@7000)",
+   "dist_star_nm": 63.47,
+   "dist_transition_toi_LT754_nm": 45.16,
+   "dist_tong_toi_LT754_nm": 108.63
+  },
+  {
+   "stt": 41,
+   "callsign": "TGW306",
+   "loai": "ARR",
+   "chang": "SIN → SGN (Singapore)",
+   "huong_bay": "Nam",
+   "phuong_thuc_vvlt": "NIXIV 9P",
+   "phuong_thuc_vvts_cu": "NIXIV 5B",
+   "iaf_hoac_end_fix": "AKVUK",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua NIXIV → XOBAV → AKVUK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition AKVUK (@7000)",
+   "dist_star_nm": 59.77,
+   "dist_transition_toi_LT754_nm": 45.16,
+   "dist_tong_toi_LT754_nm": 104.93
+  },
+  {
+   "stt": 42,
+   "callsign": "VJC812",
+   "loai": "ARR",
+   "chang": "SIN → SGN (Singapore)",
+   "huong_bay": "Nam",
+   "phuong_thuc_vvlt": "NIXIV 9P",
+   "phuong_thuc_vvts_cu": "NIXIV 5B",
+   "iaf_hoac_end_fix": "AKVUK",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua NIXIV → XOBAV → AKVUK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition AKVUK (@7000)",
+   "dist_star_nm": 59.77,
+   "dist_transition_toi_LT754_nm": 45.16,
+   "dist_tong_toi_LT754_nm": 104.93
+  },
+  {
+   "stt": 43,
+   "callsign": "HVN650",
+   "loai": "ARR",
+   "chang": "SIN → SGN (Singapore)",
+   "huong_bay": "Nam",
+   "phuong_thuc_vvlt": "NIXIV 9P",
+   "phuong_thuc_vvts_cu": "NIXIV 5B",
+   "iaf_hoac_end_fix": "AKVUK",
+   "aircraft_type": "A321",
+   "ghi_chu": "Qua NIXIV → XOBAV → AKVUK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition AKVUK (@7000)",
+   "dist_star_nm": 59.77,
+   "dist_transition_toi_LT754_nm": 45.16,
+   "dist_tong_toi_LT754_nm": 104.93
+  },
+  {
+   "stt": 44,
+   "callsign": "SIA184",
+   "loai": "ARR",
+   "chang": "SIN → SGN (Singapore)",
+   "huong_bay": "Nam",
+   "phuong_thuc_vvlt": "NIXIV 9P",
+   "phuong_thuc_vvts_cu": "NIXIV 5B",
+   "iaf_hoac_end_fix": "AKVUK",
+   "aircraft_type": "A359",
+   "ghi_chu": "Qua NIXIV → XOBAV → AKVUK",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition AKVUK (@7000)",
+   "dist_star_nm": 59.77,
+   "dist_transition_toi_LT754_nm": 45.16,
+   "dist_tong_toi_LT754_nm": 104.93
+  },
+  {
+   "stt": 45,
+   "callsign": "CSN373",
+   "loai": "ARR",
+   "chang": "CAN → SGN (Quảng Châu, Trung Quốc)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A321",
+   "ghi_chu": "Luồng Hoa Nam đất liền qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 46,
+   "callsign": "CSN8466",
+   "loai": "DEP",
+   "chang": "SGN → SZX (Thâm Quyến, Trung Quốc)",
+   "huong_bay": "Bắc / ĐB",
+   "phuong_thuc_vvlt": "PTH 9M",
+   "phuong_thuc_vvts_cu": "PATMA 5P",
+   "iaf_hoac_end_fix": "PTH",
+   "aircraft_type": "A320",
+   "ghi_chu": "Qua LOVBA → PTH",
+   "dist_sid_nm": 83.29
+  },
+  {
+   "stt": 47,
+   "callsign": "QDA6189",
+   "loai": "ARR",
+   "chang": "YIH → SGN (Nghi Xương, Trung Quốc)",
+   "huong_bay": "Bắc",
+   "phuong_thuc_vvlt": "DOVIN 9P",
+   "phuong_thuc_vvts_cu": "DOVIN 5D",
+   "iaf_hoac_end_fix": "TEGAR",
+   "aircraft_type": "A320",
+   "ghi_chu": "Luồng Trung Quốc đất liền qua DOVIN → UNVOR → TEGAR",
+   "iap": "RNP Z RWY23R",
+   "iap_transition": "Transition TEGAR",
+   "dist_star_nm": 59.26,
+   "dist_transition_toi_LT754_nm": 26.16,
+   "dist_tong_toi_LT754_nm": 85.42
+  },
+  {
+   "stt": 48,
+   "callsign": "RLH5052",
+   "loai": "DEP",
+   "chang": "SGN → LJG (Lệ Giang, Trung Quốc)",
+   "huong_bay": "Tây Bắc",
+   "phuong_thuc_vvlt": "DADEM 9M",
+   "phuong_thuc_vvts_cu": "SAPEN 5K",
+   "iaf_hoac_end_fix": "DADEM",
+   "aircraft_type": "A320",
+   "ghi_chu": "Tuyến đi Vân Nam qua Campuchia/Lào theo cửa Tây Bắc DADEM",
+   "dist_sid_nm": 124.96
+  }
+ ],
+ "loai_tau_bay": {
+  "nguon_chieu_dai": "AIRCRAFT_LENGTH_M trong FTS Server/scenario/_gen_kb5_1hour.py (20 loai)",
+  "nguon_sai_canh": "ICAO_DIMENSIONS trong frontend/src/data/aircraftDimensions.ts (sinh tu openap.prop.aircraft)",
+  "nguon_hang_nhieu_dong": "FTS Server/data/aircraft_wake_categories.json",
+  "nguon_BADA": "FTS Server/bluesky/resources/performance/BADA/<LOAI>__.OPF/.APF/.PTF/.PTD — da kiem: ca 10 loai nguoi dung neu deu co du 4 file",
+  "bang": {
+   "A320": {
+    "so_chuyen": 14,
+    "so_chuyen_ARR": 6,
+    "so_chuyen_DEP": 8,
+    "hang_nhieu_dong": "MEDIUM",
+    "chieu_dai_than_m": 37.57,
+    "sai_canh_m": 35.8,
+    "ma_icao_suy_tu_sai_canh": "C"
+   },
+   "A321": {
+    "so_chuyen": 23,
+    "so_chuyen_ARR": 13,
+    "so_chuyen_DEP": 10,
+    "hang_nhieu_dong": "MEDIUM",
+    "chieu_dai_than_m": 44.51,
+    "sai_canh_m": 35.8,
+    "ma_icao_suy_tu_sai_canh": "C"
+   },
+   "A359": {
+    "so_chuyen": 4,
+    "so_chuyen_ARR": 3,
+    "so_chuyen_DEP": 1,
+    "hang_nhieu_dong": "HEAVY",
+    "chieu_dai_than_m": 66.8,
+    "sai_canh_m": 64.75,
+    "ma_icao_suy_tu_sai_canh": "E"
+   },
+   "AT76": {
+    "so_chuyen": 1,
+    "so_chuyen_ARR": 0,
+    "so_chuyen_DEP": 1,
+    "hang_nhieu_dong": "LIGHT",
+    "chieu_dai_than_m": 27.17,
+    "sai_canh_m": 27.05,
+    "nguon_kich_thuoc": "FTS Server/scenario/vvdn_35l_60min_4p3phut_rules.json > loai_tau_bay.AT76 (_nguon_chieu_dai: 'ATR 72-600, tai lieu nha san xuat (ATR): dai 27,17 m, sai canh 27,05 m')",
+    "ghi_chu": "AT76 KHONG co trong AIRCRAFT_LENGTH_M cua _gen_kb5_1hour.py va KHONG co trong ICAO_DIMENSIONS cua aircraftDimensions.ts; chi lay duoc tu ho so luat VVDN.",
+    "ma_icao_suy_tu_sai_canh": "C"
+   },
+   "B77W": {
+    "so_chuyen": 2,
+    "so_chuyen_ARR": 0,
+    "so_chuyen_DEP": 2,
+    "hang_nhieu_dong": "HEAVY",
+    "chieu_dai_than_m": 73.86,
+    "sai_canh_m": 64.8,
+    "ma_icao_suy_tu_sai_canh": "E"
+   },
+   "B789": {
+    "so_chuyen": 2,
+    "so_chuyen_ARR": 1,
+    "so_chuyen_DEP": 1,
+    "hang_nhieu_dong": "HEAVY",
+    "chieu_dai_than_m": 62.81,
+    "sai_canh_m": 60.12,
+    "ma_icao_suy_tu_sai_canh": "E"
+   },
+   "E190": {
+    "so_chuyen": 2,
+    "so_chuyen_ARR": 1,
+    "so_chuyen_DEP": 1,
+    "hang_nhieu_dong": "MEDIUM",
+    "chieu_dai_than_m": 36.24,
+    "sai_canh_m": 28.72,
+    "ma_icao_suy_tu_sai_canh": "C"
+   }
+  },
+  "ma_icao_can_xac_nhan": true,
+  "ma_icao_ly_do_suy_dien": "Du an KHONG co bang ma chu cai ICAO theo loai tau bay (da tim toan repo: khong co code_letter / ma_chu_cai / aerodrome_code). Ma chu cai o day SUY TU SAI CANH theo dai ICAO Annex 14 Bang 1-1 (C: 24-36 m, D: 36-52 m, E: 52-65 m, F: 65-80 m). Annex 14 con yeu cau xet BE RONG CANG NGOAI (outer main gear wheel span) — du lieu nay KHONG co trong repo. Voi ca 7 loai dang dung, sai canh roi gon trong mot dai nen rui ro thap, nhung van la suy dien.",
+  "AT76_hang_nhieu_dong_mau_thuan": {
+   "van_de": "aircraft_wake_categories.json xep AT76 = LIGHT. ICAO Doc 4444 xep LIGHT cho MTOW <= 7.000 kg, ma ATR 72-600 co MTOW ~23.000 kg nen phai la MEDIUM.",
+   "anh_huong": "Neu kich ban dung ma tran phan cach nhieu dong thi phan cach sai se phat sinh tai VFC8093 — chuyen DUY NHAT dung AT76, va la chuyen DI nen chi anh huong phan cach cat canh.",
+   "can_xac_nhan": true
+  },
+  "loai_khai_bao_nhung_khong_dung": {
+   "danh_sach": [
+    "A333",
+    "E195",
+    "AT72"
+   ],
+   "ghi_chu": "De bai noi da xac minh 10 loai tao duoc trong engine, nhung bang loai theo chuyen chi dung 7 loai. A333/E195/AT72 KHONG xuat hien o chuyen nao.",
+   "can_xac_nhan": false
+  },
+  "khac_voi_kich_ban_VVTS_48F": {
+   "van_de": "Cung 48 callsign nay da co trong FTS Server/scenario/vvts_48f_rules.json voi loai tau bay KHAC (vd HVN307 = A321 o do, B789 o day). File do tu danh dau loai_tau_bay.can_xac_nhan = true va ghi 'Loai tau bay la GIA DINH hop ly theo hang/duong bay, khong phai du lieu khai thac that'.",
+   "cach_xu_ly": "Bang do nguoi dung cung cap 2026-12-22 duoc coi la ban THANG cho kich ban VVLT nay. KHONG dong bo nguoc ve vvts_48f_rules.json.",
+   "can_xac_nhan": true
+  }
+ },
+ "khoa_lien_dong": {
+  "nguon": "Quyet dinh khai thac cua chu du an trong phien lam viec 2026-12-22; da trien khai va nghiem thu trong FTS Server/scenario/_gen_vvlt_2cap_23R23L.py (kich ban VVLT-2CAP-LT754-23R23L, 9/9 muc DAT)",
+  "nguyen_tac": "Moi moc tinh tu su kien DO DUOC trong mo phong, KHONG chot cung giay tinh.",
+  "DK1": {
+   "noi_dung": "Tau cat canh KHONG phai cho tau ha canh vuot them 23R moi duoc len duong CHC. Lineup = luc lan toi diem cho + 1 s.",
+   "le_s": 1.0,
+   "diem_cho": "N_B1_HOLD (Holding Position CAT I on B1 23L DEP, stop_bar = true, gioi_han_kt = 0)",
+   "diem_vao_chc": "N_B1_23L (RWY_ENTRY, TWY B1)",
+   "diem_lineup": {
+    "lat": 10.794876,
+    "lon": 107.0555,
+    "hdg_do": 234.0,
+    "nguon": "Toa do nguoi dung chi dinh 2026-12-22; cach nut N_B1_23L 25,7 m, van tren tim CHC 23L",
+    "can_xac_nhan": true,
+    "ly_do_suy_dien": "Diem nay do nguoi dung chi dinh truc tiep, khong trich tu du lieu cong bo."
+   },
+   "ngay_dinh_chinh": "2026-12-22",
+   "ly_do_dinh_chinh": "Ban truoc ghim t_lineup vao t_thr + le nen DEP toi diem cho roi DUNG IM 25 s — khong dung thuc te. Thuc te cho len CHC ngay khi lan toi diem cho; viec chay da van bi DK2 khoa.",
+   "can_xac_nhan": false
+  },
+  "DK2": {
+   "noi_dung": "Tau di chay da = tau den CHAM CANG CHINH + 30 s (KHONG phai tinh tu luc duoi tau den thoat ly han 23R).",
+   "tre_s": 30.0,
+   "ngay_dinh_chinh": "2026-12-22",
+   "ly_do_dinh_chinh": "Nguoi dung dinh chinh: moc dem 30 s tinh tu luc tau den CHAM CANG CHINH, khong phai tu luc duoi tau thoat ly han nguong 23R (dac ta ban dau). Giong DK2 cua TSN-2CAP-25LR.",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "30 s la quyet dinh khai thac cua chu du an, chua truy duoc ve van ban phan cach nao. Voi hai CHC song song cach nhau 400,1 m, khai thac bat buoc la PHU THUOC nen moi moc deu phai do don vi khai thac quy dinh."
+  },
+  "DK3": {
+   "noi_dung": "Tau den chi cat ngang 23L sau khi tau di qua DIEM CAT A2, KHONG phai sau DER 23L.",
+   "diem_cat": "N_A2_23L_CROSS",
+   "diem_cat_toa_do": {
+    "lat": 10.7772121,
+    "lon": 107.0308466
+   },
+   "diem_cat_nhan": "TX08 Crossing A2/B10 on RWY 05R/23L",
+   "le_s": 2.0,
+   "cu_ly_do_duoc": {
+    "THR_23L_den_diem_cat_m": 3367.9,
+    "diem_cat_den_DER_23L_m": 632.1,
+    "lech_tim_chc_23L_cua_diem_cat_m": 0.0,
+    "nguon": "Do lai bang Vincenty WGS-84 tu toa do nut N_A2_23L_CROSS (routing_network.json) va hai nguong (runway_labels.geojson)"
+   },
+   "ghi_chu_so_lieu": "Nguoi dung neu 'DER xa hon 641 m'; do lai duoc 632,1 m (lech 8,9 m). DUNG TRI DO DUOC 632,1 m.",
+   "thoi_gian_cat_ngang_toi_da_s": 45.0,
+   "nguon_45s": "vvlt_2chuyen_rules.json > lan_mat_dat.den_23R.ghep_tuyen.khoa_phai_giu.TX08_RWY_05R_23L = '45 s tren canh E_TX08_A2_B10_CROSS'",
+   "ngay_dinh_chinh": "2026-12-22",
+   "can_xac_nhan": false
+  },
+  "DK4": {
+   "noi_dung": "Tau den dung han tai ben du 20 s thi DEL.",
+   "cho_tai_ben_s": 20.0,
+   "quy_tac_engine": "Viet 'DEL <acid>', KHONG viet '<acid> DEL <acid>' (bay muc 4.1)",
+   "can_xac_nhan": false
+  },
+  "DK5": {
+   "noi_dung": "Tau di KHONG duoc chay da khi tau den cua CAP TRUOC con chiem dung mat duong 23L.",
+   "le_chc_sach_s": 5.0,
+   "ngay_them": "2026-12-22",
+   "ly_do_them": "Truoc do khong he co rang buoc nay — do duoc HVN1230 roi khoi 23L luc 794,0 s con HVN1233 chay da luc 797,25 s, le ven ven 3,25 s va hoan toan do NGAU NHIEN ve thoi diem.",
+   "cach_do": "Tinh tu hinh hoc that: duoi tau den (nua chieu dai than) vuot qua le mat duong 23L (rong 45,0 m — runways.geojson 'RWY 05R/23L Pavement (4000 x 45 m)')",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Bien an toan 5,0 s giua luc tau den roi han mat duong 23L va luc tau di bat dau chay da la SUY DIEN cua nguoi lap ho so, chua co van ban khai thac nao quy dinh. CAN DON VI KHAI THAC XAC NHAN."
+  },
+  "phan_cach_hang_cho_mat_dat": {
+   "cong_thuc": "tam-tam >= chieu dai tau bay + 30 m",
+   "nguon": "Quyet dinh nguoi dung; da ap dung trong _gen_vvlt_2cap_23R23L.py (PHAN_CACH_HANG_CHO_M = 30.0)",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Bien 30 m la quyet dinh khai thac cua chu du an, khong truy duoc ve van ban nao."
+  },
+  "ghi_chu_mo_rong_tu_2_cap_len_24_cap": {
+   "van_de": "DK1-DK5 duoc thiet ke va kiem chung cho 2 CAP noi tiep. Voi 24 cap lien tuc trong ~57,5 phut, cac khoa nay xep CHONG nhau: DK5 cua cap n phu thuoc thoi diem cat ngang cua cap n-1, ma thoi diem do lai phu thuoc DK3 cua cap n-1 (tuc phu thuoc thoi diem chay da cua tau di cap n-1).",
+   "he_qua_phai_do": "Phai kiem chung chuoi 24 cap KHONG tich luy do tre (tau di cua cap sau bi day lui dan) va KHONG co cap nao vi pham phan cach. Day la rui ro lon nhat cua viec mo rong tu 2 len 24 cap.",
+   "can_xac_nhan": true
+  }
+ },
+ "phan_bo_ben": {
+  "nguon": "FTS Server/data/aerodrome_layout/datasets/vietnam_kml_layout/normalized/airports/VVLT/routing_network.json (goc: 04b_Aircraft_Stands_FTS trong LongThanh_VVLT_FTS_Routing_v2.kml)",
+  "tong_so_ben_trong_du_lieu": 28,
+  "theo_san_do": {
+   "Terminal Apron": 16,
+   "Terminal Apron (Remote)": 7,
+   "Isolated Apron": 1,
+   "Maintenance Apron": 4
+  },
+  "theo_ma_icao_max": {
+   "C": 2,
+   "E": 20,
+   "F": 6
+  },
+  "ben_loai_tru": {
+   "maintenance_apron": {
+    "ben": [
+     "1H",
+     "2H",
+     "3H",
+     "4H"
+    ],
+    "ly_do": "San bao duong, khoa mutex HS-OP6_HANGAR_HANDOVER — khong phai vi tri do khai thac thuong le"
+   },
+   "isolated_apron": {
+    "ben": [
+     "1E"
+    ],
+    "ly_do": "San cach ly an ninh (khoa ISOLATED_APRON), cao do 26,9 m lech han khu ben — khong dung cho chuyen thuong le"
+   },
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Viec loai tru la DIEN GIAI khai thac cua nguoi lap ho so, KHONG phai quy dinh ghi trong du lieu: ca 5 ben nay DEU co tuyen mau ARR 23R va DEP 23L trong routing_network.json — hon the, 4 ben hangar la nhung ben DUY NHAT co tuyen lien tuc 100%."
+  },
+  "ben_kha_dung_cho_tau_den": {
+   "so_luong": 23,
+   "danh_sach": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "130",
+    "131",
+    "132",
+    "133",
+    "134",
+    "135",
+    "136"
+   ],
+   "theo_ma": {
+    "C": 2,
+    "E": 20,
+    "F": 1
+   },
+   "chi_tiet": {
+    "1": {
+     "ma_icao_max": "C",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.077,
+     "nut_vao": "N_TXL_D29_E",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": [
+      "DT1_2STEP_PUSHBACK"
+     ]
+    },
+    "2": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.109,
+     "nut_vao": "N_TXL_D29_E",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": []
+    },
+    "3": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.13,
+     "nut_vao": "N_TXL_D29_E",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": []
+    },
+    "4": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.204,
+     "nut_vao": "N_TXL_D29_E",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": []
+    },
+    "5": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 49.462,
+     "nut_vao": "N_TXL_D26_M",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "6": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.091,
+     "nut_vao": "N_TXL_D26_M",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "7": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.131,
+     "nut_vao": "N_TXL_D26_M",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "8": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.095,
+     "nut_vao": "N_TXL_D26_M",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "9": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.112,
+     "nut_vao": "N_TXL_D26_E",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13"
+     ]
+    },
+    "10": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.101,
+     "nut_vao": "N_TXL_D26_E",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13"
+     ]
+    },
+    "11": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.106,
+     "nut_vao": "N_TXL_D26_E",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13",
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "12": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.119,
+     "nut_vao": "N_TXL_D26_E",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13",
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "13": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.105,
+     "nut_vao": "N_TXL_D26_E",
+     "vet_lan_vao": "D26",
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13",
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "14": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.073,
+     "nut_vao": "N_TXL_D25_S",
+     "vet_lan_vao": "D25",
+     "khoa_mutex": [
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "15": {
+     "ma_icao_max": "F",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.125,
+     "nut_vao": "N_TXL_D25_S",
+     "vet_lan_vao": "D25",
+     "khoa_mutex": [
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "16": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron",
+     "cao_do_m": 50.094,
+     "nut_vao": "N_TXL_D25_S",
+     "vet_lan_vao": "D25",
+     "khoa_mutex": [
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "130": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron (Remote)",
+     "cao_do_m": 46.545,
+     "nut_vao": "N_TXL_D29_M",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": [
+      "TXL_D29_BIDIR_SHARED"
+     ]
+    },
+    "131": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron (Remote)",
+     "cao_do_m": 46.066,
+     "nut_vao": "N_TXL_D29_M",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": [
+      "TXL_D29_BIDIR_SHARED"
+     ]
+    },
+    "132": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron (Remote)",
+     "cao_do_m": 45.643,
+     "nut_vao": "N_TXL_D29_M",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": [
+      "TXL_D29_BIDIR_SHARED"
+     ]
+    },
+    "133": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron (Remote)",
+     "cao_do_m": 48.169,
+     "nut_vao": "N_TXL_D28_M",
+     "vet_lan_vao": "D28",
+     "khoa_mutex": [
+      "TXL_D28_BIDIR_SHARED"
+     ]
+    },
+    "134": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron (Remote)",
+     "cao_do_m": 49.008,
+     "nut_vao": "N_TXL_D28_M",
+     "vet_lan_vao": "D28",
+     "khoa_mutex": [
+      "TXL_D28_BIDIR_SHARED"
+     ]
+    },
+    "135": {
+     "ma_icao_max": "C",
+     "san_do": "Terminal Apron (Remote)",
+     "cao_do_m": 49.047,
+     "nut_vao": "N_TXL_D28_M",
+     "vet_lan_vao": "D28",
+     "khoa_mutex": [
+      "TXL_D28_BIDIR_SHARED"
+     ]
+    },
+    "136": {
+     "ma_icao_max": "E",
+     "san_do": "Terminal Apron (Remote)",
+     "cao_do_m": 49.433,
+     "nut_vao": "N_TXL_D29_E",
+     "vet_lan_vao": "D29",
+     "khoa_mutex": []
+    }
+   }
+  },
+  "ben_kha_dung_cho_tau_di": {
+   "so_luong": 21,
+   "danh_sach": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "130",
+    "131",
+    "132",
+    "133",
+    "134",
+    "135",
+    "136"
+   ],
+   "loai_them": [
+    "1",
+    "15"
+   ],
+   "ly_do_loai_them": "routing_network.json > kiem_tra.bai_do_thieu_tuyen_mau: 1 (Code C): khong co tuyen mau TAXI_OUT_23L; 15 (Code F): khong co tuyen mau TAXI_OUT_23L",
+   "chi_tiet": {
+    "2": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D28_E",
+     "vet_lan_ra": "D28",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": []
+    },
+    "3": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D28_E",
+     "vet_lan_ra": "D28",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": []
+    },
+    "4": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D28_E",
+     "vet_lan_ra": "D28",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": []
+    },
+    "5": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D27_M",
+     "vet_lan_ra": "D27",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "6": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D27_M",
+     "vet_lan_ra": "D27",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "7": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D27_M",
+     "vet_lan_ra": "D27",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "8": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D27_M",
+     "vet_lan_ra": "D27",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "HS-OP1_B10_D27"
+     ]
+    },
+    "9": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D27_E",
+     "vet_lan_ra": "D27",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 100.0,
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13"
+     ]
+    },
+    "10": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D27_E",
+     "vet_lan_ra": "D27",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 100.0,
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13"
+     ]
+    },
+    "11": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D24_S",
+     "vet_lan_ra": "D24",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 100.0,
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13",
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "12": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D24_S",
+     "vet_lan_ra": "D24",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 100.0,
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13",
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "13": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D24_S",
+     "vet_lan_ra": "D24",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 100.0,
+     "khoa_mutex": [
+      "HS-OP4_STANDS_9_13",
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "14": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D24_S",
+     "vet_lan_ra": "D24",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "16": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D24_S",
+     "vet_lan_ra": "D24",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "HS-OP5_CODE_F_LOCK_D24"
+     ]
+    },
+    "130": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D29_M",
+     "vet_lan_ra": "D29",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "TXL_D29_BIDIR_SHARED"
+     ]
+    },
+    "131": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D29_M",
+     "vet_lan_ra": "D29",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "TXL_D29_BIDIR_SHARED"
+     ]
+    },
+    "132": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D29_M",
+     "vet_lan_ra": "D29",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "TXL_D29_BIDIR_SHARED"
+     ]
+    },
+    "133": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D28_M",
+     "vet_lan_ra": "D28",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "TXL_D28_BIDIR_SHARED"
+     ]
+    },
+    "134": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D28_M",
+     "vet_lan_ra": "D28",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "TXL_D28_BIDIR_SHARED"
+     ]
+    },
+    "135": {
+     "ma_icao_max": "C",
+     "nut_ra": "N_TXL_D28_M",
+     "vet_lan_ra": "D28",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": [
+      "TXL_D28_BIDIR_SHARED"
+     ]
+    },
+    "136": {
+     "ma_icao_max": "E",
+     "nut_ra": "N_TXL_D28_E",
+     "vet_lan_ra": "D28",
+     "day_lui_che_do": "STANDARD",
+     "day_lui_huong_mui": "NORTH",
+     "day_lui_thoi_gian_s": 90.0,
+     "khoa_mutex": []
+    }
+   },
+   "mau_thuan_trong_du_lieu": {
+    "van_de": "Chinh file do lai co stands['1'].tuyen_tho.Route_23L_DEP va stands['15'].tuyen_tho.Route_23L_DEP. Muc kiem_tra noi THIEU tuyen mau, phan du lieu noi CO.",
+    "cach_xu_ly": "Giu nguyen cach loai tru cua vvlt_2chuyen_rules.json (da nghiem thu 9/9 muc) de nhat quan. Ben 15 con bi chinh du lieu danh dau kiem_tra.bai_do_can_xac_nhan va co nut_ra la mot TOKEN DIEU KIEN ('N_TXL_D25_S_CODEF_OR_N_TXL_D24_S_MAXE'), chua giai duoc thanh nut cu the.",
+    "can_xac_nhan": true
+   }
+  },
+  "nhu_cau_theo_ma_icao": {
+   "ARR": {
+    "E": 4,
+    "C": 20
+   },
+   "DEP": {
+    "C": 20,
+    "E": 4
+   },
+   "ghi_chu": "Ma chu cai cua loai tau bay lay tu loai_tau_bay.bang[].ma_icao_suy_tu_sai_canh (SUY DIEN — xem loai_tau_bay.ma_icao_ly_do_suy_dien)"
+  },
+  "ket_luan_du_khong": {
+   "arr_can": 24,
+   "ben_kha_dung_arr": 23,
+   "du_cho_arr_moi_chuyen_mot_ben": false,
+   "thieu_arr": 1,
+   "dep_can": 24,
+   "ben_kha_dung_dep": 21,
+   "du_cho_dep_moi_chuyen_mot_ben": false,
+   "thieu_dep": 3,
+   "ket_luan": "KHONG DU neu moi chuyen mot ben rieng. 24 chuyen den chi co 23 ben khai thac (thieu 1); 24 chuyen di chi co 21 ben (thieu 3). Tong 48 luot chiem dung trong khi chi co 23 vi tri do — BAT BUOC phai dung lai ben trong 60 phut.",
+   "co_so_ky_thuat_cho_dung_lai": "DK4 xoa tau den 20 s sau khi dung han tai ben, con tau di roi ben ngay khi day lui — nen mot vi tri do co the phuc vu nhieu luot. Nhung LICH dung lai ben la quyet dinh lap lich, phai chot o buoc 3 (generator) roi kiem chung bang mo phong.",
+   "du_ve_ma_chu_cai": {
+    "code_E_can_ARR": 4,
+    "code_E_can_DEP": 4,
+    "ben_code_E_tro_len": 21,
+    "ket_luan": "Rieng ve ma chu cai thi DU: 4 chuyen den Code E va 4 chuyen di Code E, trong khi co 21 ben Code E tro len. Nut that la TONG so vi tri do, khong phai ma chu cai."
+   },
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "So ben khai thac (23) NHO HON so chuyen den (24). Khong co du lieu nao trong du an quy dinh ben nao phuc vu chuyen nao, cung khong co lich do tau thuc te. Moi phuong an phan bo deu la suy dien va can don vi khai thac xac nhan."
+  },
+  "chinh_sach_phan_bo_de_xuat": {
+   "noi_dung": "CHUA CHOT. De xuat de nguoi dung duyet o buoc 3: (1) uu tien ben tiep xuc 1-16 truoc, ben xa 130-136 sau; (2) tau Code E chi vao ben Code E/F; (3) hai tau cung khoa mutex khong thao tac dong thoi; (4) mot ben chi tai su dung sau khi luot truoc da roi di (DK4 cho tau den, day lui xong cho tau di).",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Day la de xuat cua nguoi lap ho so, khong phai quy dinh khai thac. Phai duoc duyet truoc khi viet generator."
+  },
+  "rang_buoc_phai_tuan_thu_khi_phan_bo": [
+   "ma_icao_max cua ben >= ma chu cai cua loai tau bay (ben Code C chi nhan A320/A321/E190/AT76)",
+   "Hai tau cung khoa mutex khong duoc thao tac dong thoi: HS-OP1_B10_D27 (ben 5-8), HS-OP4_STANDS_9_13 (ben 9-13), HS-OP5_CODE_F_LOCK_D24 (ben 11-16), TXL_D29_BIDIR_SHARED (ben 130-132), TXL_D28_BIDIR_SHARED (ben 133-135), DT1_2STEP_PUSHBACK (ben 1)",
+   "Chuoi nut cua tung ben phai khai trien THEO HANH LANG 09c, khong duoc tim duong ngan nhat tu do tren toan do thi (bay da ghi trong vvlt_2chuyen_rules.json: sinh ra tau chay qua loi ra RET va cat ngang CHC o A1)",
+   "Ben dung cho tau den va ben dung cho tau di cua CUNG mot cap khong duoc trung nhau neu hai thao tac chong thoi gian (bai hoc tu vvlt_2chuyen_rules.json muc ly_do_tach_hai_ben)"
+  ],
+  "ben_khong_vuong_khoa_mutex": [
+   "2",
+   "3",
+   "4",
+   "136"
+  ],
+  "ghi_chu_ben_khong_khoa": "Chi 4 ben (2, 3, 4, 136) sach moi khoa mutex. Kich ban 2 cap chi dung ben 2/3/4/6 nen chua cham toi van de nay; voi 48 chuyen thi 19/23 ben deu vuong it nhat mot khoa."
+ },
+ "lan_mat_dat": {
+  "ke_thua_tu": "FTS Server/scenario/vvlt_2chuyen_rules.json (muc lan_mat_dat) — kich ban VVLT-2CAP-LT754-23R23L da nghiem thu 9/9 muc",
+  "nguon_hanh_lang": "09c_Standard_Routes_23R_ARR_23L_DEP trong LongThanh_VVLT_FTS_Routing_v2.kml — 18 tuyen mau, da nhap vao routing_network.json (standard_routes)",
+  "nguon_chinh_sach": "FTS Server/scenario/vvlt_conops_v4_overrides.json (ghi de dac ta VVLT_FTS_Ground_Routing_Rules_v2.json)",
+  "che_do_cat_ngang_den_23R": "TX08_CROSS_23L (nhanh chinh A2/B10: N_A2_HOLD_N -> N_A2_23L_CROSS -> N_B10_HOLD); nhanh du phong A1/B12",
+  "ly_do_chon_TX08": "ConOps V4 ghi de AUTO_UU_TIEN_TX08_BEN_T1: che do AUTO cho ben T1 LUON uu tien cat ngang 23L theo TX08, vi duong vong tranh dau CHC (West End-Around) thuoc quy hoach hoan thien Master Plan, chua khai thac o LT-2.",
+  "ConOps_V4_can_xac_nhan": true,
+  "ConOps_V4_ly_do_suy_dien": "vvlt_conops_v4_overrides.json TU KHAI BAO la 'quyet dinh khai thac cua chu du an — KHONG phai van ban co ma hieu'. Chua co ma hieu, ngay ban hanh hay co quan phe duyet de trich dan.",
+  "bang_toc_do_kt": {
+   "RET": 45,
+   "Parallel": 20,
+   "EndAround": 15,
+   "Crossing": 15,
+   "Apron": 10,
+   "Pushback": 5,
+   "nguon": "09d_FTS_Ground_Rules > Speed_Profile_kt"
+  },
+  "gioi_han_toc_do_tung_nut": "Lay tu truong gioi_han_kt cua nodes trong routing_network.json — khong go tay (da kiem: kiem_tra.nut_thieu_gioi_han_toc_do = [])",
+  "nhip_move_s": 2.0,
+  "nguon_nhip": "Bay muc 4.2 cua HUONG_DAN_TAO_KICH_BAN.md: phat MOVE deu 2 s/lenh; lenh cuoi chuoi dat 0 kt",
+  "ghi_chu_move_thich_ung": "Kich ban 2 cap dung MOVE THICH UNG (_move_thich_ung.py): 322 lenh thay cho 1.277 lenh nhip deu 0,5 s ma lech tim duong lan van 3,98 m. Voi 48 chuyen, so lenh MOVE se la rao can dung luong file .scn — can danh gia lai o buoc 3.",
+  "phan_cach_khi_lan_m": {
+   "cong_thuc": "nua chieu dai hai tau + 20 m",
+   "nguon": "Bay muc 4.2 — MOVE vo hieu hoa plugin surfacetaxi nen phai tu giai xung dot khi lap lich; quy tac uu tien: tau con quang duong toi dich ngan hon duoc di truoc"
+  },
+  "khoa_xung_dot_toan_cuc": [
+   "HS-OP1",
+   "HS-OP2",
+   "HS-OP3",
+   "HS-OP4",
+   "HS-OP5",
+   "HS-OP6",
+   "RWY_05L_23R",
+   "RWY_05R_23L",
+   "TX08_RWY_05R_23L"
+  ],
+  "khoa_mutex_bai_do": [
+   "DT1_2STEP_PUSHBACK",
+   "HS-OP1_B10_D27",
+   "HS-OP4_STANDS_9_13",
+   "HS-OP5_CODE_F_LOCK_D24",
+   "HS-OP6_HANGAR_HANDOVER",
+   "ISOLATED_APRON",
+   "TXL_D28_BIDIR_SHARED",
+   "TXL_D29_BIDIR_SHARED"
+  ],
+  "khai_trien_nut_trung_gian": {
+   "van_de": "KHONG MOT ben nao trong 23 ben khai thac co tuyen DEP 23L lien tuc; chi 4 ben hangar (1H-4H) co. Hanh lang 09c chi liet ke NUT MOC, phai khai trien them nut trung gian doc dung duong lan.",
+   "ben_co_tuyen_lien_tuc": {
+    "Route_23R_ARR_TX08": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "1E",
+     "1H",
+     "2H",
+     "3H",
+     "4H",
+     "133",
+     "134",
+     "135"
+    ],
+    "Route_23L_DEP": [
+     "1H",
+     "2H",
+     "3H",
+     "4H"
+    ]
+   },
+   "cap_nut_phai_khai_trien": {
+    "Route_23R_ARR_TX08": {
+     "N_B_B10 -> N_B_D29": 8,
+     "N_B_B10 -> N_B_D25": 3
+    },
+    "Route_23L_DEP": {
+     "N_D_D28 -> N_D_D16": 8,
+     "N_B_D16 -> N_B_B1": 24,
+     "N_D_D27 -> N_D_D16": 6,
+     "N_D_D25 -> N_D_D16": 1,
+     "N_D_D29 -> N_D_D16": 3,
+     "N_B_B12 -> N_B_D16": 1
+    }
+   },
+   "rang_buoc": "Chi di tren cac canh cung TWY voi cap nut moc; KHONG tim duong ngan nhat tu do tren toan do thi.",
+   "vi_sao_khong_phai_bia": "Chinh tuyen mau cua tung ben DA khai bao cap nut do; o day chi bo sung nut trung gian ma chuoi diem moc luoc di. Cach lam nay da duoc nghiem thu trong vvlt_2chuyen_rules.json cho cap N_B_B10 -> N_B_D29.",
+   "can_xac_nhan": false
+  },
+  "van_de_con_treo_re_vao_ben": {
+   "mo_ta": "Cu re 155 do khi tau den vao ben 2 tai N_TXL_D29_E — xem FTS Server/scenario/GHI_CHU_VVLT_RE_VAO_BEN.md",
+   "goc_re": "Mang dinh tuyen ta MOI bai lan bang dung HAI nut (_M va _E) cach nhau hang tram met; moi thuat toan chieu deu de ra mot cu re gat o dau do.",
+   "du_lieu_thieu": "KHONG co lop vach dan vao ben: gates.geojson chi la diem; ground_markings.geojson chi co le/dai/RESA/vach CHC; routing_network.json co 0/78 canh noi vao ben. 17/28 ben khong suy duoc vach dan.",
+   "anh_huong_48_chuyen": "Kich ban 2 cap chi dung 4 ben (2, 3, 4, 6). Voi 23 ben, van de nay nhan len — phai do goc re cho TUNG ben truoc khi chot phan bo.",
+   "tieu_chi_nghiem_thu_da_chot": "Goc re lon nhat tren ca hai tuyen vao ben duoi 120 do VA lech tim duong lan khong te hon 26,4 m",
+   "can_xac_nhan": true
+  },
+  "ghi_chu_ap_dung_cho_48_chuyen": {
+   "van_de": "Muc lan_mat_dat cua vvlt_2chuyen_rules.json chot CUNG mot tuyen (ROUTE_ARR_23R_RET2_TX08_A2B10 cho ben 2 va ROUTE_DEP_23L_T1_D28_B1 cho ben 2). Voi 23 ben thi moi ben mot tuyen khac nhau, va loi ra RET (RET-1 2.050 m / RET-2 / RET-3 2.450 m) phu thuoc toc do cham banh tung loai tau.",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Quy tac chon loi ra RET theo loai tau bay CHUA co trong du lieu lan nao cua du an; kich ban 2 cap ghim cung RET-2. Phai chot o buoc 3."
+  }
+ },
+ "quy_tac_engine_phai_tuan_thu": [
+  "IC KHONG kem tien to 'scenario/' (settings.cfg da co scenario_path='scenario')",
+  "DTMULT dat tai 00:00:00.000",
+  "Waypoint cuoi phai nam XA HON su kien cuoi can do — noi diem chay xa sau diem cham banh",
+  "Chi phat SPD cho tau DANG DUNG YEN tren mat dat; tau dang bay de VNAV tu dieu khien",
+  "Phat lai 'VNAV <acid> ON' khoang 20 s sau SPD cho tau cat canh, neu khong tau ket o vmin BADA va khong bam khong che toc do SID",
+  "Moi ADDWPT phai co toc do, neu khong engine tang toi VMO",
+  "MOVE phat deu 2 s/lenh; MOVE vo hieu hoa plugin tranh va cham mat dat nen phai tu giai xung dot khi lap lich",
+  "Viet 'DEL <acid>', KHONG viet '<acid> DEL <acid>'",
+  "Khong dung ATDIST + DELAY ghep chuoi — dung lenh hen theo thoi gian TUYET DOI",
+  "Dat gioi han toc do o CA fix lien truoc (engine bat dau doi toc do TRUOC fix mot cu ly tinh theo gia toc toi da)",
+  "Chay bang .venv cua du an (scipy bat buoc) va settings.cfg phai co performance_model = 'bada'"
+ ],
+ "san_pham_du_kien": {
+  "scn": "Kich_ban_TSN-LT_NEW/VVLT-48CHUYEN-LT754-23R23L.scn",
+  "plan": "VVLT-48CHUYEN-LT754-23R23L.plan.json",
+  "calib": "VVLT-48CHUYEN-LT754-23R23L.calib.json",
+  "generator": "_gen_vvlt_48chuyen.py",
+  "hieu_chuan": "_calib_vvlt_48chuyen.py",
+  "kiem_chung": "_verify_vvlt_48chuyen.py",
+  "ic": "IC Kich_ban_TSN-LT_NEW/VVLT-48CHUYEN-LT754-23R23L",
+  "ghi_chu": "Ten goc da kiem la DUY NHAT trong FTS Server/scenario (hien co VVLT-2CHUYEN-23R23L va VVLT-2CAP-LT754-23R23L)."
+ },
+ "viec_phai_lam_o_buoc_3": [
+  "Chot THU TU luong den (chuyen nao qua LT754 truoc) va cach GHEP CAP den-di",
+  "Chot PHAN BO BEN cho 24 chuyen den va 24 chuyen di, giai quyet thieu hut 1 ben bang lich dung lai",
+  "Chot lich toc do tiep can theo loai tau bay tu BADA Vstall",
+  "Chot cu ly chay da va diem roi dat theo tung loai tau bay tu BADA Vstall(TO)",
+  "Chot quy tac chon loi ra RET (RET-1 / RET-2 / RET-3) theo toc do cham banh",
+  "Khai trien nut trung gian cho 23 ben tren ca hai huong lan, do goc re tung ben",
+  "Chot cao do mat dat: ghim 50,0 m hay bam cao do that tung diem"
+ ],
+ "can_xac_nhan_tong_hop": {
+  "so_muc": 30,
+  "huong_dan": "Moi muc duoi day co can_xac_nhan: true (hoac truong *_can_xac_nhan) o dung duong dan ghi trong truong 'muc'. KHONG duoc dung ket qua kich ban cho muc dich ngoai trinh dien/nghien cuu khi cac muc nay chua duoc don vi khai thac xac nhan.",
+  "danh_sach": [
+   {
+    "muc": "duong_chc.23R",
+    "ly_do": "nguong_elev_m va der_elev_m = 50,0 m la GIA TRI MAC DINH cua KML quy hoach (moi nguong 'Master Plan' deu ghi tron 50,0 m, khong co thuoc tinh Elev_m). Xem muc cao_do_mat_dat."
+   },
+   {
+    "muc": "duong_chc.he_qua_khai_thac",
+    "ly_do": "Nguong 1.035 m la tri so ICAO Doc 4444 do nguoi lap ho so dan ra; du an KHONG co ban sao van ban nay de trich dan nguyen van. Can doi chieu van ban goc."
+   },
+   {
+    "muc": "cao_do_mat_dat.canh_bao_de_bai",
+    "ly_do": "(xem noi dung muc)"
+   },
+   {
+    "muc": "cao_do_mat_dat.thr_23R",
+    "ly_do": "50,0 m la gia tri z MAC DINH ma KML gan cho MOI nguong thuoc quy hoach: 05L/23R, 06L/24R, 06R/24L deu ghi tron 50,0 m. Khong phai cao do khao sat. 164 ft trong de bai chinh la con so nay."
+   },
+   {
+    "muc": "cao_do_mat_dat.der_23R",
+    "ly_do": "Cung gia tri mac dinh 50,0 m nhu THR 23R — khong co Elev_m."
+   },
+   {
+    "muc": "cao_do_mat_dat.diem_cuoi_IAP_RW23R",
+    "ly_do": "204,2 m = 670 ft, cao hon nguong 23R (50,0 m) toi 154,2 m (506 ft). Dung nguyen van thi tau KHONG tiep dat. Nhieu kha nang day la DA/OCA cua ban du thao chu khong phai cao do vuot nguong. Can bang ma hoa IAP chinh thuc."
+   },
+   {
+    "muc": "gian_cach_s.nhip_tau_di",
+    "ly_do": "Cach ghep cap 1-den / 1-di la suy dien tu kich ban 2 cap. Voi 24 ARR va 24 DEP thi ghep 1-1 la kha di, nhung THU TU ghep (chuyen di nao di voi chuyen den nao) va THU TU luong den (chuyen nao qua LT754 truoc) CHUA duoc chot."
+   },
+   {
+    "muc": "phuong_thuc",
+    "ly_do": "Toan bo lop PTB-CONCEPT-V4 duoc CHINH NGUON danh dau la DU THAO cua nhom thiet ke 12/2026, chua phai AIP cong bo chinh thuc."
+   },
+   {
+    "muc": "phuong_thuc.iap.chon_transition_AKVUK",
+    "ly_do": "Nguon KHONG ghi dieu kien ap dung cho tung bien the. Chon theo cao do ban giao cua STAR la suy dien hop ly nhung khong phai quy dinh. Can bang ma hoa IAP chinh thuc."
+   },
+   {
+    "muc": "phuong_thuc.iap.doan_ha_cuoi",
+    "ly_do": "Goc 3,0 do va TCH 50 ft la tri so TIEU CHUAN ICAO cho RNP APCH, KHONG phai so lieu cong bo cua VVLT. @670 ft nhieu kha nang la DA/OCA cua ban du thao. Nguoi dung chap thuan cach suy dien nay 2026-12-22 (da ghi trong vvlt_2chuyen_rules.json)."
+   },
+   {
+    "muc": "phuong_thuc.iap.diem_chay_xa_sau_cham_banh",
+    "ly_do": "Theo bay muc 4.1, waypoint cuoi dat dung diem cham banh thi tau bi xoa TRUOC khi tiep dat. Phai noi them mot diem chay xa sau diem cham banh tren tim CHC 23R (kieu TSRO cua VVTS-48F, 1.600 m sau diem cham banh). Cu ly nay KHONG co trong nguon."
+   },
+   {
+    "muc": "phuong_thuc.iap.toc_do_tren_IAP",
+    "ly_do": "Toc do tren phan lon chang IAP khong co trong nguon. Lich toc do tiep can phai lay tu BADA (Vstall) hoac tu bang MEDIUM/HEAVY_APPROACH_SPEEDS trong _gen_kb5_1hour.py — CHUA chot o buoc nay."
+   },
+   {
+    "muc": "phuong_thuc.toc_do_tren_STAR",
+    "ly_do": "Gia tri toc do tren cac chang STAR khong co trong nguon."
+   },
+   {
+    "muc": "phuong_thuc.toc_do_tren_SID",
+    "ly_do": "Thieu khong che toc do tren 3/5 SID. Phai ap gioi han 250 kt duoi FL100 theo ICAO (suy dien) hoac giu gioi han gan nhat — CHUA chot."
+   },
+   {
+    "muc": "phuong_thuc.diem_roi_dat",
+    "ly_do": "Chang CF dau cua moi SID dai 5,0 NM, ket thuc NGOAI pham vi CHC. Theo bay muc 4.3 ('Chuoi SID bat dau ngoai duong CHC') phai chen waypoint roi dat TRONG pham vi CHC, neu khong VNAV giu tau o 0 ft va tau truot tren mat dat ra ngoai san bay. Cu ly chay da (MEDIUM khoang 2.000 m, HEAVY khoang 2.600 m) va cao do 35 ft lay theo huong dan, khong co so lieu cong bo rieng cho VVLT. Tri chinh xac phai lay tu BADA Vstall(TO) theo tung loai tau bay."
+   },
+   {
+    "muc": "loai_tau_bay.AT76_hang_nhieu_dong_mau_thuan",
+    "ly_do": "aircraft_wake_categories.json xep AT76 = LIGHT. ICAO Doc 4444 xep LIGHT cho MTOW <= 7.000 kg, ma ATR 72-600 co MTOW ~23.000 kg nen phai la MEDIUM."
+   },
+   {
+    "muc": "loai_tau_bay.khac_voi_kich_ban_VVTS_48F",
+    "ly_do": "Cung 48 callsign nay da co trong FTS Server/scenario/vvts_48f_rules.json voi loai tau bay KHAC (vd HVN307 = A321 o do, B789 o day). File do tu danh dau loai_tau_bay.can_xac_nhan = true va ghi 'Loai tau bay la GIA DINH hop ly theo hang/duong bay, khong phai du lieu khai thac that'."
+   },
+   {
+    "muc": "khoa_lien_dong.DK1.diem_lineup",
+    "ly_do": "Diem nay do nguoi dung chi dinh truc tiep, khong trich tu du lieu cong bo."
+   },
+   {
+    "muc": "khoa_lien_dong.DK2",
+    "ly_do": "30 s la quyet dinh khai thac cua chu du an, chua truy duoc ve van ban phan cach nao. Voi hai CHC song song cach nhau 400,1 m, khai thac bat buoc la PHU THUOC nen moi moc deu phai do don vi khai thac quy dinh."
+   },
+   {
+    "muc": "khoa_lien_dong.DK5",
+    "ly_do": "Bien an toan 5,0 s giua luc tau den roi han mat duong 23L va luc tau di bat dau chay da la SUY DIEN cua nguoi lap ho so, chua co van ban khai thac nao quy dinh. CAN DON VI KHAI THAC XAC NHAN."
+   },
+   {
+    "muc": "khoa_lien_dong.phan_cach_hang_cho_mat_dat",
+    "ly_do": "Bien 30 m la quyet dinh khai thac cua chu du an, khong truy duoc ve van ban nao."
+   },
+   {
+    "muc": "khoa_lien_dong.ghi_chu_mo_rong_tu_2_cap_len_24_cap",
+    "ly_do": "DK1-DK5 duoc thiet ke va kiem chung cho 2 CAP noi tiep. Voi 24 cap lien tuc trong ~57,5 phut, cac khoa nay xep CHONG nhau: DK5 cua cap n phu thuoc thoi diem cat ngang cua cap n-1, ma thoi diem do lai phu thuoc DK3 cua cap n-1 (tuc phu thuoc thoi diem chay da cua tau di cap n-1)."
+   },
+   {
+    "muc": "phan_bo_ben.ben_loai_tru",
+    "ly_do": "Viec loai tru la DIEN GIAI khai thac cua nguoi lap ho so, KHONG phai quy dinh ghi trong du lieu: ca 5 ben nay DEU co tuyen mau ARR 23R va DEP 23L trong routing_network.json — hon the, 4 ben hangar la nhung ben DUY NHAT co tuyen lien tuc 100%."
+   },
+   {
+    "muc": "phan_bo_ben.ben_kha_dung_cho_tau_di.mau_thuan_trong_du_lieu",
+    "ly_do": "Chinh file do lai co stands['1'].tuyen_tho.Route_23L_DEP va stands['15'].tuyen_tho.Route_23L_DEP. Muc kiem_tra noi THIEU tuyen mau, phan du lieu noi CO."
+   },
+   {
+    "muc": "phan_bo_ben.ket_luan_du_khong",
+    "ly_do": "So ben khai thac (23) NHO HON so chuyen den (24). Khong co du lieu nao trong du an quy dinh ben nao phuc vu chuyen nao, cung khong co lich do tau thuc te. Moi phuong an phan bo deu la suy dien va can don vi khai thac xac nhan."
+   },
+   {
+    "muc": "phan_bo_ben.chinh_sach_phan_bo_de_xuat",
+    "ly_do": "Day la de xuat cua nguoi lap ho so, khong phai quy dinh khai thac. Phai duoc duyet truoc khi viet generator."
+   },
+   {
+    "muc": "lan_mat_dat.van_de_con_treo_re_vao_ben",
+    "ly_do": "(xem noi dung muc)"
+   },
+   {
+    "muc": "lan_mat_dat.ghi_chu_ap_dung_cho_48_chuyen",
+    "ly_do": "Quy tac chon loi ra RET theo loai tau bay CHUA co trong du lieu lan nao cua du an; kich ban 2 cap ghim cung RET-2. Phai chot o buoc 3."
+   },
+   {
+    "muc": "loai_tau_bay.ma_icao_can_xac_nhan",
+    "ly_do": "Du an KHONG co bang ma chu cai ICAO theo loai tau bay (da tim toan repo: khong co code_letter / ma_chu_cai / aerodrome_code). Ma chu cai o day SUY TU SAI CANH theo dai ICAO Annex 14 Bang 1-1 (C: 24-36 m, D: 36-52 m, E: 52-65 m, F: 65-80 m). Annex 14 con yeu cau xet BE RONG CANG NGOAI (outer main gear wheel span) — du lieu nay KHONG co trong repo. Voi ca 7 loai dang dung, sai canh roi gon trong mot dai nen rui ro thap, nhung van la suy dien."
+   },
+   {
+    "muc": "lan_mat_dat.ConOps_V4_can_xac_nhan",
+    "ly_do": "vvlt_conops_v4_overrides.json TU KHAI BAO la 'quyet dinh khai thac cua chu du an — KHONG phai van ban co ma hieu'. Chua co ma hieu, ngay ban hanh hay co quan phe duyet de trich dan."
+   }
+  ]
+ }
+}

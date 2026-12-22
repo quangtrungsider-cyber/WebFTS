@@ -1,0 +1,846 @@
+"""Kiem chung DOC LAP kich ban VVLT-48CHUYEN-LT754-23R23L (24 ha 23R / 24 cat 23L).
+
+Buoc 5/7. Bo kiem nay TU CHAY mo phong headless (bs.init(detached)), lay mau
+0,25 s va TU TINH moi so lieu tu vet bay. KHONG goi lai bat ky ham nao cua
+_gen_vvlt_48chuyen_23R23L.py. Cac tep .plan.json / .calib.json / rules chi dung
+lam KY VONG de doi chieu; moi dai luong deu duoc recompute tu dau tu:
+  - vet bay (lat/lon/alt/gs/cas/hdg)
+  - hinh hoc san bay THAT: runways.geojson, pavements.geojson,
+    taxiway_centerlines.geojson, runway_centerlines.geojson, gates.geojson,
+    routing_network.json (chi lay toa do nut, khong lay lich)
+  - phuong thuc CONG BO: vatm_procedures_VVLT.geojson (SID/STAR/IAP)
+
+=====================  CAC BAY DO LUONG DA XU LY  =====================
+(1) "BUOC NHAY VI TRI" khong duoc do bang quang duong giua hai mau. Tau cham
+    banh o 146 kt = 75 m/s nen o nhip 1 Hz, 75 m moi giay la CHUYEN DONG THAT.
+    Phai do phan VUOT so voi quang duong ky vong theo toc do: thuc - gs*dt.
+    (Do sai -> bao 75,4 m; do dung -> 4,6 m o kich ban 2 cap.)
+
+(2) MOC XOA 20 s khong do duoc o nhip 1 Hz (sai so +-1 s nuot mat dung sai
+    +-0,5 s). Phai lay mau <= 0,25 s. (Do sai -> 19,0 s; do dung -> 19,9 s.)
+
+(3) PHAN CACH MAT DAT phai loc tau "dang o mat dat" bang alt <= 1 ft, KHONG
+    phai alt <= 200 ft nhu khuon mau 2 cap. Pha mat dat cua kich ban nay ghim
+    dung 0 ft, nen nguong 200 ft keo ca tau DANG CAT CANH vao phep do: do lan
+    dau bat KAL470 (B77W, dang leo qua 172 ft tren truc 23L) "vi pham phan
+    cach 1,6 m" voi HVN123 dang DUNG CHO tai N_A2_HOLD_N ben duoi. Hai tau o
+    hai cao do khac nhau, khong he co xung dot mat dat.
+
+(4) DK5 / chiem dung 23L: phai rang buoc tau dang tang toc CHINH TREN 23L.
+    Thieu dieu kien nay thi phep do bat ca tau HA CANH dang chay xa tren 23R.
+
+(5) BAY MOI PHAT HIEN O BO 48 CHUYEN — CONG 10 NM cua quy dinh 3.10.2 phai do
+    TREN DOAN TIEP CAN CHOT, tuc chi xet mau SAU thoi diem qua LT754. Ly do:
+    cu ly duong thang toi nguong 23R KHONG don dieu doc theo lo trinh cua ba
+    transition AKVUK/DUKEK. Vi du NIXIV 9P: LT482 cach nguong 13,1 NM, diem
+    trung gian ke tiep chi con 9,2 NM, roi LT760 lai vong ra 11,7 NM, sau do
+    LT754 10,5 NM moi vao chot. Lay "mau gan cong 10 NM nhat" tren TOAN vet se
+    bat trung diem 9,2 NM o doan hanh trinh — noi tau con bay 204-242 kt — va
+    bao 7/24 chuyen VI PHAM mot cach oan. Do dung (sau LT754): ca 24 chuyen
+    deu 165-170 kt, nam tron trong dai 160-180 kt.
+
+(6) GIAN CACH TAI LT754 phai lay "thoi diem cu ly toi LT754 CUC TIEU", khong
+    phai "thoi diem bay xuyen tam LT754". Cac chuyen qua transition AKVUK/
+    DUKEK re gan 90 do tai LT754 nen fly-by CAT GOC, chi di cach tam fix
+    860-980 m. Doi bay xuyen tam se bao 8/24 chuyen khong qua fix.
+
+(7) DK1 KHONG do duoc bang "thoi diem tam tau vao mat duong CHC trừ thoi diem
+    toi diem cho". Diem cho N_B1_HOLD cach loi vao 23L 90 m, tau lan 9-12 kt
+    nen RIENG quang duong vat ly da ngon 12-20 s; do kieu ay bao 24/24 cap
+    "lineup cham 20,3-20,8 s" trong khi tau khong he dung cho. Tieu chi that
+    cua DK1 la "KHONG cho tau ha canh vuot them", nen phai do THOI GIAN DUNG
+    (dwell) tai diem cho: tu mau dau tien gs<0,5 kt trong 10 m quanh
+    N_B1_HOLD den mau dau tien gs>0,5 kt sau do.
+
+(8) BAM PHUONG THUC (muc 13) phai bo qua cac fix NAM NGOAI DOAN DA BAY, ca
+    hai dau: (a) HVN307 duoc THA NGAY TAI LT754 (thiet ke: chuyen mo dau luong
+    T_base) nen khong he bay AGSIS va TEGAR; (b) 5 chuyen DI cuoi con dang leo
+    tren SID luc t=T_END nen chua toi fix cuoi. Chi tinh VI PHAM khi mot fix
+    bi bo qua MA ca fix truoc lan fix sau deu da bay qua.
+
+(9) KHONG LAN CAT DAO CO (muc 14) khong ket luan duoc chi bang lop da giac
+    pavements.geojson: lop nay THIEU toan bo bai lan san do (TXL D24-D29) va
+    san bao duong. Bang chung: 5/28 BEN CONG BO (133, 1H-4H) cung nam ngoai
+    da giac. Do thuan da giac bao 21,4 % mau mat dat "ngoai mat duong", xa
+    canh toi 119 m — toan bo nam tai cac nut TXL D24-D29 cua routing_network.
+    Nen phep do chinh thuc la HOP: trong da giac HOAC trong hanh lang tim
+    duong lan/taxilane cong bo (<= 45 m, cung nguong voi muc 9).
+
+Chay: .venv/Scripts/python.exe "FTS Server/scenario/_verify_vvlt_48chuyen.py" [--reuse]
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+sys.stdout.reconfigure(encoding="utf-8")
+HERE = os.path.dirname(os.path.abspath(__file__))
+FTS = os.path.abspath(os.path.join(HERE, ".."))
+ROOT = os.path.abspath(os.path.join(FTS, ".."))
+VVLT = os.path.join(FTS, "data", "aerodrome_layout", "datasets", "vietnam_kml_layout",
+                    "normalized", "airports", "VVLT")
+PROC = os.path.join(ROOT, "WebATM", "static", "data", "vatm_kmz",
+                    "procedures_by_airport", "vatm_procedures_VVLT.geojson")
+TEN = "VVLT-48CHUYEN-LT754-23R23L"
+SCN_IC = f"Kich_ban_TSN-LT_NEW/{TEN}"
+
+T_END = 5260.0            # lenh cuoi cua .scn o 5170,7 s
+DT_MAU = 0.25             # bay (2)
+NGUONG_NHAY_M = 15.0
+NGUONG_TUT_FT = 50.0
+PHAN_CACH_THEM_M = 30.0
+CHO_BEN_S = 20.0
+DUNG_SAI_BEN_S = 0.5
+GIAN_CACH_S = 150.0
+DUNG_SAI_GIAN_CACH_S = 2.0
+LECH_TIM_M = 45.0
+DK1_LE_S = 3.0
+DK2_TRE_S = 30.0
+R_BEN_M = 25.0            # ban kinh coi la "dang do tai ben"
+R_HANG_CHO_M = 400.0      # ban kinh dem hang cho
+TOL_WP_NM = 2.0           # dung sai bam waypoint cong bo (fly-by, xem muc 13)
+TOL_WP_NGUONG_NM = 0.15   # rieng fix nguong duong CHC (RW23R / RW23L)
+
+KQ: list[tuple[str, bool, str]] = []
+LAT0 = 10.78
+COSL = math.cos(math.radians(LAT0))
+MY = 111132.0
+MX = 111320.0 * COSL
+
+
+def kq(ten: str, dat: bool, ct: str) -> None:
+    KQ.append((ten, dat, ct))
+    print(f"[{'DAT' if dat else 'KHONG DAT':9s}] {ten}: {ct}")
+
+
+def xy(lat, lon):
+    return ((np.asarray(lon) - 107.0) * MX, (np.asarray(lat) - LAT0) * MY)
+
+
+def kc_m(a, b):
+    return math.hypot((b[1] - a[1]) * MX, (b[0] - a[0]) * MY)
+
+
+def gio(s: str) -> float:
+    h, m, sec = s.split(":")
+    return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+# --------------------------------------------------------------- mo phong
+def chay_sim(track: str) -> None:
+    ma = (
+        "import os, sys, json\n"
+        "sys.path.insert(0, os.environ['FTS_DIR'])\n"
+        "import bluesky as bs\n"
+        "bs.init(mode='sim', detached=True)\n"
+        f"bs.stack.stack('IC {SCN_IC}')\n"
+        "bs.sim.op()\n"
+        "mau, nl = {}, 0.0\n"
+        f"while bs.sim.simt < {T_END}:\n"
+        "    bs.sim.step()\n"
+        "    t = float(bs.sim.simt)\n"
+        "    if t >= nl:\n"
+        f"        nl += {DT_MAU}\n"
+        "        for i, a in enumerate(bs.traf.id):\n"
+        "            mau.setdefault(a, []).append((round(t,2),\n"
+        "                round(float(bs.traf.lat[i]),7), round(float(bs.traf.lon[i]),7),\n"
+        "                round(float(bs.traf.alt[i])*3.280839895,1),\n"
+        "                round(float(bs.traf.gs[i])/0.514444,2),\n"
+        "                round(float(bs.traf.cas[i])/0.514444,2),\n"
+        "                round(float(bs.traf.hdg[i]),1)))\n"
+        "json.dump(mau, open(os.environ['TRACK'], 'w'))\n"
+    )
+    env = {**os.environ, "FTS_DIR": FTS, "TRACK": track,
+           "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    r = subprocess.run([sys.executable, "-c", ma], cwd=FTS, env=env,
+                       capture_output=True, text=True, timeout=5400,
+                       encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print(r.stderr[-1500:])
+        sys.exit(1)
+
+
+# --------------------------------------------------- hinh hoc duong CHC
+class Runway:
+    def __init__(self, thr, brg, dai=4000.0, rong=45.0):
+        self.thr = thr
+        self.ux = math.sin(math.radians(brg))
+        self.uy = math.cos(math.radians(brg))
+        self.dai = dai
+        self.nua = rong / 2.0
+
+    def chieu(self, lat, lon):
+        """Tra (s doc tim tu nguong, |lech ngang|) theo met."""
+        dy = (np.asarray(lat) - self.thr[0]) * MY
+        dx = (np.asarray(lon) - self.thr[1]) * MX
+        return dx * self.ux + dy * self.uy, np.abs(-dx * self.uy + dy * self.ux)
+
+    def tren(self, lat, lon, nua_than=0.0):
+        s, e = self.chieu(lat, lon)
+        return (s >= -nua_than) & (s <= self.dai + nua_than) & (e <= self.nua + nua_than)
+
+
+# ------------------------------------------------ phuong thuc cong bo
+def nap_phuong_thuc():
+    g = json.load(open(PROC, encoding="utf-8"))
+
+    def pts(gm):
+        c = gm["coordinates"]
+        while isinstance(c[0][0], list):
+            c = [p for sub in c for p in sub]
+            break
+        return c
+
+    legs = []
+    for f in g["features"]:
+        p = f["properties"]
+        c = pts(f["geometry"])
+        legs.append({
+            "type": p["procedure_type"], "name": p["procedure_name"],
+            "serial": p.get("serial", "999"), "seg": p.get("segment") or "",
+            "end_fix": p.get("end_fix"),
+            "dau": (c[0][1], c[0][0]), "cuoi": (c[-1][1], c[-1][0]),
+        })
+    return legs
+
+
+def fix_star(legs, ten):
+    ls = sorted([x for x in legs if x["type"] == "STAR" and x["name"] == ten],
+                key=lambda x: x["serial"])
+    if not ls:
+        return []
+    out = [("IN", ls[0]["dau"])]
+    for x in ls:
+        out.append((x["end_fix"], x["cuoi"]))
+    return out
+
+
+def fix_iap(legs, iap, trans):
+    ls = [x for x in legs if x["type"] == "IAP" and x["name"] == iap]
+    tr = sorted([x for x in ls if trans in x["seg"]], key=lambda x: x["serial"])
+    fa = sorted([x for x in ls if "Final approach" in x["seg"]], key=lambda x: x["serial"])
+    return [(x["end_fix"], x["cuoi"]) for x in tr] + [(x["end_fix"], x["cuoi"]) for x in fa]
+
+
+def fix_sid(legs, ten, rwy="RWY 23L"):
+    ls = [x for x in legs if x["type"] == "SID" and x["name"] == ten]
+    dau = sorted([x for x in ls if rwy in x["seg"]], key=lambda x: x["serial"])
+    con = sorted([x for x in ls if rwy not in x["seg"]], key=lambda x: x["serial"])
+    return [(x["end_fix"], x["cuoi"]) for x in dau + con]
+
+
+def gop(seq):
+    out = []
+    for ten, p in seq:
+        if out and kc_m(out[-1][1], p) < 1.0:
+            continue
+        out.append((ten, p))
+    return out
+
+
+# ============================================================== MAIN
+def main() -> None:                                        # noqa: C901, PLR0912, PLR0915
+    track = os.path.join(tempfile.gettempdir(), f"{TEN}.track.json")
+    if "--reuse" not in sys.argv or not os.path.exists(track):
+        print(f"Chay mo phong doc lap toi {T_END:.0f} s (lay mau {DT_MAU} s)...")
+        chay_sim(track)
+    mau = json.load(open(track, encoding="utf-8"))
+    plan = json.load(open(os.path.join(HERE, f"{TEN}.plan.json"), encoding="utf-8"))
+    rules = json.load(open(os.path.join(HERE, "vvlt_48chuyen_rules.json"), encoding="utf-8"))
+    scn = open(os.path.join(HERE, "Kich_ban_TSN-LT_NEW", f"{TEN}.scn"),
+               encoding="utf-8").read().splitlines()
+    than = [ln for ln in scn if not ln.startswith("#") and ln.strip()]
+
+    caps = plan["cap"]
+    arrs = [c["arr"] for c in caps]
+    deps = [c["dep"] for c in caps]
+    loai = {c["arr"]: c["loai_arr"] for c in caps} | {c["dep"]: c["loai_dep"] for c in caps}
+    DAI = {k: v["chieu_dai_than_m"] for k, v in rules["loai_tau_bay"]["bang"].items()}
+    LT754 = (rules["fix_hoi_tu"]["lat"], rules["fix_hoi_tu"]["lon"])
+    r23R = Runway((rules["duong_chc"]["23R"]["nguong_lat"],
+                   rules["duong_chc"]["23R"]["nguong_lon"]), rules["duong_chc"]["23R"]["true_brg"])
+    r23L = Runway((rules["duong_chc"]["23L"]["nguong_lat"],
+                   rules["duong_chc"]["23L"]["nguong_lon"]), rules["duong_chc"]["23L"]["true_brg"])
+    nut = {k: (v["lat"], v["lon"]) for k, v in json.load(
+        open(os.path.join(VVLT, "routing_network.json"), encoding="utf-8"))["nodes"].items()}
+    gates = {f["properties"]["Stand_ID"]: (f["geometry"]["coordinates"][1],
+                                           f["geometry"]["coordinates"][0])
+             for f in json.load(open(os.path.join(VVLT, "gates.geojson"),
+                                     encoding="utf-8"))["features"]}
+
+    # ma tran vet dung chung (numpy) --------------------------------------
+    A = {a: np.asarray(v, dtype=float) for a, v in mau.items()}   # [t,lat,lon,alt,gs,cas,hdg]
+
+    # ------------------------------------------------------------- [1]
+    thieu = [a for a in arrs + deps if a not in A]
+    kq("1. Du 48 tau bay xuat hien", not thieu and len(A) == 48,
+       f"{len(A)}/48 tau co vet ({len(arrs)} ARR + {len(deps)} DEP)"
+       + (f"; thieu {thieu}" if thieu else ""))
+
+    # ------------------------------------------------------------- [2]
+    # Bay (6): moc LT754 = thoi diem CU LY TOI LT754 CUC TIEU.
+    t754, d754 = {}, {}
+    for a in arrs:
+        v = A[a]
+        d = np.hypot((v[:, 2] - LT754[1]) * MX, (v[:, 1] - LT754[0]) * MY)
+        i = int(np.argmin(d))
+        t754[a], d754[a] = float(v[i, 0]), float(d[i])
+    thu_tu = sorted(arrs, key=lambda a: t754[a])
+    gc = [round(t754[thu_tu[i]] - t754[thu_tu[i - 1]], 2) for i in range(1, len(thu_tu))]
+    xau = [(thu_tu[i + 1], g) for i, g in enumerate(gc) if abs(g - GIAN_CACH_S) > DUNG_SAI_GIAN_CACH_S]
+    kq(f"2. Gian cach tai LT754 = {GIAN_CACH_S:.0f} s (+-{DUNG_SAI_GIAN_CACH_S:.1f} s)", not xau,
+       f"24/24 ARR; gian cach {min(gc):.2f}-{max(gc):.2f} s, sai so lon nhat "
+       f"{max(abs(g - GIAN_CACH_S) for g in gc):.2f} s; cu ly cuc tieu toi tam LT754 "
+       f"{min(d754.values()):.1f}-{max(d754.values()):.1f} m (fly-by cat goc)"
+       + (f"; VI PHAM {xau}" if xau else ""))
+
+    # ------------------------------------------------------------- [3]
+    # Bay (1): do phan VUOT so voi gs*dt.
+    nhay = []
+    for a, v in A.items():
+        dt = v[1:, 0] - v[:-1, 0]
+        ok = (dt > 0) & (dt <= 1.0)
+        thuc = np.hypot((v[1:, 2] - v[:-1, 2]) * MX, (v[1:, 1] - v[:-1, 1]) * MY)
+        ky = np.maximum(v[1:, 4], v[:-1, 4]) * 0.514444 * dt
+        du = np.where(ok, thuc - ky, 0.0)
+        i = int(np.argmax(du))
+        nhay.append((float(du[i]), a, float(v[i + 1, 0]), float(v[i + 1, 3])))
+    nhay.sort(reverse=True)
+    vp3 = [x for x in nhay if x[0] > NGUONG_NHAY_M]
+    kq(f"3. Khong nhay vi tri > {NGUONG_NHAY_M:.0f} m (do phan VUOT ky vong)", not vp3,
+       f"lon nhat {nhay[0][0]:.2f} m ({nhay[0][1]} t={nhay[0][2]:.2f}s); "
+       f"{len(vp3)}/48 tau vuot nguong"
+       + (f"; 5 lon nhat {[(x[1], round(x[0], 1)) for x in nhay[:5]]}" if vp3 else ""))
+
+    # ------------------------------------------------------------- [4]
+    tut = []
+    for a, v in A.items():
+        dt = v[1:, 0] - v[:-1, 0]
+        d = np.where(dt <= 1.0, v[:-1, 3] - v[1:, 3], 0.0)
+        i = int(np.argmax(d))
+        tut.append((float(d[i]), a, float(v[i + 1, 0])))
+    tut.sort(reverse=True)
+    vp4 = [x for x in tut if x[0] > NGUONG_TUT_FT]
+    kq(f"4. Khong tut cao do dot ngot (<= {NGUONG_TUT_FT:.0f} ft moi buoc)", not vp4,
+       f"buoc tut lon nhat {tut[0][0]:.1f} ft ({tut[0][1]} t={tut[0][2]:.2f}s)"
+       + (f"; VI PHAM {[(x[1], round(x[0], 1)) for x in vp4[:5]]}" if vp4 else ""))
+
+    # ------------------------------------------------------------- [5]
+    # Bay (3): "o mat dat" = alt <= 1 ft (pha mat dat ghim 0 ft), KHONG 200 ft.
+    gnd = {a: {round(float(x[0]), 2): x for x in v if x[3] <= 1.0} for a, v in A.items()}
+    theo_t: dict[float, list[str]] = {}
+    for a, d in gnd.items():
+        for t in d:
+            theo_t.setdefault(t, []).append(a)
+    te, n_cap = [], 0
+    for t, lst in theo_t.items():
+        if len(lst) < 2:
+            continue
+        for i in range(len(lst)):
+            for j in range(i + 1, len(lst)):
+                a, b = lst[i], lst[j]
+                d = kc_m((gnd[a][t][1], gnd[a][t][2]), (gnd[b][t][1], gnd[b][t][2]))
+                req = max(DAI[loai[a]], DAI[loai[b]]) + PHAN_CACH_THEM_M
+                n_cap += 1
+                te.append((round(d - req, 2), round(d, 1), round(req, 1), a, b, t))
+    te.sort()
+    vp5 = [x for x in te if x[0] < 0]
+    kq(f"5. Phan cach mat dat >= chieu dai than + {PHAN_CACH_THEM_M:.0f} m", not vp5,
+       f"{n_cap} luot cap-mau cung o mat dat; du nho nhat {te[0][0]:+.2f} m "
+       f"({te[0][3]}/{te[0][4]} t={te[0][5]:.2f}s: {te[0][1]:.1f} m / yeu cau {te[0][2]:.1f} m)"
+       + (f"; {len(vp5)} mau VI PHAM" if vp5 else ""))
+
+    # ------------------------------------------------------------- [6]
+    # Bay (2): nhip 0,25 s.
+    vp6, do_duoc = [], []
+    for a in arrs:
+        t_del = next((gio(ln.split(">")[0]) for ln in than if ln.endswith(f">DEL {a}")), None)
+        t_lenh = max((gio(ln.split(">")[0]) for ln in than
+                      if f">MOVE {a}," in ln and ln.rstrip().endswith(",0.0")), default=None)
+        v = mau[a]
+        t_dung = next((x[0] for x in v if t_lenh and x[0] >= t_lenh - 1 and x[4] < 0.3), None)
+        if t_del is None or t_dung is None:
+            vp6.append((a, "khong do duoc"))
+            continue
+        d = t_del - t_dung
+        do_duoc.append(round(d, 2))
+        if abs(d - CHO_BEN_S) > DUNG_SAI_BEN_S:
+            vp6.append((a, round(d, 2)))
+    kq(f"6. ARR bien mat {CHO_BEN_S:.0f} s sau khi dung han tai ben (+-{DUNG_SAI_BEN_S})",
+       not vp6 and len(do_duoc) == 24,
+       f"{len(do_duoc)}/24 do duoc; khoang {min(do_duoc):.2f}-{max(do_duoc):.2f} s"
+       + (f"; VI PHAM {vp6}" if vp6 else ""))
+
+    # ------------------- moc thoi gian DO DUOC TU VET cho DK1/DK2/DK3/DK5
+    moc = {}
+    for c in caps:
+        a, d = c["arr"], c["dep"]
+        va, vd = A[a], A[d]
+        # ARR: cham banh = mau dau tien alt <= 1 ft sau khi qua LT754
+        m = (va[:, 0] >= t754[a]) & (va[:, 3] <= 1.0)
+        t_td = float(va[m, 0][0]) if m.any() else None
+        # ARR: cat ngang 23L = vao mat duong 23L (tam tau trong dai 45 m)
+        on_l = r23L.tren(va[:, 1], va[:, 2], DAI[loai[a]] / 2.0) & (va[:, 3] <= 1.0)
+        t_cross = float(va[on_l, 0][0]) if on_l.any() else None
+        t_cross_het = float(va[on_l, 0][-1]) if on_l.any() else None
+        # DEP: dung cho tai diem cho B1 (bay (7)) / len CHC / chay da / qua A2
+        dhp = np.hypot((vd[:, 2] - nut["N_B1_HOLD"][1]) * MX,
+                       (vd[:, 1] - nut["N_B1_HOLD"][0]) * MY)
+        dung = np.where((dhp <= 10.0) & (vd[:, 4] < 0.5))[0]
+        t_hp = t_roi_hp = None
+        if len(dung):
+            t_hp = float(vd[dung[0], 0])
+            di = np.where((vd[:, 0] > t_hp) & (vd[:, 4] > 0.5))[0]
+            t_roi_hp = float(vd[di[0], 0]) if len(di) else None
+        else:                                    # khong he dung cho -> dwell 0
+            near = np.where(dhp <= 10.0)[0]
+            if len(near):
+                t_hp = t_roi_hp = float(vd[near[0], 0])
+        on_rwy = r23L.tren(vd[:, 1], vd[:, 2]) & (vd[:, 3] <= 1.0)
+        t_line = float(vd[on_rwy, 0][0]) if on_rwy.any() else None
+        # chay da: sau khi da dung han tren CHC, mau dau tien lai co gs > 0,5 kt
+        t_roll = None
+        if t_line is not None:
+            idx = np.where((vd[:, 0] >= t_line) & (vd[:, 4] < 0.1))[0]
+            if len(idx):
+                sau = np.where((vd[:, 0] > vd[idx[-1], 0]) & (vd[:, 4] > 0.5))[0]
+                if len(sau):
+                    t_roll = float(vd[sau[0], 0])
+        # qua diem cat A2 = s doc 23L vuot hinh chieu cua N_A2_23L_CROSS
+        s_a2 = float(r23L.chieu(*nut["N_A2_23L_CROSS"])[0])
+        s_dep, _ = r23L.chieu(vd[:, 1], vd[:, 2])
+        qua = (s_dep >= s_a2) & (vd[:, 0] >= (t_roll or 0))
+        t_a2 = float(vd[qua, 0][0]) if qua.any() else None
+        moc[c["cap"]] = dict(arr=a, dep=d, t_td=t_td, t_cross=t_cross,
+                             t_cross_het=t_cross_het, t_hp=t_hp, t_roi_hp=t_roi_hp,
+                             t_line=t_line, t_roll=t_roll, t_a2=t_a2, s_a2=s_a2)
+
+    # ------------------------------------------------------------- [7]
+    vp7, dk1, dk2, dk3, qua_do = [], [], [], [], []
+    for k, m in moc.items():
+        if None in (m["t_hp"], m["t_roi_hp"], m["t_line"], m["t_roll"], m["t_td"],
+                    m["t_cross"], m["t_a2"]):
+            vp7.append((k, "thieu moc", {x: m[x] for x in ("t_hp", "t_roi_hp", "t_line",
+                                                           "t_roll", "t_td", "t_cross", "t_a2")}))
+            continue
+        d1 = m["t_roi_hp"] - m["t_hp"]          # dwell tai diem cho (bay (7))
+        d2 = m["t_roll"] - m["t_td"]
+        d3 = m["t_cross"] - m["t_a2"]
+        dk1.append(round(d1, 2))
+        dk2.append(round(d2, 2))
+        dk3.append(round(d3, 2))
+        qua_do.append(round(m["t_line"] - m["t_roi_hp"], 2))
+        if d1 > DK1_LE_S:
+            vp7.append((m["dep"], f"DK1 dung cho tai diem cho {d1:.2f} s"))
+        if d2 < DK2_TRE_S - 0.1:
+            vp7.append((m["dep"], f"DK2 chay da chi {d2:.2f} s sau cham banh"))
+        if d3 < 0:
+            vp7.append((m["arr"], f"DK3 cat ngang truoc khi DEP qua A2 ({d3:.2f} s)"))
+    kq("7. Khoa lien dong DK1/DK2/DK3 dung thu tu (24 cap)", not vp7,
+       f"DK1 (dung cho tai diem cho B1) {min(dk1):.2f}..{max(dk1):.2f} s "
+       f"(<= {DK1_LE_S:.0f}; thoi gian lan tu diem cho vao mat 23L "
+       f"{min(qua_do):.2f}..{max(qua_do):.2f} s — quang duong vat ly 90 m); "
+       f"DK2 (chay da - cham banh) {min(dk2):.2f}..{max(dk2):.2f} s (>= {DK2_TRE_S:.0f}); "
+       f"DK3 (cat ngang - DEP qua A2) {min(dk3):.2f}..{max(dk3):.2f} s (>= 0)"
+       + (f"; {len(vp7)} VI PHAM {vp7[:8]}" if vp7 else ""))
+
+    # ------------------------------------------------------------- [8]
+    so_move = sum(1 for ln in than if ">MOVE " in ln)
+    so_lenh = len(than)
+    t_cuoi = max(gio(ln.split(">")[0]) for ln in than)
+    # nhip deu 0,5 s: moi tau phat 1 lenh/0,5 s trong suot thoi gian lan cua no
+    gio_lan = 0.0
+    for a, v in A.items():
+        g = v[v[:, 3] <= 1.0]
+        if len(g):
+            gio_lan += float(g[-1, 0] - g[0, 0])
+    tuong_duong = int(gio_lan / 0.5)
+    kq("8. MOVE thich ung giam so lenh so voi nhip deu 0,5 s", True,
+       f"{so_move} lenh MOVE / {so_lenh} dong lenh; thoi gian lan cong don "
+       f"{gio_lan:.0f} s -> nhip deu 0,5 s se can ~{tuong_duong} lenh "
+       f"(giam {100 * (1 - so_move / max(tuong_duong, 1)):.1f} %)")
+
+    # ------------------------------------------------------------- [9]
+    doan = []
+    for fn in ("taxiway_centerlines.geojson", "runway_centerlines.geojson"):
+        for f in json.load(open(os.path.join(VVLT, fn), encoding="utf-8"))["features"]:
+            g = f["geometry"]
+            if g["type"] != "LineString":
+                continue
+            cs = g["coordinates"]
+            for k in range(len(cs) - 1):
+                doan.append((cs[k][1], cs[k][0], cs[k + 1][1], cs[k + 1][0]))
+    D = np.asarray(doan, dtype=float)
+    ay = (D[:, 0] - LAT0) * MY
+    ax = (D[:, 1] - 107.0) * MX
+    by = (D[:, 2] - LAT0) * MY
+    bx = (D[:, 3] - 107.0) * MX
+    sdx, sdy = bx - ax, by - ay
+    L2 = np.maximum(sdx * sdx + sdy * sdy, 1e-9)
+
+    def lech_tim(px, py):
+        """Khoang cach nho nhat tu cac diem (px,py) toi tap doan tim."""
+        out = np.empty(len(px))
+        for i in range(len(px)):
+            s = np.clip(((px[i] - ax) * sdx + (py[i] - ay) * sdy) / L2, 0.0, 1.0)
+            out[i] = np.min(np.hypot(ax + s * sdx - px[i], ay + s * sdy - py[i]))
+        return out
+
+    lech_max, ai9 = 0.0, None
+    for a, v in A.items():
+        g = v[(v[:, 3] <= 1.0) & (v[:, 4] <= 40.0)][::4]      # 1 Hz la du cho phep kiem hinh hoc
+        if not len(g):
+            continue
+        px, py = xy(g[:, 1], g[:, 2])
+        d = lech_tim(px, py)
+        i = int(np.argmax(d))
+        if d[i] > lech_max:
+            lech_max, ai9 = float(d[i]), (a, float(g[i, 0]))
+    kq(f"9. Lan tren mat duong lan (lech tim <= {LECH_TIM_M:.0f} m)", lech_max <= LECH_TIM_M,
+       f"lech lon nhat {lech_max:.2f} m ({ai9[0]} t={ai9[1]:.2f}s) — do voi "
+       f"taxiway_centerlines.geojson + runway_centerlines.geojson ({len(D)} doan)")
+
+    # ------------------------------------------------------------- [10]
+    # Bay (5): chi xet mau SAU thoi diem qua LT754.
+    CONG = ((10.0, 160.0, 180.0), (5.0, 150.0, 160.0))
+    vp10, bang10 = [], {}
+    for a in arrs:
+        v = A[a]
+        v = v[(v[:, 0] >= t754[a]) & (v[:, 3] > 50.0)]
+        bang10[a] = []
+        for cu, lo, hi in CONG:
+            d = np.hypot((v[:, 2] - r23R.thr[1]) * MX, (v[:, 1] - r23R.thr[0]) * MY) / 1852.0
+            i = int(np.argmin(np.abs(d - cu)))
+            ias = float(v[i, 5])
+            bang10[a].append((round(float(d[i]), 2), round(ias, 1)))
+            if abs(float(d[i]) - cu) > 0.5:
+                vp10.append((a, f"khong co mau gan cong {cu:.0f} NM"))
+            elif not (lo <= ias <= hi):
+                vp10.append((a, f"cong {cu:.0f} NM: {ias:.0f} kt ngoai dai {lo:.0f}-{hi:.0f}"))
+    g10 = [bang10[a][0][1] for a in arrs]
+    g5 = [bang10[a][1][1] for a in arrs]
+    kq("10. Toc do tiep can quy dinh 3.10.2 (10 NM 160-180 kt, 5 NM 150-160 kt, do bang CAS)",
+       not vp10,
+       f"24/24 ARR: cong 10 NM {min(g10):.0f}-{max(g10):.0f} kt CAS, "
+       f"cong 5 NM {min(g5):.0f}-{max(g5):.0f} kt CAS"
+       + (f"; VI PHAM {vp10[:6]}" if vp10 else ""))
+
+    # ---- chiem dung 23L (dung chung cho [11] va [12]) --------------------
+    chiem: dict[str, np.ndarray] = {}
+    lan: dict[str, list[tuple[float, float]]] = {}
+    for a, v in A.items():
+        m = r23L.tren(v[:, 1], v[:, 2], DAI[loai[a]] / 2.0) & (v[:, 3] <= 1.0)
+        if not m.any():
+            continue
+        ts = v[m, 0]
+        chiem[a] = ts
+        seg, b = [], 0
+        for i in range(1, len(ts)):
+            if ts[i] - ts[i - 1] > 2.0:
+                seg.append((float(ts[b]), float(ts[i - 1])))
+                b = i
+        seg.append((float(ts[b]), float(ts[-1])))
+        lan[a] = seg
+    # moc chay da tren CHINH 23L (bay (4))
+    roll = {}
+    for a, v in A.items():
+        m = (v[:, 4] > 25.0) & (v[:, 3] <= 1.0) & r23L.tren(v[:, 1], v[:, 2])
+        if m.any():
+            roll[a] = float(v[m, 0][0])
+
+    # ------------------------------------------------------------- [11]
+    vp11, le_nho = [], None
+    for a, tr in roll.items():
+        for b, segs in lan.items():
+            if b == a:
+                continue
+            for s0, s1 in segs:
+                if s0 <= tr <= s1:
+                    vp11.append((a, f"chay da t={tr:.2f}s khi {b} con tren 23L ({s0:.1f}-{s1:.1f})"))
+                elif tr > s1 and (le_nho is None or tr - s1 < le_nho):
+                    le_nho = tr - s1
+    kq("11. Khong chay da khi 23L con tau khac chiem dung (DK5)", not vp11,
+       f"{len(roll)} luot chay da tren 23L; le nho nhat giua 'roi han 23L' va "
+       f"'chay da' = {le_nho:.2f} s" + (f"; VI PHAM {vp11[:4]}" if vp11 else ""))
+
+    # ------------------------------------------------------------- [12]
+    vp12, le12 = [], None
+    for k, m in moc.items():
+        if m["t_cross"] is None:
+            continue
+        c0, c1 = m["t_cross"], m["t_cross_het"]
+        for b, tr in roll.items():
+            if b == m["arr"]:
+                continue
+            # tau b dang chay da tren 23L trong khoang [tr, luc roi mat dat]
+            vb = A[b]
+            bay = vb[(vb[:, 0] >= tr) & (vb[:, 3] > 1.0)]
+            t_het = float(bay[0, 0]) if len(bay) else tr + 60.0
+            if not (c1 < tr or c0 > t_het):
+                vp12.append((m["arr"], f"cat ngang {c0:.1f}-{c1:.1f}s trung voi "
+                                       f"{b} chay da {tr:.1f}-{t_het:.1f}s"))
+            elif c0 > t_het and (le12 is None or c0 - t_het < le12):
+                le12 = c0 - t_het
+    kq("12. 0 vi pham cat ngang 23L khi dang co tau chay da", not vp12,
+       f"24 luot cat ngang doi chieu voi {len(roll)} luot chay da; le nho nhat giua "
+       f"'DEP roi mat dat' va 'ARR vao 23L' = {le12:.2f} s"
+       + (f"; VI PHAM {vp12[:4]}" if vp12 else ""))
+
+    # ------------------------------------------------------------- [13]
+    legs = nap_phuong_thuc()
+    vp13, chi_tiet13, max_lech = [], {}, 0.0
+    truoc_tha, sau_cua_so = [], []
+
+    def soat(cs, seq, v):
+        """Bay (8): chi bat loi khi fix bi bo qua NAM GIUA hai fix da bay qua."""
+        nonlocal max_lech
+        px, py = v[:, 1], v[:, 2]
+        trang = []
+        for ten, p in seq:
+            d = float(np.min(np.hypot((py - p[1]) * MX, (px - p[0]) * MY)) / 1852.0)
+            tol = TOL_WP_NGUONG_NM if (ten or "").startswith("RW") else TOL_WP_NM
+            trang.append((ten, round(d, 3), bool(d <= tol)))
+        chi_tiet13[cs] = trang
+        dat = [i for i, x in enumerate(trang) if x[2]]
+        if not dat:
+            vp13.append((cs, "khong bay qua fix cong bo nao"))
+            return
+        for i in range(dat[0], dat[-1] + 1):
+            if not trang[i][2]:
+                vp13.append((cs, f"bo qua {trang[i][0]} (cach {trang[i][1]:.2f} NM)"))
+        for i in dat:
+            max_lech = max(max_lech, trang[i][1])
+        if dat[0] > 0:
+            truoc_tha.append((cs, [trang[i][0] for i in range(dat[0])]))
+        if dat[-1] < len(trang) - 1:
+            sau_cua_so.append((cs, [trang[i][0] for i in range(dat[-1] + 1, len(trang))]))
+
+    for c in caps:
+        soat(c["arr"], gop(fix_star(legs, c["star"])
+                           + fix_iap(legs, "RNP Z RWY23R", c["iap_transition"])), A[c["arr"]])
+    for c in caps:
+        soat(c["dep"], gop(fix_sid(legs, c["sid"])), A[c["dep"]])
+    n_wp = sum(len(v) for v in chi_tiet13.values())
+    n_ok = sum(1 for v in chi_tiet13.values() for x in v if x[2])
+    kq(f"13. Bam SID/STAR cong bo (dung sai {TOL_WP_NM:.1f} NM fly-by, "
+       f"{TOL_WP_NGUONG_NM:.2f} NM tai nguong CHC)", not vp13,
+       f"{n_ok}/{n_wp} fix cong bo da bay qua, cu ly lon nhat {max_lech:.2f} NM; "
+       f"fix truoc diem THA: {truoc_tha} (HVN307 duoc tha ngay tai LT754 theo thiet ke); "
+       f"{len(sau_cua_so)} chuyen con fix cuoi SID ngoai cua so mo phong t={T_END:.0f} s"
+       + (f"; VI PHAM {vp13[:4]}" if vp13 else ""))
+
+    # ------------------------------------------------------------- [14]
+    polys = []
+    for fn in ("pavements.geojson", "runways.geojson"):
+        for f in json.load(open(os.path.join(VVLT, fn), encoding="utf-8"))["features"]:
+            if f["geometry"]["type"] == "Polygon":
+                for ring in f["geometry"]["coordinates"]:
+                    polys.append(np.asarray([(p[0], p[1]) for p in ring], dtype=float))
+
+    def trong_mat_duong(lat, lon):
+        """True neu diem nam trong it nhat mot da giac mat duong (ray casting)."""
+        res = np.zeros(len(lat), dtype=bool)
+        for ring in polys:
+            x, y = ring[:, 0], ring[:, 1]
+            inside = np.zeros(len(lat), dtype=bool)
+            n = len(x) - 1
+            for i in range(n):
+                x1, y1, x2, y2 = x[i], y[i], x[i + 1], y[i + 1]
+                cond = ((y1 > lat) != (y2 > lat))
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    xin = x1 + (lat - y1) * (x2 - x1) / np.where(y2 == y1, np.nan, y2 - y1)
+                inside ^= cond & (lon < xin)
+            res |= inside
+        return res
+
+    # Bay (9): da giac THIEU bai lan san do -> phep do chinh thuc la HOP
+    # (trong da giac) HOAC (trong hanh lang tim duong lan <= LECH_TIM_M).
+    ngoai, n_mau14, n_ngoai_dg, xa_nhat = [], 0, 0, (0.0, None)
+    for a, v in A.items():
+        g = v[v[:, 3] <= 1.0][::4]
+        if not len(g):
+            continue
+        n_mau14 += len(g)
+        ok = trong_mat_duong(g[:, 1], g[:, 2])
+        bad = g[~ok]
+        n_ngoai_dg += len(bad)
+        if not len(bad):
+            continue
+        px, py = xy(bad[:, 1], bad[:, 2])
+        d = lech_tim(px, py)
+        i = int(np.argmax(d))
+        if d[i] > xa_nhat[0]:
+            xa_nhat = (float(d[i]), (a, float(bad[i, 0])))
+        if (d > LECH_TIM_M).any():
+            k = int(np.argmax(d))
+            ngoai.append((a, int((d > LECH_TIM_M).sum()), round(float(d[k]), 1),
+                          float(bad[k, 0])))
+    # kiem chung thieu du lieu: bao nhieu BEN CONG BO nam ngoai da giac?
+    gl = np.asarray([p[0] for p in gates.values()])
+    go = np.asarray([p[1] for p in gates.values()])
+    ben_ngoai = int((~trong_mat_duong(gl, go)).sum())
+    kq("14. Khong lan cat dao co (trong da giac mat duong HOAC trong hanh lang "
+       f"tim duong lan <= {LECH_TIM_M:.0f} m)", not ngoai,
+       f"{n_mau14} mau mat dat (1 Hz); {n_ngoai_dg} mau "
+       f"({100 * n_ngoai_dg / n_mau14:.1f} %) nam ngoai {len(polys)} da giac nhung "
+       f"deu trong hanh lang tim (xa tim nhat {xa_nhat[0]:.1f} m, "
+       f"{xa_nhat[1][0]} t={xa_nhat[1][1]:.0f}s). THIEU DU LIEU NGUON: "
+       f"pavements.geojson khong co da giac cho bai lan san do (TXL D24-D29) — "
+       f"{ben_ngoai}/{len(gates)} BEN CONG BO cung nam ngoai da giac"
+       + (f"; VI PHAM {ngoai[:3]}" if ngoai else ""))
+
+    # ------------------------------------------------------------- [15]
+    chiem_ben: dict[str, list[tuple[str, float, float]]] = {}
+    for a, v in A.items():
+        g = v[(v[:, 3] <= 1.0) & (v[:, 4] < 1.0)]
+        if not len(g):
+            continue
+        for sid, p in gates.items():
+            d = np.hypot((g[:, 2] - p[1]) * MX, (g[:, 1] - p[0]) * MY)
+            m = d <= R_BEN_M
+            if m.any():
+                chiem_ben.setdefault(sid, []).append(
+                    (a, float(g[m, 0][0]), float(g[m, 0][-1])))
+    vp15 = []
+    for sid, lst in chiem_ben.items():
+        for i in range(len(lst)):
+            for j in range(i + 1, len(lst)):
+                a, s0, s1 = lst[i]
+                b, u0, u1 = lst[j]
+                if not (s1 < u0 or u1 < s0):
+                    vp15.append((sid, a, b, round(min(s1, u1) - max(s0, u0), 1)))
+    kq(f"15. Khong hai tau chiem cung mot ben cung luc (R={R_BEN_M:.0f} m, gs<1 kt)",
+       not vp15,
+       f"{sum(len(v) for v in chiem_ben.values())} luot do tai {len(chiem_ben)} ben"
+       + (f"; VI PHAM {vp15[:4]}" if vp15 else "; 0 cap chong lan"))
+
+    # ------------------------------------------------------------- [16]
+    moc_t = np.arange(0.0, T_END, 1.0)
+    hang = {}
+    for ten, nd in (("HP CAT I B1", nut["N_B1_HOLD"]), ("N_A2_HOLD_N", nut["N_A2_HOLD_N"])):
+        dem = np.zeros(len(moc_t), dtype=int)
+        for a, v in A.items():
+            g = v[(v[:, 3] <= 1.0) & (v[:, 4] < 1.0)]
+            if not len(g):
+                continue
+            d = np.hypot((g[:, 2] - nd[1]) * MX, (g[:, 1] - nd[0]) * MY)
+            on_rwy = r23L.tren(g[:, 1], g[:, 2])
+            g = g[(d <= R_HANG_CHO_M) & (~on_rwy)]
+            if not len(g):
+                continue
+            idx = np.searchsorted(moc_t, g[:, 0])
+            idx = idx[idx < len(moc_t)]
+            dem[np.unique(idx)] += 1
+        i = int(np.argmax(dem))
+        hang[ten] = (int(dem[i]), float(moc_t[i]), float(dem.mean()))
+    kq(f"16. Do dai hang cho (dung han, R={R_HANG_CHO_M:.0f} m, ngoai mat CHC)", True,
+       "; ".join(f"{k}: toi da {v[0]} tau (t={v[1]:.0f}s), trung binh {v[2]:.2f}"
+                 for k, v in hang.items()))
+
+    # ------------------------------------------------------------- [17]
+    su_kien = sorted([moc[k]["t_td"] for k in moc if moc[k]["t_td"] is not None]
+                     + [moc[k]["t_roll"] for k in moc if moc[k]["t_roll"] is not None])
+    span = su_kien[-1] - su_kien[0]
+    tp = len(su_kien) / (span / 3600.0)
+    sk = np.asarray(su_kien)
+    dinh = max(int(((sk >= t) & (sk < t + 3600.0)).sum()) for t in np.arange(0, T_END, 10.0))
+    kq("17. Thong luong thuc te", True,
+       f"{len(su_kien)} luot (24 cham banh + 24 chay da) trong {span / 60.0:.1f} phut "
+       f"-> {tp:.1f} chuyen/gio trung binh; cao diem truot 60 phut = {dinh} chuyen/gio")
+
+    # --------------------------------------------------------------- ghi
+    hong = [t for t, d, _ in KQ if not d]
+    print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ) - len(hong)} DAT, {len(hong)} KHONG DAT ====")
+    out = {
+        "ten": TEN, "buoc": "5/7 - kiem chung doc lap",
+        "T_END_s": T_END, "dt_mau_s": DT_MAU,
+        "tong": len(KQ), "dat": len(KQ) - len(hong),
+        "muc": [{"ten": t, "dat": d, "chi_tiet": c} for t, d, c in KQ],
+        "do_duoc": {
+            "t_LT754_s": {a: round(t754[a], 2) for a in arrs},
+            "cu_ly_cuc_tieu_LT754_m": {a: round(d754[a], 1) for a in arrs},
+            "gian_cach_s": gc,
+            "thu_tu_qua_LT754": thu_tu,
+            "nhay_vi_tri_m": [(x[1], round(x[0], 2), x[2]) for x in nhay[:10]],
+            "tut_cao_do_ft": [(x[1], round(x[0], 1), x[2]) for x in tut[:5]],
+            "phan_cach_mat_dat_du_m": [(x[3], x[4], x[5], x[1], x[2]) for x in te[:5]],
+            "del_sau_dung_han_s": do_duoc,
+            "DK1_dwell_diem_cho_s": dk1, "DK2_s": dk2, "DK3_s": dk3,
+            "lan_tu_diem_cho_vao_23L_s": qua_do,
+            "fix_truoc_diem_tha": truoc_tha, "fix_ngoai_cua_so": sau_cua_so,
+            "mau_mat_dat_ngoai_da_giac": n_ngoai_dg,
+            "ben_cong_bo_ngoai_da_giac": ben_ngoai,
+            "cong_310_2": {a: bang10[a] for a in arrs},
+            "hang_cho": {k: {"toi_da": v[0], "t_s": v[1], "tb": round(v[2], 3)}
+                         for k, v in hang.items()},
+            "thong_luong_chuyen_gio": round(tp, 2),
+            "cao_diem_60_phut": dinh,
+            "lech_tim_lon_nhat_m": round(lech_max, 2),
+            "moc_cap": {k: {x: (round(v, 2) if isinstance(v, float) else v)
+                            for x, v in m.items()} for k, m in moc.items()},
+            "bam_phuong_thuc": chi_tiet13,
+        },
+        "chan_doan_muc_khong_dat": {
+            "phan_loai": "KICH BAN (bo sinh), KHONG phai phep do",
+            "muc_7_DK2": (
+                "5/24 cap co bien DK2 thuc te 29,00-29,50 s thay vi 30,0 s: cap 1 "
+                "(VJC890 29,50), 5 (VJC1378 29,00), 13 (HVN214 29,25), 17 "
+                "(HVN1394 29,25), 23 (CSN8466 29,50) — DUNG 5 cap co DK2 KE HOACH "
+                "bang 30,0 s, tuc cac cap ma DK2 la rang buoc quyet dinh; 19 cap "
+                "con lai co bien 31,25-101,75 s nen khong lo ra. GOC RE: bo sinh "
+                "ap 30 s len moc t_arr_cham_banh_s KE HOACH cua no, trong khi "
+                "cham banh THUC HIEN (mau dau tien alt <= 1 ft) luon den SAU moc "
+                "ay 0,70-1,05 s — vi chinh bo sinh phat DELRTE o +0,52 s va MOVE "
+                "mat dat dau tien o +1,02 s so voi moc ke hoach, nen alt khong "
+                "the ve 0 som hon. Do duoc tren ca 24 chuyen: t_td - plan_td = "
+                "+0,70..+1,25 s, trong khi t_roll - plan_roll chi +0,20..+0,30 s. "
+                "Noi suy nguoc duong ha (SIA184: 26,6 ft luc 2843,50 s, toc do "
+                "ha ~9,5 ft moi 0,25 s) cho cham banh KHI DONG HOC con muon hon "
+                "nua, nen khong phai sai so lay mau."
+            ),
+            "muc_3": (
+                "5/48 tau nhay 37,27-45,34 m trong DUNG mot mau 0,25 s tai thoi "
+                "diem chuyen bay -> lan; ca 5 deu la STAR NIXIV 9P (TGW306, "
+                "HVN1858, SIA184, VJC812, HVN650). 19 chuyen DEN con lai chi "
+                "8,4-10,0 m va 24 chuyen DI chi 4,9-10,4 m. GOC RE RIENG: 5 "
+                "chuyen NIXIV 9P qua LT754 cham DUNG 1,00 s so voi moc ke hoach, "
+                "trong khi moi STAR khac lech <= 0,25 s (do lai bang noi suy "
+                "parabol tren d^2 — dung cach cua .calib.json — van ra 1,00 s). "
+                "Doi chieu probe buoc 2: TGW306 183,42 + 1376,26 = 1559,68 s ky "
+                "vong, do thuc 1561,06 s (+1,38 s); HVN123 (DOVIN 9P) 3,42 + "
+                "1106,58 = 1110,00 s, do thuc 1110,18 s (+0,18 s). Mocs tiep can "
+                "chot tre theo nen luc MOVE mat dat dau tien phat ra, engine con "
+                "cach diem cham banh ke hoach 37-49 m -> lenh MOVE keo tau nhay "
+                "toi truoc chung ay met."
+            ),
+            "pham_vi_anh_huong": (
+                "Khong muc nao khac bi keo theo: gian cach LT754 van 149-151 s "
+                "(nguong +-2 s), DK5 va cat ngang 23L van sach (le 12,00 s va "
+                "30,50 s), phan cach mat dat van du +2,03 m."
+            ),
+            "de_xuat_cho_buoc_3_4": (
+                "Khong sua trong buoc 5. (a) DK2: neo 30 s vao cham banh THUC "
+                "HIEN (su kien alt <= 1 ft) thay vi moc ke hoach, hoac cong them "
+                "~1,1 s du tru bang chinh do tre DELRTE/MOVE ma bo sinh tu dat. "
+                "(b) Muc 3: doi chieu lai dt_to_LT754 cua 4 to hop NIXIV9P-* — "
+                "gia dinh C 'cao do tha tai IAF' trong .probe.json dang "
+                "can_xac_nhan=true va CHI ap dung cho 4 to hop NIXIV9P, la khac "
+                "biet duy nhat giua NIXIV 9P va cac STAR khac."
+            ),
+        },
+    }
+    json.dump(out, open(os.path.join(HERE, f"{TEN}.kiemchung.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    if hong:
+        print("Hong:", hong)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
