@@ -330,7 +330,12 @@ Doc 9883 / EUROCONTROL PRU → `VVTS-48F-TS426.kpi.json`.
 | | Sai số & lệch vị trí qua TS426 | 0–1 s · 1–72 m |
 | Mặt đất | ROT 25R | 44–53 s (TB 49,7) — thực tế qua P5: 66 s |
 | | Lăn vào bến / lăn ra / chờ tại điểm chờ | 169–178 s · 127 s · 21–138 s |
-| Hiệu quả bay | Cự ly bay thực trên STAR (11 chuyến trọn vẹn) | 116–210,5 NM, dài hơn đường thẳng 39–308% |
+
+> Nhóm **hiệu quả bay** (cự ly bay thực 116–210,5 NM, dài hơn đường thẳng
+> 39–308%) vẫn được tính và lưu trong `VVTS-48F-TS426.kpi.json` nhưng **không
+> đưa vào bảng KPI của báo cáo TGĐ** theo chỉ đạo của người dùng (22/12): phần
+> dài hơn đường thẳng là đặc tính thiết kế của STAR dạng trombone / Point Merge,
+> rất dễ bị đọc nhầm thành chỉ số hiệu năng của phương án.
 
 ### Phát hiện 7 — điểm giao cắt có hệ thống giữa hai luồng tàu bay đến
 

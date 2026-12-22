@@ -225,30 +225,27 @@ def main():
          ds(g["lan_ra_den_diem_cho_s"], " s"), "—"],
         ["", "Chờ tại điểm chờ trước khi vào đường CHC",
          ds(cho, " s"), "—"],
-        ["5. Hiệu quả bay", f"Cự ly bay thực trên STAR ({hq['so_chuyen']} chuyến bay "
-         f"trọn vẹn phương thức)", ds(hq["cu_ly_thuc_nm"], " NM"),
-         f"Dài hơn đường thẳng {ds(hq['cu_ly_thua_pc'], '%')}"],
-        ["", "Thời gian bay trong vùng tiếp cận",
-         ds(hq["thoi_gian_trong_vung_s"], " s"), "—"],
+        # KHONG dua nhom "hieu qua bay" (cu ly bay thuc so voi duong thang) vao
+        # bang chinh theo chi dao cua nguoi dung (22/12): ty le dai hon duong
+        # thang la DAC TINH THIET KE cua STAR dang trombone/Point Merge, de bi
+        # doc nham thanh chi so hieu nang cua phuong an. So lieu van duoc tinh
+        # va luu day du trong VVTS-48F-TS426.kpi.json de tra cuu khi can.
     ]
     # Chen NGUOC: moi lan `addnext` day cac doan truoc do xuong duoi, nen thu tu
     # cuoi cung tren van ban la thu tu DAO NGUOC cua cac lenh goi ben duoi.
     # Thu tu mong muon: tieu de -> gioi thieu -> ket qua kiem chung -> BANG KPI
-    #                   -> phat hien quan trong -> cach doc nhom 5 -> gia tri.
+    #                   -> phat hien quan trong -> gia tri su dung.
     them_bullet(neo, "Giá trị sử dụng của bộ KPI này: ",
                 "Toàn bộ chỉ số đều ĐO TỪ VẾT MÔ PHỎNG 1 Hz (không đọc lại lịch bay hay "
                 "lệnh trong kịch bản), bằng bộ kiểm chứng viết độc lập với bộ sinh kịch "
                 "bản; chạy lại trên bất kỳ máy nào cũng cho kết quả giống hệt nhờ hạt "
                 "giống ngẫu nhiên cố định. Đây là mốc nền để so sánh trực tiếp với các "
-                "kịch bản S1 – S5 theo cùng phương pháp đo.")
-    them_bullet(neo, "Cách đọc nhóm 5 (hiệu quả bay): ",
-                "Phần cự ly dài hơn đường thẳng là ĐẶC TÍNH THIẾT KẾ của hệ thống STAR "
-                "công bố (dạng trombone / Point Merge vòng ra rồi gom vào một điểm hội "
-                "tụ), không phải kém hiệu quả do mô phỏng gây ra. Chỉ số này chỉ tính "
-                f"trên {hq['so_chuyen']} chuyến bay trọn vẹn phương thức; "
-                f"{n['so_chuyen_den'] - hq['so_chuyen']} chuyến còn lại được thả giữa "
-                "đường (kỹ thuật tính ngược để đạt đúng mốc giãn cách tại điểm hội tụ) "
-                "nên vết chỉ là một phần lộ trình, đưa vào sẽ làm sai lệch tỷ lệ.")
+                "kịch bản S1 – S5 theo cùng phương pháp đo. Nhóm chỉ số hiệu quả bay "
+                "(cự ly bay thực so với đường thẳng) cũng đã được đo đầy đủ nhưng không "
+                "đưa vào bảng trên, vì phần dài hơn đường thẳng là đặc tính thiết kế của "
+                "hệ thống STAR công bố (dạng trombone / Point Merge vòng ra rồi gom vào "
+                "một điểm hội tụ) chứ không phải chỉ số hiệu năng của phương án; số liệu "
+                "sẵn sàng cung cấp khi cần so sánh giữa các kịch bản.")
 
     # Nhan luong trong KPI la ma noi bo ("DEN DOVIN 5D") -> doi sang van phong
     # bao cao ("STAR DOVIN 5D"), va toa do viet theo kieu Viet Nam.
