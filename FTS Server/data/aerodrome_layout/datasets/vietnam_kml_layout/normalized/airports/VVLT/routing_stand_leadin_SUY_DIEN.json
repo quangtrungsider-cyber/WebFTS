@@ -1,0 +1,611 @@
+{
+ "nguon": "tools/sinh_vach_dan_ben_vvlt.py",
+ "CANH_BAO": "TOAN BO du lieu trong tep nay la SUY DIEN HINH HOC, KHONG phai so lieu cong bo. KHONG tron vao routing_network.json. Phai thay bang vach dan vao ben that khi don vi thiet ke cung cap.",
+ "can_xac_nhan": true,
+ "so_ben": 28,
+ "so_canh": 19,
+ "bo_qua": [
+  [
+   "1",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "10",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "11",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "12",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "13",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "130",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "131",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "132",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "133",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "14",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "15",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "16",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "1E",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "1H",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "2H",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "3H",
+   "chan vuong goc roi ra ngoai bai lan"
+  ],
+  [
+   "4H",
+   "chan vuong goc roi ra ngoai bai lan"
+  ]
+ ],
+ "edges": [
+  {
+   "id": "E_LEADIN_D28_STAND_134",
+   "tu": "N_TXL_D28_M",
+   "den": "STAND_134",
+   "twy": "Lead-in Stand 134",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 157.0,
+   "coords_so_do": [
+    [
+     107.0333626,
+     10.770591
+    ],
+    [
+     107.0334667,
+     10.772
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.770591,
+    "lon": 107.0333626
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D28_STAND_135",
+   "tu": "N_TXL_D28_M",
+   "den": "STAND_135",
+   "twy": "Lead-in Stand 135",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "C",
+   "dai_m_tinh": 85.3,
+   "coords_so_do": [
+    [
+     107.0334906,
+     10.7705818
+    ],
+    [
+     107.0335472,
+     10.7713472
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7705818,
+    "lon": 107.0334906
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D29_STAND_136",
+   "tu": "N_TXL_D29_M",
+   "den": "STAND_136",
+   "twy": "Lead-in Stand 136",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 192.3,
+   "coords_so_do": [
+    [
+     107.0338575,
+     10.7698584
+    ],
+    [
+     107.0339611,
+     10.7715861
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7698584,
+    "lon": 107.0338575
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D28_STAND_136",
+   "tu": "N_TXL_D28_M",
+   "den": "STAND_136",
+   "twy": "Lead-in Stand 136",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 115.0,
+   "coords_so_do": [
+    [
+     107.0338848,
+     10.7705536
+    ],
+    [
+     107.0339611,
+     10.7715861
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7705536,
+    "lon": 107.0338848
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D29_STAND_2",
+   "tu": "N_TXL_D29_E",
+   "den": "STAND_2",
+   "twy": "Lead-in Stand 2",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 205.6,
+   "coords_so_do": [
+    [
+     107.0363449,
+     10.769714
+    ],
+    [
+     107.0364556,
+     10.7715611
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.769714,
+    "lon": 107.0363449
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D28_STAND_2",
+   "tu": "N_TXL_D28_E",
+   "den": "STAND_2",
+   "twy": "Lead-in Stand 2",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 132.1,
+   "coords_so_do": [
+    [
+     107.036368,
+     10.7703758
+    ],
+    [
+     107.0364556,
+     10.7715611
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7703758,
+    "lon": 107.036368
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D29_STAND_3",
+   "tu": "N_TXL_D29_E",
+   "den": "STAND_3",
+   "twy": "Lead-in Stand 3",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 200.5,
+   "coords_so_do": [
+    [
+     107.0355531,
+     10.76976
+    ],
+    [
+     107.0356611,
+     10.7715611
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.76976,
+    "lon": 107.0355531
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D28_STAND_3",
+   "tu": "N_TXL_D28_E",
+   "den": "STAND_3",
+   "twy": "Lead-in Stand 3",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 125.8,
+   "coords_so_do": [
+    [
+     107.0355777,
+     10.7704324
+    ],
+    [
+     107.0356611,
+     10.7715611
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7704324,
+    "lon": 107.0355777
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D29_STAND_4",
+   "tu": "N_TXL_D29_M",
+   "den": "STAND_4",
+   "twy": "Lead-in Stand 4",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 194.7,
+   "coords_so_do": [
+    [
+     107.0347035,
+     10.7698093
+    ],
+    [
+     107.0348083,
+     10.7715583
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7698093,
+    "lon": 107.0347035
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D28_STAND_4",
+   "tu": "N_TXL_D28_M",
+   "den": "STAND_4",
+   "twy": "Lead-in Stand 4",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 118.7,
+   "coords_so_do": [
+    [
+     107.0347296,
+     10.7704931
+    ],
+    [
+     107.0348083,
+     10.7715583
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7704931,
+    "lon": 107.0347296
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D27_STAND_5",
+   "tu": "N_TXL_D27_M",
+   "den": "STAND_5",
+   "twy": "Lead-in Stand 5",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 128.1,
+   "coords_so_do": [
+    [
+     107.0339916,
+     10.7736579
+    ],
+    [
+     107.0339944,
+     10.7725056
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7736579,
+    "lon": 107.0339916
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D26_STAND_6",
+   "tu": "N_TXL_D26_M",
+   "den": "STAND_6",
+   "twy": "Lead-in Stand 6",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 201.2,
+   "coords_so_do": [
+    [
+     107.0348998,
+     10.7743156
+    ],
+    [
+     107.0348806,
+     10.7725056
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7743156,
+    "lon": 107.0348998
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D27_STAND_6",
+   "tu": "N_TXL_D27_M",
+   "den": "STAND_6",
+   "twy": "Lead-in Stand 6",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 128.3,
+   "coords_so_do": [
+    [
+     107.0348778,
+     10.77366
+    ],
+    [
+     107.0348806,
+     10.7725056
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.77366,
+    "lon": 107.0348778
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D26_STAND_7",
+   "tu": "N_TXL_D26_M",
+   "den": "STAND_7",
+   "twy": "Lead-in Stand 7",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 200.0,
+   "coords_so_do": [
+    [
+     107.0356773,
+     10.7743076
+    ],
+    [
+     107.0356583,
+     10.7725083
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7743076,
+    "lon": 107.0356773
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D27_STAND_7",
+   "tu": "N_TXL_D27_E",
+   "den": "STAND_7",
+   "twy": "Lead-in Stand 7",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 128.2,
+   "coords_so_do": [
+    [
+     107.0356555,
+     10.7736618
+    ],
+    [
+     107.0356583,
+     10.7725083
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7736618,
+    "lon": 107.0356555
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D26_STAND_8",
+   "tu": "N_TXL_D26_E",
+   "den": "STAND_8",
+   "twy": "Lead-in Stand 8",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 198.8,
+   "coords_so_do": [
+    [
+     107.0364356,
+     10.7742998
+    ],
+    [
+     107.0364167,
+     10.7725111
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7742998,
+    "lon": 107.0364356
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D27_STAND_8",
+   "tu": "N_TXL_D27_E",
+   "den": "STAND_8",
+   "twy": "Lead-in Stand 8",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 128.1,
+   "coords_so_do": [
+    [
+     107.0364139,
+     10.7736636
+    ],
+    [
+     107.0364167,
+     10.7725111
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7736636,
+    "lon": 107.0364139
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D26_STAND_9",
+   "tu": "N_TXL_D26_E",
+   "den": "STAND_9",
+   "twy": "Lead-in Stand 9",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 198.8,
+   "coords_so_do": [
+    [
+     107.0372717,
+     10.7742913
+    ],
+    [
+     107.0372528,
+     10.7725028
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7742913,
+    "lon": 107.0372717
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  },
+  {
+   "id": "E_LEADIN_D27_STAND_9",
+   "tu": "N_TXL_D27_E",
+   "den": "STAND_9",
+   "twy": "Lead-in Stand 9",
+   "vai_tro": "STAND_LEADIN",
+   "huong": "TWO_WAY",
+   "gioi_han_kt": 10.0,
+   "ma_icao_max": "E",
+   "dai_m_tinh": 129.2,
+   "coords_so_do": [
+    [
+     107.03725,
+     10.7736656
+    ],
+    [
+     107.0372528,
+     10.7725028
+    ]
+   ],
+   "diem_re_vao": {
+    "lat": 10.7736656,
+    "lon": 107.03725
+   },
+   "can_xac_nhan": true,
+   "nguon": "SUY DIEN HINH HOC — chieu vuong goc vi tri do xuong bai lan (doan N_TXL_<lan>_M -- N_TXL_<lan>_E)",
+   "ly_do_suy_dien": "Bo du lieu VVLT khong co vach dan vao ben: gates.geojson chi co 28 diem, ground_markings.geojson chi co le/dai/RESA/vach duong CHC, routing_network.json co 0/78 canh noi vao ben (kiem 22/12/2026)."
+  }
+ ]
+}
