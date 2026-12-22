@@ -33,6 +33,10 @@ export class MapDisplay {
     private readonly DEFAULT_STYLE = 'https://api.maptiler.com/maps/satellite/style.json?key=r7j9fOc6Pmz3zl0yllGI';
     private readonly OFFLINE_STYLE = '/static/map/offline-style.json';
     private readonly STORAGE_KEY_STYLE = 'webatm-map-style';
+    // Mốc thời gian lần gần nhất style từ xa không tải được. Dùng để KHÔNG thử
+    // lại ngay ở lần tải trang kế tiếp — xem ghi chú ở initialize().
+    private readonly STORAGE_KEY_REMOTE_FAIL = 'webatm-map-remote-fail-at';
+    private readonly REMOTE_RETRY_COOLDOWN_MS = 10 * 60 * 1000;
     private readonly STORAGE_KEY_PROJECTION = 'webatm-map-projection';
     private readonly STORAGE_KEY_CENTER = 'map-center';
     private readonly STORAGE_KEY_ZOOM = 'map-zoom';
@@ -40,6 +44,9 @@ export class MapDisplay {
     // Tracks whether we've already swapped to the offline style after a
     // network failure, so we don't trigger the fallback repeatedly.
     private hasFallenBackToOffline = false;
+    // Lần đổi style do NGƯỜI DÙNG bấm (khác với lần thử tự động lúc tải
+    // trang). Chỉ lần do người dùng chủ động mới đáng báo lỗi ồn ào.
+    private doiStyleDoNguoiDung = false;
     private currentStyle: string = '';
 
     // Always-present terrain toggle. Self-disables when the active style has
@@ -79,7 +86,24 @@ export class MapDisplay {
         // + key mặc định — bỏ qua style đã lưu (style offline do fallback
         // phiên trước hoặc URL thiếu key từng làm mỗi lần F5 báo lỗi rồi
         // rơi về offline). Đổi style giữa phiên vẫn hoạt động bình thường.
-        const initialStyle = this.DEFAULT_STYLE;
+        // 22/12: riêng cách làm trên KHÔNG đủ. Nếu mạng của máy trạm không ra
+        // được api.maptiler.com thì LẦN TẢI TRANG NÀO cũng nổ toast lỗi rồi
+        // mới rơi về offline — người dùng báo "cứ load lại trang là báo lỗi
+        // bản đồ". Nên nhớ mốc hỏng gần nhất: trong 10 phút sau đó thì vào
+        // thẳng offline, không gọi mạng, không toast. Hết 10 phút mới thử
+        // lại, nên khi mạng hồi phục thì Satellite tự quay về mà không cần
+        // xoá localStorage. Bấm "Apply Map Style" vẫn thử lại ngay lập tức.
+        const mocHong = storage.get<number>(this.STORAGE_KEY_REMOTE_FAIL);
+        const conHieuLuc = typeof mocHong === 'number'
+            && Date.now() - mocHong < this.REMOTE_RETRY_COOLDOWN_MS;
+
+        const initialStyle = conHieuLuc ? this.OFFLINE_STYLE : this.DEFAULT_STYLE;
+        if (conHieuLuc) {
+            const con = Math.ceil(
+                (this.REMOTE_RETRY_COOLDOWN_MS - (Date.now() - (mocHong as number))) / 60000);
+            logger.info('MapDisplay',
+                `Style từ xa vừa hỏng, dùng bản đồ offline; sẽ thử lại sau ~${con} phút.`);
+        }
         this.currentStyle = initialStyle;
 
         // Get saved view settings (center and zoom) from storage
@@ -205,6 +229,13 @@ export class MapDisplay {
     private onStyleLoad(): void {
         if (!this.map) return;
 
+        // Style từ xa tải được => mạng đã thông, xoá mốc hỏng để lần tải
+        // trang sau quay lại Satellite ngay thay vì chờ hết 10 phút.
+        if (/^https?:/i.test(this.currentStyle)) {
+            storage.remove(this.STORAGE_KEY_REMOTE_FAIL);
+            this.doiStyleDoNguoiDung = false;
+        }
+
         // Set projection when style loads
         this.map.setProjection({
             type: this.currentProjection
@@ -249,6 +280,9 @@ export class MapDisplay {
             const err = e?.error;
             const detail = err ? (err.message || String(err)) : 'unknown error';
             logger.warn('MapDisplay', `Remote style/tiles unreachable (${detail}); switching to offline basemap.`);
+            // Ghi mốc hỏng để lần tải trang kế tiếp vào thẳng offline.
+            const hongTruocDo = storage.get<number>(this.STORAGE_KEY_REMOTE_FAIL);
+            storage.set(this.STORAGE_KEY_REMOTE_FAIL, Date.now());
             // This used to fail silently -- the map would just stay on the
             // old style with no indication of why "Apply Map Style" appeared
             // to do nothing. Common causes: the browser/OS doesn't trust the
@@ -259,11 +293,18 @@ export class MapDisplay {
             // blocking alert() was tried first but is too disruptive (freezes
             // the whole page, including automated checks, until dismissed),
             // so this uses a small auto-dismissing toast instead.
-            this.showMapStyleErrorToast(
-                `Could not load map style (${failedStyle.replace(/\?key=.*/, '')}). ` +
-                `Reason: ${detail}. Usually a network/TLS issue reaching the host, or an invalid/inactive API key. ` +
-                'Falling back to the offline basemap.'
-            );
+            // Chỉ báo ồn ào khi người dùng CHỦ ĐỘNG đổi style, hoặc đây là
+            // lần hỏng đầu tiên. Lần hỏng lặp lại lúc tải trang thì im lặng —
+            // người dùng đã biết rồi, nhắc lại mỗi lần F5 chỉ gây phiền.
+            const danBao = this.doiStyleDoNguoiDung || typeof hongTruocDo !== 'number';
+            if (danBao) {
+                this.showMapStyleErrorToast(
+                    `Could not load map style (${failedStyle.replace(/\?key=.*/, '')}). ` +
+                    `Reason: ${detail}. Usually a network/TLS issue reaching the host, or an invalid/inactive API key. ` +
+                    'Falling back to the offline basemap.'
+                );
+            }
+            this.doiStyleDoNguoiDung = false;
             // Chuyển TẠM sang offline, KHÔNG lưu vào storage — trước đây
             // changeMapStyle() ghi đè style đã chọn bằng offline, khiến lựa
             // chọn Satellite bị mất sau một lần rớt mạng thoáng qua.
@@ -374,6 +415,9 @@ export class MapDisplay {
             // remote style reports its own failure instead of silently
             // no-op'ing because an earlier attempt already tripped it.
             this.hasFallenBackToOffline = false;
+            this.doiStyleDoNguoiDung = true;
+            // Người dùng bấm = thử lại ngay, bỏ thời gian chờ 10 phút.
+            storage.remove(this.STORAGE_KEY_REMOTE_FAIL);
 
             // Save the style to storage for persistence
             storage.set(this.STORAGE_KEY_STYLE, styleUrl);
