@@ -1,0 +1,331 @@
+{
+  "ten_kich_ban": "VVLT-2CHUYEN-23R23L",
+  "mo_ta": "Hai chuyến tại Long Thành (VVLT): 01 chuyến hạ cánh CHC 23R theo STAR + IAP rồi lăn về bến 2; 01 chuyến đẩy lùi khỏi bến 2, lăn ra CHC 23L và cất cánh theo SID. Cấu hình mặt đất LT2_C2_23R_ARR_23L_DEP.",
+  "seed": 20261222,
+  "ngay_lap": "2026-12-22",
+  "cau_hinh": {
+    "id": "LT2_C2_23R_ARR_23L_DEP",
+    "ha_canh": "23R",
+    "cat_canh": "23L",
+    "nguon": "09d_FTS_Ground_Rules trong LongThanh_VVLT_FTS_Routing_v2.kml (Active_Config); người dùng xác nhận 2026-12-22",
+    "ghi_chu_xung_dot_du_lieu": "WebATM/server/vvlt_procedures.py dùng quy ước NGƯỢC LẠI ('Departures use the R-end, arrivals the L-end' -> SID_RUNWAY_OF=23R, STAR_RUNWAY_OF=23L). Kịch bản này KHÔNG dùng module đó mà lấy phương thức từ lớp PTB-CONCEPT-V4, nơi SID/IAP gắn đúng theo cặp CHC trong chính thư mục nguồn."
+  },
+  "duong_chc": {
+    "23R": {
+      "vai_tro": "hạ cánh",
+      "nguong_lat": 10.7980091,
+      "nguong_lon": 107.0536339,
+      "nguong_elev_m": 50.0,
+      "der_lat": 10.7767867,
+      "der_lon": 107.0240198,
+      "dai_m": 4000.0,
+      "pha_quy_hoach": "2CHC_BAC (Runway B 05L/23R - quy hoạch, chưa xây)",
+      "nguon_toa_do": "runway_labels.geojson dataset vietnam_kml_layout (THR 23R / DER 05L); đối chiếu ĐỘC LẬP với điểm cuối chặng cuối IAP RNP Z RWY23R trong vatm_procedures_VVLT.geojson: LỆCH 0,0 m",
+      "can_xac_nhan": true,
+      "ly_do_can_xac_nhan": "nguong_elev_m = 50,0 m là GIÁ TRỊ MẶC ĐỊNH của KML quy hoạch, không phải cao độ khảo sát. Chỉ CHC 05R/23L (đã xây) có cao độ thật (THR 05R 46,8 m; THR 23L 60,2 m có thuộc tính Elev). Mọi ngưỡng 'Quy hoạch' (05L/23R, 06L/24R, 06R/24L) đều ghi tròn 50,0 m."
+    },
+    "23L": {
+      "vai_tro": "cất cánh",
+      "nguong_lat": 10.7950806,
+      "nguong_lon": 107.0557806,
+      "nguong_elev_m": 60.2,
+      "der_lat": 10.7738583,
+      "der_lon": 107.0261667,
+      "der_elev_m": 46.8,
+      "dai_m": 4000.0,
+      "pha_quy_hoach": "GD1 (đã xây)",
+      "nguon_toa_do": "runway_labels.geojson (THR 23L / DER 05R, Elev 60,2 m — cao độ THẬT); DER 23L trùng điểm đầu chặng CF của SID PTH 9M",
+      "can_xac_nhan": false
+    },
+    "tim_cach_nhau_m": 400.1,
+    "nguon_hinh_hoc": "Đo lại bằng Vincenty WGS-84 từ bốn ngưỡng trong LongThanh_VVLT_FTS_Routing_v2.kml: hai CHC đều dài 4000,0 m, tim cách nhau 400,1 m"
+  },
+  "phuong_thuc": {
+    "nguon": "WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_VVLT.geojson, lớp VVLT/PTB-CONCEPT-V4",
+    "perf_src_nguyen_van": "Bang ma hoa PTB Concept V4 + KMZ 3D nhom thiet ke (12/2026, du thao)",
+    "can_xac_nhan": true,
+    "ly_do_can_xac_nhan": "Toàn bộ lớp PTB-CONCEPT-V4 được chính nguồn đánh dấu là DỰ THẢO của nhóm thiết kế 12/2026, chưa phải AIP công bố chính thức.",
+    "den": {
+      "star": "DOVIN 9P",
+      "star_chang": [
+        {
+          "den_fix": "UNVOR",
+          "alt_raw": "+FL130",
+          "path": "TF"
+        },
+        {
+          "den_fix": "TEGAR",
+          "alt_raw": "@7000",
+          "path": "TF"
+        }
+      ],
+      "iap": "RNP Z RWY23R",
+      "iap_transition": "Transition TEGAR (@7000)",
+      "iap_chang": [
+        {
+          "tu_fix": "TEGAR",
+          "den_fix": "LT754",
+          "start_alt_raw": "@7000",
+          "alt_raw": "+3000",
+          "dist_nm": 26.16,
+          "path": "TF"
+        },
+        {
+          "tu_fix": "LT754",
+          "den_fix": "LT752",
+          "start_alt_raw": "+3000",
+          "alt_raw": "+2000",
+          "dist_nm": 5.0,
+          "path": "TF"
+        },
+        {
+          "tu_fix": "LT752",
+          "den_fix": "RW23R",
+          "alt_raw": "@670",
+          "dist_nm": 5.49,
+          "path": "TF"
+        }
+      ],
+      "noi_star_iap": "STAR kết thúc tại TEGAR @7000; IAP Transition TEGAR bắt đầu đúng tại TEGAR @7000 — bàn giao khớp, KHÔNG phải suy diễn.",
+      "toc_do_tren_star": {
+        "van_de": "Mọi chặng STAR *9P đều KHÔNG có speed_raw; chỉ IAP mới có -210 ở LT760.",
+        "cach_xu_ly": "Truyền tốc độ cho MỌI ADDWPT theo bẫy mục 4.3 ('Waypoint không có tốc độ: engine tăng tới VMO'), giữ giới hạn gần nhất đã biết thay vì để trống.",
+        "can_xac_nhan": true,
+        "ly_do_can_xac_nhan": "Giá trị tốc độ trên các chặng STAR không có trong nguồn; dùng cách giữ giới hạn trước đó theo đúng chính sách của dự án, không phải số liệu công bố."
+      },
+      "doan_ha_cuoi": {
+        "van_de": "Ba điểm cuối của chặng cuối IAP nằm PHẲNG ở 204,2 m (= @670 ft) suốt ~1,5 NM cuối, trong khi ngưỡng 23R ở 50,0 m. Dùng nguyên văn thì tàu qua ngưỡng cao hơn ~506 ft và KHÔNG tiếp đất.",
+        "cach_xu_ly": "Giữ NGUYÊN hình học ngang đã công bố; chỉ thay đoạn phẳng cuối bằng đường hạ 3,0 độ tới chiều cao vượt ngưỡng 50 ft trên THR 23R.",
+        "goc_ha_do": 3.0,
+        "tch_ft": 50,
+        "can_xac_nhan": true,
+        "ly_do_can_xac_nhan": "Góc 3,0 độ và TCH 50 ft là trị số TIÊU CHUẨN ICAO cho RNP APCH, KHÔNG phải số liệu công bố của VVLT. Giá trị @670 ft tại điểm RW23R nhiều khả năng là DA/OCA của bản dự thảo chứ không phải cao độ vượt ngưỡng. Cần bảng mã hoá IAP chính thức để thay. Người dùng chấp thuận cách suy diễn này 2026-12-22."
+      },
+      "diem_chay_xa_sau_cham_banh": {
+        "can_xac_nhan": true,
+        "ly_do_can_xac_nhan": "Theo bẫy mục 4.1, waypoint cuối đặt đúng điểm chạm bánh thì tàu bị xoá TRƯỚC khi tiếp đất. Phải nối thêm một điểm chạy xả sau điểm chạm bánh trên tim CHC 23R (kiểu TSRO của VVTS-48F). Cự ly điểm này không có trong nguồn."
+      }
+    },
+    "di": {
+      "sid": "PTH 9M",
+      "thu_muc_nguon": "VVLT/PTB-CONCEPT-V4/SID RWY 23L/23R/PTH 9M DEPARTURE",
+      "chon_phuong_an_khoi_dau": {
+        "van_de": "Chặng CF đầu (serial 010) có HAI phương án thay thế nhau, mỗi phương án một CHC trong cặp — đúng bẫy mục 4.3.",
+        "phuong_an_chon": "điểm đầu [107.026167, 10.773858] = DER 23L (trùng vị trí THR 05R)",
+        "phuong_an_bo": "điểm đầu [107.024019, 10.776786] = DER 23R (trùng vị trí THR 05L)",
+        "cach_phan_biet": "So khớp toạ độ điểm đầu với ngưỡng CHC đã kiểm chứng — khớp tuyệt đối, không cần đo độ lệch tim.",
+        "can_xac_nhan": false
+      },
+      "sid_chang": [
+        {
+          "den_fix": "LT800",
+          "path": "CF",
+          "dist_nm": 5.0,
+          "alt_raw": null,
+          "spd_raw": null
+        },
+        {
+          "den_fix": "LT801",
+          "path": "TF",
+          "dist_nm": 5.04,
+          "alt_raw": null,
+          "spd_raw": "-250"
+        },
+        {
+          "den_fix": "LOVBA",
+          "path": "TF",
+          "dist_nm": 24.93,
+          "alt_raw": "-6000",
+          "spd_raw": "-250"
+        },
+        {
+          "den_fix": "PTH",
+          "path": "TF",
+          "dist_nm": 48.32,
+          "alt_raw": "+FL135",
+          "spd_raw": "-250"
+        }
+      ],
+      "diem_roi_dat": {
+        "can_xac_nhan": true,
+        "ly_do_can_xac_nhan": "Chặng CF đầu của SID dài 5,0 NM, kết thúc NGOÀI phạm vi CHC. Theo bẫy mục 4.3 ('Chuỗi SID bắt đầu ngoài đường CHC') phải chèn waypoint rời đất TRONG phạm vi CHC, nếu không VNAV giữ tàu ở 0 ft và tàu trượt trên mặt đất ra ngoài sân bay. Cự ly chạy đà (HEAVY ~2.600 m) và cao độ 35 ft lấy theo hướng dẫn, không có số liệu công bố riêng cho VVLT."
+      }
+    }
+  },
+  "lan_mat_dat": {
+    "nguon_hanh_lang": "09c_Standard_Routes_23R_ARR_23L_DEP (18 tuyến mẫu; đã kiểm: 0 cặp nút thiếu cạnh có hướng)",
+    "ghi_chu_module": "Module Định tuyến Lăn Mặt đất Tự động theo Bến Đỗ (resolveVVLTGroundRoute) CHƯA được xây — mới có lớp nhập liệu (commit 1d89e06). Kịch bản này dùng THẲNG tuyến mẫu 09c theo chỉ định của người dùng 2026-12-22.",
+    "den_23R": {
+      "tuyen_mau": "ROUTE_ARR_23R_RET2_TX08_A2B10",
+      "che_do_cat_ngang": "TX08_CROSS_23L",
+      "dai_khai_bao_m": 2116.3,
+      "thoi_gian_uoc_s": 253,
+      "loi_ra_ret": "RET-2",
+      "ly_do_chon": "ConOps V4 (giai doan LT-2, quyet dinh khai thac cua chu du an 2026-12-22, xem vvlt_conops_v4_overrides.json): che do AUTO cho ben T1 LUON uu tien cat ngang 23L theo TX08. Thay cho ROUTE_ARR_23R_RET2_WEAR_T1 (West End-Around) vi duong vong tranh dau CHC thuoc quy hoach hoan thien Master Plan, chua khai thac o LT-2.",
+      "nut_re_khoi_hanh_lang": "N_B_B10",
+      "ghep_tuyen": {
+        "van_de": "Hanh lang 09c di tiep xuoi TWY B toi N_B_D25 (doan dung chung toi Nha ga 1). Ben 2 phai re vao TXL D29, ma D29 nam NGUOC CHIEU tren TWY B so voi B10 (thu tu doc TWY B: B12, B11, D29, D28, B10, D26, D25).",
+        "cach_ghep": "Lay hanh lang 09c tu N_RET2_RWY den nut re N_B_B10, roi khai trien nguoc tren TWY B qua N_B_D28 de toi N_B_D29, sau do noi doan duoi san do cua ben 2.",
+        "khai_trien_nut_trung_gian": {
+          "cap": "N_B_B10 -> N_B_D29",
+          "chen_them": [
+            "N_B_D28"
+          ],
+          "canh": [
+            "E_B_D28_B10",
+            "E_B_D29_D28"
+          ],
+          "dai_m": 321.6,
+          "rang_buoc": "Tim duong CHI tren cac canh co TWY_Name = 'TWY B'; ca hai canh deu BI_DIR, Code F.",
+          "vi_sao_khong_phai_bia": "Tuyen Route_23R_ARR_TX08 cua chinh ben 2 trong 04b DA khai bao di tu N_B_B10 ve N_B_D29; o day chi bo sung nut trung gian ma chuoi diem moc luoc di. KHAC han viec lap khoang trong bang duong ngan nhat TU DO tren toan do thi -- cach do da do duoc la sinh ra tau chay qua loi ra RET va cat ngang CHC o A1.",
+          "can_xac_nhan": false
+        },
+        "chuoi_nut_ket_qua": [
+          "N_RET2_RWY",
+          "N_RET2_A",
+          "N_RET3_A",
+          "N_A2_A",
+          "N_A2_HOLD_N",
+          "N_B10_HOLD",
+          "N_B_B10",
+          "N_B_D28",
+          "N_B_D29",
+          "N_D_D29",
+          "N_TXL_D29_M",
+          "N_TXL_D29_E",
+          "STAND_2"
+        ],
+        "khoa_phai_giu": {
+          "TX08_RWY_05R_23L": "45 s tren canh E_TX08_A2_B10_CROSS",
+          "HS-OP1": "tren canh E_B_D28_B10 (ben 2 khong vuong khoa mutex nay)"
+        },
+        "can_xac_nhan": false
+      }
+    },
+    "di_23L": {
+      "tuyen_mau": "ROUTE_DEP_23L_T1_D28_B1",
+      "che_do_cat_ngang": "NONE",
+      "dai_khai_bao_m": 4725.9,
+      "thoi_gian_uoc_s": 580,
+      "diem_cho": "N_B1_HOLD",
+      "vao_chc": "N_B1_23L",
+      "ghep_tuyen": {
+        "van_de": "Không cần ghép — hành lang bắt đầu ĐÚNG tại N_TXL_D28_E = nút ra của bến 2 và kết thúc tại N_B1_23L (điểm vào CHC).",
+        "cach_ghep": "Chỉ cần nối đoạn đẩy lùi STAND_2 -> N_TXL_D28_E vào đầu hành lang.",
+        "chuoi_nut_ket_qua": [
+          "STAND_2",
+          "N_TXL_D28_E",
+          "N_TXL_D28_M",
+          "N_D_D28",
+          "N_D_D27",
+          "N_D_D26",
+          "N_D_D25",
+          "N_D_D24",
+          "N_D_D16",
+          "N_B_D16",
+          "N_B_B3",
+          "N_B_B2",
+          "N_B_B1",
+          "N_B1_HOLD",
+          "N_B1_23L"
+        ],
+        "can_xac_nhan": false
+      }
+    },
+    "bang_toc_do_kt": {
+      "RET": 45,
+      "Parallel": 20,
+      "EndAround": 15,
+      "Crossing": 15,
+      "Apron": 10,
+      "Pushback": 5,
+      "nguon": "09d_FTS_Ground_Rules > Speed_Profile_kt"
+    },
+    "gioi_han_toc_do_tung_nut": "Lấy từ Speed_Limit_kt của 09a và 09b trong routing_network.json — không gõ tay",
+    "nhip_move_s": 2.0,
+    "nguon_nhip": "Bẫy mục 4.2: phát MOVE đều 2 giây/lệnh; lệnh cuối chuỗi đặt 0 kt",
+    "phan_cach_khi_lan_m": {
+      "cong_thuc": "nửa chiều dài hai tàu + 20 m",
+      "nguon": "Bẫy mục 4.2 — MOVE vô hiệu hoá plugin surfacetaxi nên phải tự giải xung đột khi lập lịch"
+    },
+    "nguon_chinh_sach": "vvlt_conops_v4_overrides.json (ghi de dac ta VVLT_FTS_Ground_Routing_Rules_v2.json)"
+  },
+  "tau_bay": {
+    "den": {
+      "callsign": "HVN1230",
+      "loai": "A359",
+      "vai_tro": "hạ cánh 23R, lăn về bến 2"
+    },
+    "di": {
+      "callsign": "HVN1231",
+      "loai": "A359",
+      "vai_tro": "đẩy lùi bến 2, lăn ra 23L, cất cánh"
+    },
+    "ly_do_chon_loai": "A359 là Code E, khớp Max_ICAO_Code của bến 2 và của mọi cạnh trên hai hành lang đã chọn",
+    "toc_do_chay_da": {
+      "cach_lay": "Đọc Vstall(TO) từ file .OPF của BADA rồi áp lịch tốc độ cất cánh jet 1,2 x Vstall(TO) + 5 kt; leo qua 1.500 ft dùng 1,3 x Vstall(TO) + 10",
+      "nguon": "Bẫy mục 4.3 — đặt tay 160/180 kt lệch tới 41 kt so với BADA",
+      "can_xac_nhan": false
+    }
+  },
+  "quy_tac_engine_phai_tuan_thu": [
+    "IC KHÔNG kèm tiền tố 'scenario/' (settings.cfg đã có scenario_path='scenario')",
+    "DTMULT đặt tại 00:00:00.000",
+    "Waypoint cuối phải nằm XA HƠN sự kiện cuối cần đo — nối điểm chạy xả sau điểm chạm bánh",
+    "Chỉ phát SPD cho tàu ĐANG ĐỨNG YÊN trên mặt đất; tàu đang bay để VNAV tự điều khiển",
+    "Phát lại VNAV <acid> ON khoảng 20 s sau SPD cho tàu cất cánh, nếu không tàu kẹt ở vmin BADA và không bám khống chế tốc độ SID",
+    "Mọi ADDWPT phải có tốc độ, nếu không engine tăng tới VMO",
+    "MOVE phát đều 2 s/lệnh; MOVE vô hiệu hoá plugin tránh va chạm mặt đất nên phải tự giải xung đột khi lập lịch",
+    "Viết DEL <acid>, KHÔNG viết <acid> DEL <acid>",
+    "Chạy bằng .venv của dự án (scipy bắt buộc) và settings.cfg phải có performance_model = 'bada'"
+  ],
+  "moi_truong_da_kiem": {
+    "ngay": "2026-12-22",
+    "ket_qua": "12/12 mục ĐẠT",
+    "ghi_chu": "settings.cfg của worktree ban đầu là 'openap' (engine tự sinh) — đã sửa thành 'bada'. File này nằm trong .gitignore nên không commit."
+  },
+  "ben_do": {
+    "den": {
+      "id": "2",
+      "ma_icao_max": "E",
+      "san_do": "Terminal Apron",
+      "lat": 10.7715611,
+      "lon": 107.0364556,
+      "cao_do_m": 50.109,
+      "nut_vao": "N_TXL_D29_E",
+      "nut_ra": "N_TXL_D28_E",
+      "day_lui_che_do": "STANDARD",
+      "day_lui_huong_mui": "NORTH",
+      "day_lui_thoi_gian_s": 90,
+      "khoa_mutex": [],
+      "ly_do_chon": "Code E khớp loại tàu bay; có đủ cả hai hành lang mẫu; KHÔNG vướng khoá mutex nào. Loại trừ: bến 1 và 15 thiếu tuyến mẫu TAXI_OUT_23L; bến 9-13 vướng HS-OP4_STANDS_9_13; bến 7 vướng HS-OP1_B10_D27.",
+      "nguon": "04b_Aircraft_Stands_FTS, đã nhập vào routing_network.json (commit 1d89e06)",
+      "vai_tro": "chuyến đến đỗ tại đây"
+    },
+    "di": {
+      "id": "3",
+      "ma_icao_max": "E",
+      "san_do": "Terminal Apron",
+      "lat": 10.7715611,
+      "lon": 107.0364556,
+      "cao_do_m": null,
+      "nut_vao": "N_TXL_D29_E",
+      "nut_ra": "N_TXL_D28_E",
+      "day_lui_che_do": "STANDARD",
+      "day_lui_huong_mui": "NORTH",
+      "day_lui_thoi_gian_s": 90,
+      "khoa_mutex": [],
+      "ly_do_chon": "Code E khớp loại tàu bay; có đủ cả hai hành lang mẫu; KHÔNG vướng khoá mutex nào. Loại trừ: bến 1 và 15 thiếu tuyến mẫu TAXI_OUT_23L; bến 9-13 vướng HS-OP4_STANDS_9_13; bến 7 vướng HS-OP1_B10_D27.",
+      "nguon": "04b_Aircraft_Stands_FTS, đã nhập vào routing_network.json (commit 1d89e06)",
+      "vai_tro": "chuyến đi đẩy lùi từ đây"
+    },
+    "ly_do_tach_hai_ben": "Dùng CHUNG một bến cho cả hai chuyến sẽ tạo ràng buộc chiếm chỗ giả tạo (chuyến đi phải rời trước khi chuyến đến tới). Bến 2 và 3 đều Code E, đều sạch khoá mutex, dùng chung nút vào N_TXL_D29_E và nút ra N_TXL_D28_E nên hai hành lang giữ nguyên. Đã kiểm: hai chuỗi nút lăn KHÔNG dùng chung nút nào."
+  },
+  "san_pham": {
+    "scn": "Kich_ban_TSN-LT_NEW/VVLT-2CHUYEN-23R23L.scn",
+    "plan": "VVLT-2CHUYEN-23R23L.plan.json",
+    "calib": "VVLT-2CHUYEN-23R23L.calib.json",
+    "ic": "IC Kich_ban_TSN-LT_NEW/VVLT-2CHUYEN-23R23L",
+    "thu_muc_ghi_chu": "Dat .scn trong Kich_ban_TSN-LT_NEW (22/12/2026, yeu cau nguoi dung: day la buoc dau dung kich ban TSN-LT). Script va rules van o goc scenario/, giong mau TSN-2CAP-25LR. Lenh IC KHONG kem tien to 'scenario/'."
+  }
+}

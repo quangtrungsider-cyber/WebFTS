@@ -1,0 +1,1433 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_THR23R",
+    "name": "N_THR23R",
+    "nhan": "THR 23R Landing Start",
+    "loai": "RUNWAY_THR",
+    "twy_ref": "RWY 05L/23R",
+    "gioi_han_kt": 140.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0536339,
+     10.7980091
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_THR05L",
+    "name": "N_THR05L",
+    "nhan": "THR 05L DER 23R",
+    "loai": "RUNWAY_THR",
+    "twy_ref": "RWY 05L/23R",
+    "gioi_han_kt": 140.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0240198,
+     10.7767867
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_RET1_RWY",
+    "name": "N_RET1_RWY",
+    "nhan": "RET-1 Exit on RWY 23R 1775m",
+    "loai": "RET_EXIT",
+    "twy_ref": "RET-1",
+    "gioi_han_kt": 50.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0404959,
+     10.7885948
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_RET2_RWY",
+    "name": "N_RET2_RWY",
+    "nhan": "RET-2 Exit on RWY 23R 2050m",
+    "loai": "RET_EXIT",
+    "twy_ref": "RET-2",
+    "gioi_han_kt": 50.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0384608,
+     10.7871364
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_RET3_RWY",
+    "name": "N_RET3_RWY",
+    "nhan": "RET-3 Exit on RWY 23R 2450m",
+    "loai": "RET_EXIT",
+    "twy_ref": "RET-3",
+    "gioi_han_kt": 50.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.035499,
+     10.7850138
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A4_23R",
+    "name": "N_A4_23R",
+    "nhan": "TWY A4 on RWY 23R",
+    "loai": "RWY_ENTRY",
+    "twy_ref": "TWY A4",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0535207,
+     10.797928
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A1_05L",
+    "name": "N_A1_05L",
+    "nhan": "TWY A1 on RWY 05L End Exit",
+    "loai": "RWY_EXIT",
+    "twy_ref": "TWY A1",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.024133,
+     10.7768678
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A_E_END",
+    "name": "N_A_E_END",
+    "nhan": "TWY A East End to East End-Around",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0635864,
+     10.8029102
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A4_A",
+    "name": "N_A4_A",
+    "nhan": "TWY A4 / TWY A Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 20.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0545929,
+     10.7964652
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A3_A",
+    "name": "N_A3_A",
+    "nhan": "TWY A3 / TWY A Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 20.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0493166,
+     10.7926841
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_RET1_A",
+    "name": "N_RET1_A",
+    "nhan": "RET-1 Merge on TWY A",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 20.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0373962,
+     10.7841436
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_RET2_A",
+    "name": "N_RET2_A",
+    "nhan": "RET-2 Merge on TWY A",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 20.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0353611,
+     10.7826851
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_RET3_A",
+    "name": "N_RET3_A",
+    "nhan": "RET-3 Merge on TWY A",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 20.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0323993,
+     10.7805625
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A2_A",
+    "name": "N_A2_A",
+    "nhan": "TWY A2 / TWY A Junction TX08",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0297721,
+     10.7786779
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A1_A",
+    "name": "N_A1_A",
+    "nhan": "TWY A1 / TWY A Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0252053,
+     10.7754052
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A_W_END",
+    "name": "N_A_W_END",
+    "nhan": "TWY A West End to West End-Around",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY A",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0162074,
+     10.768957
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_THR23L",
+    "name": "N_THR23L",
+    "nhan": "THR 23L Takeoff Start",
+    "loai": "RUNWAY_THR",
+    "twy_ref": "RWY 05R/23L",
+    "gioi_han_kt": 140.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0557806,
+     10.7950806
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_THR05R",
+    "name": "N_THR05R",
+    "nhan": "THR 05R DER 23L",
+    "loai": "RUNWAY_THR",
+    "twy_ref": "RWY 05R/23L",
+    "gioi_han_kt": 140.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0261667,
+     10.7738583
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B1_23L",
+    "name": "N_B1_23L",
+    "nhan": "B1 Entry on RWY 23L Primary Lineup",
+    "loai": "RWY_ENTRY",
+    "twy_ref": "TWY B1",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0556882,
+     10.7950144
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B2_23L",
+    "name": "N_B2_23L",
+    "nhan": "B2 Entry on RWY 23L Secondary Lineup",
+    "loai": "RWY_ENTRY",
+    "twy_ref": "TWY B2",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0549548,
+     10.7944888
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B3_23L",
+    "name": "N_B3_23L",
+    "nhan": "B3 Entry on RWY 23L Intersection Lineup",
+    "loai": "RWY_ENTRY",
+    "twy_ref": "TWY B3",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0504102,
+     10.791232
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A2_HOLD_N",
+    "name": "N_A2_HOLD_N",
+    "nhan": "TX08 Hold Short North of RWY 23L on A2",
+    "loai": "RWY_CROSSING_HOLD",
+    "twy_ref": "TWY A2",
+    "gioi_han_kt": 0.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0303651,
+     10.7778689
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A2_23L_CROSS",
+    "name": "N_A2_23L_CROSS",
+    "nhan": "TX08 Crossing A2/B10 on RWY 05R/23L",
+    "loai": "RWY_CROSSING",
+    "twy_ref": "RWY 05R/23L",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0308466,
+     10.7772121
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B10_HOLD",
+    "name": "N_B10_HOLD",
+    "nhan": "Holding Position CAT I on B10 Stop Bar",
+    "loai": "RWY_HOLD_CAT1",
+    "twy_ref": "TWY B10",
+    "gioi_han_kt": 0.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0313619,
+     10.7765796
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A1_HOLD_N",
+    "name": "N_A1_HOLD_N",
+    "nhan": "TX08 Hold Short North of RWY 23L on A1",
+    "loai": "RWY_CROSSING_HOLD",
+    "twy_ref": "TWY A1",
+    "gioi_han_kt": 0.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0257984,
+     10.7745962
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_A1_05R_CROSS",
+    "name": "N_A1_05R_CROSS",
+    "nhan": "TX08 Backup Crossing A1/B12 on RWY 05R/23L",
+    "loai": "RWY_CROSSING",
+    "twy_ref": "RWY 05R/23L",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0262799,
+     10.7739394
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B12_HOLD",
+    "name": "N_B12_HOLD",
+    "nhan": "Holding Position CAT I on B12 Stop Bar",
+    "loai": "RWY_HOLD_CAT1",
+    "twy_ref": "TWY B12",
+    "gioi_han_kt": 0.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0267822,
+     10.7732976
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B1_HOLD",
+    "name": "N_B1_HOLD",
+    "nhan": "Holding Position CAT I on B1 23L DEP",
+    "loai": "RWY_HOLD_CAT1",
+    "twy_ref": "TWY B1",
+    "gioi_han_kt": 0.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0561726,
+     10.7943596
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B2_HOLD",
+    "name": "N_B2_HOLD",
+    "nhan": "Holding Position CAT I on B2 23L DEP",
+    "loai": "RWY_HOLD_CAT1",
+    "twy_ref": "TWY B2",
+    "gioi_han_kt": 0.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0554391,
+     10.793834
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B3_HOLD",
+    "name": "N_B3_HOLD",
+    "nhan": "Holding Position CAT I on B3 23L DEP",
+    "loai": "RWY_HOLD_CAT1",
+    "twy_ref": "TWY B3",
+    "gioi_han_kt": 0.0,
+    "ma_icao_max": "F",
+    "stop_bar": true,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0508947,
+     10.7905773
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_D35",
+    "name": "N_B_D35",
+    "nhan": "TWY B / D35 Junction to Stand 1E",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0127315,
+     10.7610257
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_WEAR_B",
+    "name": "N_WEAR_B",
+    "nhan": "West End-Around Merge on TWY B SW",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0179103,
+     10.7657104
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_B12",
+    "name": "N_B_B12",
+    "nhan": "TWY B / B12 / D31 Junction HS-OP3",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.027389,
+     10.7724698
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_B11",
+    "name": "N_B_B11",
+    "nhan": "TWY B / B11 / D30 Junction HS-OP2",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0281273,
+     10.7729988
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_D29",
+    "name": "N_B_D29",
+    "nhan": "TWY B / D29 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0295821,
+     10.7740414
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_D28",
+    "name": "N_B_D28",
+    "nhan": "TWY B / D28 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0301864,
+     10.7744745
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_B10",
+    "name": "N_B_B10",
+    "nhan": "TWY B / B10 / D27 Junction HS-OP1",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0319606,
+     10.7757459
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_D26",
+    "name": "N_B_D26",
+    "nhan": "TWY B / D26 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0325568,
+     10.7761732
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_D25",
+    "name": "N_B_D25",
+    "nhan": "TWY B / D25 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.034529,
+     10.7775866
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_D24",
+    "name": "N_B_D24",
+    "nhan": "TWY B / D24 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0350917,
+     10.7779898
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_D16",
+    "name": "N_B_D16",
+    "nhan": "TWY B / D16 Merge End of TWY D",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 20.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0454015,
+     10.7853782
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_B3",
+    "name": "N_B_B3",
+    "nhan": "TWY B / B3 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 20.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0515051,
+     10.7897523
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_B2",
+    "name": "N_B_B2",
+    "nhan": "TWY B / B2 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0560494,
+     10.7930089
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_B1",
+    "name": "N_B_B1",
+    "nhan": "TWY B / B1 Junction 23L Queue Head",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.056783,
+     10.7935346
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_EEAR_B",
+    "name": "N_EEAR_B",
+    "nhan": "East End-Around Merge on TWY B/B15",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY B15",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0663002,
+     10.800132
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_B_B15",
+    "name": "N_B_B15",
+    "nhan": "TWY B / B15 Handover HS-OP6 Hangar",
+    "loai": "HANDOVER_POINT",
+    "twy_ref": "TWY B15",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0714289,
+     10.8017341
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D31",
+    "name": "N_D_D31",
+    "nhan": "TWY D / D31 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0279228,
+     10.7717416
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D30",
+    "name": "N_D_D30",
+    "nhan": "TWY D / D30 Junction",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0286611,
+     10.7722707
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D29",
+    "name": "N_D_D29",
+    "nhan": "TWY D / TXL D29 Exact Junction",
+    "loai": "APRON_ENTRY",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0301159,
+     10.7733134
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D28",
+    "name": "N_D_D28",
+    "nhan": "TWY D / TXL D28 Exact Junction",
+    "loai": "APRON_ENTRY",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.030719,
+     10.7737456
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D27",
+    "name": "N_D_D27",
+    "nhan": "TWY D / TXL D27 Exact Junction",
+    "loai": "APRON_EXIT",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0324871,
+     10.7750128
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D26",
+    "name": "N_D_D26",
+    "nhan": "TWY D / TXL D26 Exact Junction",
+    "loai": "APRON_ENTRY",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0330905,
+     10.7754452
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D25",
+    "name": "N_D_D25",
+    "nhan": "TWY D / TXL D25 Exact Junction Code F Stand 15",
+    "loai": "APRON_ENTRY",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0350576,
+     10.776855
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D24",
+    "name": "N_D_D24",
+    "nhan": "TWY D / TXL D24 Exact Junction",
+    "loai": "APRON_EXIT",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0356319,
+     10.7772666
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_D_D16",
+    "name": "N_D_D16",
+    "nhan": "TWY D East End to D16 and TWY B",
+    "loai": "TWY_JUNCTION",
+    "twy_ref": "TWY D",
+    "gioi_han_kt": 15.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0451662,
+     10.7840996
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D29_M",
+    "name": "N_TXL_D29_M",
+    "nhan": "TXL D29 Bend Stands 130-132",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D29",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.032595,
+     10.7699317
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D29_E",
+    "name": "N_TXL_D29_E",
+    "nhan": "TXL D29 East Spine In Stands 1-4 136",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D29",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0369311,
+     10.76968
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D28_M",
+    "name": "N_TXL_D28_M",
+    "nhan": "TXL D28 Bend Stands 133-135",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D28",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0330056,
+     10.7706165
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D28_E",
+    "name": "N_TXL_D28_E",
+    "nhan": "TXL D28 East Spine Out Stands 1-4 136",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D28",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0371134,
+     10.7703225
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_IHP_DT1",
+    "name": "N_IHP_DT1",
+    "nhan": "IHP DT1 Stand 1 Deep Pushback Stop",
+    "loai": "IHP",
+    "twy_ref": "TXL D28",
+    "gioi_han_kt": 5.0,
+    "ma_icao_max": "C",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0364345,
+     10.7712249
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D27_M",
+    "name": "N_TXL_D27_M",
+    "nhan": "TXL D27 Bend Out Stands 5-10",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D27",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0337113,
+     10.7736572
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D27_E",
+    "name": "N_TXL_D27_E",
+    "nhan": "TXL D27 East Spine Stands 9-10 HS-OP4",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D27",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.037307,
+     10.7736657
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D26_M",
+    "name": "N_TXL_D26_M",
+    "nhan": "TXL D26 Bend In Stands 5-10",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D26",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.034058,
+     10.7743242
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D26_E",
+    "name": "N_TXL_D26_E",
+    "nhan": "TXL D26 East Spine In Stands 9-13 HS-OP4",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D26",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0374056,
+     10.7742899
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D25_S",
+    "name": "N_TXL_D25_S",
+    "nhan": "TXL D25 Spine In 14-16 Out Code F 15",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D25",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0362852,
+     10.7751558
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_D24_S",
+    "name": "N_TXL_D24_S",
+    "nhan": "TXL D24 Spine Out Stands 11-16",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL D24",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "E",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.037707,
+     10.7744887
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_B15_S",
+    "name": "N_TXL_B15_S",
+    "nhan": "TXL B15 Hangar Spine Stands 1H-4H",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL B15",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0741171,
+     10.7980663
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "N_TXL_1E",
+    "name": "N_TXL_1E",
+    "nhan": "Isolated Stand 1E Apron Entry",
+    "loai": "APRON_TAXILANE",
+    "twy_ref": "TXL 1E",
+    "gioi_han_kt": 10.0,
+    "ma_icao_max": "F",
+    "stop_bar": false,
+    "type": "routing_node"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     107.0122333,
+     10.7625278
+    ]
+   }
+  }
+ ]
+}
