@@ -3846,3 +3846,11 @@ body.fullscreen-map-active .panel-edge-tab {
 .exit-sim-btn .fa-solid {
     font-size: 0.95em;
 }
+
+/* Khối Map Style khi nằm ĐẦU panel (người dùng chuyển lên trên nút Create
+   Aircraft, 22/12): bỏ lề trên vì đã sát tiêu đề panel, thêm lề dưới để tách
+   khỏi nhóm nút bên dưới. */
+.map-style-control--dau {
+    margin-top: 0;
+    margin-bottom: 12px;
+}

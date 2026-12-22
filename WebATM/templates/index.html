@@ -114,6 +114,25 @@
                         <button class="collapse-btn" data-target="map-view-content">▼</button>
                     </div>
                     <div class="panel-content" id="map-view-content">
+                        <!-- Kiểu bản đồ đặt ngay trong panel trái để đổi nhanh,
+                             không phải mở Settings. Áp dụng ngay khi chọn.
+                             Đặt TRÊN CÙNG panel (người dùng chọn 22/12) vì đây
+                             là thứ hay chỉnh nhất khi xem bản đồ. -->
+                        <div class="map-style-control map-style-control--dau">
+                            <label for="map-style-select-panel">Map Style:</label>
+                            <select id="map-style-select-panel">
+                                <option value="https://api.maptiler.com/maps/satellite/style.json?key=" selected>MapTiler Satellite</option>
+                                <option value="https://api.maptiler.com/maps/hybrid/style.json?key=">MapTiler Hybrid</option>
+                                <option value="https://api.maptiler.com/maps/streets/style.json?key=">MapTiler Streets</option>
+                                <option value="https://api.maptiler.com/maps/basic/style.json?key=">MapTiler Basic</option>
+                                <option value="/static/map/esri-satellite.json">Esri Satellite (không cần key)</option>
+                                <option value="https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json">Dark Matter (No Labels)</option>
+                                <option value="/static/map/offline-style.json">Offline Dark (PMTiles)</option>
+                                <option value="/static/map/offline-style-light.json">Offline Light (PMTiles)</option>
+                                <option value="https://demotiles.maplibre.org/style.json">MapLibre Demo</option>
+                            </select>
+                        </div>
+
                         <div class="drawing-controls">
                             <button id="create-aircraft-btn" class="nav-btn">Create Aircraft</button>
                             <button id="draw-shape-btn" class="nav-btn">Draw Shape</button>
@@ -131,23 +150,6 @@
                         <div class="custom-map-controls" style="margin-top: 10px; display: flex; gap: 8px;">
                             <button id="toggle-ats-routes-btn" class="nav-btn" style="flex: 1; display: none;"><i class="fa-solid fa-route"></i> Vietnam ATS Routes</button>
                             <button id="toggle-fullscreen-btn" class="nav-btn" style="flex: 1;"><i class="fa-solid fa-expand"></i> Fullscreen Map</button>
-                        </div>
-
-                        <!-- Kiểu bản đồ đặt ngay trong panel trái để đổi nhanh,
-                             không phải mở Settings. Áp dụng ngay khi chọn. -->
-                        <div class="map-style-control">
-                            <label for="map-style-select-panel">Map Style:</label>
-                            <select id="map-style-select-panel">
-                                <option value="https://api.maptiler.com/maps/satellite/style.json?key=" selected>MapTiler Satellite</option>
-                                <option value="https://api.maptiler.com/maps/hybrid/style.json?key=">MapTiler Hybrid</option>
-                                <option value="https://api.maptiler.com/maps/streets/style.json?key=">MapTiler Streets</option>
-                                <option value="https://api.maptiler.com/maps/basic/style.json?key=">MapTiler Basic</option>
-                                <option value="/static/map/esri-satellite.json">Esri Satellite (không cần key)</option>
-                                <option value="https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json">Dark Matter (No Labels)</option>
-                                <option value="/static/map/offline-style.json">Offline Dark (PMTiles)</option>
-                                <option value="/static/map/offline-style-light.json">Offline Light (PMTiles)</option>
-                                <option value="https://demotiles.maplibre.org/style.json">MapLibre Demo</option>
-                            </select>
                         </div>
 
                         <div class="map-info-toggle-control" style="margin-top: 8px;">
