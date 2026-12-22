@@ -97,8 +97,42 @@ def chuoi_tu_LT754(proc, r):
     # neu hieu chuan do tren chuoi ket thuc 164 ft con kich ban bay ve 0 ft thi
     # hinh thai ha thap doi, moc 204 s khong con dung va tau bi TUT 109 ft ngay
     # luc chuyen giao (do duoc 22/12).
-    return [x[:3] + (0.0 if i >= len(ra) - 2 else x[3],) + x[4:]
-            for i, x in enumerate(ra)]
+    ra = [x[:3] + (0.0 if i >= len(ra) - 2 else x[3],) + x[4:]
+          for i, x in enumerate(ra)]
+
+    # DIEN NGUOC toc do: MOI waypoint phai co ca alt VA spd.
+    # Bay 4.3 cua guide — waypoint khong co toc do thi engine giu nguyen toc do
+    # vao. LT752 trong bang ma hoa KHONG co speed_raw, nen tau tha o LT754 voi
+    # 210 kt bay suot 5 NM toi LT752 van 210 kt; nguoi dung bat duoc tren ban
+    # do 22/12: con 8,4 NM van 210 kt. Dung LOI CUA EM — da ghi bay nay vao
+    # guide tu bo VVTS-48F ma quen ap cho VVLT.
+    sau = None
+    for i in range(len(ra) - 1, -1, -1):
+        if ra[i][4] is None and sau is not None:
+            ra[i] = ra[i][:4] + (sau,) + ra[i][5:]
+        elif ra[i][4] is not None:
+            sau = ra[i][4]
+
+    # QUY DINH 3.10.2 (nguoi dung xac nhan 22/12: AP DUNG CA cho Long Thanh):
+    #   cong 10 NM : 160-180 kt      cong 5 NM : 150-160 kt
+    # Bang ma hoa ghi 210 kt tai LT754 (10,50 NM) -- VUOT TRAN 30 kt; va toc do
+    # ke thua xuong 5 NM chi con 146 kt -- DUOI SAN 4 kt. Dat lai hai cong theo
+    # quy dinh, lay giua dai de con du tru cho bay distaccel cua engine.
+    # Ap theo CU LY chu khong theo "diem gan cong nhat": lan dau dat theo diem
+    # gan nhat thi 155 kt roi vao diem 4,5 NM con LT752 (5,49 NM) van 145 kt,
+    # nen tau da cham lai truoc khi toi cong 5 NM — do duoc 147 kt, duoi san.
+    thr = (r["duong_chc"]["23R"]["nguong_lat"], r["duong_chc"]["23R"]["nguong_lon"])
+    for i in range(len(ra)):
+        d = G.haversine([ra[i][1], ra[i][2]], [thr[1], thr[0]]) / 1852.0
+        v = ra[i][4]
+        if v is None:
+            continue
+        if d >= 9.0:                      # vung cong 10 NM: 160-180
+            v = min(max(v, 165.0), 178.0)
+        elif d >= 4.8:                    # vung cong 5 NM: 150-160
+            v = min(max(v, 155.0), 158.0)
+        ra[i] = ra[i][:4] + (v,) + ra[i][5:]
+    return ra
 
 
 def main():

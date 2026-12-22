@@ -1,6 +1,6 @@
 {
- "tong": 9,
- "dat": 9,
+ "tong": 10,
+ "dat": 10,
  "muc": [
   {
    "ten": "1. Du 4 tau bay xuat hien",
@@ -20,17 +20,17 @@
   {
    "ten": "4. Khong tut cao do dot ngot (<= 50 ft moi buoc)",
    "dat": true,
-   "chi_tiet": "buoc tut lon nhat 10.2 ft"
+   "chi_tiet": "buoc tut lon nhat 10.1 ft"
   },
   {
    "ten": "5. Phan cach DEP2-DEP1 >= 97 m",
    "dat": true,
-   "chi_tiet": "nho nhat 203 m tren 2205 mau cung o mat dat"
+   "chi_tiet": "nho nhat 203 m tren 2204 mau cung o mat dat"
   },
   {
    "ten": "6. ARR bien mat 20 s sau khi dung han tai ben",
    "dat": true,
-   "chi_tiet": "do duoc [19.91, 19.91] s (dung sai +-0.5)"
+   "chi_tiet": "do duoc [19.84, 19.84] s (dung sai +-0.5)"
   },
   {
    "ten": "7. Khoa lien dong DK1/DK2/DK3 dung thu tu",
@@ -46,6 +46,11 @@
    "ten": "9. Lan tren mat duong lan (lech tim <= 45 m)",
    "dat": true,
    "chi_tiet": "lech lon nhat 26.42 m (HVN1231 tai t=95.25s) — do so voi taxiway_centerlines.geojson"
+  },
+  {
+   "ten": "10. Toc do tiep can dung quy dinh 3.10.2 (10 NM 160-180, 5 NM 150-160 kt)",
+   "dat": true,
+   "chi_tiet": "HVN1230 @10.0NM=178kt; HVN1230 @5.0NM=153kt; HVN1232 @10.0NM=178kt; HVN1232 @5.0NM=153kt"
   }
  ]
 }

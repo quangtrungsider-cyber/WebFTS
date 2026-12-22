@@ -67,7 +67,8 @@ def chay_sim(track):
         "            mau.setdefault(a, []).append((round(t,2),\n"
         "                round(float(bs.traf.lat[i]),7), round(float(bs.traf.lon[i]),7),\n"
         "                round(float(bs.traf.alt[i])*3.280839895,1),\n"
-        "                round(float(bs.traf.gs[i])/0.514444,2)))\n"
+        "                round(float(bs.traf.gs[i])/0.514444,2),\n"
+        "                round(float(bs.traf.cas[i])/0.514444,2)))\n"
         "json.dump(mau, open(os.environ['TRACK'], 'w'))\n"
     )
     env = {**os.environ, "FTS_DIR": FTS, "TRACK": track,
@@ -247,6 +248,37 @@ def main():
     kq("9. Lan tren mat duong lan (lech tim <= 45 m)", lech_max <= 45.0,
        f"lech lon nhat {lech_max:.2f} m" + (f" ({ai[0]} tai t={ai[1]}s)" if ai else "")
        + " — do so voi taxiway_centerlines.geojson")
+
+    # [10] Toc do tiep can theo quy dinh 3.10.2 — AP CA CHO LONG THANH
+    # (nguoi dung xac nhan 22/12/2026). Lo hong nay ton tai tu dau: bo VVTS-48F
+    # co muc kiem tuong duong nhung bo VVLT thi KHONG, nen tau bay qua cong
+    # 8,4 NM o 210 kt ma 9/9 muc van bao DAT.
+    # Goc re da truy ra: LT752 trong chuoi tu LT754 chi co DO CAO ma KHONG co
+    # toc do -> bay 4.3 cua HUONG_DAN_TAO_KICH_BAN.md (waypoint khong co toc do
+    # thi engine GIU NGUYEN toc do vao). Da vao bang cach dien nguoc toc do va
+    # kep theo CU LY trong _calib_vvlt_2cap.py.
+    # Do bang CAS (IAS) chu khong phai gs: quy dinh noi ve toc do chi thi.
+    r = json.load(open(os.path.join(HERE, "vvlt_2chuyen_rules.json"), encoding="utf-8"))
+    thr = (r["duong_chc"]["23R"]["nguong_lat"], r["duong_chc"]["23R"]["nguong_lon"])
+    CONG_310_2 = ((10.0, 160.0, 180.0), (5.0, 150.0, 160.0))
+    xau10, bang = [], []
+    for a in arrs:
+        v = [x for x in mau.get(a, []) if len(x) >= 6 and x[3] > 50.0]
+        if not v:
+            xau10.append((a, "khong co mau tren khong")); continue
+        for cu_ly, lo_, hi in CONG_310_2:
+            x = min(v, key=lambda p: abs(kc_m((p[1], p[2]), thr) / 1852.0 - cu_ly))
+            d_nm = kc_m((x[1], x[2]), thr) / 1852.0
+            ias = x[5]
+            bang.append(f"{a} @{d_nm:.1f}NM={ias:.0f}kt")
+            if abs(d_nm - cu_ly) > 0.5:
+                xau10.append((a, f"khong co mau gan cong {cu_ly:.0f} NM "
+                                 f"(gan nhat {d_nm:.2f} NM)"))
+            elif not (lo_ <= ias <= hi):
+                xau10.append((a, f"cong {cu_ly:.0f} NM: {ias:.0f} kt, "
+                                 f"ngoai dai {lo_:.0f}-{hi:.0f} kt"))
+    kq("10. Toc do tiep can dung quy dinh 3.10.2 (10 NM 160-180, 5 NM 150-160 kt)",
+       not xau10, "; ".join(bang) + (f" | VI PHAM {xau10}" if xau10 else ""))
 
     hong = [t for t, d, _ in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
