@@ -3690,3 +3690,113 @@ body.fullscreen-map-active .panel-edge-tab {
         display: none;
     }
 }
+
+/* ============================================================
+   Hộp thoại thông báo (ThongBaoModal) — thay cho window.alert()
+   Dùng lại .modal/.modal-content nên tự động căn giữa màn hình.
+   ============================================================ */
+.thong-bao-modal {
+    /* Nổi trên mọi modal khác: thông báo hoàn thành kịch bản có thể xuất
+       hiện trong lúc một hộp thoại khác đang mở. */
+    z-index: 1200;
+    animation: thong-bao-hien-nen 0.15s ease-out;
+}
+
+.thong-bao-content {
+    max-width: 440px;
+    animation: thong-bao-hien-the 0.18s ease-out;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.thong-bao-than {
+    display: flex;
+    gap: 14px;
+    padding: 22px 22px 6px 22px;
+}
+
+.thong-bao-bieu-tuong {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.thong-bao-bieu-tuong.thanh-cong {
+    background-color: rgba(76, 175, 80, 0.16);
+    color: #4CAF50;
+    border: 1px solid rgba(76, 175, 80, 0.45);
+}
+
+.thong-bao-bieu-tuong.canh-bao {
+    background-color: rgba(255, 183, 77, 0.16);
+    color: #ffb74d;
+    border: 1px solid rgba(255, 183, 77, 0.45);
+}
+
+.thong-bao-bieu-tuong.loi {
+    background-color: rgba(239, 83, 80, 0.16);
+    color: #ef5350;
+    border: 1px solid rgba(239, 83, 80, 0.45);
+}
+
+.thong-bao-bieu-tuong.tin {
+    background-color: rgba(100, 181, 246, 0.16);
+    color: #64b5f6;
+    border: 1px solid rgba(100, 181, 246, 0.45);
+}
+
+.thong-bao-chu {
+    min-width: 0;
+}
+
+.thong-bao-tieu-de {
+    margin: 2px 0 8px 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.thong-bao-noi-dung {
+    margin: 0;
+    color: #d6d6d6;
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+.thong-bao-goi-y {
+    margin: 8px 0 0 0;
+    color: #9a9a9a;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.thong-bao-chan {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 22px 20px 22px;
+}
+
+.thong-bao-nut {
+    min-width: 110px;
+}
+
+.thong-bao-nut:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+@keyframes thong-bao-hien-nen {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes thong-bao-hien-the {
+    from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}

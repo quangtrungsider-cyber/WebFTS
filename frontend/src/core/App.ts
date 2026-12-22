@@ -29,6 +29,7 @@ import { AircraftContextMenu } from '../ui/map/aircraft/AircraftContextMenu';
 import { RouteDrawingManager } from '../ui/map/routes/RouteDrawingManager';
 import { RangeAndBearingTool } from '../ui/map/RangeAndBearingTool';
 import { CommandHandler } from '../data/CommandHandler';
+import { hienThongBao } from '../ui/ThongBaoModal';
 import { logger } from '../utils/Logger';
 
 /**
@@ -825,7 +826,15 @@ export class App {
             const message = 'Kịch bản đã hoàn thành — không còn tàu bay nào trong không phận. Mô phỏng đã được dừng lại; nạp lại kịch bản (IC) nếu muốn chạy lại.';
             echoManager.success(message);
             this.socketManager.sendCommand('HOLD');
-            window.alert(message);
+            // Hộp thoại trong trang thay cho window.alert(): alert() hiện ở mép
+            // trên kèm tên miền và CHẶN toàn bộ trang (mô phỏng, Socket.IO,
+            // hoạt ảnh đứng im) cho tới khi bấm OK.
+            void hienThongBao({
+                tieuDe: 'Kịch bản đã hoàn thành',
+                noiDung: 'Không còn tàu bay nào trong không phận. Mô phỏng đã được dừng lại.',
+                goiY: 'Nạp lại kịch bản (lệnh IC) nếu muốn chạy lại.',
+                loai: 'thanh_cong',
+            });
         }
     }
 
