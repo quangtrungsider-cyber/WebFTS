@@ -348,6 +348,23 @@ export class MapDisplay {
         if (this.hasFallenBackToOffline) return false;
         if (!this.currentStyle.startsWith('http')) return false;
 
+        // 22/12 — GỐC RỄ của "cứ F5 là báo lỗi bản đồ". Hàm này trước đây chỉ
+        // xét NỘI DUNG thông báo mà không xét NGUỒN NÀO hỏng. Đo trên trang
+        // thật: MapTiler trả 200 cho style, tiles, sprite và mọi ô ảnh, nhưng
+        // 17 lỗi "Failed to fetch" lại đến từ chính các lớp phủ của mình
+        // (vatm-kmz-proc-vvlt, -vvpk, -vvca...) — gọi thẳng URL của chúng vẫn
+        // 200, tức yêu cầu chỉ bị HUỶ giữa chừng lúc đổi style. Thế là một sự
+        // cố vô hại của lớp phủ kéo sập nền vệ tinh đang chạy tốt, rồi toast
+        // đổ lỗi cho MapTiler vì nó in this.currentStyle.
+        // Nay: lỗi mang sourceId của lớp phủ do app tự thêm thì BỎ QUA.
+        const sid: string = typeof e?.sourceId === 'string' ? e.sourceId : '';
+        const LA_LOP_PHU = /^(vatm-|aero-|aircraft-|route-|shapes-|vietnamese-airports)/;
+        if (sid && LA_LOP_PHU.test(sid)) {
+            logger.verbose('MapDisplay',
+                `Bỏ qua lỗi của lớp phủ "${sid}" — không phải lỗi bản đồ nền.`);
+            return false;
+        }
+
         const err = e?.error;
         if (!err) return false;
 
