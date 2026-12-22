@@ -49,6 +49,13 @@ CHO_TAI_BEN_S = 20.0       # DK4: bien mat sau khi dung han
 LE_LINEUP_S = 2.0          # DK1: do tre cap huan lenh
 LE_CAT_NGANG_S = 2.0       # DK3
 NUA_THAN_A359_M = 33.4     # nua chieu dai A359 (66,8 m) -- tinh moc "duoi tau"
+RONG_CHC_M = 45.0          # runways.geojson: "RWY 05R/23L Pavement (4000 x 45 m)"
+# DK5 (them 22/12 theo quan sat cua nguoi dung): DEP khong duoc chay da khi tau
+# DEN cua CAP TRUOC con dang cat ngang 23L. Truoc day khong he co rang buoc nay
+# — do duoc HVN1230 roi khoi 23L luc 794,0 s con HVN1233 chay da luc 797,25 s,
+# le vo n ven 3,25 s va hoan toan do NGAU NHIEN ve thoi diem.
+# LE_CHC_SACH_S la bien an toan do SUY DIEN, CAN DON VI KHAI THAC XAC NHAN.
+LE_CHC_SACH_S = 5.0
 DAI_A359_M = 66.8
 PHAN_CACH_HANG_CHO_M = 30.0
 # Diem dung cho tren duong CHC 23L — toa do do nguoi dung chi dinh 22/12
@@ -367,6 +374,7 @@ def main():
     plan = {"ten": TEN, "gian_cach_s": GIAN_CACH_S, "cao_do_ft": cao_ft,
             "t_cham_banh_tu_LT754_s": t_cham, "cap": []}
 
+    t_23L_sach_truoc = None          # DK5: moc tau DEN cap truoc roi han 23L
     for k, x in enumerate(lich):
         t_dep = t_dep0 + k * GIAN_CACH_S
         t_arr = t_arr0 + k * GIAN_CACH_S
@@ -402,7 +410,13 @@ def main():
         t_td = t_arr + t_cham                    # cham banh
 
         # ---------- DK1: DEP lineup 23L ----------
-        t_lineup = max(t_thr + LE_LINEUP_S, t_b1 + 1.0)
+        # Nguoi dung dinh chinh 22/12 (cung quy tac da ap cho VVTS-48F va
+        # TSN-2CAP-25LR hom 21/12): tau cat canh KHONG phai cho tau ha canh
+        # vuot them moi duoc len duong CHC. Truoc day t_lineup ghim vao
+        # t_thr + LE_LINEUP_S nen DEP toi diem cho roi DUNG IM 25 s — dung
+        # hien tuong nguoi dung thay tren ban do. Chi con rang buoc vat ly:
+        # len CHC ngay khi lan toi diem cho. Viec chay da van bi DK2 khoa.
+        t_lineup = t_b1 + 1.0
         L.extend(M.lenh_move(dep, x["m_lineup"], t_lineup, cao_ft, G.fmt_t))
         t_tren_chc = t_lineup + x["T_lineup"]
         # Dung cho tai DUNG toa do nguoi dung chi dinh (22/12), mui 234 do =
@@ -426,6 +440,9 @@ def main():
         # CHAM CANG CHINH, khong phai tu luc duoi tau thoat ly 23R (nhu dac
         # ta ban dau). Giong DK2 cua TSN-2CAP-25LR.
         t_roll_dep = max(t_td + TRE_CHAY_DA_S, t_tren_chc + 2.0)
+        # DK5: va phai doi tau DEN cua CAP TRUOC roi han mat duong 23L.
+        if t_23L_sach_truoc is not None:
+            t_roll_dep = max(t_roll_dep, t_23L_sach_truoc + LE_CHC_SACH_S)
         A(f"{G.fmt_t(t_roll_dep)}>ADDWPT {dep} FLYOVER")
         for ten, lon, lat, a, s, _src in bay_di:
             nm = f"{lat:.7f},{lon:.7f}"
@@ -463,6 +480,24 @@ def main():
         t_ben = t_cross + x["T_cat"]
         L.extend(M.lenh_dung(arr, x["m_cat"][-1], t_ben + 0.5, cao_ft, G.fmt_t))
 
+        # Moc "23L SACH" cho cap SAU (DK5). Tinh tu hinh hoc that, khong dat
+        # tay: chieu toa do tung mau cat ngang len truc 23L, tau con chiem
+        # dung khi |lech ngang| <= nua be rong mat duong + nua than tau.
+        nua = RONG_CHC_M / 2.0 + NUA_THAN_A359_M
+        th23l = math.radians(HDG_LINEUP)
+        ux, uy = math.sin(th23l), math.cos(th23l)
+        lat0 = r["duong_chc"]["23L"]["nguong_lat"]
+        lon0 = r["duong_chc"]["23L"]["nguong_lon"]
+        cosl = math.cos(math.radians(lat0))
+        t_23L_sach_truoc = None
+        for s in x["m_cat"]:
+            dy = (s[1] - lat0) * 111132.0
+            dx = (s[2] - lon0) * 111320.0 * cosl
+            doc = dx * ux + dy * uy
+            ngang = abs(-dx * uy + dy * ux)
+            if -nua <= doc <= 4000.0 + nua and ngang <= nua:
+                t_23L_sach_truoc = t_cross + s[0]
+
         # ---------- DK4: bien mat sau 20 s tai ben ----------
         A(f"{G.fmt_t(t_ben + 0.5 + CHO_TAI_BEN_S)}>DEL {arr}")
 
@@ -480,6 +515,14 @@ def main():
             "t_dep_chay_da_s": round(t_roll_dep, 1),
             "t_dep_qua_diem_cat_A2_s": round(t_der, 1),
             "t_arr_cat_ngang_s": round(t_cross, 1),
+            "t_arr_roi_han_23L_s": (None if t_23L_sach_truoc is None
+                                    else round(t_23L_sach_truoc, 1)),
+            "le_chc_sach_s": LE_CHC_SACH_S,
+            "le_chc_sach_can_xac_nhan": True,
+            "le_chc_sach_ly_do": "Bien an toan giua luc tau DEN roi han mat "
+                                 "duong 23L va luc tau DI chay da. SUY DIEN — "
+                                 "bo du lieu khong co tri so nay, can don vi "
+                                 "khai thac xac nhan.",
             "t_arr_toi_ben_s": round(t_ben, 1),
             "t_arr_bien_mat_s": round(t_ben + 0.5 + CHO_TAI_BEN_S, 1),
             "so_nut_arr": len(x["c_arr"]), "so_nut_dep": len(x["c_dep"]),

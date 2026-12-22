@@ -189,8 +189,13 @@ def main():
     # [7] khoa lien dong DK1/DK2/DK3 theo thu tu thoi gian
     xau7 = []
     for c in plan["cap"]:
-        if not (c["t_dep_lineup_23L_s"] >= c["t_arr_qua_nguong_23R_s"]):
-            xau7.append((c["dep"], "lineup truoc khi ARR qua nguong"))
+        # DK1 (sua 22/12): tau cat canh KHONG phai cho tau ha canh vuot them
+        # moi duoc len duong CHC. Tieu chi CU o day — doi lineup >= luc ARR
+        # qua nguong — chinh la cai bat kich ban dung im 25 s tai diem cho,
+        # va no DAT nen khong ai phat hien. Nay doi chieu: len CHC ngay sau
+        # khi lan toi diem cho, khong phu thuoc tau ha canh.
+        if not (c["t_dep_lineup_23L_s"] <= c["t_dep_toi_B1_s"] + 3.0):
+            xau7.append((c["dep"], "lineup cham hon 3 s sau khi toi diem cho"))
         if not (c["t_dep_chay_da_s"] >= c["t_arr_cham_banh_s"] + 30.0 - 0.1):
             xau7.append((c["dep"], "chay da som hon cham cang chinh +30 s"))
         if not (c["t_arr_cat_ngang_s"] >= c["t_dep_qua_diem_cat_A2_s"]):
@@ -279,6 +284,54 @@ def main():
                                  f"ngoai dai {lo_:.0f}-{hi:.0f} kt"))
     kq("10. Toc do tiep can dung quy dinh 3.10.2 (10 NM 160-180, 5 NM 150-160 kt)",
        not xau10, "; ".join(bang) + (f" | VI PHAM {xau10}" if xau10 else ""))
+
+    # [11] DK5 — KHONG tau nao chay da khi duong 23L con tau khac chiem dung.
+    # Lo hong 22/12: truoc day kich ban KHONG he co rang buoc nay. Do duoc
+    # HVN1230 roi 23L luc 794,0 s con HVN1233 chay da luc 797,25 s — le 3,25 s
+    # hoan toan do NGAU NHIEN ve thoi diem, khong phai thiet ke. Nguoi dung
+    # nhin tren ban do thay hai tau cung o tren/ngang duong CHC.
+    # Do doc lap: dung mat duong 23L THAT (runways.geojson, 4000 x 45 m) va
+    # nua than A359, khong doc lai ke hoach.
+    L23 = (r["duong_chc"]["23L"]["nguong_lat"], r["duong_chc"]["23L"]["nguong_lon"])
+    NUA = 45.0 / 2.0 + DAI_A359_M / 2.0
+    th = math.radians(234.0)
+    ux, uy = math.sin(th), math.cos(th)
+    cosl = math.cos(math.radians(L23[0]))
+
+    def tren_23L(p) -> bool:
+        dy = (p[0] - L23[0]) * 111132.0
+        dx = (p[1] - L23[1]) * 111320.0 * cosl
+        return (-NUA <= dx * ux + dy * uy <= 4000.0 + NUA
+                and abs(-dx * uy + dy * ux) <= NUA)
+
+    chiem: dict[str, list[float]] = {}
+    for a, v in mau.items():
+        for x in v:
+            if x[3] <= 50.0 and tren_23L((x[1], x[2])):
+                chiem.setdefault(a, []).append(x[0])
+    xau11, le_nho = [], None
+    for a, v in mau.items():
+        # Phai rang buoc tau dang tang toc CHINH TREN 23L. Thieu dieu kien nay
+        # thi phep do bat ca tau HA CANH dang chay xa tren 23R (do duoc:
+        # HVN1232 t=759,5 s) va bao vi pham oan voi tau dang doi tren 23L.
+        tr = next((x[0] for x in v
+                   if x[4] > 25.0 and x[3] <= 50.0 and tren_23L((x[1], x[2]))),
+                  None)
+        if tr is None:
+            continue
+        for b, ts in chiem.items():
+            if b == a or not ts:
+                continue
+            if ts[0] <= tr <= ts[-1]:
+                xau11.append((a, f"chay da t={tr}s khi {b} con tren 23L"))
+            elif tr > ts[-1]:
+                d = tr - ts[-1]
+                if le_nho is None or d < le_nho:
+                    le_nho = d
+    kq("11. Khong chay da khi 23L con tau khac chiem dung (DK5)", not xau11,
+       (f"le nho nhat giua 'roi han 23L' va 'chay da': {le_nho:.2f} s"
+        if le_nho is not None else "khong co cap nao giao nhau")
+       + (f"; VI PHAM {xau11}" if xau11 else ""))
 
     hong = [t for t, d, _ in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
