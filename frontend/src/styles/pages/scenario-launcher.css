@@ -8,34 +8,66 @@
 }
 
 /* ===== Nút trong thanh bên trái của màn hình bản đồ (render qua Portal) =====
- * Chữ của màn hình bản đồ là 12 px; đặt lại cỡ và font cho khu vực này. */
+ * Ba nút này nằm NGAY TRONG thanh bên trái của màn hình bản đồ, phía trên các
+ * mục SIMULATION NODES / MAP / DISPLAY. Trước đây chúng giữ nguyên dáng nút bo
+ * tròn của hệ thiết kế React nên lạc lõng giữa thanh bên. Nay đặt lại theo đúng
+ * quy ước tiêu đề panel của style.css (.panel + .panel h3): chữ xanh mint in
+ * hoa, đậm, giãn chữ 0,8 px, ngăn nhau bằng vạch mảnh — dùng chính các biến
+ * toàn cục của style.css để nếu bảng màu đổi thì khu này đổi theo. */
 .launcher-sidebar {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 0;
   width: 100%;
-  padding: var(--space-3) var(--space-3) var(--space-1);
+  padding: 0;
   font-family: var(--font-sans);
-  font-size: var(--fs-base);
   line-height: var(--lh);
 }
 .launcher-sidebar .ui-btn {
-  justify-content: flex-start;
+  /* Bỏ dáng nút: nền, viền bao, bo góc. Giữ lại hành vi bấm. */
   width: 100%;
-  font-weight: var(--fw-regular);
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 11px 14px;
+  min-height: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--accent-green);
+  font-size: calc(var(--panel-font-size) + 2px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.launcher-sidebar .ui-btn:hover:not(:disabled) {
+  background-color: rgba(52, 211, 153, 0.07);
+  border-color: var(--border-glow);
+}
+/* Đang mở bảng tương ứng: gạch dọc bên trái + nền mờ, cùng ngôn ngữ với mục
+   đang chọn ở các panel khác, thay cho kiểu "nút đang nhấn" của hệ React. */
+.launcher-sidebar .ui-btn--active {
+  background-color: rgba(52, 211, 153, 0.1);
+  box-shadow: inset 3px 0 0 var(--accent-green);
+  color: var(--accent-green);
 }
 .launcher-sidebar__label {
   flex: 1;
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
+/* Mũi tên dùng màu chữ phụ như .collapse-btn của panel, không dùng token React. */
 .launcher-sidebar__chevron {
-  font-size: 10px;
-  color: var(--text-faint);
+  font-size: 11px;
+  color: #cccccc;
+  flex-shrink: 0;
 }
 .launcher-sidebar .ui-btn--active .launcher-sidebar__chevron {
-  color: var(--accent);
+  color: var(--accent-green);
 }
 
 /* ===== Bảng nổi kéo được (khởi chạy / ghi) =====

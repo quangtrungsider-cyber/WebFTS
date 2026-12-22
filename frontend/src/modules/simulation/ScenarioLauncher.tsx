@@ -790,10 +790,12 @@ const ScenarioLauncher: React.FC = () => {
   // Khu vực này nằm trong DOM của màn hình bản đồ nên mang data-theme="dark" để token luôn tối.
   const sidebarBtnsPortal = sidebarContainer ? ReactDOM.createPortal(
     <div className="launcher-sidebar" data-theme="dark">
+      {/* Không dùng prop `icon`: các tiêu đề panel khác của thanh bên đều không
+          có icon, nên để icon thì chữ bị thụt vào và lệch hàng với
+          SIMULATION NODES / MAP / DISPLAY. */}
       <Button
         onClick={() => setIsLauncherOpen(prev => !prev)}
         active={isLauncherOpen}
-        icon="fa-folder-open"
         aria-expanded={isLauncherOpen}
       >
         <span className="launcher-sidebar__label">{t('launcher.sidebar.launcher')}</span>
@@ -803,7 +805,6 @@ const ScenarioLauncher: React.FC = () => {
       <Button
         onClick={() => setIsRecorderOpen(prev => !prev)}
         active={isRecorderOpen}
-        icon="fa-circle-dot"
         aria-expanded={isRecorderOpen}
       >
         <span className="launcher-sidebar__label">{t('launcher.sidebar.recorder')}</span>
@@ -816,7 +817,6 @@ const ScenarioLauncher: React.FC = () => {
       <Button
         onClick={() => setIsTimelineOpen(prev => !prev)}
         active={isTimelineOpen}
-        icon="fa-clock-rotate-left"
         aria-expanded={isTimelineOpen}
       >
         <span className="launcher-sidebar__label">{t('launcher.sidebar.playback')}</span>
@@ -1132,8 +1132,7 @@ const ScenarioLauncher: React.FC = () => {
               <div className="launcher-actions launcher-actions--3">
                 <Button
                   variant="danger"
-                  icon="fa-circle-dot"
-                  onClick={startRecording}
+                            onClick={startRecording}
                   disabled={recordingStatus === 'recording'}
                 >
                   {t('launcher.recorder.record')}
