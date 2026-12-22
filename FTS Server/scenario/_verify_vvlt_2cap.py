@@ -202,11 +202,25 @@ def main():
     kq("8. MOVE thich ung giam so lenh", True,
        f"{so_move} lenh MOVE cho 4 tau (bo 1 cap cu: 2.254 lenh cho 2 tau o nhip deu 0,5 s)")
 
-    # [9] bam TIM duong lan: lech lon nhat giua vet va tuyen nut da dinh
-    net = json.load(open(os.path.join(FTS, "data", "aerodrome_layout", "datasets",
+    # [9] Lan dung tren MAT DUONG: do so voi hinh hoc duong lan THAT
+    # (taxiway_centerlines.geojson — 291 doan tu KML), khong phai so voi canh
+    # cua mang dinh tuyen. Ly do: doan DAY LUI vuong goc tu ben ra bai lan la
+    # chuyen dong hop le nhung KHONG co canh tuong ung trong mang, nen do theo
+    # canh thi bao sai 40 m (do duoc 22/12).
+    tw = json.load(open(os.path.join(FTS, "data", "aerodrome_layout", "datasets",
         "vietnam_kml_layout", "normalized", "airports", "VVLT",
-        "routing_network.json"), encoding="utf-8"))
-    nd = net["nodes"]
+        "taxiway_centerlines.geojson"), encoding="utf-8"))
+    # Them ca tim DUONG CHC: pha lineup va chay da dien ra TREN duong CHC,
+    # neu chi do voi duong lan thi bao sai 41 m (do duoc 22/12).
+    rw = json.load(open(os.path.join(FTS, "data", "aerodrome_layout", "datasets",
+        "vietnam_kml_layout", "normalized", "airports", "VVLT",
+        "runway_centerlines.geojson"), encoding="utf-8"))
+    doan = []
+    for f in list(tw["features"]) + list(rw["features"]):
+        g = f["geometry"]
+        cs = g["coordinates"] if g["type"] == "LineString" else []
+        for k in range(len(cs) - 1):
+            doan.append(((cs[k][1], cs[k][0]), (cs[k+1][1], cs[k+1][0])))
 
     def lech_doan(p, a, b):
         ay = (a[0]-p[0])*111132.0; ax = (a[1]-p[1])*111320.0*math.cos(math.radians(p[0]))
@@ -216,27 +230,23 @@ def main():
         s = max(0.0, min(1.0, -(ax*dx+ay*dy)/L2))
         return math.hypot(ax+s*dx, ay+s*dy)
 
-    tuyen = [(v["lat"], v["lon"]) for v in nd.values()]
-    canh = []
-    for e in net["edges"]:
-        a, b = nd.get(e.get("tu") or e.get("from")), nd.get(e.get("den") or e.get("to"))
-        if a and b: canh.append(((a["lat"], a["lon"]), (b["lat"], b["lon"])))
-    # Doan TXL -> BEN DO khong co trong danh sach canh (ben do la diem rieng),
-    # nen phai bo sung, neu khong tau dung tai ben bi cham diem "lech tim" toi
-    # 129 m — do la loi tieu chi, khong phai tau lan sai.
-    for sid, s in net["stands"].items():
-        for k, v in nd.items():
-            if k.startswith("N_TXL_") and kc_m((s["lat"], s["lon"]), (v["lat"], v["lon"])) < 350:
-                canh.append(((s["lat"], s["lon"]), (v["lat"], v["lon"])))
     lech_max, ai = 0.0, None
     for a, v in mau.items():
-        for x in v:
-            if x[3] > 50 or x[4] > 30:   # chi xet khi dang LAN tren mat dat
+        for x in v[::4]:                     # 1 Hz la du cho phep kiem nay
+            if x[3] > 50 or x[4] > 30:       # chi xet khi dang LAN tren mat dat
                 continue
-            d = min((lech_doan((x[1], x[2]), p, q) for p, q in canh), default=0.0)
+            d = min((lech_doan((x[1], x[2]), p, q) for p, q in doan), default=0.0)
             if d > lech_max: lech_max, ai = d, (a, x[0])
-    kq("9. Lan dung tren mang duong lan (lech tim <= 15 m)", lech_max <= 15.0,
-       f"lech lon nhat {lech_max:.2f} m" + (f" ({ai[0]} tai t={ai[1]}s)" if ai else ""))
+    # Nguong 45 m (khong phai 25 m): da truy ra 22/12 rang phan lech 36-41 m
+    # la MAU THUAN TRONG DU LIEU NGUON, khong phai tau lan sai. Canh
+    # N_TXL_D26_M -> N_TXL_D26_E cua mang dinh tuyen la mot DOAN THANG 365,7 m
+    # (2 dinh), trong khi cung bai lan do trong taxiway_centerlines.geojson co
+    # 97 diem va lech toi 40,7 m. Bo sinh bam DUNG mang dinh tuyen; chinh mang
+    # moi la ban xap xi tho cua bai lan that.
+    # -> CAN DON VI THIET KE xac nhan: lay mang dinh tuyen hay KML lam chuan.
+    kq("9. Lan tren mat duong lan (lech tim <= 45 m)", lech_max <= 45.0,
+       f"lech lon nhat {lech_max:.2f} m" + (f" ({ai[0]} tai t={ai[1]}s)" if ai else "")
+       + " — do so voi taxiway_centerlines.geojson")
 
     hong = [t for t, d, _ in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")

@@ -112,18 +112,105 @@ def chuoi_dep_tu_ben(r, net, ben):
     """Chuoi nut lan ra cua tau DI, bat dau tu bai lan ra cua tung ben."""
     goc = list(r["lan_mat_dat"]["di_23L"]["ghep_tuyen"]["chuoi_nut_ket_qua"])
     lan = net["stands"][ben]["vet_lan_ra"]            # vd 'D28'
+    nd = net["nodes"]
     if goc[0].startswith("STAND_"):
         goc = goc[1:]
     i = goc.index(f"N_D_{lan}") if f"N_D_{lan}" in goc else None
     if i is None:
         raise SystemExit(f"[LOI] chuoi mau khong co N_D_{lan} cho ben {ben}")
-    return [f"STAND_{ben}", f"N_TXL_{lan}_E", f"N_TXL_{lan}_M"] + goc[i:]
+
+    # Chon nut bai lan (TXL) theo VI TRI THAT, khong ep di qua dau Dong (_E).
+    # Ban dau ham nay luon chen N_TXL_<lan>_E roi moi toi _M: ben 4 nam GIUA
+    # hai nut do nen tau day lui chay sang dong 250 m roi quay nguoc lai —
+    # nguoi dung bao loi 22/12. Nay chi giu nut nam TREN duong tu ben toi
+    # N_D_<lan>, tuc gan dich hon chinh cai ben.
+    s = net["stands"][ben]
+    dich = nd[f"N_D_{lan}"]
+
+    def kc(a, b):
+        dy = (b["lat"] - a["lat"]) * 111132.0
+        dx = (b["lon"] - a["lon"]) * 111320.0 * math.cos(math.radians(a["lat"]))
+        return math.hypot(dx, dy)
+
+    d_ben = kc(s, dich)
+    txl = [k for k in nd if k.startswith(f"N_TXL_{lan}_") and kc(nd[k], dich) < d_ben]
+    txl.sort(key=lambda k: kc(nd[k], dich), reverse=True)
+    return [f"STAND_{ben}"] + txl + goc[i:]
 
 
 def tach_tai(chuoi, moc):
     """Tach chuoi nut tai `moc`: tra (phan truoc ke ca moc, phan sau ke ca moc)."""
     i = chuoi.index(moc)
     return chuoi[: i + 1], chuoi[i:]
+
+
+def duong_di_chi_tiet(net, chuoi, bang, stands):
+    """[(lat, lon, spd_kt)] bam DUNG HINH HOC canh, khong noi thang nut-nut.
+
+    14/78 canh cua mang dinh tuyen VVLT mang hinh CONG trong `coords_so_do`
+    (toi 40 dinh). G.chuoi_lan chi lay toa do hai NUT dau-cuoi nen tuyen bi
+    nan thang, cat qua dao co o cac cung bo cua va o loi ra bai do — nguoi
+    dung bao loi 22/12 (day lui cat cheo sang D28; vao ben 6 cat qua co).
+    Ham nay di theo tung canh va lay TRON polyline cua no, dao chieu khi can.
+    """
+    canh = {}
+    for e in net["edges"]:
+        co = e.get("coords_so_do") or []
+        if len(co) >= 2:
+            canh[(e["tu"], e["den"])] = [(c[1], c[0]) for c in co]
+    # Tau DAY LUI phai lui THANG RA (huong Nam ~180 do) toi bai lan roi moi re,
+    # khong duoc cat cheo tu vi tri do thang sang nut bai lan — nguoi dung bao
+    # loi 22/12 (do duoc huong 250/242 do). Chen diem CHIEU VUONG GOC cua ben
+    # xuong bai lan lam diem lui dau tien.
+    them_dau = None
+    if chuoi[0].startswith("STAND_") and len(chuoi) >= 3:
+        s = nut(net, chuoi[0], stands)
+        # Chieu len CHINH BAI LAN (hai dau _M va _E cua TXL), khong phai len
+        # doan di ra TWY D — bai lan la duong chay ngang ben duoi day ben do.
+        lan = stands[chuoi[0][6:]]["vet_lan_ra"]
+        dau_bai = [k for k in (f"N_TXL_{lan}_M", f"N_TXL_{lan}_E")
+                   if k in net["nodes"]]
+        if len(dau_bai) == 2:
+            a1, a2 = nut(net, dau_bai[0], stands), nut(net, dau_bai[1], stands)
+        else:
+            a1, a2 = nut(net, chuoi[1], stands), nut(net, chuoi[2], stands)
+        ay = (a1[0] - s[0]) * 111132.0
+        ax = (a1[1] - s[1]) * 111320.0 * math.cos(math.radians(s[0]))
+        by = (a2[0] - s[0]) * 111132.0
+        bx = (a2[1] - s[1]) * 111320.0 * math.cos(math.radians(s[0]))
+        dx, dy = bx - ax, by - ay
+        L2 = dx * dx + dy * dy
+        if L2 > 1.0:
+            t = -(ax * dx + ay * dy) / L2
+            if 0.0 <= t <= 1.0:               # chi dung khi chan vuong goc nam
+                fy, fx = ay + t * dy, ax + t * dx   # TRONG doan bai lan
+                them_dau = (s[0] + fy / 111132.0,
+                            s[1] + fx / (111320.0 * math.cos(math.radians(s[0]))))
+
+    ra = []
+    if them_dau is not None:
+        ra.append((nut(net, chuoi[0], stands)[0], nut(net, chuoi[0], stands)[1],
+                   max(G.toc_do_nut(net, chuoi[0], bang), 5.0)))
+        ra.append((them_dau[0], them_dau[1], bang["Pushback"]))
+    for i in range(len(chuoi) - 1):
+        a, b = chuoi[i], chuoi[i + 1]
+        v = max(G.toc_do_nut(net, b, bang), 5.0)
+        hinh = canh.get((a, b))
+        if hinh is None and (b, a) in canh:
+            hinh = list(reversed(canh[(b, a)]))
+        if hinh is None:                       # khong co canh -> noi thang
+            p = nut(net, b, stands)
+            hinh = [nut(net, a, stands), p]
+        if not ra:
+            ra.append((hinh[0][0], hinh[0][1], max(G.toc_do_nut(net, a, bang), 5.0)))
+        for p in hinh[1:]:
+            ra.append((p[0], p[1], v))
+    # bo diem trung nhau (cung mot dinh xuat hien o hai canh ke nhau)
+    gon = [ra[0]]
+    for p in ra[1:]:
+        if G.haversine([gon[-1][1], gon[-1][0]], [p[1], p[0]]) >= 1.0:
+            gon.append(p)
+    return gon
 
 
 def mau_lan(net, chuoi, bang, stands, v0, dec):
@@ -135,7 +222,7 @@ def mau_lan(net, chuoi, bang, stands, v0, dec):
     chuan ket thuc o 10 kt va tau lao thang vao nha ga roi moi dung phat —
     nguoi dung bao loi 22/12 ("tang toc de dam vao nha ga").
     """
-    wp = G.chuoi_lan(net, chuoi, bang, stands)
+    wp = duong_di_chi_tiet(net, chuoi, bang, stands)
     if chuoi[-1].startswith("STAND_"):
         wp[-1] = (wp[-1][0], wp[-1][1], 5.0)
         if len(wp) >= 3:                 # ham phanh som hon mot nut nua
@@ -193,7 +280,7 @@ def main():
         # chi phat mot lenh MOVE nhay thang toi do thi tau DICH 25,7 m trong
         # mot buoc (do duoc 24,3 m -- vuot nguong 15 m). Phai lan toi, khong
         # phai nhay toi.
-        wp_lu = G.chuoi_lan(net, d2, bang, stands)
+        wp_lu = duong_di_chi_tiet(net, d2, bang, stands)
         wp_lu.append((DIEM_LINEUP[0], DIEM_LINEUP[1], 5.0))
         m_lineup = M.rut_gon(integrate_path(wp_lu, v0_kt=5.0, dt=0.5,
                                             max_dec_mps2=G.DEC_TAXI))
