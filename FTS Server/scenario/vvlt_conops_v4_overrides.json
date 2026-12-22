@@ -1,0 +1,99 @@
+{
+  "ten": "VVLT ConOps V4 (giai đoạn LT-2) — lớp GHI ĐÈ chính sách định tuyến mặt đất",
+
+  "_canh_bao_doc_truoc": "File này KHÔNG phải số liệu công bố. Nó ghi đè chính sách của VVLT_FTS_Ground_Routing_Rules_v2.json (đặc tả) theo quyết định khai thác của chủ dự án. Mọi giá trị ở mục 'ghi_de' đều can_xac_nhan: true. Đặt tách khỏi file đặc tả là CÓ CHỦ Ý: bẫy mục 4.3 của hướng dẫn ghi lại trường hợp compliance_rulesets/VVDN.json đọc sai bảng gốc mà không ai phát hiện, vì bộ quy tắc số hoá trộn lẫn số liệu công bố với suy diễn. Ai đọc file này phải phân biệt được ngay đâu là văn bản, đâu là quyết định.",
+
+  "nguon_quyet_dinh": {
+    "loai": "quyết định khai thác của chủ dự án — KHÔNG phải văn bản có mã hiệu",
+    "nguoi_quyet_dinh": "quangtrungsider-cyber (vatmfts@gmail.com)",
+    "ngay": "2026-12-22",
+    "pham_vi": "giai đoạn LT-2",
+    "can_xac_nhan": true,
+    "ly_do_can_xac_nhan": "Người dùng xác nhận 2026-12-22 rằng ConOps V4 là quyết định khai thác của mình cho LT-2, không phải văn bản ban hành. Chưa có mã hiệu, ngày ban hành hay cơ quan phê duyệt để trích dẫn. Trước khi dùng kết quả cho mục đích ngoài trình diễn/nghiên cứu, cần văn bản hoá."
+  },
+
+  "dac_ta_bi_ghi_de": {
+    "file": "VVLT_FTS_Ground_Routing_Rules_v2.json",
+    "schema_version": "VVLT_FTS_GROUND_ROUTING_V1.2",
+    "duong_dan_nguon": "vietnam_ats_routes_pack/Airport/VVLT/ (ngoài repo, người dùng cung cấp 2026-12-22)",
+    "ghi_chu": "Đặc tả này VÀ thư mục 09d của KML v2 ĐỀU đặt End-Around làm mặc định khi tải cao. Nên đây là thay đổi chính sách, KHÔNG phải sửa lỗi triển khai."
+  },
+
+  "ghi_de": [
+    {
+      "id": "AUTO_UU_TIEN_TX08_BEN_T1",
+      "ap_dung_cho": {"ben": ["1-16", "130-136"], "thao_tac": "TAXI_IN_23R", "che_do": "AUTO"},
+      "dac_ta_goc": "crossing_policy_23L_TX08.default_high_load_mode = NO_CROSS_END_AROUND; 09c xếp ROUTE_ARR_23R_RET*_WEAR_T1 ở ưu tiên 1_HIGH_DEP_LOAD còn ROUTE_ARR_23R_RET*_TX08_A2B10 ở ưu tiên 2_LOW_DEP_SHORTEST",
+      "ghi_de_thanh": "LUÔN ưu tiên cắt ngang 23L theo TX08. Nhánh chính A2/B10 qua N_A2_HOLD_N -> N_B10_HOLD; nhánh dự phòng A1/B12 qua N_A1_HOLD_N -> N_B12_HOLD khi thoát cuối đường băng qua A1 hoặc hàng chờ A2 đầy.",
+      "tuyen_mau_tuong_ung": {
+        "chinh": ["ROUTE_ARR_23R_RET1_TX08_A2B10", "ROUTE_ARR_23R_RET2_TX08_A2B10", "ROUTE_ARR_23R_RET3_TX08_A2B10"],
+        "du_phong": ["ROUTE_ARR_23R_A1_TX08_A1B12"]
+      },
+      "hieu_qua_la_dao_uu_tien": "1 <-> 2 trong trường Priority của 09c",
+      "can_xac_nhan": true
+    },
+    {
+      "id": "VO_HIEU_TU_DONG_CHUYEN_END_AROUND",
+      "ap_dung_cho": {"ben": ["1-16", "130-136"], "che_do": "AUTO"},
+      "dac_ta_goc": {
+        "use_west_end_around_when": {
+          "dep_23L_queue_length_gte": 3,
+          "or_next_dep_23L_etd_sec_lt": 90,
+          "or_twy_a2_hold_queue_gte": 2
+        }
+      },
+      "ghi_de_thanh": "Vô hiệu cả ba ngưỡng ở chế độ AUTO. Lý do người dùng nêu: đường vòng tránh đầu CHC thuộc quy hoạch hoàn thiện Master Plan, chưa khai thác ở LT-2.",
+      "he_qua_phai_biet": "Ba ngưỡng này tồn tại để XẢ TẢI khi hàng chờ cất cánh 23L đông. Bỏ chúng thì tàu hạ cánh sẽ XẾP HÀNG tại N_A2_HOLD_N chờ khe cắt ngang thay vì vòng tránh, kể cả khi 23L đang bận. Kịch bản nào có mật độ cất cánh 23L cao phải đo lại thời gian chờ tại N_A2_HOLD_N — đây là đánh đổi, không phải cải thiện.",
+      "can_xac_nhan": true
+    },
+    {
+      "id": "END_AROUND_THANH_TUY_CHON_THU_CONG",
+      "ap_dung_cho": {"ben": ["1-16", "130-136"]},
+      "ghi_de_thanh": "NO_CROSS_END_AROUND chỉ kích hoạt khi kịch bản CHỦ ĐỘNG đặt crossingMode = 'NO_CROSS_END_AROUND'. Không còn là lựa chọn của chế độ AUTO.",
+      "can_xac_nhan": true
+    }
+  ],
+
+  "giu_nguyen_theo_dac_ta": [
+    {
+      "id": "HANGAR_1H_4H",
+      "gia_tri": "EAST_END_AROUND",
+      "nguon": "crossing_policy_23L_TX08.hangar_1H_4H_always_uses + ROUTE_ARR_23R_EEAR_HANGAR (ưu tiên 1_HANGAR)",
+      "quyet_dinh": "Người dùng xác nhận 2026-12-22: quy tắc 'không tự động End-Around' CHỈ áp cho bến T1, hangar giữ East End-Around tự động.",
+      "can_xac_nhan": false
+    },
+    {
+      "id": "BEN_1E_ISOLATED",
+      "gia_tri": "West End-Around (qua N_WEAR_B)",
+      "nguon": "stands_routing_table['1E'] — Route_23R_ARR_TX08 GIỐNG HỆT Route_23R_ARR_NoCross từng ký tự, cả hai đều qua N_WEAR_B. Đơn vị lập đặc tả cố ý không cho 1E có nhánh TX08.",
+      "quyet_dinh": "Loại 1E khỏi diện áp dụng ConOps V4. Yêu cầu ban đầu của người dùng có nhắc bến 1E, nhưng đặc tả không có tuyến TX08 cho nó; tự dựng tuyến lăn khai thác là vi phạm nguyên tắc 1 (không bịa số liệu). Người dùng chấp thuận 2026-12-22.",
+      "can_xac_nhan": false
+    },
+    {
+      "id": "THAM_SO_TX08",
+      "gia_tri": {"tx08_crossing_lock_sec": 45, "tx08_stop_bar_mandatory": true},
+      "nguon": "crossing_policy_23L_TX08",
+      "can_xac_nhan": false
+    },
+    {
+      "id": "BANG_CHON_RET_BANG_TOC_DO_KHOA_MUTEX",
+      "gia_tri": "ret_exit_selection_23R, speed_profile_kt, mutex_locks_SUP_61_26 (7 khoá) giữ nguyên hoàn toàn",
+      "can_xac_nhan": false
+    }
+  ],
+
+  "sua_sai_cua_lop_nhap_lieu": {
+    "van_de": "Commit 1d89e06 ghi chú 'dữ liệu có 9 khoá xung đột, không phải 7 như đặc tả nêu — cần đối chiếu lại'. Ghi chú này SAI.",
+    "su_that": "Hai tập khác loại, không mâu thuẫn: mutex_locks_SUP_61_26 có đúng 7 khoá (HS-OP1..HS-OP6 + DT1_2STEP_PUSHBACK) là khoá sân đỗ/hotspot; còn 9 giá trị Conflict_Lock_ID trên cạnh 09b gồm thêm 3 khoá ĐƯỜNG CHC (RWY_05L_23R, RWY_05R_23L, TX08_RWY_05R_23L).",
+    "can_lam": "Sửa chú thích trong routing_network.json / thông điệp commit để không ai đi đối chiếu một mâu thuẫn không tồn tại."
+  },
+
+  "viec_con_lai": [
+    "Nạp VVLT_FTS_Ground_Routing_Rules_v2.json vào lớp nhập liệu (đổi co_file_dac_ta: false -> true), đối chiếu với 09d và 28 bến đã nhập",
+    "Đổi kịch bản VVLT-2CHUYEN-23R23L sang ROUTE_ARR_23R_RET2_TX08_A2B10",
+    "Giải xung đột mặt đất: tuyến TX08 đi qua TWY B nơi tuyến khởi hành cũng đi qua — hiện hai tuyến không dùng chung nút nào, đổi xong nhiều khả năng sẽ dùng chung. MOVE vô hiệu hoá plugin surfacetaxi (bẫy 4.2) nên phải tự giải khi lập lịch, theo quy tắc ưu tiên của plugin: tàu còn quãng đường tới đích ngắn hơn được đi trước; phân cách = nửa chiều dài hai tàu + 20 m",
+    "Kiểm khoá TX08 45 s so với mốc cất cánh 23L hiện ở 00:11:43",
+    "Hiệu chuẩn và kiểm chứng lại (hiện 35/35 ĐẠT với hành lang End-Around)",
+    "Bổ sung mục kiểm: mọi tuyến ARR 23R mặc định của bến T1 phải qua N_A2_HOLD_N -> N_B10_HOLD (hoặc A1/B12) và kích hoạt khoá TX08_RWY_05R_23L"
+  ]
+}
