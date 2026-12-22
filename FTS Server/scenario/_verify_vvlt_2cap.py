@@ -192,8 +192,8 @@ def main():
             xau7.append((c["dep"], "lineup truoc khi ARR qua nguong"))
         if not (c["t_dep_chay_da_s"] >= c["t_arr_cham_banh_s"] + 30.0 - 0.1):
             xau7.append((c["dep"], "chay da som hon cham cang chinh +30 s"))
-        if not (c["t_arr_cat_ngang_s"] >= c["t_dep_vuot_DER23L_s"]):
-            xau7.append((c["arr"], "cat ngang truoc khi DEP vuot DER 23L"))
+        if not (c["t_arr_cat_ngang_s"] >= c["t_dep_qua_diem_cat_A2_s"]):
+            xau7.append((c["arr"], "cat ngang truoc khi DEP qua diem cat A2"))
     kq("7. Khoa lien dong DK1/DK2/DK3 dung thu tu", not xau7,
        "2/2 cap dat" + (f"; loi {xau7}" if xau7 else ""))
 

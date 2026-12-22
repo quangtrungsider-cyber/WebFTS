@@ -15,7 +15,7 @@ nhip deu 0,5 s ma lech tim duong lan van 3,98 m — xem bang do trong module do.
 Khoa lien dong (tinh tu moc DO DUOC, khong chot cung giay tinh):
   DK1  DEP lineup 23L   <- ngay sau khi ARR cung cap qua nguong 23R
   DK2  DEP chay da      <- ARR cham CANG CHINH + 30 s
-  DK3  ARR cat ngang 23L<- sau khi DEP vuot DER 23L (TX08, nhanh A2->B10)
+  DK3  ARR cat ngang 23L<- sau khi DEP BAY QUA DIEM CAT A2 (TX08, A2->B10)
   DK4  ARR bien mat     <- 20 s sau khi dung han tai ben
 
 Chay:  .venv/Scripts/python.exe "FTS Server/scenario/_gen_vvlt_2cap_23R23L.py"
@@ -404,7 +404,22 @@ def main():
         # Tra quyen cho VNAV sau khi da lan: SPD dat swvnavspd=False nen neu
         # khong phat lai, tau leo o toc do toi thieu BADA (bai hoc VVTS-48F).
         A(f"{G.fmt_t(t_roll_dep + 20.0)}>VNAV {dep} ON")
-        t_der = t_roll_dep + float(r["lan_mat_dat"].get("thoi_gian_chay_da_s", 62.0))
+        # Moc DEP di qua DIEM CAT A2 (N_A2_23L_CROSS) — KHONG phai qua DER 23L.
+        # Nguoi dung dinh chinh 22/12: tau DEN duoc lan tiep ngay sau khi tau
+        # cat canh BAY CAT QUA duong A2, ma diem do cach DER toi 641 m nen lay
+        # DER lam moc bat tau DEN cho lau hon can thiet.
+        #
+        # Tinh tu hinh hoc + tinh nang, khong dat tay:
+        #   doan chay da 0 -> v_cat tren `chay_da_m` (gia toc deu)  : t = 2d/v
+        #   doan con lai toi A2, da roi dat, bay o ~v_cat           : t = d/v
+        d_a2 = G.haversine([DIEM_LINEUP[1], DIEM_LINEUP[0]],
+                           [net["nodes"]["N_A2_23L_CROSS"]["lon"],
+                            net["nodes"]["N_A2_23L_CROSS"]["lat"]])
+        d_lift = float(r["lan_mat_dat"]["chay_da_m"]) if "chay_da_m" in r["lan_mat_dat"] else 2600.0
+        v_mps = v_cat * 0.514444
+        t_qua_a2 = (2.0 * min(d_lift, d_a2) / v_mps
+                    + max(0.0, d_a2 - d_lift) / v_mps)
+        t_der = t_roll_dep + t_qua_a2
 
         # ---------- DK3: ARR cat ngang 23L qua A2->B10 ----------
         t_cross = max(t_der + LE_CAT_NGANG_S, t_a2 + 1.0)
@@ -427,7 +442,7 @@ def main():
             "t_arr_cham_banh_s": round(t_td, 1),
             "t_arr_thoat_ly_23R_s": round(t_vacated, 1),
             "t_dep_chay_da_s": round(t_roll_dep, 1),
-            "t_dep_vuot_DER23L_s": round(t_der, 1),
+            "t_dep_qua_diem_cat_A2_s": round(t_der, 1),
             "t_arr_cat_ngang_s": round(t_cross, 1),
             "t_arr_toi_ben_s": round(t_ben, 1),
             "t_arr_bien_mat_s": round(t_ben + 0.5 + CHO_TAI_BEN_S, 1),
