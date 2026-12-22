@@ -67,6 +67,11 @@ def main():
     # da ra khoi S1 (len duong CHC) it nhat chung nay giay. Chi co MOT vi tri
     # dung cho nen day la rang buoc cung.
     LE_VAO_CHO_S = 10.0
+    # Le an toan: tau DI ke tiep chi VAO duong CHC 25L sau khi tau DI truoc da
+    # vuot cuoi duong CHC chung nay giay. Day la rang buoc bat buoc (mot duong
+    # CHC khong the co hai tau cung luc), thay cho dieu kien cu "cho tau DEN
+    # vuot them 25R" von khong dung ve khai thac.
+    LE_VAO_CHC_S = 10.0
     duong_lan_ra = [tuple(BEN["stand14"]), tuple(D["dau_N"]), tuple(D["giao_N_S1"]),
                     tuple(D["S1_truoc_cho"]), tuple(D["S1_cho_25L"])]
     duong_len_chc = [tuple(D["S1_cho_25L"]), tuple(D["dau_25L"])]
@@ -134,10 +139,16 @@ def main():
                             "t_cham_banh_s": round(moc.get(a["thu_tu"], {}).get("t_td", 0), 1)})
 
     # ---------- LUONG DI: lan tu ben 14 -> cho S1 -> vao CHC -> chay da ----------
-    # Cap i: DEP(i) di cung nhip voi ARR(i), lap lai dung bien dao cua
-    # TSN-2CAP-25LR: DK1 vao CHC sau khi ARR vuot them; DK2 chay da sau khi
-    # ARR cham banh +30 s; DK3 ARR cat qua 25L sau khi DEP vuot cuoi CHC.
-    t_ra_truoc = t_tren_chc_truoc = None
+    # Cap i: DEP(i) di cung nhip voi ARR(i).
+    #   DK1 (sua 22/12): vao duong CHC 25L va dung cho MUI 249 ngay khi duong
+    #       CHC trong -- KHONG cho tau DEN vuot them 25R. Dac ta ban dau buoc
+    #       cho tau DEN vuot them la SAI (nguoi dung dinh chinh): 25L va 25R la
+    #       HAI duong CHC rieng (tim cach 365 m), tau vao 25L khong xung dot voi
+    #       tau ha 25R. Rang buoc that su bat buoc la khong duoc co HAI tau cung
+    #       luc tren 25L -> chi vao khi tau DI truoc da vuot cuoi duong CHC.
+    #   DK2: chay da sau khi ARR cung cap cham banh +30 s (giu nguyen).
+    #   DK3: ARR cat qua 25L sau khi DEP vuot cuoi CHC (giu nguyen).
+    t_ra_truoc = t_tren_chc_truoc = t_vuot_cuoi_truoc = None
     for d in rules["dep"]:
         acid, wps = d["callsign"], chuoi[("DEP", d["sid"])]
         i = d["thu_tu"]
@@ -150,9 +161,15 @@ def main():
         _thu, t_thu = chuoi_move(acid, 0.0, duong_lan_ra, 0, float(LAN["v_thang_kt"]),
                                  0.0, nhip=NHIP)
         T_ra = t_thu
-        t_lineup_can = (m["t_thr"] if m else d["t_cat_canh_s"])
-        # Moc MUON NHAT: toi diem cho dung luc duoc phep vao CHC (DK1).
-        t_muon_nhat = max(0.0, t_lineup_can - T_ra - 2.0)
+        _thu2, T_len = chuoi_move(acid, 0.0, duong_len_chc, 0,
+                                  float(LAN["v_len_chc_kt"]), 0.0, nhip=NHIP)
+        T_len = T_len
+        # Moc chay da theo DK2 -- dinh thoi diem phai co mat tren duong CHC.
+        t_chay_da_can = (m["t_td"] + 30.0) if m else d["t_cat_canh_s"]
+        # Moc MUON NHAT roi ben: con kip lan ra + vao duong CHC truoc khi chay
+        # da. Truoc 22/12 moc nay tinh theo thoi diem tau DEN vuot them 25R
+        # (DK1 cu) -- da bo vi dac ta do khong dung.
+        t_muon_nhat = max(0.0, t_chay_da_can - 2 * NHIP - T_len - T_ra - 2.0)
         # Truoc 21/12 lay dung moc nay -> tau khong cho giay nao tai S1, va vi
         # tong hanh trinh mat dat (162 s) DAI HON nhip 150 s nen tau sau chi
         # hien ra SAU khi tau truoc da len duong CHC 2,5-6,5 s: nhin tren ban
@@ -177,8 +194,13 @@ def main():
             em(t, x)
         em(t_toi_cho + NHIP, f"MOVE {acid},{D['S1_cho_25L'][0]},{D['S1_cho_25L'][1]},"
                              f"0,{LAN['hdg_cho_S1']},0.0")
-        # DK1: vao duong CHC sau khi ARR vuot them
-        t_len = max(t_lineup_can, t_toi_cho) + NHIP
+        # DK1 (sua 22/12): vao duong CHC ngay khi toi diem cho, chi phai doi
+        # neu tau DI TRUOC chua vuot cuoi duong CHC (khong duoc co hai tau cung
+        # luc tren 25L). Khong con phu thuoc tau DEN.
+        t_len = t_toi_cho
+        if t_vuot_cuoi_truoc is not None:
+            t_len = max(t_len, t_vuot_cuoi_truoc + LE_VAO_CHC_S)
+        t_len += NHIP
         mv2, t_tren_chc = chuoi_move(acid, t_len, duong_len_chc, 0,
                                      float(LAN["v_len_chc_kt"]), 0.0, nhip=NHIP)
         for t, x in mv2:
@@ -205,7 +227,7 @@ def main():
         t_vuot_cuoi = t_roll + float(calib.get("chay_da", {}).get(d["type"], 62.0))
         if m:
             m["t_vuot_cuoi"] = t_vuot_cuoi
-        t_tren_chc_truoc = t_tren_chc
+        t_tren_chc_truoc, t_vuot_cuoi_truoc = t_tren_chc, t_vuot_cuoi
         plan["dep"].append({"callsign": acid, "type": d["type"], "sid": d["sid"],
                             "t_lan_ra_s": round(t_bat_dau, 1),
                             "t_toi_cho_s": round(t_toi_cho, 1),

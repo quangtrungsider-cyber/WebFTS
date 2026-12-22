@@ -16,7 +16,7 @@ Chạy: `IC Kich_ban_TSN-LT_NEW/VVTS-48F-TS426`
 | `_tsn48_common.py` | Hàm dùng chung (calib + gen); verifier KHÔNG dùng |
 | `_calib_vvts48f.py` → `.calib.json` | Đo ETE tới TS426 + tính ngược mốc thả |
 | `_gen_vvts48f.py` → `VVTS-48F-TS426.scn` | Sinh kịch bản (19.715 dòng) |
-| `_verify_vvts48f.py` → `.kiemchung.csv` | Kiểm chứng độc lập 15 mục + CSV |
+| `_verify_vvts48f.py` → `.kiemchung.csv` | Kiểm chứng độc lập 17 mục + CSV |
 | `tsn48_bada_toc_do_cat_canh.json` | Tốc độ cất cánh trích từ file `.OPF` của BADA 3.16 |
 
 ## 2. Bốn phát hiện về dữ liệu nguồn (đo được, không phải giả định)
@@ -66,7 +66,7 @@ mục 6) nên phải hiệu chuẩn theo từng chuyến, không gộp theo cặ
   ETE dài nhất 2.619 s + 229 s tiếp cận = 2.848 s. Mốc 2.800 s ban đầu cắt mất
   15/24 chuyến; nay để **3.600 s**.
 
-## 4. Kết quả kiểm chứng — 15/15 mục ĐẠT
+## 4. Kết quả kiểm chứng — 17/17 mục ĐẠT
 
 | # | Mục | Kết quả |
 |---|---|---|
@@ -80,7 +80,9 @@ mục 6) nên phải hiệu chuẩn theo từng chuyến, không gộp theo cặ
 | 8 | Không tàu kẹt trên không | 0 |
 | 13 | **IAS cổng 10 NM / 5 NM theo quy định 3.10.2** | **10 NM: 167–179 kt (TB 171) · 5 NM: 150–157 kt (TB 153)** |
 | 14 | **Chuyến đi bám khống chế tốc độ SID khi leo** | 22/24 chuyến có khống chế tăng dần, **IAS tăng 25–93 kt**; không chuyến nào vượt trần quá 15 kt |
-| 15 | **Tàu đi kế tiếp đã lăn trước khi tàu trước lineup** | 23/23 cặp đạt, tàu sau đã lăn được **105 s** trước mốc lineup |
+| 15 | **Tàu đi kế tiếp đã lăn trước khi tàu trước lineup** | 23/23 cặp đạt, tàu sau đã lăn được **104–105 s** trước mốc lineup |
+| 16 | **Không có hai tàu đi cùng lúc trên đường CHC 25L** | 24/24 đo được, khoảng chiếm dụng cách nhau ít nhất **42 s** |
+| 17 | **Tàu đi vào 25L không phải chờ tàu đến vượt thềm** | **23/24** tàu vào đường CHC **trước** khi tàu đến cùng cặp vượt thềm |
 
 Mục 13 đo **IAS thật trích từ vết**, không đọc lại lệnh trong kịch bản: cả 24
 chuyến nằm trong dải quy định (10 NM 160–180 kt, 5 NM 150–160 kt) và phân tán
@@ -112,7 +114,7 @@ TSN-2CAP-25LR** cho từng cặp i = 1…24:
 | Pha | Diễn biến |
 |---|---|
 | DEP(i) | Lăn từ **bến 14** → đường N → S1 → dừng chờ **mũi 326°** |
-| DK1 | ARR(i) vượt thềm 25R → DEP(i) vào đường CHC, mũi **249°** |
+| DK1 | DEP(i) vào đường CHC 25L và dừng chờ **mũi 249°** ngay khi đường CHC trống — **không** chờ tàu đến vượt thềm (sửa 22/12, xem mục 10) |
 | DK2 | ARR(i) chạm bánh **+30 s** → DEP(i) chạy đà, bốc tại 1,2 NM, bay SID |
 | ARR(i) | Thoát P5 ~50 kt → giảm dần về 0 tại điểm chờ trước 25L |
 | DK3 | DEP(i) vượt cuối CHC → ARR(i) **cắt qua 25L** → S8 → V → **bến 80**, xoay **161°**, **DEL sau 10 s** |
@@ -135,9 +137,9 @@ File kịch bản từ 1.495 → **19.715 dòng** (phần tăng là chuỗi MOVE
 | 9 | ARR về bến 80 và biến mất sau ~10 s | 24/24 |
 | 10 | DEP lăn ra từ bến 14 | 24/24 |
 | 11 | ARR cắt qua 25L chỉ sau khi DEP cùng cặp vượt cuối CHC | 24/24 cặp |
-| 12 | Phân cách trên mặt đất ≥ 30 m | **min 173 m** (VJC890–KAL470, t=258 s) |
+| 12 | Phân cách trên mặt đất ≥ 30 m | **min 164 m** (QTR970–VJC354, t=522 s) |
 
-Mục 12: khoảng cách gần nhất **173 m**, giữa hai chuyến đi liên tiếp lúc t=258 s
+Mục 12: khoảng cách gần nhất **164 m**, giữa hai chuyến đi liên tiếp lúc t=522 s
 (tàu trước đang trên đường CHC, tàu sau đang lăn tới điểm chờ) — vẫn gấp gần 6
 lần ngưỡng 30 m. Trước khi dời mốc rời bến (mục 8) con số này là 302 m, vì khi
 ấy mặt đất mỗi lúc chỉ có một tàu.
@@ -325,11 +327,11 @@ Doc 9883 / EUROCONTROL PRU → `VVTS-48F-TS426.kpi.json`.
 | An toàn | Phân cách tối thiểu trên không | **2,04 NM** — dưới mức tối thiểu giám sát 3 NM |
 | | Số cặp dưới 3 NM | **3 cặp/giờ, đều tại cùng một điểm** |
 | | Nhiễu động chặng cuối (Doc 4444 8.7.3.4) | 23/23 cặp đạt, cự ly 5,94–6,58 NM |
-| | Phân cách mặt đất | 173 m |
+| | Phân cách mặt đất | 164 m |
 | Tuân thủ | IAS cổng 10 NM / 5 NM | 167–179 / 150–157 kt — đúng 3.10.2 |
 | | Sai số & lệch vị trí qua TS426 | 0–1 s · 1–72 m |
 | Mặt đất | ROT 25R | 44–53 s (TB 49,7) — thực tế qua P5: 66 s |
-| | Lăn vào bến / lăn ra / chờ tại điểm chờ | 169–178 s · 127 s · 21–138 s |
+| | Lăn vào bến / lăn ra / chờ tại điểm chờ | 169–178 s · 127 s · 21–137 s |
 
 > Nhóm **hiệu quả bay** (cự ly bay thực 116–210,5 NM, dài hơn đường thẳng
 > 39–308%) vẫn được tính và lưu trong `VVTS-48F-TS426.kpi.json` nhưng **không
@@ -374,3 +376,44 @@ Hai phát hiện này cùng một gốc với phát hiện 6 (mục 7): **bộ d
 thiếu ngữ cảnh** — thiếu thuộc tính đường CHC cho các phương án khởi đầu, thiếu
 loại khống chế độ cao, và khống chế phải tra theo tên thay vì theo phương thức.
 Đã kiến nghị bổ sung trong báo cáo TGĐ.
+
+## 10. Đính chính điều kiện DK1 (22/12, người dùng định chính đặc tả)
+
+Người dùng tự rà lại và phát hiện **đặc tả ban đầu do chính mình đưa ra là sai**:
+
+> *"Sau khi tàu bay hạ cánh thứ 1 vượt qua đầu thềm đường CHC 25R thì tàu bay cất
+> cánh thứ 1 được phép lăn đến điểm 10.823362, 106.668623 và dừng chờ tại điểm
+> đầu đường CHC 25L, hướng mũi 249°."*
+
+Lý do sai: **25L và 25R là hai đường CHC riêng biệt** (tim cách 365 m). Tàu bay
+vào đường CHC 25L và dừng chờ tại đầu 25L **không xung đột** với tàu bay đang hạ
+cánh trên 25R, nên không có cơ sở khai thác nào buộc nó phải chờ tàu đến vượt
+thềm. Ràng buộc phụ thuộc giữa hai đường CHC là về **tiếp cận song song**, không
+phải về việc vào vị trí chờ.
+
+**Ràng buộc thật sự bắt buộc** là một đường CHC không thể có hai tàu cùng lúc.
+Vì vậy DK1 nay đổi thành: *DEP(i) vào đường CHC 25L và dừng chờ mũi 249° ngay khi
+tới điểm chờ, chỉ phải đợi nếu **tàu cất cánh trước** chưa vượt cuối đường CHC*
+(lề an toàn 10 giây).
+
+| | Trước (đặc tả sai) | Sau |
+|---|---|---|
+| Điều kiện vào 25L | ARR cùng cặp vượt thềm 25R | Đường CHC 25L trống (tàu DI trước đã vượt cuối) |
+| Vào 25L so với mốc ARR vượt thềm | luôn **sau** | **trước 10–12 s** (từ cặp thứ 2 trở đi) |
+| Chờ tại điểm chờ S1 | 99–117 s | 0–117 s (đo trên vết: 21–137 s) |
+| Nhịp chạy đà | TB 150,1 s | TB 150,1 s — **không đổi** |
+
+Mốc rời bến muộn nhất cũng phải tính lại: trước đây suy từ thời điểm ARR vượt
+thềm, nay suy ngược từ mốc chạy đà của DK2 (chạm bánh + 30 giây) trừ đi thời gian
+lăn ra và thời gian vào đường CHC.
+
+Hai mục kiểm chứng mới:
+- **Mục 16** — không có hai tàu đi cùng lúc trên đường CHC 25L (ràng buộc thay
+  thế cho DK1 cũ): đo khoảng chiếm dụng 25L của từng tàu từ vết.
+- **Mục 17** — chặn lỗi tái diễn: đếm số tàu đi vào 25L **trước** khi tàu đến
+  cùng cặp vượt thềm. Nếu ràng buộc cũ còn tồn tại thì con số này bằng 0.
+
+> **Kịch bản TSN-2CAP-25LR dính cùng đặc tả sai này** (`_gen_tsn_2cap_25lr.py`
+> dòng 210: `t_dk1 = max(ab["t_thr"], t_het)`) vì bộ 48 chuyến nhân ra từ nó.
+> Chưa sửa — chờ người dùng quyết định, vì kịch bản đó đã có báo cáo kiểm chứng
+> 20/20 riêng và có thể đã được dùng để trình bày.

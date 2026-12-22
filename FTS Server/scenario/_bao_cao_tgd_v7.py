@@ -240,12 +240,7 @@ def main():
                 "lệnh trong kịch bản), bằng bộ kiểm chứng viết độc lập với bộ sinh kịch "
                 "bản; chạy lại trên bất kỳ máy nào cũng cho kết quả giống hệt nhờ hạt "
                 "giống ngẫu nhiên cố định. Đây là mốc nền để so sánh trực tiếp với các "
-                "kịch bản S1 – S5 theo cùng phương pháp đo. Nhóm chỉ số hiệu quả bay "
-                "(cự ly bay thực so với đường thẳng) cũng đã được đo đầy đủ nhưng không "
-                "đưa vào bảng trên, vì phần dài hơn đường thẳng là đặc tính thiết kế của "
-                "hệ thống STAR công bố (dạng trombone / Point Merge vòng ra rồi gom vào "
-                "một điểm hội tụ) chứ không phải chỉ số hiệu năng của phương án; số liệu "
-                "sẵn sàng cung cấp khi cần so sánh giữa các kịch bản.")
+                "kịch bản S1 – S5 theo cùng phương pháp đo.")
 
     # Nhan luong trong KPI la ma noi bo ("DEN DOVIN 5D") -> doi sang van phong
     # bao cao ("STAR DOVIN 5D"), va toa do viet theo kieu Viet Nam.

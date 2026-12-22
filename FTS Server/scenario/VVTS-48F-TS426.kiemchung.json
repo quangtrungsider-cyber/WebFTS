@@ -1,6 +1,6 @@
 {
- "tong_so_muc": 15,
- "so_dat": 15,
+ "tong_so_muc": 17,
+ "so_dat": 17,
  "so_khong_dat": 0,
  "muc": [
   {
@@ -61,7 +61,7 @@
   {
    "ten": "12. Phan cach tren mat dat >= 30 m",
    "dat": true,
-   "chi_tiet": "min 173 m giua VJC890-KAL470 tai t=258s"
+   "chi_tiet": "min 164 m giua QTR970-VJC354 tai t=522s"
   },
   {
    "ten": "13. IAS cong 10NM [160-180] / 5NM [150-160] (3.10.2)",
@@ -76,7 +76,17 @@
   {
    "ten": "15. Tau DI ke tiep da lan truoc khi tau truoc lineup",
    "dat": true,
-   "chi_tiet": "23/23 cap dat, tau sau da lan duoc 105-105 s truoc moc lineup"
+   "chi_tiet": "23/23 cap dat, tau sau da lan duoc 104-105 s truoc moc lineup"
+  },
+  {
+   "ten": "16. Khong co hai tau DI cung luc tren duong CHC 25L",
+   "dat": true,
+   "chi_tiet": "24/24 tau do duoc khoang chiem dung; cach nhau it nhat 42 s"
+  },
+  {
+   "ten": "17. DEP vao 25L khong phai cho ARR vuot them 25R",
+   "dat": true,
+   "chi_tiet": "23/24 tau DI vao duong CHC TRUOC khi tau DEN cung cap vuot them 25R (neu con rang buoc cu thi con so nay bang 0)"
   }
  ]
 }

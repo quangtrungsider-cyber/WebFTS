@@ -363,6 +363,58 @@ def main():
         f"{min(som):.0f}-{max(som):.0f} s truoc moc lineup" if som else "khong do duoc")
        + (f"; loi: {xau15[:4]}" if xau15 else ""))
 
+    # [16] KHONG duoc co hai tau DI cung luc tren duong CHC 25L. Day la rang
+    #      buoc BAT BUOC thay cho dieu kien cu "DEP cho ARR vuot them 25R" (dac
+    #      ta ban dau sai, nguoi dung dinh chinh 22/12: 25L va 25R la hai duong
+    #      CHC rieng, tim cach 365 m). Do doc lap tu vet: tau coi la DANG TREN
+    #      25L khi lech tim < 30 m, con o mat dat (alt < 50 ft) va chua qua
+    #      cuoi duong CHC.
+    CUOI25L = tuple(md["diem"]["cuoi_25L"])
+    def lech_tim_25l(p):
+        by = (CUOI25L[0] - DAU25L[0]) * 111132.0
+        bx = (CUOI25L[1] - DAU25L[1]) * 111320.0 * math.cos(math.radians(DAU25L[0]))
+        py = (p[0] - DAU25L[0]) * 111132.0
+        px = (p[1] - DAU25L[1]) * 111320.0 * math.cos(math.radians(DAU25L[0]))
+        return abs(bx * py - by * px) / math.hypot(bx, by)
+    khoang = {}
+    for c in dep:
+        tren = [x[0] for x in mau.get(c, [])
+                if x[3] < 50 and lech_tim_25l((x[1], x[2])) < 30
+                and x[2] >= CUOI25L[1] - 1e-4]
+        if tren:
+            khoang[c] = (min(tren), max(tren))
+    xau16 = []
+    ten16 = sorted(khoang, key=lambda c: khoang[c][0])
+    for i in range(1, len(ten16)):
+        tr, sa = ten16[i - 1], ten16[i]
+        if khoang[sa][0] <= khoang[tr][1]:
+            xau16.append((tr, sa, round(khoang[tr][1]), round(khoang[sa][0])))
+    kq("16. Khong co hai tau DI cung luc tren duong CHC 25L", not xau16,
+       f"{len(khoang)}/{len(dep)} tau do duoc khoang chiem dung; cach nhau it nhat "
+       f"{min((khoang[ten16[i]][0]-khoang[ten16[i-1]][1]) for i in range(1,len(ten16))):.0f} s"
+       if len(ten16) > 1 else "khong du du lieu")
+
+    # [17] Chan loi tai dien: thoi diem DEP vao 25L KHONG duoc phu thuoc vao
+    #      thoi diem ARR vuot them 25R. Neu con phu thuoc (DK1 cu) thi MOI tau
+    #      DI deu vao duong CHC SAU khi ARR cung cap vuot them -- dem so tau
+    #      vao TRUOC de chung minh da go bo rang buoc do.
+    dep_theo_tt = {d["thu_tu"]: d["callsign"] for d in R["dep"]}
+    truoc_them, so_cap = 0, 0
+    for tt, c_arr in arr_theo_tt.items():
+        c_dep = dep_theo_tt.get(tt)
+        if c_dep not in khoang:
+            continue
+        t_them = next((x[0] for x in mau.get(c_arr, [])
+                       if x[3] < 400 and x[2] <= THR_RWY[1]), None)
+        if t_them is None:
+            continue
+        so_cap += 1
+        if khoang[c_dep][0] < t_them:
+            truoc_them += 1
+    kq("17. DEP vao 25L khong phai cho ARR vuot them 25R", truoc_them > 0,
+       f"{truoc_them}/{so_cap} tau DI vao duong CHC TRUOC khi tau DEN cung cap vuot "
+       f"them 25R (neu con rang buoc cu thi con so nay bang 0)")
+
     # ---------------- CSV ----------------
     plan = json.load(open(os.path.join(HERE, R["san_pham"]["plan"]), encoding="utf-8"))
     pl = {p["callsign"]: p for p in plan["arr"]}
