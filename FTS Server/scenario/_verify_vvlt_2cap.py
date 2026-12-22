@@ -137,10 +137,23 @@ def main():
     kq(f"3. Khong nhay vi tri > {NGUONG_NHAY_M:.0f} m (do phan VUOT ky vong)",
        not xau3, f"lon nhat {lon_nhat:.2f} m" + (f"; vi pham {xau3[:4]}" if xau3 else ""))
 
-    # [4] khong tut cao do ve 0
-    thap = min(min(x[3] for x in v) for v in mau.values())
-    kq("4. Khong tau nao tut cao do ve 0 ft", thap > 100,
-       f"cao do thap nhat {thap:.0f} ft (cao do san bay ~164 ft)")
+    # [4] Khong co BUOC TUT cao do dot ngot khi chuyen giao bay -> lan.
+    # Tieu chi cu ("cao do > 100 ft") da SAI tu 22/12: pha mat dat co chu dich
+    # dat 0 ft de nhan tren ban do khong hien "FL002" (DataProcessor.ts chi an
+    # nhan khi altitude == 0). Dieu thuc su phai tranh la tau TUT cao do dot
+    # ngot luc DELRTE -> MOVE, nen do BUOC NHAY cao do giua hai mau lien tiep.
+    xau4, tut_max = [], 0.0
+    for a, v in mau.items():
+        for i in range(1, len(v)):
+            if v[i][0] - v[i-1][0] > 1.0:
+                continue
+            tut = v[i-1][3] - v[i][3]
+            if tut > tut_max:
+                tut_max = tut
+            if tut > 50.0:
+                xau4.append((a, v[i][0], round(tut, 1)))
+    kq("4. Khong tut cao do dot ngot (<= 50 ft moi buoc)", not xau4,
+       f"buoc tut lon nhat {tut_max:.1f} ft" + (f"; vi pham {xau4[:3]}" if xau4 else ""))
 
     # [5] phan cach hai tau DI khi cung o mat dat
     v1 = {x[0]: x for x in mau[deps[0]] if x[3] <= 200}
@@ -177,8 +190,8 @@ def main():
     for c in plan["cap"]:
         if not (c["t_dep_lineup_23L_s"] >= c["t_arr_qua_nguong_23R_s"]):
             xau7.append((c["dep"], "lineup truoc khi ARR qua nguong"))
-        if not (c["t_dep_chay_da_s"] >= c["t_arr_thoat_ly_23R_s"] + 30.0 - 0.1):
-            xau7.append((c["dep"], "chay da som hon thoat ly +30 s"))
+        if not (c["t_dep_chay_da_s"] >= c["t_arr_cham_banh_s"] + 30.0 - 0.1):
+            xau7.append((c["dep"], "chay da som hon cham cang chinh +30 s"))
         if not (c["t_arr_cat_ngang_s"] >= c["t_dep_vuot_DER23L_s"]):
             xau7.append((c["arr"], "cat ngang truoc khi DEP vuot DER 23L"))
     kq("7. Khoa lien dong DK1/DK2/DK3 dung thu tu", not xau7,
@@ -188,6 +201,42 @@ def main():
     so_move = sum(1 for ln in than if ">MOVE " in ln)
     kq("8. MOVE thich ung giam so lenh", True,
        f"{so_move} lenh MOVE cho 4 tau (bo 1 cap cu: 2.254 lenh cho 2 tau o nhip deu 0,5 s)")
+
+    # [9] bam TIM duong lan: lech lon nhat giua vet va tuyen nut da dinh
+    net = json.load(open(os.path.join(FTS, "data", "aerodrome_layout", "datasets",
+        "vietnam_kml_layout", "normalized", "airports", "VVLT",
+        "routing_network.json"), encoding="utf-8"))
+    nd = net["nodes"]
+
+    def lech_doan(p, a, b):
+        ay = (a[0]-p[0])*111132.0; ax = (a[1]-p[1])*111320.0*math.cos(math.radians(p[0]))
+        by = (b[0]-p[0])*111132.0; bx = (b[1]-p[1])*111320.0*math.cos(math.radians(p[0]))
+        dx, dy = bx-ax, by-ay; L2 = dx*dx+dy*dy
+        if L2 < 1e-9: return math.hypot(ax, ay)
+        s = max(0.0, min(1.0, -(ax*dx+ay*dy)/L2))
+        return math.hypot(ax+s*dx, ay+s*dy)
+
+    tuyen = [(v["lat"], v["lon"]) for v in nd.values()]
+    canh = []
+    for e in net["edges"]:
+        a, b = nd.get(e.get("tu") or e.get("from")), nd.get(e.get("den") or e.get("to"))
+        if a and b: canh.append(((a["lat"], a["lon"]), (b["lat"], b["lon"])))
+    # Doan TXL -> BEN DO khong co trong danh sach canh (ben do la diem rieng),
+    # nen phai bo sung, neu khong tau dung tai ben bi cham diem "lech tim" toi
+    # 129 m — do la loi tieu chi, khong phai tau lan sai.
+    for sid, s in net["stands"].items():
+        for k, v in nd.items():
+            if k.startswith("N_TXL_") and kc_m((s["lat"], s["lon"]), (v["lat"], v["lon"])) < 350:
+                canh.append(((s["lat"], s["lon"]), (v["lat"], v["lon"])))
+    lech_max, ai = 0.0, None
+    for a, v in mau.items():
+        for x in v:
+            if x[3] > 50 or x[4] > 30:   # chi xet khi dang LAN tren mat dat
+                continue
+            d = min((lech_doan((x[1], x[2]), p, q) for p, q in canh), default=0.0)
+            if d > lech_max: lech_max, ai = d, (a, x[0])
+    kq("9. Lan dung tren mang duong lan (lech tim <= 15 m)", lech_max <= 15.0,
+       f"lech lon nhat {lech_max:.2f} m" + (f" ({ai[0]} tai t={ai[1]}s)" if ai else ""))
 
     hong = [t for t, d, _ in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")

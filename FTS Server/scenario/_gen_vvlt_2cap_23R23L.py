@@ -14,7 +14,7 @@ nhip deu 0,5 s ma lech tim duong lan van 3,98 m — xem bang do trong module do.
 
 Khoa lien dong (tinh tu moc DO DUOC, khong chot cung giay tinh):
   DK1  DEP lineup 23L   <- ngay sau khi ARR cung cap qua nguong 23R
-  DK2  DEP chay da      <- duoi ARR thoat ly han 23R + 30 s
+  DK2  DEP chay da      <- ARR cham CANG CHINH + 30 s
   DK3  ARR cat ngang 23L<- sau khi DEP vuot DER 23L (TX08, nhanh A2->B10)
   DK4  ARR bien mat     <- 20 s sau khi dung han tai ben
 
@@ -51,6 +51,10 @@ LE_CAT_NGANG_S = 2.0       # DK3
 NUA_THAN_A359_M = 33.4     # nua chieu dai A359 (66,8 m) -- tinh moc "duoi tau"
 DAI_A359_M = 66.8
 PHAN_CACH_HANG_CHO_M = 30.0
+# Diem dung cho tren duong CHC 23L — toa do do nguoi dung chi dinh 22/12
+# (cach nut N_B1_23L cua mang dinh tuyen 25,7 m, van tren tim duong CHC).
+DIEM_LINEUP = (10.794876, 107.055500)
+HDG_LINEUP = 234.0
 
 CAP = [
     {"arr": "HVN1230", "dep": "HVN1231", "ben_arr": "2", "ben_dep": "3"},
@@ -76,20 +80,32 @@ def chuoi_arr_toi_ben(r, net, ben):
     """
     goc = list(r["lan_mat_dat"]["den_23R"]["ghep_tuyen"]["chuoi_nut_ket_qua"])
     lan = net["stands"][ben]["vet_lan_vao"]          # vd 'D29' / 'D26'
-    if goc[-1].startswith("STAND_"):
-        goc = goc[:-1]
-    # cat tu N_D_D29 tro di roi noi lai theo lan cua ben dich
-    try:
-        i = goc.index("N_D_D29")
-    except ValueError:
-        raise SystemExit("[LOI] chuoi mau khong co N_D_D29")
+    nd = net["nodes"]
+    # Cat chuoi mau tai N_B_B10 (diem vao TWY B sau khi cat ngang 23L) roi
+    # TU DO di doc TWY B toi dung loi lan cua ben dich.
+    #
+    # Ban dau ham nay cat tai N_D_D29 roi noi nguoc D28-D27-D26 -> tau ve ben 6
+    # DI QUA toi D29 roi QUAY LAI, nguoi dung bao loi 22/12. Thuc te do tu mang
+    # dinh tuyen: tu N_B_B10 thi N_B_D26 chi cach 81 m, con N_B_D29 toi 322 m —
+    # ben 6 phai re ngay tai D26.
+    i = goc.index("N_B_B10")
     dau = goc[: i + 1]
-    if lan == "D29":
-        duoi = []
-    else:
-        so = int(lan[1:])
-        duoi = [f"N_D_D{k}" for k in range(28, so - 1, -1)]
-    return dau + duoi + [f"N_TXL_{lan}_M", f"N_TXL_{lan}_E", f"STAND_{ben}"]
+    b10 = nd["N_B_B10"]
+
+    def cach_b10(nid):
+        v = nd[nid]
+        dy = (v["lat"] - b10["lat"]) * 111132.0
+        dx = (v["lon"] - b10["lon"]) * 111320.0 * math.cos(math.radians(b10["lat"]))
+        return math.hypot(dx, dy)
+
+    dich = f"N_B_{lan}"
+    if dich not in nd:
+        raise SystemExit(f"[LOI] khong co nut {dich} cho ben {ben}")
+    # moi nut N_B_D* nam GIUA B10 va loi lan dich, theo dung thu tu di chuyen
+    giua = sorted((k for k in nd if k.startswith("N_B_D")
+                   and 0 < cach_b10(k) <= cach_b10(dich)), key=cach_b10)
+    return dau + giua + [f"N_D_{lan}", f"N_TXL_{lan}_M", f"N_TXL_{lan}_E",
+                         f"STAND_{ben}"]
 
 
 def chuoi_dep_tu_ben(r, net, ben):
@@ -111,8 +127,19 @@ def tach_tai(chuoi, moc):
 
 
 def mau_lan(net, chuoi, bang, stands, v0, dec):
-    """Chuoi mau (t, lat, lon, hdg, spd) DA RUT GON theo nhip thich ung."""
+    """Chuoi mau (t, lat, lon, hdg, spd) DA RUT GON theo nhip thich ung.
+
+    Neu chuoi ket thuc tai BEN DO thi ep toc do muc tieu o diem cuoi xuong
+    muc san (5 kt) de tau GIAM TOC DAN truoc khi vao vi tri. Mac dinh
+    `toc_do_nut` tra ve bang["Apron"] = 10 kt cho nut STAND_*, nen quy dao
+    chuan ket thuc o 10 kt va tau lao thang vao nha ga roi moi dung phat —
+    nguoi dung bao loi 22/12 ("tang toc de dam vao nha ga").
+    """
     wp = G.chuoi_lan(net, chuoi, bang, stands)
+    if chuoi[-1].startswith("STAND_"):
+        wp[-1] = (wp[-1][0], wp[-1][1], 5.0)
+        if len(wp) >= 3:                 # ham phanh som hon mot nut nua
+            wp[-2] = (wp[-2][0], wp[-2][1], min(wp[-2][2], 8.0))
     day = integrate_path(wp, v0_kt=v0, dt=0.5, max_dec_mps2=dec)
     return M.rut_gon(day), wp
 
@@ -136,13 +163,21 @@ def main():
     # tren cung mot san do. Day la gia tri z THO tu KML (do cao mo hinh/dia
     # hinh), khong phai cao do san bay khao sat -> can don vi thiet ke xac nhan
     # truoc khi dung lam cao do khai thac.
-    cao_ft = round(r["duong_chc"]["23R"]["nguong_elev_m"] * 3.280839895)
-    assert cao_ft == 164, f"cao do mat dat phai la 164 ft, dang la {cao_ft}"
+    cao_san_bay_ft = round(r["duong_chc"]["23R"]["nguong_elev_m"] * 3.280839895)
+    assert cao_san_bay_ft == 164, f"cao do san bay phai 164 ft, dang {cao_san_bay_ft}"
+    # Pha MAT DAT dung 0 ft, giong moi kich ban TSN. Ly do: nhan tren ban do
+    # chi an khi altitude == 0 (DataProcessor.ts: `altitude > 0`), nen de 164 ft
+    # thi tau dang LAN van hien "FL002" -- nguoi dung bao loi 22/12. Dat 0 cho
+    # CA diem cham banh/chay xa lan pha MOVE nen khong co buoc tut cao do khi
+    # chuyen giao (do chinh la ly do truoc day tranh so 0).
+    cao_ft = 0
     thr23r = (r["duong_chc"]["23R"]["nguong_lat"], r["duong_chc"]["23R"]["nguong_lon"])
     der23l = (r["duong_chc"]["23L"]["der_lat"], r["duong_chc"]["23L"]["der_lon"])
     hdg_chc = G.brg([r["duong_chc"]["23L"]["nguong_lon"], r["duong_chc"]["23L"]["nguong_lat"]],
                     [der23l[1], der23l[0]])
 
+    # chuoi_tu_LT754 da ha hai diem cuoi ve 0 ft (xem ghi chu trong module
+    # hieu chuan) nen bo sinh va bo hieu chuan dung CHUNG mot hinh thai ha.
     bay_den = C.chuoi_tu_LT754(proc, r)
     bay_di = G.chuoi_di(proc, r)
     v_cat = G.vstall_to(LOAI) * 1.2 + 5.0
@@ -154,7 +189,14 @@ def main():
         G.kiem_lien_tuc(net, c_dep)
         d1, d2 = tach_tai(c_dep, "N_B1_HOLD")
         m_ra, _ = mau_lan(net, d1, bang, stands, bang["Pushback"], G.DEC_TAXI)
-        m_lineup, _ = mau_lan(net, d2, bang, stands, 5.0, G.DEC_TAXI)
+        # Noi them DIEM_LINEUP vao cuoi tuyen len CHC roi moi tich phan: neu
+        # chi phat mot lenh MOVE nhay thang toi do thi tau DICH 25,7 m trong
+        # mot buoc (do duoc 24,3 m -- vuot nguong 15 m). Phai lan toi, khong
+        # phai nhay toi.
+        wp_lu = G.chuoi_lan(net, d2, bang, stands)
+        wp_lu.append((DIEM_LINEUP[0], DIEM_LINEUP[1], 5.0))
+        m_lineup = M.rut_gon(integrate_path(wp_lu, v0_kt=5.0, dt=0.5,
+                                            max_dec_mps2=G.DEC_TAXI))
 
         c_arr = chuoi_arr_toi_ben(r, net, cap["ben_arr"])
         G.kiem_lien_tuc(net, c_arr)
@@ -240,7 +282,11 @@ def main():
         t_lineup = max(t_thr + LE_LINEUP_S, t_b1 + 1.0)
         L.extend(M.lenh_move(dep, x["m_lineup"], t_lineup, cao_ft, G.fmt_t))
         t_tren_chc = t_lineup + x["T_lineup"]
-        L.extend(M.lenh_dung(dep, x["m_lineup"][-1], t_tren_chc + 0.5, cao_ft, G.fmt_t))
+        # Dung cho tai DUNG toa do nguoi dung chi dinh (22/12), mui 234 do =
+        # truc CHC 23L. Diem nay da nam cuoi tuyen len CHC (noi o tren) nen
+        # tau LAN toi chu khong nhay toi; lenh nay chi ghim mui + dung han.
+        L.append(f"{G.fmt_t(t_tren_chc + 0.5)}>MOVE {dep},{DIEM_LINEUP[0]:.7f},"
+                 f"{DIEM_LINEUP[1]:.7f},{cao_ft:.0f},{HDG_LINEUP:.1f},0.0")
 
         # ---------- ARR: chay xa + thoat ly RET2 + vao cho A2 ----------
         A(f"{G.fmt_t(t_td + 0.5)}>DELRTE {arr}")
@@ -253,7 +299,10 @@ def main():
         t_vacated = t_ret + NUA_THAN_A359_M / (bang["RET"] * 0.514444)
 
         # ---------- DK2: DEP chay da ----------
-        t_roll_dep = max(t_vacated + TRE_CHAY_DA_S, t_tren_chc + 2.0)
+        # Nguoi dung dinh chinh 22/12: moc dem 30 s tinh tu luc tau DEN
+        # CHAM CANG CHINH, khong phai tu luc duoi tau thoat ly 23R (nhu dac
+        # ta ban dau). Giong DK2 cua TSN-2CAP-25LR.
+        t_roll_dep = max(t_td + TRE_CHAY_DA_S, t_tren_chc + 2.0)
         A(f"{G.fmt_t(t_roll_dep)}>ADDWPT {dep} FLYOVER")
         for ten, lon, lat, a, s, _src in bay_di:
             nm = f"{lat:.7f},{lon:.7f}"
