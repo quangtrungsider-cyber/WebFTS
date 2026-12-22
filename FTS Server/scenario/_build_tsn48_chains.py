@@ -71,6 +71,14 @@ def lech_tim(tim, p):
     return abs(bx * py - by * px) / math.hypot(bx, by)
 
 
+def so_ft(a):
+    """'FL150' / '9000' -> ft (None neu khong co)."""
+    if a is None:
+        return None
+    a = str(a).upper().strip()
+    return float(a[2:]) * 100 if a.startswith("FL") else float(a)
+
+
 def kc_m(p, q):
     """p,q = (lat, lon)."""
     dy = (q[0] - p[0]) * 111132.0
@@ -298,6 +306,32 @@ def main():
                     goi[i]["nguon_khong_che"] = "ke_thua_diem_sau"
                     goi[i]["can_xac_nhan"] = True
                     break
+
+        # Loai khong che BI NHIEM tu phuong thuc khac. Khong che tra theo TEN
+        # waypoint nen mot diem thuoc nhieu phuong thuc se lay nham gia tri cua
+        # phuong thuc kia. Da gap (do duoc 22/12): SAPEN vua la diem RA cua SID
+        # SAPEN 5K (dung 8.000 ft) vua la diem VAO cua STAR SAPEN 5B; chuoi STAR
+        # nhan 8.000 ft roi diem ke tiep TS498 lai FL150 -> tau DEN phai LEO
+        # 6.500 ft (do duoc tren vet: tao o 8.000 ft, leo toi 14.558 ft).
+        # Phep thu re tien, khong can du lieu ngoai: do cao doc STAR phai DON
+        # DIEU KHONG TANG, doc SID phai DON DIEU KHONG GIAM. Gia tri pha vo
+        # tinh don dieu la gia tri bi nhiem -> bo, ke thua diem ke tiep.
+        la_star = ten in STAR
+        for i in range(len(goi) - 1):
+            a, b = so_ft(goi[i].get("alt")), so_ft(goi[i + 1].get("alt"))
+            if a is None or b is None:
+                continue
+            if (la_star and b > a + 1) or (not la_star and b < a - 1):
+                goi[i]["alt_bi_bo"] = goi[i]["alt"]
+                goi[i]["alt"], goi[i]["spd"] = goi[i + 1]["alt"], goi[i + 1]["spd"]
+                goi[i]["nguon_khong_che"] = "bo_vi_pha_vo_don_dieu"
+                goi[i]["can_xac_nhan"] = True
+                ra["ghi_chu"].append(
+                    f"{ten}: {goi[i].get('ten')} co khong che {goi[i]['alt_bi_bo']} ft "
+                    f"pha vo tinh don dieu cua {'STAR' if la_star else 'SID'} "
+                    f"(diem ke tiep {goi[i+1].get('ten')} = {goi[i+1]['alt']} ft) "
+                    f"-> nghi bi nhiem tu phuong thuc khac, da thay bang "
+                    f"{goi[i]['alt']} ft -- CAN XAC NHAN voi don vi thiet ke")
 
         ra["ptb"][ten] = {
             "ten_thuc_dung": thuc,

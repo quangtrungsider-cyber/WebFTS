@@ -26,10 +26,12 @@ NGUONG = float(R["tham_so"]["nguong_sai_so_TS426_s"])
 GIAN_CACH = float(R["tham_so"]["gian_cach_TS426_s"])
 T_END = 6200.0
 KQ = []
+KQ_CT = []      # kem chi tiet, de ghi ra JSON cho bao cao doc bang may
 
 
 def kq(ten, dat, ct):
     KQ.append((ten, dat))
+    KQ_CT.append((ten, dat, ct))
     print(f"[{'DAT' if dat else 'KHONG DAT':9s}] {ten}: {ct}")
 
 
@@ -385,7 +387,13 @@ def main():
                         q["lech_m"], cham.get(c, ""), gcc])
     print(f"\nDa xuat CSV: {os.path.basename(csv_path)} ({len(thu_tu)} chuyen ARR)")
 
+    # Ghi ket qua ra JSON de bao cao / cong cu khac doc bang may, khong chep tay
     hong = [t for t, d in KQ if not d]
+    json.dump({"tong_so_muc": len(KQ), "so_dat": len(KQ) - len(hong),
+               "so_khong_dat": len(hong),
+               "muc": [{"ten": t, "dat": d, "chi_tiet": ct} for t, d, ct in KQ_CT]},
+              open(os.path.join(HERE, "VVTS-48F-TS426.kiemchung.json"), "w",
+                   encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")
     if hong:
         print("Hong:", hong); sys.exit(1)

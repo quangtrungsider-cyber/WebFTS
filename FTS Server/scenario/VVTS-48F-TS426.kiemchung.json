@@ -1,0 +1,82 @@
+{
+ "tong_so_muc": 15,
+ "so_dat": 15,
+ "so_khong_dat": 0,
+ "muc": [
+  {
+   "ten": "1. Du 48 chuyen xuat hien trong mo phong",
+   "dat": true,
+   "chi_tiet": "48 tau co vet; thieu: []"
+  },
+  {
+   "ten": "2. Sai so qua TS426 <= +-2 s",
+   "dat": true,
+   "chi_tiet": "24/24 chuyen dat"
+  },
+  {
+   "ten": "3. Gian cach lien tiep tai TS426 ~ 150 s",
+   "dat": true,
+   "chi_tiet": "min 149.0 / max 151.0 s"
+  },
+  {
+   "ten": "4. Bay qua dung TS426 (lech <= 200 m)",
+   "dat": true,
+   "chi_tiet": "lech lon nhat 72 m"
+  },
+  {
+   "ten": "5. Tau DEN cham dat tai VVTS",
+   "dat": true,
+   "chi_tiet": "24/24 chuyen cham dat"
+  },
+  {
+   "ten": "6. Gian cach tai nguong CHC (bien thien tu nhien theo BADA)",
+   "dat": true,
+   "chi_tiet": "min 140 / trung binh 150 / max 158 s"
+  },
+  {
+   "ten": "7. Moi chuyen DI deu cat canh va leo > 3000 ft",
+   "dat": true,
+   "chi_tiet": "24/24 dat"
+  },
+  {
+   "ten": "8. Khong tau ket tren khong",
+   "dat": true,
+   "chi_tiet": "0 tau"
+  },
+  {
+   "ten": "9. ARR ve ben 80 va bien mat sau ~10 s",
+   "dat": true,
+   "chi_tiet": "24/24 tau ve ben"
+  },
+  {
+   "ten": "10. DEP lan ra tu ben 14",
+   "dat": true,
+   "chi_tiet": "24/24 dat"
+  },
+  {
+   "ten": "11. ARR cat qua 25L sau khi DEP vuot cuoi CHC",
+   "dat": true,
+   "chi_tiet": "24/24 cap dat"
+  },
+  {
+   "ten": "12. Phan cach tren mat dat >= 30 m",
+   "dat": true,
+   "chi_tiet": "min 173 m giua VJC890-KAL470 tai t=258s"
+  },
+  {
+   "ten": "13. IAS cong 10NM [160-180] / 5NM [150-160] (3.10.2)",
+   "dat": true,
+   "chi_tiet": "10NM: 167-179 kt (TB 171) | 5NM: 150-157 kt (TB 153)"
+  },
+  {
+   "ten": "14. DEP bam khong che toc do SID khi leo",
+   "dat": true,
+   "chi_tiet": "22/24 chuyen co khong che tang, IAS tang 25-93 kt; khong chuyen nao vuot qua 15 kt | 5 chuyen vuot khong che toi da 11 kt do SAN TOC DO KHI LEO cua BADA (B77W 231 kt), khong phai loi kich ban"
+  },
+  {
+   "ten": "15. Tau DI ke tiep da lan truoc khi tau truoc lineup",
+   "dat": true,
+   "chi_tiet": "23/23 cap dat, tau sau da lan duoc 105-105 s truoc moc lineup"
+  }
+ ]
+}

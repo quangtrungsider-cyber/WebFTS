@@ -310,3 +310,62 @@ lineup của tàu trước.
 
 Kịch bản TSN-2CAP-25LR **không** dính lỗi này: DEP2 hiện lúc 150 s và đã lăn
 khoảng 95 giây trước khi DEP1 lineup.
+
+## 9. Dùng làm kịch bản đối chứng S0 và bộ KPI (22/12)
+
+Theo yêu cầu, kịch bản 48 lần chuyến này được dùng làm **kịch bản mô phỏng đối
+chứng S0** trong báo cáo Tổng giám đốc (bản v7). Bộ tính KPI `_kpi_vvts48f.py`
+đọc vết 1 Hz của lượt kiểm chứng và tính 5 nhóm chỉ số theo KPA của ICAO
+Doc 9883 / EUROCONTROL PRU → `VVTS-48F-TS426.kpi.json`.
+
+| Nhóm | Chỉ số | Kết quả |
+|---|---|---|
+| Năng lực | Lưu lượng giờ cao điểm | **48 lượt/giờ** (24 đến + 24 đi) — thực tế 24/02/2026 đỉnh 49 |
+| | Giãn cách ngưỡng CHC 25R / chạy đà 25L | 140–158 s (TB 150,1) |
+| An toàn | Phân cách tối thiểu trên không | **2,04 NM** — dưới mức tối thiểu giám sát 3 NM |
+| | Số cặp dưới 3 NM | **3 cặp/giờ, đều tại cùng một điểm** |
+| | Nhiễu động chặng cuối (Doc 4444 8.7.3.4) | 23/23 cặp đạt, cự ly 5,94–6,58 NM |
+| | Phân cách mặt đất | 173 m |
+| Tuân thủ | IAS cổng 10 NM / 5 NM | 167–179 / 150–157 kt — đúng 3.10.2 |
+| | Sai số & lệch vị trí qua TS426 | 0–1 s · 1–72 m |
+| Mặt đất | ROT 25R | 44–53 s (TB 49,7) — thực tế qua P5: 66 s |
+| | Lăn vào bến / lăn ra / chờ tại điểm chờ | 169–178 s · 127 s · 21–138 s |
+| Hiệu quả bay | Cự ly bay thực trên STAR (11 chuyến trọn vẹn) | 116–210,5 NM, dài hơn đường thẳng 39–308% |
+
+### Phát hiện 7 — điểm giao cắt có hệ thống giữa hai luồng tàu bay đến
+
+Chỉ số an toàn lộ ra kết quả đáng giá nhất của cả bộ kịch bản. Khi tàu bay bay
+**đúng phương thức công bố, không can thiệp dẫn dắt radar** (đúng định nghĩa của
+S0), có **3 cặp tàu bay trong một giờ** phân cách dưới mức tối thiểu giám sát
+3 NM, nhỏ nhất còn **2,04 NM với chênh cao gần như bằng không**.
+
+Điều khiến đây là phát hiện chứ không phải sự cố: **cả 3 cặp xảy ra tại đúng một
+điểm** (≈ 10,6176°N / 107,1423°E, 5.995 ft) và **với cùng một cự ly 2,04 NM** —
+tức là đặc điểm hình học, không phải trùng hợp. Đó là nơi luồng đến phía đông
+(**DOVIN 5D**, chặng TS436 → TS434, khống chế 6.000 → 5.000 ft) cắt qua luồng
+phía nam/tây (**NIXIV 5B / SAPEN 5B**, chặng TS488 → TS458, khống chế
+6.500 → 6.000 ft). Hai chặng này chạy gần như ngược chiều nhau.
+
+> **Giới hạn phải nói rõ:** bộ KMZ phương thức **không kèm loại khống chế độ cao**
+> (bằng / từ trở lên / từ trở xuống) cho các chặng STAR — mọi trị số đều lấy từ
+> kịch bản cũ của dự án dưới dạng **một giá trị đơn**. Vì vậy chưa thể khẳng định
+> hai luồng thực sự cùng mực bay theo thiết kế công bố. Cần đơn vị thiết kế xác
+> nhận; đã ghi vào Mục IV nhóm C của báo cáo TGĐ.
+
+### Phát hiện 8 — khống chế độ cao bị nhiễm giữa các phương thức dùng chung điểm
+
+Khống chế alt/spd tra theo **tên** waypoint, nên một điểm thuộc nhiều phương thức
+sẽ lấy nhầm trị số của phương thức kia. Đo được: **SAPEN** vừa là điểm *ra* của
+SID SAPEN 5K (dừng 8.000 ft) vừa là điểm *vào* của STAR SAPEN 5B. Chuỗi STAR
+nhận 8.000 ft trong khi điểm kế tiếp TS498 là FL150 → **tàu bay ĐẾN phải leo
+6.500 ft** (vết đo được: tạo ở 8.000 ft, leo tới 14.558 ft) trước khi hạ xuống.
+
+Phép kiểm rẻ tiền phát hiện ra: **độ cao dọc STAR phải đơn điệu không tăng, dọc
+SID phải đơn điệu không giảm**. Bộ dựng chuỗi nay tự loại trị số phá vỡ tính đơn
+điệu, kế thừa điểm kế tiếp và gắn `can_xac_nhan: true` kèm lý do. Sau khi vá, cả
+**12/12 phương thức đều đơn điệu**.
+
+Hai phát hiện này cùng một gốc với phát hiện 6 (mục 7): **bộ dữ liệu phương thức
+thiếu ngữ cảnh** — thiếu thuộc tính đường CHC cho các phương án khởi đầu, thiếu
+loại khống chế độ cao, và khống chế phải tra theo tên thay vì theo phương thức.
+Đã kiến nghị bổ sung trong báo cáo TGĐ.

@@ -1,0 +1,340 @@
+{
+ "nguon_vet": "mo phong doc lap cua _verify_vvts48f.py (1 Hz)",
+ "nang_luc": {
+  "so_chuyen_den": 24,
+  "so_chuyen_di": 24,
+  "dinh_luot_gio": 48,
+  "gian_cach_nguong_CHC_s": {
+   "min": 140.0,
+   "tb": 150.1,
+   "max": 158.0,
+   "n": 23
+  },
+  "gian_cach_chay_da_s": {
+   "min": 140.0,
+   "tb": 150.1,
+   "max": 158.0,
+   "n": 23
+  },
+  "khoang_thoi_gian_s": 3491.0
+ },
+ "an_toan": {
+  "phan_cach_tren_khong_nm": 2.04,
+  "cap_gan_nhat_tren_khong": [
+   "PIC6221",
+   "VJC804",
+   1048,
+   17
+  ],
+  "toi_thieu_giam_sat_nm": 3.0,
+  "so_cap_duoi_toi_thieu": 3,
+  "cap_duoi_toi_thieu": [
+   {
+    "tau": [
+     "PIC6221",
+     "VJC804"
+    ],
+    "ptb": [
+     "DEN DOVIN 5D",
+     "DEN SAPEN 5B"
+    ],
+    "cu_ly_nm": 2.04,
+    "chenh_cao_ft": 17,
+    "t_s": 1048,
+    "alt_ft": 5992,
+    "lat": 10.61757,
+    "lon": 107.14231
+   },
+   {
+    "tau": [
+     "VJC307",
+     "VJC812"
+    ],
+    "ptb": [
+     "DEN DOVIN 5D",
+     "DEN NIXIV 5B"
+    ],
+    "cu_ly_nm": 2.04,
+    "chenh_cao_ft": 5,
+    "t_s": 1497,
+    "alt_ft": 5998,
+    "lat": 10.61773,
+    "lon": 107.14246
+   },
+   {
+    "tau": [
+     "HVN921",
+     "VJC217"
+    ],
+    "ptb": [
+     "DEN SAPEN 5B",
+     "DEN DOVIN 5D"
+    ],
+    "cu_ly_nm": 2.04,
+    "chenh_cao_ft": 4,
+    "t_s": 2397,
+    "alt_ft": 5998,
+    "lat": 10.61769,
+    "lon": 107.14241
+   }
+  ],
+  "theo_cap_luong": {
+   "DEN DOVIN 5D × DEN NIXIV 5B": {
+    "so_cap": 1,
+    "cu_ly_nho_nhat_nm": 2.04
+   },
+   "DEN DOVIN 5D × DEN SAPEN 5B": {
+    "so_cap": 2,
+    "cu_ly_nho_nhat_nm": 2.04
+   }
+  },
+  "phan_cach_mat_dat_m": 173,
+  "cap_gan_nhat_mat_dat": [
+   "VJC890",
+   "KAL470",
+   258
+  ],
+  "nhieu_dong": {
+   "so_cap": 23,
+   "so_cap_dat": 23,
+   "cu_ly_nm": {
+    "min": 5.94,
+    "tb": 6.28,
+    "max": 6.58,
+    "n": 23
+   },
+   "vi_pham": []
+  }
+ },
+ "hieu_qua_bay": {
+  "pham_vi": "chi cac chuyen tha tai diem dau STAR (bay tron ven phuong thuc)",
+  "so_chuyen": 11,
+  "cu_ly_thuc_nm": {
+   "min": 116.0,
+   "tb": 142.9,
+   "max": 210.5,
+   "n": 11
+  },
+  "cu_ly_thua_nm": {
+   "min": 32.7,
+   "tb": 67.7,
+   "max": 103.1,
+   "n": 11
+  },
+  "cu_ly_thua_pc": {
+   "min": 39.3,
+   "tb": 119.3,
+   "max": 307.6,
+   "n": 11
+  },
+  "thoi_gian_trong_vung_s": {
+   "min": 1676.0,
+   "tb": 2060.3,
+   "max": 2842.0,
+   "n": 11
+  },
+  "theo_star": {
+   "ANBOV 5A": {
+    "so_chuyen": 1,
+    "thuc_nm": 116.1,
+    "thang_nm": 41.4,
+    "thua_pc": 180.3
+   },
+   "DOVIN 5D": {
+    "so_chuyen": 2,
+    "thuc_nm": 210.5,
+    "thang_nm": 107.3,
+    "thua_pc": 96.1
+   },
+   "NIXIV 5B": {
+    "so_chuyen": 4,
+    "thuc_nm": 138.5,
+    "thang_nm": 85.8,
+    "thua_pc": 61.5
+   },
+   "PTH 5D": {
+    "so_chuyen": 2,
+    "thuc_nm": 116.0,
+    "thang_nm": 83.3,
+    "thua_pc": 39.3
+   },
+   "SAPEN 5B": {
+    "so_chuyen": 2,
+    "thuc_nm": 124.5,
+    "thang_nm": 30.6,
+    "thua_pc": 307.6
+   }
+  },
+  "chi_tiet": [
+   {
+    "callsign": "VJC804",
+    "star": "SAPEN 5B",
+    "thuc_nm": 124.5,
+    "thang_nm": 30.6,
+    "thua_nm": 94.0,
+    "thua_pc": 307.6,
+    "thoi_gian_s": 1938.0
+   },
+   {
+    "callsign": "HVN409",
+    "star": "PTH 5D",
+    "thuc_nm": 116.0,
+    "thang_nm": 83.3,
+    "thua_nm": 32.7,
+    "thua_pc": 39.3,
+    "thoi_gian_s": 1676.0
+   },
+   {
+    "callsign": "VJC812",
+    "star": "NIXIV 5B",
+    "thuc_nm": 138.5,
+    "thang_nm": 85.8,
+    "thua_nm": 52.7,
+    "thua_pc": 61.4,
+    "thoi_gian_s": 1983.0
+   },
+   {
+    "callsign": "VJC826",
+    "star": "ANBOV 5A",
+    "thuc_nm": 116.1,
+    "thang_nm": 41.4,
+    "thua_nm": 74.7,
+    "thua_pc": 180.3,
+    "thoi_gian_s": 1816.0
+   },
+   {
+    "callsign": "HVN1858",
+    "star": "NIXIV 5B",
+    "thuc_nm": 138.6,
+    "thang_nm": 85.8,
+    "thua_nm": 52.7,
+    "thua_pc": 61.5,
+    "thoi_gian_s": 1986.0
+   },
+   {
+    "callsign": "SIA184",
+    "star": "NIXIV 5B",
+    "thuc_nm": 138.5,
+    "thang_nm": 85.8,
+    "thua_nm": 52.7,
+    "thua_pc": 61.5,
+    "thoi_gian_s": 1978.0
+   },
+   {
+    "callsign": "TGW306",
+    "star": "NIXIV 5B",
+    "thuc_nm": 138.5,
+    "thang_nm": 85.8,
+    "thua_nm": 52.7,
+    "thua_pc": 61.5,
+    "thoi_gian_s": 1982.0
+   },
+   {
+    "callsign": "VJC217",
+    "star": "DOVIN 5D",
+    "thuc_nm": 210.5,
+    "thang_nm": 107.3,
+    "thua_nm": 103.1,
+    "thua_pc": 96.1,
+    "thoi_gian_s": 2842.0
+   },
+   {
+    "callsign": "HVN921",
+    "star": "SAPEN 5B",
+    "thuc_nm": 124.6,
+    "thang_nm": 30.6,
+    "thua_nm": 94.0,
+    "thua_pc": 307.6,
+    "thoi_gian_s": 1941.0
+   },
+   {
+    "callsign": "CSN373",
+    "star": "DOVIN 5D",
+    "thuc_nm": 210.5,
+    "thang_nm": 107.3,
+    "thua_nm": 103.1,
+    "thua_pc": 96.1,
+    "thoi_gian_s": 2837.0
+   },
+   {
+    "callsign": "VJC863",
+    "star": "PTH 5D",
+    "thuc_nm": 116.0,
+    "thang_nm": 83.3,
+    "thua_nm": 32.7,
+    "thua_pc": 39.3,
+    "thoi_gian_s": 1684.0
+   }
+  ]
+ },
+ "diem_hoi_tu_TS426": {
+  "gian_cach_dat_s": 150.0,
+  "sai_so_moc_s": {
+   "min": 0.0,
+   "tb": 0.1,
+   "max": 1.0,
+   "n": 24
+  },
+  "gian_cach_thuc_te_s": {
+   "min": 149.0,
+   "tb": 150.0,
+   "max": 151.0,
+   "n": 23
+  },
+  "lech_vi_tri_m": {
+   "min": 1.0,
+   "tb": 24.0,
+   "max": 72.0,
+   "n": 24
+  }
+ },
+ "tuan_thu_toc_do": {
+  "cong_10NM_kt": {
+   "min": 167,
+   "tb": 171.0,
+   "max": 179,
+   "n": 24
+  },
+  "dai_quy_dinh_10NM": [
+   160,
+   180
+  ],
+  "cong_5NM_kt": {
+   "min": 150,
+   "tb": 153.2,
+   "max": 157,
+   "n": 24
+  },
+  "dai_quy_dinh_5NM": [
+   150,
+   160
+  ],
+  "so_chuyen_ngoai_dai": 0
+ },
+ "mat_dat": {
+  "ROT_25R_s": {
+   "min": 44.0,
+   "tb": 49.7,
+   "max": 53.0,
+   "n": 24
+  },
+  "lan_vao_ben_s": {
+   "min": 169.0,
+   "tb": 172.1,
+   "max": 178.0,
+   "n": 24
+  },
+  "lan_ra_den_diem_cho_s": {
+   "min": 127.0,
+   "tb": 127.0,
+   "max": 127.0,
+   "n": 24
+  },
+  "cho_tai_diem_cho_s": {
+   "min": 21.0,
+   "tb": 125.6,
+   "max": 138.0,
+   "n": 24
+  }
+ }
+}
