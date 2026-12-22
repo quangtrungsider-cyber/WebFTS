@@ -3800,3 +3800,49 @@ body.fullscreen-map-active .panel-edge-tab {
     from { opacity: 0; transform: translateY(-10px) scale(0.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Icon trong tiêu đề panel: ghim bề rộng cố định để chữ của MỌI mục trong
+   thanh bên thẳng một hàng — kể cả ba mục Khởi chạy / Ghi / Tua lại do React
+   dựng qua Portal (xem .launcher-sidebar trong scenario-launcher.css, dùng
+   cùng bộ số này). */
+.panel h3 > .fa-solid {
+    width: 15px;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: calc(var(--panel-font-size) + 1px);
+}
+
+/* Nút Thoát trên thanh tiêu đề. Trước đây là khối đỏ đặc gắn style nội tuyến
+   (#d32f2f) — chói và lạc với ngôn ngữ "viền mờ, sáng lên khi di chuột" của
+   các nút còn lại. Nay là nút viền đỏ nhạt, chỉ ĐỔ NỀN đỏ khi di chuột, cùng
+   kiểu với ba nút Khởi chạy / Ghi / Tua lại ở thanh bên. */
+.exit-sim-btn {
+    width: auto;
+    min-width: 0;
+    padding: 0 14px;
+    gap: 7px;
+    margin-right: 14px;
+    font-size: calc(var(--header-font-size) * 0.62);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #ff8a80;
+    background: rgba(239, 83, 80, 0.08);
+    border: 1px solid rgba(239, 83, 80, 0.38);
+}
+
+.exit-sim-btn:hover {
+    color: #ffffff;
+    background: #e53935;
+    border-color: #e53935;
+    box-shadow: 0 0 14px rgba(229, 57, 53, 0.4);
+    transform: translateY(-1px);
+}
+
+.exit-sim-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.exit-sim-btn .fa-solid {
+    font-size: 0.95em;
+}

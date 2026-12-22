@@ -8,50 +8,61 @@
 }
 
 /* ===== Nút trong thanh bên trái của màn hình bản đồ (render qua Portal) =====
- * Ba nút này nằm NGAY TRONG thanh bên trái của màn hình bản đồ, phía trên các
- * mục SIMULATION NODES / MAP / DISPLAY. Trước đây chúng giữ nguyên dáng nút bo
- * tròn của hệ thiết kế React nên lạc lõng giữa thanh bên. Nay đặt lại theo đúng
- * quy ước tiêu đề panel của style.css (.panel + .panel h3): chữ xanh mint in
- * hoa, đậm, giãn chữ 0,8 px, ngăn nhau bằng vạch mảnh — dùng chính các biến
- * toàn cục của style.css để nếu bảng màu đổi thì khu này đổi theo. */
+ * Ba nút Khởi chạy / Ghi / Tua lại, dựng theo mẫu người dùng duyệt 22/12:
+ * nút bo góc có viền xanh mint, chữ in hoa, mục đang mở thì ĐỔ NỀN mint.
+ * Màu lấy từ biến toàn cục của style.css nên đổi bảng màu là khu này đổi theo. */
 .launcher-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 6px;
   width: 100%;
-  padding: 0;
+  padding: 10px 10px 4px;
   font-family: var(--font-sans);
   line-height: var(--lh);
 }
 .launcher-sidebar .ui-btn {
-  /* Bỏ dáng nút: nền, viền bao, bo góc. Giữ lại hành vi bấm. */
   width: 100%;
   justify-content: flex-start;
-  gap: 8px;
-  padding: 11px 14px;
+  gap: 9px;
+  padding: 9px 12px;
   min-height: 0;
-  background: none;
-  border: none;
-  border-bottom: 1px solid var(--border-color);
-  border-radius: 0;
+  border-radius: 6px;
+  background-color: rgba(52, 211, 153, 0.05);
+  border: 1px solid rgba(52, 211, 153, 0.3);
   box-shadow: none;
   color: var(--accent-green);
-  font-size: calc(var(--panel-font-size) + 2px);
+  font-size: calc(var(--panel-font-size) + 1px);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  transition: background-color 0.15s, color 0.15s;
+  letter-spacing: 0.6px;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.launcher-sidebar .ui-btn > .fa-solid:first-child {
+  width: 14px;
+  text-align: center;
+  flex-shrink: 0;
+  font-size: calc(var(--panel-font-size) + 1px);
 }
 .launcher-sidebar .ui-btn:hover:not(:disabled) {
-  background-color: rgba(52, 211, 153, 0.07);
-  border-color: var(--border-glow);
+  background-color: rgba(52, 211, 153, 0.13);
+  border-color: rgba(52, 211, 153, 0.6);
 }
-/* Đang mở bảng tương ứng: gạch dọc bên trái + nền mờ, cùng ngôn ngữ với mục
-   đang chọn ở các panel khác, thay cho kiểu "nút đang nhấn" của hệ React. */
-.launcher-sidebar .ui-btn--active {
-  background-color: rgba(52, 211, 153, 0.1);
-  box-shadow: inset 3px 0 0 var(--accent-green);
-  color: var(--accent-green);
+/* Đang mở bảng tương ứng: đổ nền mint, chữ tối — tương phản mạnh để nhìn một
+   cái là biết bảng nào đang mở (đúng mẫu người dùng gửi). */
+.launcher-sidebar .ui-btn--active,
+.launcher-sidebar .ui-btn--active:hover:not(:disabled) {
+  background-color: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #06281d;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.22);
+}
+/* Chấm ghi luôn màu đỏ như nút REC thật; khi nền đổ mint thì chuyển về màu
+   chữ tối cho khỏi chói. */
+.launcher-sidebar__btn--rec > .fa-solid:first-child {
+  color: #ef5350;
+}
+.launcher-sidebar .ui-btn--active.launcher-sidebar__btn--rec > .fa-solid:first-child {
+  color: inherit;
 }
 .launcher-sidebar__label {
   flex: 1;
@@ -59,15 +70,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-/* Mũi tên dùng màu chữ phụ như .collapse-btn của panel, không dùng token React. */
-.launcher-sidebar__chevron {
-  font-size: 11px;
-  color: #cccccc;
-  flex-shrink: 0;
-}
-.launcher-sidebar .ui-btn--active .launcher-sidebar__chevron {
-  color: var(--accent-green);
 }
 
 /* ===== Bảng nổi kéo được (khởi chạy / ghi) =====

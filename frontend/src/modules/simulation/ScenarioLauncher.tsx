@@ -790,37 +790,38 @@ const ScenarioLauncher: React.FC = () => {
   // Khu vực này nằm trong DOM của màn hình bản đồ nên mang data-theme="dark" để token luôn tối.
   const sidebarBtnsPortal = sidebarContainer ? ReactDOM.createPortal(
     <div className="launcher-sidebar" data-theme="dark">
-      {/* Không dùng prop `icon`: các tiêu đề panel khác của thanh bên đều không
-          có icon, nên để icon thì chữ bị thụt vào và lệch hàng với
-          SIMULATION NODES / MAP / DISPLAY. */}
+      {/* Không có mũi tên: trạng thái "bảng nào đang mở" đã thể hiện bằng nền
+          mint đổ đặc (xem .ui-btn--active trong scenario-launcher.css), theo
+          đúng mẫu người dùng duyệt 22/12. */}
       <Button
         onClick={() => setIsLauncherOpen(prev => !prev)}
         active={isLauncherOpen}
+        icon="fa-play"
         aria-expanded={isLauncherOpen}
       >
         <span className="launcher-sidebar__label">{t('launcher.sidebar.launcher')}</span>
-        <i className={`fa-solid ${isLauncherOpen ? 'fa-chevron-left' : 'fa-chevron-right'} launcher-sidebar__chevron`} aria-hidden="true" />
       </Button>
 
       <Button
         onClick={() => setIsRecorderOpen(prev => !prev)}
         active={isRecorderOpen}
+        icon="fa-circle-dot"
+        className="launcher-sidebar__btn--rec"
         aria-expanded={isRecorderOpen}
       >
         <span className="launcher-sidebar__label">{t('launcher.sidebar.recorder')}</span>
         {recordingStatus === 'recording' && (
           <StatusBadge tone="danger" dot label={t('launcher.status.recording')} />
         )}
-        <i className={`fa-solid ${isRecorderOpen ? 'fa-chevron-left' : 'fa-chevron-right'} launcher-sidebar__chevron`} aria-hidden="true" />
       </Button>
 
       <Button
         onClick={() => setIsTimelineOpen(prev => !prev)}
         active={isTimelineOpen}
+        icon="fa-backward-fast"
         aria-expanded={isTimelineOpen}
       >
         <span className="launcher-sidebar__label">{t('launcher.sidebar.playback')}</span>
-        <i className={`fa-solid ${isTimelineOpen ? 'fa-chevron-down' : 'fa-chevron-up'} launcher-sidebar__chevron`} aria-hidden="true" />
       </Button>
     </div>,
     sidebarContainer
