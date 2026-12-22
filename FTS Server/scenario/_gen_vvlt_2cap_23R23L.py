@@ -144,6 +144,32 @@ def tach_tai(chuoi, moc):
     return chuoi[: i + 1], chuoi[i:]
 
 
+def chan_vuong_goc_bai_lan(net, stands, ben, s, truong_lan):
+    """Chan vuong goc tu vi tri do `s` (lat, lon) xuong BAI LAN cua ben.
+
+    Bai lan la doan noi hai dau _M va _E cua TXL tuong ung. Tra None neu chan
+    roi ra NGOAI doan (khi do noi thang la dung).
+    """
+    lan = stands[ben][truong_lan]
+    dau = [k for k in (f"N_TXL_{lan}_M", f"N_TXL_{lan}_E") if k in net["nodes"]]
+    if len(dau) != 2:
+        return None
+    a1 = (net["nodes"][dau[0]]["lat"], net["nodes"][dau[0]]["lon"])
+    a2 = (net["nodes"][dau[1]]["lat"], net["nodes"][dau[1]]["lon"])
+    co = math.cos(math.radians(s[0]))
+    ay, ax = (a1[0] - s[0]) * 111132.0, (a1[1] - s[1]) * 111320.0 * co
+    by, bx = (a2[0] - s[0]) * 111132.0, (a2[1] - s[1]) * 111320.0 * co
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy
+    if L2 <= 1.0:
+        return None
+    t = -(ax * dx + ay * dy) / L2
+    if not (0.0 <= t <= 1.0):
+        return None
+    fy, fx = ay + t * dy, ax + t * dx
+    return (s[0] + fy / 111132.0, s[1] + fx / (111320.0 * co))
+
+
 def duong_di_chi_tiet(net, chuoi, bang, stands):
     """[(lat, lon, spd_kt)] bam DUNG HINH HOC canh, khong noi thang nut-nut.
 
@@ -201,6 +227,16 @@ def duong_di_chi_tiet(net, chuoi, bang, stands):
         if hinh is None:                       # khong co canh -> noi thang
             p = nut(net, b, stands)
             hinh = [nut(net, a, stands), p]
+            # Mang dinh tuyen KHONG co canh nao noi vao ben do (do duoc 22/12:
+            # 0/78 canh co dau la STAND_*), ma doan cuoi dai toi 215-221 m. Noi
+            # thang se cat cheo vao ben — nguoi dung bao loi. Chen diem CHIEU
+            # VUONG GOC cua ben xuong bai lan lam diem RE, giong het cach da lam
+            # cho pha day lui: di doc bai lan toi ngang ben roi moi quay vao.
+            if b.startswith("STAND_"):
+                chan = chan_vuong_goc_bai_lan(net, stands, b[6:], p, "vet_lan_vao")
+                if chan is not None and G.haversine([chan[1], chan[0]],
+                                                    [p[1], p[0]]) > 5.0:
+                    hinh = [hinh[0], chan, p]
         if not ra:
             ra.append((hinh[0][0], hinh[0][1], max(G.toc_do_nut(net, a, bang), 5.0)))
         for p in hinh[1:]:
