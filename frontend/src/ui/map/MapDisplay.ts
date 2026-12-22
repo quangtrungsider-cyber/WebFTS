@@ -403,6 +403,46 @@ export class MapDisplay {
      * Set up map style selector event handlers
      * This connects the HTML select element to the map style changing logic
      */
+    /**
+     * Áp dụng một giá trị kiểu bản đồ (giá trị của <option>). Trả về true nếu
+     * đã áp dụng. Dùng chung cho bộ chọn trong Settings và bộ chọn ở panel
+     * trái — mọi xử lý riêng (bỏ qua placeholder/custom, gắn khoá API cho URL
+     * MapTiler) nằm ở đây để hai nơi không lệch nhau.
+     */
+    private applyStyleValue(value: string): boolean {
+        if (!value || value === 'custom') {
+            return false;
+        }
+        if (value.includes('api.maptiler.com') && value.endsWith('?key=')) {
+            const apiKeyInput = document.getElementById('maptiler-api-key-input') as HTMLInputElement;
+            const apiKey = apiKeyInput?.value.trim();
+            if (!apiKey) {
+                alert('MapTiler API key is required. Please enter your API key in Settings.');
+                return false;
+            }
+            this.changeMapStyle(value + apiKey);
+        } else {
+            this.changeMapStyle(value);
+        }
+        return true;
+    }
+
+    /**
+     * Đồng bộ lựa chọn sang bộ chọn còn lại để hai nơi luôn hiển thị cùng một
+     * kiểu bản đồ. Bỏ qua nếu bộ chọn kia không có mục tương ứng (panel trái
+     * cố tình không có mục "Custom Style JSON...").
+     */
+    private dongBoChonStyle(value: string, idDich: string): void {
+        const dich = document.getElementById(idDich) as HTMLSelectElement | null;
+        if (!dich) {
+            return;
+        }
+        const co = Array.from(dich.options).some(o => o.value === value);
+        if (co) {
+            dich.value = value;
+        }
+    }
+
     public setupStyleSelector(): void {
         const styleSelect = document.getElementById('map-style-select-modal') as HTMLSelectElement;
         const customStyleControl = document.getElementById('custom-style-control-modal');
@@ -448,31 +488,22 @@ export class MapDisplay {
         // Handle apply map style button - applies the selected style from dropdown
         if (applyMapStyleBtn) {
             applyMapStyleBtn.addEventListener('click', () => {
-                const selectedValue = styleSelect.value;
-
-                if (selectedValue === '' || selectedValue === 'custom') {
-                    // Don't apply if placeholder or custom is selected
-                    return;
+                if (this.applyStyleValue(styleSelect.value)) {
+                    this.dongBoChonStyle(styleSelect.value, 'map-style-select-panel');
                 }
+            });
+        }
 
-                const styleUrl = selectedValue;
-
-                // Handle MapTiler URLs that need API key
-                if (styleUrl.includes('api.maptiler.com') && styleUrl.endsWith('?key=')) {
-                    const apiKeyInput = document.getElementById('maptiler-api-key-input') as HTMLInputElement;
-                    const apiKey = apiKeyInput?.value.trim();
-
-                    if (!apiKey) {
-                        alert('MapTiler API key is required. Please enter your API key in the field above.');
-                        return;
-                    }
-
-                    // Append the API key to the URL
-                    const urlWithKey = styleUrl + apiKey;
-                    this.changeMapStyle(urlWithKey);
-                } else {
-                    // Change the map style without API key
-                    this.changeMapStyle(styleUrl);
+        // Bản sao của bộ chọn kiểu bản đồ đặt ở panel trái, để đổi nhanh mà
+        // không phải mở Settings. Khác bản trong Settings ở chỗ ÁP DỤNG NGAY
+        // khi chọn (không có nút Apply) -- đó là mục đích đặt nó ra ngoài.
+        // Dùng chung applyStyleValue() với nút Apply để hai nơi không bao giờ
+        // xử lý khác nhau (ví dụ quên gắn khoá API cho URL MapTiler).
+        const panelSelect = document.getElementById('map-style-select-panel') as HTMLSelectElement;
+        if (panelSelect) {
+            panelSelect.addEventListener('change', () => {
+                if (this.applyStyleValue(panelSelect.value)) {
+                    this.dongBoChonStyle(panelSelect.value, 'map-style-select-modal');
                 }
             });
         }
