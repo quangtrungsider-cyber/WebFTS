@@ -1,47 +1,63 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import '../styles/pages/training.css';
-import { PageHeader } from '../components/ui';
+import { PageHeader, StatusBadge } from '../components/ui';
 import { useI18n } from '../i18n';
 import { ClearanceComposer } from '../modules/training/ClearanceComposer';
-import { TrainingMapView } from '../modules/training/TrainingMapView';
 import { TrainingSessionPanel } from '../modules/training/TrainingSessionPanel';
+import { RadarScopeView } from '../modules/radar/RadarScopeView';
+import { TrainingTrafficSource } from '../ui/radar/sources/TrainingTrafficSource';
+import type { NavChart } from '../ui/radar/NavChart';
+import type { RadarSnapshot, RadarTrack } from '../ui/radar/TrafficSource';
+import { navChartApi } from '../services/navChartApi';
 import {
-    TrainingAircraft,
     TrainingApiError,
     TrainingStatus,
-    TrainingTraffic,
     trainingApi,
 } from '../services/trainingApi';
-import { logger } from '../utils/Logger';
 
 /**
  * Trang **Huấn luyện ATC** — buồng tập thời gian thực.
  *
  * Trang này nói chuyện với node Vatm-Engine THỨ HAI (cổng 1101x) qua
- * `/api/training/*`, không dùng luồng Socket.IO của màn hình Mô phỏng trực
- * tiếp. Đó là cả điểm của module: phiên tập chạy 1x và nhận huấn lệnh người nói
- * xen vào, trong khi nền tảng fast-time vẫn chạy 8x và giữ nguyên cam kết tái
- * lập kịch bản.
+ * `/api/training/*`, không dùng luồng Socket.IO của màn hình Mô phỏng trực tiếp.
+ * Đó là cả điểm của module: phiên tập chạy 1x và nhận huấn lệnh người nói xen
+ * vào, trong khi nền tảng fast-time vẫn chạy 8x và giữ nguyên cam kết tái lập
+ * kịch bản.
  *
- * Dữ liệu lấy bằng thăm dò định kỳ chứ không bằng Socket.IO: lớp Socket.IO hiện
- * có gắn chặt với proxy fast-time, nên đẩy dữ liệu huấn luyện qua đó sẽ trộn hai
- * nguồn vào cùng một kênh phát. 1 Hz là đủ cho buồng tập ở mức khung này; nếu về
- * sau cần mượt hơn thì mở một namespace Socket.IO RIÊNG, không dùng chung.
+ * Phần ra-đa dùng chung `modules/radar/RadarScopeView` — đúng bộ kết xuất mà
+ * trang Mô phỏng trực tiếp dùng, chỉ khác ở chỗ cắm `TrainingTrafficSource` thay
+ * vì nguồn Socket.IO. Trang này vì thế KHÔNG còn mã vẽ bản đồ nào của riêng nó.
+ *
+ * Màn hình là **buồng ra-đa tổng hợp nền đen**, không có bản đồ nền: kiểm soát
+ * viên không nhìn ảnh vệ tinh hay địa hình. Nền hải đồ (lộ điểm, sân bay, ranh
+ * giới vùng trời) nạp một lần lúc mở trang từ dữ liệu dẫn đường thật của dự án —
+ * xem `services/navChartApi.ts` để biết từng nguồn và vì sao chọn nguồn đó.
+ *
+ * Dữ liệu không lưu đi MỘT đường duy nhất: nguồn của buồng ra-đa thăm dò, rồi
+ * trang nhận lại qua `onSnapshot` để đổ vào bảng bên trái. Trước đây trang tự
+ * thăm dò thêm một lượt nữa — hai đường song song thì bảng và bản đồ lệch pha
+ * nhau, mà trong buồng điều hành thì đó là lỗi chứ không phải chi tiết nhỏ.
  */
 
-/** Nhịp thăm dò khi phiên đang chạy. */
-const POLL_INTERVAL_MS = 1000;
+/** Nhịp đọc lại TRẠNG THÁI node (không phải dữ liệu không lưu). */
+const STATUS_POLL_MS = 5000;
+/** Nhịp thăm dò dữ liệu không lưu của buồng ra-đa. */
+const TRAFFIC_POLL_MS = 1000;
 
 const TrainingAtcPage: React.FC = () => {
     const { t } = useI18n();
     const [status, setStatus] = useState<TrainingStatus | null>(null);
-    const [traffic, setTraffic] = useState<TrainingTraffic | null>(null);
+    const [snapshot, setSnapshot] = useState<RadarSnapshot | null>(null);
     const [selectedCallsign, setSelectedCallsign] = useState<string | null>(null);
+    const [navChart, setNavChart] = useState<NavChart | null>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-    const aircraft: TrainingAircraft[] = traffic?.aircraft ?? [];
+    // Nguồn phải sống đúng một lần cho cả vòng đời trang: dựng lại nguồn là dựng
+    // lại bản đồ, mà dựng lại bản đồ thì mất sạch vệt lịch sử đang tích.
+    const source = useMemo(() => new TrainingTrafficSource(TRAFFIC_POLL_MS), []);
+
+    const tracks: RadarTrack[] = snapshot?.tracks ?? [];
     const connected = Boolean(status?.link?.connected);
 
     const describe = (exc: unknown): string =>
@@ -55,45 +71,33 @@ const TrainingAtcPage: React.FC = () => {
         }
     }, []);
 
-    const refreshTraffic = useCallback(async () => {
-        try {
-            setTraffic(await trainingApi.traffic());
-        } catch (exc) {
-            // Thăm dò hỏng không được làm tràn màn hình bằng cảnh báo: node có
-            // thể vừa dừng, và trạng thái ở bảng bên trái đã nói điều đó rồi.
-            logger.warn('TrainingAtcPage', `Không đọc được dữ liệu phiên: ${describe(exc)}`);
-        }
-    }, []);
-
-    // Nạp trạng thái một lần khi mở trang.
+    // Trạng thái node đọc lại đều đặn: phiên có thể bị dừng từ nơi khác (máy này
+    // đồng thời chạy nền tảng khai thác), và lúc đó trang phải tự biết.
     useEffect(() => {
         void refreshStatus();
+        const timer = setInterval(() => void refreshStatus(), STATUS_POLL_MS);
+        return () => clearInterval(timer);
     }, [refreshStatus]);
 
-    // Chỉ thăm dò khi đã có kết nối — không gọi API vô ích lúc chưa dựng phiên.
+    // Nền hải đồ nạp MỘT lần: dữ liệu dẫn đường tĩnh, thăm dò lại chỉ tốn băng
+    // thông. Hỏng thì vẫn đặt một chart rỗng kèm danh sách nguồn chết, để màn hình
+    // biết đường khoá nhóm nút thay vì chờ mãi.
     useEffect(() => {
-        if (!connected) {
-            if (timerRef.current) {
-                clearInterval(timerRef.current);
-                timerRef.current = null;
-            }
-            return;
-        }
-        void refreshTraffic();
-        timerRef.current = setInterval(() => void refreshTraffic(), POLL_INTERVAL_MS);
+        let disposed = false;
+        void navChartApi.load().then(chart => {
+            if (!disposed) setNavChart(chart);
+        });
         return () => {
-            if (timerRef.current) clearInterval(timerRef.current);
-            timerRef.current = null;
+            disposed = true;
         };
-    }, [connected, refreshTraffic]);
+    }, []);
 
     const handleStart = async () => {
         setBusy(true);
         setError(null);
         try {
-            const result = await trainingApi.startSession();
-            setStatus(result);
-            await refreshTraffic();
+            setStatus(await trainingApi.startSession());
+            await source.refreshNow();
         } catch (exc) {
             setError(describe(exc));
         } finally {
@@ -106,17 +110,27 @@ const TrainingAtcPage: React.FC = () => {
         setError(null);
         try {
             setStatus(await trainingApi.stopSession(stopNode));
-            setTraffic(null);
             setSelectedCallsign(null);
         } catch (exc) {
             setError(describe(exc));
-            // Dù dừng hỏng vẫn phải đọc lại trạng thái thật: chỉ khi đó mới
-            // biết node còn chạy hay không.
+            // Dù dừng hỏng vẫn phải đọc lại trạng thái thật: chỉ khi đó mới biết
+            // node còn chạy hay không.
             await refreshStatus();
         } finally {
             setBusy(false);
         }
     };
+
+    // Sau khi phát huấn lệnh thì kéo ngay một lượt, đừng bắt người dùng chờ hết
+    // chu kỳ mới thấy tàu bay phản ứng.
+    const handleClearanceSent = useCallback(() => {
+        void source.refreshNow();
+    }, [source]);
+
+    const handleSnapshot = useCallback((next: RadarSnapshot) => setSnapshot(next), []);
+
+    const simTime = snapshot?.simTime ?? null;
+    const simSpeed = snapshot?.simSpeed ?? null;
 
     return (
         <div className="fts-page training-page">
@@ -128,11 +142,11 @@ const TrainingAtcPage: React.FC = () => {
             <div className="training-layout">
                 <TrainingSessionPanel
                     status={status}
-                    aircraft={aircraft}
+                    aircraft={tracks}
                     busy={busy}
                     error={error}
                     selectedCallsign={selectedCallsign}
-                    simSpeed={traffic?.sim?.speed}
+                    simSpeed={simSpeed ?? undefined}
                     onStart={handleStart}
                     onStop={handleStop}
                     onRefresh={refreshStatus}
@@ -141,17 +155,48 @@ const TrainingAtcPage: React.FC = () => {
                 />
 
                 <div className="training-main">
-                    <TrainingMapView
-                        aircraft={aircraft}
+                    <RadarScopeView
+                        source={source}
                         selectedCallsign={selectedCallsign}
                         onSelect={setSelectedCallsign}
-                        simTime={traffic?.sim?.simt}
-                        simSpeed={traffic?.sim?.speed}
-                    />
+                        onSnapshot={handleSnapshot}
+                        navChart={navChart}
+                    >
+                        {/* Nhãn hỗ trợ huấn luyện, không dùng cho khai thác thật */}
+                        <div className="radar-scope__badge">
+                            <StatusBadge tone="warning" label={t('header.nonOperational')} />
+                        </div>
+
+                        <div className="radar-scope__readout">
+                            <div>
+                                {t('training.map.aircraft')}: <strong>{tracks.length}</strong>
+                            </div>
+                            {simTime != null && (
+                                <div>
+                                    {t('training.map.simTime')}: <strong>{simTime.toFixed(0)}s</strong>
+                                    {simSpeed != null && ` (${simSpeed.toFixed(2)}x)`}
+                                </div>
+                            )}
+                            {selectedCallsign && (
+                                <div>
+                                    {t('training.map.selected')}: <strong>{selectedCallsign}</strong>
+                                </div>
+                            )}
+                            {/* Thiếu nền hải đồ thì phải nói ra. Một màn hình vắng
+                                lộ điểm mà không giải thích sẽ bị đọc thành "vùng
+                                này không có lộ điểm nào". */}
+                            {navChart && navChart.failedSources.length > 0 && (
+                                <div className="radar-scope__readout-warn">
+                                    {t('radar.navChart.failed')}: {navChart.failedSources.join(', ')}
+                                </div>
+                            )}
+                        </div>
+                    </RadarScopeView>
+
                     <ClearanceComposer
                         connected={connected}
-                        callsigns={aircraft.map(a => a.callsign)}
-                        onSent={refreshTraffic}
+                        callsigns={tracks.map(track => track.callsign)}
+                        onSent={handleClearanceSent}
                     />
                 </div>
             </div>

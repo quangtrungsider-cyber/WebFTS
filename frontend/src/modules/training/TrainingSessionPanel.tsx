@@ -1,7 +1,8 @@
 import React from 'react';
 import { Alert, Button, DefinitionList, Panel, StatusBadge } from '../../components/ui';
 import { useI18n } from '../../i18n';
-import type { TrainingAircraft, TrainingStatus } from '../../services/trainingApi';
+import type { TrainingStatus } from '../../services/trainingApi';
+import type { RadarTrack } from '../../ui/radar/TrafficSource';
 
 /**
  * Bảng điều khiển phiên: trạng thái node engine riêng + nút dựng/dừng phiên +
@@ -13,11 +14,16 @@ import type { TrainingAircraft, TrainingStatus } from '../../services/trainingAp
  *   của nền tảng fast-time. Đây là cam kết cách ly, nên phải nhìn được chứ
  *   không chỉ nằm trong tài liệu.
  * * **tốc độ mô phỏng** — phải là 1x. Thấy 8x nghĩa là đang nhìn nhầm node.
+ *
+ * Danh sách tàu bay nhận `RadarTrack[]` — đúng kiểu mà buồng ra-đa đang vẽ — chứ
+ * không gọi `/api/training/traffic` lần nữa. Hai đường lấy dữ liệu song song sẽ
+ * lệch pha nhau, và lúc đó bảng bên trái nói một đằng còn bản đồ vẽ một nẻo.
  */
 
 interface Props {
     status: TrainingStatus | null;
-    aircraft: TrainingAircraft[];
+    /** Vệt đang có, lấy thẳng từ lát cắt của buồng ra-đa. */
+    aircraft: RadarTrack[];
     busy: boolean;
     error: string | null;
     selectedCallsign: string | null;
@@ -175,12 +181,12 @@ export const TrainingSessionPanel: React.FC<Props> = ({
                                         {item.actype && <span className="training-side__type">{item.actype}</span>}
                                     </td>
                                     <td>
-                                        {item.altitude_ft != null
-                                            ? `FL${String(Math.round(item.altitude_ft / 100)).padStart(3, '0')}`
+                                        {item.altitudeFt != null
+                                            ? `FL${String(Math.round(item.altitudeFt / 100)).padStart(3, '0')}`
                                             : '—'}
                                     </td>
-                                    <td>{item.speed_kt != null ? `${Math.round(item.speed_kt)}` : '—'}</td>
-                                    <td>{item.track_deg != null ? `${Math.round(item.track_deg)}°` : '—'}</td>
+                                    <td>{item.groundSpeedKt != null ? `${Math.round(item.groundSpeedKt)}` : '—'}</td>
+                                    <td>{item.trackDeg != null ? `${Math.round(item.trackDeg)}°` : '—'}</td>
                                 </tr>
                             ))}
                         </tbody>

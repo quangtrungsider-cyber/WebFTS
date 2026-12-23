@@ -29,6 +29,7 @@ import { AircraftInteractionManager } from '../ui/map/aircraft/AircraftInteracti
 import { AircraftContextMenu } from '../ui/map/aircraft/AircraftContextMenu';
 import { RouteDrawingManager } from '../ui/map/routes/RouteDrawingManager';
 import { RangeAndBearingTool } from '../ui/map/RangeAndBearingTool';
+import { LiveRadarBridge } from '../ui/radar/LiveRadarBridge';
 import { CommandHandler } from '../data/CommandHandler';
 import { hienThongBao } from '../ui/ThongBaoModal';
 import { logger } from '../utils/Logger';
@@ -63,6 +64,12 @@ export class App {
     private aircraftContextMenu: AircraftContextMenu | null = null;
     private routeDrawingManager: RouteDrawingManager | null = null;
     private rangeAndBearingTool: RangeAndBearingTool | null = null;
+    /**
+     * Buồng ra-đa dùng chung với trang Huấn luyện ATC. Ở trang này nó CHỈ góp
+     * thêm vector tốc độ và vòng cự ly (hai lớp mà bộ kết xuất cũ không có), cả
+     * hai mặc định tắt. Xem `ui/radar/LiveRadarBridge.ts`.
+     */
+    private liveRadarBridge: LiveRadarBridge | null = null;
     private commandHandler: CommandHandler;
     private panelCollapseManager: PanelCollapseManager | null = null;
 
@@ -568,6 +575,8 @@ export class App {
             // Must happen here (not earlier) because the onRouteData handler calls
             // mapOverlay.updateRouteData(), which is null before the map style loads.
             this.socketManager.requestRouteCache();
+
+            this.initializeLiveRadarBridge();
         });
 
         // Set up style change callback to notify overlay and shape renderer
@@ -649,6 +658,40 @@ export class App {
         logger.debug('App', 'Aircraft creation manager initialized');
         logger.debug('App', 'Aircraft interaction manager initialized');
         logger.debug('App', 'Route drawing manager initialized');
+    }
+
+    /**
+     * Gắn buồng ra-đa dùng chung (`ui/radar/`) vào bản đồ của trang này.
+     *
+     * Đây là phần THÊM, không thay thế gì: bộ kết xuất cũ vẫn vẽ vệt, nhãn và vệt
+     * lịch sử như trước. Buồng ra-đa chung chỉ đóng góp vector tốc độ và vòng cự
+     * ly, cả hai mặc định tắt — xem `ui/radar/LiveRadarBridge.ts`.
+     *
+     * Bọc `try/catch` vì đúng lý do đó: trang Mô phỏng trực tiếp đang khai thác
+     * thật, nên một lỗi ở phần thêm tuyệt đối không được làm hỏng phần khởi tạo
+     * bản đồ vốn đã chạy tốt.
+     */
+    private initializeLiveRadarBridge(): void {
+        try {
+            const map = this.mapDisplay.getMap();
+            if (!map) return;
+
+            const centre = map.getCenter();
+            this.liveRadarBridge = new LiveRadarBridge(
+                map,
+                this.stateManager,
+                [centre.lng, centre.lat]
+            );
+            this.liveRadarBridge.start();
+        } catch (error) {
+            logger.error('App', 'Không gắn được buồng ra-đa dùng chung (bỏ qua):', error);
+            this.liveRadarBridge = null;
+        }
+    }
+
+    /** Buồng ra-đa dùng chung của trang này; `null` khi chưa gắn hoặc gắn hỏng. */
+    public getLiveRadarBridge(): LiveRadarBridge | null {
+        return this.liveRadarBridge;
     }
 
     /**

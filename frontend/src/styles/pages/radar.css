@@ -1,0 +1,188 @@
+/* src/styles/pages/radar.css — buồng ra-đa dùng chung (modules/radar/).
+ *
+ * Khác với các trang khác, khối này KHÔNG theo chủ đề sáng/tối của ứng dụng: màn
+ * hình ra-đa luôn nền tối. Đó không phải sở thích thẩm mỹ — kiểm soát viên đọc
+ * màn hình này hàng giờ trong phòng tối, và nền sáng làm mất hẳn độ tương phản
+ * của vệt. Vì vậy các màu dưới đây đặt cứng thay vì lấy token chủ đề.
+ *
+ * Màu của chính các vệt, nhãn, vector nằm trong `ui/radar/RadarTheme.ts`, không
+ * nằm ở đây: MapLibre vẽ bằng WebGL nên không đọc được biến CSS.
+ *
+ * `#060b10` dưới đây PHẢI khớp `DEFAULT_RADAR_PALETTE.background` trong
+ * `ui/radar/RadarTheme.ts` — đó là màu nền của chính style bản đồ tổng hợp. Lệch
+ * một sắc là hiện ra đường ghép ở mép canvas. */
+
+.radar-scope {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: #060b10;
+}
+
+.radar-scope__canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Thanh bật/tắt lớp ra-đa                                              */
+/* ------------------------------------------------------------------ */
+
+.radar-scope__toolbar {
+  position: absolute;
+  top: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: var(--radius-md);
+  background-color: rgba(6, 11, 16, 0.86);
+  backdrop-filter: blur(4px);
+}
+
+/* Một hàng = một nhóm lớp (vệt / nền hải đồ). */
+.radar-scope__toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Nhãn nhóm: đủ đọc được là xong, không được tranh chỗ với chính các nút. */
+.radar-scope__group-label {
+  min-width: 5.5rem;
+  color: rgba(148, 163, 184, 0.75);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Trên khung hẹp, thanh công cụ ở giữa sẽ che mất vệt; dồn về trái và cho xuống
+   dòng thay vì để nó chắn ngang màn hình. */
+@media (max-width: 900px) {
+  .radar-scope__toolbar {
+    left: var(--space-3);
+    right: var(--space-3);
+    transform: none;
+  }
+  .radar-scope__group-label {
+    min-width: 0;
+  }
+}
+
+.radar-chip {
+  padding: 2px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background-color: transparent;
+  color: rgba(203, 213, 225, 0.85);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.radar-chip:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #e2e8f0;
+}
+.radar-chip:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+/* Lớp đang bật — phải phân biệt được bằng cả màu nền lẫn màu chữ, không chỉ màu
+   nền, để người loạn sắc vẫn đọc được trạng thái. */
+.radar-chip.is-on {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+  font-weight: var(--fw-semibold);
+}
+/* Khoá vì chưa có dữ liệu dẫn đường. Mờ hẳn và đổi con trỏ, để người dùng hiểu đây
+   là "chưa có dữ liệu" chứ không phải nút hỏng. */
+.radar-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.radar-chip:disabled:hover {
+  border-color: rgba(148, 163, 184, 0.35);
+  color: rgba(203, 213, 225, 0.85);
+}
+
+.radar-scope__vector-length {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: rgba(203, 213, 225, 0.85);
+  font-size: var(--fs-sm);
+}
+.radar-scope__vector-length select {
+  padding: 1px 4px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: var(--radius-sm);
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-size: var(--fs-sm);
+}
+
+/* ------------------------------------------------------------------ */
+/* Lớp phủ góc màn hình (nhãn cảnh báo, đồng hồ phiên)                  */
+/* ------------------------------------------------------------------ */
+
+.radar-scope__badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.radar-scope__readout {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: var(--radius-sm);
+  background-color: rgba(6, 11, 16, 0.86);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: rgba(203, 213, 225, 0.8);
+}
+.radar-scope__readout strong {
+  color: #e2e8f0;
+  font-weight: var(--fw-semibold);
+}
+/* Nguồn nền hải đồ nạp hỏng — phải đọc được là cảnh báo, không lẫn vào số liệu. */
+.radar-scope__readout-warn {
+  color: #fbbf24;
+}
+
+/* MapLibre tự vẽ nút điều hướng theo nền sáng; chỉnh lại cho hợp nền tối. */
+.radar-scope .maplibregl-ctrl-group {
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.radar-scope .maplibregl-ctrl-group button + button {
+  border-top-color: rgba(148, 163, 184, 0.25);
+}
+.radar-scope .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) hue-rotate(180deg);
+}
+.radar-scope .maplibregl-ctrl-scale {
+  background-color: rgba(11, 15, 21, 0.75);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: rgba(203, 213, 225, 0.9);
+}
