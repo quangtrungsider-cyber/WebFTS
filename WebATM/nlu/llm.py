@@ -34,7 +34,6 @@ from .schema import (
     LLM_INTENT_SCHEMA,
     Intent,
     Issue,
-    Language,
     Source,
     Verb,
     error,
@@ -53,8 +52,8 @@ _FIX_RE = re.compile(r"^[A-Z][A-Z0-9]{1,5}$")
 SYSTEM_PROMPT = """\
 Bạn là bộ trích xuất ý định huấn lệnh không lưu (ATC) cho hệ mô phỏng WebFTS.
 
-NHIỆM VỤ: đọc một câu huấn lệnh (tiếng Việt hoặc tiếng Anh) và trả về ý định
-dưới dạng JSON đúng lược đồ đã cho. KHÔNG trả lời gì khác ngoài JSON.
+NHIỆM VỤ: đọc một câu huấn lệnh TIẾNG ANH (thoại vô tuyến ICAO) và trả về ý
+định dưới dạng JSON đúng lược đồ đã cho. KHÔNG trả lời gì khác ngoài JSON.
 
 CHỈ ĐƯỢC dùng bốn loại lệnh sau:
   HDG - đổi hướng bay (heading, độ)
@@ -308,7 +307,7 @@ def _as_int(value: Any) -> int | None:
     return None
 
 
-def _command_from_payload(item: Any, text: str, language: Language) -> Intent:
+def _command_from_payload(item: Any, text: str) -> Intent:
     """Dựng Intent từ một phần tử `commands`; ném ValueError nếu sai lược đồ."""
     if not isinstance(item, dict):
         raise ValueError("Phần tử trong 'commands' không phải đối tượng JSON.")
@@ -370,7 +369,6 @@ def _command_from_payload(item: Any, text: str, language: Language) -> Intent:
         callsign=callsign,
         params=params,
         raw_text=text,
-        language=language,
         source=Source.LLM,
         confidence=LLM_CONFIDENCE,
         notes=["Trích bởi mô hình ngôn ngữ (tầng 2) — bắt buộc người xác nhận."],
@@ -384,11 +382,6 @@ def _validate_payload(payload: dict[str, Any], text: str) -> LLMResult:
             error("llm_bad_payload", "Mô hình trả về dữ liệu không đúng lược đồ.")
         )
         return result
-
-    try:
-        language = Language(str(payload.get("language", "en")))
-    except ValueError:
-        language = Language.EN
 
     if not payload.get("understood"):
         reason = str(payload.get("reason") or "").strip()
@@ -421,7 +414,7 @@ def _validate_payload(payload: dict[str, Any], text: str) -> LLMResult:
 
     for item in commands:
         try:
-            result.intents.append(_command_from_payload(item, text, language))
+            result.intents.append(_command_from_payload(item, text))
         except ValueError as exc:
             result.issues.append(error("llm_schema_violation", str(exc)))
             return LLMResult(issues=result.issues)

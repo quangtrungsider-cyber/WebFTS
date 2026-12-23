@@ -5,9 +5,13 @@ bằng biểu thức chính quy: độ chính xác 100% trên các mẫu đã ph
 và quan trọng nhất là KHÔNG có chuyện cùng một câu cho ra hai kết quả khác
 nhau ở hai lần gọi. Tầng 2 (LLM) chỉ nhận phần dư mà tầng này không khớp.
 
+Chỉ phục vụ huấn lệnh **tiếng Anh** theo thoại vô tuyến ICAO: thoại ATC dùng
+tiếng Anh theo quy định, nên giữ thêm ngữ pháp tiếng Việt chỉ làm bộ phân tích
+phức tạp mà không dùng tới. Thông báo lỗi trả về cho kiểm soát viên vẫn là
+tiếng Việt — đó là văn bản giải thích, không phải thoại.
+
 Bộ phân tích chạy trên văn bản đã chuẩn hoá bởi `lexicon.normalize()` nên một
-bộ mẫu phục vụ được cả câu có dấu lẫn không dấu, và cả số đọc rời
-("two three four" / "không chín không") lẫn số viết thẳng.
+bộ mẫu phục vụ được cả số đọc rời ("two three four") lẫn số viết thẳng.
 """
 
 from __future__ import annotations
@@ -17,7 +21,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .lexicon import ICAO_ALPHABET, normalize, spell_letters
-from .schema import Intent, Issue, Language, Source, Verb, error
+from .schema import Intent, Issue, Source, Verb, error
 
 # ---------------------------------------------------------------------------
 # Số hiệu tàu bay
@@ -25,15 +29,13 @@ from .schema import Intent, Issue, Language, Source, Verb, error
 
 #: Cụm 2-3 chữ cái KHÔNG bao giờ là tiền tố hãng bay trong ngữ cảnh huấn lệnh.
 #: Đây chỉ là hàng rào thứ hai: hàng rào chính là việc `parse()` cắt bỏ các đoạn
-#: đã khớp mẫu động từ TRƯỚC khi dò số hiệu, nên "TOC 250" hay "BAY 090" không
+#: đã khớp mẫu động từ TRƯỚC khi dò số hiệu, nên "TO 180" hay "FL 090" không
 #: còn cơ hội bị đọc nhầm thành số hiệu tàu bay.
 _NOT_AIRLINE_PREFIX: frozenset[str] = frozenset(
     {
         "FL", "FT", "KT", "KTS", "NM", "KM", "UTC", "FPM",
         "TO", "AT", "ON", "IN", "BY", "OF", "AND", "THE",
-        "VE", "TOI", "DEN", "VA", "QUA", "LEN", "RA", "VAO", "BO",
-        "HDG", "ALT", "SPD", "DCT", "SPT",
-        "TOC", "DO", "BAY", "LY", "GIO", "MUC", "HA", "RE", "VS",
+        "HDG", "ALT", "SPD", "DCT", "VS",
     }
 )
 
@@ -94,29 +96,18 @@ def extract_callsigns(text: str) -> list[tuple[str, _Span]]:
 # Mẫu động từ
 # ---------------------------------------------------------------------------
 
-_TURN = {"LEFT": "left", "TRAI": "left", "RIGHT": "right", "PHAI": "right"}
+_TURN = {"LEFT": "left", "RIGHT": "right"}
 _VERTICAL = {
     "DESCEND": "descend",
     "DESCENT": "descend",
-    "HA": "descend",
-    "HA XUONG": "descend",
-    "GIAM DO CAO": "descend",
     "CLIMB": "climb",
-    "LEN": "climb",
-    "TANG": "climb",
     "MAINTAIN": "maintain",
-    "GIU": "maintain",
-    "DUY TRI": "maintain",
 }
 _ADJUST = {
     "REDUCE": "reduce",
-    "GIAM": "reduce",
     "INCREASE": "increase",
-    "TANG": "increase",
     "MAINTAIN": "maintain",
     "ADJUST": "maintain",
-    "GIU": "maintain",
-    "DUY TRI": "maintain",
 }
 
 
@@ -170,14 +161,6 @@ _PATTERNS: tuple[tuple[Verb, re.Pattern[str], Any], ...] = (
         ),
         _hdg_params,
     ),
-    (
-        Verb.HDG,
-        re.compile(
-            r"\b(?:RE|QUAY|CHUYEN|VONG)?\s*(?:(?P<turn>TRAI|PHAI)\s+)?(?:BAY\s+)?"
-            r"HUONG\s+(?P<val>\d{1,3})\b"
-        ),
-        _hdg_params,
-    ),
     # --- ALT --------------------------------------------------------------
     (
         Verb.ALT,
@@ -191,24 +174,8 @@ _PATTERNS: tuple[tuple[Verb, re.Pattern[str], Any], ...] = (
     (
         Verb.ALT,
         re.compile(
-            r"\b(?:(?P<vert>HA\s+XUONG|GIAM\s+DO\s+CAO|HA|LEN|TANG|GIU|DUY\s+TRI)\s+)?"
-            r"(?:TOI\s+|DEN\s+)?(?:MUC\s+BAY|FL)\s*(?P<fl>\d{2,3})\b"
-        ),
-        _alt_fl_params,
-    ),
-    (
-        Verb.ALT,
-        re.compile(
             r"\b(?P<vert>DESCEND|DESCENT|CLIMB|MAINTAIN)\s+(?:AND\s+MAINTAIN\s+)?"
             r"(?:TO\s+)?(?P<ft>\d{3,5})\s*(?:FEET|FT)\b"
-        ),
-        _alt_ft_params,
-    ),
-    (
-        Verb.ALT,
-        re.compile(
-            r"\b(?P<vert>HA\s+XUONG|HA|LEN|TANG|GIU|DUY\s+TRI)\s+(?:TOI\s+|DEN\s+)?"
-            r"(?P<ft>\d{3,5})\s*(?:BO|FEET|FT)\b"
         ),
         _alt_ft_params,
     ),
@@ -229,21 +196,6 @@ _PATTERNS: tuple[tuple[Verb, re.Pattern[str], Any], ...] = (
         ),
         _spd_params,
     ),
-    (
-        Verb.SPD,
-        re.compile(
-            r"\b(?:(?P<adj>GIAM|TANG|GIU|DUY\s+TRI)\s+)?TOC\s*DO\s+"
-            r"(?:TOI\s+|VE\s+|XUONG\s+|LEN\s+)?(?P<val>\d{2,3})\b"
-        ),
-        _spd_params,
-    ),
-    (
-        Verb.SPD,
-        re.compile(
-            r"\b(?P<adj>GIAM|TANG)\s+TOC\s+(?:VE\s+|XUONG\s+)?(?P<val>\d{2,3})\b"
-        ),
-        _spd_params,
-    ),
     # --- DCT --------------------------------------------------------------
     (
         Verb.DCT,
@@ -253,29 +205,18 @@ _PATTERNS: tuple[tuple[Verb, re.Pattern[str], Any], ...] = (
         ),
         _dct_params,
     ),
-    (
-        Verb.DCT,
-        re.compile(
-            r"\b(?:BAY\s+THANG|DI\s+THANG|THANG\s+DEN|THANG\s+TOI|TRUC\s+CHI|"
-            r"BAY\s+TRUC\s+TIEP)(?:\s+(?:TOI|DEN|VE|VAO))?\s+"
-            r"(?P<fix>[A-Z][A-Z0-9]{1,5})\b"
-        ),
-        _dct_params,
-    ),
 )
 
 #: Từ khoá "trần" — có mặt nghĩa là người dùng ĐỊNH ra lệnh đó nhưng thiếu trị
 #: số. Dùng để trả về "mơ hồ / thiếu giá trị" thay vì đẩy sang LLM đoán mò.
 _BARE_KEYWORDS: tuple[tuple[Verb, re.Pattern[str]], ...] = (
-    (Verb.HDG, re.compile(r"\b(?:HEADING|HDG|HUONG)\b")),
+    (Verb.HDG, re.compile(r"\b(?:HEADING|HDG)\b")),
     (
         Verb.ALT,
-        re.compile(
-            r"\b(?:FLIGHT\s+LEVEL|FL|MUC\s+BAY|DESCEND|DESCENT|CLIMB|HA\s+XUONG)\b"
-        ),
+        re.compile(r"\b(?:FLIGHT\s+LEVEL|FL|DESCEND|DESCENT|CLIMB)\b"),
     ),
-    (Verb.SPD, re.compile(r"\b(?:SPEED|TOC\s*DO|GIAM\s+TOC|TANG\s+TOC)\b")),
-    (Verb.DCT, re.compile(r"\b(?:DIRECT|TRUC\s+CHI|BAY\s+THANG|DI\s+THANG)\b")),
+    (Verb.SPD, re.compile(r"\b(?:SPEED)\b")),
+    (Verb.DCT, re.compile(r"\b(?:DIRECT)\b")),
 )
 
 
@@ -295,7 +236,6 @@ class GrammarResult:
 
     intents: list[Intent] = field(default_factory=list)
     issues: list[Issue] = field(default_factory=list)
-    language: Language = Language.EN
     normalized: str = ""
 
     @property
@@ -341,15 +281,14 @@ def parse(text: str) -> GrammarResult:
     Không bao giờ ném ngoại lệ ra ngoài: mọi trường hợp không hiểu được đều
     trả về qua `GrammarResult`.
     """
-    normalized, lang_code = normalize(text or "")
-    language = Language(lang_code)
-    result = GrammarResult(language=language, normalized=normalized)
+    normalized = normalize(text or "")
+    result = GrammarResult(normalized=normalized)
     if not normalized:
         return result
 
     # Thứ tự quan trọng: khớp mẫu động từ TRƯỚC, rồi mới dò số hiệu trên phần
-    # còn lại. Làm ngược lại thì "giảm tốc độ 180" sẽ bị cắt mất vì "DO 180"
-    # trông y hệt một số hiệu tàu bay.
+    # còn lại. Làm ngược lại thì "reduce speed 180" sẽ bị cắt mất vì một cụm
+    # "<2-3 chữ cái> <số>" bất kỳ trông y hệt một số hiệu tàu bay.
     matches = _collect_matches(normalized)
     body = _mask(normalized, [span for _, span, _ in matches])
     callsigns = extract_callsigns(body)
@@ -426,7 +365,6 @@ def parse(text: str) -> GrammarResult:
                 callsign=callsign,
                 params=params,
                 raw_text=text,
-                language=language,
                 source=Source.GRAMMAR,
                 confidence=1.0,
             )

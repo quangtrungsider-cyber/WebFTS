@@ -90,20 +90,20 @@ CASES: list[tuple[str, str, str, str, float]] = [
     #     LAVAN nên tới lúc phát lệnh (t=20 s) vệt bay thực đo được là 065°;
     #     phía ngắn hơn sang 234 vẫn là PHẢI (+169,6° đo được). ---
     ("VJC101", "A320", "VJC101 turn left heading 234", "hdg", 234),
-    ("HVN102", "A359", "HVN102 rẽ trái hướng 234", "hdg", 234),
+    ("HVN102", "A359", "HVN102 turn left heading 234", "hdg", 234),
     ("QTR103", "B77W", "QTR103 fly heading 234", "hdg", 234),
     # --- ALT: hạ từ FL300 xuống FL280 ---
     ("VJC201", "A320", "VJC201 descend flight level 280", "alt", 28000),
-    ("HVN202", "A359", "HVN202 hạ xuống mực bay 280", "alt", 28000),
+    ("HVN202", "A359", "HVN202 descend to flight level 280", "alt", 28000),
     ("QTR203", "B77W", "QTR203 descend flight level 280", "alt", 28000),
     # --- SPD: giảm từ 280 kt. B77W dùng 260 kt vì 210 kt KHÔNG đạt được ở
     #     FL300 (xem test_spd_below_engine_vmin_is_silently_unreachable). ---
     ("VJC301", "A320", "VJC301 reduce speed 210 knots", "spd", 210),
-    ("HVN302", "A359", "HVN302 giảm tốc độ 210 hải lý trên giờ", "spd", 210),
+    ("HVN302", "A359", "HVN302 reduce speed 210 knots", "spd", 210),
     ("QTR303", "B77W", "QTR303 reduce speed 260 knots", "spd", 260),
-    # --- DCT: bỏ qua XONUS, bay thẳng ITBAM ---
+    # --- DCT: bỏ qua XONUS, nối thẳng ITBAM ---
     ("VJC401", "A320", "VJC401 direct ITBAM", "dct", 0),
-    ("HVN402", "A359", "HVN402 bay thẳng ITBAM", "dct", 0),
+    ("HVN402", "A359", "HVN402 cleared direct ITBAM", "dct", 0),
     ("QTR403", "B77W", "QTR403 proceed direct ITBAM", "dct", 0),
 ]
 
@@ -168,8 +168,7 @@ def nlu_output() -> dict[str, dict]:
             "kind": kind,
             "target": target,
             "command": outcome.commands[0].engine_command,
-            "readback_vi": outcome.readback.vi,
-            "readback_en": outcome.readback.en,
+            "readback": outcome.readback.text,
             "warnings": list(outcome.readback.warnings),
         }
     return out
@@ -620,12 +619,12 @@ def test_spd_below_engine_vmin_is_silently_unreachable(sim):
 
 @pytest.mark.parametrize("callsign", [c[0] for c in CASES if c[3] == "hdg"])
 def test_engine_ignores_the_commanded_turn_direction(sim, nlu_output, callsign):
-    """PHÁT HIỆN 2 — "rẽ trái" trong readback KHÔNG tới được engine.
+    """PHÁT HIỆN 2 — "turn left" trong readback KHÔNG tới được engine.
 
     Lệnh `HDG` của engine chỉ nhận một trị số hướng, không có tham số chiều quay
     (xem `autopilot.py::selhdgcmd`). Tàu bay luôn quay theo phía ngắn hơn. Với
-    090 -> 234, phía ngắn hơn là PHẢI (+144°), nên câu readback "rẽ trái hướng
-    234" mô tả sai chiều quay thực tế.
+    090 -> 234, phía ngắn hơn là PHẢI (+144°), nên câu readback "turn left
+    heading 234" mô tả sai chiều quay thực tế.
 
     Vì vậy `readback.py`/`validator.py` nay cảnh báo `hdg_turn_direction_ignored`
     khi câu huấn lệnh có nêu chiều quay.
@@ -636,9 +635,7 @@ def test_engine_ignores_the_commanded_turn_direction(sim, nlu_output, callsign):
         f"{callsign}: tàu bay quay {rotation:+.1f}° (dương = phải)."
         " Phía ngắn hơn từ 090 sang 234 là phải, engine đã đi phía đó."
     )
-    said_left = "rẽ trái" in nlu_output[callsign]["readback_vi"] or (
-        "turn left" in nlu_output[callsign]["readback_en"]
-    )
+    said_left = "turn left" in nlu_output[callsign]["readback"]
     if said_left:
         assert any(
             "chiều quay" in w.lower() for w in nlu_output[callsign]["warnings"]

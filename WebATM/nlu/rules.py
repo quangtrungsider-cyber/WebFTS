@@ -330,13 +330,21 @@ def _check_direct(
     # nhưng ngoài đường bay thì engine từ chối ngay ở tầng phân tích tham số
     # ("<điểm> not found in the route of <tàu bay>"), điểm hoạt động KHÔNG đổi
     # và tàu bay tiếp tục bay tới điểm cũ — không có hiệu lực nào cả.
+    #
+    # Vì hậu quả là MẤT TRẮNG và hoàn toàn im lặng, trường hợp "chưa có dữ liệu
+    # đường bay" cũng phải TỪ CHỐI chứ không chỉ cảnh báo: không xác minh được
+    # thì không cho gửi. Cảnh báo ở đây từng là lỗ hổng — người dùng thấy
+    # status=ok, bấm xác nhận, rồi không có gì xảy ra.
     if route is None:
         issues.append(
-            warning(
-                "dct_route_unknown",
-                f"Chưa có dữ liệu đường bay của tàu bay này. Engine chỉ chuyển"
-                f" hướng tới điểm ĐÃ nằm trong đường bay hiện có; nếu {fix} không"
-                f" nằm trong đó, engine sẽ từ chối và huấn lệnh KHÔNG có hiệu lực.",
+            error(
+                "dct_route_unverified",
+                f"Chưa có dữ liệu đường bay của tàu bay này nên không xác minh"
+                f" được điểm {fix} có nằm trong đường bay hay không. Engine chỉ"
+                f" chuyển tới điểm ĐÃ có trong đường bay, nếu không thì lệnh bị"
+                f" từ chối và KHÔNG có hiệu lực nào — nên lệnh này bị chặn thay vì"
+                f" gửi đi may rủi. Hãy chọn/theo dõi tàu bay để engine gửi dữ liệu"
+                f" đường bay rồi thử lại.",
                 "fix",
             )
         )

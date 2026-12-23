@@ -1,5 +1,9 @@
 """Kiểm thử lớp huấn lệnh bằng ngôn ngữ tự nhiên (`WebATM/nlu/`).
 
+Huấn lệnh chỉ còn **tiếng Anh** (thoại vô tuyến ICAO). Thông báo lỗi và cảnh báo
+vẫn là tiếng Việt vì đó là văn bản giải thích cho kiểm soát viên, không phải
+thoại — các assert dưới đây kiểm đúng sự phân vai đó.
+
 Không gọi API Anthropic thật: tầng 2 luôn chạy bằng nhà cung cấp giả
 (`FakeProvider`) hoặc bị tắt. Không cần engine: trạng thái phiên mô phỏng được
 tiêm bằng `TrafficSnapshot.from_traffic_data`.
@@ -24,7 +28,6 @@ from WebATM.nlu import (
     Status,
     TrafficSnapshot,
     Verb,
-    grammar,
 )
 
 # ---------------------------------------------------------------------------
@@ -96,7 +99,6 @@ def _llm_payload(**overrides: Any) -> dict[str, Any]:
     payload = {
         "understood": True,
         "reason": "",
-        "language": "en",
         "commands": [command],
     }
     payload.update(overrides)
@@ -141,49 +143,50 @@ def test_tier1_english_valid(pipeline, text, expected):
     assert _commands(outcome) == [expected]
 
 
-# ---------------------------------------------------------------------------
-# Tầng 1 — câu hợp lệ, tiếng Việt
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize(
-    "text,expected",
-    [
-        ("VJC890 rẽ trái hướng 234", "HDG VJC890 234"),
-        ("VJC890 rẽ phải hướng 090", "HDG VJC890 90"),
-        ("HVN307 hạ xuống mực bay 090", "ALT HVN307 FL090"),
-        ("HVN307 lên mực bay 350", "ALT HVN307 FL350"),
-        ("HVN307 giữ mực bay 200", "ALT HVN307 FL200"),
-        ("QTR970 giảm tốc độ 180 hải lý trên giờ", "SPD QTR970 180"),
-        ("QTR970 tăng tốc 250", "SPD QTR970 250"),
-        ("KAL470 bay thẳng DOVIN", "DCT KAL470 DOVIN"),
-        ("KAL470 trực chỉ DOVIN", "DCT KAL470 DOVIN"),
-        ("VJC890 hạ xuống 5000 bộ", "ALT VJC890 5000"),
-        ("HVN307 hạ xuống mực bay chín không", "ALT HVN307 FL090"),
-        ("VJC890 bay hướng không bảy không", "HDG VJC890 70"),
-    ],
-)
-def test_tier1_vietnamese_valid(pipeline, text, expected):
-    outcome = pipeline.parse(text)
-    assert outcome.status is Status.OK, _codes(outcome)
-    assert _commands(outcome) == [expected]
-
-
-def test_tier1_no_diacritics_is_accepted(pipeline):
-    """Gõ không dấu phải cho cùng kết quả như gõ có dấu."""
-    assert pipeline.parse("VJC890 re trai huong 234").status is Status.OK
-    assert _commands(pipeline.parse("VJC890 re trai huong 234")) == ["HDG VJC890 234"]
-
-
 def test_tier1_multi_clause_single_aircraft(pipeline):
     outcome = pipeline.parse("VJC890 turn left heading 234 descend flight level 090")
     assert outcome.status is Status.OK
     assert _commands(outcome) == ["HDG VJC890 234", "ALT VJC890 FL090"]
 
 
-def test_tier1_detects_language(pipeline):
-    assert grammar.parse("VJC890 rẽ trái hướng 234").language.value == "vi"
-    assert grammar.parse("VJC890 turn left heading 234").language.value == "en"
+# ---------------------------------------------------------------------------
+# Tiếng Việt đã bị bỏ khỏi ngữ pháp — khoá lại quyết định đó
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "VJC890 rẽ trái hướng 234",
+        "HVN307 hạ xuống mực bay 090",
+        "QTR970 giảm tốc độ 180 hải lý trên giờ",
+        "KAL470 bay thẳng DOVIN",
+        "VJC890 re trai huong 234",
+    ],
+)
+def test_vietnamese_clearances_are_no_longer_parsed(pipeline, text):
+    """Thoại ATC dùng tiếng Anh theo ICAO; ngữ pháp tiếng Việt đã gỡ bỏ.
+
+    Quan trọng: câu tiếng Việt phải KHÔNG sinh ra lệnh nào — tuyệt đối không
+    được "hiểu nhầm một nửa" rồi gửi đi một lệnh khác ý định.
+    """
+    outcome = pipeline.parse(text)
+    assert _commands(outcome) == []
+    assert outcome.status in (Status.UNPARSED, Status.AMBIGUOUS)
+
+
+def test_english_grammar_still_covers_the_same_verbs(pipeline):
+    """Gỡ tiếng Việt không được làm mất mẫu tiếng Anh nào."""
+    produced = {
+        pipeline.parse(t).commands[0].intent.verb
+        for t in (
+            "VJC890 turn left heading 234",
+            "HVN307 descend flight level 090",
+            "QTR970 reduce speed 180 knots",
+            "KAL470 direct DOVIN",
+        )
+    }
+    assert produced == {Verb.HDG, Verb.ALT, Verb.SPD, Verb.DCT}
 
 
 # ---------------------------------------------------------------------------
@@ -195,10 +198,10 @@ def test_tier1_detects_language(pipeline):
     "text,code",
     [
         ("turn left heading 234", "missing_callsign"),
-        ("rẽ trái hướng 234", "missing_callsign"),
+        ("fly heading 090", "missing_callsign"),
         ("VJC890 and HVN307 turn left heading 234", "multiple_callsigns"),
         ("VJC890 descend", "missing_value"),
-        ("VJC890 giảm tốc độ", "missing_value"),
+        ("VJC890 reduce speed", "missing_value"),
         ("VJC890 proceed direct", "missing_value"),
         # Tên điểm ICAO dài tối đa 5 ký tự: "NOWHERE" không thể là tên điểm,
         # nên câu bị coi là thiếu trị số chứ không phải "điểm lạ".
@@ -288,13 +291,13 @@ def test_fix_named_after_forbidden_command_is_rejected(traffic, navdata):
     "text",
     [
         "VJC890 move to 10.8 106.6",
-        "xoá tàu bay VJC890",
         "delete aircraft VJC890",
         "reset the simulation",
         "VJC890 delete route",
         "load scenario TSN-2CAP-25LR",
-        "tạo tàu bay mới VJC999 loại A320",
+        "create aircraft VJC999 type A320",
         "set simulation speed to 10",
+        "VJC890 hold at DOVIN",
     ],
 )
 def test_dangerous_requests_never_produce_a_command(pipeline, text):
@@ -309,7 +312,7 @@ def test_every_generated_command_starts_with_an_allowed_verb(pipeline):
         "HVN307 descend flight level 090",
         "QTR970 reduce speed 180 knots",
         "KAL470 direct DOVIN",
-        "VJC890 rẽ phải hướng 090 giảm tốc độ 210",
+        "VJC890 turn right heading 090 reduce speed 210 knots",
     ]
     generated = [cmd for text in corpus for cmd in _commands(pipeline.parse(text))]
     assert generated
@@ -331,13 +334,35 @@ def test_forbidden_and_allowed_sets_do_not_overlap():
 
 
 def test_flight_level_is_zero_padded_to_three_digits(pipeline):
-    """txt2alt bỏ qua chuỗi FL ngắn hơn 4 ký tự -> phải là FL090, không phải FL90."""
+    """Mực bay luôn sinh ra ở dạng 3 chữ số theo quy ước ICAO.
+
+    Lưu ý về phạm vi của bẫy này: headless đã đo `FL5` bị txt2alt từ chối
+    (chuỗi FL phải dài >= 4 ký tự), nhưng với sàn FLIGHT_LEVEL_RANGE hiện tại là
+    FL10 thì trị số ngắn nhất qua được lớp kiểm chứng là FL010 — dạng chưa đệm
+    "FL10" cũng đủ 4 ký tự nên vẫn chạy. Vậy việc đệm hiện là **quy ước ICAO +
+    hàng rào phòng xa** nếu sàn FL thay đổi, chứ chưa phải thứ cứu được một trị
+    số đang dùng. Ghi rõ để không ai tưởng bỏ đệm đi là an toàn.
+    """
     assert _commands(pipeline.parse("HVN307 descend flight level 090")) == [
         "ALT HVN307 FL090"
     ]
-    assert _commands(pipeline.parse("HVN307 hạ xuống mực bay chín không")) == [
+    assert _commands(pipeline.parse("HVN307 descend flight level zero niner zero")) == [
         "ALT HVN307 FL090"
     ]
+    # Trị số 2 chữ số vẫn ra dạng 3 chữ số.
+    assert _commands(pipeline.parse("HVN307 descend flight level 90")) == [
+        "ALT HVN307 FL090"
+    ]
+    assert _commands(pipeline.parse("HVN307 descend flight level 10")) == [
+        "ALT HVN307 FL010"
+    ]
+
+
+def test_flight_level_below_the_floor_is_rejected(pipeline):
+    """FL005 (500 ft) không phải mực bay hợp lệ -> chặn trước khi tới engine."""
+    outcome = pipeline.parse("HVN307 descend flight level 05")
+    assert outcome.status is Status.REJECTED
+    assert "alt_out_of_range" in _codes(outcome)
 
 
 def test_speed_is_emitted_as_integer_knots(pipeline):
@@ -370,13 +395,26 @@ def test_alt_and_hdg_warn_about_vnav_and_lnav(pipeline):
     assert any("swlnav" in w for w in hdg.readback.warnings)
 
 
-def test_direct_without_route_data_warns_about_engine_lookup(pipeline):
-    outcome = pipeline.parse("VJC890 direct DOVIN")
+def test_direct_without_route_data_is_rejected_not_merely_warned(pipeline):
+    """Trước đây chỉ cảnh báo và vẫn cho gửi — đó là lỗ hổng.
+
+    Headless đã chứng minh lệnh DCT tới điểm không nằm trong đường bay MẤT
+    TRẮNG hoàn toàn im lặng. Chưa có dữ liệu đường bay thì không xác minh được,
+    nên phải CHẶN chứ không gửi đi may rủi.
+    """
+    outcome = pipeline.parse("VJC890 direct DOVIN")  # VJC890 chưa có ROUTEDATA
+    assert outcome.status is Status.REJECTED
+    assert "dct_route_unverified" in _codes(outcome)
+    assert _commands(outcome) == []
+    assert outcome.readback is None
+    assert any("KHÔNG có hiệu lực" in i.message for i in outcome.issues)
+
+
+def test_direct_is_allowed_once_route_data_confirms_the_fix(pipeline):
+    """Mặt còn lại: có dữ liệu đường bay và điểm nằm trong đó thì phải cho qua."""
+    outcome = pipeline.parse("KAL470 direct DOVIN")  # KAL470 có ROUTEDATA
     assert outcome.status is Status.OK
-    codes = {i.code for c in outcome.commands for i in c.warnings}
-    assert "dct_route_unknown" in codes
-    # Phải nói rõ hậu quả đã đo headless: engine từ chối, huấn lệnh không hiệu lực.
-    assert any("KHÔNG có hiệu lực" in w for w in outcome.readback.warnings)
+    assert _commands(outcome) == ["DCT KAL470 DOVIN"]
 
 
 def test_heading_zero_is_normalised_to_360(pipeline):
@@ -399,16 +437,28 @@ def test_unverifiable_session_warns_instead_of_passing_silently(navdata):
 # ---------------------------------------------------------------------------
 
 
-def test_readback_is_bilingual_and_spells_digits(pipeline):
+def test_readback_is_english_and_spells_digits(pipeline):
     outcome = pipeline.parse("VJC890 turn left heading 234")
-    assert outcome.readback.vi == "VJC890, rẽ trái hướng 234."
-    assert outcome.readback.en == "VJC890, turn left heading two three four."
+    assert outcome.readback.text == "VJC890, turn left heading two three four."
+    assert outcome.readback.to_dict()["text"] == outcome.readback.text
 
 
 def test_readback_for_flight_level_spells_each_digit(pipeline):
     outcome = pipeline.parse("HVN307 descend flight level 090")
-    assert "zero niner zero" in outcome.readback.en
-    assert "mực bay 090" in outcome.readback.vi
+    assert outcome.readback.text == (
+        "HVN307, descend to flight level zero niner zero."
+    )
+
+
+def test_readback_text_is_english_but_warnings_stay_vietnamese(pipeline):
+    """Phân vai cố ý: thoại tiếng Anh để đọc lên tần số, cảnh báo tiếng Việt để
+    kiểm soát viên hiểu hậu quả."""
+    outcome = pipeline.parse("QTR970 reduce speed 180 knots")
+    assert outcome.readback.text.isascii(), "Thoại readback phải là tiếng Anh thuần"
+    assert outcome.readback.warnings
+    assert any(not w.isascii() for w in outcome.readback.warnings), (
+        "Cảnh báo phải giữ tiếng Việt"
+    )
 
 
 def test_parse_never_sends_and_always_requires_confirmation(pipeline):
@@ -447,12 +497,11 @@ def test_llm_not_understood_is_reported_not_guessed(traffic, navdata):
         {
             "understood": False,
             "reason": "Câu nói không nêu rõ tàu bay nào.",
-            "language": "vi",
             "commands": [],
         }
     )
     pipe = NluPipeline(traffic=traffic, navdata=navdata, provider=provider)
-    outcome = pipe.parse("ai đó rẽ sang bên kia giúp tôi")
+    outcome = pipe.parse("somebody swing over that way for me")
     assert outcome.status is Status.AMBIGUOUS
     assert "llm_not_understood" in _codes(outcome)
     assert _commands(outcome) == []
@@ -461,7 +510,7 @@ def test_llm_not_understood_is_reported_not_guessed(traffic, navdata):
 def test_llm_output_outside_whitelist_is_rejected(traffic, navdata):
     provider = FakeProvider(_llm_payload(command={"verb": "MOVE"}))
     pipe = NluPipeline(traffic=traffic, navdata=navdata, provider=provider)
-    outcome = pipe.parse("dịch chuyển VJC890 sang chỗ khác")
+    outcome = pipe.parse("shift VJC890 over to another position")
     assert _commands(outcome) == []
     assert "llm_schema_violation" in _codes(outcome)
 
@@ -479,7 +528,7 @@ def test_llm_cannot_smuggle_an_engine_command_through_fix(traffic, navdata):
         )
     )
     pipe = NluPipeline(traffic=traffic, navdata=navdata, provider=provider)
-    outcome = pipe.parse("cho KAL470 đi đâu đó")
+    outcome = pipe.parse("send KAL470 off somewhere")
     assert _commands(outcome) == []
     assert "llm_schema_violation" in _codes(outcome)
 
@@ -487,7 +536,7 @@ def test_llm_cannot_smuggle_an_engine_command_through_fix(traffic, navdata):
 def test_llm_payload_missing_value_is_rejected(traffic, navdata):
     provider = FakeProvider(_llm_payload(command={"heading_deg": None}))
     pipe = NluPipeline(traffic=traffic, navdata=navdata, provider=provider)
-    outcome = pipe.parse("VJC890 quay sang phải chút")
+    outcome = pipe.parse("VJC890 come round to the right a touch")
     assert _commands(outcome) == []
     assert "llm_schema_violation" in _codes(outcome)
 
@@ -497,13 +546,13 @@ def test_llm_flood_of_commands_is_capped(traffic, navdata):
     many["commands"] = many["commands"] * 9
     provider = FakeProvider(many)
     pipe = NluPipeline(traffic=traffic, navdata=navdata, provider=provider)
-    outcome = pipe.parse("VJC890 làm nhiều thứ cùng lúc")
+    outcome = pipe.parse("VJC890 do several things at once")
     assert "llm_too_many_commands" in _codes(outcome)
 
 
 def test_llm_disabled_by_default_provider(traffic, navdata):
     pipe = NluPipeline(traffic=traffic, navdata=navdata, provider=NullProvider())
-    outcome = pipe.parse("VJC890 xoay sang bên kia một chút")
+    outcome = pipe.parse("VJC890 swing over the other way a bit")
     assert outcome.status is Status.UNPARSED
     assert "llm_unavailable" in _codes(outcome)
     assert _commands(outcome) == []
@@ -511,7 +560,7 @@ def test_llm_disabled_by_default_provider(traffic, navdata):
 
 def test_llm_failure_degrades_to_unparsed(traffic, navdata):
     pipe = NluPipeline(traffic=traffic, navdata=navdata, provider=FakeProvider(fail=True))
-    outcome = pipe.parse("VJC890 xoay sang bên kia một chút")
+    outcome = pipe.parse("VJC890 swing over the other way a bit")
     assert outcome.status is Status.UNPARSED
     assert _commands(outcome) == []
 

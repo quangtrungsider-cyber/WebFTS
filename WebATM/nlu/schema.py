@@ -85,11 +85,6 @@ class Severity(StrEnum):
     WARNING = "warning"
 
 
-class Language(StrEnum):
-    VI = "vi"
-    EN = "en"
-
-
 # ---------------------------------------------------------------------------
 # Kiểu dữ liệu
 # ---------------------------------------------------------------------------
@@ -141,7 +136,6 @@ class Intent:
     callsign: str
     params: dict[str, Any] = field(default_factory=dict)
     raw_text: str = ""
-    language: Language = Language.EN
     source: Source = Source.GRAMMAR
     confidence: float = 1.0
     notes: list[str] = field(default_factory=list)
@@ -152,7 +146,6 @@ class Intent:
             "callsign": self.callsign,
             "params": dict(self.params),
             "raw_text": self.raw_text,
-            "language": self.language.value,
             "source": self.source.value,
             "confidence": self.confidence,
             "notes": list(self.notes),
@@ -177,10 +170,6 @@ class Intent:
         if not isinstance(params, dict):
             raise ValueError("Trường 'params' phải là một đối tượng JSON.")
         try:
-            language = Language(str(data.get("language", "en")))
-        except ValueError:
-            language = Language.EN
-        try:
             source = Source(str(data.get("source", "grammar")))
         except ValueError:
             source = Source.GRAMMAR
@@ -190,7 +179,6 @@ class Intent:
             callsign=callsign,
             params=params,
             raw_text=str(data.get("raw_text", "")),
-            language=language,
             source=source,
             confidence=float(data.get("confidence", 1.0)),
             notes=[str(n) for n in notes],
@@ -228,14 +216,19 @@ class ValidatedCommand:
 
 @dataclass
 class Readback:
-    """Câu đọc lại để người dùng xác nhận trước khi gửi lệnh đi."""
+    """Câu đọc lại để người dùng xác nhận trước khi gửi lệnh đi.
 
-    vi: str
-    en: str
+    `text` là thoại tiếng Anh theo Annex 10 — thứ kiểm soát viên đọc lại.
+    `warnings` là giải thích hậu quả bằng tiếng Việt — thứ kiểm soát viên đọc
+    để hiểu, không phải để phát lên tần số. Hai loại văn bản này khác nhau về
+    mục đích nên cố ý để khác ngôn ngữ.
+    """
+
+    text: str
     warnings: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
-        return {"vi": self.vi, "en": self.en, "warnings": list(self.warnings)}
+        return {"text": self.text, "warnings": list(self.warnings)}
 
 
 @dataclass
@@ -285,7 +278,6 @@ LLM_INTENT_SCHEMA: dict[str, Any] = {
             "type": "string",
             "description": "Nếu understood=false: lý do ngắn gọn, tiếng Việt.",
         },
-        "language": {"type": "string", "enum": ["vi", "en"]},
         "commands": {
             "type": "array",
             "description": "Danh sách ý định trích được; rỗng nếu understood=false.",
@@ -358,6 +350,6 @@ LLM_INTENT_SCHEMA: dict[str, Any] = {
             },
         },
     },
-    "required": ["understood", "reason", "language", "commands"],
+    "required": ["understood", "reason", "commands"],
     "additionalProperties": False,
 }

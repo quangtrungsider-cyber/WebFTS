@@ -8,6 +8,17 @@
 Người dùng **gõ** một câu huấn lệnh kiểu kiểm soát viên, hệ thống hiểu → sinh
 lệnh engine → **bắt người xác nhận (readback)** → mới gửi.
 
+**Chỉ nhận huấn lệnh tiếng Anh** theo thoại vô tuyến ICAO — thoại ATC dùng tiếng
+Anh theo quy định, nên giữ thêm ngữ pháp tiếng Việt chỉ làm bộ phân tích phức tạp
+mà không dùng tới. Phân vai ngôn ngữ trong gói này:
+
+| Loại văn bản | Ngôn ngữ | Vì sao |
+|---|---|---|
+| Câu huấn lệnh gõ vào | Tiếng Anh | Thoại vô tuyến theo Annex 10 |
+| `readback.text` | Tiếng Anh | Chính là câu đọc lên tần số |
+| `Issue.message`, `readback.warnings` | **Tiếng Việt** | Văn bản giải thích hậu quả cho kiểm soát viên đọc, KHÔNG phải thoại |
+| Chú thích mã, tài liệu | **Tiếng Việt** | Quy ước dự án |
+
 ---
 
 ## 1. Kiến trúc bốn tầng
@@ -18,7 +29,7 @@ lệnh engine → **bắt người xác nhận (readback)** → mới gửi.
    ┌────────▼─────────────────────────────────────────────┐
    │ Tầng 1 — grammar.py     BỘ PHÂN TÍCH TẤT ĐỊNH        │
    │   regex/văn phạm, KHÔNG gọi LLM, độ trễ ~0            │
-   │   phủ toàn bộ mẫu huấn lệnh ICAO chuẩn, VI + EN       │
+   │   phủ toàn bộ mẫu huấn lệnh ICAO chuẩn (tiếng Anh)    │
    └────────┬─────────────────────────┬────────────────────┘
        khớp │                         │ không khớp
             │              ┌──────────▼────────────────────┐
@@ -33,7 +44,7 @@ lệnh engine → **bắt người xác nhận (readback)** → mới gửi.
    │   chặn các bẫy engine đã trả giá trong dự án           │
    └────────┬───────────────────────────────────────────────┘
    ┌────────▼───────────────────────────────────────────────┐
-   │ Tầng 4 — readback.py    câu đọc lại song ngữ            │
+   │ Tầng 4 — readback.py    câu đọc lại (thoại tiếng Anh)   │
    │   KHÔNG tự gửi lệnh. Chờ NGƯỜI xác nhận.               │
    └────────────────────────────────────────────────────────┘
 ```
@@ -41,7 +52,7 @@ lệnh engine → **bắt người xác nhận (readback)** → mới gửi.
 | Tệp | Vai trò |
 |---|---|
 | `schema.py` | Lược đồ dùng chung: `Verb`, `Intent`, `Issue`, `ParseOutcome`, danh sách trắng/đen, lược đồ JSON cho LLM |
-| `lexicon.py` | Từ vựng + chuẩn hoá: bảng chữ cái ICAO, số đọc rời (VI/EN), bỏ dấu tiếng Việt |
+| `lexicon.py` | Từ vựng + chuẩn hoá: bảng chữ cái ICAO, số đọc rời |
 | `grammar.py` | Tầng 1 — bộ phân tích tất định |
 | `llm.py` | Tầng 2 — `LLMProvider` trừu tượng + 3 cài đặt sẵn |
 | `validator.py` | Tầng 3 — điều phối: danh sách trắng, số hiệu tàu bay, hàng rào cuối |
@@ -64,20 +75,19 @@ hơn: **cùng một câu luôn cho cùng một kết quả**. LLM chỉ còn vi�
 
 Chỉ bốn lệnh. Mọi thứ khác bị từ chối.
 
-| Lệnh | Chuỗi engine sinh ra | Ví dụ câu EN | Ví dụ câu VI |
-|---|---|---|---|
-| `HDG` | `HDG VJC890 234` | "VJC890 turn left heading 234" | "VJC890 rẽ trái hướng 234" |
-| `ALT` | `ALT HVN307 FL090` | "HVN307 descend flight level 090" | "HVN307 hạ xuống mực bay 090" |
-| `SPD` | `SPD QTR970 180` | "QTR970 reduce speed 180 knots" | "QTR970 giảm tốc độ 180 hải lý/giờ" |
-| `DCT` | `DCT KAL470 DOVIN` | "KAL470 direct DOVIN" | "KAL470 bay thẳng DOVIN" |
+| Lệnh | Chuỗi engine sinh ra | Ví dụ câu huấn lệnh |
+|---|---|---|
+| `HDG` | `HDG VJC890 234` | "VJC890 turn left heading 234" |
+| `ALT` | `ALT HVN307 FL090` | "HVN307 descend flight level 090" |
+| `SPD` | `SPD QTR970 180` | "QTR970 reduce speed 180 knots" |
+| `DCT` | `DCT KAL470 DOVIN` | "KAL470 direct DOVIN" |
 
 Tầng 1 nhận được cả:
 
 * số hiệu viết thẳng (`VJC890`) lẫn đọc theo bảng chữ cái ICAO
   ("victor juliett charlie eight nine zero");
-* trị số viết thẳng (`234`) lẫn đọc rời ("two three four", "không chín không");
-* câu có dấu lẫn không dấu ("rẽ trái" = "re trai");
-* đơn vị `ft` / `FL` / `kt` / "bộ" / "hải lý trên giờ";
+* trị số viết thẳng (`234`) lẫn đọc rời ("two three four", "zero niner zero");
+* đơn vị `feet` / `FL` / `knots`;
 * nhiều mệnh đề trong một câu cho **cùng một** tàu bay
   ("VJC890 turn left heading 234 descend flight level 090" → 2 lệnh).
 
@@ -202,7 +212,7 @@ Cả hai route **đều yêu cầu đăng nhập** như mọi route khác trong
 Hiểu câu, kiểm chứng, trả readback. **KHÔNG gửi gì tới engine.**
 
 ```jsonc
-// → { "text": "VJC890 rẽ trái hướng 234" }
+// → { "text": "VJC890 turn left heading 234" }
 // ←
 {
   "status": "ok",                    // ok | ambiguous | rejected | unparsed
@@ -217,9 +227,11 @@ Hiểu câu, kiểm chứng, trả readback. **KHÔNG gửi gì tới engine.**
                  "message": "HDG đặt swlnav = False: ..." }]
   }],
   "readback": {
-    "vi": "VJC890, rẽ trái hướng 234.",
-    "en": "VJC890, turn left heading two three four.",
-    "warnings": ["HDG đặt swlnav = False: ..."]
+    // Thoại tiếng Anh — thứ kiểm soát viên đọc lên tần số.
+    "text": "VJC890, turn left heading two three four.",
+    // Giải thích hậu quả bằng tiếng Việt — để hiểu, không phải để phát.
+    "warnings": ["HDG đặt swlnav = False: ...",
+                 "Chiều quay không được truyền xuống engine..."]
   },
   "issues": [],
   "confirmation_token": "1798006662.5cee6c56...",
@@ -260,16 +272,16 @@ pipe = NluPipeline(
     navdata=StaticNavigationData(["DOVIN", "NOBID"]),
     use_llm=False,                                   # chỉ chạy tầng tất định
 )
-outcome = pipe.parse("VJC890 rẽ trái hướng 234")
+outcome = pipe.parse("VJC890 turn left heading 234")
 print(outcome.status, [c.engine_command for c in outcome.commands])
-print(outcome.readback.vi)
+print(outcome.readback.text)
 ```
 
 ## 7. Kiểm thử
 
 ```bash
-python -m pytest -q                            # 119 ca (78 logic + 41 headless)
-python -m pytest tests/test_nlu.py -q          # 78 ca, thuần logic, ~0,5 s
+python -m pytest -q                            # 114 ca (73 logic + 41 headless)
+python -m pytest tests/test_nlu.py -q          # 73 ca, thuần logic, ~0,5 s
 python -m pytest tests/test_nlu_headless.py -q # 41 ca, CHẠY ENGINE THẬT, ~8 s
 python -m pytest -q -m "not headless"          # bỏ phần cần engine
 ```
