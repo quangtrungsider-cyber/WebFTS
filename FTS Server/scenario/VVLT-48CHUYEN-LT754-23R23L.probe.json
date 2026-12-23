@@ -1,7 +1,7 @@
 {
  "ten": "VVLT-48CHUYEN-LT754-23R23L.probe",
  "buoc": "Phase 2 — BADA probe (do dt tu IAF toi LT754 bang mo phong that)",
- "ngay_do": "2026-12-22",
+ "ngay_do": "2026-12-23",
  "SEED": 20261222,
  "T_base": 960.0,
  "T_base_cach_tinh": "lam tron LEN boi 30 s cua max_(k=2..24)(dt[k] - (k-1)*150), ket qua thoa moi t_spawn >= 0",
@@ -690,8 +690,8 @@
    "transition": "Transition TEGAR",
    "so_waypoint": 16,
    "so_waypoint_toi_LT754": 6,
-   "dt_to_LT754_s": 927.71,
-   "t_spawn_s": 3332.29,
+   "dt_to_LT754_s": 929.5,
+   "t_spawn_s": 3330.5,
    "t_target_LT754_s": 4260.0,
    "alt_tai_LT754_ft": 3000.0,
    "ias_tai_LT754_kt": 165.5,
@@ -699,12 +699,12 @@
    "trang_thai_tha": {
     "lat": 11.6036111,
     "lon": 108.1386111,
-    "alt_ft": 13500.0,
+    "alt_ft": 13000.0,
     "ias_kt": 250.0,
     "hdg_do": 225.2
    },
-   "dt_tu_IAF_do_duoc_s": 927.71,
-   "cu_ly_cuc_tieu_toi_LT754_m": 9.2,
+   "dt_tu_IAF_do_duoc_s": 929.5,
+   "cu_ly_cuc_tieu_toi_LT754_m": 9.1,
    "khoa_to_hop": "BIXEX9P-A321",
    "loi_do": null
   },

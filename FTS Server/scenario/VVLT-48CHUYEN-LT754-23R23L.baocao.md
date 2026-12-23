@@ -1,5 +1,21 @@
 # Báo cáo nghiệm thu — VVLT-48CHUYEN-LT754-23R23L
 
+> ## ⚠ BÁO CÁO NÀY ĐÃ CŨ — CHƯA VIẾT LẠI THEO BẢN 23/12/2026
+>
+> Kịch bản đã được **sinh lại ngày 23/12/2026** theo bộ hồ sơ thiết kế **V4.1**:
+> cao độ ngưỡng 23R đổi **50,0 → 61,617 m** (Bảng 5 của Thuyết minh PTB V4.1),
+> SID `NIXIV 9M` / `ANHOA 9M` đổi **`LT820` → `LT810`**, và bộ KMZ phương thức
+> thay bằng bản **22/12**. Mọi số liệu dưới đây đo trên **bản cũ**.
+>
+> | | Báo cáo này | Bản 23/12/2026 |
+> |---|---|---|
+> | Kết quả kiểm chứng | 15/17 ĐẠT, 2 KHÔNG ĐẠT | **18 mục, 18 ĐẠT, 0 KHÔNG ĐẠT** |
+> | Cao độ vượt ngưỡng 23R | 214 ft (= +11,9 ft trên mặt đường thật) | **250,7–252,8 ft (= +48,5…+50,6 ft)** |
+>
+> Số liệu đúng hiện nằm ở `VVLT-48CHUYEN-LT754-23R23L.kiemchung.json` (18/18) và
+> `docs/LT_TSN_V4_1_CHANGELOG_FOR_WEBFTS.md`. Báo cáo nghiệm thu này cần được
+> viết lại — **chưa làm**.
+
 **Kịch bản:** 48 chuyến tại Long Thành (VVLT), cấu hình `LT2_C2_23R_ARR_23L_DEP` — 24 chuyến
 hạ cánh 23R qua điểm hội tụ **LT754** giãn cách 150 s, 24 chuyến cất cánh 23L theo SID `*9M`.
 

@@ -12,8 +12,9 @@ import { replay } from './replay';
 import { misc } from './misc';
 import { atwi } from './atwi';
 import { scenarioData } from './scenarioData';
+import { training } from './training';
 
-const PAGES = [dashboard, auth, studies, simulation, scenarios, aixm, kpi, replay, misc, atwi, scenarioData];
+const PAGES = [dashboard, auth, studies, simulation, scenarios, aixm, kpi, replay, misc, atwi, scenarioData, training];
 
 export const pagesVi: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.vi));
 export const pagesEn: Record<string, string> = Object.assign({}, ...PAGES.map(p => p.en));

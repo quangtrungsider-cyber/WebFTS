@@ -94,9 +94,9 @@ def chuoi_tu_LT754(proc, r):
            f"IAP dau chang ({p.get('start_alt_raw')})")] + full[idx:]
     # Hai diem cuoi (cham banh + chay xa) ha ve 0 ft cho KHOP voi pha MOVE mat
     # dat cua bo sinh. Bat buoc phai lam o DAY chu khong chi trong generator:
-    # neu hieu chuan do tren chuoi ket thuc 164 ft con kich ban bay ve 0 ft thi
-    # hinh thai ha thap doi, moc 204 s khong con dung va tau bi TUT 109 ft ngay
-    # luc chuyen giao (do duoc 22/12).
+    # neu hieu chuan do tren chuoi ket thuc o cao do nguong (202 ft tu 23/12,
+    # truoc do 164 ft) con kich ban bay ve 0 ft thi hinh thai ha thap doi, moc
+    # 204 s khong con dung va tau bi TUT ngay luc chuyen giao (do duoc 22/12).
     ra = [x[:3] + (0.0 if i >= len(ra) - 2 else x[3],) + x[4:]
           for i, x in enumerate(ra)]
 
@@ -145,8 +145,9 @@ def main():
 
     thr = (r["duong_chc"]["23R"]["nguong_lat"], r["duong_chc"]["23R"]["nguong_lon"])
     # Moc MAT DAT cua kich ban la 0 ft (xem ghi chu trong chuoi_tu_LT754), nen
-    # AGL phai do so voi 0, khong phai so voi cao do nguong 164 ft. De 164 thi
-    # AGL am 164 ft va moc cham banh bi bat som o 189 ft (do duoc 22/12).
+    # AGL phai do so voi 0, khong phai so voi cao do nguong 23R (202,15 ft theo
+    # Bang 5 V4.1; truoc 23/12 la 164 ft). Tru cao do nguong thi AGL am dung
+    # bang tri do va moc cham banh bi bat som (do duoc 22/12 o 189 ft).
     thr_ft = 0.0
     d_nm = G.haversine([chuoi[0][1], chuoi[0][2]], [thr[1], thr[0]]) / 1852.0
     print(f"\n{FIX_THA} cach nguong 23R: {d_nm:.2f} NM (dac ta: 10,51 NM)")

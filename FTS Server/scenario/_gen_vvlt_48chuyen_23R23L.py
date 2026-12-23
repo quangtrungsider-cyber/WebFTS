@@ -86,7 +86,8 @@ chuyen den deu lech tam ben 92-100 m. Engine KHONG co khai niem cao do san bay.
 Vi vay:
  *  MAC DINH (`--cao-do 0`): pha MAT DAT (CRE + MOVE) phat 0 ft, va hai diem cuoi
     cua chuoi bay (cham banh + chay xa) cung duoc ha ve 0 ft de khong co buoc
-    tut 164 ft luc ban giao — y het VVLT-2CAP. Day la ban duoc giao nop.
+    tut cao do nguong (202 ft tu 23/12 theo Bang 5 V4.1; truoc do 164 ft) luc
+    ban giao — y het VVLT-2CAP. Day la ban duoc giao nop.
  *  `--cao-do that`: giu nguyen truong cao do that duoi day, de KHAO SAT /
     doi chieu khi engine duoc va. Kich ban sinh ra o che do nay NAP DUOC va du
     48 tau, nhung tau khong dung yen duoc tai ben va tai diem cho.
@@ -94,8 +95,8 @@ Vi vay:
 Truong cao do that (van dung cho DIEM ROI DAT cua SID o ca hai che do):
  (a) Diem nam TREN mat duong CHC (chieu doc trong [0, 4000] m, lech ngang
      <= 35 m): NOI SUY TUYEN TINH theo cu ly doc giua hai dau duong.
-        23L: THR 60,2 m -> DER 46,8 m  (Elev_m THAT cua runway_labels.geojson)
-        23R: THR 50,0 m -> DER 50,0 m  (xem canh bao ben duoi)
+        23L: THR 60,162 m -> DER 46,785 m   (Bang 5 V4.1 / AIP SUP 61/26)
+        23R: THR 61,617 m -> DER 46,805 m   (Bang 5 V4.1 / ACV 06/8/2026)
  (b) Diem con lai (duong lan, bai lan, ben do): NGHICH DAO BINH PHUONG CU LY
      (IDW, p = 2) tren 3 moc gan nhat trong tap 32 moc co so lieu that: 28 cao
      do ben do (`stands[].cao_do_m`, goc Elevation_m cua 04b, 45,6-57,3 m) + 4
@@ -105,10 +106,13 @@ Truong cao do that (van dung cho DIEM ROI DAT cua SID o ca hai che do):
      N_B_B1 59,1 m -> diem lineup 60,1 m (buoc doi cao do lon nhat giua hai lenh
      MOVE lien tiep: 12 ft).
 
- >> CANH BAO (can_xac_nhan): 50,0 m cua hai dau 23R la GIA TRI MAC DINH cua KML
+ >> DA VA 23/12/2026: truoc do hai dau 23R ghi 50,0 m — GIA TRI MAC DINH cua KML
     quy hoach (moi nguong 'Master Plan' deu ghi tron 50,0 m, khong co thuoc tinh
-    Elev_m) — ho so luat da gan can_xac_nhan. Con 60,2 / 46,8 m cua 23L va 28
-    cao do ben la so lieu THAT.
+    Elev_m), ho so luat da gan can_xac_nhan dung cho do. Bang 5 cua "2026.12.23
+    Thuyet minh PTB VT cum LT-TSN_V4.1" cho tri CONG BO cho ca bon nguong, nen
+    can_xac_nhan da duoc go. Cao do san bay: LT-1 60,0 m, LT-2 61,6 m (202 ft).
+    Lech so voi ban cu tai nguong 23R: +11,617 m = +38,1 ft — toan bo ho so
+    tiep can chot (duong 3,0 do, TCH 50 ft) da dung lai tren moc nay.
  >> Cach noi suy (tuyen tinh tren CHC, IDW ngoai CHC) la DIEN GIAI KY THUAT,
     khong phai so lieu cong bo — da ghi can_xac_nhan trong plan.json.
  >> Con mot he qua nua neu dung cao do that: `DataProcessor.ts` chi an nhan cao
@@ -649,7 +653,8 @@ def do_moc_ha_canh(r, proc, to_hop, song_song, lam_lai, ghim_0):
     thr = [r["duong_chc"]["23R"]["nguong_lon"], r["duong_chc"]["23R"]["nguong_lat"]]
     # O che do ghim 0 ft, hai diem cuoi cua chuoi bay da duoc ha ve 0 ft (xem
     # phan dung `to_hop` trong `main`) nen AGL phai do so voi 0; neu van tru
-    # cao do nguong thi AGL am 164 ft va moc cham banh bi bat som (VVLT-2CAP).
+    # cao do nguong thi AGL am dung bang tri do (202 ft) va moc cham banh bi
+    # bat som (da do o VVLT-2CAP).
     thr_ft = 0.0 if ghim_0 else r["duong_chc"]["23R"]["nguong_elev_m"] * FT_PER_M
     print(f"Do moc ha canh bang mo phong that: {len(can)} to hop "
           f"({song_song} tien trinh song song)...")
@@ -861,9 +866,9 @@ def main():
         if ghim_0:
             # Ha HAI DIEM CUOI (cham banh + chay xa) ve 0 ft cho KHOP voi pha
             # MOVE. Bat buoc lam o DAY chu khong chi khi viet .scn: neu hieu
-            # chuan do tren chuoi ket thuc 164 ft con kich ban bay ve 0 ft thi
-            # hinh thai ha thap doi, moc cham banh khong con dung va tau bi TUT
-            # 164 ft ngay luc ban giao (da do o VVLT-2CAP 22/12).
+            # chuan do tren chuoi ket thuc o cao do nguong (202 ft) con kich ban
+            # bay ve 0 ft thi hinh thai ha thap doi, moc cham banh khong con dung
+            # va tau bi TUT dung tri do ngay luc ban giao (do o VVLT-2CAP 22/12).
             for y in diem[-2:]:
                 y["alt_ft"] = 0.0
         if x["thu_tu"] == 1:                 # tha NGAY tai LT754
@@ -1379,8 +1384,8 @@ def main():
         "cao_do_mat_dat": {
             "che_do": "0" if ghim_0 else "that",
             "phuong_phap": "tren mat duong CHC: noi suy tuyen tinh theo cu ly "
-                           "doc giua hai dau (23L 60,2 -> 46,8 m; 23R 50,0 -> "
-                           "50,0 m); ngoai duong CHC: IDW p=2 tren 3 moc gan "
+                           "doc giua hai dau (23L 60,162 -> 46,785 m; 23R "
+                           "61,617 -> 46,805 m); ngoai duong CHC: IDW p=2 tren 3 moc gan "
                            "nhat trong 32 moc (28 cao do ben do + 4 dau CHC)",
             "vi_sao_pha_mat_dat_van_0_ft": (
                 "RANG BUOC CUA ENGINE, khong phai lua chon: "
@@ -1393,12 +1398,15 @@ def main():
             "ghim_0_ft": ghim_0,
             "he_qua_giao_dien": "DataProcessor.ts chi an nhan cao do khi "
                                 "altitude == 0 -> tau dang lan se hien FLxxx",
+            "nguon_cao_do_nguong": "Bang 5 — 2026.12.23 Thuyet minh PTB VT cum "
+                                   "LT-TSN_V4.1.docx (AIP SUP 61/26 + QD 1097/"
+                                   "QD-CHK cho 05R/23L; ACV 06/8/2026 cho 05L/23R)",
             "can_xac_nhan": True,
-            "ly_do_suy_dien": "Cao do hai dau 23R (50,0 m) la gia tri MAC DINH "
-                              "cua KML quy hoach, khong phai cao do khao sat. "
-                              "Cach noi suy (tuyen tinh tren CHC, IDW ngoai "
-                              "CHC) la dien giai ky thuat, khong phai so lieu "
-                              "cong bo.",
+            "ly_do_suy_dien": "Cao do bon nguong nay da la SO LIEU CONG BO "
+                              "(Bang 5, 23/12/2026) — khong con suy dien. Con "
+                              "lai: cach noi suy (tuyen tinh tren CHC, IDW "
+                              "ngoai CHC) la dien giai ky thuat, khong phai so "
+                              "lieu cong bo.",
         },
         "phan_bo_ben": {
             "ben_arr_da_dung": sorted(set(ben_arr.values()), key=lambda b: (len(b), b)),

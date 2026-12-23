@@ -42,6 +42,7 @@ from .server.rules_api import register_rules_routes
 from .server.bada_api import register_bada_routes
 from .server.nlu_api import register_nlu_routes
 from .server.ptb_api import register_ptb_routes
+from .server.training_api import register_training_routes
 
 
 
@@ -226,5 +227,11 @@ def create_app():
 
     # Register NLU prototype routes (natural-language clearances, readback-gated)
     register_nlu_routes(app)
+
+    # Đăng ký route module huấn luyện kiểm soát viên (node engine THỨ HAI, cổng
+    # 1101x). Cố ý KHÔNG khởi node ở đây: node huấn luyện chỉ lên khi người
+    # dùng bấm khởi phiên, nên một lỗi phía huấn luyện không bao giờ cản WebATM
+    # khởi động — máy này đồng thời là máy chạy thật.
+    register_training_routes(app)
 
     return app, socketio

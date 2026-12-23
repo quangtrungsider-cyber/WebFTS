@@ -13,6 +13,7 @@ import { PanelCollapseManager } from '../ui/panels/PanelCollapseManager';
 import { SimulationNodesPanel } from '../ui/panels/left/SimulationNodesPanel';
 import { MapControlsPanel } from '../ui/panels/left/MapControlsPanel';
 import { DisplayOptionsPanel } from '../ui/panels/left/DisplayOptionsPanel';
+import { VoiceClearancePanel } from '../ui/panels/left/VoiceClearancePanel';
 import { TrafficListPanel } from '../ui/panels/right/TrafficListPanel';
 import { AircraftInfoPanel } from '../ui/panels/right/AircraftInfoPanel';
 import { ConflictsPanel } from '../ui/panels/right/ConflictsPanel';
@@ -48,6 +49,7 @@ export class App {
     private simulationNodesPanel: SimulationNodesPanel;
     private mapControlsPanel: MapControlsPanel;
     private displayOptionsPanel: DisplayOptionsPanel;
+    private voiceClearancePanel: VoiceClearancePanel;
     private trafficListPanel: TrafficListPanel;
     private aircraftInfoPanel: AircraftInfoPanel;
     private conflictsPanel: ConflictsPanel;
@@ -85,6 +87,7 @@ export class App {
         this.simulationNodesPanel = new SimulationNodesPanel();
         this.mapControlsPanel = new MapControlsPanel();
         this.displayOptionsPanel = new DisplayOptionsPanel();
+        this.voiceClearancePanel = new VoiceClearancePanel();
         this.trafficListPanel = new TrafficListPanel();
         this.aircraftInfoPanel = new AircraftInfoPanel();
         this.conflictsPanel = new ConflictsPanel();
@@ -378,6 +381,12 @@ export class App {
         this.displayOptionsPanel.setStateManager(this.stateManager);
         this.displayOptionsPanel.setApp(this);
         logger.debug('App', 'DisplayOptionsPanel initialized');
+
+        // Initialize Voice Clearance Panel (push-to-talk → /api/nlu/listen).
+        // Needs no state manager: it only talks to the NLU/STT API and never
+        // sends a command itself — the operator still has to confirm readback.
+        this.voiceClearancePanel.init();
+        logger.debug('App', 'VoiceClearancePanel initialized');
 
         // Initialize Command Palette Modal (wired up to the Ctrl/Cmd+K
         // shortcut in setupGlobalEventListeners and the "Commands" button
@@ -1056,6 +1065,11 @@ export class App {
 
         if (this.displayOptionsPanel) {
             this.displayOptionsPanel.destroy();
+        }
+
+        if (this.voiceClearancePanel) {
+            // destroy() cũng nhả luồng micro (xem PushToTalkRecorder.release()).
+            this.voiceClearancePanel.destroy();
         }
 
 

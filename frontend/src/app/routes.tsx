@@ -22,6 +22,7 @@ import MonteCarloPage from '../pages/MonteCarloPage';
 import EvidencePage from '../pages/EvidencePage';
 import MaturityGatePage from '../pages/MaturityGatePage';
 import SettingsPage from '../pages/SettingsPage';
+import TrainingAtcPage from '../pages/TrainingAtcPage';
 import LiveSimulationConsoleWrapper from '../modules/simulation/LiveSimulationConsoleWrapper';
 
 import { LoginPage } from '../pages/auth/LoginPage';
@@ -54,6 +55,8 @@ export const AppRoutes = () => {
       <Route path="/simulations/live" element={<ProtectedRoute><LiveSimulationConsoleWrapper /></ProtectedRoute>} />
       <Route path="/replay" element={<ProtectedRoute><ReplayPage /></ProtectedRoute>} />
       <Route path="/kpi-reports" element={<ProtectedRoute><KpiReportsPage /></ProtectedRoute>} />
+      {/* Huấn luyện ATC: node Vatm-Engine riêng, tách hẳn khỏi mô phỏng nhanh */}
+      <Route path="/training/atc" element={<ProtectedRoute><TrainingAtcPage /></ProtectedRoute>} />
       <Route path="/kpi-reports/atwi-workload" element={<ProtectedRoute><AtwiWorkloadPage /></ProtectedRoute>} />
       <Route path="/aixm-manager" element={<ProtectedRoute><AixmManagerPage /></ProtectedRoute>} />
       <Route path="/monte-carlo" element={<ProtectedRoute><MonteCarloPage /></ProtectedRoute>} />

@@ -49,6 +49,16 @@ export const NAVIGATION_GROUPS: { key: string; i18nKey: string; items: NavItem[]
     ]
   },
   {
+    // Huấn luyện kiểm soát viên — chạy trên node Vatm-Engine RIÊNG (cổng
+    // 1101x), không dùng chung luồng dữ liệu với "Mô phỏng trực tiếp" ở nhóm
+    // Dữ liệu mô phỏng. Vì thế đặt thành nhóm riêng chứ không nhét vào đó.
+    key: 'training',
+    i18nKey: 'nav.training',
+    items: [
+      { path: '/training/atc', i18nKey: 'nav.trainingAtc', icon: 'fa-solid fa-graduation-cap' }
+    ]
+  },
+  {
     key: 'governance',
     i18nKey: 'nav.governance',
     items: [

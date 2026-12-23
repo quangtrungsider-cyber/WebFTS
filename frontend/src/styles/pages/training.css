@@ -1,0 +1,299 @@
+/* src/styles/pages/training.css — trang Huấn luyện ATC.
+ * Chỉ dùng token khai báo trong src/index.css; không đặt màu cứng ngoài các
+ * màu ký hiệu ra-đa (nằm trong TrainingMapView.tsx vì MapLibre vẽ bằng WebGL,
+ * không đọc được biến CSS). */
+
+.training-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+/* Hai cột: bảng điều khiển phiên bên trái, bản đồ + ô nhập huấn lệnh bên phải */
+.training-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 1280px) {
+  .training-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1024px) {
+  .training-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Cột trái: trạng thái node + danh sách tàu bay                        */
+/* ------------------------------------------------------------------ */
+
+.training-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  min-width: 0;
+}
+.training-side__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.training-side__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.training-side__note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.training-side__traffic {
+  flex: 1;
+  min-height: 160px;
+}
+.training-side__empty {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.training-side__type {
+  margin-left: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+/* Hàng tàu bay bấm được để chọn/bỏ chọn trên bản đồ */
+.training-side__traffic .ui-table tbody tr {
+  cursor: pointer;
+}
+.training-side__traffic .ui-table tbody tr:hover {
+  background-color: var(--surface-2);
+}
+.training-side__traffic .ui-table tbody tr.is-selected {
+  background-color: var(--accent-subtle);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cột phải: bản đồ ra-đa + ô nhập huấn lệnh                            */
+/* ------------------------------------------------------------------ */
+
+.training-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  min-width: 0;
+}
+
+.training-map {
+  position: relative;
+  width: 100%;
+  /* Bản đồ chiếm phần co giãn, ô nhập huấn lệnh giữ chiều cao tự nhiên bên
+     dưới — kiểm soát viên luôn thấy cả hai mà không phải cuộn. */
+  flex: 1;
+  min-height: 320px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.training-map__canvas {
+  width: 100%;
+  height: 100%;
+}
+.training-map__badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 5;
+  pointer-events: none;
+}
+.training-map__info {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 5;
+  pointer-events: none;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.training-map__info strong {
+  color: var(--text);
+  font-weight: var(--fw-semibold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Ô nhập huấn lệnh                                                     */
+/* ------------------------------------------------------------------ */
+
+.training-composer__input {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.training-composer__textarea {
+  flex: 1;
+  min-width: 0;
+  /* Thoại vô tuyến là chuỗi chữ-số; chữ đều giúp phát hiện ngay số hiệu sai. */
+  font-family: var(--font-mono);
+  resize: vertical;
+}
+.training-composer__input-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+.training-composer__counter {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+.training-composer__hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.training-composer__hints-label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.training-composer__decision {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.training-composer__sent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Ba khối kết quả: hiểu thành gì / readback / lý do bị chặn            */
+/* ------------------------------------------------------------------ */
+
+.training-outcome {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.training-outcome__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.training-outcome__source {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+.training-outcome__block + .training-outcome__block {
+  margin-top: var(--space-4);
+}
+.training-outcome__heading {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.training-outcome__empty {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+
+.training-cmd {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-2);
+}
+.training-cmd + .training-cmd {
+  margin-top: var(--space-2);
+}
+.training-cmd--ok {
+  border-left-color: var(--success);
+}
+.training-cmd--bad {
+  border-left-color: var(--danger);
+}
+.training-cmd__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.training-cmd__verb {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semibold);
+  color: var(--accent);
+}
+.training-cmd__callsign {
+  font-family: var(--font-mono);
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+}
+.training-cmd__params {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.training-cmd__engine {
+  display: block;
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+/* Câu đọc lên tần số: tiếng Anh, đọc to — nên để nổi hơn phần còn lại. */
+.training-readback {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--accent-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.training-warnings,
+.training-issues {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+.training-warnings li {
+  color: var(--warning);
+}
+.training-issues li {
+  color: var(--danger);
+}

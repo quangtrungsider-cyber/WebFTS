@@ -1,0 +1,152 @@
+/* Chuỗi của trang Huấn luyện ATC (`pages/TrainingAtcPage.tsx`).
+ *
+ * Lưu ý về ngôn ngữ, cố ý không nhất quán: readback là **thoại vô tuyến tiếng
+ * Anh** do máy chủ sinh ra (xem `WebATM/nlu/README.md`) nên không dịch; còn
+ * cảnh báo và lý do bị chặn là **văn bản giải thích cho kiểm soát viên**, luôn
+ * tiếng Việt kể cả khi giao diện đang để tiếng Anh. Hai thứ đó đến từ máy chủ
+ * nên không nằm trong tệp này.
+ */
+export const training = {
+  vi: {
+    'nav.training': 'Huấn luyện',
+    'nav.trainingAtc': 'Huấn luyện ATC',
+
+    'training.page.title': 'Huấn luyện ATC',
+    'training.page.description':
+      'Buồng tập thời gian thực trên một node Vatm-Engine riêng (cổng 11010/11011). Hoàn toàn tách khỏi nền tảng mô phỏng nhanh: phiên tập chạy 1x và nhận huấn lệnh xen vào, còn kịch bản mô phỏng nhanh giữ nguyên khả năng sinh lại y hệt.',
+
+    // Bảng điều khiển phiên
+    'training.session.title': 'Phiên huấn luyện',
+    'training.session.error': 'Không thực hiện được',
+    'training.session.nodeUp': 'Node đang chạy',
+    'training.session.nodeDown': 'Node chưa chạy',
+    'training.session.linked': 'Đã kết nối',
+    'training.session.unlinked': 'Chưa kết nối',
+    'training.session.unmanaged': 'Không do WebFTS khởi — không dừng hộ',
+    'training.session.ports': 'Cổng huấn luyện',
+    'training.session.ftsPorts': 'Cổng mô phỏng nhanh',
+    'training.session.simSpeed': 'Tốc độ mô phỏng',
+    'training.session.pid': 'Mã tiến trình',
+    'training.session.start': 'Dựng phiên',
+    'training.session.restart': 'Dựng lại phiên',
+    'training.session.stop': 'Dừng phiên',
+    'training.session.stopNode': 'Dừng node',
+    'training.session.stopNodeHint':
+      'Dừng hẳn tiến trình engine huấn luyện. Không ảnh hưởng tới nền tảng mô phỏng nhanh.',
+    'training.session.isolationNote':
+      'Dựng phiên sẽ nạp kịch bản sạch, đặt tốc độ 1x và tạo tàu bay tập trên node huấn luyện. Nền tảng mô phỏng nhanh không bị tác động.',
+
+    // Danh sách tàu bay
+    'training.traffic.title': 'Tàu bay trong phiên',
+    'training.traffic.count': '{n} tàu bay',
+    'training.traffic.empty': 'Chưa có tàu bay. Bấm “Dựng phiên” để bắt đầu.',
+    'training.traffic.callsign': 'Số hiệu',
+    'training.traffic.level': 'Mực bay',
+    'training.traffic.speed': 'Tốc độ (kt)',
+    'training.traffic.track': 'Vệt bay',
+
+    // Bản đồ
+    'training.map.aircraft': 'Tàu bay',
+    'training.map.simTime': 'Thời gian mô phỏng',
+    'training.map.selected': 'Đang chọn',
+
+    // Ô nhập huấn lệnh
+    'training.clearance.title': 'Huấn lệnh',
+    'training.clearance.subtitle':
+      'Gõ huấn lệnh bằng tiếng Anh (thoại vô tuyến ICAO). Máy chủ hiểu, kiểm chứng và trả câu đọc lại; lệnh chỉ tới engine sau khi bạn xác nhận.',
+    'training.clearance.placeholder': 'Ví dụ: HVN101 turn left heading 180',
+    'training.clearance.parse': 'Hiểu câu này',
+    'training.clearance.confirm': 'Xác nhận & phát lệnh',
+    'training.clearance.confirmHint': 'Phát lệnh tới node huấn luyện sau khi đã đọc lại',
+    'training.clearance.confirmBlocked':
+      'Chỉ bật khi câu huấn lệnh được hiểu và qua lớp kiểm chứng',
+    'training.clearance.cancel': 'Huỷ',
+    'training.clearance.error': 'Lỗi',
+    'training.clearance.offline': 'Chưa có phiên huấn luyện',
+    'training.clearance.offlineHint': 'Bấm “Dựng phiên” ở bảng bên trái trước khi gõ huấn lệnh.',
+    'training.clearance.callsignsInSession': 'Tàu bay đang có:',
+    'training.clearance.sentTitle': 'Đã phát lệnh',
+    'training.clearance.sentHint': 'Theo dõi tàu bay trên bản đồ để xác nhận engine đã thực hiện.',
+    'training.clearance.sendFailed': 'PHÁT THẤT BẠI',
+
+    // Kết quả phân tích
+    'training.status.ok': 'Hiểu được — chờ xác nhận',
+    'training.status.ambiguous': 'Hiểu chưa chắc — cần nói rõ lại',
+    'training.status.rejected': 'Hiểu được nhưng bị lớp kiểm chứng từ chối',
+    'training.status.unparsed': 'Không hiểu được câu này',
+    'training.source.grammar': 'tầng văn phạm',
+    'training.source.llm': 'tầng mô hình ngôn ngữ',
+    'training.outcome.understood': 'Hiểu thành lệnh gì',
+    'training.outcome.noCommand': '— không rút được huấn lệnh nào —',
+    'training.outcome.readback': 'Câu đọc lại & cảnh báo',
+    'training.outcome.blocked': 'Lý do bị chặn',
+  },
+  en: {
+    'nav.training': 'Training',
+    'nav.trainingAtc': 'ATC Training',
+
+    'training.page.title': 'ATC Training',
+    'training.page.description':
+      'Real-time training position on its own Vatm-Engine node (ports 11010/11011). Fully separate from the fast-time platform: the training session runs at 1x and accepts spoken clearances, while fast-time scenarios keep their bit-identical reproducibility.',
+
+    'training.session.title': 'Training session',
+    'training.session.error': 'Action failed',
+    'training.session.nodeUp': 'Node running',
+    'training.session.nodeDown': 'Node stopped',
+    'training.session.linked': 'Connected',
+    'training.session.unlinked': 'Not connected',
+    'training.session.unmanaged': 'Not started by WebFTS — will not be stopped',
+    'training.session.ports': 'Training ports',
+    'training.session.ftsPorts': 'Fast-time ports',
+    'training.session.simSpeed': 'Simulation rate',
+    'training.session.pid': 'Process id',
+    'training.session.start': 'Start session',
+    'training.session.restart': 'Restart session',
+    'training.session.stop': 'Stop session',
+    'training.session.stopNode': 'Stop node',
+    'training.session.stopNodeHint':
+      'Terminate the training engine process. Does not affect the fast-time platform.',
+    'training.session.isolationNote':
+      'Starting a session loads a clean scenario, sets the rate to 1x and creates training aircraft on the training node. The fast-time platform is untouched.',
+
+    'training.traffic.title': 'Aircraft in session',
+    'training.traffic.count': '{n} aircraft',
+    'training.traffic.empty': 'No aircraft yet. Press "Start session" to begin.',
+    'training.traffic.callsign': 'Callsign',
+    'training.traffic.level': 'Level',
+    'training.traffic.speed': 'Speed (kt)',
+    'training.traffic.track': 'Track',
+
+    'training.map.aircraft': 'Aircraft',
+    'training.map.simTime': 'Sim time',
+    'training.map.selected': 'Selected',
+
+    'training.clearance.title': 'Clearance',
+    'training.clearance.subtitle':
+      'Type the clearance in English (ICAO radiotelephony). The server parses and validates it and returns a readback; nothing reaches the engine until you confirm.',
+    'training.clearance.placeholder': 'e.g. HVN101 turn left heading 180',
+    'training.clearance.parse': 'Parse',
+    'training.clearance.confirm': 'Confirm & send',
+    'training.clearance.confirmHint': 'Send to the training node after reading back',
+    'training.clearance.confirmBlocked': 'Enabled only once the clearance parses and validates',
+    'training.clearance.cancel': 'Cancel',
+    'training.clearance.error': 'Error',
+    'training.clearance.offline': 'No training session',
+    'training.clearance.offlineHint': 'Press "Start session" on the left before typing a clearance.',
+    'training.clearance.callsignsInSession': 'Aircraft in session:',
+    'training.clearance.sentTitle': 'Clearance sent',
+    'training.clearance.sentHint': 'Watch the aircraft on the map to confirm the engine applied it.',
+    'training.clearance.sendFailed': 'SEND FAILED',
+
+    'training.status.ok': 'Understood — awaiting confirmation',
+    'training.status.ambiguous': 'Not certain — please rephrase',
+    'training.status.rejected': 'Understood but rejected by validation',
+    'training.status.unparsed': 'Could not parse this',
+    'training.source.grammar': 'grammar tier',
+    'training.source.llm': 'language-model tier',
+    'training.outcome.understood': 'Parsed as',
+    'training.outcome.noCommand': '— no clearance extracted —',
+    'training.outcome.readback': 'Readback & warnings',
+    'training.outcome.blocked': 'Why it was blocked',
+  },
+};

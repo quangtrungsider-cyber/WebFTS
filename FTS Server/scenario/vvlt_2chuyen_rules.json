@@ -15,27 +15,34 @@
       "vai_tro": "hạ cánh",
       "nguong_lat": 10.7980091,
       "nguong_lon": 107.0536339,
-      "nguong_elev_m": 50.0,
+      "nguong_elev_m": 61.617,
       "der_lat": 10.7767867,
       "der_lon": 107.0240198,
       "dai_m": 4000.0,
       "pha_quy_hoach": "2CHC_BAC (Runway B 05L/23R - quy hoạch, chưa xây)",
       "nguon_toa_do": "runway_labels.geojson dataset vietnam_kml_layout (THR 23R / DER 05L); đối chiếu ĐỘC LẬP với điểm cuối chặng cuối IAP RNP Z RWY23R trong vatm_procedures_VVLT.geojson: LỆCH 0,0 m",
-      "can_xac_nhan": true,
-      "ly_do_can_xac_nhan": "nguong_elev_m = 50,0 m là GIÁ TRỊ MẶC ĐỊNH của KML quy hoạch, không phải cao độ khảo sát. Chỉ CHC 05R/23L (đã xây) có cao độ thật (THR 05R 46,8 m; THR 23L 60,2 m có thuộc tính Elev). Mọi ngưỡng 'Quy hoạch' (05L/23R, 06L/24R, 06R/24L) đều ghi tròn 50,0 m."
+      "can_xac_nhan": false,
+      "nguon_cao_do": "nguong 23R: Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026 | DER (= nguong 05L): Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026",
+      "cao_do_cu_da_thay": {
+        "nguong_elev_m": 50.0,
+        "der_elev_m": null,
+        "ly_do_thay": "Gia tri cu la MAC DINH cua KML quy hoach (moi nguong 'Master Plan' deu ghi tron 50,0 m), khong phai cao do khao sat. Bang 5 cua Thuyet minh V4.1 cho tri cong bo.",
+        "ngay_thay": "2026-12-23"
+      }
     },
     "23L": {
       "vai_tro": "cất cánh",
       "nguong_lat": 10.7950806,
       "nguong_lon": 107.0557806,
-      "nguong_elev_m": 60.2,
+      "nguong_elev_m": 60.162,
       "der_lat": 10.7738583,
       "der_lon": 107.0261667,
-      "der_elev_m": 46.8,
+      "der_elev_m": 46.785,
       "dai_m": 4000.0,
       "pha_quy_hoach": "GD1 (đã xây)",
-      "nguon_toa_do": "runway_labels.geojson (THR 23L / DER 05R, Elev 60,2 m — cao độ THẬT); DER 23L trùng điểm đầu chặng CF của SID PTH 9M",
-      "can_xac_nhan": false
+      "nguon_toa_do": "runway_labels.geojson (THR 23L / DER 05R, cao độ ngưỡng theo Bảng 5 V4.1: 60,162 m); DER 23L trùng điểm đầu chặng CF của SID PTH 9M",
+      "can_xac_nhan": false,
+      "nguon_cao_do": "nguong 23L: Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK | DER (= nguong 05R): Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK"
     },
     "tim_cach_nhau_m": 400.1,
     "nguon_hinh_hoc": "Đo lại bằng Vincenty WGS-84 từ bốn ngưỡng trong LongThanh_VVLT_FTS_Routing_v2.kml: hai CHC đều dài 4000,0 m, tim cách nhau 400,1 m"
@@ -94,12 +101,19 @@
         "ly_do_can_xac_nhan": "Giá trị tốc độ trên các chặng STAR không có trong nguồn; dùng cách giữ giới hạn trước đó theo đúng chính sách của dự án, không phải số liệu công bố."
       },
       "doan_ha_cuoi": {
-        "van_de": "Ba điểm cuối của chặng cuối IAP nằm PHẲNG ở 204,2 m (= @670 ft) suốt ~1,5 NM cuối, trong khi ngưỡng 23R ở 50,0 m. Dùng nguyên văn thì tàu qua ngưỡng cao hơn ~506 ft và KHÔNG tiếp đất.",
-        "cach_xu_ly": "Giữ NGUYÊN hình học ngang đã công bố; chỉ thay đoạn phẳng cuối bằng đường hạ 3,0 độ tới chiều cao vượt ngưỡng 50 ft trên THR 23R.",
+        "van_de": "Ba diem cuoi cua chang cuoi IAP nam PHANG o 204,2 m (= @670 ft) suot ~1,5 NM cuoi, trong khi nguong 23R o 61,617 m. Dung nguyen van thi tau qua nguong cao hon ~468 ft va KHONG tiep dat.",
+        "cach_xu_ly": "Giu NGUYEN hinh hoc ngang da cong bo; chi thay doan phang cuoi bang duong ha 3,0 do toi chieu cao vuot nguong 50 ft TREN MOC NGUONG 23R = 61,617 m (202,16 ft).",
         "goc_ha_do": 3.0,
         "tch_ft": 50,
         "can_xac_nhan": true,
-        "ly_do_can_xac_nhan": "Góc 3,0 độ và TCH 50 ft là trị số TIÊU CHUẨN ICAO cho RNP APCH, KHÔNG phải số liệu công bố của VVLT. Giá trị @670 ft tại điểm RW23R nhiều khả năng là DA/OCA của bản dự thảo chứ không phải cao độ vượt ngưỡng. Cần bảng mã hoá IAP chính thức để thay. Người dùng chấp thuận cách suy diễn này 2026-12-22."
+        "ly_do_can_xac_nhan": "Goc 3,0 do va TCH 50 ft la tri so TIEU CHUAN ICAO cho RNP APCH, KHONG phai so lieu cong bo cua VVLT; @670 ft tai RW23R nhieu kha nang la DA/OCA cua ban du thao. Nguoi dung chap thuan cach suy dien nay 2026-12-22. MOC nguong thi da la so lieu cong bo tu 2026-12-23 (Bang 5) — khong con suy dien.",
+        "moc_cao_do": {
+          "nguong_23R_m": 61.617,
+          "nguong_23R_ft": 202.16,
+          "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026",
+          "cao_do_vuot_nguong_ft": 252.16,
+          "ghi_chu": "Cao do nguong 23R = 61,617 m (202,16 ft) la MOC cua toan bo ho so tiep can chot: duong 3,0 do dung tren moc nay, TCH 50 ft do tu mat duong CHC. Ban truoc dung 50,0 m — gia tri MAC DINH cua KML quy hoach — nen ca ho so lech 11,617 m (38,1 ft)."
+        }
       },
       "diem_chay_xa_sau_cham_banh": {
         "can_xac_nhan": true,
@@ -327,5 +341,21 @@
     "calib": "VVLT-2CHUYEN-23R23L.calib.json",
     "ic": "IC Kich_ban_TSN-LT_NEW/VVLT-2CHUYEN-23R23L",
     "thu_muc_ghi_chu": "Dat .scn trong Kich_ban_TSN-LT_NEW (22/12/2026, yeu cau nguoi dung: day la buoc dau dung kich ban TSN-LT). Script va rules van o goc scenario/, giong mau TSN-2CAP-25LR. Lenh IC KHONG kem tien to 'scenario/'."
-  }
+  },
+  "cao_do_san_bay_theo_giai_doan": {
+    "LT-1": {
+      "m": 60.0,
+      "ft": 196.85,
+      "mo_ta": "Giai doan LT-1, mot duong CHC 05R/23L",
+      "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK"
+    },
+    "LT-2": {
+      "m": 61.6,
+      "ft": 202.0,
+      "mo_ta": "Giai doan LT-2, hai duong CHC — bang cao do nguong 23R",
+      "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026"
+    },
+    "pha_mat_dat_ghim_0_ft": "Pha mat dat cua kich ban van phat 0 ft — rang buoc engine (performance.py::phases() chi vao pha GND khi alt <= 1 ft). KHONG doi."
+  },
+  "ngay_cap_nhat": "2026-12-23"
 }

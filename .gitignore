@@ -223,6 +223,13 @@ settings.cfg
 *.ruff_cache
 *.claude/*
 
+# Hiện vật lúc chạy của node huấn luyện (WebATM/training/). Tệp cfg được SINH
+# LẠI từ settings.cfg mỗi lần khởi node, còn cache/nhật ký là của riêng node đó
+# — không có gì đáng theo dõi trong git, và cache navdata thì rất nặng.
+/FTS Server/settings_huanluyen.cfg
+/FTS Server/cache_huanluyen/
+/FTS Server/output_huanluyen/
+
 # Dev container: optional per-user env file (e.g. BLUESKY_PATH=...)
 .devcontainer/.env
 
@@ -331,3 +338,7 @@ PDF AIP/
 # lastLoginAt doi -> tep bi sua cuc bo -> Git tu choi ghi de.
 # Khong can tep mau: auth_manager._init_seed_users() tu sinh khi chua co.
 FTS Server/data/users.json
+
+# Trong so mo hinh nhan dang giong noi (faster-whisper). ~500 MB/mo hinh,
+# tai lai bang: python script/tai_mo_hinh_whisper.py
+models/whisper/

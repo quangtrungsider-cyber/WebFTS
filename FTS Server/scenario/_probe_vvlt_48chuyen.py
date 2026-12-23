@@ -69,8 +69,11 @@ C. Cao do tha tai IAF: lay `start_alt_raw` cong bo, nhung KEP khong duoi cao do
    deu la MUC TOI THIEU ('+' = at or above) nen chon tri rang buoc o ha luu.
 D. Doan ha cuoi (@670 ft phang 1,5 NM cuoi): giu nguyen hinh hoc ngang cong bo,
    thay cao do bang duong ha 3,0 do toi 50 ft tren nguong — y het hai bo sinh
-   VVLT da chay duoc. Diem cham banh 400 m va diem chay xa 1.600 m sau nguong
-   khong co trong nguon (ke thua mau TSTD/TSRO cua VVTS-48F).
+   VVLT da chay duoc. Tu 23/12/2026 moc nguong 23R la 61,617 m (202,16 ft,
+   Bang 5 cua Thuyet minh PTB V4.1) thay cho 50,0 m, nen cao do vuot nguong la
+   252 ft chu khong con 214 ft. Diem cham banh 400 m va diem chay xa 1.600 m
+   sau nguong khong co trong nguon (ke thua mau TSTD/TSRO cua VVTS-48F); HAI
+   DIEM NAY DUOC GHIM 0 ft giong bo sinh — xem ghi chu trong `main`.
    Ca ba muc nay nam SAU LT754 nen khong anh huong tri dt do duoc.
 
 CHAY
@@ -554,6 +557,29 @@ def main():
             continue
         diem, i754, iaf, end_fix, seg, leo = chuoi_bay(
             proc, r, c["phuong_thuc_vvlt"], c["aircraft_type"])
+        # HA HAI DIEM CUOI (cham banh + chay xa) VE 0 ft — giong het buoc dung
+        # `to_hop` cua `_gen_vvlt_48chuyen_23R23L.main`. Hai ly do:
+        #
+        #  1. Do CUNG MOT chuoi. Bo sinh tu do lai moc ha canh tren chuoi ghim
+        #     0 ft roi DOI CHIEU `t_LT754_s` voi `dt_to_LT754_s` cua probe va
+        #     bao loi neu lech. Hai ben phai bay y het nhau thi phep doi chieu
+        #     do moi co nghia.
+        #  2. Tranh mot bay cua engine. Tu 23/12 cao do nguong 23R la 61,617 m
+        #     (202 ft, Bang 5 V4.1) thay cho 50,0 m. Neu de hai diem cuoi o dung
+        #     cao do nguong thi tau KHONG BAO GIO xuong duoi 1 ft, nen khong vao
+        #     duoc pha GND: no bay bang 202 ft qua het duong CHC, toi waypoint
+        #     cuoi va bi engine XOA. Dung buoc engine xoa chiec cuoi cung,
+        #     `asas/statebased.py` dong 96 goi `np.max(tcpa * swconfl, 1)` tren
+        #     mang 0x0 va `bs.sim.step()` VANG NGOAI LE — do duoc 23/12 tren
+        #     DOVIN9P-A320 va NIXIV9P-E190 (2/19 to hop). Vong lay mau co kiem
+        #     `len(bs.traf.id) == 0` nhung khong do duoc gi vi ngoai le nem ra
+        #     tu BEN TRONG `step()`. Ghim 0 ft thi tau tiep dat va DUNG HAN nen
+        #     khong bao gio toi waypoint cuoi.
+        #
+        # Ca hai diem nay nam SAU LT754 nen tri `dt` do duoc KHONG doi — da
+        # kiem lai: 17/17 to hop chay duoc truoc day cho dung tri dt cu.
+        for y in diem[-2:]:
+            y["alt_ft"] = 0.0
         to_hop[khoa] = {"khoa": khoa, "star": c["phuong_thuc_vvlt"],
                         "actype": c["aircraft_type"], "diem": diem,
                         "i754": i754, "iaf": iaf, "end_fix": end_fix,

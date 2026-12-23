@@ -12,7 +12,8 @@
   "khuon_mau_cau_truc": "FTS Server/scenario/vvlt_2chuyen_rules.json (kich ban 2 chuyen / 2 cap VVLT da nghiem thu)",
   "loai_tau_bay": "Bang nguoi dung cung cap 2026-12-22 (48 chuyen / 7 loai); da kiem 10 loai nguoi dung neu deu co du 4 file BADA",
   "quy_tac_engine": "FTS Server/scenario/HUONG_DAN_TAO_KICH_BAN.md phan 4 (bay cua engine mo phong)",
-  "chinh_sach_lan_mat_dat": "FTS Server/scenario/vvlt_conops_v4_overrides.json"
+  "chinh_sach_lan_mat_dat": "FTS Server/scenario/vvlt_conops_v4_overrides.json",
+  "ho_so_V4_1": "Bo ho so thiet ke V4.1 ban hanh 23/12/2026 (CONOPS + Thuyet minh PTB + Phu luc Bang ma hoa PTB + KMZ 3D 22/12): cao do 4 nguong theo Bang 5, SID NIXIV/ANHOA 9M doi LT820 -> LT810, 97 lo diem Phu luc A nap vao FTS Server/data/ptb/lo_diem_phu_luc_A_V4_1.json"
  },
  "cau_hinh": {
   "id": "LT2_C2_23R_ARR_23L_DEP",
@@ -28,35 +29,48 @@
    "vai_tro": "ha canh",
    "nguong_lat": 10.7980091,
    "nguong_lon": 107.0536339,
-   "nguong_elev_m": 50.0,
+   "nguong_elev_m": 61.617,
    "der_lat": 10.7767867,
    "der_lon": 107.0240198,
-   "der_elev_m": 50.0,
+   "der_elev_m": 46.805,
    "dai_m": 4000.0,
    "rong_m": 45.0,
    "true_brg": 234.1,
    "pha_quy_hoach": "2CHC_BAC (Runway B 05L/23R — quy hoach, chua xay)",
    "nguon_toa_do": "runway_labels.geojson (THR 23R / THR 05L); do lai cu ly nguong-DER bang Vincenty WGS-84 = 4000,0 m, khop runways.geojson; doi chieu DOC LAP voi diem cuoi chang 'LT752-RW23R' cua IAP RNP Z RWY23R: lech 0,0 m",
    "nguon_true_brg": "course_true cua chang 'LT752-RW23R' va 'LT754-LT752' = 234,1 do; CHC 05R/23L cong bo True_BRG 234,07 — lech 0,03 do",
-   "can_xac_nhan": true,
-   "ly_do_suy_dien": "nguong_elev_m va der_elev_m = 50,0 m la GIA TRI MAC DINH cua KML quy hoach (moi nguong 'Master Plan' deu ghi tron 50,0 m, khong co thuoc tinh Elev_m). Xem muc cao_do_mat_dat."
+   "can_xac_nhan": false,
+   "nguon_cao_do": "nguong 23R: Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026 | DER (= nguong 05L): Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026",
+   "cao_do_cu_da_thay": {
+    "nguong_elev_m": 50.0,
+    "der_elev_m": 50.0,
+    "ly_do_thay": "Gia tri cu la MAC DINH cua KML quy hoach (moi nguong 'Master Plan' deu ghi tron 50,0 m), khong phai cao do khao sat. Bang 5 cua Thuyet minh V4.1 cho tri cong bo.",
+    "ngay_thay": "2026-12-23"
+   }
   },
   "23L": {
    "vai_tro": "cat canh",
    "nguong_lat": 10.7950806,
    "nguong_lon": 107.0557806,
-   "nguong_elev_m": 60.2,
+   "nguong_elev_m": 60.162,
    "der_lat": 10.7738583,
    "der_lon": 107.0261667,
-   "der_elev_m": 46.8,
+   "der_elev_m": 46.785,
    "dai_m": 4000.0,
    "rong_m": 45.0,
    "true_brg": 234.07,
    "pha_quy_hoach": "GD1 (da xay)",
    "tora_toda_asda_lda_m": 4000,
    "pcr": "1322/R/A/W/T",
-   "nguon_toa_do": "runway_labels.geojson (THR 23L Elev_m 60,2 / THR 05R Elev_m 46,8 — cao do THAT); DER 23L trung diem dau chang 'CF LT800' (Initial climb RWY 23L) cua ca 5 SID *9M; runways.geojson cho TORA/TODA/ASDA/LDA/PCR",
-   "can_xac_nhan": false
+   "nguon_toa_do": "runway_labels.geojson (THR 23L / THR 05R; cao do nguong theo Bang 5 V4.1: 60,162 / 46,785 m); DER 23L trung diem dau chang 'CF LT800' (Initial climb RWY 23L) cua ca 5 SID *9M; runways.geojson cho TORA/TODA/ASDA/LDA/PCR",
+   "can_xac_nhan": false,
+   "nguon_cao_do": "nguong 23L: Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK | DER (= nguong 05R): Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK",
+   "cao_do_cu_da_thay": {
+    "nguong_elev_m": 60.2,
+    "der_elev_m": 46.8,
+    "ly_do_thay": "Lam tron cua runway_labels.geojson (1 chu so thap phan); Bang 5 cho tri day du 3 chu so.",
+    "ngay_thay": "2026-12-23"
+   }
   },
   "tim_cach_nhau_m": 400.1,
   "nguon_hinh_hoc": "Do lai bang Vincenty WGS-84 tu bon nguong trong runway_labels.geojson: hai CHC deu dai 4000,0 m, tim cach nhau 400,1 m",
@@ -67,59 +81,55 @@
   }
  },
  "cao_do_mat_dat": {
-  "nguon": "runway_labels.geojson (THR/DER — thuoc tinh Elev_m hoac z cua Point) + routing_network.json stands[].cao_do_m (goc: 04b_Aircraft_Stands_FTS, truong Elevation_m) — dataset vietnam_kml_layout/normalized/airports/VVLT",
+  "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]) — cao do 4 nguong va cao do san bay theo giai doan; cao do khu ben van lay tu routing_network.json stands[].cao_do_m (goc 04b_Aircraft_Stands_FTS)",
   "canh_bao_de_bai": {
-   "de_bai_ghi": "cao do mat dat luon 164 ft (50 m), tuyet doi khong tut 0 ft",
-   "thuc_te_do_duoc": "164 ft = 50,0 m DUNG voi nguong 23R, nhung do la GIA TRI MAC DINH cua KML quy hoach chu khong phai cao do khao sat. Hai dau CHC 23L co cao do THAT va KHAC NHAU: THR 23L 60,2 m (197,51 ft), DER 23L 46,8 m (153,54 ft). Cao do mat dat tai VVLT bien thien 26,9-60,2 m (88,2-197,51 ft) tren cac diem co so lieu that.",
-   "he_qua": "Khong the dong thoi 'luon 164 ft' va 'bam cao do that'. Phai chon MOT: (a) ghim 50,0 m cho toan bo pha mat dat — don gian, nhat quan voi 23R, nhung sai 10,2 m tai THR 23L va 3,2 m tai DER 23L; (b) noi suy cao do theo tung diem that. Can nguoi dung quyet.",
-   "yeu_cau_khong_tut_0_ft": "Yeu cau 'tuyet doi khong tut 0 ft' la DUNG va can thiet: runway_centerlines.geojson va cac nut cua routing_network.json deu co z = 0.0, nen neu lay cao do tu do thi tau se o 0 ft.",
-   "can_xac_nhan": true
+   "de_bai_cu_ghi": "cao do mat dat luon 164 ft (50 m), tuyet doi khong tut 0 ft",
+   "da_giai_quyet": "164 ft (50,0 m) la GIA TRI MAC DINH cua KML quy hoach, KHONG phai cao do khao sat. Bang 5 cua Thuyet minh V4.1 cho tri cong bo: nguong 23R 61,617 m (202,16 ft), nguong 23L 60,162 m, nguong 05L 46,805 m, nguong 05R 46,785 m; cao do san bay LT-2 = 61,6 m (202 ft) = cao do nguong 23R.",
+   "moc_cua_ho_so_tiep_can": "Cao do nguong 23R = 61,617 m (202,16 ft) la MOC cua toan bo ho so tiep can chot: duong 3,0 do dung tren moc nay, TCH 50 ft do tu mat duong CHC. Ban truoc dung 50,0 m — gia tri MAC DINH cua KML quy hoach — nen ca ho so lech 11,617 m (38,1 ft).",
+   "pha_mat_dat_van_ghim_0_ft": "KHONG doi. `bluesky/traffic/performance/legacy/performance.py::phases()` chi vao pha GND khi alt <= 1 ft; o cao do khac engine xep tau vao pha AP/LD va TU TANG TOC tau dang dung yen. Moi lenh CRE/MOVE cua pha mat dat deu phat 0 ft.",
+   "hai_moc_nay_khong_mau_thuan": "Cao do nguong la SO LIEU CONG BO (dung cho ho so tiep can, bao cao, ban do); 0 ft la MOC KY THUAT cua pha mat dat trong engine. Diem noi hai moc nam dung tai moc cham banh, noi kich ban phat DELRTE va chuyen sang MOVE.",
+   "can_xac_nhan": false
   },
   "thr_23R": {
-   "m": 50.0,
-   "ft": 164.04,
-   "co_thuoc_tinh_Elev_m": false,
-   "trang_thai_kml": "Master Plan / pha 2CHC_BAC (quy hoach, chua xay)",
-   "nguon": "runway_labels.geojson, feature 'THR 23R' (folder 08a Runway B 05L/23R - Quy hoach), z cua Point = 50.0; KHONG co truong Elev_m",
-   "can_xac_nhan": true,
-   "ly_do_suy_dien": "50,0 m la gia tri z MAC DINH ma KML gan cho MOI nguong thuoc quy hoach: 05L/23R, 06L/24R, 06R/24L deu ghi tron 50,0 m. Khong phai cao do khao sat. 164 ft trong de bai chinh la con so nay."
+   "m": 61.617,
+   "ft": 202.16,
+   "co_thuoc_tinh_Elev_m": true,
+   "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026",
+   "can_xac_nhan": false
   },
   "der_23R": {
    "ten_khac": "THR 05L",
-   "m": 50.0,
-   "ft": 164.04,
-   "co_thuoc_tinh_Elev_m": false,
-   "trang_thai_kml": "Master Plan / pha 2CHC_BAC",
-   "nguon": "runway_labels.geojson, feature 'THR 05L' (ten_day_du 'THR 05L / DER 23R (Quy hoach)')",
-   "can_xac_nhan": true,
-   "ly_do_suy_dien": "Cung gia tri mac dinh 50,0 m nhu THR 23R — khong co Elev_m."
+   "m": 46.805,
+   "ft": 153.56,
+   "co_thuoc_tinh_Elev_m": true,
+   "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026",
+   "can_xac_nhan": false
   },
   "thr_23L": {
-   "m": 60.2,
-   "ft": 197.51,
+   "m": 60.162,
+   "ft": 197.38,
    "co_thuoc_tinh_Elev_m": true,
-   "trang_thai_kml": "GD1 (da xay)",
-   "nguon": "runway_labels.geojson, feature 'THR 23L', Elev_m = '60.2' (Point_Type 'THR_23L / DER_05R')",
+   "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK",
    "can_xac_nhan": false
   },
   "der_23L": {
    "ten_khac": "THR 05R",
-   "m": 46.8,
-   "ft": 153.54,
+   "m": 46.785,
+   "ft": 153.49,
    "co_thuoc_tinh_Elev_m": true,
-   "trang_thai_kml": "GD1 (da xay)",
-   "nguon": "runway_labels.geojson, feature 'THR 05R', Elev_m = '46.8' (Point_Type 'THR_05R / DER_23L')",
+   "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK",
    "can_xac_nhan": false
   },
   "arp": {
-   "m": 60.0,
-   "ft": 196.85,
-   "nguon": "runway_labels.geojson, arp_label 'VVLT ARP', AD_Elev_m = '60'",
+   "m": 61.6,
+   "ft": 202.0,
+   "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026 (cao do san bay giai doan LT-2)",
+   "ghi_chu": "Ban truoc ghi 60,0 m theo AD_Elev_m cua runway_labels.geojson — do la cao do san bay giai doan LT-1 (mot CHC).",
    "can_xac_nhan": false
   },
   "doc_duong_chc_23L": {
-   "noi_dung": "Cao do giam 13,4 m tu THR 23L (60,2 m) ve DER 23L (46,8 m) tren 4.000 m — doc trung binh -0,335 %.",
-   "nguon": "Hai gia tri Elev_m that trong runway_labels.geojson; do dai 4.000,0 m do lai bang Vincenty WGS-84",
+   "noi_dung": "Cao do giam 13,377 m tu nguong 23L (60,162 m) ve DER 23L (46,785 m) tren 4.000 m — doc trung binh -0,334 %.",
+   "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK",
    "can_xac_nhan": false
   },
   "khu_ben": {
@@ -191,7 +201,7 @@
    "ft": 670.0,
    "nguon": "vatm_procedures_VVLT.geojson, chang 'LT752-RW23R', alt_raw '@670', z diem cuoi 204,2 m",
    "can_xac_nhan": true,
-   "ly_do_suy_dien": "204,2 m = 670 ft, cao hon nguong 23R (50,0 m) toi 154,2 m (506 ft). Dung nguyen van thi tau KHONG tiep dat. Nhieu kha nang day la DA/OCA cua ban du thao chu khong phai cao do vuot nguong. Can bang ma hoa IAP chinh thuc."
+   "ly_do_suy_dien": "204,2 m = 670 ft, cao hon nguong 23R (61,617 m = 202,16 ft) toi 142,6 m (467,9 ft). Dung nguyen van thi tau KHONG tiep dat. Nhieu kha nang day la DA/OCA cua ban du thao chu khong phai cao do vuot nguong. Can bang ma hoa IAP chinh thuc."
   },
   "diem_dau_chang_CF_cua_SID": {
    "m": 47.0,
@@ -200,6 +210,25 @@
    "lech_so_voi_DER_23L_m": 0.2,
    "can_xac_nhan": false,
    "ghi_chu": "47,0 m chenh 0,2 m so voi Elev_m that cua DER 23L (46,8 m) — khop tot, xac nhan phuong an khoi dau 23L la dung."
+  },
+  "cao_do_san_bay_theo_giai_doan": {
+   "LT-1": {
+    "m": 60.0,
+    "ft": 196.85,
+    "mo_ta": "Giai doan LT-1, mot duong CHC 05R/23L",
+    "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: AIP SUP 61/26 va QD 1097/QD-CHK"
+   },
+   "LT-2": {
+    "m": 61.6,
+    "ft": 202.0,
+    "mo_ta": "Giai doan LT-2, hai duong CHC — bang cao do nguong 23R",
+    "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026"
+   }
+  },
+  "doc_duong_chc_23R": {
+   "noi_dung": "Cao do giam 14,812 m tu nguong 23R (61,617 m) ve DER 23R (= nguong 05L, 46,805 m) tren 4.000 m — doc trung binh -0,370 %.",
+   "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026",
+   "can_xac_nhan": false
   }
  },
  "fix_hoi_tu": {
@@ -620,12 +649,19 @@
     "ly_do_suy_dien": "Nguon KHONG ghi dieu kien ap dung cho tung bien the. Chon theo cao do ban giao cua STAR la suy dien hop ly nhung khong phai quy dinh. Can bang ma hoa IAP chinh thuc."
    },
    "doan_ha_cuoi": {
-    "van_de": "Ba diem cuoi cua chang 'LT752-RW23R' nam PHANG o 204,2 m (= @670 ft) suot khoang 1,5 NM cuoi, trong khi nguong 23R o 50,0 m. Dung nguyen van thi tau qua nguong cao hon khoang 506 ft va KHONG tiep dat.",
-    "cach_xu_ly": "Giu NGUYEN hinh hoc ngang da cong bo; chi thay doan phang cuoi bang duong ha 3,0 do toi chieu cao vuot nguong 50 ft tren THR 23R.",
+    "van_de": "Ba diem cuoi cua chang 'LT752-RW23R' nam PHANG o 204,2 m (= @670 ft) suot khoang 1,5 NM cuoi, trong khi nguong 23R o 61,617 m. Dung nguyen van thi tau qua nguong cao hon khoang 468 ft va KHONG tiep dat.",
+    "cach_xu_ly": "Giu NGUYEN hinh hoc ngang da cong bo; chi thay doan phang cuoi bang duong ha 3,0 do toi chieu cao vuot nguong 50 ft TREN MOC NGUONG 23R = 61,617 m (202,16 ft).",
     "goc_ha_do": 3.0,
     "tch_ft": 50,
     "can_xac_nhan": true,
-    "ly_do_suy_dien": "Goc 3,0 do va TCH 50 ft la tri so TIEU CHUAN ICAO cho RNP APCH, KHONG phai so lieu cong bo cua VVLT. @670 ft nhieu kha nang la DA/OCA cua ban du thao. Nguoi dung chap thuan cach suy dien nay 2026-12-22 (da ghi trong vvlt_2chuyen_rules.json)."
+    "ly_do_suy_dien": "Goc 3,0 do va TCH 50 ft la tri so TIEU CHUAN ICAO cho RNP APCH, KHONG phai so lieu cong bo cua VVLT (nguoi dung chap thuan 2026-12-22). MOC nguong thi da la so lieu cong bo tu 2026-12-23 (Bang 5) — khong con suy dien.",
+    "moc_cao_do": {
+     "nguong_23R_m": 61.617,
+     "nguong_23R_ft": 202.16,
+     "nguon": "Bang 5 'Cao do san bay / nguong duong CHC' — 2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx (bang thu 6, chi so d.tables[5]); goc: du lieu duong CHC so 2 do ACV cung cap 06/8/2026",
+     "cao_do_vuot_nguong_ft": 252.16,
+     "ghi_chu": "Cao do nguong 23R = 61,617 m (202,16 ft) la MOC cua toan bo ho so tiep can chot: duong 3,0 do dung tren moc nay, TCH 50 ft do tu mat duong CHC. Ban truoc dung 50,0 m — gia tri MAC DINH cua KML quy hoach — nen ca ho so lech 11,617 m (38,1 ft)."
+    }
    },
    "diem_chay_xa_sau_cham_banh": {
     "can_xac_nhan": true,
@@ -821,7 +857,7 @@
      "can_xac_nhan": false
     },
     "fix_ket_thuc": "NIXIV",
-    "tong_dist_nm": 89.18,
+    "tong_dist_nm": 93.08,
     "nav_spec": "RNP 1",
     "co_speed_raw": false,
     "chang": [
@@ -839,10 +875,10 @@
      {
       "serial": "020",
       "path": "TF",
-      "ten": "LT800-LT820",
-      "den_fix": "LT820",
-      "dist_nm": 30.94,
-      "course_true": 208.1,
+      "ten": "LT800-LT810",
+      "den_fix": "LT810",
+      "dist_nm": 20.53,
+      "course_true": 234.1,
       "alt_raw": "@6000",
       "start_alt_raw": null,
       "speed_raw": null
@@ -850,10 +886,10 @@
      {
       "serial": "030",
       "path": "TF",
-      "ten": "LT820-XOBAV",
+      "ten": "LT810-XOBAV",
       "den_fix": "XOBAV",
-      "dist_nm": 8.63,
-      "course_true": 208.1,
+      "dist_nm": 22.94,
+      "course_true": 185.0,
       "alt_raw": "@6000",
       "start_alt_raw": null,
       "speed_raw": null
@@ -869,7 +905,13 @@
       "start_alt_raw": null,
       "speed_raw": null
      }
-    ]
+    ],
+    "doi_theo_V4_1": {
+     "noi_dung": "LT820 bi BO khoi thiet ke: thay bang LT810. Chang 020 LT800-LT810 20,53 NM / 234,1 do (cu: LT800-LT820 30,94 NM / 208,1 do); chang 030 LT810-XOBAV 22,94 NM / 185,0 do (cu: LT820-XOBAV 8,63 NM / 208,1 do). Rang buoc cao do @6000 tren ca hai chang GIU NGUYEN.",
+     "nguon": "KMZ 22/12/2026 'Phuong thuc bay 3D – Long Thanh (VVLT).kmz' + bang ma hoa PL1-2A_SID_VVLT_23.docx (bo V4.1 ban hanh 23/12/2026); toa do LT810 khop Phu luc A 'Full Wpts List.xlsx' STT 37",
+     "ngay": "2026-12-23",
+     "can_xac_nhan": false
+    }
    },
    "ANHOA 9M": {
     "so_chang_trong_du_lieu": 5,
@@ -891,7 +933,7 @@
      "can_xac_nhan": false
     },
     "fix_ket_thuc": "ANHOA",
-    "tong_dist_nm": 92.88,
+    "tong_dist_nm": 96.78,
     "nav_spec": "RNP 1",
     "co_speed_raw": false,
     "chang": [
@@ -909,10 +951,10 @@
      {
       "serial": "020",
       "path": "TF",
-      "ten": "LT800-LT820",
-      "den_fix": "LT820",
-      "dist_nm": 30.94,
-      "course_true": 208.1,
+      "ten": "LT800-LT810",
+      "den_fix": "LT810",
+      "dist_nm": 20.53,
+      "course_true": 234.1,
       "alt_raw": "@6000",
       "start_alt_raw": null,
       "speed_raw": null
@@ -920,10 +962,10 @@
      {
       "serial": "030",
       "path": "TF",
-      "ten": "LT820-XOBAV",
+      "ten": "LT810-XOBAV",
       "den_fix": "XOBAV",
-      "dist_nm": 8.63,
-      "course_true": 208.1,
+      "dist_nm": 22.94,
+      "course_true": 185.0,
       "alt_raw": "@6000",
       "start_alt_raw": null,
       "speed_raw": null
@@ -939,7 +981,13 @@
       "start_alt_raw": null,
       "speed_raw": null
      }
-    ]
+    ],
+    "doi_theo_V4_1": {
+     "noi_dung": "LT820 bi BO khoi thiet ke: thay bang LT810. Chang 020 LT800-LT810 20,53 NM / 234,1 do (cu: LT800-LT820 30,94 NM / 208,1 do); chang 030 LT810-XOBAV 22,94 NM / 185,0 do (cu: LT820-XOBAV 8,63 NM / 208,1 do). Rang buoc cao do @6000 tren ca hai chang GIU NGUYEN.",
+     "nguon": "KMZ 22/12/2026 'Phuong thuc bay 3D – Long Thanh (VVLT).kmz' + bang ma hoa PL1-2A_SID_VVLT_23.docx (bo V4.1 ban hanh 23/12/2026); toa do LT810 khop Phu luc A 'Full Wpts List.xlsx' STT 37",
+     "ngay": "2026-12-23",
+     "can_xac_nhan": false
+    }
    },
    "ELSAS 9M": {
     "so_chang_trong_du_lieu": 5,
@@ -1030,7 +1078,7 @@
   },
   "do_cao_don_dieu_phai_kiem": {
    "noi_dung": "Phep kiem re tien bat bay 'nhieu phuong an khoi dau noi nham thanh chuoi': do cao doc chuoi SID phai DON DIEU KHONG GIAM.",
-   "da_kiem": "DADEM 9M co hai chang alt_raw = null (LT810-LT811 va MUKUG-DADEM) nam GIUA cac chang @6000 va +8000 — z hinh hoc cua chung bang chang truoc (1.828,8 m / 2.438,4 m) nen khong giam. KHONG phat hien chuoi nao giam do cao.",
+   "da_kiem": "DADEM 9M co hai chang alt_raw = null (LT810-LT811 va MUKUG-DADEM) nam GIUA cac chang @6000 va +8000 — z hinh hoc cua chung bang chang truoc (1.828,8 m / 2.438,4 m) nen khong giam. NIXIV 9M / ANHOA 9M sau khi doi sang LT810 van @6000 -> @6000 -> +7000 / +FL135: khong giam. KHONG phat hien chuoi nao giam do cao.",
    "can_xac_nhan": false
   }
  },
@@ -1306,7 +1354,7 @@
    "phuong_thuc_vvts_cu": "NIXIV 5A",
    "iaf_hoac_end_fix": "NIXIV",
    "aircraft_type": "AT76",
-   "ghi_chu": "Qua LT820 → XOBAV → NIXIV",
+   "ghi_chu": "Qua LT810 → XOBAV → NIXIV",
    "dist_sid_nm": 89.18
   },
   {
@@ -1336,7 +1384,7 @@
    "phuong_thuc_vvts_cu": "NIXIV 5A",
    "iaf_hoac_end_fix": "NIXIV",
    "aircraft_type": "E190",
-   "ghi_chu": "Qua LT820 → XOBAV → NIXIV",
+   "ghi_chu": "Qua LT810 → XOBAV → NIXIV",
    "dist_sid_nm": 89.18
   },
   {
@@ -1555,7 +1603,7 @@
    "phuong_thuc_vvts_cu": "BACHU 5A",
    "iaf_hoac_end_fix": "ANHOA",
    "aircraft_type": "A321",
-   "ghi_chu": "Qua LT820 → XOBAV → ANHOA",
+   "ghi_chu": "Qua LT810 → XOBAV → ANHOA",
    "dist_sid_nm": 92.88
   },
   {
@@ -2831,5 +2879,6 @@
     "ly_do": "vvlt_conops_v4_overrides.json TU KHAI BAO la 'quyet dinh khai thac cua chu du an — KHONG phai van ban co ma hieu'. Chua co ma hieu, ngay ban hanh hay co quan phe duyet de trich dan."
    }
   ]
- }
+ },
+ "ngay_cap_nhat": "2026-12-23"
 }

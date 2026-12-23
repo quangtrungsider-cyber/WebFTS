@@ -284,22 +284,25 @@ def main():
         raise SystemExit("[LOI] chua co calib -- chay _calib_vvlt_2cap.py truoc")
     cal = G.doc(CALIB)
 
-    # Cao do MAT DAT dung chung cho moi pha lan: 50 m = 164 ft (dac ta nguoi
-    # dung 2026-12-22, trung voi nguong 23R trong bo quy tac).
+    # Cao do san bay giai doan LT-2 = 61,6 m (202 ft), BANG cao do nguong 23R
+    # (61,617 m) -- Bang 5 cua "2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1",
+    # goc la du lieu duong CHC so 2 do ACV cung cap 06/8/2026.
     #
-    # KHONG lay tu `duong_chc.23L.nguong_elev_m`: truong do ghi 60,2 m (198 ft),
-    # cao hon nguong 23R toi 10 m du hai duong CHC song song chi cach ~400 m
-    # tren dia hinh bang phang. 28 ben do cung trai 26,90-57,34 m (88-188 ft)
-    # tren cung mot san do. Day la gia tri z THO tu KML (do cao mo hinh/dia
-    # hinh), khong phai cao do san bay khao sat -> can don vi thiet ke xac nhan
-    # truoc khi dung lam cao do khai thac.
+    # Ban truoc dung 50,0 m (164 ft). Do la gia tri z MAC DINH ma KML quy hoach
+    # gan cho MOI nguong "Master Plan", khong phai cao do khao sat -- ho so luat
+    # da gan `can_xac_nhan` dung cho do. Bang 5 cho tri cong bo nen tri 164 ft
+    # khong con dung o bat ky cho nao.
     cao_san_bay_ft = round(r["duong_chc"]["23R"]["nguong_elev_m"] * 3.280839895)
-    assert cao_san_bay_ft == 164, f"cao do san bay phai 164 ft, dang {cao_san_bay_ft}"
-    # Pha MAT DAT dung 0 ft, giong moi kich ban TSN. Ly do: nhan tren ban do
-    # chi an khi altitude == 0 (DataProcessor.ts: `altitude > 0`), nen de 164 ft
-    # thi tau dang LAN van hien "FL002" -- nguoi dung bao loi 22/12. Dat 0 cho
-    # CA diem cham banh/chay xa lan pha MOVE nen khong co buoc tut cao do khi
-    # chuyen giao (do chinh la ly do truoc day tranh so 0).
+    assert cao_san_bay_ft == 202, f"cao do san bay phai 202 ft, dang {cao_san_bay_ft}"
+    # Pha MAT DAT dung 0 ft, giong moi kich ban TSN. Hai ly do, ca hai deu la
+    # rang buoc chu khong phai tham my:
+    #   * engine: `performance.py::phases()` chi vao pha GND khi alt <= 1 ft; o
+    #     cao do khac tau dung yen bi xep vao pha AP/LD va TU TANG TOC;
+    #   * giao dien: nhan tren ban do chi an khi altitude == 0
+    #     (DataProcessor.ts: `altitude > 0`), de 202 ft thi tau dang LAN van
+    #     hien "FL002" -- nguoi dung bao loi 22/12.
+    # Dat 0 cho CA diem cham banh/chay xa lan pha MOVE nen khong co buoc tut cao
+    # do khi chuyen giao (do chinh la ly do truoc day tranh so 0).
     cao_ft = 0
     thr23r = (r["duong_chc"]["23R"]["nguong_lat"], r["duong_chc"]["23R"]["nguong_lon"])
     der23l = (r["duong_chc"]["23L"]["der_lat"], r["duong_chc"]["23L"]["der_lon"])

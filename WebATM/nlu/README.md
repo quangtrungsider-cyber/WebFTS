@@ -115,7 +115,9 @@ lỡ nới danh sách trắng, lớp kiểm chứng vẫn chặn được các l
   `100–350 kt` và **gắn cảnh báo `can_xac_nhan`**, không im lặng cho qua.
   ⚠️ Dải này là chặn ở **mực nước biển**, KHÔNG phải trị số chắc chắn đạt được
   — xem phát hiện số 1 ở mục 7;
-* điểm `DCT` có trong dữ liệu dẫn đường (`WebATM/static/data/airways/*.json`).
+* điểm `DCT` có trong dữ liệu dẫn đường (`WebATM/static/data/airways/*.json`)
+  **và** nằm trong đường bay hiện tại của chính tàu bay đó. Không xác minh được
+  (chưa có `ROUTEDATA`) thì **từ chối**, không chỉ cảnh báo — xem bên dưới.
 
 **Bẫy engine đã trả giá trong dự án này** — mọi mục dưới đây đã được **đo trực
 tiếp trên engine**, xem `tests/test_nlu_headless.py` và mục 7.
@@ -124,8 +126,8 @@ tiếp trên engine**, xem `tests/test_nlu_headless.py` và mục 7.
 |---|---|---|
 | `SPD` âm thầm đặt `swvnavspd = False` — `autopilot.py::selspdcmd` | Luôn cảnh báo; nếu tàu **đang bay** thì nói rõ "có hiệu lực ngay lập tức" | `True → False` trên cả A320/A359/B77W |
 | `ALT` đặt `swvnav = False`, `HDG` đặt `swlnav = False` | Cảnh báo rõ tàu sẽ rời profile/đường bay đã lập | Đúng cờ đó đổi, hai cờ kia **không** đổi |
-| `DIRECT` chỉ nhận điểm **đã nằm trong đường bay của chính tàu bay đó** | So với `ROUTEDATA` của đúng tàu bay đó: **từ chối** nếu điểm không có trong đường bay, **cảnh báo** nếu chưa có dữ liệu đường bay | Engine từ chối ở tầng phân tích tham số; điểm hoạt động **không đổi**, huấn lệnh **không có hiệu lực** |
-| `txt2alt` chỉ nhận nhánh `FL` khi chuỗi dài ≥ 4 ký tự | Luôn đệm 3 chữ số | `FL5` bị từ chối (độ cao giữ nguyên 20 000 ft); `FL05`/`FL005` đều ra 500 ft |
+| `DIRECT` chỉ nhận điểm **đã nằm trong đường bay của chính tàu bay đó** | So với `ROUTEDATA`: **từ chối** cả khi điểm ngoài đường bay (`dct_fix_not_in_route`) lẫn khi chưa có dữ liệu đường bay để xác minh (`dct_route_unverified`) | Engine từ chối ở tầng phân tích tham số; điểm hoạt động **không đổi**, huấn lệnh **không có hiệu lực** nào |
+| `txt2alt` chỉ nhận nhánh `FL` khi chuỗi dài ≥ 4 ký tự | Luôn đệm 3 chữ số (quy ước ICAO + phòng xa; với sàn FL10 hiện tại thì dạng chưa đệm cũng đủ 4 ký tự nên chưa cứu trị số nào đang dùng) | `FL5` bị từ chối — độ cao giữ nguyên 20 000 ft; `FL05`/`FL005` đều ra 500 ft |
 | `txt2spd` hiểu trị số 0.1–1.0 là **số Mach** | Dải tốc độ loại trừ khoảng đó; lệnh luôn là số nguyên knot | — |
 | Lệnh `HDG` **không mang chiều quay** | Cảnh báo `hdg_turn_direction_ignored`, nêu đích danh phía tàu sẽ quay theo vệt bay hiện tại | Phát "turn left heading 234" cho tàu ở 065° → tàu quay **sang phải +169,6°** |
 | Dải BADA là chặn ở mực nước biển | Cảnh báo `spd_min_altitude_dependent` trên mọi lệnh SPD | B77W: Vstall công bố 178 kt, nhưng Vmin thật ở FL300 là **231,4 kt** |
@@ -315,7 +317,7 @@ lại xem tàu bay có đạt đúng trị số đã readback không. Kịch b�
    trong dải, vẫn khiến tàu bay ổn định ở 231,4 kt **mà engine không báo lỗi**.
    → Thêm cảnh báo `spd_min_altitude_dependent` cho mọi lệnh SPD, và đổi chữ
    "dải vật lý" thành "chặn tuyệt đối" để thôi ngầm hứa.
-2. **"Rẽ trái" không tới được engine.** Lệnh `HDG` của engine chỉ có một tham số
+2. **"turn left" không tới được engine.** Lệnh `HDG` của engine chỉ có một tham số
    hướng. Đo được: phát "turn left heading 234" cho tàu đang ở vệt bay 065° thì
    tàu quay **sang phải +169,6°** (phía ngắn hơn) — ngược hẳn câu readback.
    → Thêm cảnh báo `hdg_turn_direction_ignored`, dùng vệt bay thật trong
@@ -332,13 +334,33 @@ lại xem tàu bay có đạt đúng trị số đã readback không. Kịch b�
 3. **Phủ mẫu câu.** Tầng 1 mới phủ các mẫu liệt kê ở mục 2. Mẫu thật khác
    (huấn lệnh điều kiện "after passing…", tốc độ Mach, QNH, vòng chờ, chuyển
    tần số) chưa có — hiện rơi xuống tầng 2 hoặc báo không hiểu.
-4. **Dữ liệu dẫn đường còn hẹp.** `AirwayNavigationData` mới đọc **217 điểm**
-   từ dữ liệu đường bay **en-route** của dự án; **chưa gồm điểm SID/STAR của
-   từng sân bay**, nên `DCT` tới một điểm SID/STAR hợp lệ hiện vẫn bị từ chối
-   là "điểm lạ". Cụ thể: `DOVIN` (dùng làm ví dụ trong mô tả nhiệm vụ) **không
-   có** trong tập dữ liệu đang nạp — tầng 1 vẫn phân tích đúng câu
-   "KAL470 direct DOVIN", nhưng lớp kiểm chứng sẽ từ chối với lý do
-   `dct_unknown_fix` cho tới khi bổ sung nguồn dữ liệu điểm đầy đủ.
+4. **Dữ liệu dẫn đường còn hẹp — đã hẹp bớt (23/12/2026).**
+   `AirwayNavigationData` nay hợp nhất **hai** nguồn và có **298 điểm**:
+
+   | Nguồn | Số điểm | Phạm vi |
+   |---|---:|---|
+   | `WebATM/static/data/airways/airways_*.json` | 217 | đường bay **en-route** |
+   | `FTS Server/data/ptb/lo_diem_phu_luc_A_V4_1.json` | +81 mới (97 điểm, 16 đã trùng) | lộ điểm thiết kế **cụm LT-TSN** (Phụ lục A, bộ hồ sơ V4.1) |
+
+   `DOVIN` (dùng làm ví dụ trong mô tả nhiệm vụ) **trước đây không có** trong
+   tập đang nạp: tầng 1 vẫn phân tích đúng câu "KAL470 direct DOVIN" nhưng lớp
+   kiểm chứng từ chối với lý do `dct_unknown_fix`. Nạp Phụ lục A đã vá đúng lỗ
+   hổng đó — giờ `DOVIN`, `LT754`, `LT810`, `RW23R`, `TEGAR`, `UNVOR`, `XOBAV`…
+   đều tra được. (`LT820` và `TS930` trả `False` — **đúng**, hai điểm này đã bị
+   bỏ khỏi thiết kế V4.1.)
+
+   **Vẫn còn hẹp:** chưa gồm điểm SID/STAR của các sân bay **ngoài cụm LT-TSN**,
+   nên `DCT` tới một điểm SID/STAR của VVNB, VVDN… vẫn bị từ chối là "điểm lạ".
+
+   > **Cảnh báo:** sáu tên (`TS912`, `TS454`, `TS456`, `TS452`, `TS500`,
+   > `RW07R`) tồn tại ở **cả** bộ AIRAC đang hiệu lực lẫn Phụ lục A **nhưng ở vị
+   > trí khác nhau** (lệch tới 180 km). Lớp này chỉ trả lời "tên này có phải điểm
+   > trọng yếu không" nên không bị ảnh hưởng — nhưng **đừng dùng nó để tra toạ
+   > độ**. Chi tiết ở `docs/LT_TSN_V4_1_CHANGELOG_FOR_WEBFTS.md`.
+
+   Thêm nữa, `DCT` nay đòi **có `ROUTEDATA` của đúng tàu bay đó** mới cho gửi;
+   WebFTS chỉ nhận `ROUTEDATA` cho tàu bay đang được theo dõi, nên trong thực tế
+   phải chọn tàu bay trước khi cấp huấn lệnh `direct`.
 5. **Dải tốc độ cho loại ngoài BADA.** Dải tạm `100–350 kt` là ước lượng, đã
    gắn cờ `can_xac_nhan` — cần người có thẩm quyền chốt hoặc bổ sung nguồn.
 6. **Chặn dưới của SPD vẫn chưa theo độ cao.** Lớp kiểm chứng mới chỉ *cảnh báo*
