@@ -20,9 +20,45 @@
  * tự gắn `Authorization: Bearer <token>`.
  */
 
+import type { RadarConflict } from '../ui/radar/TrafficSource';
 import type { NluConfirmResult, NluIntent, NluOutcome } from './nluApi';
 
 export type { NluCommand, NluIntent, NluIssue, NluOutcome, NluReadback } from './nluApi';
+export type { RadarConflict } from '../ui/radar/TrafficSource';
+
+/** Ba ngưỡng phân cách đang áp, kèm lai lịch của chính chúng. */
+export interface TrainingSeparation {
+    rpz_nm: number;
+    hpz_ft: number;
+    lookahead_s: number;
+    /** Đường dẫn tệp đã đọc được trị số, hoặc lý do không đọc được. */
+    source: string;
+    note: string;
+    /** `true` khi trị số chưa phải phân cách công bố của vùng trời đang tập. */
+    can_xac_nhan: boolean;
+}
+
+/** Một bài tập huấn luyện, dạng gọn cho danh sách chọn. */
+export interface TrainingScenarioSummary {
+    id: string;
+    airport: string;
+    name: { vi: string; en: string };
+    summary: { vi: string; en: string };
+    objectives: { vi: string[]; en: string[] };
+    aircraft_count: number;
+    centre: { lat: number; lon: number; fix: string };
+    /**
+     * Mọi lộ điểm bài tập nhắc tới, kèm toạ độ từ Phụ lục A V4.1.
+     *
+     * Trang hợp danh sách này vào nền hải đồ của buồng ra-đa. Không hợp thì
+     * phần lớn lộ điểm của bài tập KHÔNG hiện trên màn hình, vì nguồn nền hải
+     * đồ (`/api/airports/VVLT/waypoints`) chỉ phủ một phần nhỏ trong số đó.
+     */
+    fixes: Array<{ name: string; lat: number; lon: number }>;
+    separation: TrainingSeparation;
+    /** Khối nguồn dữ liệu, cấu trúc tự do theo từng bài tập. */
+    source: Record<string, unknown>;
+}
 
 /** Trạng thái tiến trình engine của phiên huấn luyện. */
 export interface TrainingNodeStatus {
@@ -67,7 +103,10 @@ export interface TrainingStatus {
         active: boolean;
         started_at: number | null;
         aircraft: TrainingAircraftSpec[];
+        /** Bài tập đang chạy; `null` khi phiên dựng bằng bộ tàu bay rời rạc. */
+        scenario: TrainingScenarioSummary | null;
     };
+    separation: TrainingSeparation;
 }
 
 /** Một tàu bay đang có trong phiên, đã quy đổi sang ft/kt ở máy chủ. */
@@ -79,6 +118,8 @@ export interface TrainingAircraft {
     altitude_ft: number | null;
     speed_kt: number | null;
     track_deg: number | null;
+    /** Tốc độ leo/hạ, ft/phút. `null` khi engine chưa phát. */
+    vertical_speed_fpm: number | null;
 }
 
 export interface TrainingTraffic {
@@ -91,6 +132,9 @@ export interface TrainingTraffic {
         state?: number;
     };
     echo: Array<{ text: string; time: number }>;
+    /** Cặp xung đột do máy chủ dự báo, cặp gấp nhất lên đầu. */
+    conflicts: RadarConflict[];
+    separation: TrainingSeparation;
 }
 
 /** Lỗi máy chủ trả về, thông điệp đã là tiếng Việt đọc được. */
@@ -139,15 +183,32 @@ export const trainingApi = {
     /** Node, kết nối và phiên đang ở trạng thái nào. */
     status: (): Promise<TrainingStatus> => getJson('/api/training/status'),
 
-    /** Tàu bay đang có trong phiên huấn luyện. */
+    /** Tàu bay đang có trong phiên huấn luyện, kèm cặp xung đột dự báo. */
     traffic: (): Promise<TrainingTraffic> => getJson('/api/training/traffic'),
 
     /**
-     * Khởi node (nếu cần), mở kết nối, dựng kịch bản sạch chạy 1x, tạo tàu bay.
-     * Bỏ trống `aircraft` thì máy chủ dùng bộ mặc định đặt trên lộ điểm thật.
+     * Danh mục bài tập.
+     *
+     * `errors` liệt kê tệp bài tập không nạp được. Một tệp hỏng không làm trống
+     * cả danh sách, nhưng cũng không được biến mất lặng lẽ.
      */
-    startSession: (aircraft?: TrainingAircraftSpec[]): Promise<TrainingStatus & { started: boolean }> =>
-        postJson('/api/training/session/start', aircraft ? { aircraft } : {}),
+    scenarios: (): Promise<{ scenarios: TrainingScenarioSummary[]; errors: string[] }> =>
+        getJson('/api/training/scenarios'),
+
+    /**
+     * Khởi node (nếu cần), mở kết nối, dựng kịch bản sạch chạy 1x, tạo tàu bay.
+     *
+     * Nêu `scenarioId` để dựng theo một **bài tập**; bỏ trống cả hai thì máy chủ
+     * dùng bộ ba tàu bay mặc định đặt trên lộ điểm thật. Máy chủ TỪ CHỐI khi nêu
+     * đồng thời cả bài tập lẫn danh sách tàu bay.
+     */
+    startSession: (
+        options: { scenarioId?: string; aircraft?: TrainingAircraftSpec[] } = {}
+    ): Promise<TrainingStatus & { started: boolean }> =>
+        postJson('/api/training/session/start', {
+            ...(options.scenarioId ? { scenario: options.scenarioId } : {}),
+            ...(options.aircraft ? { aircraft: options.aircraft } : {}),
+        }),
 
     /** Dừng phiên. `stopNode` = true thì dừng luôn tiến trình engine. */
     stopSession: (stopNode = false): Promise<TrainingStatus & { stopped: boolean }> =>

@@ -24,7 +24,8 @@ from typing import Any
 
 from flask import current_app, jsonify, request
 
-from ..training import AircraftSpecError, TrainingNodeError
+from ..training import AircraftSpecError, ScenarioError, TrainingNodeError
+from ..training.scenario import load_catalogue
 from ..training.session import TrainingSession, get_training_session
 from .auth_manager import log_audit_event, require_permission
 
@@ -80,27 +81,62 @@ def register_training_routes(app):
             current_app.logger.exception("Training traffic failed")
             return jsonify({"error": "Không đọc được dữ liệu phiên huấn luyện."}), 500
 
+    @app.route("/api/training/scenarios", methods=["GET"])
+    @require_permission("simulation.read")
+    def training_scenarios():
+        """Danh mục bài tập huấn luyện.
+
+        Trả cả `errors`: một tệp bài tập hỏng không được làm trống cả danh sách,
+        nhưng cũng không được biến mất lặng lẽ — người vận hành phải thấy là có
+        tệp không nạp được và vì sao.
+        """
+        try:
+            scenarios, errors = load_catalogue()
+        except Exception:
+            current_app.logger.exception("Training scenario catalogue failed")
+            return jsonify({"error": "Không đọc được danh mục bài tập."}), 500
+        return (
+            jsonify(
+                {
+                    "scenarios": [s.summary_dict() for s in scenarios],
+                    "errors": errors,
+                }
+            ),
+            200,
+        )
+
     # ------------------------------------------------------------------
     # Vòng đời phiên
     # ------------------------------------------------------------------
     @app.route("/api/training/session/start", methods=["POST"])
     @require_permission("simulation.run_ic")
     def training_session_start():
-        """Khởi node (nếu cần), mở kết nối, dựng kịch bản sạch 1x, tạo tàu bay."""
+        """Khởi node (nếu cần), mở kết nối, dựng kịch bản sạch 1x, tạo tàu bay.
+
+        Thân yêu cầu nhận `scenario` (mã bài tập) **hoặc** `aircraft` (danh sách
+        tường minh), không nhận cả hai.
+        """
         data = request.json or {}
         aircraft = data.get("aircraft")
+        scenario_id = data.get("scenario")
         try:
-            result = _session().start(aircraft=aircraft)
-        except AircraftSpecError as exc:
+            result = _session().start(
+                aircraft=aircraft,
+                scenario_id=str(scenario_id).strip() if scenario_id else None,
+            )
+        except (AircraftSpecError, ScenarioError) as exc:
             return jsonify({"error": str(exc)}), 400
         except TrainingNodeError as exc:
             return jsonify({"error": str(exc)}), 503
         except Exception as exc:
             current_app.logger.exception("Training session start failed")
             return jsonify({"error": f"Không khởi được phiên huấn luyện: {exc}"}), 500
+        session_info = result.get("session", {})
+        scenario_info = session_info.get("scenario") or {}
         _audit(
             "training_session_started",
-            f"{len(result.get('session', {}).get('aircraft', []))} tàu bay,"
+            f"{len(session_info.get('aircraft', []))} tàu bay,"
+            f" bài tập={scenario_info.get('id') or '(không)'},"
             f" node_started={result.get('node_started')}",
         )
         return jsonify(result), 200

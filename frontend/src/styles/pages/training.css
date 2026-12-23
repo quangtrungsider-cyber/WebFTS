@@ -10,17 +10,32 @@
   height: 100%;
 }
 
-/* Hai cột: bảng điều khiển phiên bên trái, bản đồ + ô nhập huấn lệnh bên phải */
+/* Ba cột theo đúng dòng công việc của một vị trí kiểm soát:
+     trái   — bài tập + trạng thái phiên (đặt một lần rồi ít đụng)
+     giữa   — màn hình ra-đa + ô nhập huấn lệnh (nơi làm việc)
+     phải   — bảng strip (đọc liên tục)
+   Cột strip hẹp hơn cột trái: mỗi dòng chỉ có năm ô số, không cần rộng. */
 .training-layout {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr) 300px;
   gap: var(--space-4);
   flex: 1;
   min-height: 0;
 }
+@media (max-width: 1600px) {
+  .training-layout {
+    grid-template-columns: 300px minmax(0, 1fr) 260px;
+  }
+}
+/* Dưới 1280px thì bảng strip xuống dưới, chiếm cả bề ngang: thà cuộn một lần
+   còn hơn bóp ba cột đến mức cột nào cũng không đọc được. */
 @media (max-width: 1280px) {
   .training-layout {
     grid-template-columns: 300px minmax(0, 1fr);
+  }
+  .training-strips {
+    grid-column: 1 / -1;
+    max-height: 320px;
   }
 }
 @media (max-width: 1024px) {

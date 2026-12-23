@@ -24,6 +24,10 @@ Bản đồ gói::
     client.py    kết nối ZMQ riêng + bộ nhớ đệm phiên riêng (KHÔNG dùng
                  `WebATM/proxy/`)
     aircraft.py  kiểm tham số và dựng lệnh CRE cho tàu bay tập
+    separation.py  ba ngưỡng phân cách, đọc từ cfg của engine kèm lai lịch
+    conflict.py  dự báo xung đột / CPA — bản chuyển thể `StateBased` của engine
+    scenario.py  bài tập huấn luyện: đọc tệp, kiểm, dựng thành lệnh CRE
+    scenarios/   tệp bài tập (JSON), KHÔNG chứa toạ độ — chỉ tên lộ điểm
     ticket.py    phiếu HMAC cho bước xác nhận readback
     session.py   mặt tiền: ghép node + client + `WebATM/nlu/`
 
@@ -34,22 +38,34 @@ Lớp hiểu huấn lệnh **dùng lại nguyên** `WebATM/nlu/` (bốn tầng: 
 
 from .aircraft import AircraftSpec, AircraftSpecError, default_fleet, parse_specs
 from .client import TrainingClient
+from .conflict import ConflictPair, ConflictTrack, detect
 from .config import FTS_PORTS, TrainingConfig
 from .node import TrainingNode, TrainingNodeError, is_port_listening
+from .scenario import ScenarioError, TrainingScenario, get_scenario, load_catalogue
+from .separation import SeparationStandard, load_separation_standard
 from .session import TrainingSession, get_training_session, set_training_session
 
 __all__ = [
     "FTS_PORTS",
     "AircraftSpec",
     "AircraftSpecError",
+    "ConflictPair",
+    "ConflictTrack",
+    "ScenarioError",
+    "SeparationStandard",
     "TrainingClient",
     "TrainingConfig",
     "TrainingNode",
     "TrainingNodeError",
+    "TrainingScenario",
     "TrainingSession",
     "default_fleet",
+    "detect",
+    "get_scenario",
     "get_training_session",
     "is_port_listening",
+    "load_catalogue",
+    "load_separation_standard",
     "parse_specs",
     "set_training_session",
 ]

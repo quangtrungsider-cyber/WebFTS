@@ -54,8 +54,11 @@ export const TrainingSessionPanel: React.FC<Props> = ({
     const running = Boolean(node?.running);
     const connected = Boolean(link?.connected);
 
+    // Trả về MẢNH (fragment) chứ không bọc `div.training-side`: cột trái nay còn
+    // chứa bộ chọn bài tập nữa, nên khung cột do trang dựng. Bọc thêm một lớp ở
+    // đây sẽ thành hai lưới lồng nhau và chiều cao cuộn tính sai.
     return (
-        <div className="training-side">
+        <>
             <Panel
                 title={t('training.session.title')}
                 icon="fa-graduation-cap"
@@ -193,7 +196,7 @@ export const TrainingSessionPanel: React.FC<Props> = ({
                     </table>
                 )}
             </Panel>
-        </div>
+        </>
     );
 };
 

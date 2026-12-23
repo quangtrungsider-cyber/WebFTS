@@ -1,8 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import '../styles/pages/training.css';
-import { PageHeader, StatusBadge } from '../components/ui';
+import '../styles/pages/training-strips.css';
+import { Panel, PageHeader, StatusBadge } from '../components/ui';
 import { useI18n } from '../i18n';
 import { ClearanceComposer } from '../modules/training/ClearanceComposer';
+import { ConflictBanner } from '../modules/training/ConflictBanner';
+import { ScenarioPicker } from '../modules/training/ScenarioPicker';
+import { StripBay } from '../modules/training/StripBay';
 import { TrainingSessionPanel } from '../modules/training/TrainingSessionPanel';
 import { RadarScopeView } from '../modules/radar/RadarScopeView';
 import { TrainingTrafficSource } from '../ui/radar/sources/TrainingTrafficSource';
@@ -11,6 +15,7 @@ import type { RadarSnapshot, RadarTrack } from '../ui/radar/TrafficSource';
 import { navChartApi } from '../services/navChartApi';
 import {
     TrainingApiError,
+    TrainingScenarioSummary,
     TrainingStatus,
     trainingApi,
 } from '../services/trainingApi';
@@ -34,9 +39,11 @@ import {
  * xem `services/navChartApi.ts` để biết từng nguồn và vì sao chọn nguồn đó.
  *
  * Dữ liệu không lưu đi MỘT đường duy nhất: nguồn của buồng ra-đa thăm dò, rồi
- * trang nhận lại qua `onSnapshot` để đổ vào bảng bên trái. Trước đây trang tự
- * thăm dò thêm một lượt nữa — hai đường song song thì bảng và bản đồ lệch pha
- * nhau, mà trong buồng điều hành thì đó là lỗi chứ không phải chi tiết nhỏ.
+ * trang nhận lại qua `onSnapshot` để đổ vào bảng bên trái và bảng strip bên
+ * phải. Trước đây trang tự thăm dò thêm một lượt nữa — hai đường song song thì
+ * bảng và bản đồ lệch pha nhau, mà trong buồng điều hành thì đó là lỗi chứ không
+ * phải chi tiết nhỏ. Cặp xung đột cũng đi đúng đường đó: máy chủ tính
+ * (`WebATM/training/conflict.py`), trang chỉ hiển thị.
  */
 
 /** Nhịp đọc lại TRẠNG THÁI node (không phải dữ liệu không lưu). */
@@ -50,6 +57,9 @@ const TrainingAtcPage: React.FC = () => {
     const [snapshot, setSnapshot] = useState<RadarSnapshot | null>(null);
     const [selectedCallsign, setSelectedCallsign] = useState<string | null>(null);
     const [navChart, setNavChart] = useState<NavChart | null>(null);
+    const [scenarios, setScenarios] = useState<TrainingScenarioSummary[]>([]);
+    const [scenarioErrors, setScenarioErrors] = useState<string[]>([]);
+    const [scenarioId, setScenarioId] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -58,7 +68,9 @@ const TrainingAtcPage: React.FC = () => {
     const source = useMemo(() => new TrainingTrafficSource(TRAFFIC_POLL_MS), []);
 
     const tracks: RadarTrack[] = snapshot?.tracks ?? [];
+    const conflicts = snapshot?.conflicts ?? [];
     const connected = Boolean(status?.link?.connected);
+    const separation = status?.separation ?? null;
 
     const describe = (exc: unknown): string =>
         exc instanceof TrainingApiError ? exc.message : String(exc);
@@ -92,11 +104,33 @@ const TrainingAtcPage: React.FC = () => {
         };
     }, []);
 
+    // Danh mục bài tập cũng là dữ liệu tĩnh — nạp một lần. Bài tập đầu tiên được
+    // chọn sẵn để người dùng không phải bấm hai lần cho trường hợp thường gặp.
+    useEffect(() => {
+        let disposed = false;
+        void trainingApi
+            .scenarios()
+            .then(result => {
+                if (disposed) return;
+                setScenarios(result.scenarios);
+                setScenarioErrors(result.errors);
+                setScenarioId(prev => prev ?? result.scenarios[0]?.id ?? null);
+            })
+            .catch(exc => {
+                if (!disposed) setScenarioErrors([describe(exc)]);
+            });
+        return () => {
+            disposed = true;
+        };
+    }, []);
+
     const handleStart = async () => {
         setBusy(true);
         setError(null);
         try {
-            setStatus(await trainingApi.startSession());
+            setStatus(
+                await trainingApi.startSession(scenarioId ? { scenarioId } : {})
+            );
             await source.refreshNow();
         } catch (exc) {
             setError(describe(exc));
@@ -129,8 +163,49 @@ const TrainingAtcPage: React.FC = () => {
 
     const handleSnapshot = useCallback((next: RadarSnapshot) => setSnapshot(next), []);
 
+    // Nhãn trên đường nối cặp xung đột — đi qua lớp i18n thay vì nhúng cứng vào
+    // `ui/radar/`, vốn là mã kết xuất thuần.
+    const conflictLabel = useCallback(
+        (conflict: { dcpa_nm: number; tcpa_s: number }) =>
+            t('training.conflict.lineLabel')
+                .replace('{nm}', conflict.dcpa_nm.toFixed(1))
+                .replace('{s}', String(Math.round(conflict.tcpa_s))),
+        [t]
+    );
+
     const simTime = snapshot?.simTime ?? null;
     const simSpeed = snapshot?.simSpeed ?? null;
+    const activeScenario = status?.session?.scenario ?? null;
+
+    // Tâm vòng cự ly của bài tập đang chạy. Bọc `useMemo` vì nó là MẢNG: dựng
+    // mảng mới mỗi lần kết xuất sẽ làm hiệu ứng theo dõi nó trong `RadarScopeView`
+    // bắn liên tục, mà trang này kết xuất lại mỗi giây.
+    const centreLat = activeScenario?.centre.lat;
+    const centreLon = activeScenario?.centre.lon;
+    const rangeRingCentre = useMemo<[number, number] | undefined>(
+        () =>
+            centreLat != null && centreLon != null ? [centreLon, centreLat] : undefined,
+        [centreLat, centreLon]
+    );
+
+    // Nền hải đồ = lộ điểm chung + lộ điểm CỦA BÀI TẬP.
+    //
+    // Bắt buộc phải hợp hai nguồn, không phải tối ưu: nguồn chung
+    // (`/api/airports/VVLT/waypoints`) chỉ phủ 6 trong 17 lộ điểm của bài tập
+    // VVLT và 4 trong 12 của bài VVTS — đã đo. Thiếu phần còn lại thì màn hình
+    // yêu cầu kiểm soát viên `DCT` tới những điểm chính nó không vẽ. Toạ độ của
+    // phần bù lấy từ Phụ lục A V4.1, cùng nguồn mà máy chủ dùng để đặt tàu bay.
+    const scenarioFixes = activeScenario?.fixes;
+    const chartWithScenario = useMemo<NavChart | null>(() => {
+        if (!navChart || !scenarioFixes?.length) return navChart;
+        const byName = new Map(navChart.fixes.map(fix => [fix.name, fix]));
+        for (const fix of scenarioFixes) {
+            // Nguồn chung thắng khi trùng tên: nó là bộ mà cả trang Mô phỏng lẫn
+            // các trang dữ liệu đang hiển thị, nên giữ một toạ độ duy nhất.
+            if (!byName.has(fix.name)) byName.set(fix.name, fix);
+        }
+        return { ...navChart, fixes: [...byName.values()] };
+    }, [navChart, scenarioFixes]);
 
     return (
         <div className="fts-page training-page">
@@ -140,27 +215,52 @@ const TrainingAtcPage: React.FC = () => {
             />
 
             <div className="training-layout">
-                <TrainingSessionPanel
-                    status={status}
-                    aircraft={tracks}
-                    busy={busy}
-                    error={error}
-                    selectedCallsign={selectedCallsign}
-                    simSpeed={simSpeed ?? undefined}
-                    onStart={handleStart}
-                    onStop={handleStop}
-                    onRefresh={refreshStatus}
-                    onSelect={setSelectedCallsign}
-                    onDismissError={() => setError(null)}
-                />
+                <div className="training-side">
+                    <Panel title={t('training.scenario.title')} icon="fa-list-check">
+                        <ScenarioPicker
+                            scenarios={scenarios}
+                            errors={scenarioErrors}
+                            selectedId={scenarioId}
+                            disabled={busy}
+                            onSelect={setScenarioId}
+                        />
+                    </Panel>
+
+                    <TrainingSessionPanel
+                        status={status}
+                        aircraft={tracks}
+                        busy={busy}
+                        error={error}
+                        selectedCallsign={selectedCallsign}
+                        simSpeed={simSpeed ?? undefined}
+                        onStart={handleStart}
+                        onStop={handleStop}
+                        onRefresh={refreshStatus}
+                        onSelect={setSelectedCallsign}
+                        onDismissError={() => setError(null)}
+                    />
+                </div>
 
                 <div className="training-main">
+                    {/* Băng cảnh báo nằm NGOÀI khung bản đồ, ngay trên đầu nó.
+                        Phủ lên canvas thì nó đụng thanh bật/tắt lớp (neo giữa
+                        trên) và nhãn "không dùng khai thác" (góc phải trên) —
+                        và thứ phải đọc ngay lập tức là thứ tuyệt đối không được
+                        nằm chồng lên cái khác. */}
+                    <ConflictBanner
+                        conflicts={conflicts}
+                        separation={separation}
+                        onSelect={setSelectedCallsign}
+                    />
+
                     <RadarScopeView
                         source={source}
                         selectedCallsign={selectedCallsign}
                         onSelect={setSelectedCallsign}
                         onSnapshot={handleSnapshot}
-                        navChart={navChart}
+                        onConflictLabel={conflictLabel}
+                        navChart={chartWithScenario}
+                        rangeRingCentre={rangeRingCentre}
                     >
                         {/* Nhãn hỗ trợ huấn luyện, không dùng cho khai thác thật */}
                         <div className="radar-scope__badge">
@@ -199,6 +299,22 @@ const TrainingAtcPage: React.FC = () => {
                         onSent={handleClearanceSent}
                     />
                 </div>
+
+                <Panel
+                    title={t('training.strip.title')}
+                    subtitle={t('training.traffic.count').replace('{n}', String(tracks.length))}
+                    icon="fa-rectangle-list"
+                    flush
+                    scroll
+                    className="training-strips"
+                >
+                    <StripBay
+                        tracks={tracks}
+                        conflicts={conflicts}
+                        selectedCallsign={selectedCallsign}
+                        onSelect={setSelectedCallsign}
+                    />
+                </Panel>
             </div>
         </div>
     );

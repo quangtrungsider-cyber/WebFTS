@@ -18,6 +18,9 @@ export const radar = {
     'radar.speedVector.minutes': 'phút',
     'radar.history': 'Vệt lịch sử',
     'radar.history.hint': 'Các dấu vị trí đã đi qua; chấm càng thưa thì tốc độ càng lớn',
+    'radar.conflictPairs': 'Cặp xung đột',
+    'radar.conflictPairs.hint':
+      'Đường nối cặp tàu bay bị dự báo vi phạm phân cách, kèm cự ly tại điểm tiếp cận gần nhất và đếm ngược. Nét liền = đang mất phân cách, nét đứt = dự báo. Trang Mô phỏng trực tiếp không có dữ liệu cặp nên lớp này để trống ở đó.',
     'radar.rangeRings': 'Vòng cự ly',
     'radar.rangeRings.hint': 'Vòng tròn cự ly quanh tâm vùng tập, ghi bán kính theo hải lý',
     'radar.compassRose': 'Hoa gió',
@@ -46,6 +49,9 @@ export const radar = {
     'radar.speedVector.minutes': 'min',
     'radar.history': 'History trail',
     'radar.history.hint': 'Past position marks; wider dot spacing means higher speed',
+    'radar.conflictPairs': 'Conflict pairs',
+    'radar.conflictPairs.hint':
+      'Lines joining aircraft pairs predicted to lose separation, labelled with the distance at closest point of approach and a countdown. Solid = separation already lost, dashed = predicted. The live simulation page has no pair data, so this layer is empty there.',
     'radar.rangeRings': 'Range rings',
     'radar.rangeRings.hint': 'Range rings around the training area centre, labelled in nautical miles',
     'radar.compassRose': 'Compass rose',

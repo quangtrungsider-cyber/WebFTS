@@ -45,10 +45,43 @@ export const training = {
     'training.traffic.speed': 'Tốc độ (kt)',
     'training.traffic.track': 'Vệt bay',
 
+    // Bài tập
+    'training.scenario.title': 'Bài tập',
+    'training.scenario.label': 'Chọn bài tập',
+    'training.scenario.none': '— Không dùng bài tập (3 tàu bay gõ thử) —',
+    'training.scenario.noneHint':
+      'Không chọn bài tập thì phiên dựng với ba tàu bay rời rạc trên lộ điểm thật, chỉ đủ để gõ thử huấn lệnh.',
+    'training.scenario.objectives': 'Mục tiêu của học viên',
+    'training.scenario.centre': 'Tâm màn hình: {fix}',
+    'training.scenario.separation': 'Phân cách {nm} NM / {ft} ft',
+    'training.scenario.unverified': 'Dữ liệu chưa được xác nhận',
+    'training.scenario.loadFailed': 'Có tệp bài tập không nạp được',
+
     // Bản đồ
     'training.map.aircraft': 'Tàu bay',
     'training.map.simTime': 'Thời gian mô phỏng',
     'training.map.selected': 'Đang chọn',
+
+    // Bảng strip
+    'training.strip.title': 'Bảng strip',
+    'training.strip.empty': 'Chưa có tàu bay nào trong phiên.',
+    'training.strip.callsign': 'Số hiệu / loại',
+    'training.strip.level': 'Mực bay',
+    'training.strip.speed': 'kt',
+    'training.strip.heading': 'CAP',
+    'training.strip.vs': 'ft/ph',
+    'training.strip.conflictWith': 'XUNG ĐỘT với {callsigns}',
+
+    // Cảnh báo xung đột
+    'training.conflict.predictedTitle': 'XUNG ĐỘT DỰ BÁO',
+    'training.conflict.violationTitle': 'ĐANG MẤT PHÂN CÁCH',
+    'training.conflict.standard': 'ngưỡng {nm} NM / {ft} ft',
+    'training.conflict.cpa': 'CPA {nm} NM sau {s} s',
+    'training.conflict.now': 'đang cách {nm} NM / {ft} ft',
+    'training.conflict.lineLabel': '{nm} NM / {s} s',
+    'training.conflict.more': 'và {n} cặp nữa',
+    'training.conflict.unverified':
+      'Ngưỡng phân cách chưa được xác nhận cho vùng trời này:',
 
     // Ô nhập huấn lệnh
     'training.clearance.title': 'Huấn lệnh',
@@ -117,9 +150,39 @@ export const training = {
     'training.traffic.speed': 'Speed (kt)',
     'training.traffic.track': 'Track',
 
+    'training.scenario.title': 'Exercise',
+    'training.scenario.label': 'Pick an exercise',
+    'training.scenario.none': '- No exercise (3 aircraft for typing practice) -',
+    'training.scenario.noneHint':
+      'With no exercise selected the session starts with three unconnected aircraft on real fixes, which is only enough to try out clearances.',
+    'training.scenario.objectives': 'Trainee objectives',
+    'training.scenario.centre': 'Scope centre: {fix}',
+    'training.scenario.separation': 'Separation {nm} NM / {ft} ft',
+    'training.scenario.unverified': 'Data not yet confirmed',
+    'training.scenario.loadFailed': 'Some exercise files could not be loaded',
+
     'training.map.aircraft': 'Aircraft',
     'training.map.simTime': 'Sim time',
     'training.map.selected': 'Selected',
+
+    'training.strip.title': 'Strip bay',
+    'training.strip.empty': 'No aircraft in the session yet.',
+    'training.strip.callsign': 'Callsign / type',
+    'training.strip.level': 'Level',
+    'training.strip.speed': 'kt',
+    'training.strip.heading': 'HDG',
+    'training.strip.vs': 'ft/min',
+    'training.strip.conflictWith': 'CONFLICT with {callsigns}',
+
+    'training.conflict.predictedTitle': 'PREDICTED CONFLICT',
+    'training.conflict.violationTitle': 'SEPARATION LOST',
+    'training.conflict.standard': 'minima {nm} NM / {ft} ft',
+    'training.conflict.cpa': 'CPA {nm} NM in {s} s',
+    'training.conflict.now': 'now {nm} NM / {ft} ft apart',
+    'training.conflict.lineLabel': '{nm} NM / {s} s',
+    'training.conflict.more': 'and {n} more pairs',
+    'training.conflict.unverified':
+      'The separation minima are not yet confirmed for this airspace:',
 
     'training.clearance.title': 'Clearance',
     'training.clearance.subtitle':

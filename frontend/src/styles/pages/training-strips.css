@@ -1,0 +1,250 @@
+/* src/styles/pages/training-strips.css — ba khối của Phase 2 trang Huấn luyện
+ * ATC: bộ chọn bài tập, bảng strip, băng cảnh báo xung đột.
+ *
+ * Tách khỏi `training.css` vì tệp đó chạm trần 500 dòng của dự án. Ranh giới
+ * chọn theo ĐỢT phát triển chứ không theo vùng màn hình: ba khối này sinh ra
+ * cùng lúc, cùng đọc một nguồn dữ liệu (cặp xung đột do máy chủ tính) và nhiều
+ * khả năng cùng được sửa với nhau.
+ *
+ * Nhập từ `pages/TrainingAtcPage.tsx` cạnh `training.css`; không dùng `@import`
+ * trong CSS để webpack không phải giải một tầng phụ thuộc nữa.
+ *
+ * Chỉ dùng token khai báo trong `src/index.css`. Màu của ký hiệu trên canvas
+ * ra-đa (kể cả màu đường nối cặp xung đột) nằm trong `ui/radar/RadarTheme.ts`:
+ * MapLibre vẽ bằng WebGL nên không đọc được biến CSS.
+ */
+/* ------------------------------------------------------------------ */
+/* Bộ chọn bài tập                                                      */
+/* ------------------------------------------------------------------ */
+
+.scenario-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.scenario-picker__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.scenario-picker__label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.scenario-picker__field select {
+  width: 100%;
+}
+.scenario-picker__hint,
+.scenario-picker__summary {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.scenario-picker__objectives-title {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.scenario-picker__objectives {
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--text);
+}
+.scenario-picker__objectives li + li {
+  margin-top: var(--space-1);
+}
+.scenario-picker__meta {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+
+/* ------------------------------------------------------------------ */
+/* Bảng strip                                                           */
+/* ------------------------------------------------------------------ */
+
+.training-strips {
+  min-height: 0;
+  min-width: 0;
+}
+.strip-bay {
+  display: flex;
+  flex-direction: column;
+}
+.strip-bay--empty p {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Năm cột số, chung một lưới giữa hàng tiêu đề và từng strip để các cột thẳng
+   hàng. Cột đầu co giãn (số hiệu + loại tàu), bốn cột sau cố định — số liệu phải
+   đứng yên tại chỗ để mắt quét dọc được. */
+.strip-bay__head,
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.6rem 2.6rem 2.6rem 3.4rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+.strip-bay__head {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+.strip-bay__head > span:not(:first-child) {
+  text-align: right;
+}
+
+.strip-bay__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.strip:hover {
+  background-color: var(--surface-2);
+}
+.strip.is-selected {
+  background-color: var(--accent-subtle);
+  border-left-color: var(--accent);
+}
+.strip.is-conflict {
+  border-left-color: var(--danger);
+}
+
+.strip__id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.strip__type {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+.strip__level,
+.strip__speed,
+.strip__heading,
+.strip__vs {
+  text-align: right;
+  white-space: nowrap;
+}
+.strip__trend {
+  margin-left: var(--space-1);
+  font-weight: var(--fw-semibold);
+}
+.strip__trend--climb {
+  color: var(--success);
+}
+.strip__trend--descend {
+  color: var(--warning);
+}
+.strip__trend--level,
+.strip__trend--unknown {
+  color: var(--text-faint);
+}
+
+/* Nhãn cảnh báo chiếm trọn một hàng dưới năm ô số — nó là câu chữ, không phải
+   số liệu, nên không chen vào lưới. */
+.strip__alert {
+  grid-column: 1 / -1;
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--danger);
+}
+
+/* ------------------------------------------------------------------ */
+/* Băng cảnh báo xung đột (dải ngang trên đầu màn hình ra-đa)            */
+/* ------------------------------------------------------------------ */
+
+/* Nằm trong dòng, KHÔNG phủ lên canvas: thanh bật/tắt lớp neo giữa-trên và nhãn
+   "không dùng khai thác" neo phải-trên đã chiếm hết mép trên của bản đồ. Một
+   băng cảnh báo chồng lên hai thứ đó thì cả ba đều khó đọc. */
+.conflict-banner {
+  flex: 0 0 auto;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--warning);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  font-size: var(--fs-sm);
+}
+.conflict-banner.is-violation {
+  border-color: var(--danger);
+}
+.conflict-banner__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: var(--fw-semibold);
+  color: var(--warning);
+}
+.conflict-banner.is-violation .conflict-banner__title {
+  color: var(--danger);
+}
+.conflict-banner__standard {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--text-faint);
+}
+.conflict-banner__list {
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.conflict-banner__list button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+.conflict-banner__list button:hover {
+  color: var(--accent);
+}
+.conflict-banner__more {
+  padding: var(--space-1) 0;
+  color: var(--text-faint);
+}
+.conflict-banner__caveat {
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-faint);
+}

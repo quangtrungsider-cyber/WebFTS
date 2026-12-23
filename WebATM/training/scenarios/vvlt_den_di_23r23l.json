@@ -1,0 +1,114 @@
+{
+  "schema": "kich_ban_huan_luyen/1.0",
+  "id": "VVLT-DEN-DI-23R23L",
+  "san_bay": "VVLT",
+  "trung_tam_fix": "LT754",
+
+  "ten": {
+    "vi": "VVLT — đến 23R cắt đi 23L",
+    "en": "VVLT — 23R arrivals crossed by 23L departures"
+  },
+  "tom_tat": {
+    "vi": "Bảy chuyến quanh Long Thành theo cấu hình hạ cánh 23R / cất cánh 23L. Năm chuyến đến: hai luồng DOVIN 9P và BIXEX 9P nối nhau về UNVOR – TEGAR, hai chuyến đã vào nhánh AKVUK của phương thức tiếp cận RNP Z RWY23R qua LT482 – LT760 – LT754. Hai chuyến đi theo SID PTH 9M và NIXIV 9M. Chặng LT801 – LOVBA của PTH 9M CẮT NGANG chặng LT482 – LT760 của nhánh tiếp cận, và hai tàu bay ở hai chặng đó chỉ cách nhau 500 ft — xung đột này có sẵn ngay khi dựng phiên.",
+    "en": "Seven flights around Long Thanh in the 23R-arrival / 23L-departure configuration. Five arrivals: the DOVIN 9P and BIXEX 9P streams run in trail towards UNVOR - TEGAR, and two aircraft are already on the AKVUK transition of the RNP Z RWY23R approach via LT482 - LT760 - LT754. Two departures on the PTH 9M and NIXIV 9M SIDs. The LT801 - LOVBA leg of PTH 9M CROSSES the LT482 - LT760 leg of the approach transition, and the two aircraft on those legs are only 500 ft apart - that conflict exists from the moment the session starts."
+  },
+  "muc_tieu": {
+    "vi": [
+      "Xử lý ngay xung đột cắt ngang giữa chuyến đi HVN7 (PTH 9M, 4500 ft) và chuyến đến QH1424 (nhánh AKVUK, 5000 ft): hai vệt cắt nhau trong khoảng một phút, chỉ cách nhau 500 ft.",
+      "Giữ giãn cách nối đuôi giữa VJC842 và BAV213 trên cùng một trục 225° về TEGAR — hai tàu chỉ cách nhau 500 ft theo chiều đứng nên phân cách phải lấy bằng cự ly.",
+      "Hợp nhánh TEGAR và nhánh AKVUK tại LT754, điểm hợp thật của phương thức RNP Z RWY23R.",
+      "Tôn trọng giới hạn tốc độ công bố 210 kt tại LT760 và mực công bố +4000 ft trên chặng cuối."
+    ],
+    "en": [
+      "Resolve the crossing conflict between departure HVN7 (PTH 9M, 4500 ft) and arrival QH1424 (AKVUK transition, 5000 ft) immediately: the tracks cross within about a minute and they are only 500 ft apart.",
+      "Keep in-trail spacing between VJC842 and BAV213 on the same 225 degree axis towards TEGAR - they are only 500 ft apart vertically, so separation has to come from distance.",
+      "Merge the TEGAR and AKVUK transitions at LT754, the real merge point of the RNP Z RWY23R procedure.",
+      "Respect the published 210 kt speed limit at LT760 and the published +4000 ft level on the final transition."
+    ]
+  },
+
+  "nguon": {
+    "cau_hinh": "LT2_C2_23R_ARR_23L_DEP — hạ cánh 23R, cất cánh 23L. Nguồn: lớp 09d_FTS_Ground_Rules (Active_Config) trong LongThanh_VVLT_FTS_Routing_v2.kml; người dùng xác nhận 22/12/2026. Xem FTS Server/scenario/vvlt_2chuyen_rules.json.",
+    "phuong_thuc": "FTS Server/scenario/vvlt_48chuyen_rules.json, khoá phuong_thuc — trích từ WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_VVLT.geojson, lớp VVLT/PTB-CONCEPT-V4. STAR 'DOVIN 9P', 'BIXEX 9P'; IAP 'RNP Z RWY23R' (Transition TEGAR và Transition AKVUK); SID 'PTH 9M', 'NIXIV 9M'.",
+    "toa_do_lo_diem": "FTS Server/data/ptb/lo_diem_phu_luc_A_V4_1.json — Phụ lục A bộ hồ sơ thiết kế V4.1, 97 lộ điểm WGS-84, ban hành 23/12/2026. Mọi toạ độ tra lúc chạy theo TÊN; tệp kịch bản này không chứa toạ độ nào.",
+    "doi_chieu_doc_lap": "Phương vị từng chặng tính lại từ toạ độ Phụ lục A khớp với trường course_true trong vvlt_48chuyen_rules.json trong phạm vi 0,3°: DOVIN–UNVOR 202,7 so với 202,8; BIXEX–UNVOR 225,1 so với 225,4; UNVOR–TEGAR 225,1 so với 225,3; TEGAR–LT754 245,8 so với 246,0; LT482–LT760 29,8 so với 30,0; LT760–LT754 324,1 so với 323,9.",
+    "muc_bay_va_toc_do_cong_bo": "Lấy nguyên văn từ nguồn: UNVOR +FL130 (DOVIN 9P và BIXEX 9P); BIXEX bắt đầu +FL135; LT482 @5000; LT760 +4000 kèm tốc độ -210; LT810 @6000 kèm tốc độ -250 (NIXIV 9M); LOVBA -6000 kèm tốc độ -250 (PTH 9M).",
+    "muc_bay_tham_so": "LT801 không có cao độ công bố trong nguồn (chặng TF ngay sau lộ điểm đầu chặng CF của SID), chỉ có ràng buộc -6000 ở LOVBA phía sau. Mực 4500 ft của HVN7 là THAM SỐ bài tập, chọn trong khoảng còn hợp lệ với ràng buộc đó, và chọn cố ý để sinh ra xung đột cắt ngang cho học viên xử lý.",
+    "toc_do": "Trừ hai trị công bố nêu trên, mọi tốc độ còn lại là tham số khai thác do người soạn bài tập chọn — nguồn VVLT không có trường tốc độ trên phần lớn chặng STAR (xem khoá toc_do_tren_STAR của chính tệp rules).",
+    "can_xac_nhan": true,
+    "ly_do_can_xac_nhan": "(1) Toàn bộ lớp PTB-CONCEPT-V4 được chính nguồn đánh dấu là DỰ THẢO của nhóm thiết kế 12/2026, chưa phải AIP công bố. (2) Phụ lục A V4.1 cũng là dự thảo thiết kế. (3) Mực bay 4500 ft và các tốc độ không công bố là tham số bài tập, không phải số liệu trích nguồn."
+  },
+
+  "tau_bay": [
+    {
+      "callsign": "HVN1546",
+      "actype": "A321",
+      "fix": "DOVIN",
+      "next_fix": "UNVOR",
+      "altitude_ft": 13000,
+      "speed_kt": 300,
+      "procedure": "DOVIN 9P",
+      "route": ["DOVIN", "UNVOR", "TEGAR", "LT754", "LT752", "RW23R"]
+    },
+    {
+      "callsign": "VJC842",
+      "actype": "A320",
+      "fix": "BIXEX",
+      "next_fix": "UNVOR",
+      "altitude_ft": 13500,
+      "speed_kt": 290,
+      "procedure": "BIXEX 9P",
+      "route": ["BIXEX", "UNVOR", "TEGAR", "LT754", "LT752", "RW23R"]
+    },
+    {
+      "callsign": "BAV213",
+      "actype": "A320",
+      "fix": "UNVOR",
+      "next_fix": "TEGAR",
+      "altitude_ft": 13000,
+      "speed_kt": 280,
+      "procedure": "BIXEX 9P",
+      "route": ["UNVOR", "TEGAR", "LT754", "LT752", "RW23R"]
+    },
+    {
+      "callsign": "QH1424",
+      "actype": "A21N",
+      "fix": "LT482",
+      "next_fix": "LT760",
+      "altitude_ft": 5000,
+      "speed_kt": 250,
+      "procedure": "RNP Z RWY23R / Transition AKVUK",
+      "route": ["AKVUK", "LT482", "LT760", "LT754"]
+    },
+    {
+      "callsign": "VJC178",
+      "actype": "A20N",
+      "fix": "LT760",
+      "next_fix": "LT754",
+      "altitude_ft": 4000,
+      "speed_kt": 210,
+      "procedure": "RNP Z RWY23R / Transition AKVUK",
+      "route": ["LT760", "LT754", "LT752", "RW23R"]
+    },
+    {
+      "callsign": "HVN7",
+      "actype": "A321",
+      "fix": "LT801",
+      "next_fix": "LOVBA",
+      "altitude_ft": 4500,
+      "speed_kt": 250,
+      "procedure": "PTH 9M",
+      "route": ["LT800", "LT801", "LOVBA", "PTH"]
+    },
+    {
+      "callsign": "VJC321",
+      "actype": "A319",
+      "fix": "LT810",
+      "next_fix": "XOBAV",
+      "altitude_ft": 6000,
+      "speed_kt": 250,
+      "procedure": "NIXIV 9M",
+      "route": ["LT800", "LT810", "XOBAV", "NIXIV"]
+    }
+  ]
+}

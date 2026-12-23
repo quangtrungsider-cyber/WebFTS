@@ -36,9 +36,45 @@ export interface RadarTrack {
     inConflict: boolean;
 }
 
+/**
+ * Một cặp tàu bay được dự báo vi phạm phân cách.
+ *
+ * Mọi con số ở đây do **máy chủ** tính (`WebATM/training/conflict.py`), lớp kết
+ * xuất chỉ vẽ lại. Xem ghi chú đầu tệp Python đó về lý do: một nguồn sự thật cho
+ * cả băng cảnh báo, bảng strip và đường nối trên màn hình; và vì hình học CPA là
+ * thứ sai lặng lẽ nên nó phải nằm ở chỗ có bộ test.
+ */
+export interface RadarConflict {
+    first: string;
+    second: string;
+    /** Giây tới điểm tiếp cận gần nhất. Âm = đã qua CPA. */
+    tcpa_s: number;
+    /** Cự ly ngang tại điểm tiếp cận gần nhất, hải lý. */
+    dcpa_nm: number;
+    /** Cự ly ngang hiện tại, hải lý. */
+    distance_nm: number;
+    /** Chênh mực bay hiện tại, bộ. */
+    vertical_sep_ft: number;
+    /** Giây tới lúc bắt đầu vi phạm cả hai chiều. */
+    time_to_violation_s: number;
+    /** `true` khi phân cách ĐANG bị vi phạm, không còn là dự báo. */
+    is_violation: boolean;
+    first_lat: number;
+    first_lon: number;
+    second_lat: number;
+    second_lon: number;
+}
+
 /** Một lát cắt tức thời của toàn bộ không lưu đang theo dõi. */
 export interface RadarSnapshot {
     tracks: RadarTrack[];
+    /**
+     * Cặp xung đột do máy chủ dự báo.
+     *
+     * Nguồn nào không tính xung đột thì để mảng rỗng — **không** để `undefined`,
+     * để lớp vẽ không phải kiểm `?? []` ở mọi chỗ dùng.
+     */
+    conflicts: RadarConflict[];
     /** Thời gian mô phỏng, giây. */
     simTime: number | null;
     /** Hệ số tốc độ mô phỏng (1.0 = thời gian thực). */

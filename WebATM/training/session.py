@@ -26,11 +26,13 @@ from typing import Any
 from ..logger import get_logger
 from ..nlu import AirwayNavigationData, Intent, NavigationData, NluPipeline, Status
 from ..nlu import readback as readback_mod
-from . import ticket
+from . import conflict, ticket
 from .aircraft import AircraftSpec, AircraftSpecError, default_fleet, parse_specs
 from .client import TrainingClient
 from .config import TrainingConfig
 from .node import TrainingNode, TrainingNodeError
+from .scenario import ScenarioError, TrainingScenario, get_scenario
+from .separation import SeparationStandard, load_separation_standard
 
 logger = get_logger()
 
@@ -58,6 +60,12 @@ class TrainingSession:
         self._navdata = navdata or AirwayNavigationData()
         self._aircraft: list[AircraftSpec] = []
         self._session_started_at: float | None = None
+        #: Bài tập đang chạy, `None` khi phiên dựng bằng bộ tàu bay rời rạc.
+        self._scenario: TrainingScenario | None = None
+        #: Ngưỡng phân cách đang áp. Đọc một lần lúc dựng phiên, không đọc lại
+        #: mỗi nhịp thăm dò — `/api/training/traffic` chạy 1 Hz, mà đọc tệp cfg
+        #: mỗi giây chỉ để lấy ba con số không đổi là lãng phí thuần tuý.
+        self._separation: SeparationStandard = load_separation_standard()
 
     # ------------------------------------------------------------------
     # Trạng thái
@@ -70,7 +78,9 @@ class TrainingSession:
                 "active": self._session_started_at is not None,
                 "started_at": self._session_started_at,
                 "aircraft": [spec.to_dict() for spec in self._aircraft],
+                "scenario": self._scenario.summary_dict() if self._scenario else None,
             },
+            "separation": self._separation.to_dict(),
         }
 
     # ------------------------------------------------------------------
@@ -88,14 +98,37 @@ class TrainingSession:
         self,
         aircraft: Any | None = None,
         *,
+        scenario_id: str | None = None,
         wait_s: float = 40.0,
     ) -> dict[str, Any]:
         """Khởi phiên huấn luyện từ đầu tới lúc có tàu bay trên màn hình.
 
-        `aircraft` là danh sách mô tả tàu bay do client gửi; để None thì dùng
-        bộ mặc định đặt trên lộ điểm thật (xem `aircraft.py`).
+        Ba cách nêu bộ tàu bay, theo thứ tự ưu tiên:
+
+        1. `scenario_id` — một **bài tập** trong `WebATM/training/scenarios/`.
+           Đây là đường chính: bài tập mang theo mục tiêu, nguồn dữ liệu và
+           ngưỡng phân cách của riêng nó.
+        2. `aircraft` — danh sách mô tả tàu bay do client gửi tường minh.
+        3. Không nêu gì — bộ mặc định ba tàu bay rời rạc của `aircraft.py`,
+           chỉ để gõ thử huấn lệnh.
+
+        Nêu cả hai thì bị từ chối chứ không ưu tiên ngầm: hai nguồn tàu bay cho
+        cùng một phiên là mâu thuẫn trong yêu cầu, không phải thứ đoán hộ được.
         """
-        specs = default_fleet() if aircraft is None else parse_specs(aircraft)
+        if scenario_id and aircraft is not None:
+            raise ScenarioError(
+                "Nêu đồng thời 'scenario' và 'aircraft' là mâu thuẫn:"
+                " hãy chọn một bài tập, hoặc gửi danh sách tàu bay tường minh."
+            )
+
+        scenario: TrainingScenario | None = None
+        if scenario_id:
+            scenario = get_scenario(scenario_id)
+            specs = scenario.specs()
+        elif aircraft is None:
+            specs = default_fleet()
+        else:
+            specs = parse_specs(aircraft)
 
         node_result = self.node.start(wait_s=wait_s)
 
@@ -119,8 +152,15 @@ class TrainingSession:
             raise TrainingNodeError("Gửi lệnh dựng phiên huấn luyện thất bại.")
 
         self._aircraft = specs
+        self._scenario = scenario
+        # Bài tập được phép đặt ngưỡng riêng; không có bài tập thì quay về ngưỡng
+        # đọc từ cfg của engine.
+        self._separation = scenario.separation if scenario else load_separation_standard()
         self._session_started_at = time.time()
-        logger.info(f"Đã khởi phiên huấn luyện với {len(specs)} tàu bay")
+        logger.info(
+            f"Đã khởi phiên huấn luyện với {len(specs)} tàu bay"
+            + (f" theo bài tập {scenario.id}" if scenario else "")
+        )
         return {
             "started": True,
             "node_started": node_result.get("started", False),
@@ -147,6 +187,7 @@ class TrainingSession:
             # còn chạy tiếp một mình với tàu bay bay vô định.
             self.client.send_command("HOLD")
         self._aircraft = []
+        self._scenario = None
         self._session_started_at = None
 
         node_result: dict[str, Any] = {"stopped": False, "reason": "Giữ node đang chạy."}
@@ -174,13 +215,20 @@ class TrainingSession:
             return values + [None] * (len(ids) - len(values))
 
         lat, lon = column("lat"), column("lon")
-        alt, tas, trk = column("alt"), column("tas"), column("trk")
+        alt, trk = column("alt"), column("trk")
+        # Tốc độ ĐỐI ĐẤT là thứ màn hình ra-đa hiện và là thứ dự báo CPA cần;
+        # `tas` chỉ là phương án dự phòng khi engine chưa phát `gs`. Trước đây
+        # chỗ này chỉ đọc `tas`, nên con số trên nhãn vệt là tốc độ thực chứ
+        # không phải tốc độ đối đất — lệch đúng bằng gió.
+        gs, tas = column("gs"), column("tas")
+        vs = column("vs")
         actype = column("actype")
 
         aircraft = []
         for i, acid in enumerate(ids):
             if not isinstance(lat[i], int | float) or not isinstance(lon[i], int | float):
                 continue
+            speed_ms = gs[i] if isinstance(gs[i], int | float) else tas[i]
             aircraft.append(
                 {
                     "callsign": acid,
@@ -190,14 +238,27 @@ class TrainingSession:
                     # ACDATA dùng đơn vị SI; quy đổi bằng đúng hệ số của
                     # `WebATM/nlu/context.py` để hai nơi không lệch nhau.
                     "altitude_ft": float(alt[i]) / 0.3048 if isinstance(alt[i], int | float) else None,
-                    "speed_kt": float(tas[i]) / 0.514444 if isinstance(tas[i], int | float) else None,
+                    "speed_kt": float(speed_ms) / 0.514444 if isinstance(speed_ms, int | float) else None,
                     "track_deg": float(trk[i]) % 360.0 if isinstance(trk[i], int | float) else None,
+                    # m/s sang ft/phút. ACDATA CÓ phát `vs` (xem
+                    # `bluesky/simulation/screenio.py::send_aircraft_data`); bản
+                    # trước bỏ trống trường này nên bảng strip không có mũi tên
+                    # leo/hạ và dự báo CPA phải coi mọi tàu bay là bay bằng.
+                    "vertical_speed_fpm": (
+                        float(vs[i]) / 0.3048 * 60.0 if isinstance(vs[i], int | float) else None
+                    ),
                 }
             )
+
+        conflicts = conflict.detect(
+            conflict.tracks_from_aircraft(aircraft), self._separation
+        )
         return {
             "aircraft": aircraft,
             "sim": self.client.sim_data,
             "echo": self.client.echo_log[-20:],
+            "conflicts": [pair.to_dict() for pair in conflicts],
+            "separation": self._separation.to_dict(),
         }
 
     # ------------------------------------------------------------------

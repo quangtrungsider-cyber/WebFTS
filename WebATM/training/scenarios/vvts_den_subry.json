@@ -1,0 +1,102 @@
+{
+  "schema": "kich_ban_huan_luyen/1.0",
+  "id": "VVTS-DEN-SUBRY",
+  "san_bay": "VVTS",
+  "trung_tam_fix": "SUBRY",
+
+  "ten": {
+    "vi": "VVTS — hợp luồng đến tại SUBRY và ANBOV",
+    "en": "VVTS — merging arrival streams at SUBRY and ANBOV"
+  },
+  "tom_tat": {
+    "vi": "Sáu chuyến bay đến Tân Sơn Nhất trên bốn đường đến công bố. Hai luồng từ phía bắc (BMT 9G, BIXEX 9G) hợp tại SUBRY rồi cùng đi MEPUS – TS602 – TS601 – PIDOG; hai luồng từ phía tây nam (TRN 9F, VEPKI 9F) hợp tại ANBOV rồi đi GUTAX. Cặp từ tây nam tới ANBOV gần như cùng lúc và chỉ cách nhau 500 ft theo đúng mực bay công bố của hai đường đến — đó là xung đột phải xử lý trước.",
+    "en": "Six arrivals into Tan Son Nhat on four published STARs. Two northern streams (BMT 9G, BIXEX 9G) merge at SUBRY and continue MEPUS - TS602 - TS601 - PIDOG; two south-western streams (TRN 9F, VEPKI 9F) merge at ANBOV and continue to GUTAX. The south-western pair reaches ANBOV almost simultaneously and only 500 ft apart, which is what the two STARs' own published levels give you - that is the conflict to resolve first."
+  },
+  "muc_tieu": {
+    "vi": [
+      "Tách cặp TRN 9F / VEPKI 9F trước ANBOV: hai tàu đang ở 13000 ft và 13500 ft, dưới phân cách đứng tối thiểu, và hội tụ cùng một điểm.",
+      "Xếp thứ tự hai luồng bắc qua SUBRY, giữ đủ phân cách ngang giữa các tàu nối đuôi trên chặng SUBRY – MEPUS.",
+      "Giữ tàu bay bám lộ điểm công bố bằng huấn lệnh DCT thay vì vector tự do, trừ khi phải tách xung đột.",
+      "Chuyển toàn bộ luồng bắc xuống mực công bố tại MEPUS (11000 ft) trước khi qua điểm đó."
+    ],
+    "en": [
+      "Break the TRN 9F / VEPKI 9F pair before ANBOV: they are at 13000 ft and 13500 ft, below the vertical minimum, and converging on the same fix.",
+      "Sequence the two northern streams through SUBRY, keeping horizontal separation between aircraft in trail on the SUBRY - MEPUS leg.",
+      "Keep aircraft on published fixes using DCT clearances rather than free vectors, except where a conflict must be broken.",
+      "Get the whole northern stream down to the published level at MEPUS (11000 ft) before crossing it."
+    ]
+  },
+
+  "nguon": {
+    "phuong_thuc": "WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_VVTS.geojson — các phương thức STAR 'BMT 9G', 'BIXEX 9G', 'TRN 9F', 'VEPKI 9F' (rút từ KMZ phương thức bay của Tổng công ty)",
+    "toa_do_lo_diem": "FTS Server/data/ptb/lo_diem_phu_luc_A_V4_1.json — Phụ lục A bộ hồ sơ thiết kế V4.1 cụm Long Thành – Tân Sơn Nhất, 97 lộ điểm WGS-84, ban hành 23/12/2026. Mọi toạ độ tra lúc chạy theo TÊN; tệp này không chứa toạ độ nào.",
+    "doi_chieu_doc_lap": "Phương vị từng chặng tính lại từ toạ độ Phụ lục A khớp với trường course_true của chính nguồn KMZ trong phạm vi 0,3° (ví dụ MEPUS–TS602, TS602–TS601).",
+    "muc_bay": "Lấy nguyên cao độ công bố trên từng chặng của KMZ (trục z, mét): SUBRY 3962,4 m = 13000 ft; MEPUS 3352,8 m = 11000 ft; ANHOA 4114,8 m = 13500 ft; TRN 3962,4 m = 13000 ft.",
+    "toc_do": "KHÔNG phải số liệu công bố. Các chặng STAR của VVTS trong nguồn này không có trường tốc độ, nên tốc độ dưới đây là tham số khai thác do người soạn bài tập chọn sao cho mật độ hợp lý.",
+    "can_xac_nhan": true,
+    "ly_do_can_xac_nhan": "(1) Tốc độ của từng tàu bay là tham số bài tập, không có nguồn. (2) Lớp phương thức trong KMZ chưa phải AIP công bố chính thức. (3) Phụ lục A V4.1 tự khai là DỰ THẢO thiết kế (nhóm thiết kế 12/2026), và chính tệp đó cảnh báo sáu tên lộ điểm trùng với bộ AIRAC đang hiệu lực nhưng ở vị trí khác — bài tập này không dùng tên nào trong sáu tên đó."
+  },
+
+  "tau_bay": [
+    {
+      "callsign": "HVN1272",
+      "actype": "A321",
+      "fix": "BMT",
+      "next_fix": "SUBRY",
+      "altitude_ft": 13000,
+      "speed_kt": 300,
+      "procedure": "BMT 9G",
+      "route": ["BMT", "SUBRY", "MEPUS", "TS602", "TS601", "PIDOG"]
+    },
+    {
+      "callsign": "VJC638",
+      "actype": "A320",
+      "fix": "BIXEX",
+      "next_fix": "SUBRY",
+      "altitude_ft": 13000,
+      "speed_kt": 310,
+      "procedure": "BIXEX 9G",
+      "route": ["BIXEX", "SUBRY", "MEPUS", "TS602", "TS601", "PIDOG"]
+    },
+    {
+      "callsign": "BAV206",
+      "actype": "A320",
+      "fix": "SUBRY",
+      "next_fix": "MEPUS",
+      "altitude_ft": 13000,
+      "speed_kt": 280,
+      "procedure": "BIXEX 9G",
+      "route": ["SUBRY", "MEPUS", "TS602", "TS601", "PIDOG"]
+    },
+    {
+      "callsign": "QH1210",
+      "actype": "A21N",
+      "fix": "MEPUS",
+      "next_fix": "TS602",
+      "altitude_ft": 11000,
+      "speed_kt": 260,
+      "procedure": "BMT 9G",
+      "route": ["MEPUS", "TS602", "TS601", "PIDOG"]
+    },
+    {
+      "callsign": "HVN1402",
+      "actype": "A321",
+      "fix": "TRN",
+      "next_fix": "ANBOV",
+      "altitude_ft": 13000,
+      "speed_kt": 300,
+      "procedure": "TRN 9F",
+      "route": ["TRN", "ANBOV", "GUTAX"]
+    },
+    {
+      "callsign": "VJC1508",
+      "actype": "A320",
+      "fix": "ANHOA",
+      "next_fix": "ANBOV",
+      "altitude_ft": 13500,
+      "speed_kt": 310,
+      "procedure": "VEPKI 9F",
+      "route": ["VEPKI", "ANHOA", "ANBOV", "GUTAX"]
+    }
+  ]
+}

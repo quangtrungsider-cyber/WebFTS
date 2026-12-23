@@ -106,6 +106,13 @@ export class LiveTrafficSource implements TrafficSource {
         const simInfo: SimInfo | null = this.stateManager.getState().simInfo;
         const snapshot: RadarSnapshot = {
             tracks: toRadarTracks(data),
+            // Nền fast-time KHÔNG nhả danh sách cặp xung đột: `ACDATA` chỉ có cờ
+            // `inconf` cho từng tàu bay chứ không có `confpairs`, nên không dựng
+            // lại được cặp nào với cặp nào. Cờ `inConflict` của từng vệt vẫn
+            // được dùng (đổi màu ký hiệu); chỉ đường nối cặp là không có.
+            // Muốn có thì phải thêm một chủ đề mới ở phía engine — việc đó đụng
+            // `WebATM/proxy/`, ngoài phạm vi đợt này.
+            conflicts: [],
             simTime: simInfo?.simt ?? null,
             simSpeed: simInfo?.speed ?? null,
             receivedAt: Date.now(),

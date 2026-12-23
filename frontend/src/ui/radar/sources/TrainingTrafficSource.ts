@@ -29,8 +29,17 @@ import {
 
 const DEFAULT_INTERVAL_MS = 1000;
 
-/** Quy một tàu bay của API huấn luyện về vệt chuẩn hoá. */
-export function toRadarTrack(aircraft: TrainingAircraft): RadarTrack {
+/**
+ * Quy một tàu bay của API huấn luyện về vệt chuẩn hoá.
+ *
+ * `conflictCallsigns` là tập số hiệu đang nằm trong ít nhất một cặp xung đột do
+ * máy chủ dự báo — truyền vào thay vì để lớp này tự suy, vì danh sách cặp nằm ở
+ * cấp lát cắt chứ không ở cấp tàu bay.
+ */
+export function toRadarTrack(
+    aircraft: TrainingAircraft,
+    conflictCallsigns: ReadonlySet<string> = new Set()
+): RadarTrack {
     return {
         callsign: aircraft.callsign,
         lat: aircraft.lat,
@@ -39,13 +48,13 @@ export function toRadarTrack(aircraft: TrainingAircraft): RadarTrack {
         altitudeFt: aircraft.altitude_ft,
         groundSpeedKt: aircraft.speed_kt,
         trackDeg: aircraft.track_deg == null ? null : normaliseTrack(aircraft.track_deg),
-        // ACDATA của node huấn luyện không phát tốc độ leo/hạ. Để `null` thay vì
-        // 0: khối dữ liệu sẽ bỏ hẳn mũi tên leo/hạ, chứ không hiện "đang giữ mực"
-        // một cách sai sự thật.
-        verticalSpeedFpm: null,
+        // `null` khi máy chủ không có trị, chứ không phải 0: khối dữ liệu sẽ bỏ
+        // hẳn mũi tên leo/hạ, chứ không hiện "đang giữ mực" một cách sai sự thật.
+        verticalSpeedFpm: aircraft.vertical_speed_fpm ?? null,
         actype: aircraft.actype,
-        // Node huấn luyện chạy không có plugin phát hiện xung đột.
-        inConflict: false,
+        // Node huấn luyện chạy không bật plugin phát hiện xung đột của engine;
+        // cờ này đến từ bộ dự báo CPA của `WebATM/training/conflict.py`.
+        inConflict: conflictCallsigns.has(aircraft.callsign),
     };
 }
 
@@ -107,8 +116,15 @@ export class TrainingTrafficSource implements TrafficSource {
         this.inFlight = true;
         try {
             const traffic = await trainingApi.traffic();
+            const conflicts = traffic.conflicts ?? [];
+            const inConflict = new Set<string>();
+            for (const pair of conflicts) {
+                inConflict.add(pair.first);
+                inConflict.add(pair.second);
+            }
             const snapshot: RadarSnapshot = {
-                tracks: traffic.aircraft.map(toRadarTrack),
+                tracks: traffic.aircraft.map(a => toRadarTrack(a, inConflict)),
+                conflicts,
                 simTime: traffic.sim?.simt ?? null,
                 simSpeed: traffic.sim?.speed ?? null,
                 receivedAt: Date.now(),

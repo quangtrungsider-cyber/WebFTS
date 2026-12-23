@@ -27,6 +27,7 @@ export type RadarViewOptions = Pick<
     | 'showLabels'
     | 'showSpeedVector'
     | 'showHistoryTrail'
+    | 'showConflictPairs'
     | 'showRangeRings'
     | 'showCompassRose'
     | 'showNavFixes'
@@ -81,6 +82,7 @@ export const RadarToolbar: React.FC<Props> = ({
                 {chip('showLabels', 'radar.labels', 'radar.labels.hint')}
                 {chip('showSpeedVector', 'radar.speedVector', 'radar.speedVector.hint')}
                 {chip('showHistoryTrail', 'radar.history', 'radar.history.hint')}
+                {chip('showConflictPairs', 'radar.conflictPairs', 'radar.conflictPairs.hint')}
 
                 <label className="radar-scope__vector-length">
                     {t('radar.speedVector.minutes')}

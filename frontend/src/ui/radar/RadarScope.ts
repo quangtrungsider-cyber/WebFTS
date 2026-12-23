@@ -31,9 +31,10 @@ import { logger } from '../../utils/Logger';
 import { EMPTY_NAV_CHART, type NavChart } from './NavChart';
 import { DEFAULT_RADAR_OPTIONS, type RadarScopeOptions } from './RadarTheme';
 import { TrackHistoryBuffer } from './TrackHistoryBuffer';
-import type { RadarSnapshot, TrafficSource } from './TrafficSource';
+import type { RadarConflict, RadarSnapshot, TrafficSource } from './TrafficSource';
 import { AirspaceBoundaryLayer } from './layers/AirspaceBoundaryLayer';
 import { CompassRoseLayer } from './layers/CompassRoseLayer';
+import { ConflictPairLayer } from './layers/ConflictPairLayer';
 import { HistoryTrailLayer } from './layers/HistoryTrailLayer';
 import { NavPointLayer } from './layers/NavPointLayer';
 import { RadarLayerBase } from './layers/RadarLayerBase';
@@ -46,6 +47,23 @@ export interface RadarScopeCallbacks {
     onSelect?: (callsign: string | null) => void;
     /** Có lát cắt mới — trang dùng để cập nhật bảng bên cạnh. */
     onSnapshot?: (snapshot: RadarSnapshot) => void;
+    /**
+     * Chuỗi nhãn đặt giữa đường nối cặp xung đột.
+     *
+     * Do trang cấp để chuỗi đi qua lớp i18n: `ui/radar/` là mã kết xuất thuần,
+     * không nhúng văn bản hiển thị. Bỏ trống thì dùng dạng gọn không chữ.
+     */
+    conflictLabel?: (conflict: RadarConflict) => string;
+}
+
+/**
+ * Nhãn mặc định: `3.4NM / 144s`.
+ *
+ * Cố ý không có chữ nào — trang không cấp bộ dịch thì thà hiện hai con số trần
+ * còn hơn hiện một từ tiếng Việt cứng trong mã kết xuất.
+ */
+export function defaultConflictLabel(conflict: RadarConflict): string {
+    return `${conflict.dcpa_nm.toFixed(1)}NM / ${Math.round(conflict.tcpa_s)}s`;
 }
 
 export class RadarScope {
@@ -61,6 +79,7 @@ export class RadarScope {
     private readonly navPoints: NavPointLayer;
     private readonly trails: HistoryTrailLayer;
     private readonly vectors: SpeedVectorLayer;
+    private readonly conflictPairs: ConflictPairLayer;
     private readonly tracks: TrackLayer;
 
     private unsubscribe: (() => void) | null = null;
@@ -87,6 +106,7 @@ export class RadarScope {
         this.navPoints = new NavPointLayer(palette);
         this.trails = new HistoryTrailLayer(palette);
         this.vectors = new SpeedVectorLayer(palette, this.options.speedVectorMinutes);
+        this.conflictPairs = new ConflictPairLayer(palette);
         this.tracks = new TrackLayer(palette, this.options.labelFields);
     }
 
@@ -104,6 +124,10 @@ export class RadarScope {
             this.navPoints,
             this.trails,
             this.vectors,
+            // Đường nối cặp xung đột nằm NGAY DƯỚI ký hiệu vệt: nó phải đè lên
+            // vector tốc độ và vệt lịch sử để đọc được, nhưng không bao giờ được
+            // che chính hai cái ký hiệu mà nó đang nối.
+            this.conflictPairs,
             this.tracks,
         ];
     }
@@ -124,6 +148,7 @@ export class RadarScope {
             if (layer === this.airspaces) return o.showSectorBoundaries;
             if (layer === this.compass) return o.showCompassRose;
             if (layer === this.navPoints) return o.showNavFixes || o.showNavAirports;
+            if (layer === this.conflictPairs) return o.showConflictPairs;
             return true;
         });
     }
@@ -279,6 +304,10 @@ export class RadarScope {
     private render(snapshot: RadarSnapshot): void {
         this.tracks.update(snapshot.tracks, this.selectedCallsign);
         this.vectors.update(snapshot.tracks, this.selectedCallsign);
+        this.conflictPairs.update(
+            snapshot.conflicts,
+            this.callbacks.conflictLabel ?? defaultConflictLabel
+        );
 
         const conflicts = new Set(
             snapshot.tracks.filter(t => t.inConflict).map(t => t.callsign)
@@ -353,6 +382,7 @@ export class RadarScope {
         this.navPoints.setVisible(o.showNavFixes || o.showNavAirports);
         this.navPoints.setKindsVisible(o.showNavFixes, o.showNavAirports);
         this.airspaces.setVisible(o.showSectorBoundaries);
+        this.conflictPairs.setVisible(o.showConflictPairs);
     }
 
     /** Lát cắt gần nhất đã kết xuất. */
@@ -387,6 +417,7 @@ export class RadarScope {
         try {
             for (const layer of [
                 this.tracks,
+                this.conflictPairs,
                 this.vectors,
                 this.trails,
                 this.navPoints,

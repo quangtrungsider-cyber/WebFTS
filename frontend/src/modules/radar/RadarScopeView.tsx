@@ -3,9 +3,9 @@ import { LngLatBounds, type Map as MapLibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { logger } from '../../utils/Logger';
 import { createRadarMap } from '../../ui/radar/createRadarMap';
-import { RadarScope } from '../../ui/radar/RadarScope';
+import { RadarScope, defaultConflictLabel } from '../../ui/radar/RadarScope';
 import type { NavChart } from '../../ui/radar/NavChart';
-import type { RadarSnapshot, TrafficSource } from '../../ui/radar/TrafficSource';
+import type { RadarConflict, RadarSnapshot, TrafficSource } from '../../ui/radar/TrafficSource';
 import { RadarToolbar, type RadarToggleKey, type RadarViewOptions } from './RadarToolbar';
 import '../../styles/pages/radar.css';
 
@@ -35,6 +35,13 @@ interface Props {
     onSelect: (callsign: string | null) => void;
     /** Nhận mỗi lát cắt, để trang cập nhật bảng danh sách bên cạnh. */
     onSnapshot?: (snapshot: RadarSnapshot) => void;
+    /**
+     * Chuỗi nhãn đặt giữa đường nối cặp xung đột.
+     *
+     * Trang cấp để chuỗi đi qua lớp i18n — `ui/radar/` không nhúng văn bản hiển
+     * thị. Bỏ trống thì buồng ra-đa dùng dạng gọn không chữ.
+     */
+    onConflictLabel?: (conflict: RadarConflict) => string;
     /**
      * Nền hải đồ: lộ điểm, sân bay, ranh giới vùng trời.
      *
@@ -78,6 +85,7 @@ export const RadarScopeView: React.FC<Props> = ({
     selectedCallsign,
     onSelect,
     onSnapshot,
+    onConflictLabel,
     navChart = null,
     initialCentre = DEFAULT_CENTRE,
     initialZoom = DEFAULT_ZOOM,
@@ -95,6 +103,8 @@ export const RadarScopeView: React.FC<Props> = ({
     onSelectRef.current = onSelect;
     const onSnapshotRef = useRef(onSnapshot);
     onSnapshotRef.current = onSnapshot;
+    const onConflictLabelRef = useRef(onConflictLabel);
+    onConflictLabelRef.current = onConflictLabel;
     // Nền hải đồ mới nhất: bản đồ dựng BẤT ĐỒNG BỘ, nên lúc nó dựng xong thì
     // `useEffect` theo dõi `navChart` có thể đã chạy từ lâu với một scope khác (hoặc
     // chưa có scope nào). Đọc qua ref ngay trong `.then()` là chỗ duy nhất chắc chắn.
@@ -114,6 +124,11 @@ export const RadarScopeView: React.FC<Props> = ({
         showLabels: true,
         showSpeedVector: true,
         showHistoryTrail: true,
+        // Buồng tập BẬT sẵn đường nối cặp xung đột: đó là thứ mà cả băng cảnh
+        // báo lẫn bảng strip đang nói tới, nên màn hình phải chỉ ra được *ở đâu*.
+        // Trang Mô phỏng trực tiếp để tắt (xem `LiveRadarBridge`), và khi tắt thì
+        // lớp này không được gắn vào bản đồ chút nào.
+        showConflictPairs: true,
         showRangeRings: true,
         // Nền hải đồ mặc định BẬT trên màn hình tổng hợp: bỏ bản đồ nền mà cũng
         // không có hoa gió, lộ điểm hay ranh giới thì còn lại đúng một nền đen
@@ -181,6 +196,8 @@ export const RadarScopeView: React.FC<Props> = ({
                 },
                 {
                     onSelect: callsign => onSelectRef.current(callsign),
+                    conflictLabel: conflict =>
+                        (onConflictLabelRef.current ?? defaultConflictLabel)(conflict),
                     onSnapshot: snapshot => {
                         onSnapshotRef.current?.(snapshot);
                         if (autoFit && !hasFitted.current && snapshot.tracks.length > 0) {
@@ -221,6 +238,15 @@ export const RadarScopeView: React.FC<Props> = ({
     useEffect(() => {
         scopeRef.current?.setSelected(selectedCallsign);
     }, [selectedCallsign]);
+
+    // Tâm vòng cự ly có thể đổi SAU khi bản đồ dựng xong: trang huấn luyện lấy
+    // tâm từ bài tập đang chạy, mà trạng thái phiên về muộn hơn lần kết xuất đầu.
+    // Không có hiệu ứng này thì vòng cự ly và hoa gió vĩnh viễn nằm ở tâm khởi
+    // tạo, và người dùng đọc cự ly từ sai gốc — lỗi im lặng đúng nghĩa.
+    useEffect(() => {
+        if (rangeRingCentre === undefined) return;
+        scopeRef.current?.setOptions({ rangeRingCentre });
+    }, [rangeRingCentre]);
 
     // Đổi tuỳ chọn hiển thị.
     useEffect(() => {

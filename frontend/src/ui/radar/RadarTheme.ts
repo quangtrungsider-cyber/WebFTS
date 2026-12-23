@@ -135,6 +135,16 @@ export interface RadarScopeOptions {
     /** Ranh giới phân khu / vùng trời — nét đứt. */
     showSectorBoundaries: boolean;
 
+    /**
+     * Đường nối cặp tàu bay đang có xung đột dự báo, kèm đếm ngược CPA.
+     *
+     * Cùng nhóm "không bật thì không gắn" với bốn tuỳ chọn trên, và cùng lý do.
+     * Thêm vào đó, trang Mô phỏng trực tiếp không có dữ liệu để vẽ: nguồn
+     * fast-time nhả `conflicts: []` vì `ACDATA` chỉ có cờ `inconf` cho từng tàu
+     * bay chứ không có danh sách cặp (xem `sources/LiveTrafficSource.ts`).
+     */
+    showConflictPairs: boolean;
+
     palette: RadarPalette;
 }
 
@@ -153,5 +163,6 @@ export const DEFAULT_RADAR_OPTIONS: RadarScopeOptions = {
     showNavFixes: false,
     showNavAirports: false,
     showSectorBoundaries: false,
+    showConflictPairs: false,
     palette: DEFAULT_RADAR_PALETTE,
 };
