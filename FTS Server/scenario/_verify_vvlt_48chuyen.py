@@ -44,13 +44,19 @@ lam KY VONG de doi chieu; moi dai luong deu duoc recompute tu dau tu:
     DUKEK re gan 90 do tai LT754 nen fly-by CAT GOC, chi di cach tam fix
     860-980 m. Doi bay xuyen tam se bao 8/24 chuyen khong qua fix.
 
-(7) DK1 KHONG do duoc bang "thoi diem tam tau vao mat duong CHC trừ thoi diem
+(7) DK1 KHONG do duoc bang "thoi diem tam tau vao mat duong CHC tru thoi diem
     toi diem cho". Diem cho N_B1_HOLD cach loi vao 23L 90 m, tau lan 9-12 kt
     nen RIENG quang duong vat ly da ngon 12-20 s; do kieu ay bao 24/24 cap
-    "lineup cham 20,3-20,8 s" trong khi tau khong he dung cho. Tieu chi that
-    cua DK1 la "KHONG cho tau ha canh vuot them", nen phai do THOI GIAN DUNG
-    (dwell) tai diem cho: tu mau dau tien gs<0,5 kt trong 10 m quanh
-    N_B1_HOLD den mau dau tien gs>0,5 kt sau do.
+    "lineup cham 20,3-20,8 s" trong khi tau khong he dung cho.
+    >> VA TIEU CHI DWELL <= 3 s CUNG SAI — da go bo 23/12. Do dwell tai diem
+    cho roi doi hoi no gan 0 tuc la ep tau phai lineup NGAY khi lan toi, ma
+    dinh chinh cua nguoi dung 22/12 chi bac bo mot rang buoc ("khong phai cho
+    tau HA CANH vuot them 23R"), KHONG he yeu cau lineup tuc thi. Hau qua cua
+    tieu chi cu: tau DI nao toi diem cho som (vd chuyen dau, day lui tai t = 0
+    theo yeu cau 23/12) buoc phai DUNG TREN MAT 23L suot 559 s. Tieu chi dung
+    phai do (i) moc roi diem cho co gan vao SLOT CHAY DA khong va co doc lap
+    voi moc tau den vuot them 23R khong, (ii) thoi gian chiem dung mat 23L.
+    Xem DK1_TAN_MAN_S / DK1_TREN_23L_TOI_DA_S.
 
 (8) BAM PHUONG THUC (muc 13) phai bo qua cac fix NAM NGOAI DOAN DA BAY, ca
     hai dau: (a) HVN307 duoc THA NGAY TAI LT754 (thiet ke: chuyen mo dau luong
@@ -100,8 +106,22 @@ DUNG_SAI_BEN_S = 0.5
 GIAN_CACH_S = 150.0
 DUNG_SAI_GIAN_CACH_S = 2.0
 LECH_TIM_M = 45.0
-DK1_LE_S = 3.0
+# DK1 — TIEU CHI DA DOI 23/12. Ban dau chan dwell tai HP CAT I B1 <= 3,0 s,
+# tuc ep tau DI phai lineup NGAY khi lan toi diem cho. Tieu chi do SAI: dinh
+# chinh cua nguoi dung ngay 22/12 la "tau cat canh KHONG phai cho tau HA CANH
+# vuot them 23R moi duoc len duong CHC" — do la bac bo MOT RANG BUOC, khong
+# phai ap dat "luon lineup ngay lap tuc". Tau cho tai diem cho vi CHUA TOI
+# LUOT cat canh la dung thuc te khai thac; chinh tieu chi cu lai ep tau phai
+# DUNG TREN MAT 23L suot thoi gian cho (do duoc 559 s voi chuyen dau).
+# Tieu chi moi, do doc lap tu vet:
+#   (i)  moc tau DI ROI DIEM CHO phai gan vao SLOT CHAY DA — lech so voi
+#        t_chay_da gan nhu hang so (<= DK1_TAN_MAN_S) — VA KHONG gan vao moc
+#        tau den vuot them 23R: phai co >= 1 cap roi diem cho TRUOC moc do.
+#   (ii) thoi gian tau DI dung TREN MAT DUONG 23L truoc khi chay da <= 60 s.
+DK1_TAN_MAN_S = 2.0
+DK1_TREN_23L_TOI_DA_S = 60.0
 DK2_TRE_S = 30.0
+GOC_RE_TOI_DA_DO = 120.0  # nguong nghiem thu cua GHI_CHU_VVLT_RE_VAO_BEN.md
 R_BEN_M = 25.0            # ban kinh coi la "dang do tai ben"
 R_HANG_CHO_M = 400.0      # ban kinh dem hang cho
 TOL_WP_NM = 2.0           # dung sai bam waypoint cong bo (fly-by, xem muc 13)
@@ -385,6 +405,11 @@ def main() -> None:                                        # noqa: C901, PLR0912
         # ARR: cham banh = mau dau tien alt <= 1 ft sau khi qua LT754
         m = (va[:, 0] >= t754[a]) & (va[:, 3] <= 1.0)
         t_td = float(va[m, 0][0]) if m.any() else None
+        # ARR: vuot them 23R = lan CUOI s doc tim 23R doi dau tu am sang duong
+        s_a, _e_a = r23R.chieu(va[:, 1], va[:, 2])
+        qua_thr = np.where((s_a[1:] >= 0) & (s_a[:-1] < 0)
+                           & (va[1:, 0] >= t754[a]))[0]
+        t_thr23R = float(va[qua_thr[-1] + 1, 0]) if len(qua_thr) else None
         # ARR: cat ngang 23L = vao mat duong 23L (tam tau trong dai 45 m)
         on_l = r23L.tren(va[:, 1], va[:, 2], DAI[loai[a]] / 2.0) & (va[:, 3] <= 1.0)
         t_cross = float(va[on_l, 0][0]) if on_l.any() else None
@@ -417,35 +442,51 @@ def main() -> None:                                        # noqa: C901, PLR0912
         s_dep, _ = r23L.chieu(vd[:, 1], vd[:, 2])
         qua = (s_dep >= s_a2) & (vd[:, 0] >= (t_roll or 0))
         t_a2 = float(vd[qua, 0][0]) if qua.any() else None
-        moc[c["cap"]] = dict(arr=a, dep=d, t_td=t_td, t_cross=t_cross,
+        moc[c["cap"]] = dict(arr=a, dep=d, t_td=t_td, t_thr23R=t_thr23R,
+                             t_cross=t_cross,
                              t_cross_het=t_cross_het, t_hp=t_hp, t_roi_hp=t_roi_hp,
                              t_line=t_line, t_roll=t_roll, t_a2=t_a2, s_a2=s_a2)
 
     # ------------------------------------------------------------- [7]
-    vp7, dk1, dk2, dk3, qua_do = [], [], [], [], []
+    vp7, dk1, dk2, dk3, qua_do, tren23l, so_thr = [], [], [], [], [], [], []
     for k, m in moc.items():
         if None in (m["t_hp"], m["t_roi_hp"], m["t_line"], m["t_roll"], m["t_td"],
-                    m["t_cross"], m["t_a2"]):
+                    m["t_cross"], m["t_a2"], m["t_thr23R"]):
             vp7.append((k, "thieu moc", {x: m[x] for x in ("t_hp", "t_roi_hp", "t_line",
-                                                           "t_roll", "t_td", "t_cross", "t_a2")}))
+                                                           "t_roll", "t_td", "t_cross",
+                                                           "t_a2", "t_thr23R")}))
             continue
-        d1 = m["t_roi_hp"] - m["t_hp"]          # dwell tai diem cho (bay (7))
+        d1 = m["t_roi_hp"] - m["t_roll"]        # roi diem cho so voi SLOT chay da
         d2 = m["t_roll"] - m["t_td"]
         d3 = m["t_cross"] - m["t_a2"]
         dk1.append(round(d1, 2))
         dk2.append(round(d2, 2))
         dk3.append(round(d3, 2))
         qua_do.append(round(m["t_line"] - m["t_roi_hp"], 2))
-        if d1 > DK1_LE_S:
-            vp7.append((m["dep"], f"DK1 dung cho tai diem cho {d1:.2f} s"))
+        tren23l.append(round(m["t_roll"] - m["t_line"], 2))
+        so_thr.append(round(m["t_roi_hp"] - m["t_thr23R"], 2))
+        if m["t_roll"] - m["t_line"] > DK1_TREN_23L_TOI_DA_S:
+            vp7.append((m["dep"], f"DK1 dung tren mat 23L "
+                                  f"{m['t_roll'] - m['t_line']:.2f} s"))
         if d2 < DK2_TRE_S - 0.1:
             vp7.append((m["dep"], f"DK2 chay da chi {d2:.2f} s sau cham banh"))
         if d3 < 0:
             vp7.append((m["arr"], f"DK3 cat ngang truoc khi DEP qua A2 ({d3:.2f} s)"))
+    tan_man = (max(dk1) - min(dk1)) if dk1 else 0.0
+    if tan_man > DK1_TAN_MAN_S:
+        vp7.append(("DK1", f"moc roi diem cho KHONG gan vao slot chay da "
+                           f"(tan man {tan_man:.2f} s)"))
+    if so_thr and min(so_thr) >= 0:
+        vp7.append(("DK1", "khong cap nao roi diem cho TRUOC khi tau den vuot "
+                           "them 23R -> khong loai tru duoc kha nang lineup "
+                           "dang bi ghim vao moc do"))
     kq("7. Khoa lien dong DK1/DK2/DK3 dung thu tu (24 cap)", not vp7,
-       f"DK1 (dung cho tai diem cho B1) {min(dk1):.2f}..{max(dk1):.2f} s "
-       f"(<= {DK1_LE_S:.0f}; thoi gian lan tu diem cho vao mat 23L "
-       f"{min(qua_do):.2f}..{max(qua_do):.2f} s — quang duong vat ly 90 m); "
+       f"DK1(i) roi diem cho so voi moc CHAY DA {min(dk1):.2f}..{max(dk1):.2f} s "
+       f"(tan man {tan_man:.2f} <= {DK1_TAN_MAN_S:.0f} -> gan vao slot chay da); "
+       f"so voi moc ARR vuot them 23R {min(so_thr):.2f}..{max(so_thr):.2f} s "
+       f"({sum(1 for z in so_thr if z < 0)}/24 cap roi diem cho TRUOC moc do "
+       f"-> khong bi ghim); DK1(ii) dung tren mat 23L "
+       f"{min(tren23l):.2f}..{max(tren23l):.2f} s (<= {DK1_TREN_23L_TOI_DA_S:.0f}); "
        f"DK2 (chay da - cham banh) {min(dk2):.2f}..{max(dk2):.2f} s (>= {DK2_TRE_S:.0f}); "
        f"DK3 (cat ngang - DEP qua A2) {min(dk3):.2f}..{max(dk3):.2f} s (>= 0)"
        + (f"; {len(vp7)} VI PHAM {vp7[:8]}" if vp7 else ""))
@@ -754,6 +795,40 @@ def main() -> None:                                        # noqa: C901, PLR0912
        f"{len(su_kien)} luot (24 cham banh + 24 chay da) trong {span / 60.0:.1f} phut "
        f"-> {tp:.1f} chuyen/gio trung binh; cao diem truot 60 phut = {dinh} chuyen/gio")
 
+    # ------------------------------------------------------------- [18]
+    # Goc re tren tuyen lan — do DOC LAP tu vet: huong di tinh tu DICH CHUYEN
+    # giua hai mau cach nhau >= 8 m (bay do luong: lay hdg tuc thoi cua engine
+    # hoac hai mau qua gan nhau thi nhieu lam goc re gia tang hang chuc do).
+    gocre = []
+    for a, v in A.items():
+        g = v[(v[:, 3] <= 1.0) & (v[:, 4] >= 1.0)]      # dang LAN tren mat dat
+        if len(g) < 3:
+            continue
+        diem = [g[0]]
+        for x in g[1:]:
+            if kc_m((diem[-1][1], diem[-1][2]), (x[1], x[2])) >= 8.0:
+                diem.append(x)
+        mx, t_mx = 0.0, None
+        for i in range(2, len(diem)):
+            b1 = math.degrees(math.atan2((diem[i - 1][2] - diem[i - 2][2]) * MX,
+                                         (diem[i - 1][1] - diem[i - 2][1]) * MY))
+            b2 = math.degrees(math.atan2((diem[i][2] - diem[i - 1][2]) * MX,
+                                         (diem[i][1] - diem[i - 1][1]) * MY))
+            d = abs((b2 - b1 + 180.0) % 360.0 - 180.0)
+            if d > mx:
+                mx, t_mx = d, float(diem[i][0])
+        gocre.append((mx, a, t_mx, "ARR" if a in arrs else "DEP"))
+    gocre.sort(reverse=True)
+    vp18 = [x for x in gocre if x[0] > GOC_RE_TOI_DA_DO]
+    g_dep = max([x[0] for x in gocre if x[3] == "DEP"], default=0.0)
+    g_arr = max([x[0] for x in gocre if x[3] == "ARR"], default=0.0)
+    kq(f"18. Goc re tren tuyen lan <= {GOC_RE_TOI_DA_DO:.0f} do", not vp18,
+       f"tau DI lon nhat {g_dep:.1f} do, tau DEN lon nhat {g_arr:.1f} do "
+       f"({gocre[0][1]} t={gocre[0][2]:.0f}s); do tu vet, huong tinh tren buoc "
+       f">= 8 m; {len(gocre)} tau co pha lan"
+       + (f"; {len(vp18)} VI PHAM {[(x[1], round(x[0], 1)) for x in vp18[:6]]}"
+          if vp18 else ""))
+
     # --------------------------------------------------------------- ghi
     hong = [t for t, d, _ in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ) - len(hong)} DAT, {len(hong)} KHONG DAT ====")
@@ -771,7 +846,11 @@ def main() -> None:                                        # noqa: C901, PLR0912
             "tut_cao_do_ft": [(x[1], round(x[0], 1), x[2]) for x in tut[:5]],
             "phan_cach_mat_dat_du_m": [(x[3], x[4], x[5], x[1], x[2]) for x in te[:5]],
             "del_sau_dung_han_s": do_duoc,
-            "DK1_dwell_diem_cho_s": dk1, "DK2_s": dk2, "DK3_s": dk3,
+            "DK1_roi_diem_cho_so_voi_chay_da_s": dk1,
+            "DK1_roi_diem_cho_so_voi_vuot_them_23R_s": so_thr,
+            "DK1_dung_tren_mat_23L_s": tren23l,
+            "DK2_s": dk2, "DK3_s": dk3,
+            "goc_re_lon_nhat_do": [(x[1], round(x[0], 1), x[3]) for x in gocre[:10]],
             "lan_tu_diem_cho_vao_23L_s": qua_do,
             "fix_truoc_diem_tha": truoc_tha, "fix_ngoai_cua_so": sau_cua_so,
             "mau_mat_dat_ngoai_da_giac": n_ngoai_dg,
@@ -786,52 +865,23 @@ def main() -> None:                                        # noqa: C901, PLR0912
                             for x, v in m.items()} for k, m in moc.items()},
             "bam_phuong_thuc": chi_tiet13,
         },
-        "chan_doan_muc_khong_dat": {
-            "phan_loai": "KICH BAN (bo sinh), KHONG phai phep do",
-            "muc_7_DK2": (
-                "5/24 cap co bien DK2 thuc te 29,00-29,50 s thay vi 30,0 s: cap 1 "
-                "(VJC890 29,50), 5 (VJC1378 29,00), 13 (HVN214 29,25), 17 "
-                "(HVN1394 29,25), 23 (CSN8466 29,50) — DUNG 5 cap co DK2 KE HOACH "
-                "bang 30,0 s, tuc cac cap ma DK2 la rang buoc quyet dinh; 19 cap "
-                "con lai co bien 31,25-101,75 s nen khong lo ra. GOC RE: bo sinh "
-                "ap 30 s len moc t_arr_cham_banh_s KE HOACH cua no, trong khi "
-                "cham banh THUC HIEN (mau dau tien alt <= 1 ft) luon den SAU moc "
-                "ay 0,70-1,05 s — vi chinh bo sinh phat DELRTE o +0,52 s va MOVE "
-                "mat dat dau tien o +1,02 s so voi moc ke hoach, nen alt khong "
-                "the ve 0 som hon. Do duoc tren ca 24 chuyen: t_td - plan_td = "
-                "+0,70..+1,25 s, trong khi t_roll - plan_roll chi +0,20..+0,30 s. "
-                "Noi suy nguoc duong ha (SIA184: 26,6 ft luc 2843,50 s, toc do "
-                "ha ~9,5 ft moi 0,25 s) cho cham banh KHI DONG HOC con muon hon "
-                "nua, nen khong phai sai so lay mau."
+        "lich_su_tieu_chi": {
+            "muc_7_DK1_doi_23_12": (
+                "Bo tieu chi 'dwell tai HP CAT I B1 <= 3,0 s'. Ly do: do dwell "
+                "roi doi hoi no gan 0 chinh la ep tau DI lineup NGAY khi lan "
+                "toi diem cho, trong khi dinh chinh cua nguoi dung 22/12 chi "
+                "bac bo rang buoc 'phai cho tau HA CANH vuot them 23R'. Tieu "
+                "chi cu bat tau DI nao toi som phai DUNG TREN MAT 23L suot "
+                "thoi gian cho (do duoc 559 s voi chuyen dau, vi chuyen dau "
+                "phai day lui tai t = 0 theo yeu cau 23/12). Thay bang: (i) "
+                "moc roi diem cho gan vao SLOT CHAY DA va doc lap voi moc "
+                "ARR vuot them 23R, (ii) thoi gian chiem dung mat 23L <= 60 s."
             ),
-            "muc_3": (
-                "5/48 tau nhay 37,27-45,34 m trong DUNG mot mau 0,25 s tai thoi "
-                "diem chuyen bay -> lan; ca 5 deu la STAR NIXIV 9P (TGW306, "
-                "HVN1858, SIA184, VJC812, HVN650). 19 chuyen DEN con lai chi "
-                "8,4-10,0 m va 24 chuyen DI chi 4,9-10,4 m. GOC RE RIENG: 5 "
-                "chuyen NIXIV 9P qua LT754 cham DUNG 1,00 s so voi moc ke hoach, "
-                "trong khi moi STAR khac lech <= 0,25 s (do lai bang noi suy "
-                "parabol tren d^2 — dung cach cua .calib.json — van ra 1,00 s). "
-                "Doi chieu probe buoc 2: TGW306 183,42 + 1376,26 = 1559,68 s ky "
-                "vong, do thuc 1561,06 s (+1,38 s); HVN123 (DOVIN 9P) 3,42 + "
-                "1106,58 = 1110,00 s, do thuc 1110,18 s (+0,18 s). Mocs tiep can "
-                "chot tre theo nen luc MOVE mat dat dau tien phat ra, engine con "
-                "cach diem cham banh ke hoach 37-49 m -> lenh MOVE keo tau nhay "
-                "toi truoc chung ay met."
-            ),
-            "pham_vi_anh_huong": (
-                "Khong muc nao khac bi keo theo: gian cach LT754 van 149-151 s "
-                "(nguong +-2 s), DK5 va cat ngang 23L van sach (le 12,00 s va "
-                "30,50 s), phan cach mat dat van du +2,03 m."
-            ),
-            "de_xuat_cho_buoc_3_4": (
-                "Khong sua trong buoc 5. (a) DK2: neo 30 s vao cham banh THUC "
-                "HIEN (su kien alt <= 1 ft) thay vi moc ke hoach, hoac cong them "
-                "~1,1 s du tru bang chinh do tre DELRTE/MOVE ma bo sinh tu dat. "
-                "(b) Muc 3: doi chieu lai dt_to_LT754 cua 4 to hop NIXIV9P-* — "
-                "gia dinh C 'cao do tha tai IAF' trong .probe.json dang "
-                "can_xac_nhan=true va CHI ap dung cho 4 to hop NIXIV9P, la khac "
-                "biet duy nhat giua NIXIV 9P va cac STAR khac."
+            "muc_18_them_23_12": (
+                "Them phep do goc re tren tuyen lan (<= 120 do, nguong nghiem "
+                "thu cua GHI_CHU_VVLT_RE_VAO_BEN.md). Ly do: nguoi dung bat "
+                "duoc QTR970 quay ngoac 180 do gan D27 — loai loi ma 17 muc "
+                "truoc do khong he do."
             ),
         },
     }

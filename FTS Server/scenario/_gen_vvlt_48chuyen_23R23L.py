@@ -154,7 +154,9 @@ D28/D27 (ben 2-4, 133-136) — hai ho duong lan khac nhau.
 
 6. KHOA LIEN DONG (ban da chot — khong doi)
 -------------------------------------------
-DK1  DEP lineup 23L   = luc lan toi diem cho + 1 s. KHONG cho ARR vuot 23R.
+DK1  DEP lineup 23L   KHONG bi ghim vao moc ARR vuot them 23R. Tau DI cho tai
+                       diem cho cho toi luot, len CHC truoc moc chay da 25 s
+                       (xem muc 9 — mo hinh DK1 da duoc noi 23/12).
 DK2  DEP chay da      = ARR CHAM CANG CHINH + 30 s. Moc cham banh lay la diem
                        NOI SUY cat cao do 1 ft (dung tieu chi phase GND cua
                        engine), cong bien luong tu hoa 0,5 s.
@@ -193,28 +195,39 @@ tau cung o mat dat (kiem bang bo soat o muc 8).
     trong 5 m.
 
 
-9. TAU DI DAU TIEN DAY LUI TAI t = 0 s
---------------------------------------
-Yeu cau nguoi dung 23/12: tau cat canh dau tien phai day lui NGAY tai t = 0, de
-ban do khong trong tron 9 phut dau. KHONG dich duoc ca lich: moc chay da bi DK2
-ghim vao "ARR cham cang chinh + 30 s", nen day lui som chi lam tau CHO lau them
-dung bay nhieu — va neu dich CA 24 chuyen thi moi tau cho them ~542 s tai mot
-diem cho co nhip den 150 s, tuc 3-4 tau cung xep hang o HP CAT I B1. Ba ly do
-loai phuong an do:
-  *  Bo sinh KHONG co mo hinh hang cho: moi tau cho deu duoc lenh ve CUNG toa do
-     diem cho -> chong len nhau, muc kiem 5 (phan cach) vo ngay.
-  *  DK1 bat lineup = toi diem cho + 1 s, va bo kiem chung chan dwell tai
-     HP CAT I B1 <= 3,0 s; cho 542 s o do la VI PHAM muc kiem 7.
-  *  Doan B1 tu diem cho vao mat 23L chi dai 90 m (N_B1_HOLD cach THR 23L
-     90,9 m, N_B_B1 cach 203,8 m): hang 4 tau Code E can >= 3 x 104 m = 312 m,
-     tran nguoc ra TWY B.
-Cach da chon: chi doi RIENG chuyen dau, GIU NGUYEN moc toi diem cho (t_b1) cua
-no va cua moi chuyen sau. Tau day lui luc t = 0, DUNG CHO ngay tren bai lan cua
-chinh ben do (nut thu hai cua tuyen mau Route_23L_DEP — khong phai diem suy
-dien), roi lan tiep sao cho toi diem cho dung gio cu. Dung dieu nay mo ta chinh
-thuc te: day lui xong thi cho huan lenh/no may truoc khi lan. Suot pha cho do,
-mat dat KHONG co tau nao khac (tau DI thu hai day lui luc 682,6 s va toi cung
-nut do luc ~772 s, sau khi tau dau da roi di).
+9. TAU DI DAU TIEN DAY LUI TAI t = 0 s — VA MO HINH DK1 DUOC NOI
+-----------------------------------------------------------------
+Yeu cau nguoi dung 23/12: tau cat canh dau tien phai day lui NGAY tai t = 0 va
+LAN LIEN TUC ra diem cho, khong dung lai tai ben. Moc chay da thi bi DK2 ghim
+vao "ARR cham cang chinh + 30 s" (tau den dau tien cham banh ~1.199 s) nen tau
+di nhat thiet phai CHO — van de chi la cho O DAU.
+
+Ban 23/12 (da bi nguoi dung bac): cho ngay tren bai lan cua ben, 573,9 s —
+"pushback xong van cho o ben do 5-6 phut moi lan ra la sao".
+Ban nay: cho tai DIEM CHO `HP CAT I B1`, dung cho khai thac.
+
+De cho duoc tai diem cho, phai NOI mo hinh DK1. Doc lai dung nguyen van dinh
+chinh cua nguoi dung ngay 22/12: "tau cat canh KHONG phai cho tau HA CANH vuot
+them 23R moi duoc len duong CHC" — do la bac bo mot RANG BUOC, khong phai ap
+dat "luon lineup ngay lap tuc". Cho tai diem cho vi CHUA TOI LUOT cat canh la
+hop le va dung thuc te.
+
+Mo hinh moi — NEO NGUOC tu moc chay da thay vi neo xuoi tu moc toi diem cho:
+        t_chay_da   = ARR cham banh + 30 s (+ bien)      [DK2, DK5]
+        t_tren_CHC  = t_chay_da - BIEN_TREN_CHC_S (25 s)
+        t_lineup    = t_tren_CHC - thoi gian lan doan B1 (~15,6 s cho 90 m)
+        t_toi_diem_cho = t_lineup - 1 s  (rieng chuyen dau: = thoi gian lan ra)
+Ket qua: tau DI chi chiem mat 23L 25 s truoc khi chay da (thay vi hang chuc
+phut neu de no lineup ngay khi toi noi), va thoi diem no ROI DIEM CHO nam
+TRUOC luc tau den vuot them 23R — chung minh bang so lieu rang lineup khong he
+gan vao moc cua tau ha canh.
+
+=> Tieu chi DK1 cua bo kiem chung buoc 5 phai doi theo: tieu chi cu chan
+   dwell tai HP CAT I B1 <= 3,0 s, nay SAI vi chinh no cam tau cho tai diem
+   cho. Tieu chi moi: (i) moc roi diem cho phai gan vao SLOT CHAY DA (lech so
+   voi t_chay_da gan nhu hang so) va KHONG gan vao moc vuot them 23R (co cap
+   roi diem cho TRUOC khi tau den vuot them); (ii) thoi gian dung tren mat
+   duong 23L truoc khi chay da <= 60 s.
 
 
 8. BO SOAT PHAN CACH MAT DAT
@@ -233,6 +246,7 @@ da ghim. Vi pham con lai (neu co) duoc liet ke trong plan.json va bao cao.
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import math
 import os
@@ -266,10 +280,21 @@ FT_PER_M = 1.0 / 0.3048
 TRE_CHAY_DA_S = 30.0       # DK2
 CHO_TAI_BEN_S = 20.0       # DK4
 PHAN_CACH_HANG_CHO_M = 30.0
+# Bien them KHI SOAT (khong phai khi khai bao quy tac): bo soat cua bo sinh lap
+# mau vao luoi 1 s, con bo kiem chung doc lap do o 0,25 s — hinh hoc giua hai
+# moc 1 s co the sat hon. Da do: bo soat bao "du +0,08 m" trong khi bo kiem
+# chung bao "thieu 0,35 m" tren cung mot cap. 3,0 m la bien de hai phep do
+# khong lech dau nhau.
+BIEN_SOAT_PHAN_CACH_M = 3.0
 RONG_CHC_M = 45.0
 
 # ---- tham so lap lich (SUY DIEN — ghi vao plan.json) ------------------------
-BIEN_TREN_CHC_S = 10.0     # tau DI len CHC truoc moc chay da du kien bao nhieu giay
+# Thoi gian tau DI dung TREN MAT 23L truoc khi chay da. 25 s chu khong phai
+# 10 s: voi 10 s thi tau roi diem cho SAU luc tau den vuot them 23R, nhin vao
+# so lieu khong phan biet duoc voi "cho tau ha canh vuot them" — dieu ma dinh
+# chinh DK1 ngay 22/12 bac bo. Voi 25 s, tau roi diem cho TRUOC khi tau den
+# vuot them, chung minh lineup chi gan vao SLOT CHAY DA.
+BIEN_TREN_CHC_S = 25.0
 CHIEM_TRUOC_S = 600.0      # tau DI chiem ben bao lau truoc khi day lui
 BUOC_LUI_SOM_S = 10.0      # buoc lui som day lui khi giai xung dot mat dat
 LUI_SOM_TOI_DA_S = 420.0
@@ -296,13 +321,30 @@ CHAY_DA_M = {"MEDIUM": 2000.0, "HEAVY": 2600.0, "LIGHT": 2000.0}
 MACRO_TWY_A = {"RET-1", "RET-2", "RET-3", "TWY A"}
 NUA_RONG_CHC_M = 35.0      # be rong nua mat duong + le, de nhan diem "tren CHC"
 
+# Ben bi LOAI vi hinh hoc cong bo bat tau quay nguoc > 120 do (nguong nghiem
+# thu cua GHI_CHU_VVLT_RE_VAO_BEN.md). Bai lan D24 va D25 duoc mang dinh tuyen
+# ta bang DUNG MOT nut (`N_TXL_D24_S` / `N_TXL_D25_S`) nam o DAU NAM cua bai
+# lan, tuc KHONG nam giua ben va nut noi — do goc re ben->nut->nut_noi:
+#     loi RA D24 : ben 11  13,6 do | 12  64,9 | 13 103,3 | 14 132,8 | 16 156,4
+#     loi VAO D25: ben 14  81,4 do | 15 104,5 | 16 123,5
+# Voi ben 13 con nang hon: `duong_di_chi_tiet` chen them chan vuong goc nen do
+# duoc tu chinh chuoi lenh MOVE la 180,0 do. KHONG the sua bang hinh hoc neu
+# khong BIA them vach dan: chan vuong goc cua ben 13-16 xuong truc bai lan lech
+# ngang 123-208 m, tuc ben KHONG nam doc truc do. Dung ket luan cua
+# GHI_CHU_VVLT_RE_VAO_BEN.md: cho du lieu vach dan that, khong suy dien.
+# Vi the loai cac ben do khoi danh sach cap — van du ben de phan bo.
+BEN_LOAI_GOC_RE = {"ARR": ["16"], "DEP": ["13", "14", "16"]}
+
 # Uu tien cap ben. Tach doi co chu dich: tau DEN vao qua bai lan D26/D25,
 # tau DI ra qua bai lan D28/D27 -> hai ho duong lan khac nhau, bot xung dot.
-UU_TIEN_ARR = ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15",
-               "16", "130", "131", "132", "133", "134", "135", "136",
-               "1", "2", "3", "4"]
-UU_TIEN_DEP = ["2", "3", "4", "136", "133", "134", "135", "130", "131", "132",
-               "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "16"]
+UU_TIEN_ARR = [b for b in
+               ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15",
+                "16", "130", "131", "132", "133", "134", "135", "136",
+                "1", "2", "3", "4"] if b not in BEN_LOAI_GOC_RE["ARR"]]
+UU_TIEN_DEP = [b for b in
+               ["2", "3", "4", "136", "133", "134", "135", "130", "131", "132",
+                "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "16"]
+               if b not in BEN_LOAI_GOC_RE["DEP"]]
 
 
 # =========================================================== cao do mat dat
@@ -453,6 +495,75 @@ def khai_trien_tuyen(net, tho, ke, quanh, ghi_nhan):
             "so_nut_chen": len(p) - 2})
         ra.extend(p[1:])
     return ra
+
+
+def loc_nut_bai_lan(net, stands, chuoi, ben, truong, ghi_nhan):
+    """Bo nut bai lan nam NGOAI doan giua nut noi va ben -> het quay nguoc 180 do.
+
+    GOC RE 180 DO — DO DUOC, KHONG PHAI SUY DOAN. Tuyen mau cua tung ben liet ke
+    CA HAI nut cua bai lan (`_M` va `_E`), nhung ben nam GIUA hai nut do thi chi
+    can nut o PHIA NUT NOI; ghe nut con lai la mot vong ra roi quay nguoc.
+
+    Chieu moi diem len truc bai lan (`_M` -> `_E`), do tu hinh chieu cua nut noi
+    `N_D_<lan>`:
+
+        TXL D28 (loi RA cua ben 1-4, 136):  s(_M) = 275 m, s(_E) = 725 m
+            ben 4   s = 464  -> tuyen mau bat di _E(725) roi quay ve _M(275):
+                               chay THUA 261 m roi QUAY NGOAC 180 do
+            ben 136 s = 371  -> thua 354 m   | ben 3 s = 557 -> thua 168 m
+            ben 2   s = 643  -> thua  82 m
+        TXL D29 (loi VAO cua ben 1-4, 136):  s(_M) = 293 m, s(_E) = 768 m
+            ben 4   s = 524  -> vuot qua ben 244 m roi quay lai
+            ben 2   s = 704  -> vuot 64 m (dung cu re 155 do da ghi trong
+                               GHI_CHU_VVLT_RE_VAO_BEN.md)
+
+    Nguoi dung bat duoc loi nay o QTR970 (ben 4, loi ra D28) ngay 23/12. Cung
+    mot loai loi da sua o kich ban 2 cap phia tau DEN: "sap nut theo khoang
+    cach thay vi hinh chieu" -> quay ngoac tai D26. Cach sua giu nguyen tinh
+    than do: chon theo CHAN VUONG GOC, sap theo HINH CHIEU len truc tuyen.
+
+    TXL D26/D27 (ben 5-13) da don dieu san nen ham nay khong dong vao.
+    """
+    lan = stands[ben][truong]
+    a, b = net["nodes"].get(f"N_TXL_{lan}_M"), net["nodes"].get(f"N_TXL_{lan}_E")
+    if a is None or b is None:
+        return chuoi                      # bai lan chi co mot nut (D24/D25)
+    goc = next((n for n in (f"N_D_{lan}", f"N_B_{lan}") if n in chuoi), None)
+    if goc is None:
+        return chuoi
+    g = net["nodes"][goc]
+    co = math.cos(math.radians(g["lat"]))
+
+    def xy(lat, lon):
+        return ((lon - g["lon"]) * 111320.0 * co, (lat - g["lat"]) * 111132.0)
+
+    ax, ay = xy(a["lat"], a["lon"])
+    bx, by = xy(b["lat"], b["lon"])
+    ux, uy = bx - ax, by - ay
+    L = math.hypot(ux, uy)
+    if L < 1.0:
+        return chuoi
+    ux, uy = ux / L, uy / L
+
+    def s_cua(lat, lon):
+        px, py = xy(lat, lon)
+        return px * ux + py * uy
+
+    s_ben = s_cua(stands[ben]["lat"], stands[ben]["lon"])
+    txl = [n for n in chuoi if n.startswith(f"N_TXL_{lan}_")]
+    thua = [n for n in txl
+            if s_cua(net["nodes"][n]["lat"], net["nodes"][n]["lon"]) > s_ben + 5.0]
+    if len(thua) == len(txl):
+        # Khong con nut nao -> giu nut GAN NUT NOI NHAT de chuoi van lien tuc
+        # (truong hop ben 130-132: ca hai nut deu nam ngoai phia ben).
+        thua = sorted(thua, key=lambda n: s_cua(net["nodes"][n]["lat"],
+                                                net["nodes"][n]["lon"]))[1:]
+    if thua:
+        ghi_nhan.setdefault(f"{ben}/{truong}", {
+            "bai_lan": lan, "bo_nut": thua, "s_ben_m": round(s_ben, 1),
+            "s_nut_bo_m": [round(s_cua(net["nodes"][n]["lat"],
+                                       net["nodes"][n]["lon"]), 1) for n in thua]})
+    return [n for n in chuoi if n not in thua]
 
 
 # ============================================================== chuoi SID
@@ -685,7 +796,8 @@ def soat_phan_cach(tau, dai_m):
             for j in range(i + 1, len(ds)):
                 a, (la1, lo1) = ds[i]
                 b, (la2, lo2) = ds[j]
-                yeu_cau = max(dai_m[a], dai_m[b]) + PHAN_CACH_HANG_CHO_M
+                yeu_cau = (max(dai_m[a], dai_m[b]) + PHAN_CACH_HANG_CHO_M
+                           + BIEN_SOAT_PHAN_CACH_M)
                 co = math.cos(math.radians(la1))
                 d = math.hypot((la2 - la1) * 111132.0,
                                (lo2 - lo1) * 111320.0 * co)
@@ -797,15 +909,19 @@ def main():
     # ------------------------------------- phan bo ben (2 vong, tinh lai moc)
     khai_trien = {}
 
+    bo_nut_thua = {}
+
     def tuyen_arr(ben):
-        return khai_trien_tuyen(
+        c = khai_trien_tuyen(
             net, stands[ben]["tuyen_tho"]["Route_23R_ARR_TX08"], ke, quanh,
             khai_trien)
+        return loc_nut_bai_lan(net, stands, c, ben, "vet_lan_vao", bo_nut_thua)
 
     def tuyen_dep(ben):
-        return khai_trien_tuyen(
+        c = khai_trien_tuyen(
             net, stands[ben]["tuyen_tho"]["Route_23L_DEP"], ke, quanh,
             khai_trien)
+        return loc_nut_bai_lan(net, stands, c, ben, "vet_lan_ra", bo_nut_thua)
 
     nho_pha = {}
 
@@ -834,42 +950,21 @@ def main():
         nho_pha[khoa] = out
         return out
 
-    def pha_dep(ben, cho_sau_day_lui=False):
-        """Pha mat dat cua tau DI: day lui + lan ra diem cho + len CHC.
-
-        `cho_sau_day_lui` tach pha lan ra thanh HAI chang, dung cho tau DI DAU
-        TIEN (xem muc 9 cua docstring dau file): day lui khoi ben roi DUNG CHO
-        ngay tren bai lan cua chinh ben do, sau moi lan tiep ra diem cho.
-        """
-        khoa = ("DEP", ben, cho_sau_day_lui)
+    def pha_dep(ben):
+        """Pha mat dat cua tau DI: day lui + lan LIEN TUC ra diem cho + len CHC."""
+        khoa = ("DEP", ben)
         if khoa in nho_pha:
             return nho_pha[khoa]
         c = tuyen_dep(ben)
         d1, d2 = C2.tach_tai(c, "N_B1_HOLD")
+        ra_day, ra = mau_lan(net, d1, bang, stands, bang["Pushback"], G.DEC_TAXI)
         wp_lu = C2.duong_di_chi_tiet(net, d2, bang, stands)
         wp_lu.append((diem_lineup[0], diem_lineup[1], 5.0))
         lu_day = integrate_path(wp_lu, v0_kt=5.0, dt=0.5,
                                 max_dec_mps2=G.DEC_TAXI)
-        out = {"chuoi": c, "lu_day": lu_day, "lu": M.rut_gon_pha(lu_day),
-               "T_lineup": lu_day[-1][0]}
-        if not cho_sau_day_lui:
-            ra_day, ra = mau_lan(net, d1, bang, stands, bang["Pushback"],
-                                 G.DEC_TAXI)
-            out.update({"ra_day": ra_day, "ra": ra, "T_ra": ra_day[-1][0],
-                        "ra2_day": None, "ra2": None, "T_ra2": 0.0})
-        else:
-            # Tach tai NUT THU HAI cua chuoi = dung nut ra cua ben (cuoi doan
-            # day lui, tren bai lan cua chinh ben do). Khong phai diem suy dien:
-            # nut nay da nam trong tuyen mau Route_23L_DEP cua ben.
-            nut_cho = d1[1]
-            e1, e2 = C2.tach_tai(d1, nut_cho)
-            ra_day, ra = mau_lan(net, e1, bang, stands, bang["Pushback"],
-                                 G.DEC_TAXI)
-            ra2_day, ra2 = mau_lan(net, e2, bang, stands, bang["Pushback"],
-                                   G.DEC_TAXI)
-            out.update({"ra_day": ra_day, "ra": ra, "T_ra": ra_day[-1][0],
-                        "ra2_day": ra2_day, "ra2": ra2,
-                        "T_ra2": ra2_day[-1][0], "nut_cho_tam": nut_cho})
+        out = {"chuoi": c, "ra_day": ra_day, "ra": ra,
+               "lu_day": lu_day, "lu": M.rut_gon_pha(lu_day),
+               "T_ra": ra_day[-1][0], "T_lineup": lu_day[-1][0]}
         nho_pha[khoa] = out
         return out
 
@@ -885,16 +980,15 @@ def main():
             bd = ben_dep.get(d["callsign"], UU_TIEN_DEP[0])
             pa = pha_arr(ba, a["aircraft_type"], a["_p_cham"],
                          a["_gs_cham"], a["_hdg_cham"])
-            pd = pha_dep(bd, cho_sau_day_lui=(x["k"] == 1))
+            pd = pha_dep(bd)
             t_ben = (a["_t_td"] + pa["T_roll"] + pa["T_vao"]
                      + le_cat_ngang + pa["T_cat"])
             luot.append({"id": a["callsign"], "loai": "ARR",
                          "actype": a["aircraft_type"],
                          "t0": t_ben, "t1": t_ben + 0.5 + cho_tai_ben})
             t_b1 = (a["_t_td"] + tre_chay_da + BIEN_DK2_S
-                    - (le_lineup + pd["T_lineup"] + BIEN_TREN_CHC_S))
-            t_roi = (0.0 if pd["ra2_day"] is not None
-                     else t_b1 - pd["T_ra"])
+                    - BIEN_TREN_CHC_S - pd["T_lineup"] - le_lineup)
+            t_roi = 0.0 if x["k"] == 1 else t_b1 - pd["T_ra"]
             luot.append({"id": d["callsign"], "loai": "DEP",
                          "actype": d["aircraft_type"],
                          "t0": t_roi - CHIEM_TRUOC_S, "t1": t_roi})
@@ -912,7 +1006,7 @@ def main():
         x["ben_dep"] = ben_dep[d["callsign"]]
         x["pa"] = pha_arr(x["ben_arr"], a["aircraft_type"], a["_p_cham"],
                           a["_gs_cham"], a["_hdg_cham"])
-        x["pd"] = pha_dep(x["ben_dep"], cho_sau_day_lui=(x["k"] == 1))
+        x["pd"] = pha_dep(x["ben_dep"])
         for ten, c in (("ARR", x["pa"]["chuoi"]), ("DEP", x["pd"]["chuoi"])):
             thieu = G.kiem_lien_tuc(net, c)
             if thieu:
@@ -936,27 +1030,26 @@ def main():
         for x in cap:
             a, d, pa, pd = x["arr"], x["dep"], x["pa"], x["pd"]
             t_td = a["_t_td"]
-            x["t_b1"] = (t_td + tre_chay_da + BIEN_DK2_S
-                         - (le_lineup + pd["T_lineup"] + BIEN_TREN_CHC_S)
-                         - x["lui_som_s"])
-            if pd["ra2_day"] is None:
-                x["t_dep_roi_ben"] = x["t_b1"] - pd["T_ra"]
-                x["t_het_day_lui"] = x["t_dep_roi_ben"] + pd["T_ra"]
-                x["t_lan_tiep"] = x["t_het_day_lui"]
-            else:
-                # Tau DI DAU TIEN: day lui DUNG tai t = 0 (yeu cau nguoi dung
-                # 23/12 — 9 phut dau ban do trong tron). Moc toi diem cho
-                # (t_b1) GIU NGUYEN nen DK1/DK2/DK5 va hang cho khong doi; thoi
-                # gian du ra duoc nghi tron ven tai cho DUNG CHO tren bai lan.
-                x["t_dep_roi_ben"] = 0.0
-                x["t_het_day_lui"] = pd["T_ra"]
-                x["t_lan_tiep"] = x["t_b1"] - pd["T_ra2"]
-            x["t_lineup"] = x["t_b1"] + le_lineup
-            x["t_tren_chc"] = x["t_lineup"] + pd["T_lineup"]
-            t_roll = max(t_td + tre_chay_da + BIEN_DK2_S, x["t_tren_chc"] + 2.0)
+            # NEO NGUOC TU MOC CHAY DA. Ban truoc neo XUOI tu "toi diem cho
+            # + 1 s" nen day lui som bao nhieu thi tau DUNG TREN MAT 23L bay
+            # nhieu. Nay: chay da -> len CHC truoc do BIEN_TREN_CHC_S -> roi
+            # diem cho truoc do dung thoi gian lan 90 m cua doan B1.
+            t_roll = t_td + tre_chay_da + BIEN_DK2_S
             if t_sach_truoc is not None:
                 t_roll = max(t_roll, t_sach_truoc + le_chc_sach)
             x["t_roll_dep"] = t_roll
+            x["t_tren_chc"] = t_roll - BIEN_TREN_CHC_S
+            x["t_lineup"] = x["t_tren_chc"] - pd["T_lineup"]
+            if x["k"] == 1:
+                # Tau DI DAU TIEN: day lui DUNG tai t = 0 roi lan LIEN TUC ra
+                # diem cho (yeu cau nguoi dung 23/12). Thoi gian du ra duoc
+                # nghi tai DIEM CHO — dung cho khai thac, khong phai tai ben.
+                x["t_dep_roi_ben"] = 0.0
+                x["t_b1"] = pd["T_ra"]
+            else:
+                x["t_b1"] = x["t_lineup"] - le_lineup - x["lui_som_s"]
+                x["t_dep_roi_ben"] = x["t_b1"] - pd["T_ra"]
+            x["t_cho_diem_cho"] = x["t_lineup"] - x["t_b1"]
             v_mps = x["v_cat"] * 0.514444
             hang = r["loai_tau_bay"]["bang"][d["aircraft_type"]]["hang_nhieu_dong"]
             d_lift = CHAY_DA_M["MEDIUM" if d["aircraft_type"] == "AT76" else hang]
@@ -1005,17 +1098,7 @@ def main():
             ra[a["callsign"]] = dsa
 
             dsd = [(x["t_dep_roi_ben"] + s[0], s[1], s[2]) for s in pd["ra_day"]]
-            if pd["ra2_day"] is not None:        # pha DUNG CHO tren bai lan
-                p = pd["ra_day"][-1]
-                t = x["t_het_day_lui"]
-                while t < x["t_lan_tiep"]:
-                    dsd.append((t, p[1], p[2]))
-                    t += 0.5
-                dsd += [(x["t_lan_tiep"] + s[0], s[1], s[2])
-                        for s in pd["ra2_day"]]
-                p = pd["ra2_day"][-1]
-            else:
-                p = pd["ra_day"][-1]
+            p = pd["ra_day"][-1]
             t = x["t_b1"]
             while t < x["t_lineup"]:
                 dsd.append((t, p[1], p[2]))
@@ -1037,7 +1120,7 @@ def main():
     dep_cs = {x["dep"]["callsign"]: x for x in cap}
     arr_cs = {x["arr"]["callsign"]: x for x in cap}
     vong_giai, tot_nhat = 0, None
-    while vong_giai <= 60:
+    while vong_giai <= 150:
         vp = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
         if tot_nhat is None or len(vp) < tot_nhat[0]:
             tot_nhat = (len(vp),
@@ -1050,6 +1133,10 @@ def main():
         # Lui SOM thoi diem day lui cua MOI tau DI co lien quan (tau DEN bi
         # probe ghim cung nen khong duoc dich; tau DI cung khong lui MUON duoc
         # vi han chay da da bi DK2 ghim — chi con huong lui SOM). Moi vong 10 s.
+        # Noi rong: moi vong dong lever cua MOI tau co lien quan — lever cua
+        # tau DEN (cho them tai A2) truoc, lever cua tau DI (lui som day lui)
+        # chi dung khi tau DEN da kich tran. Da thu bien the "moi cap chi dong
+        # mot lever": hoi tu te hon (24 mau-giay vi pham thay vi 6).
         doi = False
         for cs in sorted({c for v in vp for c in (v["a"], v["b"])}):
             x = arr_cs.get(cs)
@@ -1071,6 +1158,42 @@ def main():
     for cs, v in tot_nhat[2].items():
         arr_cs[cs]["cho_them_a2_s"] = v
     lap_lich()
+
+    # ---- VA CUC BO: vong lap dong deu o tren hoi tu ve 6 mau-giay vi pham roi
+    # dung (mot cap: tau DEN cap 1 voi tau DI cap 6, thieu 11,0 m). Pha nay quet
+    # TOAN DAI lever cua rieng tung tau con dinh vi pham — re vi moi lan thu chi
+    # ton mot lan lap lich + mot lan soat.
+    for _ in range(4):
+        vp = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
+        if not vp:
+            break
+        dem = collections.Counter(c for v in vp for c in (v["a"], v["b"]))
+        da_tot = False
+        for cs, _n in dem.most_common():
+            la_arr = cs in arr_cs
+            x = arr_cs.get(cs) or dep_cs.get(cs)
+            if x is None:
+                continue
+            khoa = "cho_them_a2_s" if la_arr else "lui_som_s"
+            tran = CHO_THEM_TOI_DA_S if la_arr else LUI_SOM_TOI_DA_S
+            tot = (len(vp), x[khoa])
+            for v in range(0, int(tran) + 1, int(BUOC_LUI_SOM_S)):
+                x[khoa] = float(v)
+                lap_lich()
+                n = len(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+                if n < tot[0]:
+                    tot = (n, float(v))
+                if n == 0:
+                    break
+            x[khoa] = tot[1]
+            lap_lich()
+            if tot[0] < len(vp):
+                da_tot = True
+                print(f"  va cuc bo: {cs} {khoa} = {tot[1]:.0f} s -> "
+                      f"{tot[0]} mau-giay vi pham")
+                break
+        if not da_tot:
+            break
     vi_pham = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
     print(f"  bo soat phan cach: {vong_giai} vong giai, "
           f"{len(vi_pham)} mau-giay con vi pham")
@@ -1138,18 +1261,8 @@ def main():
           f"{bang['Pushback']}")
         L.extend(M.lenh_move_cao(acid_d, pd["ra"], x["t_dep_roi_ben"],
                                  cao.pha_ft, G.fmt_t))
-        if pd["ra2_day"] is not None:
-            # dung cho tren bai lan: DUNG MOT lenh 0 kt (bay 4.2)
-            L.extend(M.lenh_dung_cao(acid_d, pd["ra"][-1],
-                                     x["t_het_day_lui"] + 0.5,
-                                     cao.pha_ft, G.fmt_t))
-            L.extend(M.lenh_move_cao(acid_d, pd["ra2"], x["t_lan_tiep"],
-                                     cao.pha_ft, G.fmt_t))
-            L.extend(M.lenh_dung_cao(acid_d, pd["ra2"][-1], x["t_b1"] + 0.5,
-                                     cao.pha_ft, G.fmt_t))
-        else:
-            L.extend(M.lenh_dung_cao(acid_d, pd["ra"][-1], x["t_b1"] + 0.5,
-                                     cao.pha_ft, G.fmt_t))
+        L.extend(M.lenh_dung_cao(acid_d, pd["ra"][-1], x["t_b1"] + 0.5,
+                                 cao.pha_ft, G.fmt_t))
 
         # ---------------- DK1: lineup 23L ------------------------------------
         L.extend(M.lenh_move_cao(acid_d, pd["lu"], x["t_lineup"],
@@ -1196,11 +1309,8 @@ def main():
             "sid": d["phuong_thuc_vvlt"],
             "ben_arr": x["ben_arr"], "ben_dep": x["ben_dep"],
             "t_dep_roi_ben_s": round(x["t_dep_roi_ben"], 1),
-            "t_dep_het_day_lui_s": round(x["t_het_day_lui"], 1),
-            "t_dep_lan_tiep_s": round(x["t_lan_tiep"], 1),
-            "t_dep_cho_tren_bai_lan_s": round(x["t_lan_tiep"]
-                                              - x["t_het_day_lui"], 1),
-            "nut_cho_tam": pd.get("nut_cho_tam"),
+            "t_dep_cho_tai_diem_cho_s": round(x["t_cho_diem_cho"], 1),
+            "t_dep_tren_mat_23L_truoc_chay_da_s": BIEN_TREN_CHC_S,
             "t_dep_toi_B1_s": round(x["t_b1"], 1),
             "t_arr_spawn_s": round(a["_t_spawn"], 1),
             "t_arr_qua_LT754_s": round(a["_t_target"], 1),
@@ -1255,8 +1365,7 @@ def main():
         "so_lenh_nhip_deu_0_5s_tuong_duong": sum(
             len(x["pa"]["roll_day"]) + len(x["pa"]["vao_day"])
             + len(x["pa"]["cat_day"]) + len(x["pd"]["ra_day"])
-            + len(x["pd"]["ra2_day"] or []) + len(x["pd"]["lu_day"])
-            for x in cap),
+            + len(x["pd"]["lu_day"]) for x in cap),
         "t_lenh_cuoi_s": round(t_cuoi, 1),
         "khoa_lien_dong": {"DK1_le_s": le_lineup, "DK2_tre_s": tre_chay_da,
                            "DK2_bien_luong_tu_hoa_s": BIEN_DK2_S,
@@ -1322,6 +1431,22 @@ def main():
                 "ly_do": "Ho so luat ghi thu tu ghep CHUA duoc chot.",
             },
             "khai_trien_nut_trung_gian": khai_trien,
+            "bo_nut_bai_lan_thua": {
+                "cach_lam": "chieu ben va cac nut bai lan len truc bai lan "
+                            "(_M -> _E) do tu nut noi N_D_<lan>; bo nut nam "
+                            "NGOAI phia ben -> het vong ra roi quay nguoc",
+                "da_bo": bo_nut_thua,
+                "can_xac_nhan": False,
+            },
+            "ben_loai_vi_goc_re": {
+                "danh_sach": BEN_LOAI_GOC_RE,
+                "ly_do": "bai lan D24/D25 chi co MOT nut mo ta, nam o dau nam "
+                         "bai lan nen ben phai quay nguoc 123-180 do; chan "
+                         "vuong goc cua ben xuong truc bai lan lech ngang "
+                         "123-208 m nen khong sua duoc bang hinh hoc neu khong "
+                         "bia vach dan",
+                "can_xac_nhan": True,
+            },
             "bien_tren_chc_s": {
                 "tri": BIEN_TREN_CHC_S,
                 "can_xac_nhan": True,

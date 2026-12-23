@@ -71,6 +71,13 @@ def lenh_move(acid, mau, t0, cao_ft, fmt_t):
 # Do duoc tren tuyen lan VVLT (STAND_3 -> N_B1_23L, 4.012 m) bang
 # _thu_nhip_move_vvlt.py: xem bang trong docstring dau file cho nhip DEU.
 NGUONG_TOC_GOC_DO_S = 0.5    # do/s -- tren muc nay coi la dang bo cua
+# Bac thu hai: DINH GAP (goc re 90 do tren MOT dinh, khong co cung bo). O nhip
+# 1,0 s / 15 kt, hai lenh cach nhau 7,7 m nen engine bay TU DO qua dinh roi bi
+# lenh sau keo lai; do goc re tu vet (cua so 8 m) ra 128,9 do trong khi hinh hoc
+# NUT chi 90,8 do (N_B_B10) va 90,0 do (N_B_B1). Nhip 0,5 s dua khoang cach hai
+# lenh xuong 3,9 m — nho hon cua so do — nen vet bam dung duong duoc lenh.
+NGUONG_DINH_GAP_DO_S = 8.0   # do/s
+SAN_DINH_GAP_S = 0.5
 NGUONG_GIA_TOC_KT_S = 0.08   # kt/s -- tren muc nay coi la dang tang/giam toc
 SAN_DONG_S = 1.0             # san + tran o pha dong (cua, tang/giam toc)
 TRAN_DONG_S = 1.0
@@ -85,9 +92,14 @@ D_TRAN_M = 60.0
 
 
 def _co_dong(mau_day):
-    """Co dang bo cua / tang-giam toc tai tung mau (tinh tu chuoi mau DAY)."""
+    """(dong, dinh_gap) tai tung mau — tinh tu chuoi mau DAY.
+
+    `dong`     : dang bo cua hoac tang/giam toc  -> nhip 1,0 s
+    `dinh_gap` : doi huong rat nhanh tren mot dinh -> nhip 0,5 s
+    """
     n = len(mau_day)
     co = [False] * n
+    gap = [False] * n
     for i in range(n):
         j0, j1 = max(0, i - 1), min(n - 1, i + 1)
         dt = mau_day[j1][0] - mau_day[j0][0]
@@ -97,7 +109,14 @@ def _co_dong(mau_day):
         dv = abs(mau_day[j1][4] - mau_day[j0][4])
         co[i] = (dh / dt >= NGUONG_TOC_GOC_DO_S
                  or dv / dt >= NGUONG_GIA_TOC_KT_S)
-    return co
+        gap[i] = dh / dt >= NGUONG_DINH_GAP_DO_S
+    # noi rong vung dinh gap ra hai ben 2 mau de bao ca doan vao/ra dinh
+    rong = list(gap)
+    for i in range(n):
+        if gap[i]:
+            for j in range(max(0, i - 2), min(n, i + 3)):
+                rong[j] = True
+    return co, rong
 
 
 def rut_gon_pha(mau_day, goc_toi_da=GOC_TOI_DA_DO, d_spd_kt=D_SPD_TOI_DA_KT):
@@ -109,15 +128,20 @@ def rut_gon_pha(mau_day, goc_toi_da=GOC_TOI_DA_DO, d_spd_kt=D_SPD_TOI_DA_KT):
     import math
     if len(mau_day) <= 2:
         return list(mau_day)
-    co = _co_dong(mau_day)
+    co, gap = _co_dong(mau_day)
     giu = [mau_day[0]]
     hdg_ref, spd_ref, t_ref = mau_day[0][3], mau_day[0][4], mau_day[0][0]
     la_ref, lo_ref = mau_day[0][1], mau_day[0][2]
     dong_trong_cua_so = co[0]
+    gap_trong_cua_so = gap[0]
     for i, x in enumerate(mau_day[1:-1], start=1):
         dong_trong_cua_so = dong_trong_cua_so or co[i]
-        san = SAN_DONG_S if dong_trong_cua_so else SAN_TINH_S
-        tran = TRAN_DONG_S if dong_trong_cua_so else TRAN_TINH_S
+        gap_trong_cua_so = gap_trong_cua_so or gap[i]
+        if gap_trong_cua_so:
+            san = tran = SAN_DINH_GAP_S
+        else:
+            san = SAN_DONG_S if dong_trong_cua_so else SAN_TINH_S
+            tran = TRAN_DONG_S if dong_trong_cua_so else TRAN_TINH_S
         dt = x[0] - t_ref
         d_hdg = abs((x[3] - hdg_ref + 180.0) % 360.0 - 180.0)
         doi_nhieu = d_hdg >= goc_toi_da or abs(x[4] - spd_ref) >= d_spd_kt
@@ -130,6 +154,7 @@ def rut_gon_pha(mau_day, goc_toi_da=GOC_TOI_DA_DO, d_spd_kt=D_SPD_TOI_DA_KT):
             hdg_ref, spd_ref, t_ref = x[3], x[4], x[0]
             la_ref, lo_ref = x[1], x[2]
             dong_trong_cua_so = co[i]
+            gap_trong_cua_so = gap[i]
     giu.append(mau_day[-1])
     return giu
 
