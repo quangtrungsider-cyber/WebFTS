@@ -373,7 +373,10 @@ def test_alt_and_hdg_warn_about_vnav_and_lnav(pipeline):
 def test_direct_without_route_data_warns_about_engine_lookup(pipeline):
     outcome = pipeline.parse("VJC890 direct DOVIN")
     assert outcome.status is Status.OK
-    assert any("DIRECT" in w for w in outcome.readback.warnings)
+    codes = {i.code for c in outcome.commands for i in c.warnings}
+    assert "dct_route_unknown" in codes
+    # Phải nói rõ hậu quả đã đo headless: engine từ chối, huấn lệnh không hiệu lực.
+    assert any("KHÔNG có hiệu lực" in w for w in outcome.readback.warnings)
 
 
 def test_heading_zero_is_normalised_to_360(pipeline):

@@ -97,29 +97,35 @@ lỡ nới danh sách trắng, lớp kiểm chứng vẫn chặn được các l
 * hướng trong dải 0–360 (000 quy về 360, có ghi chú);
 * mực bay FL10–FL600 / độ cao 0–60 000 ft; so thêm với **trần bay công bố của
   BADA** cho đúng loại tàu bay đó (cảnh báo nếu vượt);
-* tốc độ nằm trong **dải vật lý thật của loại tàu bay**:
+* tốc độ nằm trong **chặn tuyệt đối của loại tàu bay**:
   `Vstall(clean) … VMO` lấy thẳng từ tệp `.OPF` của BADA qua
   `WebATM/server/bada_api.py::get_speed_envelope_kt()` — không có bảng tốc độ
   tự bịa. Nếu loại tàu bay không có trong BADA thì dùng dải tạm
-  `100–350 kt` và **gắn cảnh báo `can_xac_nhan`**, không im lặng cho qua;
+  `100–350 kt` và **gắn cảnh báo `can_xac_nhan`**, không im lặng cho qua.
+  ⚠️ Dải này là chặn ở **mực nước biển**, KHÔNG phải trị số chắc chắn đạt được
+  — xem phát hiện số 1 ở mục 7;
 * điểm `DCT` có trong dữ liệu dẫn đường (`WebATM/static/data/airways/*.json`).
 
-**Bẫy engine đã trả giá trong dự án này**
+**Bẫy engine đã trả giá trong dự án này** — mọi mục dưới đây đã được **đo trực
+tiếp trên engine**, xem `tests/test_nlu_headless.py` và mục 7.
 
-| Bẫy | Nơi kiểm chứng xử lý |
-|---|---|
-| `SPD` âm thầm đặt `swvnavspd = False` (tắt VNAV tốc độ) — `autopilot.py::selspdcmd` | Luôn cảnh báo; nếu tàu **đang bay** thì nói rõ "hậu quả có hiệu lực ngay lập tức" |
-| `ALT` đặt `swvnav = False`, `HDG` đặt `swlnav = False` | Cảnh báo rõ tàu sẽ rời profile/đường bay đã lập |
-| `DIRECT` cài bằng `acrte.wpname.index(wpname)` — điểm **phải nằm sẵn trong đường bay của chính tàu bay đó**, nếu không engine ném `ValueError` | So với `ROUTEDATA` của đúng tàu bay đó; **từ chối** nếu điểm không có trong đường bay, **cảnh báo** nếu chưa có dữ liệu đường bay |
-| `txt2alt` bỏ qua chuỗi `FL` ngắn hơn 4 ký tự | Luôn đệm 3 chữ số: `FL090`, không phải `FL90` |
-| `txt2spd` hiểu trị số 0.1–1.0 là **số Mach** | Dải tốc độ loại trừ khoảng đó; lệnh luôn là số nguyên knot |
+| Bẫy | Nơi kiểm chứng xử lý | Số đo |
+|---|---|---|
+| `SPD` âm thầm đặt `swvnavspd = False` — `autopilot.py::selspdcmd` | Luôn cảnh báo; nếu tàu **đang bay** thì nói rõ "có hiệu lực ngay lập tức" | `True → False` trên cả A320/A359/B77W |
+| `ALT` đặt `swvnav = False`, `HDG` đặt `swlnav = False` | Cảnh báo rõ tàu sẽ rời profile/đường bay đã lập | Đúng cờ đó đổi, hai cờ kia **không** đổi |
+| `DIRECT` chỉ nhận điểm **đã nằm trong đường bay của chính tàu bay đó** | So với `ROUTEDATA` của đúng tàu bay đó: **từ chối** nếu điểm không có trong đường bay, **cảnh báo** nếu chưa có dữ liệu đường bay | Engine từ chối ở tầng phân tích tham số; điểm hoạt động **không đổi**, huấn lệnh **không có hiệu lực** |
+| `txt2alt` chỉ nhận nhánh `FL` khi chuỗi dài ≥ 4 ký tự | Luôn đệm 3 chữ số | `FL5` bị từ chối (độ cao giữ nguyên 20 000 ft); `FL05`/`FL005` đều ra 500 ft |
+| `txt2spd` hiểu trị số 0.1–1.0 là **số Mach** | Dải tốc độ loại trừ khoảng đó; lệnh luôn là số nguyên knot | — |
+| Lệnh `HDG` **không mang chiều quay** | Cảnh báo `hdg_turn_direction_ignored`, nêu đích danh phía tàu sẽ quay theo vệt bay hiện tại | Phát "turn left heading 234" cho tàu ở 065° → tàu quay **sang phải +169,6°** |
+| Dải BADA là chặn ở mực nước biển | Cảnh báo `spd_min_altitude_dependent` trên mọi lệnh SPD | B77W: Vstall công bố 178 kt, nhưng Vmin thật ở FL300 là **231,4 kt** |
 
 **Mọi lệnh bị từ chối đều kèm LÝ DO đọc được bằng tiếng Việt**, ví dụ:
 
 ```
 dct_fix_not_in_route — Điểm TRN không nằm trong đường bay hiện tại của tàu bay
-(DOVIN, NOBID, VILAO). Lệnh DIRECT của engine chỉ chuyển tới điểm ĐÃ có trong
-đường bay, nên lệnh này sẽ lỗi.
+(DOVIN, NOBID, VILAO). Engine chỉ chuyển tới điểm ĐÃ có trong đường bay; lệnh
+này sẽ bị từ chối và KHÔNG có hiệu lực — tàu bay vẫn bay tới điểm cũ trong khi
+kiểm soát viên tưởng đã cấp huấn lệnh.
 ```
 
 ---
@@ -261,11 +267,46 @@ print(outcome.readback.vi)
 ## 7. Kiểm thử
 
 ```bash
-python -m pytest tests/test_nlu.py -q      # 78 ca
+python -m pytest -q                            # 119 ca (78 logic + 41 headless)
+python -m pytest tests/test_nlu.py -q          # 78 ca, thuần logic, ~0,5 s
+python -m pytest tests/test_nlu_headless.py -q # 41 ca, CHẠY ENGINE THẬT, ~8 s
+python -m pytest -q -m "not headless"          # bỏ phần cần engine
 ```
 
-Test **không bao giờ gọi API Anthropic thật** (dùng `FakeProvider`) và **không
-cần engine** (trạng thái phiên tiêm bằng `TrafficSnapshot.from_traffic_data`).
+`tests/test_nlu.py` **không bao giờ gọi API Anthropic thật** (dùng
+`FakeProvider`) và **không cần engine** (trạng thái phiên tiêm bằng
+`TrafficSnapshot.from_traffic_data`).
+
+`tests/test_nlu_headless.py` thì ngược lại: nó **chạy thật** Vatm-Engine
+headless (`bs.init(mode='sim', detached=True)`), nạp đúng những chuỗi lệnh do
+`NluPipeline` sinh ra (không gõ tay chuỗi nào), lấy mẫu vết bay 0,25 s rồi đo
+lại xem tàu bay có đạt đúng trị số đã readback không. Kịch bản tự dựng bằng
+`CRE`/`ADDWPT` (16 tàu bay, 300 s mô phỏng) nên chạy xong trong ~8 s.
+
+**Số đo thật, 3 loại tàu bay (A320 / A359 / B77W), dung sai chọn theo sai số dư
+đo được chứ không áp đặt:**
+
+| Lệnh | Đo được | Dung sai |
+|---|---|---|
+| `HDG … 234` | 234,000° cả 3 loại (lệch **0,000°**) | ±1,0° |
+| `ALT … FL280` | 28 000,00 ft cả 3 loại (lệch **0,00 ft**) | ±50 ft |
+| `SPD … 210/260` | 210,000 / 260,000 kt (lệch **0,000 kt**) | ±2 kt |
+| `DCT … ITBAM` | điểm hoạt động 0 → 2; vệt bay lệch phương vị tới điểm **0,45°**; khoảng cách giảm đều | ±2,0° |
+
+### Phát hiện khi đo thật (đã sửa lại lớp NLU cho khớp)
+
+1. **Dải BADA không phải cam kết đạt được.** `Vstall(CR)` của BADA là trị số ở
+   mực nước biển. Đo ở FL300: Vmin thật của mô hình tính năng là **182,65 kt**
+   (A320), **187,98 kt** (A359), **231,40 kt** (B77W) — trong khi Vstall công bố
+   của B77W chỉ 178 kt. Nghĩa là `SPD B77W 210`, dù lớp kiểm chứng coi là nằm
+   trong dải, vẫn khiến tàu bay ổn định ở 231,4 kt **mà engine không báo lỗi**.
+   → Thêm cảnh báo `spd_min_altitude_dependent` cho mọi lệnh SPD, và đổi chữ
+   "dải vật lý" thành "chặn tuyệt đối" để thôi ngầm hứa.
+2. **"Rẽ trái" không tới được engine.** Lệnh `HDG` của engine chỉ có một tham số
+   hướng. Đo được: phát "turn left heading 234" cho tàu đang ở vệt bay 065° thì
+   tàu quay **sang phải +169,6°** (phía ngắn hơn) — ngược hẳn câu readback.
+   → Thêm cảnh báo `hdg_turn_direction_ignored`, dùng vệt bay thật trong
+   `TrafficSnapshot.track_deg` để nêu đích danh phía tàu sẽ quay.
 
 ---
 
@@ -287,7 +328,14 @@ cần engine** (trạng thái phiên tiêm bằng `TrafficSnapshot.from_traffic_
    `dct_unknown_fix` cho tới khi bổ sung nguồn dữ liệu điểm đầy đủ.
 5. **Dải tốc độ cho loại ngoài BADA.** Dải tạm `100–350 kt` là ước lượng, đã
    gắn cờ `can_xac_nhan` — cần người có thẩm quyền chốt hoặc bổ sung nguồn.
-6. **Kiểm chứng bằng chạy mô phỏng thật.** Theo quy ước của dự án, lệnh sinh ra
-   mới chỉ được kiểm bằng test tĩnh; chưa chạy headless để xác nhận engine thực
-   thi đúng từng lệnh.
+6. **Chặn dưới của SPD vẫn chưa theo độ cao.** Lớp kiểm chứng mới chỉ *cảnh báo*
+   rằng tốc độ tối thiểu tăng theo độ cao (phát hiện số 1 ở mục 7); nó **chưa
+   tính được** Vmin thật tại mực bay hiện tại, vì trị số đó do mô hình tính năng
+   của engine quyết định chứ không có trong số liệu BADA công bố. Hệ quả: một
+   lệnh giảm tốc nằm trong dải vẫn có thể không đạt được, và người dùng chỉ biết
+   qua cảnh báo chứ không bị chặn. Muốn chặn đúng thì phải hỏi engine Vmin theo
+   từng tàu bay (cần mở thêm kênh dữ liệu từ proxy).
 7. **Nhiều tàu bay trong một câu.** Hiện từ chối ("multiple_callsigns").
+8. **Chiều quay dài.** Engine không nhận chiều quay, nên muốn ép tàu quay phía
+   dài (vì lý do phân cách) thì phải tự dẫn bằng hướng trung gian — lớp NLU mới
+   chỉ cảnh báo chứ chưa tự sinh chuỗi hướng trung gian.

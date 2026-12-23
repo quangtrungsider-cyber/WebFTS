@@ -117,6 +117,10 @@ class TrafficSnapshot:
     types: Mapping[str, str] = field(default_factory=dict)
     altitude_ft: Mapping[str, float] = field(default_factory=dict)
     ground_speed_kt: Mapping[str, float] = field(default_factory=dict)
+    #: Vệt bay (độ). ACDATA gửi `trk` chứ không gửi `hdg`; chênh lệch giữa hai
+    #: trị số là do gió và không đáng kể với mục đích duy nhất của trường này:
+    #: xác định phía quay ngắn hơn, phục vụ cảnh báo chiều quay của lệnh HDG.
+    track_deg: Mapping[str, float] = field(default_factory=dict)
     routes: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
 
     # -- dựng -------------------------------------------------------------
@@ -144,10 +148,12 @@ class TrafficSnapshot:
         actypes = column("actype")
         alts = column("alt")
         tas = column("tas")
+        trk = column("trk")
 
         types: dict[str, str] = {}
         altitude_ft: dict[str, float] = {}
         ground_speed_kt: dict[str, float] = {}
+        track_deg: dict[str, float] = {}
         for i, acid in enumerate(ids):
             if actypes[i]:
                 types[acid] = str(actypes[i]).upper()
@@ -155,6 +161,8 @@ class TrafficSnapshot:
                 altitude_ft[acid] = float(alts[i]) * _M_TO_FT
             if isinstance(tas[i], int | float):
                 ground_speed_kt[acid] = float(tas[i]) * _MS_TO_KT
+            if isinstance(trk[i], int | float):
+                track_deg[acid] = float(trk[i]) % 360.0
 
         routes: dict[str, tuple[str, ...]] = {}
         for acid, entry in (route_cache or {}).items():
@@ -170,6 +178,7 @@ class TrafficSnapshot:
             types=types,
             altitude_ft=altitude_ft,
             ground_speed_kt=ground_speed_kt,
+            track_deg=track_deg,
             routes=routes,
         )
 
@@ -199,3 +208,6 @@ class TrafficSnapshot:
 
     def route_of(self, callsign: str) -> tuple[str, ...] | None:
         return self.routes.get(callsign.upper())
+
+    def track_of(self, callsign: str) -> float | None:
+        return self.track_deg.get(callsign.upper())

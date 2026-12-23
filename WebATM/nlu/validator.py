@@ -12,14 +12,23 @@ Lớp này cũng là nơi chặn những cái bẫy engine mà dự án đã tr�
   câu readback, không được để người dùng tự phát hiện sau.
 * `ALT` đặt `swvnav = False` và `HDG` đặt `swlnav = False` (cùng tệp) — tàu bay
   rời profile/đường bay đã lập. Cũng phải cảnh báo.
-* `DIRECT/DCT` được cài bằng `acrte.wpname.index(wpname)`
-  (`FTS Server/bluesky/traffic/route.py`): điểm PHẢI nằm sẵn trong đường bay
-  của chính tàu bay đó, nếu không engine ném ValueError. Chỉ kiểm điểm có
-  trong cơ sở dữ liệu dẫn đường là CHƯA đủ.
-* `txt2alt` (`FTS Server/bluesky/tools/misc.py`) yêu cầu chuỗi "FL" dài từ 4 ký
-  tự trở lên, nên mực bay luôn được đệm 3 chữ số: FL090, không phải FL90.
+* `DIRECT/DCT` chỉ nhận điểm ĐÃ nằm trong đường bay của chính tàu bay đó
+  (`FTS Server/bluesky/traffic/route.py`). Điểm ngoài đường bay bị engine từ
+  chối ngay ở tầng phân tích tham số và huấn lệnh KHÔNG có hiệu lực. Chỉ kiểm
+  điểm có trong cơ sở dữ liệu dẫn đường là CHƯA đủ.
+* `txt2alt` (`FTS Server/bluesky/tools/misc.py`) chỉ nhận nhánh "FL" khi chuỗi
+  dài từ 4 ký tự trở lên: "FL5" bị từ chối, "FL05"/"FL005" đều ra 500 ft. Mực
+  bay vì vậy luôn được đệm 3 chữ số.
 * `txt2spd` hiểu trị số trong khoảng 0.1–1.0 là số Mach. Dải tốc độ ở đây
   loại trừ khoảng đó, và lệnh luôn sinh ra số nguyên knot.
+* Lệnh `HDG` KHÔNG mang chiều quay (`autopilot.py::selhdgcmd` chỉ có một tham
+  số hướng): tàu bay luôn quay theo phía ngắn hơn, có thể ngược với chiều đã
+  đọc lại.
+* Dải tốc độ BADA là chặn tuyệt đối ở mực nước biển, KHÔNG phải trị số chắc
+  chắn đạt được — tốc độ tối thiểu bay được tăng theo độ cao.
+
+Toàn bộ các khẳng định trên đã được đo trực tiếp trên engine, xem
+`tests/test_nlu_headless.py`.
 """
 
 from __future__ import annotations
@@ -70,7 +79,10 @@ def render_engine_command(intent: Intent) -> str:
         return f"HDG {cs} {int(p['heading_deg'])}"
     if intent.verb is Verb.ALT:
         if p.get("flight_level") is not None:
-            # Đệm 3 chữ số: txt2alt bỏ qua chuỗi FL ngắn hơn 4 ký tự.
+            # Đệm 3 chữ số. txt2alt chỉ nhận nhánh "FL" khi chuỗi dài >= 4 ký tự,
+            # nên "FL5" bị từ chối thẳng (đo headless: selalt không đổi) trong
+            # khi "FL05"/"FL005" đều ra 500 ft. Đệm 3 chữ số vừa tránh được lỗi
+            # đó, vừa đúng quy ước đọc mực bay của ICAO.
             return f"ALT {cs} FL{int(p['flight_level']):03d}"
         return f"ALT {cs} {int(p['altitude_ft'])}"
     if intent.verb is Verb.SPD:
@@ -83,7 +95,59 @@ def render_engine_command(intent: Intent) -> str:
 # ---------------------------------------------------------------------------
 
 
-def _check_heading(params: dict[str, Any], issues: list[Issue]) -> None:
+def _check_turn_direction(
+    heading: int, turn: str | None, track_deg: float | None, issues: list[Issue]
+) -> None:
+    """Chiều quay trong huấn lệnh KHÔNG tới được engine.
+
+    Lệnh `HDG` của engine chỉ có một tham số hướng, không có tham số chiều quay
+    (`autopilot.py::selhdgcmd`), nên tàu bay luôn quay theo phía ngắn hơn. Đo
+    headless đã xác nhận: phát "turn left heading 234" cho tàu đang bay hướng
+    090 thì tàu quay sang PHẢI +144° (phía ngắn hơn), ngược hẳn với câu readback.
+    """
+    if not turn:
+        return
+    if track_deg is None:
+        issues.append(
+            warning(
+                "hdg_turn_direction_ignored",
+                "Chiều quay không được truyền xuống engine: lệnh HDG chỉ mang trị"
+                " số hướng, tàu bay sẽ quay theo phía ngắn hơn. Chưa biết hướng"
+                " hiện tại nên không xác định được phía đó có trùng với chiều đã"
+                " đọc lại hay không.",
+                "turn",
+            )
+        )
+        return
+    delta = (heading - track_deg + 180.0) % 360.0 - 180.0
+    shorter = "right" if delta > 0 else "left"
+    label = {"left": "trái", "right": "phải"}
+    if shorter != turn:
+        issues.append(
+            warning(
+                "hdg_turn_direction_ignored",
+                f"Chiều quay không được truyền xuống engine. Tàu bay đang ở hướng"
+                f" {track_deg:.0f}°, nên nó sẽ quay sang {label[shorter].upper()}"
+                f" ({abs(delta):.0f}°) — NGƯỢC với chiều '{label[turn]}' trong câu"
+                f" đọc lại. Muốn ép quay dài thì phải dẫn bằng hướng trung gian.",
+                "turn",
+            )
+        )
+    else:
+        issues.append(
+            warning(
+                "hdg_turn_direction_ignored",
+                f"Chiều quay không được truyền xuống engine (lệnh HDG chỉ mang trị"
+                f" số hướng); lần này phía ngắn hơn trùng với chiều"
+                f" '{label[turn]}' nên kết quả vẫn đúng như đọc lại.",
+                "turn",
+            )
+        )
+
+
+def _check_heading(
+    params: dict[str, Any], issues: list[Issue], track_deg: float | None = None
+) -> None:
     heading = params.get("heading_deg")
     lo, hi = HEADING_RANGE_DEG
     if not isinstance(heading, int):
@@ -114,6 +178,9 @@ def _check_heading(params: dict[str, Any], issues: list[Issue]) -> None:
             " hướng vector cho tới khi được dẫn lại.",
             "heading_deg",
         )
+    )
+    _check_turn_direction(
+        int(params["heading_deg"]), params.get("turn"), track_deg, issues
     )
 
 
@@ -199,13 +266,28 @@ def _check_speed(
             issues.append(
                 error(
                     "spd_out_of_envelope",
-                    f"Tốc độ {speed} kt nằm ngoài dải vật lý của"
+                    f"Tốc độ {speed} kt nằm ngoài chặn tuyệt đối của"
                     f" {envelope.get('code')}: Vstall(clean) {vstall} kt –"
                     f" VMO {vmo} kt (nguồn BADA).",
                     "speed_kt",
                 )
             )
             return
+        # Dải BADA là CHẶN TUYỆT ĐỐI ở mực nước biển, KHÔNG phải cam kết đạt
+        # được. Đo headless: B77W công bố Vstall(CR) 178 kt nhưng Vmin thật của
+        # mô hình tính năng ở FL300 là 231,4 kt — lệnh "reduce speed 210", tuy
+        # nằm trong dải, vẫn khiến tàu bay ổn định ở 231,4 kt mà engine KHÔNG
+        # báo lỗi gì. Vì vậy phải nói rõ thay vì ngầm hứa.
+        issues.append(
+            warning(
+                "spd_min_altitude_dependent",
+                f"Dải {vstall}–{vmo} kt là chặn tuyệt đối ở mực nước biển, không"
+                f" phải trị số chắc chắn đạt được: tốc độ tối thiểu bay được tăng"
+                f" theo độ cao, nên ở mực bay cao tàu có thể ổn định CAO HƠN tốc"
+                f" độ đã cấp mà không có thông báo lỗi. Cần theo dõi tốc độ thực.",
+                "speed_kt",
+            )
+        )
     else:
         lo, hi = GENERIC_SPEED_RANGE_KT
         if not lo <= speed <= hi:
@@ -276,15 +358,18 @@ def _check_direct(
         )
         return
 
-    # Bẫy engine: DIRECT tra điểm bằng route.wpname.index() -> điểm phải nằm
-    # sẵn trong đường bay của chính tàu bay đó.
+    # Bẫy engine: DIRECT chỉ nhận điểm ĐÃ có trong đường bay của chính tàu bay
+    # đó (kiểu tham số 'wpinroute'). Đo headless: phát DCT tới một điểm hợp lệ
+    # nhưng ngoài đường bay thì engine từ chối ngay ở tầng phân tích tham số
+    # ("<điểm> not found in the route of <tàu bay>"), điểm hoạt động KHÔNG đổi
+    # và tàu bay tiếp tục bay tới điểm cũ — không có hiệu lực nào cả.
     if route is None:
         issues.append(
             warning(
                 "dct_route_unknown",
-                f"Chưa có dữ liệu đường bay của tàu bay này. Engine cài DIRECT"
-                f" bằng cách tìm {fix} TRONG đường bay hiện có; nếu điểm không"
-                f" nằm trong đó, lệnh sẽ lỗi ở engine.",
+                f"Chưa có dữ liệu đường bay của tàu bay này. Engine chỉ chuyển"
+                f" hướng tới điểm ĐÃ nằm trong đường bay hiện có; nếu {fix} không"
+                f" nằm trong đó, engine sẽ từ chối và huấn lệnh KHÔNG có hiệu lực.",
                 "fix",
             )
         )
@@ -294,8 +379,9 @@ def _check_direct(
                 "dct_fix_not_in_route",
                 f"Điểm {fix} không nằm trong đường bay hiện tại của tàu bay"
                 f" ({', '.join(route) if route else 'đường bay rỗng'})."
-                f" Lệnh DIRECT của engine chỉ chuyển tới điểm ĐÃ có trong"
-                f" đường bay, nên lệnh này sẽ lỗi.",
+                f" Engine chỉ chuyển tới điểm ĐÃ có trong đường bay; lệnh này sẽ"
+                f" bị từ chối và KHÔNG có hiệu lực — tàu bay vẫn bay tới điểm cũ"
+                f" trong khi kiểm soát viên tưởng đã cấp huấn lệnh.",
                 "fix",
             )
         )
@@ -381,7 +467,7 @@ def validate(
     envelope = _lookup_envelope(traffic.types.get(callsign))
     params = dict(intent.params)
     if intent.verb is Verb.HDG:
-        _check_heading(params, issues)
+        _check_heading(params, issues, traffic.track_of(callsign))
     elif intent.verb is Verb.ALT:
         _check_altitude(params, issues, envelope)
     elif intent.verb is Verb.SPD:
