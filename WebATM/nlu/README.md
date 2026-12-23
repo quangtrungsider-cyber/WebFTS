@@ -44,7 +44,8 @@ lệnh engine → **bắt người xác nhận (readback)** → mới gửi.
 | `lexicon.py` | Từ vựng + chuẩn hoá: bảng chữ cái ICAO, số đọc rời (VI/EN), bỏ dấu tiếng Việt |
 | `grammar.py` | Tầng 1 — bộ phân tích tất định |
 | `llm.py` | Tầng 2 — `LLMProvider` trừu tượng + 3 cài đặt sẵn |
-| `validator.py` | Tầng 3 — luật kiểm chứng + dựng chuỗi lệnh engine |
+| `validator.py` | Tầng 3 — điều phối: danh sách trắng, số hiệu tàu bay, hàng rào cuối |
+| `rules.py` | Tầng 3 — luật của từng lệnh + dựng chuỗi lệnh engine |
 | `context.py` | Bối cảnh cho tầng 3: `TrafficSnapshot` (phiên mô phỏng), `NavigationData` (điểm trọng yếu) |
 | `readback.py` | Tầng 4 — câu đọc lại |
 | `__init__.py` | Mặt tiền `NluPipeline` ghép bốn tầng |
