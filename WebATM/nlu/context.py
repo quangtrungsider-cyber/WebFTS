@@ -1,0 +1,201 @@
+"""Bối cảnh mà lớp kiểm chứng cần: phiên mô phỏng + dữ liệu dẫn đường.
+
+Tách khỏi `validator.py` để tệp đó chỉ còn LUẬT kiểm chứng, còn việc *lấy* dữ
+liệu (đọc ACDATA/ROUTEDATA từ proxy, nạp điểm trọng yếu từ tệp) nằm riêng ở
+đây. Cả hai lớp đều tiêm được từ ngoài vào, nên gói `nlu` test được mà không
+cần engine và không cần chạm vào đĩa.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from abc import ABC, abstractmethod
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+_M_TO_FT = 1.0 / 0.3048
+_MS_TO_KT = 1.0 / 0.514444
+
+_FIX_RE = re.compile(r"^[A-Z][A-Z0-9]{1,5}$")
+
+_AIRWAY_DIR = Path(__file__).resolve().parent.parent / "static" / "data" / "airways"
+
+
+# ---------------------------------------------------------------------------
+# Dữ liệu dẫn đường
+# ---------------------------------------------------------------------------
+
+
+class NavigationData(ABC):
+    """Nguồn tra cứu điểm trọng yếu cho lệnh DCT."""
+
+    available: bool = True
+
+    @abstractmethod
+    def has_fix(self, name: str) -> bool: ...
+
+    @abstractmethod
+    def fix_count(self) -> int: ...
+
+
+class StaticNavigationData(NavigationData):
+    """Tập điểm cho sẵn — dùng cho test và để tiêm cơ sở dữ liệu khác."""
+
+    def __init__(self, fixes: Iterable[str], available: bool = True) -> None:
+        self._fixes = frozenset(f.upper() for f in fixes)
+        self.available = available
+
+    def has_fix(self, name: str) -> bool:
+        return name.upper() in self._fixes
+
+    def fix_count(self) -> int:
+        return len(self._fixes)
+
+
+class AirwayNavigationData(NavigationData):
+    """Điểm trọng yếu lấy từ dữ liệu đường bay thật của dự án.
+
+    Đọc `WebATM/static/data/airways/*.json` (bản RNAV2 và bản ENR 3.1 cũ). Nếu
+    không đọc được tệp nào thì `available = False`, và lớp kiểm chứng sẽ chuyển
+    từ "từ chối vì không có điểm" sang "cảnh báo vì không kiểm chứng được" —
+    tuyệt đối không im lặng cho qua.
+
+    Lưu ý phạm vi: đây mới là các điểm trên đường bay EN-ROUTE, chưa gồm điểm
+    SID/STAR của từng sân bay.
+    """
+
+    def __init__(self, directory: Path | None = None) -> None:
+        self._dir = directory or _AIRWAY_DIR
+        self._fixes: frozenset[str] | None = None
+
+    def _load(self) -> frozenset[str]:
+        if self._fixes is not None:
+            return self._fixes
+        names: set[str] = set()
+        for path in sorted(self._dir.glob("airways_*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            # Bản RNAV2 dùng khoá "airways", bản ENR 3.1 cũ dùng khoá "routes".
+            for group in ("airways", "routes"):
+                for item in data.get(group) or []:
+                    for wpt in item.get("waypoints") or []:
+                        name = str(wpt.get("name", "")).upper().strip()
+                        if _FIX_RE.match(name):
+                            names.add(name)
+        self._fixes = frozenset(names)
+        self.available = bool(names)
+        return self._fixes
+
+    def has_fix(self, name: str) -> bool:
+        return name.upper() in self._load()
+
+    def fix_count(self) -> int:
+        return len(self._load())
+
+
+# ---------------------------------------------------------------------------
+# Ảnh chụp phiên mô phỏng
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class TrafficSnapshot:
+    """Trạng thái tàu bay trong phiên, trích từ ACDATA/ROUTEDATA của proxy.
+
+    `available = False` nghĩa là chưa kết nối engine hoặc chưa có dữ liệu —
+    khi đó không thể khẳng định tàu bay có tồn tại hay không, nên lớp kiểm
+    chứng hạ xuống mức cảnh báo thay vì từ chối thẳng.
+    """
+
+    available: bool = False
+    callsigns: frozenset[str] = frozenset()
+    types: Mapping[str, str] = field(default_factory=dict)
+    altitude_ft: Mapping[str, float] = field(default_factory=dict)
+    ground_speed_kt: Mapping[str, float] = field(default_factory=dict)
+    routes: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+
+    # -- dựng -------------------------------------------------------------
+    @classmethod
+    def empty(cls) -> TrafficSnapshot:
+        return cls(available=False)
+
+    @classmethod
+    def from_traffic_data(
+        cls,
+        traffic_data: Mapping[str, Any] | None,
+        route_cache: Mapping[str, Any] | None = None,
+    ) -> TrafficSnapshot:
+        """ACDATA dùng đơn vị SI (alt: mét, tas: m/s) — quy đổi tại đây."""
+        if not traffic_data:
+            return cls.empty()
+        ids = [str(x).upper() for x in (traffic_data.get("id") or [])]
+        if not ids:
+            return cls(available=True)
+
+        def column(key: str) -> list[Any]:
+            values = list(traffic_data.get(key) or [])
+            return values + [None] * (len(ids) - len(values))
+
+        actypes = column("actype")
+        alts = column("alt")
+        tas = column("tas")
+
+        types: dict[str, str] = {}
+        altitude_ft: dict[str, float] = {}
+        ground_speed_kt: dict[str, float] = {}
+        for i, acid in enumerate(ids):
+            if actypes[i]:
+                types[acid] = str(actypes[i]).upper()
+            if isinstance(alts[i], int | float):
+                altitude_ft[acid] = float(alts[i]) * _M_TO_FT
+            if isinstance(tas[i], int | float):
+                ground_speed_kt[acid] = float(tas[i]) * _MS_TO_KT
+
+        routes: dict[str, tuple[str, ...]] = {}
+        for acid, entry in (route_cache or {}).items():
+            if isinstance(entry, Mapping):
+                names = entry.get("wpname") or []
+                routes[str(acid).upper()] = tuple(
+                    str(n).upper() for n in names if n is not None
+                )
+
+        return cls(
+            available=True,
+            callsigns=frozenset(ids),
+            types=types,
+            altitude_ft=altitude_ft,
+            ground_speed_kt=ground_speed_kt,
+            routes=routes,
+        )
+
+    @classmethod
+    def from_proxy(cls, proxy: Any) -> TrafficSnapshot:
+        if proxy is None:
+            return cls.empty()
+        return cls.from_traffic_data(
+            getattr(proxy, "traffic_data", None),
+            getattr(proxy, "route_data_cache", None),
+        )
+
+    # -- tra cứu ------------------------------------------------------------
+    def has(self, callsign: str) -> bool:
+        return callsign.upper() in self.callsigns
+
+    def is_airborne(self, callsign: str) -> bool:
+        """Đang bay = có độ cao trên 0 và đang có tốc độ.
+
+        Ngưỡng cố ý rất thấp: mục đích chỉ để phân biệt tàu đang lăn/đỗ với tàu
+        đã rời mặt đất, phục vụ câu cảnh báo VNAV.
+        """
+        acid = callsign.upper()
+        return self.altitude_ft.get(acid, 0.0) > 50.0 and (
+            self.ground_speed_kt.get(acid, 0.0) > 1.0
+        )
+
+    def route_of(self, callsign: str) -> tuple[str, ...] | None:
+        return self.routes.get(callsign.upper())

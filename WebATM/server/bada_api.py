@@ -346,6 +346,41 @@ def get_real_climb_schedule(icao_type: str) -> dict | None:
     return result
 
 
+_envelope_cache: dict[str, dict | None] = {}
+
+
+def get_speed_envelope_kt(icao_type: str) -> dict | None:
+    """Public lookup: dải tốc độ khai thác của một loại tàu bay, lấy THẲNG từ
+    số liệu BADA đã công bố (không suy diễn thêm hệ số nào).
+
+    - `vmoKt`      : VMO (max operating speed) từ khối envelope của .OPF
+    - `vStallCrKt` : Vstall ở cấu hình clean/cruise từ khối configuration
+
+    Dùng bởi `WebATM/nlu/validator.py` để chặn lệnh SPD nằm ngoài dải vật lý
+    của chính loại tàu bay đó. Trả về None nếu loại không có trong BADA —
+    khi đó bên gọi phải tự quyết định dải tạm và đánh dấu cần xác nhận.
+    """
+    icao_type = (icao_type or "").upper()
+    if icao_type in _envelope_cache:
+        return _envelope_cache[icao_type]
+
+    syn = _parse_synonyms().get(icao_type)
+    opf = _parse_opf(BADA_DIR / f"{syn['coeffFile']:_<6}.OPF") if syn else None
+    if not opf:
+        _envelope_cache[icao_type] = None
+        return None
+
+    result = {
+        "code": icao_type,
+        "vmoKt": opf["vmoKt"],
+        "vStallCrKt": opf["stallSpeedsKcas"].get("CR"),
+        "maxAltFt": opf["maxAltFt"],
+        "source": "BADA .OPF",
+    }
+    _envelope_cache[icao_type] = result
+    return result
+
+
 _detail_cache: dict[str, dict | None] = {}
 
 

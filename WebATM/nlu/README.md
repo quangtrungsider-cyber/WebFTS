@@ -1,0 +1,293 @@
+# `WebATM/nlu/` — Lớp huấn lệnh bằng ngôn ngữ tự nhiên
+
+> **ĐÂY LÀ NGUYÊN MẪU.** Backend đã chạy và đã có test, nhưng **chưa nối vào
+> giao diện**: không có nút bấm, không có ô nhập trên `frontend/`. Cách dùng
+> duy nhất hiện nay là gọi thẳng hai route API hoặc gọi `NluPipeline` trong mã
+> Python. **Chưa làm giọng nói** — không Whisper, không TTS, chỉ văn bản.
+
+Người dùng **gõ** một câu huấn lệnh kiểu kiểm soát viên, hệ thống hiểu → sinh
+lệnh engine → **bắt người xác nhận (readback)** → mới gửi.
+
+---
+
+## 1. Kiến trúc bốn tầng
+
+```
+   văn bản người dùng gõ
+            │
+   ┌────────▼─────────────────────────────────────────────┐
+   │ Tầng 1 — grammar.py     BỘ PHÂN TÍCH TẤT ĐỊNH        │
+   │   regex/văn phạm, KHÔNG gọi LLM, độ trễ ~0            │
+   │   phủ toàn bộ mẫu huấn lệnh ICAO chuẩn, VI + EN       │
+   └────────┬─────────────────────────┬────────────────────┘
+       khớp │                         │ không khớp
+            │              ┌──────────▼────────────────────┐
+            │              │ Tầng 2 — llm.py  CHỈ PHẦN DƯ   │
+            │              │   LLMProvider cắm thay được   │
+            │              │   bắt buộc xuất JSON nghiêm    │
+            │              │   ngặt, không xuất lệnh thô    │
+            │              └──────────┬────────────────────┘
+   ┌────────▼─────────────────────────▼────────────────────┐
+   │ Tầng 3 — validator.py   LỚP KIỂM CHỨNG (quan trọng     │
+   │   nhất): danh sách trắng + kiểm từng tham số +         │
+   │   chặn các bẫy engine đã trả giá trong dự án           │
+   └────────┬───────────────────────────────────────────────┘
+   ┌────────▼───────────────────────────────────────────────┐
+   │ Tầng 4 — readback.py    câu đọc lại song ngữ            │
+   │   KHÔNG tự gửi lệnh. Chờ NGƯỜI xác nhận.               │
+   └────────────────────────────────────────────────────────┘
+```
+
+| Tệp | Vai trò |
+|---|---|
+| `schema.py` | Lược đồ dùng chung: `Verb`, `Intent`, `Issue`, `ParseOutcome`, danh sách trắng/đen, lược đồ JSON cho LLM |
+| `lexicon.py` | Từ vựng + chuẩn hoá: bảng chữ cái ICAO, số đọc rời (VI/EN), bỏ dấu tiếng Việt |
+| `grammar.py` | Tầng 1 — bộ phân tích tất định |
+| `llm.py` | Tầng 2 — `LLMProvider` trừu tượng + 3 cài đặt sẵn |
+| `validator.py` | Tầng 3 — luật kiểm chứng + dựng chuỗi lệnh engine |
+| `context.py` | Bối cảnh cho tầng 3: `TrafficSnapshot` (phiên mô phỏng), `NavigationData` (điểm trọng yếu) |
+| `readback.py` | Tầng 4 — câu đọc lại |
+| `__init__.py` | Mặt tiền `NluPipeline` ghép bốn tầng |
+
+### Vì sao tầng 1 phải có trước, và phải tất định
+
+Tham khảo repo `Gotman08/simulateur-controleur-aerien` (MIT) về *hình dạng*
+đường ống, nhưng **không mượn mã**. Repo đó đẩy **mọi** câu qua LLM nên chỉ đạt
+~76% thực thi đúng. Ngữ pháp huấn lệnh ICAO rất hẹp và đều, nên phần lớn câu
+thật xử lý được bằng regex với độ chính xác 100% và độ trễ ~0 — và quan trọng
+hơn: **cùng một câu luôn cho cùng một kết quả**. LLM chỉ còn việc xử lý phần dư.
+
+---
+
+## 2. Tập lệnh được phép (danh sách trắng HẸP)
+
+Chỉ bốn lệnh. Mọi thứ khác bị từ chối.
+
+| Lệnh | Chuỗi engine sinh ra | Ví dụ câu EN | Ví dụ câu VI |
+|---|---|---|---|
+| `HDG` | `HDG VJC890 234` | "VJC890 turn left heading 234" | "VJC890 rẽ trái hướng 234" |
+| `ALT` | `ALT HVN307 FL090` | "HVN307 descend flight level 090" | "HVN307 hạ xuống mực bay 090" |
+| `SPD` | `SPD QTR970 180` | "QTR970 reduce speed 180 knots" | "QTR970 giảm tốc độ 180 hải lý/giờ" |
+| `DCT` | `DCT KAL470 DOVIN` | "KAL470 direct DOVIN" | "KAL470 bay thẳng DOVIN" |
+
+Tầng 1 nhận được cả:
+
+* số hiệu viết thẳng (`VJC890`) lẫn đọc theo bảng chữ cái ICAO
+  ("victor juliett charlie eight nine zero");
+* trị số viết thẳng (`234`) lẫn đọc rời ("two three four", "không chín không");
+* câu có dấu lẫn không dấu ("rẽ trái" = "re trai");
+* đơn vị `ft` / `FL` / `kt` / "bộ" / "hải lý trên giờ";
+* nhiều mệnh đề trong một câu cho **cùng một** tàu bay
+  ("VJC890 turn left heading 234 descend flight level 090" → 2 lệnh).
+
+### Bị cấm tuyệt đối
+
+`MOVE`, `DELRTE`, `DEL`, `DELETE`, `IC`, `RESET`, `CRE`, `ADDWPT`, `DEST`,
+`ORIG`, `OP`, `HOLD`, `PCALL`, `SCHEDULE`, `SEED`, `DT`, `FF`, … (xem
+`FORBIDDEN_COMMANDS` trong `schema.py`). Đây là **hàng rào thứ hai**: nếu ai đó
+lỡ nới danh sách trắng, lớp kiểm chứng vẫn chặn được các lệnh nguy hiểm/có bẫy.
+
+---
+
+## 3. Lớp kiểm chứng chặn những gì
+
+**Từng tham số**
+
+* tàu bay có thật trong phiên mô phỏng không (đọc từ `ACDATA` qua proxy);
+* hướng trong dải 0–360 (000 quy về 360, có ghi chú);
+* mực bay FL10–FL600 / độ cao 0–60 000 ft; so thêm với **trần bay công bố của
+  BADA** cho đúng loại tàu bay đó (cảnh báo nếu vượt);
+* tốc độ nằm trong **dải vật lý thật của loại tàu bay**:
+  `Vstall(clean) … VMO` lấy thẳng từ tệp `.OPF` của BADA qua
+  `WebATM/server/bada_api.py::get_speed_envelope_kt()` — không có bảng tốc độ
+  tự bịa. Nếu loại tàu bay không có trong BADA thì dùng dải tạm
+  `100–350 kt` và **gắn cảnh báo `can_xac_nhan`**, không im lặng cho qua;
+* điểm `DCT` có trong dữ liệu dẫn đường (`WebATM/static/data/airways/*.json`).
+
+**Bẫy engine đã trả giá trong dự án này**
+
+| Bẫy | Nơi kiểm chứng xử lý |
+|---|---|
+| `SPD` âm thầm đặt `swvnavspd = False` (tắt VNAV tốc độ) — `autopilot.py::selspdcmd` | Luôn cảnh báo; nếu tàu **đang bay** thì nói rõ "hậu quả có hiệu lực ngay lập tức" |
+| `ALT` đặt `swvnav = False`, `HDG` đặt `swlnav = False` | Cảnh báo rõ tàu sẽ rời profile/đường bay đã lập |
+| `DIRECT` cài bằng `acrte.wpname.index(wpname)` — điểm **phải nằm sẵn trong đường bay của chính tàu bay đó**, nếu không engine ném `ValueError` | So với `ROUTEDATA` của đúng tàu bay đó; **từ chối** nếu điểm không có trong đường bay, **cảnh báo** nếu chưa có dữ liệu đường bay |
+| `txt2alt` bỏ qua chuỗi `FL` ngắn hơn 4 ký tự | Luôn đệm 3 chữ số: `FL090`, không phải `FL90` |
+| `txt2spd` hiểu trị số 0.1–1.0 là **số Mach** | Dải tốc độ loại trừ khoảng đó; lệnh luôn là số nguyên knot |
+
+**Mọi lệnh bị từ chối đều kèm LÝ DO đọc được bằng tiếng Việt**, ví dụ:
+
+```
+dct_fix_not_in_route — Điểm TRN không nằm trong đường bay hiện tại của tàu bay
+(DOVIN, NOBID, VILAO). Lệnh DIRECT của engine chỉ chuyển tới điểm ĐÃ có trong
+đường bay, nên lệnh này sẽ lỗi.
+```
+
+---
+
+## 4. Cắm mô hình chạy tại chỗ (BẮT BUỘC đọc với môi trường VATM)
+
+> ⚠️ **Môi trường VATM nên trỏ tầng 2 về mô hình nội bộ.** Dữ liệu khai thác
+> (số hiệu chuyến bay thật, nội dung huấn lệnh thật) **không được ra khỏi hệ
+> thống**. `AnthropicProvider` chỉ dành cho máy phát triển và dữ liệu giả lập.
+
+Mặc định của gói là `NullProvider` — tầng 2 **tắt hẳn**, nên không thể vô tình
+gửi dữ liệu ra ngoài do quên cấu hình.
+
+### Biến môi trường
+
+| Biến | Mặc định | Ý nghĩa |
+|---|---|---|
+| `WEBFTS_NLU_LLM_PROVIDER` | `none` | `none` \| `local` \| `anthropic` |
+| `WEBFTS_NLU_LOCAL_URL` | *(rỗng)* | Điểm cuối HTTP của mô hình nội bộ |
+| `WEBFTS_NLU_LOCAL_MODEL` | `local` | Tên model gửi kèm |
+| `WEBFTS_NLU_LOCAL_TIMEOUT` | `20` | Giây |
+| `WEBFTS_NLU_LLM_MODEL` | `claude-sonnet-5` | Chỉ dùng khi provider = `anthropic` |
+| `ANTHROPIC_API_KEY` | — | SDK tự đọc. **Không bao giờ ghi khoá vào mã nguồn.** |
+
+### Cách 1 — điểm cuối HTTP nội bộ (`LocalHTTPProvider`)
+
+```bash
+export WEBFTS_NLU_LLM_PROVIDER=local
+export WEBFTS_NLU_LOCAL_URL=http://10.0.0.5:8000/atc-intent
+```
+
+Giao kèo cố ý tối giản để cắm được vào bất kỳ dịch vụ suy luận nội bộ nào:
+
+```
+POST <WEBFTS_NLU_LOCAL_URL>
+{
+  "model": "...", "system": "<SYSTEM_PROMPT>", "utterance": "<câu người gõ>",
+  "schema": { <LLM_INTENT_SCHEMA> }, "known_callsigns": ["VJC890", ...]
+}
+→ 200 { <payload đúng LLM_INTENT_SCHEMA> }        # hoặc {"json": {...}}
+```
+
+### Cách 2 — tự viết provider (ví dụ: mô hình nạp thẳng trong tiến trình)
+
+```python
+from WebATM.nlu import LLMProvider, set_provider
+
+class MyInHouseModel(LLMProvider):
+    name = "vatm-inhouse"
+
+    def extract(self, text, *, known_callsigns=()):
+        # Phải trả về dict đúng LLM_INTENT_SCHEMA. Nếu không gọi được mô hình
+        # thì ném LLMUnavailable — đường ống sẽ hạ xuống "unparsed", không đoán.
+        return my_model.infer(text, known_callsigns)
+
+set_provider(MyInHouseModel())
+```
+
+Dù dùng provider nào, payload trả về **luôn được kiểm lại bằng mã** trong
+`llm._validate_payload()`: sai lệnh, sai dạng số hiệu, thiếu trị số, hay cố
+nhét chuỗi lệnh engine vào trường `fix` đều bị chặn. Không tin vào việc mô hình
+"tự giữ" lược đồ.
+
+---
+
+## 5. API
+
+Cả hai route **đều yêu cầu đăng nhập** như mọi route khác trong
+`WebATM/server/` (JWT qua header `Authorization: Bearer <token>`).
+
+### `POST /api/nlu/parse` — quyền `simulation.read`
+
+Hiểu câu, kiểm chứng, trả readback. **KHÔNG gửi gì tới engine.**
+
+```jsonc
+// → { "text": "VJC890 rẽ trái hướng 234" }
+// ←
+{
+  "status": "ok",                    // ok | ambiguous | rejected | unparsed
+  "source": "grammar",               // grammar | llm
+  "requires_confirmation": true,
+  "commands": [{
+    "intent": { "verb": "HDG", "callsign": "VJC890",
+                "params": { "heading_deg": 234, "turn": "left" }, "...": "..." },
+    "engine_command": "HDG VJC890 234",
+    "ok": true,
+    "issues": [{ "code": "hdg_disables_lnav", "severity": "warning",
+                 "message": "HDG đặt swlnav = False: ..." }]
+  }],
+  "readback": {
+    "vi": "VJC890, rẽ trái hướng 234.",
+    "en": "VJC890, turn left heading two three four.",
+    "warnings": ["HDG đặt swlnav = False: ..."]
+  },
+  "issues": [],
+  "confirmation_token": "1798006662.5cee6c56...",
+  "expires_at": 1798006662
+}
+```
+
+### `POST /api/nlu/confirm` — quyền `simulation.command_send`
+
+Gửi lệnh **đã được người dùng đọc lại và xác nhận**.
+
+```jsonc
+// → {
+//     "intents": [ <nguyên các intent do parse trả về> ],
+//     "confirmation_token": "1798006662.5cee6c56...",
+//     "readback_confirmed": true          // thiếu/false -> 400
+//   }
+// ← { "sent": true, "results": [{ "command": "HDG VJC890 234", "success": true }],
+//     "readback": { ... } }
+```
+
+Bước này **không tin chuỗi lệnh do client gửi lên**. Client gửi lại *ý định*;
+máy chủ (1) ký lại HMAC để chắc đúng là ý định đã qua `parse`, (2) **chạy lại
+toàn bộ lớp kiểm chứng trên trạng thái phiên HIỆN TẠI**, rồi (3) mới dựng chuỗi
+lệnh và gửi qua `proxy.send_command()`. Tàu bay biến mất giữa lúc đọc readback
+và lúc bấm xác nhận vẫn bị chặn (HTTP 409). Mọi lần gửi đều ghi vào nhật ký
+kiểm toán (`nlu_command_sent` / `nlu_command_failed`).
+
+---
+
+## 6. Dùng trực tiếp trong Python
+
+```python
+from WebATM.nlu import NluPipeline, TrafficSnapshot, StaticNavigationData
+
+pipe = NluPipeline(
+    traffic=TrafficSnapshot.from_proxy(proxy),      # hoặc .from_traffic_data(...)
+    navdata=StaticNavigationData(["DOVIN", "NOBID"]),
+    use_llm=False,                                   # chỉ chạy tầng tất định
+)
+outcome = pipe.parse("VJC890 rẽ trái hướng 234")
+print(outcome.status, [c.engine_command for c in outcome.commands])
+print(outcome.readback.vi)
+```
+
+## 7. Kiểm thử
+
+```bash
+python -m pytest tests/test_nlu.py -q      # 78 ca
+```
+
+Test **không bao giờ gọi API Anthropic thật** (dùng `FakeProvider`) và **không
+cần engine** (trạng thái phiên tiêm bằng `TrafficSnapshot.from_traffic_data`).
+
+---
+
+## 8. Còn thiếu gì để dùng thật
+
+1. **Giao diện.** Chưa có ô nhập + hộp readback trên `frontend/`. Luồng hai
+   bước parse → confirm đã sẵn sàng cho UI nhưng chưa ai gọi.
+2. **Giọng nói.** Cố ý chưa làm. Khi làm, STT chỉ nên thay chỗ "người gõ" —
+   bốn tầng phía sau giữ nguyên, và readback vẫn phải bắt xác nhận.
+3. **Phủ mẫu câu.** Tầng 1 mới phủ các mẫu liệt kê ở mục 2. Mẫu thật khác
+   (huấn lệnh điều kiện "after passing…", tốc độ Mach, QNH, vòng chờ, chuyển
+   tần số) chưa có — hiện rơi xuống tầng 2 hoặc báo không hiểu.
+4. **Dữ liệu dẫn đường còn hẹp.** `AirwayNavigationData` mới đọc **217 điểm**
+   từ dữ liệu đường bay **en-route** của dự án; **chưa gồm điểm SID/STAR của
+   từng sân bay**, nên `DCT` tới một điểm SID/STAR hợp lệ hiện vẫn bị từ chối
+   là "điểm lạ". Cụ thể: `DOVIN` (dùng làm ví dụ trong mô tả nhiệm vụ) **không
+   có** trong tập dữ liệu đang nạp — tầng 1 vẫn phân tích đúng câu
+   "KAL470 direct DOVIN", nhưng lớp kiểm chứng sẽ từ chối với lý do
+   `dct_unknown_fix` cho tới khi bổ sung nguồn dữ liệu điểm đầy đủ.
+5. **Dải tốc độ cho loại ngoài BADA.** Dải tạm `100–350 kt` là ước lượng, đã
+   gắn cờ `can_xac_nhan` — cần người có thẩm quyền chốt hoặc bổ sung nguồn.
+6. **Kiểm chứng bằng chạy mô phỏng thật.** Theo quy ước của dự án, lệnh sinh ra
+   mới chỉ được kiểm bằng test tĩnh; chưa chạy headless để xác nhận engine thực
+   thi đúng từng lệnh.
+7. **Nhiều tàu bay trong một câu.** Hiện từ chối ("multiple_callsigns").

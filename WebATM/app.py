@@ -40,6 +40,7 @@ from .server.weather_presets_api import register_weather_presets_routes
 from .server.constraint_presets_api import register_constraint_presets_routes
 from .server.rules_api import register_rules_routes
 from .server.bada_api import register_bada_routes
+from .server.nlu_api import register_nlu_routes
 from .server.ptb_api import register_ptb_routes
 
 
@@ -222,5 +223,8 @@ def create_app():
 
     # Register BADA API routes (read-only)
     register_bada_routes(app)
+
+    # Register NLU prototype routes (natural-language clearances, readback-gated)
+    register_nlu_routes(app)
 
     return app, socketio
