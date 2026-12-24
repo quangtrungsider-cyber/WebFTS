@@ -237,3 +237,115 @@ def test_khoa_api_khong_lot_vao_ban_ghi():
         str(v) for v in (kh.selected_candidate_id, kh.reasoning_vi, kh.nguon)
     )
     assert "sk-ant" not in gop
+
+
+# ---------------------------------------------------------------------------
+# nhà cung cấp Claude — giả lập tầng HTTP, KHÔNG gọi mạng
+# ---------------------------------------------------------------------------
+
+from bluesky.plugins.webfts_atc.ai_supervisor import claude_provider as cprov  # noqa: E402
+
+
+def _provider_gia(tra_ve: dict, khoa: str = "sk-ant-GIA") -> cprov.ClaudeProvider:
+    p = cprov.ClaudeProvider(
+        khoa=khoa, model_nhanh="model-nhanh", model_chien_luoc="model-manh"
+    )
+    p._goi_http = lambda than: tra_ve  # type: ignore[method-assign]
+    return p
+
+
+_PA = (
+    PhuongAn("PA1", "giữ chậm 250 kt", (("HVN123", "SPD", "250", "giữ chậm"),)),
+    PhuongAn("PA2", "vector phía Nam", (("HVN123", "HDG", "264", "vector"),)),
+)
+_TH = TinhHuong("xung_dot", "hai tàu khép tại TEGAR", 120.0)
+
+
+def _phan_hoi(pa_id: str = "PA1", cache_hit: int = 0) -> dict:
+    return {
+        "model": "model-nhanh",
+        "content": [
+            {
+                "type": "tool_use",
+                "name": cprov.TEN_CONG_CU,
+                "input": {
+                    "selected_candidate_id": pa_id,
+                    "reasoning_vi": "ít trễ nhất",
+                    "action_plan": ["giảm tốc"],
+                },
+            }
+        ],
+        "usage": {
+            "input_tokens": 1200,
+            "output_tokens": 80,
+            "cache_read_input_tokens": cache_hit,
+        },
+    }
+
+
+def test_provider_doc_duoc_tool_use_va_usage():
+    kh = _provider_gia(_phan_hoi(cache_hit=950)).chon_phuong_an(_TH, _PA)
+    assert kh.selected_candidate_id == "PA1"
+    assert kh.token_vao == 1200 and kh.token_ra == 80
+    assert kh.token_cache_hit == 950
+    assert kh.thoi_gian_s >= 0.0
+
+
+def test_provider_tu_choi_phan_hoi_khong_co_tool_use():
+    """Không parse văn bản tự do — thiếu tool_use là từ chối."""
+    xau = {"model": "m", "content": [{"type": "text", "text": "chọn PA1 nhé"}]}
+    with pytest.raises(LoiAiKhongKhaDung):
+        _provider_gia(xau).chon_phuong_an(_TH, _PA)
+
+
+def test_provider_tu_choi_id_bia_ra():
+    with pytest.raises(LoiAiKhongKhaDung) as e:
+        _provider_gia(_phan_hoi("PA_KHONG_CO")).chon_phuong_an(_TH, _PA)
+    assert "PA_KHONG_CO" in str(e.value)
+
+
+def test_provider_thieu_model_thi_bao_ro_ten_bien():
+    p = cprov.ClaudeProvider(khoa="sk-ant-GIA", model_nhanh="", model_chien_luoc="")
+    assert p.kha_dung() is False
+    with pytest.raises(LoiAiKhongKhaDung) as e:
+        p.chon_phuong_an(_TH, _PA)
+    assert "ANTHROPIC_API_KEY" in str(e.value) or "model" in str(e.value).lower()
+
+
+def test_than_yeu_cau_bat_prompt_caching_va_ep_tool_choice():
+    p = _provider_gia(_phan_hoi())
+    than = p._than_yeu_cau(_TH, _PA, chien_luoc=False)
+    assert than["system"][0]["cache_control"] == {"type": "ephemeral"}
+    assert than["tool_choice"]["type"] == "tool"
+    assert than["tools"][0]["input_schema"]["required"]
+
+
+def test_than_yeu_cau_doi_model_theo_tang():
+    p = _provider_gia(_phan_hoi())
+    assert p._than_yeu_cau(_TH, _PA, False)["model"] == "model-nhanh"
+    assert p._than_yeu_cau(_TH, _PA, True)["model"] == "model-manh"
+
+
+def test_khoa_khong_lot_vao_thong_bao_loi(monkeypatch):
+    """urllib hay nhét URL/header vào chuỗi ngoại lệ — phải che trước khi nổi lên.
+
+    LƯU Ý CÁCH VIẾT: phải thay `urlopen` chứ KHÔNG thay `_goi_http` — chính
+    `_goi_http` là nơi làm việc che khoá, thay nó đi thì test rỗng tuếch.
+    Bản đầu tiên viết sai đúng kiểu đó và đã đỏ.
+    """
+    khoa = "sk-ant-BIMAT-123"
+    p = cprov.ClaudeProvider(khoa=khoa, model_nhanh="m")
+
+    def urlopen_hong(*_a, **_k):
+        raise RuntimeError(f"ket noi hong toi x-api-key {khoa}")
+
+    monkeypatch.setattr(cprov.urllib.request, "urlopen", urlopen_hong)
+    with pytest.raises(LoiAiKhongKhaDung) as e:
+        p.chon_phuong_an(_TH, _PA)
+    assert khoa not in str(e.value)
+    assert "KHOA_API_DA_CHE" in str(e.value)
+
+
+def test_khong_co_phuong_an_thi_tu_choi():
+    with pytest.raises(LoiAiKhongKhaDung):
+        _provider_gia(_phan_hoi()).chon_phuong_an(_TH, ())
