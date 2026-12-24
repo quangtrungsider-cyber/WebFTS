@@ -35,6 +35,18 @@ PHAN_CACH_M = DAI_A359_M + 30.0
 CHO_BEN_S = 20.0
 DUNG_SAI_BEN_S = 0.5
 GIAN_CACH_S = 150.0
+# Muc 12 (them 23/12): tran TOC DO DOI HUONG khi lan. 10 do/s la nguong nghiem
+# thu do nguoi dung dat. De doi chieu: cung bo cua CO THAT cua VVLT (End-Around
+# TWY, ban kinh tim duong 60,0-60,8 m do tu routing_network.json) o gioi han toc
+# do cong bo 15 kt cho w = v/R = 7,3 do/s — tuc chinh ho so thiet ke cua san bay
+# chap nhan 7,3 do/s cho mot cu re 90 do tren duong lan; bo sinh dat muc tieu
+# 7,5 do/s (_bo_cua_lan.W_TOI_DA_DO_S).
+NGUONG_TOC_GOC_DO_S = 10.0
+# Mot BUOC TICH PHAN cua engine (settings.cfg: `simdt = 0.05`). Can cho phep do
+# doi chieu huong: `Simulation.step()` goi `simstack.process()` TRUOC
+# `simtime.step()`, nen mau ghi o simt = t_s chi phan anh cac lenh co moc gio
+# <= t_s - simdt. Xem docstring `toc_do_doi_huong`, bay do luong (3).
+DT_ENGINE_S = 0.05
 KQ = []
 
 
@@ -68,7 +80,8 @@ def chay_sim(track):
         "                round(float(bs.traf.lat[i]),7), round(float(bs.traf.lon[i]),7),\n"
         "                round(float(bs.traf.alt[i])*3.280839895,1),\n"
         "                round(float(bs.traf.gs[i])/0.514444,2),\n"
-        "                round(float(bs.traf.cas[i])/0.514444,2)))\n"
+        "                round(float(bs.traf.cas[i])/0.514444,2),\n"
+        "                round(float(bs.traf.hdg[i]),1)))\n"
         "json.dump(mau, open(os.environ['TRACK'], 'w'))\n"
     )
     env = {**os.environ, "FTS_DIR": FTS, "TRACK": track,
@@ -83,6 +96,100 @@ def chay_sim(track):
 def gio(s):
     h, m, sec = s.split(":")
     return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+def toc_do_doi_huong(than, mau, nguong=None):
+    """(w_max, vi_pham, so_buoc, lech_hdg_max, so_buoc_doi_huong, so_doi_chieu).
+
+    BAY DO LUONG — ba cach do SAI da thu va loai (23/12/2026):
+
+    (1) Lay `traf.hdg` cua HAI BUOC ENGINE lien tiep roi chia cho 0,05 s.
+        `traf.move()` dat `hdg` VA `ap.trk` TUC THOI (traffic.py 545-547) nen
+        huong la ham BAC THANG: moi buoc doi huong deu "xay ra" trong dung mot
+        buoc tich phan. Phep chia ay cho 1.800-3.600 do/s voi BAT KY kich ban
+        MOVE nao — cung ho voi cach do sai lam ra "1.021 kt" cho mot tau dich
+        6,2 m/s (muc 4.4 cua HUONG_DAN_TAO_KICH_BAN.md).
+
+    (2) Suy huong tu DICH CHUYEN tren cua so 8 m roi chia cho thoi gian di het
+        cua so. Nghe hop ly nhung cua so 8 m NGAN HON khoang cach hai lenh MOVE
+        o toc do thap: tren cung loi ra RET, hai lenh cach nhau 1,5 s / 6,5 m va
+        doi huong 3,1 do (tuc 2,1 do/s), nhung cua so 8 m om GON ca buoc gay do
+        trong 0,5 s -> bao 11,15 do/s. Da do duoc dung tren HVN1232.
+
+    (3) Doi chieu huong cua MAU DAU TIEN sau moi lenh (bang `vet[j][0] > t`).
+        Bay nay KHONG can cua kich ban 2 cap — no bao 0,00 do — nhung da lam
+        MUC 19 cua bo 48 chuyen bao sai "engine lech 8,00 do" ngay 23/12 tren
+        mot kich ban ma engine bam huong CHINH XAC. `Simulation.step()`
+        (bluesky/simulation/simulation.py) goi `simstack.process()` TRUOC
+        `simtime.step()`, nen mau ghi o `simt = t_s` chi phan anh cac lenh co
+        moc gio <= t_s - simdt; mau roi trong khoang (t, t + simdt) con mang
+        huong cua lenh TRUOC, va phep so cho ra dung MOT buoc doi huong — trung
+        khit voi `w_max` nen rat de tuong la loi kich ban. Kich ban 2 cap thoat
+        duoc chi NHO MAY: moc gio lenh MOVE cua no roi vao pha khac nen khoang
+        cach mau-lenh chi co 0,09 s va 0,25 s, khong bao gio duoi mot buoc
+        engine (do tren 1.390 phep so). Dung sua o day thanh "may thi dung" —
+        ca hai bo kiem chung dung chung dieu kien `t_N + simdt <= t_mau`.
+
+    Cach do DUNG: huong tau bang dung huong DUOC LENH va giu nguyen den lenh
+    sau, nen toc do doi huong = buoc doi huong giua hai LENH lien tiep chia cho
+    khoang cach gio giua chung. Doc truc tiep tu than .scn (la SAN PHAM, khong
+    phai ham cua bo sinh — y nhu muc 6 va 8 dang lam), roi DOI CHIEU VOI VET MO
+    PHONG de chung minh engine that su bam huong do: lay mau dau tien CACH LENH
+    IT NHAT MOT BUOC TICH PHAN (`DT_ENGINE_S`) va so `traf.hdg` voi tri duoc
+    lenh. Tra kem `so_doi_chieu` de phep doi chieu nay khong bao gio "dat" mot
+    cach rong tuech (0 phep so cung cho lech 0,00).
+
+    `CRE` duoc tinh la lenh dau cua chuoi CHI KHI toc do tao bang 0 (tau dung
+    tai ben) — voi tau DEN, `CRE` o tren khong cach lenh MOVE dau hang tram giay.
+    """
+    nguong = NGUONG_TOC_GOC_DO_S if nguong is None else nguong
+    lenh: dict[str, list[tuple[float, float]]] = {}
+    for ln in than:
+        t = gio(ln.split(">", 1)[0])
+        if ">MOVE " in ln:
+            arg = ln.split(">MOVE ", 1)[1].split(",")
+            if len(arg) >= 6:
+                lenh.setdefault(arg[0], []).append((t, float(arg[4])))
+        elif ">CRE " in ln:
+            arg = ln.split(">CRE ", 1)[1].split(",")
+            if len(arg) >= 7 and float(arg[6]) == 0.0:
+                lenh.setdefault(arg[0], []).append((t, float(arg[4])))
+    w, vp, n_doi, lech_max, n_dc = [], [], 0, 0.0, 0
+    for a, v in lenh.items():
+        v.sort()
+        for i in range(1, len(v)):
+            dt = v[i][0] - v[i - 1][0]
+            if dt <= 1e-9:
+                continue
+            dh = abs((v[i][1] - v[i - 1][1] + 180.0) % 360.0 - 180.0)
+            if dh > 0.05:
+                n_doi += 1
+            x = (dh / dt, a, v[i][0], round(dh, 2), round(dt, 2))
+            w.append(x)
+            if x[0] > nguong:
+                vp.append(x)
+        # doi chieu voi VET: engine co bam dung huong duoc lenh khong
+        vet = sorted(mau.get(a, []))
+        if not vet or len(vet[0]) < 7:
+            continue
+        j = 0
+        for i, (t, h) in enumerate(v):
+            t_sau = v[i + 1][0] if i + 1 < len(v) else float("inf")
+            # Mau hop le voi lenh N: t_N + simdt <= t_mau < t_(N+1) + simdt.
+            # Bo qua mau nam trong vong MOT buoc tich phan sau lenh — luc do
+            # stack chua xu ly lenh nen mau con mang huong cua lenh truoc (bay
+            # do luong (3) o docstring).
+            while j < len(vet) and vet[j][0] < t + DT_ENGINE_S - 1e-6:
+                j += 1
+            if j >= len(vet) or vet[j][0] >= t_sau + DT_ENGINE_S - 1e-6:
+                continue              # co lenh khac chen vao truoc mau hop le
+            lech_max = max(lech_max, abs((vet[j][6] - h + 180.0) % 360.0 - 180.0))
+            n_dc += 1
+    w.sort(reverse=True)
+    vp.sort(reverse=True)
+    if lech_max > 2.0:
+        vp.append((lech_max, "LECH-HDG-ENGINE", 0.0, 0.0, 0.0))
+    return (w[0][0] if w else 0.0), vp, len(w), lech_max, n_doi, n_dc
 
 
 def main():
@@ -156,7 +263,17 @@ def main():
     kq("4. Khong tut cao do dot ngot (<= 50 ft moi buoc)", not xau4,
        f"buoc tut lon nhat {tut_max:.1f} ft" + (f"; vi pham {xau4[:3]}" if xau4 else ""))
 
-    # [5] phan cach hai tau DI khi cung o mat dat
+    # [5] phan cach hai tau DI khi cung o mat dat.
+    # GIU NGUYEN luat NOI DUOI (tam-tam >= than + 30 m), KHONG tach lam hai luat
+    # nhu muc 5 cua bo 48 chuyen (xem `phan_cach_mat_dat` trong
+    # _verify_vvlt_48chuyen.py). Ly do — da DO, khong phai phong doan: tai thoi
+    # diem hai tau DI sat nhau nhat (t=659,25 s) cu ly tam-tam la 203,3 m trong
+    # khi yeu cau chi 96,8 m, tuc du +106,5 m. Cap nay THOA luat chat nhat ngay
+    # tu dau nen viec phan loai noi duoi / gap ngang KHONG BAO GIO anh huong ket
+    # qua, va them bo phan loai vao day chi la phuc tap thua. (Da do them cho du:
+    # o dung thoi diem ay hai tau nam tren HAI tim khac nhau — mot tren tim CHC,
+    # mot tren tim duong lan — tach nhau 203,5 m theo phuong ngang va 5,6 m theo
+    # phuong doc; tuc neu co phan loai thi no roi vao GAP NGANG, va van dat.)
     v1 = {x[0]: x for x in mau[deps[0]] if x[3] <= 200}
     v2 = {x[0]: x for x in mau[deps[1]] if x[3] <= 200}
     chung = sorted(set(v1) & set(v2))
@@ -332,6 +449,16 @@ def main():
        (f"le nho nhat giua 'roi han 23L' va 'chay da': {le_nho:.2f} s"
         if le_nho is not None else "khong co cap nao giao nhau")
        + (f"; VI PHAM {xau11}" if xau11 else ""))
+
+    # [12] TOC DO DOI HUONG khi lan — cung phep do voi muc 19 cua bo 48 chuyen.
+    w_max, vp12, n_lenh12, lech_hdg, n_doi, n_dc12 = toc_do_doi_huong(than, mau)
+    kq(f"12. Toc do doi huong khi lan <= {NGUONG_TOC_GOC_DO_S:.0f} do/s", not vp12,
+       f"lon nhat {w_max:.2f} do/s tren {n_lenh12} buoc lenh ({n_doi} buoc co "
+       f"doi huong); engine bam dung huong duoc lenh, lech lon nhat "
+       f"{lech_hdg:.2f} do tren {n_dc12} phep doi chieu voi vet (mau cach lenh "
+       f">= {DT_ENGINE_S:.2f} s = mot buoc engine)"
+       + (f"; VI PHAM {[(x[1], round(x[0], 1)) for x in vp12[:5]]}"
+          if vp12 else ""))
 
     hong = [t for t, d, _ in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ)-len(hong)} DAT, {len(hong)} KHONG DAT ====")

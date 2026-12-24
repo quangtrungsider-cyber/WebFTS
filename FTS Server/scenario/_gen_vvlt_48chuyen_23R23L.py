@@ -120,8 +120,20 @@ Truong cao do that (van dung cho DIEM ROI DAT cua SID o ca hai che do):
     nguoi dung da bao loi nay ngay 22/12 o kich ban VVLT-2CAP.
 
 
-4. NHIP MOVE THICH UNG THEO PHA — `_move_thich_ung.rut_gon_pha`
+4. NHIP MOVE THICH UNG THEO PHA + CUNG BO CUA
 ---------------------------------------------------------------
+CUNG BO CUA (23/12/2026 — `_bo_cua_lan.py`, dung chung voi VVLT-2CAP qua
+`C2.duong_di_chi_tiet`): truoc day tuyen lan bam DUNG dinh gay cua mang dinh
+tuyen nen huong mui doi 104,5 do trong 0,50 s (209,0 do/s — do tren chinh chuoi
+lenh cua ban .scn, 309/9.949 buoc vuot 10 do/s). Nay moi dinh >= 4 do duoc thay
+bang cung tron tiep tuyen; ban kinh suy tu GIA TOC NGANG do duoc o cac cung bo
+cua CO THAT cua VVLT (End-Around TWY R = 60 m @ 15 kt, loi ra RET R = 537 m @
+45 kt — ca hai cho 0,10 g), toc do trong cua ha theo `min(v_nut, sqrt(a R), w R)`.
+Ket qua do lai: 8,0 do/s. Hai viec di kem: huong mui luc CRE lay theo huong DI
+CHUYEN cua lenh MOVE dau tien (truoc day lay `day_lui_huong_mui` nen lat 175,8
+do ngay o lenh dau), va `chen_quay_tai_cho` xu ly cac moc ban giao giua hai
+chuoi MOVE.
+
 Ham `rut_gon` cu (tran 2,0 s cung) van giu nguyen cho VVLT-2CAP. Ham moi:
     doan thang deu        : san 2,0 s / tran 5,0 s
     cung bo cua, tang/giam toc : san 1,0 s / tran 1,0 s
@@ -268,6 +280,7 @@ import _gen_vvlt_2chuyen as G          # noqa: E402  ham doc du lieu thuan tuy
 import _gen_vvlt_2cap_23R23L as C2     # noqa: E402  hinh hoc tuyen lan da nghiem thu
 import _probe_vvlt_48chuyen as P       # noqa: E402  chuoi bay + Vincenty + chay sim
 import _move_thich_ung as M            # noqa: E402
+import _bo_cua_lan as BC               # noqa: E402  cung bo cua tuyen lan
 
 TEN = "VVLT-48CHUYEN-LT754-23R23L"
 RULES = os.path.join(HERE, "vvlt_48chuyen_rules.json")
@@ -303,6 +316,12 @@ CHIEM_TRUOC_S = 600.0      # tau DI chiem ben bao lau truoc khi day lui
 BUOC_LUI_SOM_S = 10.0      # buoc lui som day lui khi giai xung dot mat dat
 LUI_SOM_TOI_DA_S = 420.0
 CHO_THEM_TOI_DA_S = 420.0  # tau DEN cho THEM toi da tai diem cho A2
+BUOC_QUET_TINH_S = 2.0     # nhip quet TINH khi buoc 10 s da ket o cuc bo
+# Day nhieu loan cho pha khoi dong lai: (so giay cong vao lever, so tau bi
+# dong). CO DINH va TAT DINH — khong dung ngau nhien de moi may cho cung ket
+# qua (nguyen tac 4 cua HUONG_DAN_TAO_KICH_BAN.md).
+NHIEU_LOAN = ((30.0, 1), (70.0, 1), (130.0, 1), (30.0, 2), (90.0, 2),
+              (190.0, 2), (50.0, 3), (150.0, 3))
 # Moc CHAM BANH. Phai la 1,0 ft chu KHONG phai 25 ft nhu _calib_vvlt_2cap.py:
 # engine chi vao phase GND khi `alt <= 1 ft` (performance.py dong 118-119), va
 # bo kiem chung doc lap cung lay dung tieu chi do. Dung nguong 25 ft thi moc ke
@@ -813,6 +832,71 @@ def soat_phan_cach(tau, dai_m):
     return vi_pham
 
 
+def _luoi_giay(mau):
+    """[(t, lat, lon)] -> {giay_tron: (lat, lon)}, lay mau DAU TIEN moi giay.
+
+    Dung het suc giong `soat_phan_cach` de hai phep do khong lech nhau.
+    """
+    cu = {}
+    for t, la, lo in mau:
+        ti = int(round(t))
+        if ti not in cu:
+            cu[ti] = (la, lo)
+    return cu
+
+
+def dich_thoat_cap(tau, a, b, yeu_cau, bien_s=260.0, buoc_s=2.0):
+    """Luong DICH THOI GIAN quy dao cua `a` de cap (a, b) het vi pham phan cach.
+
+    Tra danh sach [dt_am, dt_duong] — luong dich AM va DUONG NHO NHAT (giay,
+    duong = `a` di TRE hon) lam cu ly tam-tam nho nhat cua cap >= `yeu_cau`.
+    Huong nao khong thoat duoc trong +-`bien_s` thi khong co trong danh sach.
+
+    VI SAO CAN HAM NAY (23/12/2026). Cap dinh vi pham sau khi them cung bo cua
+    la HAI TAU DI NGUOC CHIEU TREN HAI DUONG LAN SONG SONG — do duoc:
+    HVN123 bay 090,6 do tren mot nhanh TXL D25, VFC8093 bay 269,9 do tren nhanh
+    kia, lech tim 0,0 m ca hai, cu ly tam-tam 73,3 m DUNG BANG cu ly thiet ke
+    giua hai tim duong. O doan song song, cu ly ay KHONG phu thuoc vao lever:
+    dich tau di dau thi chung van gap nhau abeam o dung 73 m, chi khac cho gap.
+    Ham muc tieu vi the co mot VUNG BANG rat rong — do duoc 138 s (dich tuong
+    doi tu -20 s den +118 s deu cho 70,0-74,3 m, trong khi yeu cau la 74,5 m);
+    bien thoat gan nhat la -26 s va +122 s. Ca descent don (`quet`), quet doi
+    (`quet_doi`) lan day nhieu loan co dinh (`nhieu_loan`) deu khong vuot noi
+    vung do vi chung chi nhan nuoc di lam TOT LEN NGAY, con trong vung bang thi
+    moi buoc 2 s hay 10 s deu khong doi diem so.
+
+    Ham nay TINH TRUC TIEP bien cua vung bang tu chinh quy dao mat dat, de pha
+    `nhay_thoat` nhay DUNG RA NGOAI thay vi do dam theo luoi.
+    """
+    la_, lb_ = _luoi_giay(tau[a]), _luoi_giay(tau[b])
+    if not la_ or not lb_:
+        return []
+
+    def cu_ly_nho_nhat(k: int) -> float:
+        """Cu ly nho nhat khi quy dao `a` dich di `k` giay."""
+        nho = float("inf")
+        for s, (la1, lo1) in la_.items():
+            q = lb_.get(s + k)
+            if q is None:
+                continue
+            co = math.cos(math.radians(la1))
+            d = math.hypot((q[0] - la1) * 111132.0,
+                           (q[1] - lo1) * 111320.0 * co)
+            if d < nho:
+                nho = d
+        return nho
+
+    ra = []
+    for dau in (-1, 1):
+        dt = buoc_s
+        while dt <= bien_s + 1e-9:
+            if cu_ly_nho_nhat(int(round(dau * dt))) >= yeu_cau:
+                ra.append(dau * dt)
+                break
+            dt += buoc_s
+    return ra
+
+
 # ===================================================================== chinh
 def main():
     ap = argparse.ArgumentParser()
@@ -831,6 +915,7 @@ def main():
     proc = G.doc(G.PROC)
     stands = net["stands"]
     bang = r["lan_mat_dat"]["bang_toc_do_kt"]
+    C2.nap_tran_toc_goc(r)        # tran toc do doi huong lay tu HO SO LUAT
     assert r["seed"] == SEED, f"seed rules = {r['seed']}"
     assert pr_["SEED"] == SEED, f"seed probe = {pr_['SEED']}"
 
@@ -965,6 +1050,9 @@ def main():
         ra_day, ra = mau_lan(net, d1, bang, stands, bang["Pushback"], G.DEC_TAXI)
         wp_lu = C2.duong_di_chi_tiet(net, d2, bang, stands)
         wp_lu.append((diem_lineup[0], diem_lineup[1], 5.0))
+        # Bo cua LAI sau khi noi diem lineup — diem nay duoc them SAU khi
+        # `duong_di_chi_tiet` da bo cua nen cu re vao truc 23L chua duoc bo.
+        wp_lu = C2.lam_muot_tuyen(net, bang, wp_lu)
         lu_day = integrate_path(wp_lu, v0_kt=5.0, dt=0.5,
                                 max_dec_mps2=G.DEC_TAXI)
         out = {"chuoi": c, "ra_day": ra_day, "ra": ra,
@@ -1168,37 +1256,356 @@ def main():
     # dung (mot cap: tau DEN cap 1 voi tau DI cap 6, thieu 11,0 m). Pha nay quet
     # TOAN DAI lever cua rieng tung tau con dinh vi pham — re vi moi lan thu chi
     # ton mot lan lap lich + mot lan soat.
-    for _ in range(4):
+    # >> BUOC QUET TINH (them 23/12 cung voi cung bo cua): quet TOAN DAI o buoc
+    #    10 s co the dung o mot cuc bo, va do CHINH LA dieu da xay ra khi cung
+    #    bo cua lam thoi gian lan doi vai giay: HVN1346/HVN307 ket o 8 mau-giay
+    #    (thieu 8,0 m). Nen sau khi het cai thien o buoc 10 s, quet lai o buoc
+    #    `BUOC_QUET_TINH_S` (2 s) quanh TOAN DAI cho DUNG nhung tau con dinh vi
+    #    pham. Chi doi NHIP quet, khong doi bat ky tieu chi nao.
+    # Diem cua mot phuong an: (so mau-giay vi pham, TONG CU LY THIEU). Thanh
+    # phan thu hai la BAT BUOC — neu chi dem so mau-giay thi ham muc tieu bang
+    # phang tren tung mang lon, coordinate descent ket ngay o cuc bo (do duoc
+    # 23/12: ket o 5 mau-giay thieu 2,2-5,7 m du da quet toan dai o buoc 2 s).
+    # Tong cu ly thieu cho huong di ngay ca khi so mau-giay khong doi.
+    def diem_vp(vp):
+        return (len(vp), round(sum(v["yeu_cau_m"] - v["cu_ly_m"] for v in vp), 4))
+
+    def quet(buoc_s: float, so_vong: int, cam=frozenset()) -> bool:
+        """Coordinate descent tren tung lever. `cam` = cac tau KHONG duoc dong
+        (dung sau pha `go_cap` de descent khong keo nguoc lai dung diem cu)."""
+        da_doi = False
+        for _ in range(so_vong):
+            vp = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
+            if not vp:
+                return True
+            s_dau = diem_vp(vp)
+            dem = collections.Counter(c for v in vp for c in (v["a"], v["b"]))
+            da_tot = False
+            for cs, _n in dem.most_common():
+                if cs in cam:
+                    continue
+                la_arr = cs in arr_cs
+                x = arr_cs.get(cs) or dep_cs.get(cs)
+                if x is None:
+                    continue
+                khoa = "cho_them_a2_s" if la_arr else "lui_som_s"
+                tran = CHO_THEM_TOI_DA_S if la_arr else LUI_SOM_TOI_DA_S
+                tot_s, tot_v = s_dau, x[khoa]
+                v = 0.0
+                while v <= tran + 1e-9:
+                    x[khoa] = v
+                    lap_lich()
+                    s = diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+                    if s < tot_s:
+                        tot_s, tot_v = s, v
+                    if s[0] == 0:
+                        break
+                    v += buoc_s
+                x[khoa] = tot_v
+                lap_lich()
+                if tot_s < s_dau:
+                    da_tot = da_doi = True
+                    print(f"  va cuc bo (buoc {buoc_s:.0f} s): {cs} {khoa} = "
+                          f"{tot_v:.0f} s -> {tot_s[0]} mau-giay vi pham, "
+                          f"tong thieu {tot_s[1]:.1f} m")
+                    break
+            if not da_tot:
+                break
+        return da_doi
+
+    # >> QUET DOI (them 23/12): khi quet tung lever MOT da het cai thien ma van
+    #    con vi pham thi diem dang ket la CUC BO cua coordinate descent — hai
+    #    lever cua cung mot cap phai doi DONG THOI moi thoat. Da do: dung o 5
+    #    mau-giay / tong thieu 13,5 m voi quet don, quet doi giai het. Chi quet
+    #    doi cho DUNG hai tau dinh vi pham nhieu nhat nen chi phi co han
+    #    (43 x 43 lan lap lich, ~0,08 s moi lan).
+    def quet_doi(buoc_s: float) -> bool:
         vp = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
         if not vp:
-            break
+            return True
         dem = collections.Counter(c for v in vp for c in (v["a"], v["b"]))
-        da_tot = False
-        for cs, _n in dem.most_common():
+        cap_cs = [cs for cs, _ in dem.most_common()
+                  if cs in arr_cs or cs in dep_cs][:2]
+        if len(cap_cs) < 2:
+            return False
+        ox = []
+        for cs in cap_cs:
+            la_arr = cs in arr_cs
+            ox.append((arr_cs.get(cs) or dep_cs.get(cs),
+                       "cho_them_a2_s" if la_arr else "lui_som_s",
+                       CHO_THEM_TOI_DA_S if la_arr else LUI_SOM_TOI_DA_S))
+        s_dau = diem_vp(vp)
+        tot_s, tot_v = s_dau, tuple(x[0][x[1]] for x in ox)
+        v0 = 0.0
+        while v0 <= ox[0][2] + 1e-9:
+            ox[0][0][ox[0][1]] = v0
+            v1 = 0.0
+            while v1 <= ox[1][2] + 1e-9:
+                ox[1][0][ox[1][1]] = v1
+                lap_lich()
+                s = diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+                if s < tot_s:
+                    tot_s, tot_v = s, (v0, v1)
+                if s[0] == 0:
+                    break
+                v1 += buoc_s
+            if tot_s[0] == 0:
+                break
+            v0 += buoc_s
+        for x, v in zip(ox, tot_v, strict=True):
+            x[0][x[1]] = v
+        lap_lich()
+        print(f"  quet doi (buoc {buoc_s:.0f} s) tren {cap_cs}: tot nhat "
+              + ", ".join(f"{cs} {x[1]} = {v:.0f} s"
+                          for cs, x, v in zip(cap_cs, ox, tot_v, strict=True))
+              + f" -> {tot_s[0]} mau-giay vi pham, tong thieu {tot_s[1]:.1f} m"
+              + ("" if tot_s < s_dau else "  (KHONG cai thien)"))
+        return tot_s < s_dau
+
+    # >> KHOI DONG LAI CO HE THONG — basin hopping TAT DINH (them 23/12).
+    #    Ca descent don lan quet doi deu chi nhan nuoc di LAM TOT LEN NGAY nen
+    #    khong vuot duoc cao nguyen: do duoc, quet doi TOAN DAI 0..420 x 0..420
+    #    cua HVN123/VFC8093 khong tim ra diem nao duoi (5 mau-giay, 13,5 m).
+    #    Pha nay NHIEU LOAN co chu dich lever cua tau dinh vi pham nhieu nhat
+    #    roi chay lai descent, va chi GIU neu diem toan cuc tot hon. Day so
+    #    nhieu loan co dinh -> khong co ngau nhien, moi may cho cung ket qua.
+    def chup():
+        return ({cs: x["lui_som_s"] for cs, x in dep_cs.items()},
+                {cs: x["cho_them_a2_s"] for cs, x in arr_cs.items()})
+
+    def phuc_hoi(snap):
+        for cs, v in snap[0].items():
+            dep_cs[cs]["lui_som_s"] = v
+        for cs, v in snap[1].items():
+            arr_cs[cs]["cho_them_a2_s"] = v
+        lap_lich()
+
+    def nhieu_loan(buoc_nhieu: float, so_tau: int) -> None:
+        """Cong `buoc_nhieu` vao lever cua `so_tau` tau dinh vi pham nhieu nhat."""
+        vp = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
+        dem = collections.Counter(c for v in vp for c in (v["a"], v["b"]))
+        n = 0
+        for cs, _ in dem.most_common():
             la_arr = cs in arr_cs
             x = arr_cs.get(cs) or dep_cs.get(cs)
             if x is None:
                 continue
             khoa = "cho_them_a2_s" if la_arr else "lui_som_s"
             tran = CHO_THEM_TOI_DA_S if la_arr else LUI_SOM_TOI_DA_S
-            tot = (len(vp), x[khoa])
-            for v in range(0, int(tran) + 1, int(BUOC_LUI_SOM_S)):
-                x[khoa] = float(v)
-                lap_lich()
-                n = len(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
-                if n < tot[0]:
-                    tot = (n, float(v))
-                if n == 0:
-                    break
-            x[khoa] = tot[1]
-            lap_lich()
-            if tot[0] < len(vp):
-                da_tot = True
-                print(f"  va cuc bo: {cs} {khoa} = {tot[1]:.0f} s -> "
-                      f"{tot[0]} mau-giay vi pham")
+            x[khoa] = (x[khoa] + buoc_nhieu) % (tran + buoc_nhieu)
+            n += 1
+            if n >= so_tau:
                 break
-        if not da_tot:
+        lap_lich()
+
+    def quet_rong(buoc_s: float) -> bool:
+        """Quet lever cua TAT CA 48 tau, khong chi cac tau DANG vi pham.
+
+        `quet` / `quet_doi` / `nhieu_loan` deu lay ung vien tu
+        `dem.most_common()`, tuc chi cac tau DANG nam trong tap vi pham. Khi
+        diem ket chi con MOT cap thi tap ay chi co hai tau, va descent bi nhot
+        trong mot khong gian 2 chieu — ke ca khi nut that nam o lever cua mot
+        tau thu ba dang khong vi pham gi.
+
+        Pha nay quet TOAN BO 48 lever o buoc tho, de tra loi dut diem cau hoi
+        "ket vi tim kiem yeu hay vi lan can mot-lever da can kiet": neu khong
+        mot nuoc di don nao tren bat ky lever nao cai thien duoc diem so thi
+        diem ket la cuc bo THAT cua lan can mot-lever, khong phai hau qua cua
+        viec thu hep tap ung vien.
+        """
+        vp = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
+        if not vp:
+            return True
+        tot_s, tot = diem_vp(vp), None
+        for cs in sorted(set(arr_cs) | set(dep_cs)):
+            la_arr = cs in arr_cs
+            x = arr_cs.get(cs) or dep_cs.get(cs)
+            khoa = "cho_them_a2_s" if la_arr else "lui_som_s"
+            tran = CHO_THEM_TOI_DA_S if la_arr else LUI_SOM_TOI_DA_S
+            cu = x[khoa]
+            v = 0.0
+            while v <= tran + 1e-9:
+                x[khoa] = v
+                lap_lich()
+                s = diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+                if s < tot_s:
+                    tot_s, tot = s, (cs, khoa, v)
+                if s[0] == 0:
+                    break
+                v += buoc_s
+            x[khoa] = cu
+            lap_lich()
+            if tot_s[0] == 0:
+                break
+        if tot is None:
+            print(f"  quet rong (buoc {buoc_s:.0f} s): da thu ca 48 lever, "
+                  f"KHONG nuoc di don nao cai thien")
+            return False
+        x = arr_cs.get(tot[0]) or dep_cs.get(tot[0])
+        x[tot[1]] = tot[2]
+        lap_lich()
+        print(f"  quet rong (buoc {buoc_s:.0f} s): {tot[0]} {tot[1]} = "
+              f"{tot[2]:.0f} s -> {tot_s[0]} mau-giay / {tot_s[1]:.1f} m")
+        return True
+
+    # >> GO LEVER (them 23/12 cung voi cung bo cua) — pha RE NHAT va cung la
+    #    pha da go dung diem ket. Xem docstring ngay duoi.
+    def go_lever() -> bool:
+        """Ha nhung lever KHONG CON CAN xuong thap, giu neu diem so khong XAU di.
+
+        VI SAO BAT BUOC PHAI CO. `quet` / `quet_doi` / `nhieu_loan` deu chi dong
+        lever cua cac tau DANG nam trong tap vi pham. Cac vong truoc do (vong
+        dong deu o dau, quet doi, nhieu loan) de lai nhung do tre LON tren
+        nhung tau GIO DA HET vi pham — va dung vi da het vi pham nen khong pha
+        nao xet lai chung nua. Do tre thua ay bop chet khong gian tim kiem:
+        descent "ket o cuc bo" thuc ra la ket o cuc bo cua mot KHONG GIAN DA BI
+        THU HEP, khong phai cuc bo cua bai toan.
+
+        Do duoc 23/12 tren dung diem ket sau khi them cung bo cua (5 mau-giay /
+        13,5 m, cap HVN123/VFC8093 — hai tau di nguoc chieu tren hai duong lan
+        song song, xem `dich_thoat_cap`): HVN307 dang giu 146 s, VJC1282 60 s,
+        VJC863 20 s, CSN373 10 s. Ha HET ve 0 thi diem so KHONG DOI (van 5
+        mau-giay / 13,5 m) — tuc chung hoan toan thua. Ngay sau do descent
+        thuong o buoc 10 s tim ra VFC8093 = 50 s cho DUNG 0 vi pham.
+
+        Nhan `s <= s0` (BANG cung nhan) la co y: muc dich khong phai ha diem so
+        ma la TRA LAI BIEN DO cho cac lever de descent co cho ma di.
+        """
+        s0 = diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+        doi = False
+        for cs in sorted(set(arr_cs) | set(dep_cs)):
+            la_arr = cs in arr_cs
+            x = arr_cs.get(cs) or dep_cs.get(cs)
+            khoa = "cho_them_a2_s" if la_arr else "lui_som_s"
+            cu = x[khoa]
+            if cu <= 0.0:
+                continue
+            for v in (0.0, cu / 3.0, cu / 2.0, 2.0 * cu / 3.0):
+                x[khoa] = v
+                lap_lich()
+                s = diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+                if s <= s0:
+                    print(f"  go lever: {cs} {khoa} {cu:.0f} -> {v:.0f} s "
+                          f"(diem so {s[0]} mau-giay / {s[1]:.1f} m)")
+                    s0, doi = s, True
+                    break
+                x[khoa] = cu
+            else:
+                lap_lich()          # khong nhan tri nao: dung lai lich cu
+        return doi
+
+    # >> NHAY THOAT VUNG BANG (them 23/12 cung voi cung bo cua). Xem docstring
+    #    `dich_thoat_cap`: cap con ket la hai tau di NGUOC CHIEU tren hai duong
+    #    lan SONG SONG, cu ly abeam bang dung cu ly hai tim duong nen ham muc
+    #    tieu bang phang suot 138 s. Pha nay tinh bien vung bang roi NHAY DUNG
+    #    ra ngoai, sau do chay descent de va cac vi pham moi phat sinh; chi GIU
+    #    khi diem TOAN CUC tot hon (khong bao gio lam xau di).
+    #    HAI CHI TIET BAT BUOC, deu do duoc o lan thu dau:
+    #     1. Phai GHIM (`cam`) lever vua nhay trong luc va. Khong ghim thi
+    #        `quet` quet lai dung lever ay — tau nay van con trong tap vi pham
+    #        (voi mot tau KHAC) nen descent keo no ve dung diem cu, va cu 4 nuoc
+    #        nhay deu bi hoan tac: do duoc HVN123 54 -> 80 -> descent tra ve 52,
+    #        VFC8093 18 -> 44 -> descent tra ve 46, ca hai lai ra 5 mau-giay /
+    #        13,5 m. Ghim roi thi descent buoc phai va bang lever cua TAU KHAC.
+    #     2. Phai nhay VUOT bien mot doan. Ngay tai bien, cu ly chi vua cham
+    #        yeu cau (do duoc 78,6 m / yeu cau 77,5 m); vuot them 4-20 s thi vao
+    #        vung 80,9-84,6 m, du cho descent xe dich cac tau khac.
+    def nhay_thoat() -> bool:
+        vp = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
+        if not vp:
+            return False
+        v0 = max(vp, key=lambda v: v["yeu_cau_m"] - v["cu_ly_m"])
+        tau = quy_dao_mat_dat()
+        s_dau, nen = diem_vp(vp), chup()
+        tot_s, tot_snap = s_dau, nen
+        for cs, kia in ((v0["a"], v0["b"]), (v0["b"], v0["a"])):
+            la_arr = cs in arr_cs
+            x = arr_cs.get(cs) or dep_cs.get(cs)
+            if x is None:
+                continue
+            khoa = "cho_them_a2_s" if la_arr else "lui_som_s"
+            tran = CHO_THEM_TOI_DA_S if la_arr else LUI_SOM_TOI_DA_S
+            # ARR: cong vao `cho_them_a2_s` => cat_day TRE di dung chung ay giay.
+            # DEP: cong vao `lui_som_s`     => ra_day  SOM  di dung chung ay giay.
+            huong = 1.0 if la_arr else -1.0
+            for d_tr in dich_thoat_cap(tau, cs, kia, v0["yeu_cau_m"]):
+                for them in (0.0, 10.0):
+                    v = x[khoa] + (d_tr + math.copysign(them, d_tr)) * huong
+                    if v < -1e-9 or v > tran + 1e-9:
+                        continue
+                    phuc_hoi(nen)
+                    x[khoa] = v
+                    lap_lich()
+                    # Chi va o buoc THO (10 s): pha nay la LUOI AN TOAN, chay
+                    # sau `go_lever`. Da do 23/12 rang va o buoc 2 s cho moi
+                    # nuoc nhay ton >13 phut CPU ma khong go duoc diem ket —
+                    # viec go duoc la cua `go_lever`, khong phai cua pha nay.
+                    quet(BUOC_LUI_SOM_S, 2, cam=frozenset({cs}))
+                    s = diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+                    print(f"  nhay thoat: {cs} {khoa} {x[khoa]:.0f} s "
+                          f"(dich quy dao {d_tr + math.copysign(them, d_tr):+.0f} "
+                          f"s, ghim trong luc va) -> {s[0]} mau-giay / "
+                          f"{s[1]:.1f} m" + ("  GIU" if s < tot_s else "  BO"))
+                    if s < tot_s:
+                        tot_s, tot_snap = s, chup()
+                    if tot_s[0] == 0:
+                        break
+                if tot_s[0] == 0:
+                    break
+            if tot_s[0] == 0:
+                break
+        phuc_hoi(tot_snap)
+        return tot_s < s_dau
+
+    quet(BUOC_LUI_SOM_S, 4)
+    if soat_phan_cach(quy_dao_mat_dat(), dai_acid):
+        quet(BUOC_QUET_TINH_S, 24)
+    # GO LEVER roi descent lai — tra bien do cho cac lever thua truoc khi ket
+    # luan la "ket o cuc bo" (xem docstring `go_lever`).
+    for _ in range(3):
+        if not soat_phan_cach(quy_dao_mat_dat(), dai_acid):
             break
+        if not go_lever():
+            break
+        quet(BUOC_LUI_SOM_S, 4)
+        if soat_phan_cach(quy_dao_mat_dat(), dai_acid):
+            quet(BUOC_QUET_TINH_S, 8)
+    # QUET RONG: mo tap ung vien ra ca 48 lever (xem docstring `quet_rong`).
+    for _ in range(8):
+        if not soat_phan_cach(quy_dao_mat_dat(), dai_acid):
+            break
+        if not quet_rong(BUOC_LUI_SOM_S):
+            break
+        quet(BUOC_QUET_TINH_S, 4)
+    for _ in range(3):
+        if not soat_phan_cach(quy_dao_mat_dat(), dai_acid):
+            break
+        if not quet_doi(BUOC_LUI_SOM_S):
+            break
+        quet(BUOC_QUET_TINH_S, 8)
+    for _ in range(2):
+        if not soat_phan_cach(quy_dao_mat_dat(), dai_acid):
+            break
+        if not nhay_thoat():
+            break
+    tot_tc = (diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid)), chup())
+    for buoc_nhieu, so_tau in NHIEU_LOAN:
+        if tot_tc[0][0] == 0:
+            break
+        phuc_hoi(tot_tc[1])
+        nhieu_loan(buoc_nhieu, so_tau)
+        quet(BUOC_LUI_SOM_S, 4)
+        quet(BUOC_QUET_TINH_S, 8)
+        s = diem_vp(soat_phan_cach(quy_dao_mat_dat(), dai_acid))
+        giu = s < tot_tc[0]
+        print(f"  khoi dong lai (+{buoc_nhieu:.0f} s cho {so_tau} tau): "
+              f"{s[0]} mau-giay / {s[1]:.1f} m"
+              + ("  GIU" if giu else f"  BO (giu {tot_tc[0][0]} / "
+                                     f"{tot_tc[0][1]:.1f} m)"))
+        if giu:
+            tot_tc = (s, chup())
+    phuc_hoi(tot_tc[1])
+
     vi_pham = soat_phan_cach(quy_dao_mat_dat(), dai_acid)
     print(f"  bo soat phan cach: {vong_giai} vong giai, "
           f"{len(vi_pham)} mau-giay con vi pham")
@@ -1258,8 +1665,12 @@ def main():
 
         # ---------------- tau DI: day lui + lan ra toi diem cho B1 ------------
         p0 = C2.nut(net, pd["chuoi"][0], stands)
-        hdg_day = (0.0 if stands[x["ben_dep"]]["day_lui_huong_mui"] == "NORTH"
-                   else 180.0)
+        # Huong mui luc CRE = huong DI CHUYEN cua lenh MOVE dau tien, khong phai
+        # `day_lui_huong_mui` cua ben. Mo hinh MOVE keo tau DI TOI doc polyline
+        # nen huong mui luon la huong di chuyen; lay huong mui SAU khi day lui
+        # xong lam huong CRE tao ra buoc nhay 90-176 do ngay o lenh MOVE dau
+        # tien (do duoc 23/12: HVN1231 lat 175,8 do tai t = 0,55 s).
+        hdg_day = pd["ra"][0][3]
         A(f"{G.fmt_t(x['t_dep_roi_ben'])}>CRE {acid_d},{loai_d},{p0[0]:.7f},"
           f"{p0[1]:.7f},{hdg_day:.1f},{cao.pha_ft(p0[0], p0[1]):.0f},0")
         A(f"{G.fmt_t(x['t_dep_roi_ben'] + 0.5)}>SPD {acid_d} "
@@ -1344,6 +1755,11 @@ def main():
         h, m, s = ln.split(">", 1)[0].split(":")
         return int(h) * 3600 + int(m) * 60 + float(s)
 
+    # QUAY MUI TAI CHO tai cac moc ban giao giua hai chuoi MOVE — xem
+    # _bo_cua_lan.chen_quay_tai_cho. Phai lam SAU khi da co du lenh.
+    quay_tai_cho = []
+    L = BC.chen_quay_tai_cho(L, G.fmt_t, bao_cao=quay_tai_cho)
+
     dau = [ln for ln in L if ln.startswith("#")]
     than = sorted([ln for ln in L if not ln.startswith("#")], key=gio)
     os.makedirs(os.path.dirname(SCN), exist_ok=True)
@@ -1422,6 +1838,18 @@ def main():
             "ly_do_suy_dien": "Bo du lieu khong co lich do tau; CHIEM_TRUOC_S "
                               "va danh sach uu tien deu la quyet dinh lap lich "
                               "cua bo sinh.",
+        },
+        "bo_cua": {
+            "gia_toc_ngang": C2.gia_toc_ngang(net, bang),
+            "w_toi_da_do_s": C2.W_TOI_DA_DO_S,
+            "buoc_cung_do": BC.BUOC_CUNG_DO,
+            "so_tuyen_da_bo_cua": len(C2.BAO_CAO_BO_CUA),
+            "so_cung_da_chen": sum(len(b["cung_bo_cua"]) for b in C2.BAO_CAO_BO_CUA),
+            "so_dinh_lat_nguoc_da_bo": sum(len(b["dinh_lat_nguoc_da_bo"])
+                                           for b in C2.BAO_CAO_BO_CUA),
+            "dinh_qua_chat": [d for b in C2.BAO_CAO_BO_CUA
+                              for d in b["cung_bo_cua"] if d["qua_chat"]],
+            "quay_tai_cho": quay_tai_cho,
         },
         "phan_cach_mat_dat": {
             "cong_thuc": "tam-tam >= chieu dai tau bay lon hon trong cap + "

@@ -2720,6 +2720,24 @@
    "van_de": "Muc lan_mat_dat cua vvlt_2chuyen_rules.json chot CUNG mot tuyen (ROUTE_ARR_23R_RET2_TX08_A2B10 cho ben 2 va ROUTE_DEP_23L_T1_D28_B1 cho ben 2). Voi 23 ben thi moi ben mot tuyen khac nhau, va loi ra RET (RET-1 2.050 m / RET-2 / RET-3 2.450 m) phu thuoc toc do cham banh tung loai tau.",
    "can_xac_nhan": true,
    "ly_do_suy_dien": "Quy tac chon loi ra RET theo loai tau bay CHUA co trong du lieu lan nao cua du an; kich ban 2 cap ghim cung RET-2. Phai chot o buoc 3."
+  },
+  "bo_cua": {
+   "mo_ta": "Cung bo cua (fillet) tai cac dinh gay cua polyline tuyen lan — them 23/12/2026, hien thuc o FTS Server/scenario/_bo_cua_lan.py",
+   "van_de": "Mang dinh tuyen ta tuyen lan bang polyline co dinh GAY; bo sinh bam dung dinh do nen huong mui doi 90-104 do trong MOT mau 0,5 s. traf.move() cua engine dat hdg VA ap.trk TUC THOI (traffic.py 545-547) nen tau quay tai cho thay vi doi huong dan. Do truc tiep tren chuoi lenh truoc khi sua: VVLT-2CAP 180,0 do/s (29/1135 buoc vuot 10 do/s); VVLT-48CHUYEN 209,0 do/s (309/9949 buoc).",
+   "nguon_ban_kinh": {
+    "cach_lay": "Do GIA TOC NGANG v^2/R tu cac cung bo cua CO THAT trong routing_network.json (coords_so_do), ket hop gioi han toc do cong bo cua chinh nhom canh do trong bang_toc_do_kt.",
+    "cung_do_duoc": {
+     "END_AROUND (E_WEST_EAR, E_EAST_EAR)": "ban kinh tim duong 60,0-60,8 m, cu re ~86,5 do, 15 dinh; toc do cong bo EndAround = 15 kt -> 0,980-0,993 m/s^2 (0,100-0,101 g); w = v/R = 7,28-7,37 do/s",
+     "RET (E_RET1/2/3_EXIT)": "ban kinh tim duong 534,8-537,9 m, cu re 58,4 do, 40 dinh; toc do cong bo RET = 45 kt -> 0,996-1,002 m/s^2 (0,1016-0,1022 g); w = 2,47-2,48 do/s"
+    },
+    "ket_luan": "Hai nhom cung HOAN TOAN DOC LAP nhau trong ho so thiet ke ma cho cung mot gia toc ngang ~0,101 g -> day la hang so thiet ke cua chinh san bay. Bo sinh tinh lai tri nay tu du lieu moi lan chay (gia_toc_ngang_tu_du_lieu), khong go tay."
+   },
+   "toc_do_trong_cua": "Toc do muc tieu tai dinh lay NGUYEN tu gioi_han_kt cua nodes trong routing_network.json (15 kt tai nut giao, 20 kt tren TWY B/D, 10 kt tai ben). Chi ha them khi hinh hoc bat buoc: v_cua = min(v_nut, sqrt(a_ngang*R), w_toi_da*R), san 5 kt (san cua engine, xem taxi_kinematics).",
+   "tran_toc_do_doi_huong_do_s": 7.5,
+   "nguon_tran_toc_do_doi_huong": "Cung End-Around THAT cua VVLT o gioi han toc do cong bo cua no cho w = v/R = 7,28-7,37 do/s — tuc chinh ho so thiet ke chap nhan muc nay cho mot cu re 90 do tren duong lan. Bo sinh lam tron len 7,5. Nguong NGHIEM THU cua bo kiem chung de 10 do/s (muc 19 bo 48 chuyen, muc 12 bo 2 cap) theo yeu cau cua nguoi dung — con ~25 % du tru.",
+   "can_xac_nhan": true,
+   "ly_do_suy_dien": "Du lieu nguon KHONG co cung bo cua tai cac nut giao duong lan: da soat 46 dinh gay >= 20 do tren 23 ben x 2 huong, feature gan nhat trong taxiway_centerlines.geojson deu la doan THANG 2 dinh cach 0-50 m. Viec AP gia toc ngang do duoc o hai cung CO THAT sang cac dinh gay khac la DIEN GIAI KY THUAT, khong phai so lieu cong bo. CAN DON VI THIET KE xac nhan ban kinh bo cua tung nut giao. Doi chieu: ICAO Doc 9157 Part 2 (Taxiways, Aprons and Holding Bays) quy dinh ban kinh toi thieu cua cung tim duong lan theo ma chu cai san bay; moi nut cua VVLT deu khai bao ma_icao_max = 'F', phu hop voi ban kinh 60 m do duoc o cung End-Around.",
+   "dinh_khong_bo_cua_duoc": "Dinh LAT NGUOC (>= 150 do, tuyen di qua roi quay lai — he qua cua viec mang dinh tuyen ta moi bai lan bang dung hai nut _M/_E, xem GHI_CHU_VVLT_RE_VAO_BEN.md) duoc BO khi do lech ngang cua doan cat bo <= 10 m, nen khong the lam tang lech tim duong lan. Dinh thieu cu ly tiep tuyen van duoc bo cua nhung w vuot tri thiet ke, duoc danh dau qua_chat trong plan.json."
   }
  },
  "quy_tac_engine_phai_tuan_thu": [

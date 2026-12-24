@@ -122,6 +122,21 @@ DK1_TAN_MAN_S = 2.0
 DK1_TREN_23L_TOI_DA_S = 60.0
 DK2_TRE_S = 30.0
 GOC_RE_TOI_DA_DO = 120.0  # nguong nghiem thu cua GHI_CHU_VVLT_RE_VAO_BEN.md
+# Muc 19 (them 23/12): tran TOC DO DOI HUONG khi lan. 10 do/s la nguong nghiem
+# thu do nguoi dung dat. De doi chieu: cung bo cua CO THAT cua VVLT (End-Around
+# TWY, ban kinh tim duong 60,0-60,8 m do tu routing_network.json) o gioi han toc
+# do cong bo 15 kt cho w = v/R = 7,3 do/s — tuc chinh ho so thiet ke cua san bay
+# chap nhan 7,3 do/s cho mot cu re 90 do tren duong lan. Bo sinh dat muc tieu
+# 7,5 do/s (_bo_cua_lan.W_TOI_DA_DO_S) nen 10 do/s con ~25 % du tru cho sai so
+# lam tron khi lay mau.
+TOC_GOC_TOI_DA_DO_S = 10.0
+# Mot BUOC TICH PHAN cua engine (settings.cfg: `simdt = 0.05`). Can cho phep do
+# doi chieu huong o muc 19: `Simulation.step()` goi `simstack.process()` TRUOC
+# `simtime.step()` (bluesky/simulation/simulation.py), nen mau ghi lai sau mot
+# buoc tai simt = t_s chi phan anh cac lenh co moc gio <= t_s - simdt. Xem
+# docstring `toc_do_doi_huong`.
+DT_ENGINE_S = 0.05
+CUA_SO_HUONG_M = 8.0      # cua so dich chuyen de suy huong di (muc 18)
 R_BEN_M = 25.0            # ban kinh coi la "dang do tai ben"
 R_HANG_CHO_M = 400.0      # ban kinh dem hang cho
 TOL_WP_NM = 2.0           # dung sai bam waypoint cong bo (fly-by, xem muc 13)
@@ -150,6 +165,192 @@ def kc_m(a, b):
 def gio(s: str) -> float:
     h, m, sec = s.split(":")
     return int(h) * 3600 + int(m) * 60 + float(sec)
+
+
+def phan_cach_mat_dat(id_tim_a: str, id_tim_b: str, doc_m: float, ngang_m: float) -> str:
+    """Phan loai mot cap tau cung o mat dat: 'NOI_DUOI' hay 'GAP_NGANG'.
+
+    VI SAO PHAI TACH LAM HAI LUAT (23/12/2026)
+    ------------------------------------------
+    Muc 5 ban dau ap MOT luat cho moi cap: tam-tam >= chieu dai than lon hon
+    trong cap + 30 m. Luat ay la luat NOI DUOI: no lay tu quy tac cua plugin
+    tranh va cham mat dat (`bluesky/plugins/surfacetaxi.py`, muc 4.2 cua
+    HUONG_DAN_TAO_KICH_BAN.md — "nua chieu dai hai tau + 20 m", kem quy tac uu
+    tien "tau con quang duong toi dich ngan hon duoc di truoc"). Ca cong thuc
+    lan quy tac uu tien deu chi co nghia khi hai tau DI TREN CUNG MOT TUYEN:
+    no do khoang cach DOC TRUC giua mui tau sau va duoi tau truoc.
+
+    Ap nguyen luat do cho hai tau DI NGUOC CHIEU TREN HAI DUONG LAN SONG SONG
+    la ap sai mien. So lieu do duoc tren VVLT-48CHUYEN (cap HVN123/VFC8093,
+    t=1767,75 s):
+      * HVN123 bam canh `E_TXL_D26_IN2` (vai tro ARR_23R), lech tim 0,01 m;
+        VFC8093 bam canh `E_TXL_D27_OUT1` (vai tro DEP_23L), lech tim 0,02 m
+        (routing_network.json cua VVLT). Tuc CA HAI deu bam DUNG tim duong cua
+        minh — khong tau nao di sai cho.
+      * Cu ly tam-tam 73,3 m DUNG BANG cu ly thiet ke giua hai tim duong do.
+        Khi ca hai bam tim thi theo DINH NGHIA da dat chuan thiet ke cua san
+        bay; khong lich bay nao thay doi duoc tri nay.
+      * [D26, D27] la MOT TRONG TAM CAP DUONG LAN SONG SONG CONG BO:
+        operating_rules.json > `cap_duong_lan_codeF` (nguon: AIP SUP 61/26 muc
+        2.20, CAAV phe duyet 12 NOV 2026) liet ke D16/D17 ... D26/D27 ...
+        D30/D31, va luat cong bo la "Code F tren mot duong trong cap -> cam
+        khai thac dong thoi duong con lai". Tuc van ban cong bo CHO PHEP khai
+        thac dong thoi hai duong trong cap khi KHONG co tau Code F.
+      * Ho dau canh THAT cua cap nay: 73,3 - (35,8 + 27,05)/2 = 41,9 m.
+      * Ba cu ly tam-tam nho nhat cua CA kich ban la 72,9 / 73,3 / 73,6 m va
+        deu la cung mot hien tuong gap ngang nay. Dat hay khong vi the chi phu
+        thuoc LOAI TAU NAO TINH CO gap nhau o do: A320 (than 37,57 m) -> yeu
+        cau 67,6 m, dat; A321 (than 44,51 m) -> yeu cau 74,5 m, thieu 1,2 m.
+        Truoc khi them cung bo cua muc nay "dat" voi du +5,48 m, nhung cuc tieu
+        khi ay cung la 73,0 m — tuc cung nam dung tren san cau truc ay, chi
+        khac la cap gap nhau tinh co la hai A320. Mot tieu chi ma ket qua do
+        bang may thi khong do duoc dieu gi.
+
+    TIEU CHI PHAN LOAI — DO TU VET, KHONG DOAN
+    ------------------------------------------
+    Chieu vi tri hai tau len TIM DUONG MA MOI TAU DANG BAM (tim gan nhat trong
+    taxiway_centerlines.geojson + runway_centerlines.geojson), roi tach vector
+    noi hai tau thanh hai thanh phan theo tiep tuyen tim duong cua tau A:
+      * `doc_m`   = |thanh phan DOC TRUC|  (noi duoi thi lon)
+      * `ngang_m` = |thanh phan NGANG truc| (gap ngang thi lon)
+    Ket luan 'GAP_NGANG' khi VA CHI KHI ca hai dieu kien:
+      (1) hai tau bam HAI POLYLINE TIM KHAC NHAU (`id_tim_a != id_tim_b`), va
+      (2) `ngang_m >= doc_m` — tuc cap tach nhau chu yeu theo phuong NGANG
+          (gap abeam), khong phai theo phuong doc.
+    Moi truong hop con lai — ke ca hai tau o hai polyline khac nhau nhung tach
+    nhau chu yeu theo phuong DOC (vi du hai doan noi tiep cua cung mot tuyen) —
+    deu tra 've NOI_DUOI va GIU NGUYEN luat chat. Nguong duy nhat o day la phep
+    so `ngang >= doc`, khong co tri so tu dat.
+
+    LUAT AP CHO TUNG TINH HUONG
+    ---------------------------
+    * NOI_DUOI  : tam-tam >= max(chieu dai than) + 30 m. GIU NGUYEN, KHONG NOI.
+    * GAP_NGANG : cham theo nhung gi CO VAN BAN —
+        (i)  moi tau phai bam tim duong cua minh, lech <= `LECH_TIM_M` (45 m,
+             chinh nguong cua muc 9); khi ca hai bam tim thi cu ly tam-tam bang
+             dung cu ly thiet ke giua hai tim duong;
+        (ii) khoa Code F cua cap duong lan song song (`cap_duong_lan_codeF`,
+             AIP SUP 61/26 muc 2.20): co tau Code F thi cam khai thac dong thoi.
+             Ap CHAT HON van ban mot bac: bat ky cap gap ngang nao co tau Code F
+             deu tinh vi pham, khong can tra xem cap duong co duoc liet ke
+             khong — vi ten duong trong KML KHONG dang tin (ca hai nhanh o day
+             deu mang nhan "TXL D25" trong taxiway_centerlines.geojson trong
+             khi routing_network.json ghi D26/D27), nen khong duoc phan loai
+             theo TEN.
+      Khoang ho dau canh thi CHI BAO SO LIEU, khong cham DAT/KHONG DAT: da tim
+      toan repo va KHONG CO nguong ho dau canh toi thieu trich tu van ban nao
+      (operating_rules.json chi co khoa Code F va cu ly vach LVP; routing_*.json
+      chi co `Requires_TWR_Clearance`; khong ton tai
+      VVLT_FTS_Ground_Routing_Rules_v2.json). Day dung la cach du an DA chon
+      cho tinh huong y het tren VVDN: `vvdn_35l_2cap_rules.json` ghi "Chua co
+      nguong khoang ho dau canh toi thieu trich tu van ban (Annex 14 / MANOP /
+      quy dinh khai thac san). Kiem chung chi BAO SO LIEU ... chu khong cham
+      DAT/KHONG DAT cho truong hop nay", va muc B11 cua
+      BaoCao_KiemChung_VVDN_35L_2Cap_DRoute.md bao 26,3 m theo dung tinh than
+      do. Khi co nguong trich duoc tu van ban, them vao ho so luat va chuyen
+      phan nay thanh muc cham diem.
+    """
+    return "GAP_NGANG" if (id_tim_a != id_tim_b and ngang_m >= doc_m) else "NOI_DUOI"
+
+
+def toc_do_doi_huong(than, mau, nguong=None):
+    """(w_max, vi_pham, so_buoc, lech_hdg_max, so_buoc_doi_huong, top, so_doi_chieu).
+
+    BAY DO LUONG — ba cach do SAI da thu va loai (23/12/2026):
+
+    (1) Lay `traf.hdg` cua HAI BUOC ENGINE lien tiep roi chia cho 0,05 s.
+        `traf.move()` dat `hdg` VA `ap.trk` TUC THOI (traffic.py 545-547) nen
+        huong la ham BAC THANG: moi buoc doi huong deu "xay ra" trong dung mot
+        buoc tich phan. Phep chia ay cho 1.800-3.600 do/s voi BAT KY kich ban
+        MOVE nao — cung ho voi cach do sai lam ra "1.021 kt" cho mot tau dich
+        6,2 m/s (muc 4.4 cua HUONG_DAN_TAO_KICH_BAN.md).
+
+    (2) Suy huong tu DICH CHUYEN tren cua so 8 m (nhu muc 18) roi chia cho thoi
+        gian di het cua so. Cua so 8 m NGAN HON khoang cach hai lenh MOVE o toc
+        do thap: tren cung loi ra RET, hai lenh cach nhau 1,5 s / 6,5 m va doi
+        huong 3,1 do (= 2,1 do/s), nhung cua so 8 m om GON ca buoc gay do trong
+        0,5 s -> bao 11,15 do/s. Da do duoc dung tren HVN1232 cua VVLT-2CAP.
+
+    (3) Doi chieu huong cua MAU DAU TIEN sau moi lenh (bang `vet[j][0] > t`).
+        Day la bay DA LAM MUC 19 BAO SAI ngay 23/12: bao "engine lech 8,00 do so
+        voi huong duoc lenh" tren mot kich ban ma engine bam huong CHINH XAC.
+        `Simulation.step()` (bluesky/simulation/simulation.py) goi
+        `simstack.process()` TRUOC `simtime.step()`, nen trong mot buoc, stack
+        duoc xu ly khi `simt` VAN CON gia tri cua buoc truoc; mau ghi lai sau
+        buoc do o `simt = t_s` chi phan anh cac lenh co moc gio <= t_s - simdt.
+        Mau nam trong khoang (t, t + simdt) vi the con mang huong cua lenh
+        TRUOC DO, va phep so cho ra dung MOT BUOC DOI HUONG — trung khit voi
+        `w_max`, nen rat de tuong la loi kich ban.
+
+        So lieu chung minh (VVLT-48CHUYEN, 10.446 phep so): toan bo 696 truong
+        hop lech deu roi vao khoang cach mau-lenh 0,02 / 0,03 / 0,04 s, KHONG co
+        truong hop nao o 0,05 s tro len (9.490 phep so, lech 0,00). Trong ca 696
+        ca: mau khop huong cua LENH TRUOC DO trong 0,05 do (696/696) va mau KE
+        TIEP khop dung huong duoc lenh (696/696). VVLT-2CAP cung ham do nay bao
+        0,00 chi vi moc gio cac lenh MOVE cua no roi vao pha khac: khoang cach
+        mau-lenh chi co 0,09 s va 0,25 s, khong bao gio duoi mot buoc engine.
+
+    Cach do DUNG: huong tau bang dung huong DUOC LENH va giu nguyen den lenh
+    sau, nen toc do doi huong = buoc doi huong giua hai LENH lien tiep chia cho
+    khoang cach gio giua chung. Doc truc tiep tu than .scn (la SAN PHAM, khong
+    phai ham cua bo sinh — y nhu muc 6 va 8 dang lam), roi DOI CHIEU VOI VET MO
+    PHONG de chung minh engine that su bam huong do: lay mau dau tien CACH LENH
+    IT NHAT MOT BUOC TICH PHAN (`DT_ENGINE_S`) va so `traf.hdg` voi tri duoc
+    lenh. Mau hop le voi lenh N khi `t_N + simdt <= t_mau < t_(N+1) + simdt`;
+    ngoai khoang do thi mau mang huong cua lenh khac. Lech > 2 do tinh la VI
+    PHAM. Tra kem `so_doi_chieu` de phep doi chieu nay khong bao gio "dat" mot
+    cach rong tuech (0 phep so cung cho lech 0,00).
+
+    `CRE` duoc tinh la lenh dau cua chuoi CHI KHI toc do tao bang 0 (tau dung
+    tai ben) — voi tau DEN, `CRE` o tren khong cach lenh MOVE dau hang tram giay.
+    """
+    nguong = TOC_GOC_TOI_DA_DO_S if nguong is None else nguong
+    lenh: dict[str, list[tuple[float, float]]] = {}
+    for ln in than:
+        t = gio(ln.split(">", 1)[0])
+        if ">MOVE " in ln:
+            arg = ln.split(">MOVE ", 1)[1].split(",")
+            if len(arg) >= 6:
+                lenh.setdefault(arg[0], []).append((t, float(arg[4])))
+        elif ">CRE " in ln:
+            arg = ln.split(">CRE ", 1)[1].split(",")
+            if len(arg) >= 7 and float(arg[6]) == 0.0:
+                lenh.setdefault(arg[0], []).append((t, float(arg[4])))
+    w, vp, n_doi, lech_max, n_dc = [], [], 0, 0.0, 0
+    for a, v in lenh.items():
+        v.sort()
+        for i in range(1, len(v)):
+            dt = v[i][0] - v[i - 1][0]
+            if dt <= 1e-9:
+                continue
+            dh_ = abs((v[i][1] - v[i - 1][1] + 180.0) % 360.0 - 180.0)
+            if dh_ > 0.05:
+                n_doi += 1
+            x = (dh_ / dt, a, v[i][0], round(dh_, 2), round(dt, 2))
+            w.append(x)
+            if x[0] > nguong:
+                vp.append(x)
+        vet = sorted(mau.get(a, []))
+        if not vet or len(vet[0]) < 7:
+            continue
+        j = 0
+        for i, (t, h) in enumerate(v):
+            t_sau = v[i + 1][0] if i + 1 < len(v) else float("inf")
+            # Mau hop le voi lenh N: t_N + simdt <= t_mau < t_(N+1) + simdt.
+            # Bo qua mau nam trong vong MOT buoc tich phan sau lenh — luc do
+            # stack chua xu ly lenh nen mau con mang huong cua lenh truoc (bay
+            # do luong (3) o docstring).
+            while j < len(vet) and vet[j][0] < t + DT_ENGINE_S - 1e-6:
+                j += 1
+            if j >= len(vet) or vet[j][0] >= t_sau + DT_ENGINE_S - 1e-6:
+                continue              # co lenh khac chen vao truoc mau hop le
+            lech_max = max(lech_max, abs((vet[j][6] - h + 180.0) % 360.0 - 180.0))
+            n_dc += 1
+    w.sort(reverse=True)
+    vp.sort(reverse=True)
+    if lech_max > 2.0:
+        vp.append((lech_max, "LECH-HDG-ENGINE", 0.0, 0.0, 0.0))
+    return ((w[0][0] if w else 0.0), vp, len(w), lech_max, n_doi, w[:10], n_dc)
 
 
 # --------------------------------------------------------------- mo phong
@@ -282,6 +483,16 @@ def main() -> None:                                        # noqa: C901, PLR0912
     deps = [c["dep"] for c in caps]
     loai = {c["arr"]: c["loai_arr"] for c in caps} | {c["dep"]: c["loai_dep"] for c in caps}
     DAI = {k: v["chieu_dai_than_m"] for k, v in rules["loai_tau_bay"]["bang"].items()}
+    # Sai canh + ma chu cai ICAO: doc tu HO SO LUAT (`nguon_sai_canh` =
+    # ICAO_DIMENSIONS trong frontend/src/data/aircraftDimensions.ts, sinh tu
+    # openap.prop.aircraft; rieng AT76 lay tu tai lieu nha san xuat ATR qua
+    # vvdn_35l_60min_4p3phut_rules.json). Ma chu cai SUY TU SAI CANH theo dai
+    # ICAO Annex 14 Vol I Bang 1-1 — chinh ho so luat da ghi nhan day la suy
+    # dien (`ma_icao_ly_do_suy_dien`), dung de ap khoa Code F cua cap duong lan
+    # song song (operating_rules.json > cap_duong_lan_codeF).
+    SAI_CANH = {k: v["sai_canh_m"] for k, v in rules["loai_tau_bay"]["bang"].items()}
+    MA_ICAO = {k: v["ma_icao_suy_tu_sai_canh"]
+               for k, v in rules["loai_tau_bay"]["bang"].items()}
     LT754 = (rules["fix_hoi_tu"]["lat"], rules["fix_hoi_tu"]["lon"])
     r23R = Runway((rules["duong_chc"]["23R"]["nguong_lat"],
                    rules["duong_chc"]["23R"]["nguong_lon"]), rules["duong_chc"]["23R"]["true_brg"])
@@ -351,6 +562,46 @@ def main() -> None:                                        # noqa: C901, PLR0912
        f"buoc tut lon nhat {tut[0][0]:.1f} ft ({tut[0][1]} t={tut[0][2]:.2f}s)"
        + (f"; VI PHAM {[(x[1], round(x[0], 1)) for x in vp4[:5]]}" if vp4 else ""))
 
+    # ---------------------------------------------- tim duong (dung chung 5/9/14)
+    # Tap doan TIM DUONG, kem ID POLYLINE de muc 5 phan loai duoc "cung mot tim"
+    # hay "hai tim khac nhau". Dat o day (truoc muc 5) de ca muc 5, 9 va 14 dung
+    # CHUNG mot nguon hinh hoc duy nhat.
+    doan, pid = [], []
+    for fn in ("taxiway_centerlines.geojson", "runway_centerlines.geojson"):
+        for fi, f in enumerate(json.load(open(os.path.join(VVLT, fn),
+                                              encoding="utf-8"))["features"]):
+            g = f["geometry"]
+            if g["type"] != "LineString":
+                continue
+            cs = g["coordinates"]
+            for k in range(len(cs) - 1):
+                doan.append((cs[k][1], cs[k][0], cs[k + 1][1], cs[k + 1][0]))
+                pid.append(f"{fn[0]}{fi}")        # ID cua CA polyline, khong phai doan
+    D = np.asarray(doan, dtype=float)
+    PID = np.asarray(pid)
+    ay = (D[:, 0] - LAT0) * MY
+    ax = (D[:, 1] - 107.0) * MX
+    by = (D[:, 2] - LAT0) * MY
+    bx = (D[:, 3] - 107.0) * MX
+    sdx, sdy = bx - ax, by - ay
+    L2 = np.maximum(sdx * sdx + sdy * sdy, 1e-9)
+
+    def lech_tim(px, py):
+        """Khoang cach nho nhat tu cac diem (px,py) toi tap doan tim."""
+        out = np.empty(len(px))
+        for i in range(len(px)):
+            s = np.clip(((px[i] - ax) * sdx + (py[i] - ay) * sdy) / L2, 0.0, 1.0)
+            out[i] = np.min(np.hypot(ax + s * sdx - px[i], ay + s * sdy - py[i]))
+        return out
+
+    def tim_bam(px, py):
+        """(lech_m, id_polyline, (ux, uy)) cua tim duong ma diem dang BAM."""
+        s = np.clip(((px - ax) * sdx + (py - ay) * sdy) / L2, 0.0, 1.0)
+        dd = np.hypot(ax + s * sdx - px, ay + s * sdy - py)
+        i = int(np.argmin(dd))
+        n = math.hypot(sdx[i], sdy[i]) or 1.0
+        return float(dd[i]), str(PID[i]), (sdx[i] / n, sdy[i] / n)
+
     # ------------------------------------------------------------- [5]
     # Bay (3): "o mat dat" = alt <= 1 ft (pha mat dat ghim 0 ft), KHONG 200 ft.
     gnd = {a: {round(float(x[0]), 2): x for x in v if x[3] <= 1.0} for a, v in A.items()}
@@ -370,11 +621,53 @@ def main() -> None:                                        # noqa: C901, PLR0912
                 n_cap += 1
                 te.append((round(d - req, 2), round(d, 1), round(req, 1), a, b, t))
     te.sort()
-    vp5 = [x for x in te if x[0] < 0]
-    kq(f"5. Phan cach mat dat >= chieu dai than + {PHAN_CACH_THEM_M:.0f} m", not vp5,
-       f"{n_cap} luot cap-mau cung o mat dat; du nho nhat {te[0][0]:+.2f} m "
-       f"({te[0][3]}/{te[0][4]} t={te[0][5]:.2f}s: {te[0][1]:.1f} m / yeu cau {te[0][2]:.1f} m)"
-       + (f"; {len(vp5)} mau VI PHAM" if vp5 else ""))
+    # Chi nhung cap TRUOT luat noi duoi moi can phan loai hinh hoc: cap da thoa
+    # luat noi duoi thi thoa o ca hai tinh huong (luat noi duoi la luat chat hon
+    # ve cu ly), nen khong can do them — vua dung vua re.
+    gap_ngang, noi_duoi_vp = [], []
+    for x in te:
+        if x[0] >= 0:
+            break
+        du, d, req, a, b, t = x
+        pa_, pb_ = gnd[a][t], gnd[b][t]
+        xa_, ya_ = xy(pa_[1], pa_[2])
+        xb_, yb_ = xy(pb_[1], pb_[2])
+        la_, ida_, ua = tim_bam(float(xa_), float(ya_))
+        lb_, idb_, _ = tim_bam(float(xb_), float(yb_))
+        dvx, dvy = float(xb_ - xa_), float(yb_ - ya_)
+        doc = abs(dvx * ua[0] + dvy * ua[1])               # thanh phan DOC TRUC
+        ngang = math.hypot(dvx - doc * ua[0], dvy - doc * ua[1])
+        if phan_cach_mat_dat(ida_, idb_, doc, ngang) == "GAP_NGANG":
+            ho = d - (SAI_CANH[loai[a]] + SAI_CANH[loai[b]]) / 2.0
+            gap_ngang.append((round(ho, 2), round(d, 1), round(max(la_, lb_), 2),
+                              a, b, t, round(doc, 1), round(ngang, 1),
+                              MA_ICAO[loai[a]], MA_ICAO[loai[b]]))
+        else:
+            noi_duoi_vp.append(x)
+    # Gap ngang: cham theo nhung gi CO VAN BAN — bam tim duong cua minh (<=
+    # LECH_TIM_M) va khoa Code F cua cap duong lan song song. Khoang ho dau canh
+    # chi BAO SO LIEU (xem docstring `phan_cach_mat_dat`).
+    vp_bam = [g for g in gap_ngang if g[2] > LECH_TIM_M]
+    vp_codeF = [g for g in gap_ngang if "F" in (g[8], g[9])]
+    vp5 = noi_duoi_vp + vp_bam + vp_codeF
+    # Du NOI DUOI nho nhat = phan tu dau tien cua `te` KHONG phai cap gap ngang
+    # (`te` da sap tang dan theo du, nen dung ngay khi gap phan tu dau hop le).
+    bo_gap = {(g[3], g[4], g[5]) for g in gap_ngang}
+    du_nd = next((x for x in te if (x[3], x[4], x[5]) not in bo_gap), te[0])
+    kq(f"5. Phan cach mat dat (noi duoi >= than + {PHAN_CACH_THEM_M:.0f} m; "
+       f"gap ngang: bam tim <= {LECH_TIM_M:.0f} m + khoa Code F)", not vp5,
+       f"{n_cap} luot cap-mau cung o mat dat. NOI DUOI: du nho nhat "
+       f"{du_nd[0]:+.2f} m ({du_nd[3]}/{du_nd[4]} t={du_nd[5]:.2f}s: {du_nd[1]:.1f} m "
+       f"/ yeu cau {du_nd[2]:.1f} m)"
+       + (f"; {len(noi_duoi_vp)} mau VI PHAM" if noi_duoi_vp else "")
+       + f". GAP NGANG tren hai tim khac nhau: {len(gap_ngang)} mau-cap"
+       + (f", ho dau canh nho nhat {min(g[0] for g in gap_ngang):.1f} m "
+          f"(BAO SO LIEU, chua co nguong van ban), lech tim lon nhat "
+          f"{max(g[2] for g in gap_ngang):.2f} m, ma ICAO "
+          f"{sorted({g[8] for g in gap_ngang} | {g[9] for g in gap_ngang})}"
+          if gap_ngang else "")
+       + (f"; {len(vp_bam)} mau LECH TIM, {len(vp_codeF)} mau CODE F VI PHAM"
+          if vp_bam or vp_codeF else ""))
 
     # ------------------------------------------------------------- [6]
     # Bay (2): nhip 0,25 s.
@@ -508,31 +801,6 @@ def main() -> None:                                        # noqa: C901, PLR0912
        f"(giam {100 * (1 - so_move / max(tuong_duong, 1)):.1f} %)")
 
     # ------------------------------------------------------------- [9]
-    doan = []
-    for fn in ("taxiway_centerlines.geojson", "runway_centerlines.geojson"):
-        for f in json.load(open(os.path.join(VVLT, fn), encoding="utf-8"))["features"]:
-            g = f["geometry"]
-            if g["type"] != "LineString":
-                continue
-            cs = g["coordinates"]
-            for k in range(len(cs) - 1):
-                doan.append((cs[k][1], cs[k][0], cs[k + 1][1], cs[k + 1][0]))
-    D = np.asarray(doan, dtype=float)
-    ay = (D[:, 0] - LAT0) * MY
-    ax = (D[:, 1] - 107.0) * MX
-    by = (D[:, 2] - LAT0) * MY
-    bx = (D[:, 3] - 107.0) * MX
-    sdx, sdy = bx - ax, by - ay
-    L2 = np.maximum(sdx * sdx + sdy * sdy, 1e-9)
-
-    def lech_tim(px, py):
-        """Khoang cach nho nhat tu cac diem (px,py) toi tap doan tim."""
-        out = np.empty(len(px))
-        for i in range(len(px)):
-            s = np.clip(((px[i] - ax) * sdx + (py[i] - ay) * sdy) / L2, 0.0, 1.0)
-            out[i] = np.min(np.hypot(ax + s * sdx - px[i], ay + s * sdy - py[i]))
-        return out
-
     lech_max, ai9 = 0.0, None
     for a, v in A.items():
         g = v[(v[:, 3] <= 1.0) & (v[:, 4] <= 40.0)][::4]      # 1 Hz la du cho phep kiem hinh hoc
@@ -829,6 +1097,19 @@ def main() -> None:                                        # noqa: C901, PLR0912
        + (f"; {len(vp18)} VI PHAM {[(x[1], round(x[0], 1)) for x in vp18[:6]]}"
           if vp18 else ""))
 
+    # ------------------------------------------------------------- [19]
+    w_max, vp19, n_lenh19, lech_hdg, n_doi, w_top, n_dc19 = toc_do_doi_huong(than, mau)
+    kq(f"19. Toc do doi huong khi lan <= {TOC_GOC_TOI_DA_DO_S:.0f} do/s",
+       not vp19,
+       f"lon nhat {w_max:.2f} do/s tren {n_lenh19} buoc lenh ({n_doi} buoc co "
+       f"doi huong, {len({x[1] for x in w_top})} tau); engine bam dung huong "
+       f"duoc lenh, lech lon nhat {lech_hdg:.2f} do tren {n_dc19} phep doi "
+       f"chieu voi vet (mau cach lenh >= {DT_ENGINE_S:.2f} s = mot buoc engine); "
+       f"muc tieu thiet ke cua bo sinh 7,5 do/s = ban kinh 60 m o 15 kt cua "
+       f"cung End-Around THAT"
+       + (f"; {len(vp19)} VI PHAM "
+          f"{[(x[1], round(x[0], 1)) for x in vp19[:6]]}" if vp19 else ""))
+
     # --------------------------------------------------------------- ghi
     hong = [t for t, d, _ in KQ if not d]
     print(f"\n==== TONG KET: {len(KQ)} muc, {len(KQ) - len(hong)} DAT, {len(hong)} KHONG DAT ====")
@@ -845,12 +1126,77 @@ def main() -> None:                                        # noqa: C901, PLR0912
             "nhay_vi_tri_m": [(x[1], round(x[0], 2), x[2]) for x in nhay[:10]],
             "tut_cao_do_ft": [(x[1], round(x[0], 1), x[2]) for x in tut[:5]],
             "phan_cach_mat_dat_du_m": [(x[3], x[4], x[5], x[1], x[2]) for x in te[:5]],
+            "phan_cach_mat_dat": {
+                "noi_duoi": {
+                    "luat": f"tam-tam >= max(chieu dai than) + {PHAN_CACH_THEM_M:.0f} m",
+                    "nguon": "bluesky/plugins/surfacetaxi.py + muc 4.2 "
+                             "HUONG_DAN_TAO_KICH_BAN.md (luat DOC TRUC)",
+                    "du_nho_nhat_m": du_nd[0],
+                    "tai": [du_nd[3], du_nd[4], du_nd[5]],
+                    "so_mau_vi_pham": len(noi_duoi_vp),
+                },
+                "gap_ngang": {
+                    "tieu_chi_phan_loai": "hai tau bam HAI polyline tim khac "
+                                          "nhau VA thanh phan NGANG >= thanh "
+                                          "phan DOC (gap abeam) — do tu vet",
+                    "so_mau_cap": len(gap_ngang),
+                    "cham_diem_theo": [
+                        f"bam tim duong cua minh <= {LECH_TIM_M:.0f} m (nguong muc 9)",
+                        "khoa Code F cua cap duong lan song song "
+                        "(operating_rules.json > cap_duong_lan_codeF, "
+                        "AIP SUP 61/26 muc 2.20, CAAV 12 NOV 2026)",
+                    ],
+                    "lech_tim_lon_nhat_m": (max(g[2] for g in gap_ngang)
+                                            if gap_ngang else None),
+                    "ma_icao": sorted({g[8] for g in gap_ngang}
+                                      | {g[9] for g in gap_ngang}) if gap_ngang else [],
+                    "so_mau_vi_pham_bam_tim": len(vp_bam),
+                    "so_mau_vi_pham_code_F": len(vp_codeF),
+                    "ho_dau_canh_m_BAO_SO_LIEU": {
+                        "nho_nhat": (min(g[0] for g in gap_ngang)
+                                     if gap_ngang else None),
+                        "cong_thuc": "tam-tam - (sai canh A + sai canh B)/2",
+                        "nguon_sai_canh": rules["loai_tau_bay"]["nguon_sai_canh"],
+                        "khong_cham_diem": True,
+                        "ly_do": "Da tim toan repo: KHONG co nguong ho dau canh "
+                                 "toi thieu trich tu van ban (Annex 14 / MANOP / "
+                                 "quy dinh khai thac san). Giu dung cach du an da "
+                                 "chon cho tinh huong y het tren VVDN (muc B11, "
+                                 "vvdn_35l_2cap_rules.json): chi BAO SO LIEU. Khi "
+                                 "co nguong trich duoc tu van ban thi them vao ho "
+                                 "so luat va chuyen thanh muc cham diem.",
+                    },
+                    "chi_tiet_10": [
+                        {"cap": [g[3], g[4]], "t_s": g[5], "tam_tam_m": g[1],
+                         "ho_dau_canh_m": g[0], "lech_tim_lon_nhat_m": g[2],
+                         "doc_m": g[6], "ngang_m": g[7], "ma_icao": [g[8], g[9]]}
+                        for g in sorted(gap_ngang)[:10]
+                    ],
+                },
+            },
             "del_sau_dung_han_s": do_duoc,
             "DK1_roi_diem_cho_so_voi_chay_da_s": dk1,
             "DK1_roi_diem_cho_so_voi_vuot_them_23R_s": so_thr,
             "DK1_dung_tren_mat_23L_s": tren23l,
             "DK2_s": dk2, "DK3_s": dk3,
             "goc_re_lon_nhat_do": [(x[1], round(x[0], 1), x[3]) for x in gocre[:10]],
+            "toc_do_doi_huong_do_s": {
+                "lon_nhat": round(w_max, 2),
+                "nguong": TOC_GOC_TOI_DA_DO_S,
+                "so_buoc_lenh": n_lenh19,
+                "so_buoc_co_doi_huong": n_doi,
+                "lech_hdg_engine_so_voi_lenh_do": round(lech_hdg, 2),
+                "so_phep_doi_chieu_hdg": n_dc19,
+                "buoc_tich_phan_engine_s": DT_ENGINE_S,
+                "lon_nhat_10": [(x[1], round(x[0], 2), x[2], x[3], x[4])
+                                for x in w_top],
+                "cach_do": "buoc doi huong giua hai LENH (CRE 0 kt + MOVE) lien "
+                           "tiep chia cho khoang cach gio giua chung, doc tu "
+                           "than .scn; doi chieu voi vet mo phong de chung minh "
+                           "engine bam dung huong duoc lenh — mau doi chieu phai "
+                           "cach lenh it nhat MOT buoc tich phan cua engine "
+                           "(simstack.process() chay truoc simtime.step())",
+            },
             "lan_tu_diem_cho_vao_23L_s": qua_do,
             "fix_truoc_diem_tha": truoc_tha, "fix_ngoai_cua_so": sau_cua_so,
             "mau_mat_dat_ngoai_da_giac": n_ngoai_dg,
@@ -876,6 +1222,58 @@ def main() -> None:                                        # noqa: C901, PLR0912
                 "phai day lui tai t = 0 theo yeu cau 23/12). Thay bang: (i) "
                 "moc roi diem cho gan vao SLOT CHAY DA va doc lap voi moc "
                 "ARR vuot them 23R, (ii) thoi gian chiem dung mat 23L <= 60 s."
+            ),
+            "muc_5_tach_hai_luat_24_12": (
+                "Tach muc 5 thanh HAI luat theo ban chat vat ly (quyet dinh cua "
+                "nguoi dung 24/12, phuong an B). NOI DUOI (cung mot tim duong "
+                "lan): GIU NGUYEN tam-tam >= than + 30 m, KHONG NOI mot chut nao "
+                "— day moi la mien dung cua luat lay tu surfacetaxi.py. GAP NGANG "
+                "(hai tim khac nhau, thanh phan ngang >= thanh phan doc): cham "
+                "theo bam tim <= 45 m (nguong muc 9) + khoa Code F cua cap duong "
+                "lan song song (operating_rules.json > cap_duong_lan_codeF, AIP "
+                "SUP 61/26 muc 2.20, CAAV 12 NOV 2026, co liet ke cap D26/D27). "
+                "Khoang ho dau canh CHI BAO SO LIEU vi khong tim duoc nguong toi "
+                "thieu trong bat ky van ban nao cua repo — dung cach du an da "
+                "chon o muc B11 cua VVDN. Xem docstring `phan_cach_mat_dat` de "
+                "biet day du tieu chi phan loai va so lieu chung minh."
+            ),
+            "muc_5_goc_re_23_12_GIU_NGUYEN_TIEU_CHI": (
+                "Ghi lai de lan sau khong chan doan lai tu dau. Sau khi them "
+                "cung bo cua, muc 5 tut tu du +5,49 m xuong THIEU 1,20 m "
+                "(HVN123/VFC8093 t=1767,75 s). Da soat: ba cu ly tam-tam nho "
+                "nhat cua CA kich ban la 72,9 / 73,3 / 73,6 m va deu la MOT "
+                "hien tuong — hai tau di NGUOC CHIEU gap nhau abeam tren cap "
+                "duong lan san do SONG SONG 'TXL D25' (ca hai lech tim 0,0 m, "
+                "cu ly hai tim duong 73,3 m, do tu taxiway_centerlines.geojson). "
+                "O doan song song, cu ly tam-tam bang dung cu ly thiet ke cua "
+                "hai tim duong nen KHONG phu thuoc lever: ham muc tieu co vung "
+                "bang rong 138 s. Truoc bo cua muc nay dat chi vi cap gap nhau "
+                "o do la hai tau NGAN (A320, yeu cau 67,6 m); sau bo cua la "
+                "A321 (yeu cau 74,5 m) nen 73,3 m thanh thieu. TIEU CHI GIU "
+                "NGUYEN (max chieu dai than + 30 m) — da chung minh van KHA THI "
+                "va da sua o BO SINH: pha `go_lever` tra lai bien do cho cac "
+                "lever thua (HVN307 146 -> 0 s, VJC1282 60 -> 0 s... ma diem so "
+                "khong doi), roi descent thuong tim duoc phuong an 0 vi pham. "
+                "Diem 'ket o cuc bo' truoc do la cuc bo cua KHONG GIAN DA BI "
+                "THU HEP, khong phai cuc bo cua bai toan."
+            ),
+            "muc_19_sua_phep_do_23_12": (
+                "Phep doi chieu phu LECH-HDG-ENGINE cua muc 19 bao 'engine lech "
+                "8,00 do so voi huong duoc lenh' — day la LOI PHEP DO, khong "
+                "phai loi kich ban. Goc: lay MAU DAU TIEN sau moi lenh, trong "
+                "khi Simulation.step() goi simstack.process() TRUOC "
+                "simtime.step(), nen mau ghi o simt = t_s chi phan anh cac lenh "
+                "co moc <= t_s - simdt (0,05 s). Mau roi trong vong mot buoc "
+                "tich phan sau lenh con mang huong cua lenh TRUOC, nen phep so "
+                "cho ra dung MOT buoc doi huong — trung khit voi w_max 8,00 "
+                "do/s. Chung minh: ca 696 ca lech deu o khoang cach mau-lenh "
+                "0,02-0,04 s, 0 ca o >= 0,05 s (9.490 phep so); 696/696 mau "
+                "khop huong lenh TRUOC DO va 696/696 mau KE TIEP khop dung "
+                "huong duoc lenh. VVLT-2CAP bao 0,00 chi vi moc gio lenh MOVE "
+                "cua no roi vao pha khac (khoang cach mau-lenh 0,09 s / 0,25 s). "
+                "Sua: mau doi chieu phai thoa t_N + simdt <= t_mau < t_(N+1) + "
+                "simdt. Tieu chi 2,0 do GIU NGUYEN; them so_phep_doi_chieu_hdg "
+                "de phep doi chieu khong the 'dat' mot cach rong tuech."
             ),
             "muc_18_them_23_12": (
                 "Them phep do goc re tren tuyen lan (<= 120 do, nguong nghiem "

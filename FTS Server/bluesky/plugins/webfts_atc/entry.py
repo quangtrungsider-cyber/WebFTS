@@ -1,0 +1,489 @@
+"""Thực thể (Entity) và các lệnh stack của plugin KSVKL ảo `webfts_atc`.
+
+VÌ SAO LỚP NÀY KHÔNG NẰM TRONG `__init__.py`
+---------------------------------------------
+Bộ dò plugin của engine (`bluesky/core/plugin.py`, `Plugin.find_plugins`) quét
+`plugins/**/*.py`, nên với một plugin dạng gói nó đăng ký tên module là
+``bluesky.plugins.webfts_atc.__init__``. Python **thực thi `__init__.py` hai
+lần** khi import tên đó: một lần làm gói ``bluesky.plugins.webfts_atc``, một lần
+làm module ``...webfts_atc.__init__`` (đã đo thật, hai đối tượng lớp khác nhau).
+
+Hậu quả nếu đặt lớp trong `__init__.py`: lớp được định nghĩa hai lần → hai
+singleton khác nhau. `Command.addcommand` giữ **đối tượng lệnh ĐẦU TIÊN** (chỉ
+in "Attempt to reimplement ..."), nên `VATC_ON` sẽ trỏ vào singleton mồ côi,
+trong khi `init_plugin()` lại dựng singleton thứ hai — vòng lặp 1 Hz chạy trên
+một đối tượng, còn lệnh stack sửa đối tượng kia.
+
+Đặt lớp ở đây thì `from .entry import ...` được `sys.modules` lưu đệm, nên dù
+`__init__.py` chạy hai lần vẫn chỉ có MỘT lớp, MỘT singleton, MỘT bộ lệnh stack.
+
+HÀNG RÀO AN TOÀN
+----------------
+ - Mặc định `enabled = False`. Dòng đầu :meth:`WebftsAtc.update` là
+   ``if not self.enabled: return``.
+ - Toàn bộ `update()` bọc trong `try/except Exception`: lỗi → ghi traceback, tự
+   `enabled = False`, không bao giờ để ngoại lệ thoát ra engine.
+ - Lớp nền này KHÔNG phát huấn lệnh nào. :meth:`WebftsAtc.phat_huan_lenh` là
+   cổng DUY NHẤT để phần sau phát lệnh, và nó ép: chế độ phải được phép phát,
+   lệnh phải nằm trong danh sách cho phép, có giãn cách tối thiểu, có hạn mức
+   mỗi tick, và mọi lệnh đi qua ``bs.stack.stack(...)``.
+ - KHÔNG bao giờ ghi `traf.lat` / `traf.lon` (hay bất kỳ thuộc tính nào trong
+   ``khoa_cung.cam_ghi_truc_tiep_thuoc_tinh``).
+"""
+
+# KHÔNG dùng `from __future__ import annotations` trong tệp này.
+# PEP 563 biến chú thích `arg: 'txt'` thành chuỗi `"'txt'"` (còn nguyên dấu nháy),
+# nên `argparsers.get("'txt'")` trả None → `Parameter.valid` = False → engine
+# LẶNG LẼ BỎ QUA tham số đó khi phân tích dòng lệnh. Đã đo thật: với future
+# import, `VATC_ON VVLT,SHADOW` mất cả hai tham số mà không báo lỗi.
+# Mọi chú thích kiểu hiện đại (`X | None`, `dict[str, Any]`) đều chạy tốt trên
+# Python 3.13 mà không cần future import.
+
+import traceback
+from pathlib import Path
+from typing import Any
+
+import bluesky as bs
+from bluesky import core, stack
+
+from . import config as cfg
+from . import traffic_view as tv
+from .airport_model import AirportModel
+from .app_controller import AppController
+from .clearance_logger import ClearanceLogger
+from .flight_state import FlightStateStore
+
+TEN_PLUGIN = "WEBFTS_ATC"
+
+#: Thư mục nhật ký: FTS Server/output/vatc (cùng gốc với `log_path` ở settings.cfg).
+THU_MUC_NHAT_KY = cfg.THU_MUC_PLUGIN.parents[2] / "output" / "vatc"
+
+#: Cấu hình đường CHC mặc định khi `VATC_ON` không nêu.
+#: C2 là cấu hình danh định chiếm ≈ 75% thời gian (Bảng 26 R2, Thuyết minh V4.1).
+CAU_HINH_CHC_MAC_DINH = "C2"
+
+SAN_BAY_MAC_DINH = "VVLT"
+
+
+class WebftsAtc(core.Entity):
+    """KSVKL ảo cho cụm Long Thành – Tân Sơn Nhất (lớp nền, Milestone 1)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+
+        # --- hàng rào an toàn: TẮT khi khởi động ---
+        self.enabled: bool = False
+        self.che_do: str = "OFF"
+
+        self.san_bay: str = SAN_BAY_MAC_DINH
+        self.cau_hinh_chc: str = CAU_HINH_CHC_MAC_DINH
+        self.phan_cach_nm: float = 0.0
+
+        self.cau_hinh: dict[str, Any] = {}
+        self.khoa_cung: dict[str, Any] = {}
+        self.model: AirportModel | None = None
+        self.flights = FlightStateStore()
+        self.logger = ClearanceLogger(THU_MUC_NHAT_KY)
+
+        self.trang_thai_fua: dict[str, str] = {}
+
+        #: Lớp điều hành (M1–M5). Dựng sau khi đã nạp cấu hình.
+        self.controller: AppController | None = None
+
+        self.so_tick: int = 0
+        self.so_loi: int = 0
+        self.loi_cuoi: str = ""
+        self._lenh_tick_nay: int = 0
+
+        # Nạp cấu hình ngay để `VATC_STATUS` báo được lỗi cấu hình khi còn TẮT.
+        self._nap_cau_hinh_an_toan()
+
+    # ------------------------------------------------------------------
+    # nạp cấu hình
+    # ------------------------------------------------------------------
+
+    def _nap_cau_hinh_an_toan(self) -> str:
+        """Nạp cấu hình, nuốt lỗi và ghi lại. Trả về thông điệp trạng thái."""
+        try:
+            self.cau_hinh = cfg.nap_cau_hinh()
+            self.khoa_cung = dict(self.cau_hinh.get("khoa_cung", {}))
+            self.model = AirportModel.tu_cau_hinh(self.cau_hinh, self.san_bay)
+            self.phan_cach_nm = float(
+                self.cau_hinh.get("phan_cach", {})
+                .get("giam_sat", {})
+                .get("trong_arr_nm", 3.0)
+            )
+            return (
+                f"Đã nạp cấu hình: {self.model.so_lo_diem()} lộ điểm, "
+                f"{len(self.model.danh_sach_chc)} ngưỡng CHC, "
+                f"{len(self.model.danh_sach_khu_cho())} khu chờ."
+            )
+        except Exception as e:  # noqa: BLE001 - nạp cấu hình không được làm sập
+            self.cau_hinh = {}
+            self.khoa_cung = {}
+            self.model = None
+            self.so_loi += 1
+            self.loi_cuoi = f"nạp cấu hình: {e}"
+            return f"LỖI nạp cấu hình: {e}"
+
+    # ------------------------------------------------------------------
+    # vòng lặp 1 Hz — khung + fail-safe
+    # ------------------------------------------------------------------
+
+    @core.timed_function(name="webfts_atc", dt=1.0)
+    def update(self) -> None:
+        """Vòng lặp định kỳ 1 Hz.
+
+        Thứ tự: đồng bộ bảng trạng thái → chụp ảnh giao thông (chỉ đọc) → giao
+        cho :class:`app_controller.AppController` chạy M1–M5. Toàn bộ bọc trong
+        `try/except`: lỗi của lớp điều hành làm plugin TỰ TẮT, không bao giờ làm
+        sập engine.
+        """
+        if not self.enabled:
+            return
+        try:
+            self._lenh_tick_nay = 0
+            self.so_tick += 1
+            t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+            self._dong_bo_traffic(t_sim)
+            if self.controller is not None:
+                self.controller.tick(t_sim, tv.chup(getattr(bs, "traf", None)))
+        except Exception:  # noqa: BLE001 - fail-safe: KHÔNG BAO GIỜ làm sập server
+            self._tu_tat_vi_loi()
+
+    def _dong_bo_traffic(self, t_sim: float = 0.0) -> None:
+        """Gỡ khỏi bảng trạng thái những tàu bay engine đã xoá."""
+        traf = getattr(bs, "traf", None)
+        dang_co = set(getattr(traf, "id", ()) or ())
+        da_bo = self.flights.dong_bo_voi(dang_co)
+        if da_bo and self.controller is not None:
+            for cs in da_bo:
+                self.controller.quen_tau_bay(cs, t_sim)
+
+    def _tu_tat_vi_loi(self) -> None:
+        """Ghi traceback và TỰ TẮT. Không ném lại ngoại lệ."""
+        self.so_loi += 1
+        tb = traceback.format_exc()
+        self.loi_cuoi = tb.strip().splitlines()[-1] if tb else "không rõ"
+        self.enabled = False
+        self.che_do = "OFF"
+        print(f"[webfts_atc] LỖI trong vòng lặp 1 Hz — tự TẮT plugin:\n{tb}")
+        try:
+            stack.stack("ECHO [webfts_atc] Lỗi trong vòng lặp — plugin đã TỰ TẮT.")
+        except Exception:  # noqa: BLE001 - ngay cả ECHO cũng không được làm sập
+            pass
+
+    # ------------------------------------------------------------------
+    # RESET / IC — xoá sạch state
+    # ------------------------------------------------------------------
+
+    @core.timed_function(name="webfts_atc.reset", hook="reset")
+    def on_reset(self) -> None:
+        """Hook `reset` của engine — chạy khi `RESET` và khi `IC` nạp kịch bản mới."""
+        try:
+            self.enabled = False
+            self.che_do = "OFF"
+            self.flights.xoa_sach()
+            self.logger.xoa_sach()
+            self.trang_thai_fua.clear()
+            if self.controller is not None:
+                self.controller.xoa_sach()
+            self.so_tick = 0
+            self._lenh_tick_nay = 0
+        except Exception:  # noqa: BLE001
+            print(
+                f"[webfts_atc] Lỗi khi xoá state lúc RESET:\n{traceback.format_exc()}"
+            )
+
+    # ------------------------------------------------------------------
+    # cổng phát huấn lệnh DUY NHẤT
+    # ------------------------------------------------------------------
+
+    def phat_huan_lenh(
+        self, callsign: str, lenh: str, tham_so: str = "", ly_do: str = ""
+    ) -> bool:
+        """Cổng DUY NHẤT để phát huấn lệnh. Trả về True nếu đã thực sự phát.
+
+        Ép đủ năm điều kiện, bất kỳ điều nào trượt cũng chỉ ghi nhật ký với
+        ``da_phat=False``:
+
+        1. Plugin đang bật.
+        2. Chế độ được phép phát (``RULE_ONLY``/``HYBRID_AI``; ``SHADOW`` thì
+           không).
+        3. ``lenh`` nằm trong ``khoa_cung.lenh_duoc_phep`` **và** trong
+           :data:`config.LENH_DUOC_PHEP_TOI_DA`.
+        4. Chưa vượt hạn mức lệnh của tick.
+        5. Đủ giãn cách tối thiểu kể từ huấn lệnh trước của chính tàu bay đó.
+        """
+        lenh = (lenh or "").strip().upper()
+        callsign = (callsign or "").strip().upper()
+        t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        st = self.flights.lay(callsign)
+
+        def _tu_choi(vi_sao: str) -> bool:
+            self.logger.ghi(
+                t_sim=t_sim,
+                callsign=callsign,
+                lenh=lenh,
+                tham_so=tham_so,
+                che_do=self.che_do,
+                da_phat=False,
+                pha=st.pha.value if st else "",
+                ly_do=f"{ly_do} | từ chối: {vi_sao}" if ly_do else f"từ chối: {vi_sao}",
+            )
+            if st is not None:
+                st.ghi_huan_lenh(t_sim, lenh, tham_so, da_phat=False, ghi_chu=vi_sao)
+            return False
+
+        if not self.enabled:
+            return _tu_choi("plugin đang TẮT")
+
+        duoc_phep = set(self.khoa_cung.get("lenh_duoc_phep", ()))
+        if lenh not in duoc_phep or lenh not in cfg.LENH_DUOC_PHEP_TOI_DA:
+            return _tu_choi(f"lệnh {lenh!r} không nằm trong danh sách cho phép")
+
+        if not cfg.che_do_duoc_phat_lenh(self.che_do):
+            return _tu_choi(f"chế độ {self.che_do} không phát lệnh")
+
+        han_muc = int(self.khoa_cung.get("so_lenh_toi_da_moi_tick", 8))
+        if self._lenh_tick_nay >= han_muc:
+            return _tu_choi(f"đã đạt hạn mức {han_muc} lệnh/tick")
+
+        gian_cach = float(
+            self.khoa_cung.get("giay_toi_thieu_giua_hai_huan_lenh_cung_tau", 5.0)
+        )
+        if st is not None and not st.du_gian_cach_huan_lenh(t_sim, gian_cach):
+            return _tu_choi(f"chưa đủ giãn cách {gian_cach:g} s")
+
+        chuoi = f"{lenh} {callsign} {tham_so}".strip()
+        bs.stack.stack(chuoi)
+        self._lenh_tick_nay += 1
+        self.logger.ghi(
+            t_sim=t_sim,
+            callsign=callsign,
+            lenh=lenh,
+            tham_so=tham_so,
+            che_do=self.che_do,
+            da_phat=True,
+            pha=st.pha.value if st else "",
+            ly_do=ly_do,
+        )
+        if st is not None:
+            st.ghi_huan_lenh(t_sim, lenh, tham_so, da_phat=True, ghi_chu=ly_do)
+        return True
+
+    # ------------------------------------------------------------------
+    # lệnh stack
+    # ------------------------------------------------------------------
+
+    @stack.command(name="VATC_ON")
+    def vatc_on(
+        self,
+        airport: "txt" = SAN_BAY_MAC_DINH,  # noqa: F821
+        mode: "txt" = "SHADOW",  # noqa: F821
+        sep: float = -1.0,
+        cfgcode: "txt" = "",  # noqa: F821
+    ):
+        """VATC_ON airport,mode,[sep],[cfg] — bật KSVKL ảo.
+
+        airport : VVLT | VVTS
+        mode    : OFF | SHADOW | RULE_ONLY | HYBRID_AI
+        sep     : phân cách giám sát tối thiểu (NM); bỏ qua = lấy từ cấu hình
+        cfg     : cấu hình đường CHC C1..C4; bỏ qua = C2 (danh định ≈ 75%)
+        """
+        try:
+            che_do = cfg.chuan_hoa_che_do(mode)
+        except cfg.LoiCauHinh as e:
+            return False, str(e)
+
+        icao = (airport or "").strip().upper()
+        ds_san_bay = list(self.cau_hinh.get("san_bay", {}))
+        if not self.cau_hinh:
+            thong_diep = self._nap_cau_hinh_an_toan()
+            if self.model is None:
+                return False, f"Không bật được: {thong_diep}"
+            ds_san_bay = list(self.cau_hinh.get("san_bay", {}))
+        if icao not in ds_san_bay:
+            return False, (
+                f"Sân bay {icao!r} không có trong cấu hình. "
+                f"Hợp lệ: {', '.join(sorted(ds_san_bay))}"
+            )
+
+        ma_cfg = (cfgcode or CAU_HINH_CHC_MAC_DINH).strip().upper()
+
+        try:
+            model = AirportModel.tu_cau_hinh(self.cau_hinh, icao)
+        except Exception as e:  # noqa: BLE001
+            return False, f"Không dựng được mô hình sân bay {icao}: {e}"
+
+        if model.cau_hinh_chc(ma_cfg) is None:
+            return False, (
+                f"Cấu hình đường CHC {ma_cfg!r} không có. "
+                f"Hợp lệ: {', '.join(model.danh_sach_cau_hinh)}"
+            )
+
+        self.model = model
+        self.san_bay = icao
+        self.cau_hinh_chc = ma_cfg
+        self.che_do = che_do
+        # Lớp điều hành phải dựng LẠI: nó giữ tham chiếu tới mô hình sân bay và
+        # tới ma trận phân cách đọc từ cấu hình, cả hai vừa đổi.
+        self.controller = AppController(self)
+        if sep is not None and sep > 0:
+            self.phan_cach_nm = float(sep)
+        self.enabled = che_do != "OFF"
+        self.so_loi = 0
+        self.loi_cuoi = ""
+        # Bật lại = bắt đầu hạn mức lệnh mới. Nếu không đặt lại, hạn mức còn sót
+        # từ tick trước sẽ chặn hết lệnh cho tới khi `update()` chạy lượt kế.
+        self._lenh_tick_nay = 0
+
+        if self.enabled and not self.logger.dang_mo:
+            self.logger.bat_dau(nhan=f"{icao}_{che_do}")
+
+        ha, cat = model.chc_dang_dung(ma_cfg)
+        dong = [
+            f"[webfts_atc] BẬT — {icao}, chế độ {che_do}, cấu hình {ma_cfg} "
+            f"(hạ {ha or '?'} / cất {cat or '?'}), phân cách {self.phan_cach_nm:g} NM.",
+            f"Lộ điểm {model.so_lo_diem()} · ngưỡng CHC {len(model.danh_sach_chc)} "
+            f"· khu chờ {len(model.danh_sach_khu_cho())}.",
+        ]
+        if che_do == "SHADOW":
+            dong.append("SHADOW: chỉ ghi nhật ký huấn lệnh dự kiến, KHÔNG phát lệnh.")
+        if che_do == "HYBRID_AI":
+            dong.append(cfg.tom_tat_env())
+        if self.logger.duong_dan is not None:
+            dong.append(f"Nhật ký: {self.logger.duong_dan}")
+        truc = self.controller.truc()
+        mo_ta_truc = (
+            f"{truc.ten} {truc.huong_vao_deg:.2f}° (phía Nam = "
+            f"{'phải' if truc.dau_nam > 0 else 'trái'} trục kéo dài)"
+            if truc is not None
+            else "KHÔNG dựng được"
+        )
+        dong.append(
+            f"Lớp điều hành M1–M5: IF {self.controller.ten_if() or '?'} · trục "
+            f"{mo_ta_truc}. runway_swing và lớp AI thuộc phần sau."
+        )
+        for c in model.canh_bao():
+            dong.append(f"CẢNH BÁO {c}")
+        return True, "\n".join(dong)
+
+    @stack.command(name="VATC_OFF")
+    def vatc_off(self):
+        """VATC_OFF — tắt KSVKL ảo và đóng nhật ký."""
+        da_bat = self.enabled
+        self.enabled = False
+        self.che_do = "OFF"
+        self.logger.dong()
+        return True, (
+            "[webfts_atc] ĐÃ TẮT."
+            if da_bat
+            else "[webfts_atc] Vốn đã tắt (không làm gì)."
+        )
+
+    @stack.command(name="VATC_STATUS")
+    def vatc_status(self):
+        """VATC_STATUS — báo trạng thái KSVKL ảo."""
+        dong = [
+            f"[webfts_atc] enabled={self.enabled} · chế độ={self.che_do} "
+            f"· sân bay={self.san_bay} · cấu hình CHC={self.cau_hinh_chc} "
+            f"· phân cách={self.phan_cach_nm:g} NM",
+            f"Tick 1 Hz đã chạy: {self.so_tick} · lỗi: {self.so_loi}"
+            + (f" · lỗi cuối: {self.loi_cuoi}" if self.loi_cuoi else ""),
+        ]
+        if self.model is None:
+            dong.append("Cấu hình: CHƯA NẠP ĐƯỢC.")
+        else:
+            dong.append(
+                f"Cấu hình: {self.model.so_lo_diem()} lộ điểm · "
+                f"ngưỡng CHC {', '.join(self.model.danh_sach_chc)} · "
+                f"khu chờ {len(self.model.danh_sach_khu_cho())} "
+                f"(cửa vào TMC {len(self.model.danh_sach_khu_cho('cua_vao_tmc'))})"
+            )
+        dong.append(
+            f"Chuyến bay đang theo dõi: {len(self.flights)} {self.flights.dem_theo_pha()}"
+        )
+        dong.append(
+            f"Nhật ký: {self.logger.so_luong()} bản ghi "
+            f"({self.logger.so_luong(chi_da_phat=True)} đã phát) · "
+            f"tệp={self.logger.duong_dan or '—'}"
+        )
+        if self.trang_thai_fua:
+            dong.append(f"FUA: {self.trang_thai_fua}")
+        if self.controller is not None:
+            dong.extend(self.controller.tom_tat())
+        if self.che_do == "HYBRID_AI":
+            dong.append(cfg.tom_tat_env())
+        return True, "\n".join(dong)
+
+    @stack.command(name="VATC_FUA")
+    def vatc_fua(self, zone: "txt" = "", state: "txt" = ""):  # noqa: F821
+        """VATC_FUA zone,state — đặt trạng thái khu vực quân sự (FUA).
+
+        zone  : VVR19 | KV466C | KV88 | VVD32 | ... (xem Bảng 32 Thuyết minh V4.1)
+        state : ON | OFF  (Xanh = OFF/không hoạt động; Vàng-Đỏ = ON/hoạt động)
+        """
+        if not zone:
+            if not self.trang_thai_fua:
+                return True, "[webfts_atc] Chưa đặt trạng thái FUA nào (mặc định: OFF)."
+            return True, "[webfts_atc] FUA: " + ", ".join(
+                f"{k}={v}" for k, v in sorted(self.trang_thai_fua.items())
+            )
+
+        z = zone.strip().upper()
+        s = (state or "").strip().upper()
+        if s in ("XANH",):
+            s = "OFF"
+        elif s in ("VANG", "DO", "VÀNG", "ĐỎ"):
+            s = "ON"
+        if s not in ("ON", "OFF"):
+            return False, f"Trạng thái {state!r} không hợp lệ. Dùng ON hoặc OFF."
+
+        self.trang_thai_fua[z] = s
+        dong = [f"[webfts_atc] FUA {z} = {s}."]
+
+        # Khu chờ thay thế khi khu vực quân sự hoạt động (Bảng 30/32, TC-06).
+        thay_the = {"KV466C": "TEGAR", "KV88": "AKVUK", "VVR19": "VAVLA"}
+        diem = thay_the.get(z)
+        if diem and self.model is not None:
+            moi = self.model.thay_the_fua(diem)
+            if moi:
+                dong.append(
+                    f"Khu chờ {diem} "
+                    + (
+                        f"KHÔNG dùng được → chuyển {moi}."
+                        if s == "ON"
+                        else f"dùng được trở lại (thay vì {moi})."
+                    )
+                )
+        dong.append(
+            "Trạng thái này được `holding_stack.chon_diem` dùng ngay: cửa vào có "
+            "khu vực quân sự ĐANG hoạt động bị loại khỏi danh sách khu chờ."
+        )
+        return True, "\n".join(dong)
+
+    @stack.command(name="VATC_SWING_RWY")
+    def vatc_swing_rwy(self, cfgcode: "txt" = ""):  # noqa: F821
+        """VATC_SWING_RWY cfg — đổi hướng/cấu hình đường CHC (CHƯA hiện thực)."""
+        return False, (
+            "[webfts_atc] VATC_SWING_RWY chưa hiện thực (thuộc runway_swing, "
+            "Milestone 1 phần sau). Lớp nền chỉ đăng ký sẵn tên lệnh."
+        )
+
+    @stack.command(name="VATC_ASK")
+    def vatc_ask(self, cauhoi: "string" = ""):  # noqa: F821
+        """VATC_ASK <câu hỏi> — hỏi KSVKL ảo bằng ngôn ngữ tự nhiên (CHƯA hiện thực)."""
+        return False, (
+            "[webfts_atc] VATC_ASK chưa hiện thực (cần chế độ HYBRID_AI và lớp "
+            "đối thoại ở phần sau). Lớp nền chỉ đăng ký sẵn tên lệnh."
+        )
+
+
+def tao_cau_hinh_plugin() -> dict[str, str]:
+    """Dict cấu hình mà `init_plugin()` phải trả về."""
+    return {"plugin_name": TEN_PLUGIN, "plugin_type": "sim"}
+
+
+def thu_muc_nhat_ky() -> Path:
+    return THU_MUC_NHAT_KY

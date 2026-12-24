@@ -1,0 +1,469 @@
+"""M3 — Ba tầng điều hành theo độ trễ của KSVKL ảo.
+
+Đầu vào duy nhất là ``trễ = STA − ETA_free`` do :mod:`aman_sequencer` tính::
+
+      10 s < trễ ≤  90 s   tầng 1  `SPD` trong dải biên dạng tốc độ V4.1
+      90 s < trễ ≤ 240 s   tầng 2  bám mạch IAF→IF + vectoring tinh chỉnh ngắn
+                                   30–45° CHỈ về phía Nam, nhập lại bằng
+                                   `DIRECT` với góc cắt ≤ 30°
+           trễ > 240 s     tầng 3  Holding Stack đa tầng (xem `holding_stack`)
+
+Ba tầng là **thang liên tục**, không phải ba nhánh rời: tàu bay đi lên tầng 2 chỉ
+sau khi `SPD` đã ở sàn dải (vì trễ phải vượt 90 s mới tới đó), và đi lên tầng 3
+chỉ khi vector cũng không đủ. Khi trễ tụt lại, tầng 2 tự `DIRECT` nhập lại mạch
+và tầng 1 trả tốc độ về trần.
+
+Mô-đun **không phát lệnh trực tiếp**: mọi thứ qua `AppController.phat`/`dat_*`.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from . import traffic_view as tv
+from .airport_model import cu_ly_nm, phuong_vi_deg
+from .control_params import (
+    DEM_BAM_DUOI_NM,
+    DUNG_SAI_NHAP_LAI_S,
+    GOC_CAT_TOI_DA_DEG,
+    GS_CHOT_DANH_DINH_KT,
+    GS_TOI_THIEU_KT,
+    KHONG_VECTOR_TRONG_NM,
+    SPD_BASE_KT,
+    SPD_CHOT_KT,
+    SPD_DUOI_FL100_KT,
+    SPD_ROI_KHU_CHO_KT,
+    TAM_KHONG_CHE_KHU_CHO_NM,
+    THIEU_PHAI_CHO_NM,
+    TRA_QUYEN_TOC_DO_NM,
+    TRE_TANG1_S,
+    TRE_TANG2_S,
+    TRE_TANG3_S,
+    VAO_CHO_TRONG_NM,
+    VECTOR_GOC_MAX_DEG,
+    VECTOR_GOC_MIN_DEG,
+    VECTOR_NGOAI_IAF_NM,
+    VECTOR_TOI_DA_S,
+)
+
+
+def _ke(x: float, a: float, b: float) -> float:
+    return 0.0 if b <= a else max(0.0, min(1.0, (x - a) / (b - a)))
+
+
+class TangDieuHanh:
+    """Ba tầng điều hành theo độ trễ. Dựng với tham chiếu ngược tới bộ điều hành."""
+
+    def __init__(self, ctl: Any) -> None:
+        self.ctl = ctl
+
+    def dai_toc_do(self, tb: tv.TauBay, d_thr: float) -> tuple[float, float]:
+        """(trần, sàn) tốc độ theo biên dạng V4.1 tại vị trí hiện tại.
+
+        Trên FL100 hồ sơ V4.1 KHÔNG công bố giới hạn nào; ở đây vẫn áp trần
+        250 kt của dải dưới FL100 — áp sớm một giới hạn đã công bố thì luôn tuân
+        thủ, còn bịa một trị số cao hơn thì không có căn cứ.
+        """
+        ctl = self.ctl
+        d_fap = ctl.cu_ly_chot_nm()
+        d_if = d_fap + ctl.d_giua_nm
+        if d_thr <= TRA_QUYEN_TOC_DO_NM:
+            return SPD_CHOT_KT, SPD_CHOT_KT
+        if d_thr <= d_fap:
+            return SPD_BASE_KT, SPD_CHOT_KT
+        if d_thr <= d_if:
+            return SPD_ROI_KHU_CHO_KT, SPD_BASE_KT
+        tran = SPD_DUOI_FL100_KT
+        v = self._khong_che_khu_cho(tb)
+        if v:
+            tran = min(tran, v)
+        return tran, SPD_ROI_KHU_CHO_KT
+
+    def _khong_che_khu_cho(self, tb: tv.TauBay) -> float | None:
+        """Khống chế tốc độ của cửa vào TMC (Bảng 38), nếu đang trong tầm."""
+        ctl = self.ctl
+        if ctl.atc.model is None:
+            return None
+        c = ctl.cho.trang_thai(tb.callsign)
+        diem = c.diem if c is not None else None
+        if diem is None:
+            khu = ctl.cho.chon_diem(tb, ctl.atc.trang_thai_fua)
+            if khu is None or khu.lat is None:
+                return None
+            if cu_ly_nm(tb.lat, tb.lon, khu.lat, khu.lon) > TAM_KHONG_CHE_KHU_CHO_NM:
+                return None
+            v = getattr(khu, "toc_do_toi_da_kt_ias", None)
+            return float(v) if v else None
+        h = ctl.atc.model.khu_cho(diem)
+        v = getattr(h, "toc_do_toi_da_kt_ias", None) if h else None
+        return float(v) if v else None
+
+    # ------------------------------------------------------------------
+
+    def chay(
+        self,
+        t_sim: float,
+        arr: dict[str, tv.TauBay],
+        truc: tv.TrucCHC,
+        ten_if: str,
+        da_xu_ly: set[str],
+    ) -> None:
+        ctl = self.ctl
+        thieu = self._thieu_phan_cach(arr, truc)
+        for cs, tb in arr.items():
+            if cs in da_xu_ly:
+                continue
+            tre = ctl.aman.tre_s(cs)
+            d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
+            khu = ctl.cho.chon_diem(tb, ctl.atc.trang_thai_fua, truc)
+            d_iaf = (
+                truc.cu_ly_toi_nguong_nm(khu.lat, khu.lon)
+                if khu is not None and khu.lat is not None
+                else d_thr
+            )
+            trong_vector = (
+                KHONG_VECTOR_TRONG_NM < d_thr <= d_iaf + VECTOR_NGOAI_IAF_NM
+            )
+            gan_khu_cho = (
+                khu is not None
+                and khu.lat is not None
+                and cu_ly_nm(tb.lat, tb.lon, khu.lat, khu.lon) <= VAO_CHO_TRONG_NM
+            )
+            # Hai lý do phải vào vòng chờ: độ trễ vượt tầng 3, hoặc thiếu phân
+            # cách nối đuôi nhiều quá để `SPD` kịp mở ra trước IF.
+            #
+            # ĐIỀU KIỆN CẦN: không còn bị M1 khoá độ cao. Vào khu chờ nghĩa là
+            # **hạ xuống tầng chờ**, mà chiếc đang bị khoá thì bên dưới nó còn
+            # chiếc khác trong vòng 6 NM — hạ xuống là cắt qua mực của chiếc đó.
+            # Đã đo: một chuyến ở 16000 ft nhận tầng chờ 8000 ft trong khi chiếc
+            # ở 15000 ft chỉ cách 0,8 NM; phân cách đứng tụt từ 1000 ft xuống
+            # 759 ft. Chiếc bị khoá phải chờ M1 giải toả (chiếc dưới hạ đi trước)
+            # rồi mới tới lượt — đúng trình tự "hạ độ cao theo đàn".
+            thieu_nm = thieu.get(cs, 0.0)
+            phai_cho = tre > TRE_TANG3_S or thieu_nm > THIEU_PHAI_CHO_NM
+            if ctl.cho.dang_cho(cs):
+                self._vong_cho(t_sim, cs, tb, ten_if, tre, da_xu_ly)
+            elif phai_cho and gan_khu_cho and d_thr > KHONG_VECTOR_TRONG_NM:
+                if not self._vao_vong_cho(t_sim, cs, tb, khu, tre, da_xu_ly):
+                    self._vector(t_sim, cs, tb, truc, ten_if, tre, da_xu_ly)
+            elif tre > TRE_TANG2_S and trong_vector:
+                self._vector(t_sim, cs, tb, truc, ten_if, tre, da_xu_ly)
+            else:
+                self._toc_do(t_sim, cs, tb, truc, ten_if, tre, thieu_nm, da_xu_ly)
+
+    def _thieu_phan_cach(
+        self, arr: dict[str, tv.TauBay], truc: tv.TrucCHC
+    ) -> dict[str, float]:
+        """Mỗi tàu bay còn THIẾU bao nhiêu NM phân cách với chiếc ngay trước nó.
+
+        Đây là vòng phản hồi TRỰC TIẾP trên cự ly nối đuôi thật, bù cho chỗ yếu
+        cố hữu của điều khiển theo độ trễ: ``ETA_free`` tính bằng tốc độ đối đất
+        tức thời nên tàu bay cao hơn luôn có ETA sớm hơn, và bộ điều khiển tỉ lệ
+        trên độ trễ luôn còn sai số thường trực. Đã đo trên kịch bản ứng suất:
+        chỉ dùng độ trễ thì 5 chuyến tới 30 NM trước ngưỡng vẫn chỉ cách nhau
+        2,5 NM. Thiếu phân cách ⇒ tầng 1 ép thẳng xuống SÀN dải tốc độ.
+        """
+        theo_d = sorted(
+            arr.values(), key=lambda t: truc.cu_ly_toi_nguong_nm(t.lat, t.lon)
+        )
+        ra: dict[str, float] = {}
+        for i in range(1, len(theo_d)):
+            truoc, sau = theo_d[i - 1], theo_d[i]
+            yeu_cau = self.ctl.ma_tran.phan_cach_nm(
+                truoc.hang_nhieu_dong, sau.hang_nhieu_dong
+            )
+            sep = cu_ly_nm(sau.lat, sau.lon, truoc.lat, truoc.lon)
+            ra[sau.callsign] = max(0.0, yeu_cau + DEM_BAM_DUOI_NM - sep)
+        return ra
+
+    # -- tầng 1: tốc độ ----------------------------------------------------
+
+    def _toc_do(
+        self,
+        t_sim: float,
+        cs: str,
+        tb: tv.TauBay,
+        truc: tv.TrucCHC,
+        ten_if: str,
+        tre: float,
+        thieu_nm: float,
+        da_xu_ly: set[str],
+    ) -> None:
+        """Hấp thụ trễ bằng `SPD` trong dải biên dạng tốc độ V4.1."""
+        ctl = self.ctl
+        st = ctl.tt(cs)
+        if st.dang_vector and self._nhap_lai_mach(
+            t_sim, cs, tb, truc, ten_if, da_xu_ly
+        ):
+            return
+        d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
+        if d_thr <= TRA_QUYEN_TOC_DO_NM:
+            self._tra_quyen_toc_do(t_sim, cs, da_xu_ly)
+            return
+        tran, san = ctl.dai_toc_do(tb, d_thr)
+        if thieu_nm > 0.0:
+            muc_tieu = san
+            ly_do = (
+                f"M3-T1 bám đuôi: còn thiếu {thieu_nm:.1f} NM phân cách → sàn "
+                f"{san:.0f} kt (trễ {tre:+.0f}s, {d_thr:.1f} NM trước ngưỡng)"
+            )
+        else:
+            muc_tieu = tran - _ke(tre, TRE_TANG1_S, TRE_TANG2_S) * (tran - san)
+            ly_do = (
+                f"M3-T1 trễ {tre:+.0f}s → {muc_tieu:.0f} kt (dải {san:.0f}–"
+                f"{tran:.0f} kt, {d_thr:.1f} NM trước ngưỡng)"
+            )
+        if ctl.dat_spd(t_sim, cs, muc_tieu, ly_do):
+            da_xu_ly.add(cs)
+
+    def _tra_quyen_toc_do(self, t_sim: float, cs: str, da_xu_ly: set[str]) -> None:
+        """Trong 4 NM: trả quyền tốc độ cho `VNAV` bằng một lệnh `VNAV ON`.
+
+        BẮT BUỘC, không phải tuỳ chọn. `autopilot.selspdcmd` đặt
+        ``swvnavspd = False``, nên sau bất kỳ lệnh `SPD` nào tàu bay **bỏ qua mọi
+        khống chế tốc độ trên lộ trình** (bẫy 4.1 của HUONG_DAN_TAO_KICH_BAN.md).
+        Nếu không trả quyền, tàu bay sẽ giữ 160 kt qua ngưỡng rồi chạy tiếp
+        160 kt trên đường CHC tới lộ điểm cuối và bị engine xoá — tức là "hạ
+        cánh" mà không bao giờ dừng. `autopilot.setVNAV` đặt lại
+        ``swvnavspd = True``, trả tàu bay về biên dạng tốc độ của chính loại nó.
+        """
+        ctl = self.ctl
+        st = ctl.tt(cs)
+        if st.spd_kt is None:
+            return
+        if ctl.phat(
+            t_sim,
+            cs,
+            "VNAV",
+            "ON",
+            f"M3-T1 trong {TRA_QUYEN_TOC_DO_NM:g} NM: trả quyền tốc độ cho VNAV "
+            "(biên dạng tiếp cận theo loại tàu bay)",
+        ):
+            st.spd_kt = None
+            da_xu_ly.add(cs)
+
+    # -- tầng 2: vectoring tinh chỉnh ngắn ---------------------------------
+
+    def _vector(
+        self,
+        t_sim: float,
+        cs: str,
+        tb: tv.TauBay,
+        truc: tv.TrucCHC,
+        ten_if: str,
+        tre: float,
+        da_xu_ly: set[str],
+    ) -> None:
+        ctl = self.ctl
+        st = ctl.tt(cs)
+        if st.dang_vector:
+            self._nhap_lai_mach(t_sim, cs, tb, truc, ten_if, da_xu_ly)
+            return
+        if tb.da_qua(ten_if):
+            # Đã qua IF: tuyệt đối không vector nữa, nếu không `DIRECT` nhập lại
+            # sẽ kéo tàu bay NGƯỢC về phía IF, tức là vượt qua ngưỡng rồi quay
+            # lại — đã đo: 3/7 chuyến bay vòng ra tới 91 NM phía Bắc trục.
+            self._toc_do(t_sim, cs, tb, truc, ten_if, tre, 0.0, da_xu_ly)
+            return
+        p = ctl.atc.model.lo_diem(ten_if) if ctl.atc.model else None
+        hdg_goc = (
+            phuong_vi_deg(tb.lat, tb.lon, p.lat, p.lon) if p is not None else tb.trk_deg
+        )
+        goc = VECTOR_GOC_MIN_DEG + (VECTOR_GOC_MAX_DEG - VECTOR_GOC_MIN_DEG) * _ke(
+            tre, TRE_TANG2_S, TRE_TANG3_S
+        )
+        h = truc.huong_lech_ve_nam(hdg_goc, goc)
+        if not ctl.huong_an_toan(truc, tb, h):
+            # Luật cứng TC-20 chặn: không có hướng nào giữ được phía Nam trục →
+            # quay về tầng 1, thà chậm hơn là cắt lên phía Bắc.
+            self._toc_do(t_sim, cs, tb, truc, ten_if, tre, 0.0, da_xu_ly)
+            return
+        if ctl.dat_hdg(
+            t_sim,
+            cs,
+            h,
+            f"M3-T2 trễ {tre:+.0f}s → vector {goc:.0f}° PHÍA NAM trục (lệch Nam "
+            f"hiện tại {truc.lech_nam_nm(tb.lat, tb.lon):+.1f} NM)",
+        ):
+            st.dang_vector = True
+            st.t_vector_s = t_sim
+            da_xu_ly.add(cs)
+
+    def _nhap_lai_mach(
+        self,
+        t_sim: float,
+        cs: str,
+        tb: tv.TauBay,
+        truc: tv.TrucCHC,
+        ten_if: str,
+        da_xu_ly: set[str],
+    ) -> bool:
+        """Đo ``ETA_if_direct_now`` rồi `DIRECT` nhập lại mạch, góc cắt ≤ 30°.
+
+        Chống overshoot bằng hai lớp: (1) chỉ `DIRECT` khi hướng tới IF đã lệch
+        trục không quá 30°, (2) nếu còn lệch hơn thì dẫn về đúng hướng cắt 30°
+        trước — và hướng đó vẫn phải qua luật cứng TC-20.
+        """
+        ctl = self.ctl
+        st = ctl.tt(cs)
+        vt = ctl.aman.lay(cs)
+        p = ctl.atc.model.lo_diem(ten_if) if ctl.atc.model else None
+        if p is None or vt is None:
+            return False
+        d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
+        if d_thr <= ctl.cu_ly_if_nm() or tb.da_qua(ten_if):
+            # Trong IF hoặc đã qua IF: không `DIRECT` ngược về IF nữa. `LNAV ON`
+            # cho tàu bay tự bắt lại lộ điểm đang hoạt động của chính nó.
+            if ctl.phat(
+                t_sim, cs, "LNAV", "ON",
+                f"M3-T2 kết thúc vector trong IF ({d_thr:.1f} NM): trả lại LNAV "
+                "theo mạch bay, không DIRECT ngược về IF",
+            ):
+                st.dang_vector = False
+                st.hdg_deg = None
+                da_xu_ly.add(cs)
+                return True
+            return False
+        gs = max(tb.gs_kt, GS_TOI_THIEU_KT)
+        eta_direct = (
+            t_sim
+            + cu_ly_nm(tb.lat, tb.lon, p.lat, p.lon) / gs * 3600.0
+            + ctl.cu_ly_if_nm() / GS_CHOT_DANH_DINH_KT * 3600.0
+        )
+        qua_han = (t_sim - st.t_vector_s) > VECTOR_TOI_DA_S
+        if eta_direct < vt.sta_s - DUNG_SAI_NHAP_LAI_S and not qua_han:
+            return False
+        brg = phuong_vi_deg(tb.lat, tb.lon, p.lat, p.lon)
+        lech = tv.lech_goc(brg, truc.huong_vao_deg)
+        if lech <= GOC_CAT_TOI_DA_DEG:
+            if tb.chi_so_lo_diem(ten_if) < 0:
+                return False
+            if ctl.phat(
+                t_sim,
+                cs,
+                "DIRECT",
+                ten_if,
+                f"M3-T2 nhập lại mạch: ETA_if_direct_now còn "
+                f"{eta_direct - t_sim:.0f}s ≥ STA còn {vt.sta_s - t_sim:.0f}s, "
+                f"góc cắt {lech:.0f}° ≤ {GOC_CAT_TOI_DA_DEG:.0f}°"
+                + (f" (ÉP sau {VECTOR_TOI_DA_S:.0f}s vector)" if qua_han else ""),
+            ):
+                st.dang_vector = False
+                st.hdg_deg = None
+                da_xu_ly.add(cs)
+                return True
+            return False
+        # Hướng cắt lại phải đi VỀ trục, không phải ra xa trục — xem ghi chú ở
+        # `TrucCHC.huong_lech_ve_nam` về lỗi đã đo được khi dùng nhầm hàm.
+        h = truc.huong_ve_truc(truc.huong_vao_deg, GOC_CAT_TOI_DA_DEG)
+        if ctl.huong_an_toan(truc, tb, h) and ctl.dat_hdg(
+            t_sim,
+            cs,
+            h,
+            f"M3-T2 dẫn về góc cắt {GOC_CAT_TOI_DA_DEG:.0f}° (hướng tới {ten_if} "
+            f"đang lệch trục {lech:.0f}°)",
+        ):
+            da_xu_ly.add(cs)
+            return True
+        return False
+
+    # -- tầng 3: vòng chờ --------------------------------------------------
+
+    def _vao_vong_cho(
+        self,
+        t_sim: float,
+        cs: str,
+        tb: tv.TauBay,
+        khu: Any,
+        tre: float,
+        da_xu_ly: set[str],
+    ) -> bool:
+        """Nhận tàu bay vào Holding Stack và cấp tầng thấp nhất còn trống."""
+        ctl = self.ctl
+        if khu is None:
+            return False
+        # Đang bị M1 khoá tầng thì xin GIỮ NGUYÊN mực đó: hạ xuống tầng đáy là
+        # cắt qua mực của những chiếc cùng cụm bên dưới.
+        st_m1 = ctl.tt(cs)
+        muc_xin = int(
+            st_m1.muc_khoa_ft
+            if st_m1.khoa_ha_do_cao and st_m1.muc_khoa_ft
+            else round(tb.alt_ft / 1000.0) * 1000.0
+        )
+        c = ctl.cho.nhan(cs, khu, tb, t_sim, muc_mong_muon=muc_xin)
+        if c is None:
+            return False  # hết cả tầng TMC lẫn tầng ACC → tầng 2 lo tiếp
+        ly_do = (
+            f"M3-T3 trễ {tre:+.0f}s > {TRE_TANG3_S:.0f}s → vòng chờ {c.diem} "
+            f"{c.muc_ft} ft ({'TRÁI' if c.vong_trai else 'PHẢI'}, {c.don_vi})"
+        )
+        if c.can_xac_nhan:
+            ly_do += f" | can_xac_nhan: {c.ly_do_can_xac_nhan}"
+        st = ctl.tt(cs)
+        st.khoa_ha_do_cao = False
+        st.muc_khoa_ft = None
+        if ctl.dat_alt(t_sim, cs, float(c.muc_ft), ly_do):
+            da_xu_ly.add(cs)
+        return True
+
+    def _vong_cho(
+        self,
+        t_sim: float,
+        cs: str,
+        tb: tv.TauBay,
+        ten_if: str,
+        tre: float,
+        da_xu_ly: set[str],
+    ) -> None:
+        """Vận hành vòng chờ; rời khu chờ khi đã hấp thụ đủ trễ."""
+        ctl = self.ctl
+        c = ctl.cho.trang_thai(cs)
+        if c is None:
+            return
+        if ctl.cho.het_han_direct(cs):
+            # Van an toàn: không bắt được điểm chờ sau 3 lần `DIRECT` → bỏ khu
+            # chờ, trả về LNAV, để tầng 1/tầng 2 lo tiếp.
+            self._roi_vong_cho(t_sim, cs, c, ten_if, tre, da_xu_ly)
+            return
+        if tre <= TRE_TANG2_S and ctl.cho.san_sang_roi(c, tb):
+            self._roi_vong_cho(t_sim, cs, c, ten_if, tre, da_xu_ly)
+            return
+        hd = ctl.cho.buoc(c, tb, t_sim)
+        if hd is None:
+            return
+        if hd.lenh == "HDG":
+            try:
+                h = float(hd.tham_so)
+            except ValueError:
+                return
+            ctl.tt(cs).hdg_deg = None  # vòng chờ cố ý bỏ qua hysteresis hướng
+            da_phat = ctl.dat_hdg(t_sim, cs, h, hd.ly_do, khan=hd.khan)
+        else:
+            da_phat = ctl.phat(t_sim, cs, hd.lenh, hd.tham_so, hd.ly_do, khan=hd.khan)
+        if da_phat:
+            ctl.cho.xac_nhan(c, hd, t_sim)
+            da_xu_ly.add(cs)
+
+    def _roi_vong_cho(
+        self,
+        t_sim: float,
+        cs: str,
+        c: Any,
+        ten_if: str,
+        tre: float,
+        da_xu_ly: set[str],
+    ) -> None:
+        ctl = self.ctl
+        ctl.cho.tra(cs)
+        st = ctl.tt(cs)
+        st.hdg_deg = None
+        st.alt_ft = None
+        if ctl.phat(
+            t_sim,
+            cs,
+            "DIRECT",
+            ten_if,
+            f"M3-T3 rời vòng chờ {c.diem} (trễ còn {tre:+.0f}s), nhập mạch "
+            f"IAF→IF tới {ten_if}",
+        ):
+            da_xu_ly.add(cs)

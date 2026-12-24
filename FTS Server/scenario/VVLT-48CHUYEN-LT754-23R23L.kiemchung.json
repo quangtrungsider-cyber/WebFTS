@@ -3,8 +3,8 @@
  "buoc": "5/7 - kiem chung doc lap",
  "T_END_s": 5260.0,
  "dt_mau_s": 0.25,
- "tong": 18,
- "dat": 18,
+ "tong": 19,
+ "dat": 19,
  "muc": [
   {
    "ten": "1. Du 48 tau bay xuat hien",
@@ -19,7 +19,7 @@
   {
    "ten": "3. Khong nhay vi tri > 15 m (do phan VUOT ky vong)",
    "dat": true,
-   "chi_tiet": "lon nhat 4.62 m (VJC863 t=3396.50s); 0/48 tau vuot nguong"
+   "chi_tiet": "lon nhat 3.86 m (VJC863 t=3318.50s); 0/48 tau vuot nguong"
   },
   {
    "ten": "4. Khong tut cao do dot ngot (<= 50 ft moi buoc)",
@@ -27,9 +27,9 @@
    "chi_tiet": "buoc tut lon nhat 11.0 ft (VJC863 t=3153.50s)"
   },
   {
-   "ten": "5. Phan cach mat dat >= chieu dai than + 30 m",
+   "ten": "5. Phan cach mat dat (noi duoi >= than + 30 m; gap ngang: bam tim <= 45 m + khoa Code F)",
    "dat": true,
-   "chi_tiet": "270331 luot cap-mau cung o mat dat; du nho nhat +5.48 m (PIC6221/RBA382 t=3880.75s: 73.0 m / yeu cau 67.6 m)"
+   "chi_tiet": "286237 luot cap-mau cung o mat dat. NOI DUOI: du nho nhat +0.01 m (HVN123/VFC8093 t=1766.50s: 74.5 m / yeu cau 74.5 m). GAP NGANG tren hai tim khac nhau: 10 mau-cap, ho dau canh nho nhat 41.9 m (BAO SO LIEU, chua co nguong van ban), lech tim lon nhat 0.02 m, ma ICAO ['C']"
   },
   {
    "ten": "6. ARR bien mat 20 s sau khi dung han tai ben (+-0.5)",
@@ -39,17 +39,17 @@
   {
    "ten": "7. Khoa lien dong DK1/DK2/DK3 dung thu tu (24 cap)",
    "dat": true,
-   "chi_tiet": "DK1(i) roi diem cho so voi moc CHAY DA -49.25..-49.00 s (tan man 0.25 <= 2 -> gan vao slot chay da); so voi moc ARR vuot them 23R -10.00..33.00 s (16/24 cap roi diem cho TRUOC moc do -> khong bi ghim); DK1(ii) dung tren mat 23L 33.50..33.50 s (<= 60); DK2 (chay da - cham banh) 30.75..73.50 s (>= 30); DK3 (cat ngang - DEP qua A2) 27.50..107.25 s (>= 0)"
+   "chi_tiet": "DK1(i) roi diem cho so voi moc CHAY DA -60.25..-60.00 s (tan man 0.25 <= 2 -> gan vao slot chay da); so voi moc ARR vuot them 23R -21.00..122.75 s (17/24 cap roi diem cho TRUOC moc do -> khong bi ghim); DK1(ii) dung tren mat 23L 38.50..38.50 s (<= 60); DK2 (chay da - cham banh) 30.75..174.25 s (>= 30); DK3 (cat ngang - DEP qua A2) 14.50..211.75 s (>= 0)"
   },
   {
    "ten": "8. MOVE thich ung giam so lenh so voi nhip deu 0,5 s",
    "dat": true,
-   "chi_tiet": "9997 lenh MOVE / 10797 dong lenh; thoi gian lan cong don 25471 s -> nhip deu 0,5 s se can ~50942 lenh (giam 80.4 %)"
+   "chi_tiet": "10422 lenh MOVE / 11222 dong lenh; thoi gian lan cong don 25786 s -> nhip deu 0,5 s se can ~51571 lenh (giam 79.8 %)"
   },
   {
    "ten": "9. Lan tren mat duong lan (lech tim <= 45 m)",
    "dat": true,
-   "chi_tiet": "lech lon nhat 34.80 m (TGW306 t=2098.75s) — do voi taxiway_centerlines.geojson + runway_centerlines.geojson (1070 doan)"
+   "chi_tiet": "lech lon nhat 34.46 m (HVN1177 t=2969.75s) — do voi taxiway_centerlines.geojson + runway_centerlines.geojson (1070 doan)"
   },
   {
    "ten": "10. Toc do tiep can quy dinh 3.10.2 (10 NM 160-180 kt, 5 NM 150-160 kt, do bang CAS)",
@@ -64,7 +64,7 @@
   {
    "ten": "12. 0 vi pham cat ngang 23L khi dang co tau chay da",
    "dat": true,
-   "chi_tiet": "24 luot cat ngang doi chieu voi 24 luot chay da; le nho nhat giua 'DEP roi mat dat' va 'ARR vao 23L' = 56.75 s"
+   "chi_tiet": "24 luot cat ngang doi chieu voi 24 luot chay da; le nho nhat giua 'DEP roi mat dat' va 'ARR vao 23L' = 31.00 s"
   },
   {
    "ten": "13. Bam SID/STAR cong bo (dung sai 2.0 NM fly-by, 0.15 NM tai nguong CHC)",
@@ -74,7 +74,7 @@
   {
    "ten": "14. Khong lan cat dao co (trong da giac mat duong HOAC trong hanh lang tim duong lan <= 45 m)",
    "dat": true,
-   "chi_tiet": "25500 mau mat dat (1 Hz); 4742 mau (18.6 %) nam ngoai 11 da giac nhung deu trong hanh lang tim (xa tim nhat 35.0 m, HVN1177 t=3003s). THIEU DU LIEU NGUON: pavements.geojson khong co da giac cho bai lan san do (TXL D24-D29) — 5/28 BEN CONG BO cung nam ngoai da giac"
+   "chi_tiet": "25811 mau mat dat (1 Hz); 4668 mau (18.1 %) nam ngoai 11 da giac nhung deu trong hanh lang tim (xa tim nhat 34.5 m, TGW306 t=2082s). THIEU DU LIEU NGUON: pavements.geojson khong co da giac cho bai lan san do (TXL D24-D29) — 5/28 BEN CONG BO cung nam ngoai da giac"
   },
   {
    "ten": "15. Khong hai tau chiem cung mot ben cung luc (R=25 m, gs<1 kt)",
@@ -84,7 +84,7 @@
   {
    "ten": "16. Do dai hang cho (dung han, R=400 m, ngoai mat CHC)",
    "dat": true,
-   "chi_tiet": "HP CAT I B1: toi da 1 tau (t=622s), trung binh 0.16; N_A2_HOLD_N: toi da 1 tau (t=1357s), trung binh 0.04"
+   "chi_tiet": "HP CAT I B1: toi da 1 tau (t=616s), trung binh 0.16; N_A2_HOLD_N: toi da 1 tau (t=1356s), trung binh 0.10"
   },
   {
    "ten": "17. Thong luong thuc te",
@@ -94,7 +94,12 @@
   {
    "ten": "18. Goc re tren tuyen lan <= 120 do",
    "dat": true,
-   "chi_tiet": "tau DI lon nhat 95.4 do, tau DEN lon nhat 115.8 do (VJC863 t=3304s); do tu vet, huong tinh tren buoc >= 8 m; 48 tau co pha lan"
+   "chi_tiet": "tau DI lon nhat 25.9 do, tau DEN lon nhat 16.0 do (VJC890 t=53s); do tu vet, huong tinh tren buoc >= 8 m; 48 tau co pha lan"
+  },
+  {
+   "ten": "19. Toc do doi huong khi lan <= 10 do/s",
+   "dat": true,
+   "chi_tiet": "lon nhat 8.00 do/s tren 10398 buoc lenh (4008 buoc co doi huong, 10 tau); engine bam dung huong duoc lenh, lech lon nhat 0.00 do tren 10446 phep doi chieu voi vet (mau cach lenh >= 0.05 s = mot buoc engine); muc tieu thiet ke cua bo sinh 7,5 do/s = ban kinh 60 m o 15 kt cua cung End-Around THAT"
   }
  ],
  "do_duoc": {
@@ -204,53 +209,53 @@
   "nhay_vi_tri_m": [
    [
     "VJC863",
-    4.62,
-    3396.5
-   ],
-   [
-    "VJC804",
-    4.62,
-    1713.75
-   ],
-   [
-    "TGW306",
-    4.62,
-    1999.0
+    3.86,
+    3318.5
    ],
    [
     "SIA184",
-    4.62,
-    3048.0
+    3.86,
+    3070.0
    ],
    [
     "HVN409",
-    4.62,
-    2153.75
+    3.86,
+    2105.75
    ],
    [
     "HVN1345",
-    4.62,
-    4716.5
+    3.86,
+    4668.5
+   ],
+   [
+    "BAV1123",
+    3.86,
+    1847.75
+   ],
+   [
+    "TGW306",
+    3.48,
+    1948.5
    ],
    [
     "HVN213",
-    4.08,
-    3653.75
+    3.48,
+    3605.75
    ],
    [
-    "RLH5052",
-    3.98,
-    4618.5
-   ],
-   [
-    "VJC1282",
-    3.97,
-    1825.25
+    "HVN123",
+    3.48,
+    1652.75
    ],
    [
     "HVN921",
-    2.95,
-    4579.5
+    2.7,
+    4532.0
+   ],
+   [
+    "VJC826",
+    2.32,
+    4363.0
    ]
   ],
   "tut_cao_do_ft": [
@@ -282,47 +287,243 @@
   ],
   "phan_cach_mat_dat_du_m": [
    [
-    "PIC6221",
-    "RBA382",
-    3880.75,
-    73.0,
-    67.6
+    "HVN123",
+    "VFC8093",
+    1767.75,
+    73.3,
+    74.5
    ],
    [
-    "PIC6221",
-    "RBA382",
-    3881.0,
-    73.1,
-    67.6
+    "HVN123",
+    "VFC8093",
+    1768.0,
+    73.3,
+    74.5
    ],
    [
-    "PIC6221",
-    "RBA382",
-    3880.5,
-    73.1,
-    67.6
+    "HVN123",
+    "VFC8093",
+    1767.5,
+    73.4,
+    74.5
    ],
    [
-    "PIC6221",
-    "RBA382",
-    3881.25,
-    73.1,
-    67.6
+    "HVN123",
+    "VFC8093",
+    1768.25,
+    73.5,
+    74.5
    ],
    [
-    "PIC6221",
-    "RBA382",
-    3880.25,
-    73.2,
-    67.6
+    "HVN123",
+    "VFC8093",
+    1767.25,
+    73.5,
+    74.5
    ]
   ],
+  "phan_cach_mat_dat": {
+   "noi_duoi": {
+    "luat": "tam-tam >= max(chieu dai than) + 30 m",
+    "nguon": "bluesky/plugins/surfacetaxi.py + muc 4.2 HUONG_DAN_TAO_KICH_BAN.md (luat DOC TRUC)",
+    "du_nho_nhat_m": 0.01,
+    "tai": [
+     "HVN123",
+     "VFC8093",
+     1766.5
+    ],
+    "so_mau_vi_pham": 0
+   },
+   "gap_ngang": {
+    "tieu_chi_phan_loai": "hai tau bam HAI polyline tim khac nhau VA thanh phan NGANG >= thanh phan DOC (gap abeam) — do tu vet",
+    "so_mau_cap": 10,
+    "cham_diem_theo": [
+     "bam tim duong cua minh <= 45 m (nguong muc 9)",
+     "khoa Code F cua cap duong lan song song (operating_rules.json > cap_duong_lan_codeF, AIP SUP 61/26 muc 2.20, CAAV 12 NOV 2026)"
+    ],
+    "lech_tim_lon_nhat_m": 0.02,
+    "ma_icao": [
+     "C"
+    ],
+    "so_mau_vi_pham_bam_tim": 0,
+    "so_mau_vi_pham_code_F": 0,
+    "ho_dau_canh_m_BAO_SO_LIEU": {
+     "nho_nhat": 41.88,
+     "cong_thuc": "tam-tam - (sai canh A + sai canh B)/2",
+     "nguon_sai_canh": "ICAO_DIMENSIONS trong frontend/src/data/aircraftDimensions.ts (sinh tu openap.prop.aircraft)",
+     "khong_cham_diem": true,
+     "ly_do": "Da tim toan repo: KHONG co nguong ho dau canh toi thieu trich tu van ban (Annex 14 / MANOP / quy dinh khai thac san). Giu dung cach du an da chon cho tinh huong y het tren VVDN (muc B11, vvdn_35l_2cap_rules.json): chi BAO SO LIEU. Khi co nguong trich duoc tu van ban thi them vao ho so luat va chuyen thanh muc cham diem."
+    },
+    "chi_tiet_10": [
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1767.75,
+      "tam_tam_m": 73.3,
+      "ho_dau_canh_m": 41.88,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 0.8,
+      "ngang_m": 73.3,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1768.0,
+      "tam_tam_m": 73.3,
+      "ho_dau_canh_m": 41.88,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 1.8,
+      "ngang_m": 73.4,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1767.5,
+      "tam_tam_m": 73.4,
+      "ho_dau_canh_m": 41.98,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 3.4,
+      "ngang_m": 73.3,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1767.25,
+      "tam_tam_m": 73.5,
+      "ho_dau_canh_m": 42.08,
+      "lech_tim_lon_nhat_m": 0.0,
+      "doc_m": 6.0,
+      "ngang_m": 73.3,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1768.25,
+      "tam_tam_m": 73.5,
+      "ho_dau_canh_m": 42.08,
+      "lech_tim_lon_nhat_m": 0.02,
+      "doc_m": 4.3,
+      "ngang_m": 73.9,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1768.5,
+      "tam_tam_m": 73.7,
+      "ho_dau_canh_m": 42.28,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 6.9,
+      "ngang_m": 74.7,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1767.0,
+      "tam_tam_m": 73.8,
+      "ho_dau_canh_m": 42.38,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 8.6,
+      "ngang_m": 73.3,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1768.75,
+      "tam_tam_m": 74.0,
+      "ho_dau_canh_m": 42.58,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 9.5,
+      "ngang_m": 75.8,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1766.75,
+      "tam_tam_m": 74.1,
+      "ho_dau_canh_m": 42.67,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 11.2,
+      "ngang_m": 73.2,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     },
+     {
+      "cap": [
+       "HVN123",
+       "VFC8093"
+      ],
+      "t_s": 1769.0,
+      "tam_tam_m": 74.4,
+      "ho_dau_canh_m": 42.98,
+      "lech_tim_lon_nhat_m": 0.01,
+      "doc_m": 12.1,
+      "ngang_m": 77.3,
+      "ma_icao": [
+       "C",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
   "del_sau_dung_han_s": [
    19.91,
-   19.92,
-   19.71,
-   19.9,
-   19.71,
+   19.8,
+   19.93,
+   19.73,
+   19.78,
    19.71,
    19.93,
    19.93,
@@ -344,212 +545,294 @@
    19.93
   ],
   "DK1_roi_diem_cho_so_voi_chay_da_s": [
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.0,
-   -49.25,
-   -49.0,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.0,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.25,
-   -49.0
+   -60.25,
+   -60.25,
+   -60.0,
+   -60.25,
+   -60.0,
+   -60.0,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.0,
+   -60.0,
+   -60.25,
+   -60.0,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.25,
+   -60.0
   ],
   "DK1_roi_diem_cho_so_voi_vuot_them_23R_s": [
+   -20.5,
+   121.25,
+   122.75,
+   60.75,
+   17.0,
+   -20.25,
+   -21.0,
+   -14.5,
+   -16.0,
+   -10.5,
+   -12.75,
+   -20.25,
+   38.75,
+   4.5,
    -9.5,
-   27.75,
-   21.25,
-   -7.75,
-   21.75,
-   -9.25,
-   -10.0,
-   -2.0,
-   -3.5,
-   -3.0,
-   -0.25,
-   -3.5,
-   -10.0,
-   16.5,
-   33.0,
-   -1.0,
-   -10.0,
-   5.0,
-   20.5,
-   -0.25,
-   -10.0,
-   -2.5,
-   10.75,
-   -2.25
+   -13.5,
+   -21.0,
+   -7.5,
+   8.0,
+   -12.75,
+   -21.0,
+   -15.0,
+   -1.25,
+   -14.75
   ],
   "DK1_dung_tren_mat_23L_s": [
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5,
-   33.5
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5,
+   38.5
   ],
   "DK2_s": [
    30.75,
+   173.0,
+   174.25,
+   112.5,
    68.5,
-   62.0,
-   32.75,
-   62.5,
    30.75,
    30.75,
-   38.75,
-   37.0,
+   37.25,
+   35.5,
+   41.25,
+   39.0,
+   30.75,
+   90.25,
+   56.25,
+   42.0,
    37.75,
-   40.5,
+   30.75,
+   44.25,
+   59.75,
+   39.0,
+   30.75,
    36.75,
-   30.75,
-   57.25,
-   73.5,
-   39.25,
-   30.75,
-   45.75,
-   61.25,
-   40.5,
-   30.75,
-   38.25,
-   51.5,
-   38.25
+   50.5,
+   36.75
   ],
   "DK3_s": [
-   107.25,
-   60.5,
-   47.5,
-   91.0,
-   27.5,
-   66.0,
-   75.0,
+   211.75,
+   68.25,
+   14.5,
+   17.5,
+   17.5,
+   64.5,
+   73.5,
    57.5,
-   67.5,
-   67.0,
-   51.75,
-   60.0,
-   94.0,
-   77.75,
+   72.5,
+   62.0,
    32.25,
+   134.5,
+   33.5,
+   47.25,
+   62.25,
    57.5,
-   75.25,
+   73.75,
    90.0,
    43.5,
-   41.75,
-   73.25,
-   84.0,
-   52.5,
+   32.25,
+   71.75,
+   84.5,
+   52.0,
    66.25
   ],
   "goc_re_lon_nhat_do": [
    [
-    "VJC863",
-    115.8,
-    "ARR"
+    "VJC890",
+    25.9,
+    "DEP"
    ],
    [
-    "VJC804",
-    115.8,
-    "ARR"
+    "VJC134",
+    25.9,
+    "DEP"
    ],
    [
-    "SIA184",
-    115.8,
-    "ARR"
+    "VFC8093",
+    25.6,
+    "DEP"
    ],
    [
-    "HVN409",
-    115.8,
-    "ARR"
+    "HVN1394",
+    25.6,
+    "DEP"
    ],
    [
-    "HVN1345",
-    115.8,
-    "ARR"
+    "HVN1829",
+    25.5,
+    "DEP"
    ],
    [
-    "TGW306",
-    113.7,
-    "ARR"
+    "VJC1630",
+    25.5,
+    "DEP"
    ],
    [
-    "HVN213",
-    109.6,
-    "ARR"
+    "KAL470",
+    25.5,
+    "DEP"
    ],
    [
-    "HVN1177",
-    104.0,
-    "ARR"
+    "HVN1266",
+    25.5,
+    "DEP"
    ],
    [
-    "CSN373",
-    104.0,
-    "ARR"
+    "VJC354",
+    24.5,
+    "DEP"
    ],
    [
-    "RLH5052",
-    95.4,
+    "HVN250",
+    24.5,
     "DEP"
    ]
   ],
+  "toc_do_doi_huong_do_s": {
+   "lon_nhat": 8.0,
+   "nguong": 10.0,
+   "so_buoc_lenh": 10398,
+   "so_buoc_co_doi_huong": 4008,
+   "lech_hdg_engine_so_voi_lenh_do": 0.0,
+   "so_phep_doi_chieu_hdg": 10446,
+   "buoc_tich_phan_engine_s": 0.05,
+   "lon_nhat_10": [
+    [
+     "VJC863",
+     8.0,
+     3376.22,
+     8.0,
+     1.0
+    ],
+    [
+     "VJC826",
+     8.0,
+     4420.95,
+     8.0,
+     1.0
+    ],
+    [
+     "VJC812",
+     8.0,
+     3521.44,
+     8.0,
+     1.0
+    ],
+    [
+     "VJC226",
+     8.0,
+     3637.95,
+     8.0,
+     1.0
+    ],
+    [
+     "VJC135",
+     8.0,
+     2326.68,
+     8.0,
+     1.0
+    ],
+    [
+     "SIA184",
+     8.0,
+     3127.75,
+     8.0,
+     1.0
+    ],
+    [
+     "QTR970",
+     8.0,
+     1083.55,
+     8.0,
+     1.0
+    ],
+    [
+     "PIC6221",
+     8.0,
+     3828.91,
+     8.0,
+     1.0
+    ],
+    [
+     "HVN650",
+     8.0,
+     4001.44,
+     8.0,
+     1.0
+    ],
+    [
+     "HVN409",
+     8.0,
+     2163.46,
+     8.0,
+     1.0
+    ]
+   ],
+   "cach_do": "buoc doi huong giua hai LENH (CRE 0 kt + MOVE) lien tiep chia cho khoang cach gio giua chung, doc tu than .scn; doi chieu voi vet mo phong de chung minh engine bam dung huong duoc lenh — mau doi chieu phai cach lenh it nhat MOT buoc tich phan cua engine (simstack.process() chay truoc simtime.step())"
+  },
   "lan_tu_diem_cho_vao_23L_s": [
-   15.75,
-   15.75,
-   15.75,
-   15.5,
-   15.75,
-   15.5,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.5,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.75,
-   15.5
+   21.75,
+   21.75,
+   21.5,
+   21.75,
+   21.5,
+   21.5,
+   21.75,
+   21.75,
+   21.75,
+   21.75,
+   21.75,
+   21.5,
+   21.5,
+   21.75,
+   21.5,
+   21.75,
+   21.75,
+   21.75,
+   21.75,
+   21.75,
+   21.75,
+   21.75,
+   21.75,
+   21.5
   ],
   "fix_truoc_diem_tha": [
    [
@@ -595,7 +878,7 @@
     ]
    ]
   ],
-  "mau_mat_dat_ngoai_da_giac": 4742,
+  "mau_mat_dat_ngoai_da_giac": 4668,
   "ben_cong_bo_ngoai_da_giac": 5,
   "cong_310_2": {
    "HVN307": [
@@ -842,29 +1125,29 @@
   "hang_cho": {
    "HP CAT I B1": {
     "toi_da": 1,
-    "t_s": 622.0,
-    "tb": 0.158
+    "t_s": 616.0,
+    "tb": 0.161
    },
    "N_A2_HOLD_N": {
     "toi_da": 1,
-    "t_s": 1357.0,
-    "tb": 0.04
+    "t_s": 1356.0,
+    "tb": 0.102
    }
   },
-  "thong_luong_chuyen_gio": 49.46,
+  "thong_luong_chuyen_gio": 49.48,
   "cao_diem_60_phut": 48,
-  "lech_tim_lon_nhat_m": 34.8,
+  "lech_tim_lon_nhat_m": 34.46,
   "moc_cap": {
    "1": {
     "arr": "HVN307",
     "dep": "VJC890",
     "t_td": 1200.5,
     "t_thr23R": 1191.5,
-    "t_cross": 1401.25,
-    "t_cross_het": 1418.5,
-    "t_hp": 621.25,
-    "t_roi_hp": 1182.0,
-    "t_line": 1197.75,
+    "t_cross": 1505.75,
+    "t_cross_het": 1523.0,
+    "t_hp": 615.25,
+    "t_roi_hp": 1171.0,
+    "t_line": 1192.75,
     "t_roll": 1231.25,
     "t_a2": 1294.0,
     "s_a2": 3373.12
@@ -874,13 +1157,13 @@
     "dep": "KAL470",
     "t_td": 1356.25,
     "t_thr23R": 1347.75,
-    "t_cross": 1544.75,
-    "t_cross_het": 1559.0,
-    "t_hp": 1374.5,
-    "t_roi_hp": 1375.5,
-    "t_line": 1391.25,
-    "t_roll": 1424.75,
-    "t_a2": 1484.25,
+    "t_cross": 1657.0,
+    "t_cross_het": 1671.5,
+    "t_hp": 1468.0,
+    "t_roi_hp": 1469.0,
+    "t_line": 1490.75,
+    "t_roll": 1529.25,
+    "t_a2": 1588.75,
     "s_a2": 3373.12
    },
    "3": {
@@ -888,13 +1171,13 @@
     "dep": "QTR970",
     "t_td": 1503.0,
     "t_thr23R": 1494.5,
-    "t_cross": 1672.0,
-    "t_cross_het": 1685.25,
-    "t_hp": 1514.75,
-    "t_roi_hp": 1515.75,
-    "t_line": 1531.5,
-    "t_roll": 1565.0,
-    "t_a2": 1624.5,
+    "t_cross": 1751.5,
+    "t_cross_het": 1765.0,
+    "t_hp": 1616.25,
+    "t_roi_hp": 1617.25,
+    "t_line": 1638.75,
+    "t_roll": 1677.25,
+    "t_a2": 1737.0,
     "s_a2": 3373.12
    },
    "4": {
@@ -902,13 +1185,13 @@
     "dep": "VJC354",
     "t_td": 1658.5,
     "t_thr23R": 1650.0,
-    "t_cross": 1846.25,
-    "t_cross_het": 1859.75,
-    "t_hp": 1641.25,
-    "t_roi_hp": 1642.25,
-    "t_line": 1657.75,
-    "t_roll": 1691.25,
-    "t_a2": 1755.25,
+    "t_cross": 1852.5,
+    "t_cross_het": 1865.75,
+    "t_hp": 1709.75,
+    "t_roi_hp": 1710.75,
+    "t_line": 1732.5,
+    "t_roll": 1771.0,
+    "t_a2": 1835.0,
     "s_a2": 3373.12
    },
    "5": {
@@ -916,13 +1199,13 @@
     "dep": "VJC1378",
     "t_td": 1803.25,
     "t_thr23R": 1794.75,
-    "t_cross": 1957.25,
-    "t_cross_het": 1970.5,
-    "t_hp": 1805.5,
-    "t_roi_hp": 1816.5,
-    "t_line": 1832.25,
-    "t_roll": 1865.75,
-    "t_a2": 1929.75,
+    "t_cross": 1953.25,
+    "t_cross_het": 1966.5,
+    "t_hp": 1810.75,
+    "t_roi_hp": 1811.75,
+    "t_line": 1833.25,
+    "t_roll": 1871.75,
+    "t_a2": 1935.75,
     "s_a2": 3373.12
    },
    "6": {
@@ -930,11 +1213,11 @@
     "dep": "VJC1282",
     "t_td": 1950.5,
     "t_thr23R": 1941.5,
-    "t_cross": 2110.0,
-    "t_cross_het": 2128.0,
-    "t_hp": 1841.25,
-    "t_roi_hp": 1932.25,
-    "t_line": 1947.75,
+    "t_cross": 2108.5,
+    "t_cross_het": 2126.5,
+    "t_hp": 1920.25,
+    "t_roi_hp": 1921.25,
+    "t_line": 1942.75,
     "t_roll": 1981.25,
     "t_a2": 2044.0,
     "s_a2": 3373.12
@@ -944,11 +1227,11 @@
     "dep": "HVN1346",
     "t_td": 2106.25,
     "t_thr23R": 2097.75,
-    "t_cross": 2274.75,
-    "t_cross_het": 2289.0,
-    "t_hp": 2066.75,
-    "t_roi_hp": 2087.75,
-    "t_line": 2103.5,
+    "t_cross": 2273.25,
+    "t_cross_het": 2287.5,
+    "t_hp": 1951.75,
+    "t_roi_hp": 2076.75,
+    "t_line": 2098.5,
     "t_roll": 2137.0,
     "t_a2": 2199.75,
     "s_a2": 3373.12
@@ -958,13 +1241,13 @@
     "dep": "VFC8093",
     "t_td": 2256.25,
     "t_thr23R": 2247.75,
-    "t_cross": 2424.75,
-    "t_cross_het": 2439.0,
-    "t_hp": 2244.75,
-    "t_roi_hp": 2245.75,
-    "t_line": 2261.5,
-    "t_roll": 2295.0,
-    "t_a2": 2367.25,
+    "t_cross": 2423.25,
+    "t_cross_het": 2437.5,
+    "t_hp": 2214.25,
+    "t_roi_hp": 2233.25,
+    "t_line": 2255.0,
+    "t_roll": 2293.5,
+    "t_a2": 2365.75,
     "s_a2": 3373.12
    },
    "9": {
@@ -972,13 +1255,13 @@
     "dep": "HVN1885",
     "t_td": 2408.0,
     "t_thr23R": 2399.25,
-    "t_cross": 2577.0,
-    "t_cross_het": 2590.0,
-    "t_hp": 2384.75,
-    "t_roi_hp": 2395.75,
-    "t_line": 2411.5,
-    "t_roll": 2445.0,
-    "t_a2": 2509.5,
+    "t_cross": 2580.5,
+    "t_cross_het": 2593.5,
+    "t_hp": 2382.25,
+    "t_roi_hp": 2383.25,
+    "t_line": 2405.0,
+    "t_roll": 2443.5,
+    "t_a2": 2508.0,
     "s_a2": 3373.12
    },
    "10": {
@@ -986,13 +1269,13 @@
     "dep": "BAV170",
     "t_td": 2558.5,
     "t_thr23R": 2550.0,
-    "t_cross": 2727.25,
-    "t_cross_het": 2740.75,
-    "t_hp": 2546.0,
-    "t_roi_hp": 2547.0,
-    "t_line": 2562.75,
-    "t_roll": 2596.25,
-    "t_a2": 2660.25,
+    "t_cross": 2725.75,
+    "t_cross_het": 2739.25,
+    "t_hp": 2538.5,
+    "t_roi_hp": 2539.5,
+    "t_line": 2561.25,
+    "t_roll": 2599.75,
+    "t_a2": 2663.75,
     "s_a2": 3373.12
    },
    "11": {
@@ -1000,13 +1283,13 @@
     "dep": "VJC1630",
     "t_td": 2706.25,
     "t_thr23R": 2697.75,
-    "t_cross": 2861.25,
-    "t_cross_het": 2875.5,
-    "t_hp": 2696.5,
-    "t_roi_hp": 2697.5,
-    "t_line": 2713.25,
-    "t_roll": 2746.75,
-    "t_a2": 2809.5,
+    "t_cross": 2840.25,
+    "t_cross_het": 2854.5,
+    "t_hp": 2684.0,
+    "t_roi_hp": 2685.0,
+    "t_line": 2706.75,
+    "t_roll": 2745.25,
+    "t_a2": 2808.0,
     "s_a2": 3373.12
    },
    "12": {
@@ -1014,13 +1297,13 @@
     "dep": "VJC134",
     "t_td": 2844.75,
     "t_thr23R": 2835.75,
-    "t_cross": 3004.25,
-    "t_cross_het": 3022.25,
-    "t_hp": 2831.25,
-    "t_roi_hp": 2832.25,
-    "t_line": 2848.0,
-    "t_roll": 2881.5,
-    "t_a2": 2944.25,
+    "t_cross": 3072.75,
+    "t_cross_het": 3090.75,
+    "t_hp": 2814.5,
+    "t_roi_hp": 2815.5,
+    "t_line": 2837.0,
+    "t_roll": 2875.5,
+    "t_a2": 2938.25,
     "s_a2": 3373.12
    },
    "13": {
@@ -1028,13 +1311,13 @@
     "dep": "HVN214",
     "t_td": 3006.25,
     "t_thr23R": 2997.75,
-    "t_cross": 3193.25,
-    "t_cross_het": 3207.5,
-    "t_hp": 2986.75,
-    "t_roi_hp": 2987.75,
-    "t_line": 3003.5,
-    "t_roll": 3037.0,
-    "t_a2": 3099.25,
+    "t_cross": 3192.25,
+    "t_cross_het": 3206.5,
+    "t_hp": 3025.5,
+    "t_roi_hp": 3036.5,
+    "t_line": 3058.0,
+    "t_roll": 3096.5,
+    "t_a2": 3158.75,
     "s_a2": 3373.12
    },
    "14": {
@@ -1042,13 +1325,13 @@
     "dep": "HVN250",
     "t_td": 3156.25,
     "t_thr23R": 3147.75,
-    "t_cross": 3354.25,
-    "t_cross_het": 3368.75,
-    "t_hp": 3163.25,
-    "t_roi_hp": 3164.25,
-    "t_line": 3180.0,
-    "t_roll": 3213.5,
-    "t_a2": 3276.5,
+    "t_cross": 3322.75,
+    "t_cross_het": 3337.25,
+    "t_hp": 3151.25,
+    "t_roi_hp": 3152.25,
+    "t_line": 3174.0,
+    "t_roll": 3212.5,
+    "t_a2": 3275.5,
     "s_a2": 3373.12
    },
    "15": {
@@ -1056,13 +1339,13 @@
     "dep": "VJC1144",
     "t_td": 3301.0,
     "t_thr23R": 3292.5,
-    "t_cross": 3469.5,
-    "t_cross_het": 3483.75,
-    "t_hp": 3304.5,
-    "t_roi_hp": 3325.5,
-    "t_line": 3341.0,
-    "t_roll": 3374.5,
-    "t_a2": 3437.25,
+    "t_cross": 3468.0,
+    "t_cross_het": 3482.25,
+    "t_hp": 3275.25,
+    "t_roi_hp": 3283.0,
+    "t_line": 3304.5,
+    "t_roll": 3343.0,
+    "t_a2": 3405.75,
     "s_a2": 3373.12
    },
    "16": {
@@ -1070,13 +1353,13 @@
     "dep": "BAV254",
     "t_td": 3450.5,
     "t_thr23R": 3441.5,
-    "t_cross": 3610.0,
-    "t_cross_het": 3628.0,
-    "t_hp": 3439.5,
-    "t_roi_hp": 3440.5,
-    "t_line": 3456.25,
-    "t_roll": 3489.75,
-    "t_a2": 3552.5,
+    "t_cross": 3608.5,
+    "t_cross_het": 3626.5,
+    "t_hp": 3427.0,
+    "t_roi_hp": 3428.0,
+    "t_line": 3449.75,
+    "t_roll": 3488.25,
+    "t_a2": 3551.0,
     "s_a2": 3373.12
    },
    "17": {
@@ -1084,11 +1367,11 @@
     "dep": "HVN1394",
     "t_td": 3608.5,
     "t_thr23R": 3600.0,
-    "t_cross": 3777.25,
-    "t_cross_het": 3790.75,
-    "t_hp": 3589.0,
-    "t_roi_hp": 3590.0,
-    "t_line": 3605.75,
+    "t_cross": 3775.75,
+    "t_cross_het": 3789.25,
+    "t_hp": 3508.0,
+    "t_roi_hp": 3579.0,
+    "t_line": 3600.75,
     "t_roll": 3639.25,
     "t_a2": 3702.0,
     "s_a2": 3373.12
@@ -1098,13 +1381,13 @@
     "dep": "HVN1829",
     "t_td": 3751.0,
     "t_thr23R": 3742.5,
-    "t_cross": 3949.5,
-    "t_cross_het": 3963.75,
-    "t_hp": 3746.5,
-    "t_roi_hp": 3747.5,
-    "t_line": 3763.25,
-    "t_roll": 3796.75,
-    "t_a2": 3859.5,
+    "t_cross": 3948.0,
+    "t_cross_het": 3962.25,
+    "t_hp": 3734.0,
+    "t_roi_hp": 3735.0,
+    "t_line": 3756.75,
+    "t_roll": 3795.25,
+    "t_a2": 3858.0,
     "s_a2": 3373.12
    },
    "19": {
@@ -1112,13 +1395,13 @@
     "dep": "VJC248",
     "t_td": 3908.5,
     "t_thr23R": 3900.0,
-    "t_cross": 4077.25,
-    "t_cross_het": 4090.75,
-    "t_hp": 3889.5,
-    "t_roi_hp": 3920.5,
-    "t_line": 3936.25,
-    "t_roll": 3969.75,
-    "t_a2": 4033.75,
+    "t_cross": 4075.75,
+    "t_cross_het": 4089.25,
+    "t_hp": 3907.0,
+    "t_roi_hp": 3908.0,
+    "t_line": 3929.75,
+    "t_roll": 3968.25,
+    "t_a2": 4032.25,
     "s_a2": 3373.12
    },
    "20": {
@@ -1126,13 +1409,13 @@
     "dep": "HVN1266",
     "t_td": 4056.25,
     "t_thr23R": 4047.75,
-    "t_cross": 4201.25,
-    "t_cross_het": 4215.5,
-    "t_hp": 4046.5,
-    "t_roi_hp": 4047.5,
-    "t_line": 4063.25,
-    "t_roll": 4096.75,
-    "t_a2": 4159.5,
+    "t_cross": 4190.25,
+    "t_cross_het": 4204.5,
+    "t_hp": 4034.0,
+    "t_roi_hp": 4035.0,
+    "t_line": 4056.75,
+    "t_roll": 4095.25,
+    "t_a2": 4158.0,
     "s_a2": 3373.12
    },
    "21": {
@@ -1140,11 +1423,11 @@
     "dep": "VJC226",
     "t_td": 4201.0,
     "t_thr23R": 4192.5,
-    "t_cross": 4369.0,
-    "t_cross_het": 4383.25,
-    "t_hp": 4181.5,
-    "t_roi_hp": 4182.5,
-    "t_line": 4198.25,
+    "t_cross": 4367.5,
+    "t_cross_het": 4381.75,
+    "t_hp": 4170.5,
+    "t_roi_hp": 4171.5,
+    "t_line": 4193.25,
     "t_roll": 4231.75,
     "t_a2": 4295.75,
     "s_a2": 3373.12
@@ -1154,13 +1437,13 @@
     "dep": "RBA382",
     "t_td": 4351.0,
     "t_thr23R": 4342.5,
-    "t_cross": 4537.25,
-    "t_cross_het": 4551.75,
-    "t_hp": 4339.0,
-    "t_roi_hp": 4340.0,
-    "t_line": 4355.75,
-    "t_roll": 4389.25,
-    "t_a2": 4453.25,
+    "t_cross": 4536.25,
+    "t_cross_het": 4550.75,
+    "t_hp": 4326.5,
+    "t_roi_hp": 4327.5,
+    "t_line": 4349.25,
+    "t_roll": 4387.75,
+    "t_a2": 4451.75,
     "s_a2": 3373.12
    },
    "23": {
@@ -1168,13 +1451,13 @@
     "dep": "CSN8466",
     "t_td": 4506.25,
     "t_thr23R": 4497.75,
-    "t_cross": 4674.25,
-    "t_cross_het": 4688.75,
-    "t_hp": 4467.5,
-    "t_roi_hp": 4508.5,
-    "t_line": 4524.25,
-    "t_roll": 4557.75,
-    "t_a2": 4621.75,
+    "t_cross": 4672.75,
+    "t_cross_het": 4687.25,
+    "t_hp": 4480.5,
+    "t_roi_hp": 4496.5,
+    "t_line": 4518.25,
+    "t_roll": 4556.75,
+    "t_a2": 4620.75,
     "s_a2": 3373.12
    },
    "24": {
@@ -1182,13 +1465,13 @@
     "dep": "RLH5052",
     "t_td": 4656.25,
     "t_thr23R": 4647.75,
-    "t_cross": 4824.75,
-    "t_cross_het": 4839.0,
-    "t_hp": 4634.5,
-    "t_roi_hp": 4645.5,
-    "t_line": 4661.0,
-    "t_roll": 4694.5,
-    "t_a2": 4758.5,
+    "t_cross": 4823.25,
+    "t_cross_het": 4837.5,
+    "t_hp": 4627.0,
+    "t_roi_hp": 4633.0,
+    "t_line": 4654.5,
+    "t_roll": 4693.0,
+    "t_a2": 4757.0,
     "s_a2": 3373.12
    }
   },
@@ -2061,61 +2344,61 @@
     ],
     [
      "LOVBA",
-     0.003,
+     0.004,
      true
     ],
     [
      "PTH",
-     0.0,
+     0.001,
      true
     ]
    ],
    "QTR970": [
     [
      "LT800",
-     0.005,
+     0.001,
      true
     ],
     [
      "LT810",
-     0.0,
+     0.003,
      true
     ],
     [
      "LT811",
-     0.005,
+     0.008,
      true
     ],
     [
      "SARIP",
-     0.002,
-     true
-    ],
-    [
-     "MUKUG",
      0.005,
      true
     ],
     [
+     "MUKUG",
+     0.001,
+     true
+    ],
+    [
      "DADEM",
-     0.012,
+     0.003,
      true
     ]
    ],
    "VJC354": [
     [
      "LT800",
-     0.0,
+     0.002,
      true
     ],
     [
      "LT801",
-     0.007,
+     0.006,
      true
     ],
     [
      "LOVBA",
-     0.002,
+     0.001,
      true
     ],
     [
@@ -2127,22 +2410,22 @@
    "VJC1378": [
     [
      "LT800",
-     0.0,
+     0.004,
      true
     ],
     [
      "LT801",
-     0.008,
+     0.002,
      true
     ],
     [
      "LOVBA",
-     0.005,
+     0.002,
      true
     ],
     [
      "PTH",
-     0.012,
+     0.001,
      true
     ]
    ],
@@ -2198,39 +2481,39 @@
     ],
     [
      "LT810",
-     0.004,
-     true
-    ],
-    [
-     "XOBAV",
      0.0,
      true
     ],
     [
+     "XOBAV",
+     0.005,
+     true
+    ],
+    [
      "NIXIV",
-     0.008,
+     0.003,
      true
     ]
    ],
    "HVN1885": [
     [
      "LT800",
-     0.001,
+     0.003,
      true
     ],
     [
      "LT810",
-     0.001,
-     true
-    ],
-    [
-     "XOBAV",
      0.007,
      true
     ],
     [
+     "XOBAV",
+     0.001,
+     true
+    ],
+    [
      "NIXIV",
-     0.012,
+     0.001,
      true
     ]
    ],
@@ -2242,17 +2525,17 @@
     ],
     [
      "LT801",
-     0.007,
-     true
-    ],
-    [
-     "LOVBA",
      0.006,
      true
     ],
     [
+     "LOVBA",
+     0.001,
+     true
+    ],
+    [
      "PTH",
-     0.011,
+     0.016,
      true
     ]
    ],
@@ -2281,44 +2564,44 @@
    "VJC134": [
     [
      "LT800",
-     0.005,
+     0.003,
      true
     ],
     [
      "LT801",
-     0.002,
+     0.006,
      true
     ],
     [
      "LOVBA",
-     0.004,
+     0.0,
      true
     ],
     [
      "PTH",
-     0.012,
+     0.017,
      true
     ]
    ],
    "HVN214": [
     [
      "LT800",
-     0.002,
-     true
-    ],
-    [
-     "LT801",
      0.001,
      true
     ],
     [
+     "LT801",
+     0.002,
+     true
+    ],
+    [
      "LOVBA",
-     0.008,
+     0.005,
      true
     ],
     [
      "PTH",
-     0.008,
+     0.012,
      true
     ]
    ],
@@ -2347,22 +2630,22 @@
    "VJC1144": [
     [
      "LT800",
-     0.003,
+     0.002,
      true
     ],
     [
      "LT801",
-     0.006,
+     0.002,
      true
     ],
     [
      "LOVBA",
-     0.0,
+     0.009,
      true
     ],
     [
      "PTH",
-     0.017,
+     0.008,
      true
     ]
    ],
@@ -2413,22 +2696,22 @@
    "HVN1829": [
     [
      "LT800",
-     0.002,
-     true
-    ],
-    [
-     "LT810",
      0.004,
      true
     ],
     [
+     "LT810",
+     0.001,
+     true
+    ],
+    [
      "XOBAV",
-     0.009,
+     0.006,
      true
     ],
     [
      "ANHOA",
-     0.009,
+     0.013,
      true
     ]
    ],
@@ -2440,17 +2723,17 @@
     ],
     [
      "LT801",
-     0.006,
+     0.007,
      true
     ],
     [
      "LOVBA",
-     0.001,
+     0.006,
      true
     ],
     [
      "PTH",
-     0.016,
+     0.011,
      true
     ]
    ],
@@ -2472,7 +2755,7 @@
     ],
     [
      "PTH",
-     3.712,
+     3.586,
      false
     ]
    ],
@@ -2506,17 +2789,17 @@
     ],
     [
      "LT801",
-     0.007,
-     true
-    ],
-    [
-     "LOVBA",
      0.006,
      true
     ],
     [
+     "LOVBA",
+     0.001,
+     true
+    ],
+    [
      "ELSAS",
-     3.314,
+     3.195,
      false
     ]
    ],
@@ -2538,39 +2821,39 @@
     ],
     [
      "PTH",
-     42.725,
+     42.648,
      false
     ]
    ],
    "RLH5052": [
     [
      "LT800",
-     0.004,
+     0.0,
      true
     ],
     [
      "LT810",
-     0.405,
+     0.295,
      true
     ],
     [
      "LT811",
-     14.042,
+     13.931,
      false
     ],
     [
      "SARIP",
-     29.915,
+     29.845,
      false
     ],
     [
      "MUKUG",
-     81.922,
+     81.845,
      false
     ],
     [
      "DADEM",
-     88.655,
+     88.584,
      false
     ]
    ]
@@ -2578,6 +2861,9 @@
  },
  "lich_su_tieu_chi": {
   "muc_7_DK1_doi_23_12": "Bo tieu chi 'dwell tai HP CAT I B1 <= 3,0 s'. Ly do: do dwell roi doi hoi no gan 0 chinh la ep tau DI lineup NGAY khi lan toi diem cho, trong khi dinh chinh cua nguoi dung 22/12 chi bac bo rang buoc 'phai cho tau HA CANH vuot them 23R'. Tieu chi cu bat tau DI nao toi som phai DUNG TREN MAT 23L suot thoi gian cho (do duoc 559 s voi chuyen dau, vi chuyen dau phai day lui tai t = 0 theo yeu cau 23/12). Thay bang: (i) moc roi diem cho gan vao SLOT CHAY DA va doc lap voi moc ARR vuot them 23R, (ii) thoi gian chiem dung mat 23L <= 60 s.",
+  "muc_5_tach_hai_luat_24_12": "Tach muc 5 thanh HAI luat theo ban chat vat ly (quyet dinh cua nguoi dung 24/12, phuong an B). NOI DUOI (cung mot tim duong lan): GIU NGUYEN tam-tam >= than + 30 m, KHONG NOI mot chut nao — day moi la mien dung cua luat lay tu surfacetaxi.py. GAP NGANG (hai tim khac nhau, thanh phan ngang >= thanh phan doc): cham theo bam tim <= 45 m (nguong muc 9) + khoa Code F cua cap duong lan song song (operating_rules.json > cap_duong_lan_codeF, AIP SUP 61/26 muc 2.20, CAAV 12 NOV 2026, co liet ke cap D26/D27). Khoang ho dau canh CHI BAO SO LIEU vi khong tim duoc nguong toi thieu trong bat ky van ban nao cua repo — dung cach du an da chon o muc B11 cua VVDN. Xem docstring `phan_cach_mat_dat` de biet day du tieu chi phan loai va so lieu chung minh.",
+  "muc_5_goc_re_23_12_GIU_NGUYEN_TIEU_CHI": "Ghi lai de lan sau khong chan doan lai tu dau. Sau khi them cung bo cua, muc 5 tut tu du +5,49 m xuong THIEU 1,20 m (HVN123/VFC8093 t=1767,75 s). Da soat: ba cu ly tam-tam nho nhat cua CA kich ban la 72,9 / 73,3 / 73,6 m va deu la MOT hien tuong — hai tau di NGUOC CHIEU gap nhau abeam tren cap duong lan san do SONG SONG 'TXL D25' (ca hai lech tim 0,0 m, cu ly hai tim duong 73,3 m, do tu taxiway_centerlines.geojson). O doan song song, cu ly tam-tam bang dung cu ly thiet ke cua hai tim duong nen KHONG phu thuoc lever: ham muc tieu co vung bang rong 138 s. Truoc bo cua muc nay dat chi vi cap gap nhau o do la hai tau NGAN (A320, yeu cau 67,6 m); sau bo cua la A321 (yeu cau 74,5 m) nen 73,3 m thanh thieu. TIEU CHI GIU NGUYEN (max chieu dai than + 30 m) — da chung minh van KHA THI va da sua o BO SINH: pha `go_lever` tra lai bien do cho cac lever thua (HVN307 146 -> 0 s, VJC1282 60 -> 0 s... ma diem so khong doi), roi descent thuong tim duoc phuong an 0 vi pham. Diem 'ket o cuc bo' truoc do la cuc bo cua KHONG GIAN DA BI THU HEP, khong phai cuc bo cua bai toan.",
+  "muc_19_sua_phep_do_23_12": "Phep doi chieu phu LECH-HDG-ENGINE cua muc 19 bao 'engine lech 8,00 do so voi huong duoc lenh' — day la LOI PHEP DO, khong phai loi kich ban. Goc: lay MAU DAU TIEN sau moi lenh, trong khi Simulation.step() goi simstack.process() TRUOC simtime.step(), nen mau ghi o simt = t_s chi phan anh cac lenh co moc <= t_s - simdt (0,05 s). Mau roi trong vong mot buoc tich phan sau lenh con mang huong cua lenh TRUOC, nen phep so cho ra dung MOT buoc doi huong — trung khit voi w_max 8,00 do/s. Chung minh: ca 696 ca lech deu o khoang cach mau-lenh 0,02-0,04 s, 0 ca o >= 0,05 s (9.490 phep so); 696/696 mau khop huong lenh TRUOC DO va 696/696 mau KE TIEP khop dung huong duoc lenh. VVLT-2CAP bao 0,00 chi vi moc gio lenh MOVE cua no roi vao pha khac (khoang cach mau-lenh 0,09 s / 0,25 s). Sua: mau doi chieu phai thoa t_N + simdt <= t_mau < t_(N+1) + simdt. Tieu chi 2,0 do GIU NGUYEN; them so_phep_doi_chieu_hdg de phep doi chieu khong the 'dat' mot cach rong tuech.",
   "muc_18_them_23_12": "Them phep do goc re tren tuyen lan (<= 120 do, nguong nghiem thu cua GHI_CHU_VVLT_RE_VAO_BEN.md). Ly do: nguoi dung bat duoc QTR970 quay ngoac 180 do gan D27 — loai loi ma 17 muc truoc do khong he do."
  }
 }

@@ -12,6 +12,16 @@ lan VVLT), vatm_procedures_VVLT.geojson (SID/STAR/IAP) va BADA .OPF.
 Pha lan dung MOVE THICH UNG (_move_thich_ung.py): 322 lenh thay cho 1.277 lenh
 nhip deu 0,5 s ma lech tim duong lan van 3,98 m — xem bang do trong module do.
 
+CUNG BO CUA (23/12/2026, _bo_cua_lan.py): tuyen lan khong con bam dinh gay cua
+mang dinh tuyen. Moi dinh >= 4 do duoc thay bang cung tron tiep tuyen, ban kinh
+suy tu GIA TOC NGANG do duoc o cac cung bo cua CO THAT cua VVLT (End-Around TWY
+R = 60 m @ 15 kt; loi ra RET R = 537 m @ 45 kt — ca hai cho 0,10 g). Do duoc tren
+chuoi lenh: toc do doi huong lon nhat 180,0 do/s -> 8,0 do/s. Hai viec di kem:
+ *  huong mui luc CRE lay theo huong DI CHUYEN cua lenh MOVE dau (truoc day lay
+    `day_lui_huong_mui` nen lat 175,8 do ngay o lenh dau);
+ *  ban giao bay -> lan phat DUNG tai moc cham banh (truoc day +0,5 s nen lenh
+    MOVE dau KEO TAU LUI 19,0 m, tuc huong di chuyen lat 180 do).
+
 Khoa lien dong (tinh tu moc DO DUOC, khong chot cung giay tinh):
   DK1  DEP lineup 23L   <- ngay sau khi ARR cung cap qua nguong 23R
   DK2  DEP chay da      <- ARR cham CANG CHINH + 30 s
@@ -37,6 +47,7 @@ from WebATM.server.taxi_kinematics import integrate_path  # noqa: E402
 import _gen_vvlt_2chuyen as G  # noqa: E402
 import _calib_vvlt_2cap as C  # noqa: E402
 import _move_thich_ung as M  # noqa: E402
+import _bo_cua_lan as BC  # noqa: E402
 
 TEN = "VVLT-2CAP-LT754-23R23L"
 SCN = os.path.join(HERE, "Kich_ban_TSN-LT_NEW", f"{TEN}.scn")
@@ -253,7 +264,48 @@ def duong_di_chi_tiet(net, chuoi, bang, stands):
     for p in ra[1:]:
         if G.haversine([gon[-1][1], gon[-1][0]], [p[1], p[0]]) >= 1.0:
             gon.append(p)
-    return gon
+    # CUNG BO CUA (23/12/2026) — xem _bo_cua_lan.py. Dat o DAY chu khong o tung
+    # bo sinh: ca VVLT-2CAP va VVLT-48CHUYEN deu goi ham nay nen hai kich ban
+    # dung CHUNG mot hinh hoc bo cua.
+    return lam_muot_tuyen(net, bang, gon)
+
+
+# ---- cung bo cua: gia toc ngang do tu du lieu THAT, tinh mot lan roi nho ----
+_A_NGANG: dict[int, dict] = {}
+BAO_CAO_BO_CUA: list[dict] = []
+# Tran toc do doi huong. Dat o day de CA HAI bo sinh (2 cap va 48 chuyen) nap
+# duoc tri tu HO SO LUAT (lan_mat_dat.bo_cua.tran_toc_do_doi_huong_do_s) thay vi
+# dung mac dinh cua module — `duong_di_chi_tiet` khong nhan ho so luat lam tham so.
+W_TOI_DA_DO_S = BC.W_TOI_DA_DO_S
+
+
+def nap_tran_toc_goc(r):
+    """Nap tran toc do doi huong tu ho so luat (neu ho so co khai bao)."""
+    global W_TOI_DA_DO_S
+    v = (r.get("lan_mat_dat", {}).get("bo_cua", {})
+         .get("tran_toc_do_doi_huong_do_s"))
+    if v is not None:
+        W_TOI_DA_DO_S = float(v)
+    return W_TOI_DA_DO_S
+
+
+def gia_toc_ngang(net, bang):
+    """Gia toc ngang thiet ke, do tu cac cung bo cua CO THAT cua VVLT."""
+    k = id(net)
+    if k not in _A_NGANG:
+        _A_NGANG[k] = BC.gia_toc_ngang_tu_du_lieu(net, bang)
+    return _A_NGANG[k]
+
+
+def lam_muot_tuyen(net, bang, wp):
+    """Bo dinh lat nguoc + chen cung bo cua tiep tuyen cho mot polyline tuyen lan."""
+    g = gia_toc_ngang(net, bang)
+    nguoc, cua = [], []
+    wp = BC.bo_dinh_lat_nguoc(wp, bao_cao=nguoc)
+    wp = BC.bo_cua(wp, g["gia_toc_ngang_mps2"], w_toi_da_do_s=W_TOI_DA_DO_S,
+                   bao_cao=cua)
+    BAO_CAO_BO_CUA.append({"dinh_lat_nguoc_da_bo": nguoc, "cung_bo_cua": cua})
+    return wp
 
 
 def mau_lan(net, chuoi, bang, stands, v0, dec):
@@ -280,6 +332,7 @@ def main():
     proc = G.doc(G.PROC)
     stands = net["stands"]
     bang = r["lan_mat_dat"]["bang_toc_do_kt"]
+    nap_tran_toc_goc(r)
     if not os.path.exists(CALIB):
         raise SystemExit("[LOI] chua co calib -- chay _calib_vvlt_2cap.py truoc")
     cal = G.doc(CALIB)
@@ -328,6 +381,10 @@ def main():
         # phai nhay toi.
         wp_lu = duong_di_chi_tiet(net, d2, bang, stands)
         wp_lu.append((DIEM_LINEUP[0], DIEM_LINEUP[1], 5.0))
+        # Bo cua LAI sau khi noi DIEM_LINEUP: diem nay duoc them SAU khi
+        # `duong_di_chi_tiet` da bo cua, nen cu re vao truc CHC chua duoc bo.
+        # `bo_cua` khong dong vao dinh da bo (goc con lai 2 do < nguong 4 do).
+        wp_lu = lam_muot_tuyen(net, bang, wp_lu)
         m_lineup = M.rut_gon(integrate_path(wp_lu, v0_kt=5.0, dt=0.5,
                                             max_dec_mps2=G.DEC_TAXI))
 
@@ -339,8 +396,17 @@ def main():
         p_ret = nut(net, a1[0], stands)
         wp_roll = [(p_cham[0], p_cham[1], cal["gs_cham_banh_kt"]),
                    (p_ret[0], p_ret[1], bang["RET"])]
-        m_roll = M.rut_gon(integrate_path(wp_roll, v0_kt=cal["gs_cham_banh_kt"],
-                                          dt=0.5, max_dec_mps2=G.DEC_ROLLOUT))
+        # Chen mau t = 0 DUNG tai diem cham banh do duoc (y nhu bo 48 chuyen).
+        # `integrate_path` tra mau dau tien o t = 0,5 s, nen phat chuoi tu do thi
+        # lenh MOVE dau tien mo ta vi tri SAU 0,5 s di chuyen trong khi tau da
+        # di duoc 0,5 s nua -> lenh KEO TAU LUI. Do duoc 23/12 bang muc kiem 12
+        # moi: HVN1232 lui 19,02 m tai t = 758,25 s, tuc huong DI CHUYEN lat
+        # dung 180 do. Muc 3 (nhay vi tri) KHONG bat duoc vi no chi do phan
+        # VUOT so voi quang duong ky vong, buoc LUI cho tri am.
+        m_roll = [(0.0, p_cham[0], p_cham[1], cal["hdg_cham_banh"],
+                   cal["gs_cham_banh_kt"])] + list(
+            M.rut_gon(integrate_path(wp_roll, v0_kt=cal["gs_cham_banh_kt"],
+                                     dt=0.5, max_dec_mps2=G.DEC_ROLLOUT)))
         m_vao, _ = mau_lan(net, a1, bang, stands, bang["RET"], G.DEC_TAXI)
         m_cat, _ = mau_lan(net, a2, bang, stands, bang["Crossing"], G.DEC_TAXI)
         lich.append({"cap": k, **cap, "c_dep": c_dep, "c_arr": c_arr,
@@ -383,7 +449,13 @@ def main():
         t_arr = t_arr0 + k * GIAN_CACH_S
         dep, arr = x["dep"], x["arr"]
         p0 = nut(net, x["c_dep"][0], stands)
-        hdg_day = 0.0 if stands[x["ben_dep"]]["day_lui_huong_mui"] == "NORTH" else 180.0
+        # Huong mui luc CRE = huong DI CHUYEN cua doan day lui dau tien, khong
+        # phai `day_lui_huong_mui` cua ben. Ly do (do duoc 23/12): mo hinh MOVE
+        # keo tau DI TOI doc polyline nen huong mui luon la huong di chuyen; lay
+        # `day_lui_huong_mui` (huong mui SAU khi day lui xong) lam huong CRE tao
+        # ra buoc nhay 90-176 do ngay o lenh MOVE dau tien — do chinh la cu lat
+        # 175,8 do do duoc o HVN1231 tai t = 0,55 s.
+        hdg_day = x["m_ra"][0][3]
 
         # ---------- DEP: day lui + lan ra toi B1 ----------
         A(f"{G.fmt_t(t_dep)}>CRE {dep},{LOAI},{p0[0]:.7f},{p0[1]:.7f},"
@@ -429,9 +501,12 @@ def main():
                  f"{DIEM_LINEUP[1]:.7f},{cao_ft:.0f},{HDG_LINEUP:.1f},0.0")
 
         # ---------- ARR: chay xa + thoat ly RET2 + vao cho A2 ----------
-        A(f"{G.fmt_t(t_td + 0.5)}>DELRTE {arr}")
-        L.extend(M.lenh_move(arr, x["m_roll"], t_td + 0.5, cao_ft, G.fmt_t))
-        t_ret = t_td + 0.5 + x["T_roll"]
+        # Ban giao DUNG tai moc cham banh (khong phai +0,5 s): mau t = 0 cua
+        # `m_roll` nam dung tai diem cham banh do duoc nen lenh MOVE dau tien
+        # khong keo tau di dau ca (xem ghi chu o cho dung m_roll).
+        A(f"{G.fmt_t(t_td)}>DELRTE {arr}")
+        L.extend(M.lenh_move(arr, x["m_roll"], t_td, cao_ft, G.fmt_t))
+        t_ret = t_td + x["T_roll"]
         L.extend(M.lenh_move(arr, x["m_vao"], t_ret, cao_ft, G.fmt_t))
         t_a2 = t_ret + x["T_vao"]
         L.extend(M.lenh_dung(arr, x["m_vao"][-1], t_a2 + 0.5, cao_ft, G.fmt_t))
@@ -531,6 +606,11 @@ def main():
             "so_nut_arr": len(x["c_arr"]), "so_nut_dep": len(x["c_dep"]),
         })
 
+    # QUAY MUI TAI CHO tai cac moc ban giao giua hai chuoi MOVE (xem
+    # _bo_cua_lan.chen_quay_tai_cho). Phai lam SAU khi da co du lenh.
+    quay = []
+    L = BC.chen_quay_tai_cho(L, G.fmt_t, bao_cao=quay)
+
     # sap xep theo thoi gian (lenh trong .scn phai tang dan)
     def gio(ln):
         h, m, s = ln.split(">", 1)[0].split(":")
@@ -542,6 +622,17 @@ def main():
     so_move = sum(1 for ln in than if ">MOVE " in ln)
     plan["so_lenh"] = len(than)
     plan["so_lenh_move"] = so_move
+    plan["bo_cua"] = {
+        "gia_toc_ngang": gia_toc_ngang(net, bang),
+        "w_toi_da_do_s": W_TOI_DA_DO_S,
+        "quay_tai_cho": quay,
+        "so_tuyen_da_bo_cua": len(BAO_CAO_BO_CUA),
+        "dinh_qua_chat": [d for b in BAO_CAO_BO_CUA
+                          for d in b["cung_bo_cua"] if d["qua_chat"]],
+        "so_cung_da_chen": sum(len(b["cung_bo_cua"]) for b in BAO_CAO_BO_CUA),
+        "so_dinh_lat_nguoc_da_bo": sum(len(b["dinh_lat_nguoc_da_bo"])
+                                       for b in BAO_CAO_BO_CUA),
+    }
     json.dump(plan, open(PLAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     print(f"{TEN}.scn: {len(than)} lenh ({so_move} MOVE), "

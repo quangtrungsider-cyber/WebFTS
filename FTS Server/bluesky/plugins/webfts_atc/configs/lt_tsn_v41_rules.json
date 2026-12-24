@@ -1,0 +1,734 @@
+{
+  "schema": "webfts_atc_rules/1.0",
+  "mo_ta": "Cấu hình nghiệp vụ cho plugin KSVKL ảo webfts_atc — cụm Long Thành (VVLT) / Tân Sơn Nhất (VVTS), bộ hồ sơ thiết kế PTB V4.1.",
+  "ngay_kiem_chung": "2026-12-23",
+  "nguon_tai_lieu": {
+    "A": {
+      "ten": "2026.12.23 Thuyết minh PTB VT cụm LT-TSN_V4.1.docx",
+      "so_bang": 65,
+      "ghi_chu": "Nguồn chính cho mọi tham số có trường `nguon` dạng \"Bảng N, tệp A\" hoặc \"mục X.Y, tệp A\"."
+    },
+    "B": {
+      "ten": "2026.12.23 CONOPS TSN_Long Thành_V4.1.docx",
+      "so_bang": 38
+    }
+  },
+  "trang_thai_phap_ly": {
+    "la_AIP_cong_bo": false,
+    "ghi_chu": "Bộ V4.1 là DỰ THẢO thiết kế (nhóm thiết kế 12/2026), chưa phải AIP công bố. Không dùng thay cho dữ liệu AIRAC khi cần số liệu hiệu lực.",
+    "can_xac_nhan": true
+  },
+  "quy_uoc_danh_dau": {
+    "nguon": "Tham số ĐÃ đối chiếu được với tài liệu gốc; giá trị trường chỉ đúng bảng/mục đã trích.",
+    "can_xac_nhan": "true = KHÔNG tìm thấy trong tài liệu gốc (hoặc chỉ suy luận được). Phải có `ly_do` đi kèm. TUYỆT ĐỐI không coi là số liệu đã xác minh.",
+    "suy_luan": "true = suy ra từ một tham số khác ĐÃ xác minh trong cùng tài liệu; `suy_tu` chỉ rõ căn cứ."
+  },
+
+  "khoa_cung": {
+    "_mo_ta": "Hàng rào an toàn KỸ THUẬT của plugin, không phải số liệu nghiệp vụ. Mã nguồn phải ép các khoá này, không được cấu hình vượt qua.",
+    "nguon": "Hàng rào an toàn kỹ thuật do dự án đặt ra (Milestone 1 webfts_atc), không trích từ hồ sơ PTB.",
+    "mac_dinh_tat": true,
+    "chu_ky_tick_s": 1.0,
+    "lenh_duoc_phep": ["ALT", "SPD", "HDG", "DIRECT", "LNAV", "VNAV", "DELRTE", "ADDWPT"],
+    "cam_ghi_truc_tiep_thuoc_tinh": ["lat", "lon", "alt", "hdg", "trk", "tas", "cas", "gs", "vs"],
+    "ly_do_cam_ghi": "Mọi huấn lệnh phải đi qua bs.stack.stack(...) để engine tự tính động học. Ghi thẳng lat/lon làm tàu bay nhảy vị trí, phá phân cách và làm vết bay vô giá trị cho mục đích huấn luyện.",
+    "tu_tat_khi_loi": true,
+    "so_loi_lien_tiep_toi_da": 1,
+    "so_lenh_toi_da_moi_tick": 8,
+    "giay_toi_thieu_giua_hai_huan_lenh_cung_tau": 5.0,
+    "xoa_state_khi_reset": true
+  },
+
+  "che_do": {
+    "_mo_ta": "Bốn chế độ khai thác của KSVKL ảo.",
+    "nguon": "Thiết kế plugin (Milestone 1 webfts_atc), không trích từ hồ sơ PTB.",
+    "OFF": {
+      "phat_lenh": false,
+      "mo_ta": "Tắt hoàn toàn. Vòng lặp 1 Hz thoát ở dòng đầu."
+    },
+    "SHADOW": {
+      "phat_lenh": false,
+      "mo_ta": "Chạy toàn bộ suy luận và GHI NHẬT KÝ huấn lệnh dự kiến, nhưng KHÔNG phát lệnh nào xuống engine. Dùng để đối chiếu với KSVKL thật."
+    },
+    "RULE_ONLY": {
+      "phat_lenh": true,
+      "mo_ta": "Chỉ dùng thuật toán luật (AMAN, phân cách, mạch IAF→IF). Không gọi mô hình ngôn ngữ."
+    },
+    "HYBRID_AI": {
+      "phat_lenh": true,
+      "mo_ta": "Luật quyết định huấn lệnh; mô hình ngôn ngữ chỉ hỗ trợ diễn giải/đối thoại. Mọi lệnh vẫn phải qua bộ lọc `lenh_duoc_phep`."
+    }
+  },
+
+  "san_bay": {
+    "VVLT": {
+      "ten": "Cảng HKQT Long Thành",
+      "arp": {
+        "lat": 10.78446956,
+        "lon": 107.04097244,
+        "dms": "10°47'04.0904\"N / 107°02'27.5008\"E",
+        "nguon": "mục 5.1.2 / Bảng 4, tệp A"
+      },
+      "cao_do_san_bay_m": {
+        "LT_1": 60.0,
+        "LT_2": 61.6,
+        "LT_2_ft": 202,
+        "nguon": "Bảng 5 + mục 5.1.2, tệp A (LT-1 theo AIP SUP 61/26 hiệu lực 24/12/2026)"
+      },
+      "do_lech_tu": {
+        "nam_2025_deg_W": 0.68,
+        "nam_2026_deg_W": 0.63,
+        "lam_tron_deg_W": 1.0,
+        "nguon": "mục 5.1.2 / Bảng 4, tệp A"
+      },
+      "khoang_cach_tim_chc_m": 400,
+      "nguong_so_le": false,
+      "che_do_khai_thac": "phu_thuoc",
+      "ly_do_phu_thuoc": "Tim hai đường CHC cách nhau 400 m < 760 m nên không thể khai thác song song độc lập.",
+      "nguon_che_do": "mục 5.1.2, tệp A; Bảng 2 tệp B",
+      "chc_ha_canh_chinh": ["05L", "23R"],
+      "chc_cat_canh_chinh": ["05R", "23L"],
+      "nguon_phan_vai": "mục 5.1.2 + Bảng 34, tệp A; Bảng 2 R3, tệp B",
+      "giai_doan": {
+        "LT_1": {
+          "mo_ta": "Một đường CHC 05R/23L phục vụ cả đến và đi (xen kẽ).",
+          "nguon": "Bảng 2 R2 + mục TWR LT, tệp B"
+        },
+        "LT_2": {
+          "mo_ta": "05L/23R ưu tiên đến, 05R/23L ưu tiên đi.",
+          "nguon": "Bảng 2 R3, tệp B"
+        }
+      },
+      "nguong_chc": {
+        "_nguon": "Bảng 5, tệp A — đối chiếu độc lập với Phụ lục A (lệch lớn nhất 0,08 m, do bảng làm tròn giây).",
+        "05R": {
+          "lat": 10.77385769,
+          "lon": 107.02616631,
+          "dms": "10°46'25.8877\"N / 107°01'34.1987\"E",
+          "cao_do_m": 46.785,
+          "huong_thuc_deg": 54.06,
+          "huong_tu_deg": 54.74,
+          "kich_thuoc_m": [4000, 45],
+          "nguon_so_lieu": "QĐ 1097/QĐ-CHK",
+          "lech_voi_phu_luc_A_m": 0.08
+        },
+        "23L": {
+          "lat": 10.79508097,
+          "lon": 107.05578017,
+          "dms": "10°47'42.2915\"N / 107°03'20.8086\"E",
+          "cao_do_m": 60.162,
+          "huong_thuc_deg": 234.07,
+          "huong_tu_deg": 234.75,
+          "kich_thuoc_m": [4000, 45],
+          "nguon_so_lieu": "QĐ 1097/QĐ-CHK",
+          "lech_voi_phu_luc_A_m": 0.06
+        },
+        "05L": {
+          "lat": 10.77678564,
+          "lon": 107.02401917,
+          "dms": "10°46'36.4283\"N / 107°01'26.4690\"E",
+          "cao_do_m": 46.805,
+          "huong_thuc_deg": 54.06,
+          "huong_tu_deg": 54.69,
+          "kich_thuoc_m": [4000, 45],
+          "nguon_so_lieu": "ACV (2026)",
+          "lech_voi_phu_luc_A_m": 0.06
+        },
+        "23R": {
+          "lat": 10.79800881,
+          "lon": 107.05363381,
+          "dms": "10°47'52.8317\"N / 107°03'13.0817\"E",
+          "cao_do_m": 61.617,
+          "huong_thuc_deg": 234.07,
+          "huong_tu_deg": 234.70,
+          "kich_thuoc_m": [4000, 45],
+          "nguon_so_lieu": "ACV (2026)",
+          "lech_voi_phu_luc_A_m": 0.07
+        }
+      },
+      "quan_he_nguong_der": {
+        "05R": "23L",
+        "23L": "05R",
+        "05L": "23R",
+        "23R": "05L",
+        "nguon": "Bảng 5a, tệp A"
+      }
+    },
+    "VVTS": {
+      "ten": "Cảng HKQT Tân Sơn Nhất",
+      "_trang_thai": "Khung mở — lớp nền này tập trung VVLT. Số liệu VVTS ghi đủ để airport_model mở rộng được, nhưng CHƯA dùng để điều hành.",
+      "khoang_cach_tim_chc_m": 365,
+      "khoang_cach_tim_chc_can_xac_nhan": true,
+      "ly_do_khoang_cach": "Tài liệu ghi 'tim cách ≈ 365 m' (mục 5.1.3, tệp A) — là trị số xấp xỉ, chưa có số chính xác.",
+      "che_do_khai_thac": "phu_thuoc",
+      "chc_ha_canh_chinh": ["07L", "25R"],
+      "chc_cat_canh_chinh": ["07R", "25L"],
+      "nguon_phan_vai": "mục 5.1.3 + Bảng 34, tệp A; Bảng 2 R1, tệp B",
+      "nguong_chc": {
+        "_nguon": "Bảng 7, tệp A",
+        "_canh_bao_lech_noi_bo": {
+          "noi_dung": "Bảng 7 và bảng Phụ lục A TRONG CÙNG tệp A in toạ độ ngưỡng TSN KHÁC NHAU. Lệch đo được: RW07R 69,18 m; RW25R 4,43 m; RW25L 2,04 m; RW07L khớp tuyệt đối. Chưa xác định bảng nào đúng.",
+          "can_xac_nhan": true,
+          "ly_do": "Mâu thuẫn nội tại của hồ sơ V4.1 — phải hỏi nhóm thiết kế trước khi dùng ngưỡng TSN cho bất kỳ phép đo phân cách nào.",
+          "do_ngay": "2026-12-23"
+        },
+        "07L": {
+          "lat": 10.81501944,
+          "lon": 106.63712500,
+          "dms": "10°48'54.07\"N / 106°38'13.65\"E",
+          "cao_do_m": 6.2,
+          "huong_thuc_deg": 69.10,
+          "kich_thuoc_m": [3050, 45],
+          "lech_voi_phu_luc_A_m": 0.0
+        },
+        "25R": {
+          "lat": 10.82486667,
+          "lon": 106.66321389,
+          "dms": "10°49'29.52\"N / 106°39'47.57\"E",
+          "cao_do_m": 10.0,
+          "huong_thuc_deg": 249.10,
+          "kich_thuoc_m": [3050, 45],
+          "lech_voi_phu_luc_A_m": 4.43,
+          "can_xac_nhan": true,
+          "ly_do": "Lệch 4,43 m so với Phụ lục A cùng tệp."
+        },
+        "07R": {
+          "lat": 10.81155833,
+          "lon": 106.63743056,
+          "dms": "10°48'41.61\"N / 106°38'14.75\"E",
+          "cao_do_m": 5.4,
+          "huong_thuc_deg": 69.10,
+          "kich_thuoc_m": [3828, 45],
+          "lech_voi_phu_luc_A_m": 69.18,
+          "can_xac_nhan": true,
+          "ly_do": "Lệch 69,18 m so với Phụ lục A cùng tệp (Phụ lục A: 10°48'40,93\"N / 106°38'12,58\"E). Mâu thuẫn chưa giải quyết."
+        },
+        "25L": {
+          "lat": 10.82372222,
+          "lon": 106.66954722,
+          "dms": "10°49'25.40\"N / 106°40'10.37\"E",
+          "cao_do_m": 9.8,
+          "huong_thuc_deg": 249.10,
+          "kich_thuoc_m": [3828, 45],
+          "lech_voi_phu_luc_A_m": 2.04,
+          "can_xac_nhan": true,
+          "ly_do": "Lệch 2,04 m so với Phụ lục A cùng tệp."
+        }
+      }
+    }
+  },
+
+  "cau_hinh_chc": {
+    "_nguon": "Bảng 26, mục 7.4, tệp A (đặt tên theo Conops Metroplex); Bảng 8, tệp B",
+    "_ghi_chu_lech_khai_bao": {
+      "noi_dung": "Người dùng khai 02 cấu hình C1/C2. Tài liệu in 04 cấu hình C1–C4: C1/C2 là cấu hình DANH ĐỊNH, C3/C4 là cấu hình ngược hướng dùng khi chuyển tiếp/bất thường, có thời hạn.",
+      "do_ngay": "2026-12-23"
+    },
+    "C1": {
+      "ten": "C1 – Hướng Đông",
+      "danh_dinh": true,
+      "ty_le_thoi_gian": "≈ 25%",
+      "VVTS": {"cap_chc": ["07L", "07R"], "ha_canh": "07L", "cat_canh": "07R"},
+      "VVLT": {"cap_chc": ["05L", "05R"], "ha_canh": "05L", "cat_canh": "05R"},
+      "so_do": "PL2, PL7",
+      "nguon": "Bảng 26 R1, tệp A"
+    },
+    "C2": {
+      "ten": "C2 – Hướng Tây",
+      "danh_dinh": true,
+      "ty_le_thoi_gian": "≈ 75%",
+      "VVTS": {"cap_chc": ["25L", "25R"], "ha_canh": "25R", "cat_canh": "25L"},
+      "VVLT": {"cap_chc": ["23L", "23R"], "ha_canh": "23R", "cat_canh": "23L"},
+      "so_do": "PL1, PL6",
+      "nguon": "Bảng 26 R2, tệp A"
+    },
+    "C3": {
+      "ten": "C3 – Ngược hướng",
+      "danh_dinh": false,
+      "tinh_chat": "Chuyển tiếp/bất thường, có thời hạn",
+      "VVTS": {"cap_chc": ["25L", "25R"], "ha_canh": "25R", "cat_canh": "25L"},
+      "VVLT": {"cap_chc": ["05L", "05R"], "ha_canh": "05L", "cat_canh": "05R"},
+      "so_do": "PL3, PL8",
+      "nguon": "Bảng 26 R3, tệp A — bảng chỉ in CẶP đường CHC (TSN 25L/R, LT 05L/R)",
+      "suy_luan": true,
+      "suy_tu": "Phân vai hạ/cất suy từ `chc_ha_canh_chinh`/`chc_cat_canh_chinh` (mục 5.1.2 và 5.1.3, tệp A). Bảng 26 KHÔNG in phân vai cho C3."
+    },
+    "C4": {
+      "ten": "C4 – Ngược hướng",
+      "danh_dinh": false,
+      "tinh_chat": "Chuyển tiếp/bất thường; bảo vệ hành lang tiếp cận hụt LT 23L/R và tàu bay đi TSN 07L/R",
+      "VVTS": {"cap_chc": ["07L", "07R"], "ha_canh": "07L", "cat_canh": "07R"},
+      "VVLT": {"cap_chc": ["23L", "23R"], "ha_canh": "23R", "cat_canh": "23L"},
+      "so_do": "PL4, PL9",
+      "nguon": "Bảng 26 R4, tệp A — bảng chỉ in CẶP đường CHC (TSN 07L/R, LT 23L/R)",
+      "suy_luan": true,
+      "suy_tu": "Phân vai hạ/cất suy từ `chc_ha_canh_chinh`/`chc_cat_canh_chinh` (mục 5.1.2 và 5.1.3, tệp A). Bảng 26 KHÔNG in phân vai cho C4."
+    }
+  },
+
+  "khu_cho": {
+    "cua_vao_tmc": {
+      "_nguon": "Bảng 38 (cột \"Hướng vào / phía chờ\", số liệu khu chờ theo FPDAM) + Bảng 30 (hồ sơ khai thác) + mục 8.3.1, tệp A",
+      "_don_vi_toc_do": "kt IAS",
+      "_nguon_don_vi_toc_do": "mục 7.7, tệp A — \"Tốc độ khống chế tại khu chờ (Bảng 38) là tốc độ chỉ thị (IAS); vùng bảo vệ khu chờ được FPDAM tính theo tốc độ thực quy đổi từ IAS tại độ cao chờ, nhiệt độ ISA+15\"",
+      "_don_vi_kiem_soat": "TMC",
+      "_ghi_chu_chung": "Mỗi cửa vào là một khu chờ 7000 ft – FL120 và là IAF của các mạch tiếp cận (mục 8.3.1). Tất cả khu chờ dùng cho cả hai đầu đường CHC. Giới hạn cao tối đa của khu chờ cửa vào là FL120.",
+      "TEGAR": {
+        "cua_vao": "LT-GA01",
+        "san_bay": "VVLT",
+        "huong_vao_deg": 226,
+        "phia_cho": "TRAI",
+        "do_cao_tu_ft": 7000,
+        "do_cao_den": "FL120",
+        "toc_do_toi_da_kt_ias": 220,
+        "cu_ly_toi_arp_nm": 37.5,
+        "arp_tham_chieu": "VVLT",
+        "toa_do_bang_38": "11°04.79'N 107°36.13'E",
+        "phu_thuoc_fua": "KV466C hoạt động: hiệp đồng; không dùng được thì chờ tại UNVOR (FL130+)",
+        "nguon": "Bảng 38 R7 + Bảng 30 R5, tệp A"
+      },
+      "DUKEK": {
+        "cua_vao": "LT-GA02",
+        "san_bay": "VVLT",
+        "huong_vao_deg": 323,
+        "phia_cho": "TRAI",
+        "do_cao_tu_ft": 7000,
+        "do_cao_den": "FL120",
+        "toc_do_toi_da_kt_ias": 230,
+        "cu_ly_toi_arp_nm": 10.9,
+        "arp_tham_chieu": "VVLT",
+        "toa_do_bang_38": "10°38.23'N 107°08.94'E",
+        "phu_thuoc_fua": "Khu chờ đường dài ELSAS FL130+",
+        "nguon": "Bảng 38 R8 + Bảng 30 R6, tệp A"
+      },
+      "AKVUK": {
+        "cua_vao": "LT-GA03",
+        "san_bay": "VVLT",
+        "huong_vao_deg": 46,
+        "phia_cho": "PHAI",
+        "do_cao_tu_ft": 7000,
+        "do_cao_den": "FL120",
+        "toc_do_toi_da_kt_ias": 230,
+        "cu_ly_toi_arp_nm": 30.6,
+        "arp_tham_chieu": "VVLT",
+        "toa_do_bang_38": "10°19.15'N 106°49.47'E",
+        "tang_bo_sung_ft": 5000,
+        "ghi_chu_tang_bo_sung": "+5000 ft dành cho tiếp cận hụt / mất liên lạc của LT (vòng PHẢI).",
+        "phu_thuoc_fua": "KV88 hoạt động: hiệp đồng; không dùng được thì chờ tại XOBAV (FL130+)",
+        "nguon": "Bảng 38 R9 + Bảng 30 R7 + Bảng 42 R3, tệp A"
+      },
+      "VAVLA": {
+        "cua_vao": "TS-GA01",
+        "san_bay": "VVTS",
+        "huong_vao_deg": 229,
+        "phia_cho": "TRAI",
+        "do_cao_tu_ft": 7000,
+        "do_cao_den": "FL120",
+        "toc_do_toi_da_kt_ias": 230,
+        "cu_ly_toi_arp_nm": 21.6,
+        "arp_tham_chieu": "VVTS",
+        "toa_do_bang_38": "11°04.38'N 106°55.38'E",
+        "phu_thuoc_fua": "Dùng khi VVR19 KHÔNG hoạt động; khi hoạt động chuyển sang MEPUS",
+        "nguon": "Bảng 38 R2 + Bảng 30 R1, tệp A"
+      },
+      "MEPUS": {
+        "cua_vao": "TS-GA01-QS",
+        "san_bay": "VVTS",
+        "huong_vao_deg": 213,
+        "phia_cho": "TRAI",
+        "do_cao_tu_ft": 8000,
+        "do_cao_den": "FL110",
+        "toc_do_toi_da_kt_ias": 210,
+        "cu_ly_toi_arp_nm": 51.5,
+        "arp_tham_chieu": "VVTS",
+        "toa_do_bang_38": "11°19.29'N 107°22.22'E",
+        "phu_thuoc_fua": "Dùng khi VVR19 HOẠT ĐỘNG; mạch PMS chỉ dùng khi không có tàu bay đang chờ, đã được huấn lệnh vào hoặc đang rời khu chờ TEGAR",
+        "nguon": "Bảng 38 R3 + Bảng 30 R2, tệp A"
+      },
+      "GUTAX": {
+        "cua_vao": "TS-GA02",
+        "san_bay": "VVTS",
+        "huong_vao_deg": 36,
+        "phia_cho": "TRAI",
+        "do_cao_tu_ft": 7000,
+        "do_cao_den": "FL120",
+        "toc_do_toi_da_kt_ias": 230,
+        "cu_ly_toi_arp_nm": 20.6,
+        "arp_tham_chieu": "VVTS",
+        "toa_do_bang_38": "10°32.72'N 106°27.08'E",
+        "phu_thuoc_fua": "Khu chờ đường dài ANBOV FL130+",
+        "nguon": "Bảng 38 R4 + Bảng 30 R3, tệp A"
+      },
+      "MOXEB": {
+        "cua_vao": "TS-GA03",
+        "san_bay": "VVTS",
+        "huong_vao_deg": 115,
+        "phia_cho": "PHAI",
+        "do_cao_tu_ft": 7000,
+        "do_cao_den": "FL120",
+        "toc_do_toi_da_kt_ias": 230,
+        "cu_ly_toi_arp_nm": 12.6,
+        "arp_tham_chieu": "VVTS",
+        "toa_do_bang_38": "10°53.97'N 106°27.77'E",
+        "uu_tien_theo_tang": {
+          "7000_FL120": "ưu tiên tàu bay về TSN",
+          "tu_FL130": "ưu tiên tàu bay về LT (đã kiểm FPDAM tới FL180)"
+        },
+        "phu_thuoc_fua": "Không dùng được thì chờ tại TS-GA02 GUTAX",
+        "nguon": "Bảng 38 R5 + Bảng 30 R4 + mục 8.3.4 + mục 8.8.1, tệp A"
+      }
+    },
+
+    "duong_dai_acc": {
+      "_nguon": "Bảng 39 + mục 8.3.4 + mục 7.7, tệp A; mục \"Quản lý khu chờ ngoài\", tệp B",
+      "_do_cao_tu": "FL130",
+      "_don_vi_kiem_soat": "ACC Hồ Chí Minh",
+      "_hinh_hoc_can_xac_nhan": {
+        "can_xac_nhan": true,
+        "ly_do": "Tài liệu KHÔNG in hướng tiếp cận vòng chờ, chiều vòng và tốc độ cho 5 khu chờ ACC — chỉ in danh mục, dải độ cao ≥ FL130 và đơn vị kiểm soát. Người dùng cũng không cung cấp. Phải lấy từ AIP/FPDAM trước khi hiện thực vòng chờ ACC."
+      },
+      "_phan_quyen": "TMC kiểm soát mọi khu chờ TRONG ranh giới TMA từ FL180 trở xuống; ACC kiểm soát khu chờ trong ranh giới ngang TMA ở độ cao TRÊN FL185 và khu chờ NGOÀI TMA từ FL130 (mục 8.3.4, tệp A).",
+      "SUBRY": {
+        "co_khu_cho": true,
+        "do_cao_tu": "FL130",
+        "vai_tro": "Phục vụ TS-GA01 (VAVLA 50,5 NM / MEPUS 21,9 NM)",
+        "nguon": "Bảng 39, tệp A"
+      },
+      "UNVOR": {
+        "co_khu_cho": true,
+        "do_cao_tu": "FL130",
+        "vai_tro": "Khu chờ THAY THẾ cho TEGAR khi KV466C hoạt động",
+        "nguon": "Bảng 39 + Bảng 32 R5 + Bảng 33a, tệp A"
+      },
+      "ELSAS": {
+        "co_khu_cho": true,
+        "do_cao_tu": "FL130",
+        "vai_tro": "Phục vụ LT-GA02 DUKEK (38,1 NM); trùng cửa ra LT-GD02 (−6000)",
+        "nguon": "Bảng 39, tệp A"
+      },
+      "XOBAV": {
+        "co_khu_cho": true,
+        "do_cao_tu": "FL130",
+        "vai_tro": "Khu chờ THAY THẾ cho AKVUK khi KV88 hoạt động; trùng cửa ra",
+        "nguon": "Bảng 39 + Bảng 32 R6, tệp A"
+      },
+      "ANBOV": {
+        "co_khu_cho": true,
+        "do_cao_tu": "FL130",
+        "vai_tro": "Phục vụ TS-GA02 GUTAX",
+        "nguon": "Bảng 39 + Bảng 30 R3, tệp A"
+      },
+      "SAPEN": {
+        "co_khu_cho": false,
+        "vai_tro": "Điểm điều tiết, KHÔNG phải khu chờ. Coi như cửa vào riêng của luồng phía Tây, dẫn về TS-GA03 (không về GA02).",
+        "nguon": "mục 8.3.1 + mục 8.3.4, tệp A; mục \"Quản lý khu chờ ngoài\", tệp B"
+      },
+      "_bo_khong_che_FL130_tren_STAR": {
+        "diem": ["SUBRY", "UNVOR", "ANBOV", "XOBAV", "BIXEX"],
+        "noi_dung": "STAR V4.1 BỎ khống chế +FL130 tại các điểm này — \"+FL130 chỉ áp dụng cho khu chờ\".",
+        "nguon": "Bảng 29, tệp A"
+      }
+    },
+
+    "tiep_can_hut": {
+      "_nguon": "Bảng 42, tệp A",
+      "TS500": {
+        "san_bay": "VVTS",
+        "do_cao_ft": 2000,
+        "phia_cho": "TRAI",
+        "toc_do_toi_da_kt": 210,
+        "nguon": "Bảng 42 R1, tệp A"
+      },
+      "AKVUK": {
+        "san_bay": "VVLT",
+        "do_cao_ft": 5000,
+        "phia_cho": "PHAI",
+        "nguon": "Bảng 42 R3, tệp A"
+      },
+      "_ghi_chu": "Tiếp cận hụt lấy độ cao tới 2000 ft (TSN) hoặc 5000 ft (LT), không cao hơn độ cao dừng SID và dưới đáy khu chờ cửa vào (7000 ft) — mục 8.5.2, tệp A. Hai khu chờ tiếp cận hụt thiết kế độc lập với nhau."
+    },
+
+    "thay_the_fua": {
+      "_nguon": "Bảng 30 + Bảng 32 + TC-06, tệp A",
+      "TEGAR": {"thay_bang": "UNVOR", "khi": "KV466C hoạt động"},
+      "AKVUK": {"thay_bang": "XOBAV", "khi": "KV88 hoạt động"},
+      "MOXEB": {"thay_bang": "GUTAX", "khi": "MOXEB không dùng được"},
+      "VAVLA": {"thay_bang": "MEPUS", "khi": "VVR19 hoạt động"}
+    },
+
+    "phan_cach_giua_cac_khu_cho": {
+      "khoang_cach_nho_nhat_vung_bao_ve_co_ban_nm": 2.8,
+      "cap_do_duoc": "TEGAR – MEPUS",
+      "tieu_chi_toi_thieu_nm": 1.0,
+      "tieu_chuan": "ICAO Circular 324",
+      "nguon": "Bảng 44 + mục 8.8.1 + mục 8.3.1, tệp A"
+    }
+  },
+
+  "tang_vung_troi": {
+    "_nguon": "Bảng 46 + mục 9.3, tệp A",
+    "TMC_1": {
+      "gioi_han_duoi_ft": 3500,
+      "gioi_han_tren": "FL185",
+      "mo_ta": "Phía Bắc – Đông Bắc (bao VAVLA, MEPUS và mạch PMS đến PIDOG)",
+      "loai": "C",
+      "don_vi": "TMC",
+      "nguon": "Bảng 46 R7, tệp A"
+    },
+    "TMC_2": {
+      "gioi_han_duoi_ft": 3500,
+      "gioi_han_tren": "FL185",
+      "mo_ta": "Phía Đông – Đông Nam – Nam (bao TEGAR, DUKEK, AKVUK, XOBAV)",
+      "loai": "C",
+      "don_vi": "TMC",
+      "nguon": "Bảng 46 R8, tệp A"
+    },
+    "TMC_3": {
+      "gioi_han_duoi_ft": 1500,
+      "gioi_han_tren": "FL185",
+      "mo_ta": "Phía Tây – Tây Nam (bao MOXEB, GUTAX, SARIP, TS500)",
+      "loai": "C",
+      "don_vi": "TMC",
+      "nguon": "Bảng 46 R9, tệp A"
+    },
+    "ARR_TSN": {
+      "gioi_han_duoi_ft": 1500,
+      "gioi_han_tren_ft": 7500,
+      "loai": "C",
+      "don_vi": "ARR TSN",
+      "nguon": "Bảng 46 R3, tệp A"
+    },
+    "ARR_LT": {
+      "phan_trung_tam": {"gioi_han_duoi_ft": 1500, "gioi_han_tren_ft": 7500},
+      "phan_dong_bac": {"gioi_han_duoi_ft": 3500, "gioi_han_tren_ft": 7500, "mo_ta": "đến khu vực TEGAR"},
+      "phan_tay_nam": {"gioi_han_duoi_ft": 3500, "gioi_han_tren_ft": 7500, "mo_ta": "đến khu vực AKVUK"},
+      "loai": "C",
+      "don_vi": "ARR LT",
+      "nguon": "Bảng 46 R4–R6, tệp A",
+      "ghi_chu_tran": "Trần 7500 ft vì tàu bay thấp nhất rời khu chờ ở 7000 ft."
+    },
+    "CTR_TSN": {
+      "gioi_han_duoi": "SFC",
+      "gioi_han_tren_ft": 2500,
+      "hinh": "Chữ nhật theo trục 069°",
+      "loai": "C",
+      "don_vi": "TWR TSN",
+      "nguon": "Bảng 46 R1, tệp A"
+    },
+    "CTR_LT": {
+      "gioi_han_duoi": "SFC",
+      "gioi_han_tren_ft": 2500,
+      "hinh": "Chữ nhật theo trục 054°, bao hai đường CHC 05L/R–23L/R và đoạn tiếp cận chót",
+      "kich_thuoc_nm": "8 × 2,5 NM (kéo dài 8 NM hai phía đầu CHC, rộng 2,5 NM mỗi bên trục)",
+      "loai": "C",
+      "don_vi": "TWR LT",
+      "nguon": "Bảng 46 R2 + mục 5.4 + Bảng 47 R2, tệp A"
+    },
+    "muc_bay_ifr_cao_nhat_tmc": "FL180",
+    "gioi_han_tren_tmc": "FL185",
+    "acc_tu": "FL190",
+    "nguon_phan_tang": "mục 9.3, tệp A — \"TMC kiểm soát đến và bao gồm FL185, độ cao IFR sử dụng cao nhất là FL180; ACC kiểm soát từ FL190 trở lên. FL185 là mực bay dành cho tàu bay VFR\"",
+    "do_cao_chuyen_tiep_ft": 9000,
+    "nguon_ta": "Bảng 47 R3 + mục 9.2, tệp A",
+    "ranh_gioi_arr_tsn_arr_lt": {
+      "mo_ta": "Cách trục tim CHC LT 5 NM (lấy bằng trị số phân cách giám sát 5 NM)",
+      "nguon": "mục 9.4, tệp A; tệp B"
+    }
+  },
+
+  "phan_cach": {
+    "nhieu_dong_vmc": {
+      "_can_xac_nhan": true,
+      "_ly_do": "KHÔNG TÌM THẤY trong cả hai tệp. Đã quét toàn văn + toàn bộ 103 bảng với mọi từ khoá (nhiễu động, wake, turbulence, RECAT, Super, A380, Medium/Heavy/Light, hạng tàu bay, VMC, IMC, LVP, tầm nhìn). Hai tệp CỐ Ý không chốt trị số phân cách nhiễu động: tệp B ghi \"Các trị số phân cách và SOP vẫn phải đối chiếu bản PANS ATM được kiểm soát của đơn vị\"; tệp A mục 7.3/Bảng 21 xếp TBS/RECAT/Pairwise là \"ứng viên nâng cấp, không phải giả định của concept\". Toàn bộ các trị số dưới đây là SỐ NGƯỜI DÙNG CUNG CẤP, chưa đối chiếu được với hồ sơ.",
+      "_don_vi": "NM",
+      "ma_tran": {
+        "M_M": 3.0,
+        "H_H": 4.0,
+        "H_M": 5.0,
+        "J_H": 6.0,
+        "J_M": 6.0
+      },
+      "dem_nm": 0.5,
+      "lvp_toi_thieu_nm": 6.0,
+      "_ghi_chu_lvp": "Chuỗi \"LVP\" KHÔNG xuất hiện trong cả hai tệp. Liên quan duy nhất: Bảng 6, tệp A ghi ILS Long Thành dự kiến CAT II (không kèm trị số phân cách)."
+    },
+    "giam_sat": {
+      "trong_arr_nm": 3.0,
+      "nguon_3nm": "mục 5.2 (Bảng 8) + mục 7.3 + mục 10, tệp A (TC-12 dẫn ICAO Doc 4444)",
+      "khi_nguon_giam_sat_khong_dap_ung_3nm": {
+        "cu_ly_nm": 5.0,
+        "bien_phap": "Bảo đảm bằng phân cách cao hoặc dẫn dắt",
+        "nguon": "mục 7.9, tệp A; bảng \"Mất giám sát\", tệp B"
+      },
+      "mat_giam_sat_tam_thoi": {
+        "phan_cach_dung_ft": 500,
+        "nguon": "bảng suy giảm CNS, tệp B"
+      }
+    },
+    "dung_thiet_ke": {
+      "toi_thieu_ft": 1000,
+      "nguon": "mục 4 + Bảng 43, tệp A"
+    },
+    "khoi_hanh_lien_tiep": {
+      "_can_xac_nhan": true,
+      "_ly_do": "Tài liệu KHÔNG in trị số phân cách khởi hành liên tiếp (giây). Chỉ có khái niệm MDI do DMAN ấn định theo từng SID/cửa ra (Bảng 2 thuật ngữ, mục 7.3, mục 8.4, TC-14, tệp A). Người dùng cũng không cung cấp.",
+      "gia_tri": null
+    },
+    "rot": {
+      "VVTS": {
+        "ha_canh_trung_binh_s": 65,
+        "ty_le_vuot_60s": "71,33%",
+        "theo_vi_tri_thoat": {"P4": 61, "P5": 66, "P6": 97},
+        "ghi_chu": "P5 chiếm 83,6% lượt hạ 25R",
+        "nguon": "mục 5.1.3, tệp A (dẫn Đề án năng lực TSN)"
+      },
+      "VVLT": {
+        "can_xac_nhan": true,
+        "ly_do": "Tài liệu KHÔNG in ROT của Long Thành — chỉ có ROT đo tại TSN.",
+        "gia_tri": null
+      }
+    },
+    "cap_chc_phu_thuoc_lt": {
+      "can_xac_nhan": true,
+      "ly_do": "Phân cách đến-đến / đến-đi theo NM hoặc giây cho cặp CHC phụ thuộc LT CHƯA có trị số. Tệp B liệt đây là đầu việc: \"không cho phép cặp hoạt động chưa có cách phân cách được chấp thuận\".",
+      "gia_tri": null
+    }
+  },
+
+  "mach_iaf_if": {
+    "_nguon": "Bảng 42a, mục 8.5.2, tệp A — \"Mạch tiếp cận từ IAF đến IF và điều kiện sử dụng (theo cấu hình C1–C4 và trạng thái khu vực)\"",
+    "_ghi_chu_bang": "(1) Cự ly theo bảng mã hoá IAP V4.1 cho RWY 07L, 25L, 05L, 23L. (2) \"SID OFF\"/\"No DEP\" = không có tàu bay cất cánh cắt qua mạch đó. (3) Điều kiện đã được thống nhất để áp dụng cho FTS. (4) KSVKL chọn mạch khả dụng và có thể dẫn dắt tinh chỉnh trước khi cho tàu bay vào lại mạch hoặc IF.",
+    "VVLT": {
+      "05L_05R": {
+        "if": ["LT453", "LT454"],
+        "mach": [
+          {"iaf": "AKVUK", "do_cao_iaf_ft": 7000, "qua": [], "cu_ly_nm": 21.3, "dieu_kien": "Luôn sử dụng được (KV88 hoạt động: hiệp đồng, không dùng được thì chờ tại XOBAV)", "cau_hinh": ["C1", "C3"], "nguon": "Bảng 42a R13, tệp A"},
+          {"iaf": "TEGAR", "do_cao_iaf_ft": 7000, "qua": [{"diem": "LT461", "do_cao_toi_thieu_ft": 7000}, {"diem": "LT460", "do_cao_toi_thieu_ft": 4000, "toc_do_toi_da_kt": 210}], "cu_ly_nm": 54.1, "dieu_kien": "Luôn sử dụng được; cao hơn SID LT 05L/R (LT500 – LOVBA −6000) ít nhất 1000 ft (KV466C hoạt động: hiệp đồng, không dùng được thì chờ tại UNVOR)", "cau_hinh": ["C1", "C3"], "nguon": "Bảng 42a R14, tệp A"},
+          {"iaf": "DUKEK", "do_cao_iaf_ft": 7000, "qua": [{"diem": "LT460", "do_cao_toi_thieu_ft": 4000, "toc_do_toi_da_kt": 210}], "cu_ly_nm": 18.3, "dieu_kien": "Luôn sử dụng được; KSVKL bảo đảm phân cách với tiếp cận hụt 05L/R (LT481 – LT482 – AKVUK, ≤ 5000 ft) gần DUKEK", "cau_hinh": ["C1", "C3"], "nguon": "Bảng 42a R15, tệp A"},
+          {"iaf": "AKVUK", "do_cao_iaf_ft": 5000, "do_cao_la_toi_thieu": true, "qua": [], "cu_ly_nm": 21.3, "dieu_kien": "Tiếp cận lại sau tiếp cận hụt (kể cả mất liên lạc)", "cau_hinh": ["C1", "C3"], "nguon": "Bảng 42a R16, tệp A"}
+        ]
+      },
+      "23L_23R": {
+        "if": ["LT753", "LT754"],
+        "mach": [
+          {"iaf": "TEGAR", "do_cao_iaf_ft": 7000, "qua": [], "cu_ly_nm": 26.1, "dieu_kien": "Luôn sử dụng được", "cau_hinh": ["C2", "C4"], "nguon": "Bảng 42a R17, tệp A"},
+          {"iaf": "DUKEK", "do_cao_iaf_ft": 7000, "qua": [{"diem": "LT760", "do_cao_toi_thieu_ft": 4000, "toc_do_toi_da_kt": 210}], "cu_ly_nm": 18.0, "dieu_kien": "Luôn sử dụng được; giãn cách với SID LT801 – LOVBA (−6000) gần DUKEK kiểm tra trong FTS (Bảng 43a)", "cau_hinh": ["C2", "C4"], "nguon": "Bảng 42a R18, tệp A"},
+          {"iaf": "AKVUK", "do_cao_iaf_ft": 7000, "qua": [{"diem": "LT482", "do_cao_ft": 5000}, {"diem": "LT760", "do_cao_toi_thieu_ft": 4000, "toc_do_toi_da_kt": 210}], "cu_ly_nm": 44.9, "dieu_kien": "No DEP: không có tàu bay cất cánh LT 23L/R đi LOVBA (PTH 9M, PTH 9N, ELSAS 9M); mạch cắt chặng LT801 – LOVBA (−6000) gần LT482 khi chưa tách đứng", "cau_hinh": ["C2", "C4"], "nguon": "Bảng 42a R19, tệp A"},
+          {"iaf": "AKVUK", "do_cao_iaf_ft": 5000, "do_cao_la_toi_thieu": true, "qua": [{"diem": "LT482"}, {"diem": "LT760"}], "cu_ly_nm": 44.9, "dieu_kien": "Tiếp cận lại sau tiếp cận hụt; khi mất liên lạc, TWR/TMC tạm dừng SID đi LOVBA", "cau_hinh": ["C2", "C4"], "nguon": "Bảng 42a R20, tệp A"}
+        ]
+      }
+    },
+    "VVTS": {
+      "_trang_thai": "Bảng 42a in đủ 12 dòng cho TSN (GUTAX/MOXEB/VAVLA/PIDOG/TS500 → IF 07L/R và 25L/R). CHƯA nạp vào lớp nền này vì Milestone 1 tập trung VVLT; cấu trúc `mach_iaf_if` đã mở sẵn để bổ sung.",
+      "nguon": "Bảng 42a R1–R12, tệp A"
+    }
+  },
+
+  "tiep_can_hut_cong_bo": {
+    "_nguon": "Bảng 42, mục 8.5.2, tệp A",
+    "VVLT": {
+      "23L_23R": {
+        "cong_bo": "DF LT780 – TF AKVUK @5000 – HM AKVUK (+5000, vòng phải)",
+        "chuoi_diem": ["LT780", "AKVUK"],
+        "diem_cho": "AKVUK",
+        "do_cao_cho_ft": 5000,
+        "phia_cho": "PHAI",
+        "tiep_can_lai": "AKVUK (+5000) → LT482 → LT760 → IF LT753/LT754",
+        "nguon": "Bảng 42 R3, tệp A"
+      },
+      "05L_05R": {
+        "cong_bo": "DF LT480 – TF LT481 – LT482 @5000 – AKVUK @5000 – HM AKVUK",
+        "chuoi_diem": ["LT480", "LT481", "LT482", "AKVUK"],
+        "diem_cho": "AKVUK",
+        "do_cao_cho_ft": 5000,
+        "phia_cho": "PHAI",
+        "tiep_can_lai": "AKVUK (+5000) → IF LT453/LT454",
+        "nguon": "Bảng 42 R4, tệp A"
+      }
+    },
+    "VVTS": {
+      "25L_25R": {
+        "cong_bo": "CA +600 – DF TS500 @2000 – HM TS500 (+2000, vòng trái, −210 kt)",
+        "chuoi_diem": ["TS500"],
+        "diem_cho": "TS500",
+        "do_cao_cho_ft": 2000,
+        "phia_cho": "TRAI",
+        "toc_do_toi_da_kt": 210,
+        "tiep_can_lai": "TS500 → MOXEB → TS755 → IF TS753/TS754, hoặc TS500 → MOXEB → TS760 → TS756 → IF",
+        "nguon": "Bảng 42 R1, tệp A"
+      },
+      "07L_07R": {
+        "cong_bo": "DF TS700 – TF TS710 (−200 kt) – TS711 – TS500 @2000 – HM TS500",
+        "chuoi_diem": ["TS700", "TS710", "TS711", "TS500"],
+        "diem_cho": "TS500",
+        "do_cao_cho_ft": 2000,
+        "phia_cho": "TRAI",
+        "tiep_can_lai": "TS500 → MOXEB → TS457 → TS455 → IF TS453/TS454",
+        "nguon": "Bảng 42 R2, tệp A"
+      }
+    },
+    "_tach_doi_dong_thoi": "Trong C1, C2 hai hướng tiếp cận hụt cùng chiều, tách theo vị trí hai đường CHC (cách nhau 22,6 NM); C3, C4 xem mục 8.7.3, tệp A."
+  },
+
+  "tham_so_thiet_ke": {
+    "_mo_ta": "Tham số thiết kế PTB có ích cho AMAN/sequencer ở các phần sau.",
+    "do_doc_giam_do_cao_khu_cho_den_if_pct": {
+      "gia_tri": 5.2,
+      "vi_du": "Từ 7000 ft về IF ≈ 12,7 NM",
+      "nguon": "mục 8.2 + mục 7.11 (tiêu chí TC-04), tệp A"
+    },
+    "do_doc_star_tiep_can_dau_toi_da_pct": {
+      "gia_tri": 8.0,
+      "tieu_chuan": "ICAO Doc 8168 Vol II",
+      "nguon": "mục 8.3.2 + Bảng 39a, tệp A"
+    },
+    "do_cao_if_ft": {"gia_tri": 3000, "nguon": "Bảng 41 + mục 8.5.1, tệp A"},
+    "do_cao_fap_ft": {"gia_tri": 2000, "nguon": "Bảng 41 + mục 8.5.1, tệp A"},
+    "doan_tiep_can_giua": {"cu_ly_nm": 5.0, "do_doc_pct": 3.3, "nguon": "Bảng 41, tệp A"},
+    "doan_tiep_can_chot": {
+      "VVTS": {"cu_ly_nm": 6.0, "goc_deg": 3.0},
+      "VVLT_23": {"cu_ly_nm": 5.5, "goc_deg": 3.0},
+      "VVLT_05": {"cu_ly_nm": "5,6–5,7", "goc_deg": 3.0},
+      "nguon": "Bảng 41 + mục 8.5.1, tệp A"
+    },
+    "khong_che_toc_do_mach_iaf_if_kt": {
+      "gia_tri": 210,
+      "diem_ap_dung": ["LT460", "LT760", "TS455", "TS456", "TS457", "TS755", "TS756"],
+      "nguon": "Bảng 42a, tệp A"
+    },
+    "phan_vai_hap_thu_tri_hoan": {
+      "khu_cho_cua_vao_khi_tri_hoan_qua_phut": 4,
+      "arr_hap_thu_toi_da_phut": 4,
+      "bien_phap_arr": "Giảm tốc và dẫn dắt tinh chỉnh ngắn",
+      "nguon": "mục 7.7, tệp A"
+    },
+    "nang_luc_cong_bo": {
+      "VVTS_2_chc_chuyen_gio": 52,
+      "VVTS_1_chc_chuyen_gio": 36,
+      "VVTS_muc_tieu_co_dieu_kien_chuyen_gio": 56,
+      "cum_ngay_cao_diem_hien_tai_chuyen_gio": 50,
+      "VVLT": "Xác định bằng mô phỏng; giai đoạn đầu giới hạn bởi năng lực mặt đất",
+      "nguon": "Bảng 34 + mục 7.10, tệp A"
+    },
+    "thong_so_dan_duong": {
+      "sid_star_mach_iaf_if_khu_cho": "RNP 1 (GNSS)",
+      "tiep_can_giua_chot_hut": "RNP APCH (LNAV, LNAV/VNAV); ILS là phương thức chính khi được trang bị",
+      "loai_tau_bay_thiet_ke": ["CAT A", "CAT B", "CAT C", "CAT D"],
+      "nguon": "mục 8.2, tệp A"
+    }
+  },
+
+  "tham_so_khong_tim_thay": {
+    "_mo_ta": "Danh mục gọn các tham số KHÔNG đối chiếu được với hồ sơ V4.1 — dùng để rà soát nhanh trước khi hiện thực thuật toán.",
+    "muc": [
+      "Toàn bộ ma trận phân cách nhiễu động (M→M, H→H, H→M, J→H, J→M) và đệm 0,5 NM — xem `phan_cach.nhieu_dong_vmc`",
+      "Phân cách điều kiện LVP ≥ 6,0 NM — chuỗi \"LVP\" không tồn tại trong cả hai tệp",
+      "Hình học khu chờ ACC (hướng vào, chiều vòng, tốc độ) cho SUBRY, UNVOR, ELSAS, XOBAV, ANBOV",
+      "Phân cách khởi hành liên tiếp tính bằng giây (chỉ có khái niệm MDI)",
+      "ROT của Long Thành",
+      "Phân cách đến-đến / đến-đi cho cặp CHC phụ thuộc LT",
+      "Phân vai hạ/cất trong cấu hình C3 và C4 (bảng chỉ in cặp đường CHC)",
+      "Toạ độ ngưỡng TSN chính xác — Bảng 7 và Phụ lục A mâu thuẫn tới 69,18 m tại RW07R"
+    ]
+  }
+}
