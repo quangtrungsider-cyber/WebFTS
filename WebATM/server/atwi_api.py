@@ -1393,6 +1393,23 @@ def register_atwi_routes(app):
                     if code:
                         icao_counts[code] = icao_counts.get(code, 0) + 1
             scenario_icao = max(icao_counts, key=icao_counts.get) if icao_counts else None
+            # Du phong theo TEN TEP khi khong suy duoc tu diem di/den (24/12).
+            # Tep .scn chuan cua engine KHONG co truong origin/destination —
+            # chi co `CRE` — nen icao_counts RONG voi moi kich ban viet tay.
+            # Do duoc tren VVDB-21122026: canh bao "Khong nhan dien duoc san
+            # bay" va bang Tai theo vi tri KSV TRONG, du ten tep co tien to
+            # ICAO ro rang. Ham detect_airport() da co san va chay dung
+            # (VVDB-21122026 -> ('VVDB', 'filename_pattern')), chi la duong di
+            # "Tep kich ban" chua bao gio goi toi.
+            if not scenario_icao:
+                try:
+                    from .compliance_airport_detector import detect_airport
+                except (ImportError, ModuleNotFoundError):
+                    from server.compliance_airport_detector import detect_airport
+                scenario_icao, _ = detect_airport({
+                    "scenarioBaseName": scn_path.stem,
+                    "scenarioFileName": scenario_file_name,
+                })
             positions = [p for p in read_positions() if p.get("icao") == scenario_icao] if scenario_icao else []
             position_window_loads: dict[str, list[float]] = {p["id"]: [] for p in positions}
 

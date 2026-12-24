@@ -388,5 +388,95 @@
     "source": "system_seed",
     "createdAt": "2026-08-12T00:00:00.000000Z",
     "updatedAt": "2026-08-12T00:00:00.000000Z"
+  },
+  {
+    "id": "pos-vvdb-gcu",
+    "icao": "VVDB",
+    "name": "Truc dieu hanh GCU",
+    "nameEn": "GCU (Ground Control)",
+    "description": "Di chuyen mat dat tai Dien Bien. VVDB CHUA co du lieu so do mat dat (chi 5 san co: VVBM, VVDN, VVLT, VVNB, VVTS) nen khong mo phong duoc pha lan — tai o day se LUON bang 0. Dai Dien Bien la co so nho: nguoi dung xac nhan 24/12/2026 rang o cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don, Quyet dinh 853/QD-CHK). Vi vay PLC duoc gan CUNG bo tac vu voi EC, thay vi de trong nhu mau VVCR. CAN XAC NHAN boi chuyen gia van hanh truoc khi dung cho muc dich chinh thuc.",
+    "taskCodes": [
+      "AIRPORT_SURFACE_FEEDBACK"
+    ],
+    "atcoCount": 1,
+    "source": "user_vvdb_2026_12_24",
+    "createdAt": "2026-12-24T00:00:00.000000Z",
+    "updatedAt": "2026-12-24T00:00:00.000000Z"
+  },
+  {
+    "id": "pos-vvdb-twr-ec",
+    "icao": "VVDB",
+    "name": "Truc dieu hanh TWR (EC)",
+    "nameEn": "TWR Executive Controller (EC)",
+    "description": "Dieu hanh chien thuat duong CHC 17/35 tai Dien Bien — san bay MOT duong CHC, khac mau VVCR von la cap song song phu thuoc. Dai Dien Bien la co so nho: nguoi dung xac nhan 24/12/2026 rang o cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don, Quyet dinh 853/QD-CHK). Vi vay PLC duoc gan CUNG bo tac vu voi EC, thay vi de trong nhu mau VVCR. CAN XAC NHAN boi chuyen gia van hanh truoc khi dung cho muc dich chinh thuc.",
+    "taskCodes": [
+      "RUNWAY_SEQUENCE"
+    ],
+    "atcoCount": 1,
+    "source": "user_vvdb_2026_12_24",
+    "createdAt": "2026-12-24T00:00:00.000000Z",
+    "updatedAt": "2026-12-24T00:00:00.000000Z"
+  },
+  {
+    "id": "pos-vvdb-twr-plc",
+    "icao": "VVDB",
+    "name": "Truc hiep dong TWR (PLC)",
+    "nameEn": "TWR Planning Controller (PLC)",
+    "description": "Lap ke hoach/hiep dong cua TWR Dien Bien. Dai Dien Bien la co so nho: nguoi dung xac nhan 24/12/2026 rang o cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don, Quyet dinh 853/QD-CHK). Vi vay PLC duoc gan CUNG bo tac vu voi EC, thay vi de trong nhu mau VVCR. CAN XAC NHAN boi chuyen gia van hanh truoc khi dung cho muc dich chinh thuc.",
+    "taskCodes": [
+      "RUNWAY_SEQUENCE"
+    ],
+    "atcoCount": 1,
+    "source": "user_vvdb_2026_12_24",
+    "createdAt": "2026-12-24T00:00:00.000000Z",
+    "updatedAt": "2026-12-24T00:00:00.000000Z"
+  },
+  {
+    "id": "pos-vvdb-app-ec",
+    "icao": "VVDB",
+    "name": "Truc dieu hanh APP (EC)",
+    "nameEn": "APP Executive Controller (EC)",
+    "description": "Dieu hanh chien thuat tiep can Dien Bien — giam sat, huan lenh toc do/do cao/huong bay, phat hien va xu ly xung dot. Dai Dien Bien la co so nho: nguoi dung xac nhan 24/12/2026 rang o cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don, Quyet dinh 853/QD-CHK). Vi vay PLC duoc gan CUNG bo tac vu voi EC, thay vi de trong nhu mau VVCR. CAN XAC NHAN boi chuyen gia van hanh truoc khi dung cho muc dich chinh thuc.",
+    "taskCodes": [
+      "SURV_SCAN",
+      "TRAFFIC_COUNT_MONITOR",
+      "CONFLICT_CHECK",
+      "STCA_RESPONSE",
+      "VECTOR_OR_DIRECT",
+      "ALTITUDE_CHANGE",
+      "SPEED_CONTROL",
+      "WEATHER_DEVIATION",
+      "MILITARY_COORD",
+      "SYSTEM_DEGRADED"
+    ],
+    "atcoCount": 1,
+    "source": "user_vvdb_2026_12_24",
+    "createdAt": "2026-12-24T00:00:00.000000Z",
+    "updatedAt": "2026-12-24T00:00:00.000000Z"
+  },
+  {
+    "id": "pos-vvdb-app-plc",
+    "icao": "VVDB",
+    "name": "Truc hiep dong APP (PLC)",
+    "nameEn": "APP Planning Controller (PLC)",
+    "description": "Lap ke hoach/hiep dong cua APP Dien Bien — chuyen giao voi ACC Ha Noi va TWR. Dai Dien Bien la co so nho: nguoi dung xac nhan 24/12/2026 rang o cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don, Quyet dinh 853/QD-CHK). Vi vay PLC duoc gan CUNG bo tac vu voi EC, thay vi de trong nhu mau VVCR. CAN XAC NHAN boi chuyen gia van hanh truoc khi dung cho muc dich chinh thuc.",
+    "taskCodes": [
+      "SURV_SCAN",
+      "TRAFFIC_COUNT_MONITOR",
+      "CONFLICT_CHECK",
+      "STCA_RESPONSE",
+      "VECTOR_OR_DIRECT",
+      "ALTITUDE_CHANGE",
+      "SPEED_CONTROL",
+      "WEATHER_DEVIATION",
+      "MILITARY_COORD",
+      "SYSTEM_DEGRADED",
+      "HANDOFF_COORD",
+      "CROSS_SECTOR_COORD"
+    ],
+    "atcoCount": 1,
+    "source": "user_vvdb_2026_12_24",
+    "createdAt": "2026-12-24T00:00:00.000000Z",
+    "updatedAt": "2026-12-24T00:00:00.000000Z"
   }
 ]

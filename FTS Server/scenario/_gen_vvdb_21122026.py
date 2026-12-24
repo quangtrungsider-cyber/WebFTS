@@ -53,7 +53,14 @@ PLAN = os.path.join(HERE, f"{TEN}.plan.json")
 # nhau va FAF 1050 nam PHIA BAC nguong. Do lai theo vi do: chuoi tang dan
 # 21.06 -> 21.10 -> 21.16 -> 21.22 -> 21.30 -> 21.38 -> ARP 21.40, tuc bay ve
 # phia BAC = dung huong 35.
-THR35 = (21.402179, 103.000513)
+# SUA 24/12 (nguoi dung phat hien tren ban do: "phuong thuc bay lech voi san
+# bay"): truoc dung DIEM QUY CHIEU san bay (21.402179, 103.000513) tu
+# vatm_aerodromes.geojson — LECH 3,2 km VE PHIA BAC. Diem quy chieu la tam quy
+# uoc cua san bay, KHONG phai nguong duong CHC.
+# Do lai tu chinh du lieu phuong thuc: dem toa do dau/cuoi cua moi chang
+# LineString, diem (21.37349, 103.00788) xuat hien 26 LAN — nhieu gap 1,6 lan
+# diem ke tiep. Do la noi moi SID/STAR/IAP hoi tu, tuc nguong duong CHC.
+THR35 = (21.37349, 103.00788)
 HDG35 = 350.0          # huong CHC 35
 # Quy dinh 3.10.2 (nguoi dung xac nhan ap cho ca VVLT 22/12): cong 10 NM
 # 160-180 kt, cong 5 NM 150-160 kt. Dung de dien toc do cho waypoint khong co
@@ -180,9 +187,17 @@ def chuoi_den(proc):
                "spd_raw": p.get("start_speed_raw")})
     them("SIF01-DB551", "SIF01")
     them("DB551-1050", "DB551")
-    them("1050-RWY35", "FAF1050")
     ra.append({"ten": "RWY35", "lat": THR35[0], "lon": THR35[1],
                "alt_ft": 0.0, "spd_kt": None, "alt_raw": None, "spd_raw": None})
+    # Diem `1050` o 21.38550 nam PHIA BAC nguong 21.37349, tuc DA VUOT qua
+    # nguong — no la diem CHAY XA cuoi duong CHC, khong phai diem tiep can.
+    # Phai xep SAU nguong. Giu lai vi engine XOA tau tai waypoint cuoi (muc
+    # 4.1 cua HUONG_DAN_TAO_KICH_BAN.md) — bai hoc TSRO cua bo VVTS-48F.
+    p, g = leg["1050-RWY35"]
+    co = g["coordinates"][0]
+    ra.append({"ten": "RO1050", "lat": co[1], "lon": co[0],
+               "alt_ft": 0.0, "spd_kt": None, "alt_raw": None, "spd_raw": None,
+               "sau_nguong": True})
     return ra
 
 
@@ -228,7 +243,7 @@ def dien_toc_do(chuoi):
             x["spd_kt"] = 140.0          # toc do vuot nguong A321/A20N
         x["spd_nguon"] = "3.10.2 theo cu ly (khong co khong che cong bo)"
     # Sap theo CU LY GIAM DAN — chuoi phai tien ve nguong, khong duoc quay dau.
-    chuoi.sort(key=lambda x: -x["cu_ly_nm"])
+    chuoi.sort(key=lambda x: (bool(x.get("sau_nguong")), -x["cu_ly_nm"]))
 
     # DIEN DO CAO cho diem khong co khong che cong bo.
     # BAT BUOC: `ADDWPT acid lat,lon 170` -> engine doc 170 la DO CAO (ft),
