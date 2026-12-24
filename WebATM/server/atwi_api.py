@@ -358,18 +358,18 @@ def register_atwi_routes(app):
             model_id = f"atwi-model-{timestamp}"
 
             default_coefficients = {
-                "complexityCoeff": 0.15,
-                "weatherCoeff": 0.10,
-                "militaryCoeff": 0.10,
-                "coordinationCoeff": 0.12,
-                "airportCoeff": 0.10,
-                "degradedCoeff": 0.20
+                "complexityCoeff": 0.12,
+                "weatherCoeff": 0.18,
+                "militaryCoeff": 0.22,
+                "coordinationCoeff": 0.16,
+                "airportCoeff": 0.14,
+                "degradedCoeff": 0.30
             }
 
             default_thresholds = {
                 "normalMax": 60,
                 "watchMax": 75,
-                "highMax": 90
+                "highMax": 85
             }
 
             now_iso = datetime.datetime.now().isoformat() + "Z"
@@ -660,17 +660,17 @@ def register_atwi_routes(app):
                 "atcoOnPosition": int(imported_model.get("atcoOnPosition", 1)),
                 "availableSecondsPerAtcoPerHour": int(imported_model.get("availableSecondsPerAtcoPerHour", 3600)),
                 "coefficients": imported_model.get("coefficients") or {
-                    "complexityCoeff": 0.15,
-                    "weatherCoeff": 0.10,
-                    "militaryCoeff": 0.10,
-                    "coordinationCoeff": 0.12,
-                    "airportCoeff": 0.10,
-                    "degradedCoeff": 0.20
+                    "complexityCoeff": 0.12,
+                    "weatherCoeff": 0.18,
+                    "militaryCoeff": 0.22,
+                    "coordinationCoeff": 0.16,
+                    "airportCoeff": 0.14,
+                    "degradedCoeff": 0.30
                 },
                 "thresholds": imported_model.get("thresholds") or {
                     "normalMax": 60,
                     "watchMax": 75,
-                    "highMax": 90
+                    "highMax": 85
                 },
                 "taskDefinitions": imported_model.get("taskDefinitions") or [],
                 "metadata": {

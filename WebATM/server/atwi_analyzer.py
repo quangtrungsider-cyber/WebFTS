@@ -319,12 +319,12 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
             # Localized effort formula matching server/atwi_api.py
             localized_single = base_effort * (
                 1.0
-                + float(coefficients.get("complexityCoeff", 0.15)) * complexity_factor
-                + float(coefficients.get("weatherCoeff", 0.10)) * (1.0 if window_counts["WEATHER_DEVIATION"] > 0 else 0.0)
-                + float(coefficients.get("militaryCoeff", 0.10)) * (1.0 if window_counts["MILITARY_COORD"] > 0 else 0.0)
-                + float(coefficients.get("coordinationCoeff", 0.12)) * (1.0 if window_counts["HANDOFF_COORD"] > 0 else 0.0)
-                + float(coefficients.get("airportCoeff", 0.10)) * (1.0 if window_counts["AIRPORT_SURFACE_FEEDBACK"] > 0 else 0.0)
-                + float(coefficients.get("degradedCoeff", 0.20)) * (1.0 if window_counts["SYSTEM_DEGRADED"] > 0 else 0.0)
+                + float(coefficients.get("complexityCoeff", 0.12)) * complexity_factor
+                + float(coefficients.get("weatherCoeff", 0.18)) * (1.0 if window_counts["WEATHER_DEVIATION"] > 0 else 0.0)
+                + float(coefficients.get("militaryCoeff", 0.22)) * (1.0 if window_counts["MILITARY_COORD"] > 0 else 0.0)
+                + float(coefficients.get("coordinationCoeff", 0.16)) * (1.0 if window_counts["HANDOFF_COORD"] > 0 else 0.0)
+                + float(coefficients.get("airportCoeff", 0.14)) * (1.0 if window_counts["AIRPORT_SURFACE_FEEDBACK"] > 0 else 0.0)
+                + float(coefficients.get("degradedCoeff", 0.30)) * (1.0 if window_counts["SYSTEM_DEGRADED"] > 0 else 0.0)
             )
 
             total_sec = localized_single * count
