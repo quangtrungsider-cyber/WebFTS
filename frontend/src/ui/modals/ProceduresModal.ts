@@ -1,4 +1,9 @@
-import { getActiveAirspaceMap, setProcedureIds } from '../map/VietnamKmlAirspaceControls';
+import {
+  getActiveAirspaceMap,
+  setProcedureIds,
+  setHienVungBaoVe,
+  getHienVungBaoVe,
+} from '../map/VietnamKmlAirspaceControls';
 import { logger } from '../../utils/Logger';
 
 interface ProceduresIndex {
@@ -163,9 +168,35 @@ export class ProceduresModal {
             this.renderList(showSelectedOnly);
         };
 
+        // Vung bao ve chuong ngai vat (ICAO Doc 8168) — mac dinh TAT.
+        // KMZ chinh thuc mang theo Primary/Secondary/Refined Secondary Area
+        // va Controlling obstacle: rieng VVDB la 597/816 feature (73%). Moi
+        // muc bay trong vong cho co mot vung rieng nen chung chong len nhau
+        // va phu kin vong cho. Day la du lieu THIET KE phuong thuc, dung cho
+        // danh gia tinh khong, khong phai thu hien tren man hinh dieu hanh.
+        const btnVungBaoVe = document.createElement('button');
+        btnVungBaoVe.innerText = 'Vùng bảo vệ';
+        btnVungBaoVe.title = 'Vùng bảo vệ chướng ngại vật theo ICAO Doc 8168 '
+            + '(Primary/Secondary Area). Dùng cho đánh giá tĩnh không, không '
+            + 'phải dữ liệu điều hành. Mặc định tắt vì chúng phủ kín vòng chờ.';
+        btnVungBaoVe.className = 'nav-btn';
+        btnVungBaoVe.style.cssText = 'flex: 1; font-size: 11px; padding: 4px; cursor: pointer;';
+        const dongBoNut = () => {
+            btnVungBaoVe.style.background = getHienVungBaoVe()
+                ? 'rgba(56, 189, 248, 0.3)' : '';
+        };
+        dongBoNut();
+        btnVungBaoVe.onclick = () => {
+            const map = getActiveAirspaceMap();
+            if (!map) return;
+            setHienVungBaoVe(map, !getHienVungBaoVe());
+            dongBoNut();
+        };
+
         footer.appendChild(btnSelectVisible);
         footer.appendChild(btnClearAll);
         footer.appendChild(btnShowSelected);
+        footer.appendChild(btnVungBaoVe);
 
         this.modalElement.appendChild(header);
         this.modalElement.appendChild(toolbar);

@@ -153,6 +153,36 @@ export function getActiveAirspaceMap(): maplibregl.Map | null {
  * and beautiful color mapping expressions.
  */
 
+/* ---------- Vung bao ve chuong ngai vat (ICAO Doc 8168) ---------- */
+/** localStorage: co bat lop vung bao ve khong. Mac dinh TAT. */
+export const VUNG_BAO_VE_STORAGE_KEY = "webfts_hien_vung_bao_ve";
+
+/** Mac dinh TAT — xem ghi chu trong applyActiveFilters(). */
+let hienVungBaoVe = (() => {
+  try {
+    return localStorage.getItem(VUNG_BAO_VE_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+})();
+
+/** Bat/tat lop vung bao ve. Tra ve trang thai moi. */
+export function setHienVungBaoVe(map: maplibregl.Map, bat: boolean): boolean {
+  hienVungBaoVe = bat;
+  try {
+    localStorage.setItem(VUNG_BAO_VE_STORAGE_KEY, bat ? "1" : "0");
+  } catch (e) {
+    console.error("[VietnamKmlAirspaceControls] luu trang thai vung bao ve", e);
+  }
+  applyActiveFilters(map);
+  return hienVungBaoVe;
+}
+
+/** Trang thai hien tai — cho panel dong bo nut. */
+export function getHienVungBaoVe(): boolean {
+  return hienVungBaoVe;
+}
+
 /** URL that cua tung nguon phuong thuc — tai lan dau khi san bay duoc bat. */
 const procSourceUrl = new Map<string, string>();
 /** Nguon phuong thuc da tai xong, de khong tai lai moi lan bat/tat. */
@@ -504,12 +534,26 @@ function applyActiveFilters(map: maplibregl.Map): void {
             if (suffix === "fill") {
               map.setFilter(layerId, ["literal", false]);
             } else {
-              const combinedFilter = [
+              // VUNG BAO VE mac dinh AN (24/12). KMZ chinh thuc cua VVDB mang
+              // theo vung bao ve chuong ngai vat theo ICAO Doc 8168
+              // (Primary/Secondary/Refined Secondary Area, Controlling
+              // obstacle): 597/816 feature, tuc 73%. Moi muc bay trong vong
+              // cho co mot vung rieng nen chung chong len nhau va PHU KIN
+              // vong cho BQ — nguoi dung bao "vong cho VVDB sao lai nhieu o
+              // the nay".
+              // Day la du lieu THIET KE phuong thuc, dung cho danh gia tinh
+              // khong, KHONG phai thu hien tren man hinh dieu hanh. Giu du
+              // lieu (cong tac Danh gia SDVT can den) nhung an di, bat lai
+              // bang nut rieng.
+              const dk: any[] = [
                 "all",
                 filterExpr,
-                ["==", ["geometry-type"], "LineString"]
-              ] as any;
-              map.setFilter(layerId, combinedFilter);
+                ["==", ["geometry-type"], "LineString"],
+              ];
+              if (!hienVungBaoVe) {
+                dk.push(["!=", ["get", "la_vung_bao_ve"], true]);
+              }
+              map.setFilter(layerId, dk as any);
             }
           } else {
             map.setFilter(layerId, filterExpr);
