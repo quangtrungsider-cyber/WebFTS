@@ -594,3 +594,34 @@ def test_revalidation_at_confirm_time_blocks_vanished_aircraft(navdata):
     command = NluPipeline(traffic=later, navdata=navdata).validate_intent(intent)
     assert not command.ok
     assert any(i.code == "unknown_aircraft" for i in command.errors)
+
+
+def test_cam_huan_lenh_dieu_kien_cho_cat_ha_canh():
+    """TLKT Đài KSKL Cà Mau PB04 (18/12/2026), mục 1.3: "Không sử dụng huấn
+    lệnh có điều kiện đối với huấn lệnh cất cánh và hạ cánh."
+
+    Tập lệnh hiện CHƯA có cất/hạ cánh nên luật chưa chặn được gì — test này
+    khoá nó lại để khi ai đó thêm `Verb.TAKEOFF`/`Verb.LANDING` thì tên phải
+    nằm trong `VERB_CAM_DIEU_KIEN`, không thể quên.
+    """
+    from WebATM.nlu.rules_advanced import VERB_CAM_DIEU_KIEN, check_conditional
+    from WebATM.nlu.schema import Verb
+
+    # Luật phải phủ cả bốn cách đặt tên có thể dùng khi thêm lệnh sau này.
+    for ten in ("TAKEOFF", "LANDING", "CLEARED_TAKEOFF", "CLEARED_LAND"):
+        assert ten in VERB_CAM_DIEU_KIEN
+
+    # Mọi lệnh hiện có đều KHÔNG nằm trong danh sách cấm — điều kiện vẫn dùng
+    # được cho HDG/ALT/SPD/DCT/VS/COM như trước.
+    for v in Verb:
+        assert v.value not in VERB_CAM_DIEU_KIEN
+
+    # Khi một lệnh thuộc danh sách cấm đi kèm điều kiện thì phải bị TỪ CHỐI.
+    class _VerbGia:
+        value = "TAKEOFF"
+
+    loi: list = []
+    check_conditional(_VerbGia(), {"at_fix": "DOVIN"}, loi, None, ("DOVIN",))
+    assert len(loi) == 1
+    assert loi[0].code == "at_cam_cho_cat_ha_canh"
+    assert "Cà Mau" in loi[0].message
