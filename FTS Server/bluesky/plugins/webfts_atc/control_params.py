@@ -88,6 +88,14 @@ VECTOR_GOC_MIN_DEG = 30.0
 VECTOR_GOC_MAX_DEG = 45.0
 GOC_CAT_TOI_DA_DEG = 30.0
 
+#: Trần độ cao được phép cấp cho tàu bay CHƯA qua `LOVBA`. `LOVBA` là điểm
+#: fly-over trên SID Long Thành; luật TC-26 cấm cấp leo trên mức này trước khi
+#: qua điểm đó. Trị số đọc lại được từ chính `configs/lt_tsn_v41_rules.json`:
+#: các mạch IAF→IF của Bảng 42a đều mô tả chặng SID tới LOVBA là `−6000`
+#: (`LT500 – LOVBA −6000`, `LT801 – LOVBA (−6000)`), tức SID bị giữ ở hoặc dưới
+#: 6000 ft trên đoạn đó. Lớp chặn an toàn dùng nó làm trần cứng.
+LOVBA_TRAN_FT = 6000.0
+
 #: Vector tinh chỉnh ngắn chỉ dùng trong **khu vực tiếp cận** — từ IAF vào tới
 #: vùng cấm vector, cộng biên này. Bản đầu tiên không giới hạn phạm vi và đã đo
 #: được hậu quả: tàu bay cách ngưỡng 90 NM bị "vector giữ chậm", tắt LNAV, rồi
@@ -162,3 +170,7 @@ SPD_CHOT_KT = 160.0
 #: tốc độ 4 NM của biên dạng V4.1 — chậm nhất ⇒ giãn cách thời gian lớn nhất ⇒
 #: nghiêng về phía an toàn.
 GS_CHOT_DANH_DINH_KT = 160.0
+
+# Tham số của `runway_swing` (Last ARR, khoảng trống chuyển tiếp, hành lang đối
+# đầu) nằm ngay trong mô-đun đó, cạnh máy trạng thái dùng chúng — chúng không
+# được mô-đun nào khác đọc, nên gom về đây chỉ làm loãng tệp này.
