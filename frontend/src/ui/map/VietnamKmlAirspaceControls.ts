@@ -153,6 +153,29 @@ export function getActiveAirspaceMap(): maplibregl.Map | null {
  * and beautiful color mapping expressions.
  */
 
+/** URL that cua tung nguon phuong thuc — tai lan dau khi san bay duoc bat. */
+const procSourceUrl = new Map<string, string>();
+/** Nguon phuong thuc da tai xong, de khong tai lai moi lan bat/tat. */
+const procSourceLoaded = new Set<string>();
+
+/** Tai du lieu that cho mot nguon phuong thuc, dung mot lan duy nhat. */
+async function napNguonPhuongThuc(map: maplibregl.Map, srcId: string): Promise<void> {
+  if (procSourceLoaded.has(srcId)) return;
+  const url = procSourceUrl.get(srcId);
+  if (!url) return;
+  procSourceLoaded.add(srcId);          // danh dau truoc de khong goi chong
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const geo = await res.json();
+    const s = map.getSource(srcId) as maplibregl.GeoJSONSource | undefined;
+    if (s) s.setData(geo);
+  } catch (e) {
+    procSourceLoaded.delete(srcId);     // cho phep thu lai lan bat sau
+    console.error(`[VietnamKmlAirspaceControls] khong tai duoc ${srcId}`, e);
+  }
+}
+
 async function setupDynamicProcedureAndHoldingLayers(map: maplibregl.Map): Promise<void> {
   let airports = ['VVTS', 'VVNB', 'VVDN'];
   try {
@@ -182,14 +205,31 @@ async function setupDynamicProcedureAndHoldingLayers(map: maplibregl.Map): Promi
   airports.forEach(apt => {
     dynamicSources.push({
       id: `vatm-kmz-proc-${apt.toLowerCase()}`,
-      data: `/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_${apt}.geojson?v=${cacheBust}`,
+      data: `/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_${apt}.geojson`,
       type: "proc"
     });
   });
 
   dynamicSources.forEach(src => {
     if (!map.getSource(src.id)) {
-      map.addSource(src.id, { type: "geojson", data: src.data });
+      // NAP LUOI cho nguon phuong thuc (sua 24/12). Truoc day ca 24 san bay
+      // duoc nap NGAY luc khoi tao — tong 39,0 MB, rieng VVNB 17,9 MB — va
+      // con bi pha cache bang Date.now() nen khong lan nao dung lai duoc.
+      // Trinh duyet chi cho ~6 ket noi dong thoi nen 24 yeu cau xep hang, va
+      // khi doi style thi cac yeu cau dang do BI HUY. Do duoc tren trang
+      // that: 17 loi "Failed to fetch" mang sourceId vatm-kmz-proc-*, trong
+      // khi goi thang URL lai tra 200. Hau qua: nut bat tat duoc nhung LOP
+      // RONG — dung hien tuong "bat phuong thuc bay nhung khong thay mo len".
+      // Nay nguon tao RONG, chi tai du lieu that khi san bay do duoc BAT.
+      if (src.type === "proc") {
+        map.addSource(src.id, {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [] } as any,
+        });
+        procSourceUrl.set(src.id, src.data);
+      } else {
+        map.addSource(src.id, { type: "geojson", data: src.data });
+      }
     }
 
 
@@ -451,6 +491,10 @@ function applyActiveFilters(map: maplibregl.Map): void {
   dynamicSourceIds.forEach(srcId => {
 
     const isProc = srcId.startsWith("vatm-kmz-proc-");
+    // Nap luoi: chi tai du lieu that khi san bay nay co phuong thuc duoc chon.
+    if (isProc && allActiveIds.length > 0) {
+      void napNguonPhuongThuc(map, srcId);
+    }
     ["fill", "line", "circle", "label"].forEach(suffix => {
       const layerId = `${srcId}-${suffix}`;
       const layerExists = !!map.getLayer(layerId);
