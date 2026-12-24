@@ -25,10 +25,39 @@ class FileNameFormatter(logging.Formatter):
             # Capitalize first letter for consistency
             filename = filename.replace("_", " ").title().replace(" ", "")
 
-        # Add filename prefix to message
-        record.msg = f"[{filename}] {record.msg}"
+        # Add filename prefix to message. Restore record.msg afterwards: a record
+        # is handed to every handler in turn, so mutating it in place would make
+        # the second handler prefix an already-prefixed message ("[Node] [Node] ...").
+        original_msg = record.msg
+        record.msg = f"[{filename}] {original_msg}"
+        try:
+            return super().format(record)
+        finally:
+            record.msg = original_msg
 
-        return super().format(record)
+
+class SafeStreamHandler(logging.StreamHandler):
+    """StreamHandler that degrades un-encodable characters instead of dropping the line.
+
+    Python's logging treats a UnicodeEncodeError from stream.write() as a handler
+    error: it prints "--- Logging error ---" to stderr and discards the record. On
+    Windows, stdout defaults to cp1252 unless the launcher sets PYTHONUTF8 /
+    PYTHONIOENCODING, and cp1252 cannot represent Vietnamese diacritics - so every
+    log line containing them would be lost. Replacing the offending characters keeps
+    the rest of the line readable.
+    """
+
+    def format(self, record):
+        msg = super().format(record)
+        encoding = getattr(self.stream, "encoding", None)
+        if not encoding or encoding.replace("-", "").replace("_", "").lower() == "utf8":
+            return msg
+        try:
+            msg.encode(encoding)
+        except (UnicodeEncodeError, LookupError):
+            degraded = msg.encode(encoding, errors="replace")
+            msg = degraded.decode(encoding, errors="replace")
+        return msg
 
 
 # Global logger configuration
@@ -68,14 +97,16 @@ def configure_logging(
 
     # Add console handler if requested
     if include_console:
-        console_handler = logging.StreamHandler(sys.stdout)
+        console_handler = SafeStreamHandler(sys.stdout)
         console_handler.setLevel(level)
         console_handler.setFormatter(formatter)
         root_logger.addHandler(console_handler)
 
-    # Add file handler if requested
+    # Add file handler if requested. encoding is explicit: FileHandler otherwise
+    # opens with locale.getpreferredencoding(), which is cp1252 on this machine
+    # and cannot encode Vietnamese log messages.
     if log_file:
-        file_handler = logging.FileHandler(log_file)
+        file_handler = logging.FileHandler(log_file, encoding="utf-8")
         file_handler.setLevel(level)
         file_handler.setFormatter(formatter)
         root_logger.addHandler(file_handler)
