@@ -349,3 +349,79 @@ def test_khoa_khong_lot_vao_thong_bao_loi(monkeypatch):
 def test_khong_co_phuong_an_thi_tu_choi():
     with pytest.raises(LoiAiKhongKhaDung):
         _provider_gia(_phan_hoi()).chon_phuong_an(_TH, ())
+
+
+# ---------------------------------------------------------------------------
+# bộ giải sinh phương án
+# ---------------------------------------------------------------------------
+
+from bluesky.plugins.webfts_atc import candidate_solver as cs  # noqa: E402
+
+
+def test_luon_co_phuong_an_giu_nguyen():
+    """Thiếu nó thì AI bị ép can thiệp kể cả khi tình huống tự giãn."""
+    tap = cs.dung_tap_phuong_an("HVN123", 250.0, 234.0)
+    assert tap[0].id == "PA_GIU_NGUYEN"
+    assert tap[0].lenh == ()
+
+
+def test_phuong_an_xep_theo_muc_can_thiep_tang_dan():
+    tap = cs.dung_tap_phuong_an(
+        "HVN123", 250.0, 234.0, khu_cho="TEGAR", tang_cho_ft=8000.0,
+        chieu_vong="trái",
+    )
+    muc = [p.ghi_chu.get("muc_can_thiep", 0) for p in tap]
+    assert muc == sorted(muc), f"Không tăng dần: {muc}"
+
+
+def test_chi_dung_bac_giam_toc_thap_hon_hien_tai():
+    tap = cs.phuong_an_giam_toc("HVN123", 210.0)
+    kt = [p.ghi_chu["spd_kt"] for p in tap]
+    assert all(v < 210.0 for v in kt), kt
+
+
+def test_khong_dung_bac_ngoai_dai_bada():
+    """Thà thiếu phương án còn hơn đưa lựa chọn mà lớp chặn sẽ bác."""
+    tap = cs.phuong_an_giam_toc("KAL470", 300.0, dai_bada=(220.0, 330.0))
+    kt = [p.ghi_chu["spd_kt"] for p in tap]
+    assert kt and all(220.0 <= v <= 330.0 for v in kt), kt
+    assert 180.0 not in kt
+
+
+def test_khong_dung_vector_khi_khong_duoc_lech_nam():
+    assert cs.phuong_an_vector("HVN123", 234.0, ve_phia_nam=False) == []
+
+
+def test_vector_luon_lech_ve_phia_nam_truc():
+    """Luật TC-20 — vector phải trừ góc, không được cộng."""
+    for p in cs.phuong_an_vector("HVN123", 234.0):
+        hdg = float(p.lenh[0][2])
+        lech = (234.0 - hdg) % 360.0
+        assert 25.0 <= lech <= 50.0, f"Lệch {lech}° không nằm trong dải M3 tầng 2"
+
+
+def test_moi_phuong_an_deu_qua_duoc_lop_chan(chan):
+    """Hợp đồng cốt lõi: bộ giải KHÔNG được sinh phương án mà lớp chặn sẽ bác."""
+    tap = cs.dung_tap_phuong_an(
+        "HVN123", 300.0, 234.0, dai_bada=(150.0, 330.0),
+        khu_cho="TEGAR", tang_cho_ft=8000.0, chieu_vong="trái",
+    )
+    assert len(tap) >= 3
+    for p in tap:
+        if not p.lenh:
+            continue
+        kq = chan.kiem(
+            p.lenh,
+            dai_toc_do={"HVN123": (150.0, 330.0)},
+            trang_thai={"HVN123": {"qua_lovba": True, "phia_truc": "nam"}},
+            du_bao=[],
+        )
+        assert kq, f"Phương án {p.id} bị lớp chặn bác: {kq.ly_do}"
+
+
+def test_giam_toc_nhieu_hon_thi_tre_nhieu_hon():
+    tap = cs.phuong_an_giam_toc("HVN123", 300.0)
+    cap = [(p.ghi_chu["spd_kt"], p.do_tre_them_s) for p in tap]
+    cap.sort(reverse=True)
+    tre = [t for _kt, t in cap]
+    assert tre == sorted(tre), f"Độ trễ không tăng khi giảm tốc sâu hơn: {cap}"
