@@ -443,7 +443,13 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
         pct = round(min(150.0, max(0.0, pct_tho)), 2)
         chuoi.append({
             "windowIndex": i, "startTime": round(w0, 1), "endTime": round(w1, 1),
-            "timestampLabel": f"{int(w0 // 3600) % 24:02d}:{int(w0 % 3600 // 60):02d}",
+            # Nhan gio phai kem so NGAY khi kich ban dai hon 24 gio: ke hoach bay
+            # mot ngay van co chuyen ha canh sang ngay hom sau (21/12 trai toi
+            # 09:30 ngay 22). Chi lay `% 24` thi `00:00` xuat hien hai lan va bang
+            # so sanh theo gio gop nham hai ngay vao mot dong.
+            "timestampLabel": (f"{int(w0 // 3600) % 24:02d}:{int(w0 % 3600 // 60):02d}"
+                               + (f" (+{int(w0 // 86400)})" if w0 >= 86400 else "")),
+            "dayOffset": int(w0 // 86400),
             "activeAircraftCount": n_ac, "conflictCount": n_xd,
             "spawns": vao, "exits": ra_,
             "totalLocalizedLoadSec": round(tong_s, 2),

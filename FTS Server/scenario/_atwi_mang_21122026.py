@@ -55,6 +55,15 @@ def main() -> None:
 
         co_tai = [w for w in r["timeseries"] if w["activeAircraftCount"] > 0]
         dinh_ac = max(r["timeseries"], key=lambda w: w["activeAircraftCount"])
+        # "Toan ky" phai la MOT NGAY LICH o moi san thi moi so sanh duoc. Kich
+        # ban dai 33 gio (chuyen ha canh sang ngay 22) nen tinh tren toan bo cua
+        # so se pha loang: VVTS co 8 gio gan nhu trong o ngay 22. Tach rieng.
+        ngay1 = [w for w in r["timeseries"] if w.get("dayOffset", 0) == 0]
+        ngay2 = [w for w in r["timeseries"] if w.get("dayOffset", 0) > 0]
+        suc_1h = ngay1[0]["availableCapacitySec"] if ngay1 else 3600.0
+        atwi_ngay1 = (sum(w["totalLocalizedLoadSec"] for w in ngay1)
+                      / (len(ngay1) * suc_1h) * 100) if ngay1 else 0.0
+        dinh_ngay1 = max(ngay1, key=lambda w: w["atwiPercentChuaKep"]) if ngay1 else None
         # Vi tri KSVKL co tai cao nhat (tri so tra loi "nguoi NAY co qua tai
         # khong", khac voi ATWI gop giả định 01 KSVKL lam tat ca).
         vt = [p for p in r["positions"] if p["hasMappedTasks"]]
@@ -72,10 +81,14 @@ def main() -> None:
             "gio_co_tau": len(co_tai),
             "tau_dong_thoi_dinh": dinh_ac["activeAircraftCount"],
             "gio_dinh_tau": dinh_ac["timestampLabel"],
-            "atwi_gop_toan_ky": r["overallAtwiPercentChuaKep"],
-            "atwi_gop_muc": r["overallBand"],
-            "atwi_gop_dinh": r["peakAtwiPercentChuaKep"],
-            "atwi_gop_gio_dinh": r["peakTimeLabel"],
+            "atwi_gop_toan_ky": round(atwi_ngay1, 2),
+            "atwi_gop_muc": ("critical" if atwi_ngay1 >= 85 else
+                             "high" if atwi_ngay1 >= 75 else
+                             "watch" if atwi_ngay1 >= 60 else "normal"),
+            "atwi_gop_dinh": dinh_ngay1["atwiPercentChuaKep"] if dinh_ngay1 else 0.0,
+            "atwi_gop_gio_dinh": dinh_ngay1["timestampLabel"] if dinh_ngay1 else None,
+            "so_cua_so_ngay_21": len(ngay1), "so_cua_so_ngay_22": len(ngay2),
+            "atwi_gop_ca_kich_ban": r["overallAtwiPercentChuaKep"],
             "vi_tri_tai_cao_nhat_toan_ky": (
                 {"ten": vt_ky["positionName"],
                  "pct": vt_ky["overallAtwiPercentChuaKep"],
@@ -91,7 +104,8 @@ def main() -> None:
             "heavy": r["heavyWakeCount"], "medium": r["mediumWakeCount"],
             "waypoint": r["waypointCount"],
             "muc_boi_canh_nguon": r["mucBoiCanhNguon"],
-            "theo_gio": [{"gio": w["timestampLabel"], "tau": w["activeAircraftCount"],
+            "theo_gio": [{"gio": w["timestampLabel"], "ngay": w.get("dayOffset", 0),
+                          "tau": w["activeAircraftCount"],
                           "atwi": w["atwiPercentChuaKep"], "muc": w["band"],
                           "xung_dot": w["conflictCount"],
                           "vao": w["spawns"], "ra": w["exits"]}
@@ -102,8 +116,9 @@ def main() -> None:
         })
         print(f"{icao}: {plan['tong']['chuyen']:4d} chuyen | "
               f"dinh {dinh_ac['activeAircraftCount']:3d} tau @ {dinh_ac['timestampLabel']} | "
-              f"ATWI gop {r['overallAtwiPercentChuaKep']:6.2f}% ({r['overallBand']}) "
-              f"dinh {r['peakAtwiPercentChuaKep']:7.2f}% @ {r['peakTimeLabel']} | "
+              f"ATWI ngay 21 {atwi_ngay1:6.2f}% "
+              f"dinh {dinh_ngay1['atwiPercentChuaKep'] if dinh_ngay1 else 0:7.2f}% @ "
+              f"{dinh_ngay1['timestampLabel'] if dinh_ngay1 else '-'} | "
               f"{len(pos)} vi tri"
               + (f" | nang nhat: {vt_dinh['positionName'][:32]} "
                  f"{vt_dinh['peakAtwiPercentChuaKep']:.0f}%" if vt_dinh else ""))

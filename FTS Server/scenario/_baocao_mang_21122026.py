@@ -185,7 +185,10 @@ def main() -> None:
         "cột ATWI là chỉ số GỘP, tính theo giả định 01 KSVKL đảm nhiệm toàn bộ tác vụ "
         "của sân bay — nó là thước đo TỔNG KHỐI LƯỢNG công việc để so sánh giữa các sân, "
         "không phải tải của một vị trí trực cụ thể. Tải theo từng vị trí trực ở mục 5. "
-        "Trị số không bị kẹp ở 150 % để giữ được thứ tự giữa các sân quá tải.").italic = True
+        "Trị số không bị kẹp ở 150 % để giữ được thứ tự giữa các sân quá tải. "
+        "«Toàn kỳ» là 24 khung giờ của ngày 21/12; chuyến hạ cánh sang ngày 22 vẫn "
+        "nằm trong kịch bản nhưng không tính vào cột này, nếu không thì sân có nhiều "
+        "chuyến đêm sẽ bị pha loãng so với sân không có.").italic = True
 
     # --------------------------------------------------- tai theo vi tri truc
     d.add_heading("5. Tải theo vị trí trực — sân bay có nhiều hơn một vị trí", level=1)
@@ -213,9 +216,10 @@ def main() -> None:
             f"kết luận rằng các vị trí đó không có việc.", style="List Bullet")
 
     # ------------------------------------------------------- phan bo theo gio
-    d.add_heading("6. Phân bố tải theo giờ — năm sân bận nhất", level=1)
+    d.add_heading("6. Phân bố tải theo giờ ngày 21/12 — năm sân bận nhất", level=1)
     top = san[:5]
-    gio_set = sorted({g["gio"] for x in top for g in x["theo_gio"] if g["tau"] > 0})
+    gio_set = sorted({g["gio"] for x in top for g in x["theo_gio"]
+                      if g["tau"] > 0 and g.get("ngay", 0) == 0})
     tb = d.add_table(rows=1, cols=1 + len(top))
     tb.style = "Light Grid Accent 1"
     for o, v in zip(tb.rows[0].cells, ["Giờ UTC"] + [x["icao"] for x in top]):
@@ -226,7 +230,8 @@ def main() -> None:
     for g in gio_set:
         hang = [g]
         for x in top:
-            m = next((y for y in x["theo_gio"] if y["gio"] == g), None)
+            m = next((y for y in x["theo_gio"]
+                      if y["gio"] == g and y.get("ngay", 0) == 0), None)
             hang.append(f"{m['tau']} tàu / {m['atwi']:.0f} %" if m and m["tau"] else "—")
         dong_bang(tb, hang, co=8)
 
@@ -257,11 +262,32 @@ def main() -> None:
             "giải được trong BADA; tốc độ không vượt trần AIP của chính PTB đang bay.",
             style="List Bullet")
         d.add_paragraph(
-            "Phép kiểm động (mô phỏng thật, cửa sổ giờ cao điểm): mọi tàu xuất hiện; "
-            "không tàu nào trôi (đo bằng dịch chuyển giữa hai mẫu, không dùng tốc độ tức "
-            "thời của engine); chuyến đến hạ tới trong 0,6 NM và ≤ 120 ft AGL quanh "
-            "ngưỡng; chuyến đi leo quá 1.000 ft AGL; không tàu nào đang bay mà đứng yên.",
-            style="List Bullet")
+            "Phép kiểm động (mô phỏng thật, cửa sổ giờ cao điểm, mốc dời về 0 chỉ để "
+            "chạy được headless): mọi tàu xuất hiện; không tàu nào trôi (đo bằng dịch "
+            "chuyển giữa hai mẫu, không dùng tốc độ tức thời của engine); chuyến đến hạ "
+            "tới trong 0,6 NM và ≤ 120 ft trên mặt đường CHC; chuyến đi leo quá 1.000 ft; "
+            "không tàu nào đang bay mà đứng yên.", style="List Bullet")
+        if co_sim:
+            tb = d.add_table(rows=1, cols=5)
+            tb.style = "Light Grid Accent 1"
+            for o, v in zip(tb.rows[0].cells, ["ICAO", "Cửa sổ mô phỏng", "Tàu",
+                                               "Chuyến đến chạm bánh", "Lệch độ cao tại fix"]):
+                o.text = ""
+                r = o.paragraphs[0].add_run(v)
+                r.bold = True
+                r.font.size = Pt(9)
+            for ic in sorted(co_sim):
+                m = {x["ma"]: x["mo_ta"] for x in kc[ic]["muc"]}
+                cs = re.search(r"cua so ([\d:]+–[\d:]+) UTC, (\d+) tau", str(m))
+                b1 = re.search(r"(\d+)/(\d+)", m.get("B1", ""))
+                b3 = re.search(r"(\d+) tau, tat ca", m.get("B3", ""))
+                b6 = re.search(r"trung vi (\d+) ft, p90 (\d+) ft", m.get("B6", ""))
+                dong_bang(tb, [
+                    ic, cs.group(1) if cs else "giờ cao điểm",
+                    f"{b1.group(1)}/{b1.group(2)}" if b1 else "—",
+                    f"{b3.group(1)} tàu, đạt" if b3 else
+                    ("KHÔNG ĐẠT" if "B3" in m else "không có chuyến đến"),
+                    f"trung vị {b6.group(1)} ft, p90 {b6.group(2)} ft" if b6 else "—"])
     else:
         d.add_paragraph("Chưa có kết quả kiểm chứng dạng JSON trong thư mục kịch bản.")
 
