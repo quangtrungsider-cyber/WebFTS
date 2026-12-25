@@ -296,8 +296,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 951.08,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 26.42,
+     "atwiPercentChuaKep": 26.42,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 951.08,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 26.42,
@@ -307,7 +327,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 736.32,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 20.45,
@@ -316,8 +336,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 223.02,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 6.19,
@@ -327,7 +367,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 736.32,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 20.45,
@@ -336,12 +376,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 283.2,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 7.87,
      "atwiPercentChuaKep": 7.87,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 736.32,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 20.45,
+     "atwiPercentChuaKep": 20.45,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -520,8 +590,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1611.22,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 44.76,
+     "atwiPercentChuaKep": 44.76,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1611.22,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 44.76,
@@ -531,7 +621,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1282.56,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 35.63,
@@ -540,8 +630,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 456.91,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 12.69,
@@ -551,7 +661,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1282.56,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 35.63,
@@ -560,12 +670,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 384.77,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.69,
      "atwiPercentChuaKep": 10.69,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1282.56,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 35.63,
+     "atwiPercentChuaKep": 35.63,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -744,8 +884,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1629.28,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 45.26,
+     "atwiPercentChuaKep": 45.26,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1629.28,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 45.26,
@@ -755,7 +915,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1501.44,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 41.71,
@@ -764,8 +924,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 563.04,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 15.64,
@@ -775,7 +955,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1501.44,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 41.71,
@@ -784,12 +964,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 261.12,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 7.25,
      "atwiPercentChuaKep": 7.25,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1501.44,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 41.71,
+     "atwiPercentChuaKep": 41.71,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -968,8 +1178,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2381.36,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 66.15,
+     "atwiPercentChuaKep": 66.15,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2381.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 66.15,
@@ -979,7 +1209,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2109.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.59,
@@ -988,8 +1218,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 734.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 20.4,
@@ -999,7 +1249,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2109.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.59,
@@ -1008,12 +1258,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 391.68,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.88,
      "atwiPercentChuaKep": 10.88,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2109.36,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 58.59,
+     "atwiPercentChuaKep": 58.59,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -1192,8 +1472,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2586.72,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 71.85,
+     "atwiPercentChuaKep": 71.85,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2586.72,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 71.85,
@@ -1203,7 +1503,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2415.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 67.09,
@@ -1212,8 +1512,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 856.8,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 23.8,
@@ -1223,7 +1543,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2415.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 67.09,
@@ -1232,13 +1552,43 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 456.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 12.69,
      "atwiPercentChuaKep": 12.69,
      "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2415.36,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 67.09,
+     "atwiPercentChuaKep": 67.09,
+     "band": "watch",
      "hasMappedTasks": true
     }
    ]
@@ -1416,8 +1766,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2231.76,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 61.99,
+     "atwiPercentChuaKep": 61.99,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2231.76,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 61.99,
@@ -1427,7 +1797,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1893.12,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 52.59,
@@ -1436,8 +1806,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 709.92,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 19.72,
@@ -1447,7 +1837,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1893.12,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 52.59,
@@ -1456,12 +1846,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 435.2,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 12.09,
      "atwiPercentChuaKep": 12.09,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1893.12,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 52.59,
+     "atwiPercentChuaKep": 52.59,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -1640,8 +2060,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2397.68,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 66.6,
+     "atwiPercentChuaKep": 66.6,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2397.68,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 66.6,
@@ -1651,7 +2091,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2109.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.59,
@@ -1660,8 +2100,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 795.6,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 22.1,
@@ -1671,7 +2131,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2109.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.59,
@@ -1680,12 +2140,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 391.68,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.88,
      "atwiPercentChuaKep": 10.88,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2109.36,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 58.59,
+     "atwiPercentChuaKep": 58.59,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -1864,8 +2354,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2226.32,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 61.84,
+     "atwiPercentChuaKep": 61.84,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2226.32,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 61.84,
@@ -1875,7 +2385,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2088.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.03,
@@ -1884,8 +2394,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 795.6,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 22.1,
@@ -1895,7 +2425,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2088.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.03,
@@ -1904,12 +2434,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 326.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 9.07,
      "atwiPercentChuaKep": 9.07,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2088.96,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 58.03,
+     "atwiPercentChuaKep": 58.03,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -2088,8 +2648,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2677.84,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 74.38,
+     "atwiPercentChuaKep": 74.38,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2677.84,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 74.38,
@@ -2099,7 +2679,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2370.48,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 65.85,
@@ -2108,8 +2688,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 869.04,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 24.14,
@@ -2119,7 +2719,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2370.48,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 65.85,
@@ -2128,13 +2728,43 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 478.72,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 13.3,
      "atwiPercentChuaKep": 13.3,
      "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2370.48,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 65.85,
+     "atwiPercentChuaKep": 65.85,
+     "band": "watch",
      "hasMappedTasks": true
     }
    ]
@@ -2312,8 +2942,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2594.88,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 72.08,
+     "atwiPercentChuaKep": 72.08,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2594.88,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 72.08,
@@ -2323,7 +2973,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2154.24,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 59.84,
@@ -2332,8 +2982,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 795.6,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 22.1,
@@ -2343,7 +3013,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2154.24,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 59.84,
@@ -2352,12 +3022,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 413.44,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 11.48,
      "atwiPercentChuaKep": 11.48,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2154.24,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 59.84,
+     "atwiPercentChuaKep": 59.84,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -2536,8 +3236,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2496.96,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 69.36,
+     "atwiPercentChuaKep": 69.36,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2496.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 69.36,
@@ -2547,7 +3267,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2174.64,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 60.41,
@@ -2556,8 +3276,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 795.6,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 22.1,
@@ -2567,7 +3307,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2174.64,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 60.41,
@@ -2576,13 +3316,43 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 369.92,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.28,
      "atwiPercentChuaKep": 10.28,
      "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2174.64,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 60.41,
+     "atwiPercentChuaKep": 60.41,
+     "band": "watch",
      "hasMappedTasks": true
     }
    ]
@@ -2760,8 +3530,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1853.68,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 51.49,
+     "atwiPercentChuaKep": 51.49,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1853.68,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 51.49,
@@ -2771,7 +3561,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1893.12,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 52.59,
@@ -2780,8 +3570,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 734.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 20.4,
@@ -2791,7 +3601,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1893.12,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 52.59,
@@ -2800,12 +3610,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 326.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 9.07,
      "atwiPercentChuaKep": 9.07,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1893.12,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 52.59,
+     "atwiPercentChuaKep": 52.59,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -2984,8 +3824,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2705.04,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 75.14,
+     "atwiPercentChuaKep": 75.14,
+     "band": "high",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2705.04,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 75.14,
@@ -2995,7 +3855,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2088.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.03,
@@ -3004,8 +3864,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 783.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 21.76,
@@ -3015,7 +3895,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2088.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.03,
@@ -3024,12 +3904,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 435.2,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 12.09,
      "atwiPercentChuaKep": 12.09,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2088.96,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 58.03,
+     "atwiPercentChuaKep": 58.03,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -3208,8 +4118,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2649.28,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 73.59,
+     "atwiPercentChuaKep": 73.59,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2649.28,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 73.59,
@@ -3219,7 +4149,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2415.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 67.09,
@@ -3228,8 +4158,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 881.28,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 24.48,
@@ -3239,7 +4189,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2415.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 67.09,
@@ -3248,13 +4198,43 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 413.44,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 11.48,
      "atwiPercentChuaKep": 11.48,
      "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2415.36,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 67.09,
+     "atwiPercentChuaKep": 67.09,
+     "band": "watch",
      "hasMappedTasks": true
     }
    ]
@@ -3432,8 +4412,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 2487.44,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 69.1,
+     "atwiPercentChuaKep": 69.1,
+     "band": "watch",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 2487.44,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 69.1,
@@ -3443,7 +4443,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 2109.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.59,
@@ -3452,8 +4452,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 856.8,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 23.8,
@@ -3463,7 +4483,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 2109.36,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 58.59,
@@ -3472,12 +4492,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 369.92,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.28,
      "atwiPercentChuaKep": 10.28,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 2109.36,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 58.59,
+     "atwiPercentChuaKep": 58.59,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -3656,8 +4706,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1850.96,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 51.42,
+     "atwiPercentChuaKep": 51.42,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1850.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 51.42,
@@ -3667,7 +4737,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1782.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 49.53,
@@ -3676,8 +4746,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 722.16,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 20.06,
@@ -3687,7 +4777,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1782.96,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 49.53,
@@ -3696,12 +4786,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 348.16,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 9.67,
      "atwiPercentChuaKep": 9.67,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1782.96,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 49.53,
+     "atwiPercentChuaKep": 49.53,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -3880,8 +5000,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1629.28,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 45.26,
+     "atwiPercentChuaKep": 45.26,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1629.28,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 45.26,
@@ -3891,7 +5031,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1632.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 45.33,
@@ -3900,8 +5040,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 636.48,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 17.68,
@@ -3911,7 +5071,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1632.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 45.33,
@@ -3920,12 +5080,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 304.64,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 8.46,
      "atwiPercentChuaKep": 8.46,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1632.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 45.33,
+     "atwiPercentChuaKep": 45.33,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -4104,8 +5294,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1728.56,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 48.02,
+     "atwiPercentChuaKep": 48.02,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1728.56,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 48.02,
@@ -4115,7 +5325,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1652.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 45.9,
@@ -4124,8 +5334,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 599.76,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 16.66,
@@ -4135,7 +5365,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1652.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 45.9,
@@ -4144,12 +5374,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 282.88,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 7.86,
      "atwiPercentChuaKep": 7.86,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1652.4,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 45.9,
+     "atwiPercentChuaKep": 45.9,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -4328,8 +5588,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1396.82,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 38.8,
+     "atwiPercentChuaKep": 38.8,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1396.82,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 38.8,
@@ -4339,7 +5619,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1163.8,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 32.33,
@@ -4348,8 +5628,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 440.89,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 12.25,
@@ -4359,7 +5659,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1163.8,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 32.33,
@@ -4368,12 +5668,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 317.76,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 8.83,
      "atwiPercentChuaKep": 8.83,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1163.8,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 32.33,
+     "atwiPercentChuaKep": 32.33,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -4552,8 +5882,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 895.74,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 24.88,
+     "atwiPercentChuaKep": 24.88,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 895.74,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 24.88,
@@ -4563,7 +5913,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 857.47,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 23.82,
@@ -4572,8 +5922,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 356.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 9.89,
@@ -4583,7 +5953,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 857.47,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 23.82,
@@ -4592,12 +5962,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 204.16,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 5.67,
      "atwiPercentChuaKep": 5.67,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 857.47,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 23.82,
+     "atwiPercentChuaKep": 23.82,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -4776,8 +6176,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 364.93,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 10.14,
+     "atwiPercentChuaKep": 10.14,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 364.93,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.14,
@@ -4787,7 +6207,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 384.38,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.68,
@@ -4796,8 +6216,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 164.73,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 4.58,
@@ -4807,7 +6247,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 384.38,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 10.68,
@@ -4816,12 +6256,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 54.91,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.53,
      "atwiPercentChuaKep": 1.53,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 384.38,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 10.68,
+     "atwiPercentChuaKep": 10.68,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -5000,8 +6470,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 396.97,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 11.03,
+     "atwiPercentChuaKep": 11.03,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 396.97,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 11.03,
@@ -5011,7 +6501,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 494.21,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 13.73,
@@ -5020,8 +6510,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 164.73,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 4.58,
@@ -5031,7 +6541,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 494.21,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 13.73,
@@ -5040,12 +6550,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 54.91,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.53,
      "atwiPercentChuaKep": 1.53,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 494.21,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 13.73,
+     "atwiPercentChuaKep": 13.73,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -5224,8 +6764,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 516.84,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 14.36,
+     "atwiPercentChuaKep": 14.36,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 516.84,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 14.36,
@@ -5235,7 +6795,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 566.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 15.73,
@@ -5244,8 +6804,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 223.02,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 6.19,
@@ -5255,7 +6835,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 566.4,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 15.73,
@@ -5264,12 +6844,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 113.28,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 3.15,
      "atwiPercentChuaKep": 3.15,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 566.4,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 15.73,
+     "atwiPercentChuaKep": 15.73,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -5448,8 +7058,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 1254.99,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 34.86,
+     "atwiPercentChuaKep": 34.86,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 1254.99,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 34.86,
@@ -5459,7 +7089,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 1294.08,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 35.95,
@@ -5468,8 +7098,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 473.15,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 13.14,
@@ -5479,7 +7129,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 1294.08,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 35.95,
@@ -5488,12 +7138,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 280.38,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 7.79,
      "atwiPercentChuaKep": 7.79,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 1294.08,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 35.95,
+     "atwiPercentChuaKep": 35.95,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -5672,8 +7352,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 951.52,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 26.43,
+     "atwiPercentChuaKep": 26.43,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 951.52,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 26.43,
@@ -5683,7 +7383,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 800.03,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 22.22,
@@ -5692,8 +7392,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 326.77,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 9.08,
@@ -5703,7 +7423,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 800.03,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 22.22,
@@ -5712,12 +7432,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 120.19,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 3.34,
      "atwiPercentChuaKep": 3.34,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 800.03,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 22.22,
+     "atwiPercentChuaKep": 22.22,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -5896,8 +7646,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 169.88,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 4.72,
+     "atwiPercentChuaKep": 4.72,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 169.88,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 4.72,
@@ -5907,7 +7677,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 315.65,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 8.77,
@@ -5916,8 +7686,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 98.64,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 2.74,
@@ -5927,7 +7717,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 315.65,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 8.77,
@@ -5936,12 +7726,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
      "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 315.65,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 8.77,
+     "atwiPercentChuaKep": 8.77,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -6120,8 +7940,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 98.58,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 2.74,
+     "atwiPercentChuaKep": 2.74,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 98.58,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 2.74,
@@ -6131,7 +7971,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 168.54,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 4.68,
@@ -6140,8 +7980,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 66.78,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.85,
@@ -6151,7 +8011,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 168.54,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 4.68,
@@ -6160,12 +8020,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
      "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 168.54,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 4.68,
+     "atwiPercentChuaKep": 4.68,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -6344,8 +8234,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 85.86,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 2.38,
+     "atwiPercentChuaKep": 2.38,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 85.86,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 2.38,
@@ -6355,7 +8265,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 203.52,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 5.65,
@@ -6364,8 +8274,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 66.78,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.85,
@@ -6375,7 +8305,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 203.52,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 5.65,
@@ -6384,12 +8314,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
      "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 203.52,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 5.65,
+     "atwiPercentChuaKep": 5.65,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -6568,8 +8528,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 43.01,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.19,
+     "atwiPercentChuaKep": 1.19,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 43.01,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.19,
@@ -6579,7 +8559,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 49.15,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.37,
@@ -6588,8 +8568,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 36.86,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.02,
@@ -6599,7 +8599,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 49.15,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.37,
@@ -6608,12 +8608,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
      "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 49.15,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.37,
+     "atwiPercentChuaKep": 1.37,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -6792,8 +8822,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 18.43,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.51,
+     "atwiPercentChuaKep": 0.51,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 18.43,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.51,
@@ -6803,7 +8853,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 49.15,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.37,
@@ -6812,8 +8862,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 36.86,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.02,
@@ -6823,7 +8893,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 49.15,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.37,
@@ -6832,12 +8902,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
      "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 49.15,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.37,
+     "atwiPercentChuaKep": 1.37,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -7016,8 +9116,28 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvnb-app-ec",
-     "positionName": "Trực điều hành APP Nội Bài (EC)",
+     "positionId": "pos-vvnb-app-kip-truong",
+     "positionName": "Trực Kíp trưởng APP Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-tmc-ec",
+     "positionName": "Trực điều hành TMC Nội Bài",
+     "totalSeconds": 21.25,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.59,
+     "atwiPercentChuaKep": 0.59,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-arr-ec",
+     "positionName": "Trực điều hành ARR Nội Bài",
      "totalSeconds": 21.25,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.59,
@@ -7027,7 +9147,7 @@
     },
     {
      "positionId": "pos-vvnb-app-plc",
-     "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng APP Nội Bài",
      "totalSeconds": 48.58,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.35,
@@ -7036,8 +9156,28 @@
      "hasMappedTasks": true
     },
     {
+     "positionId": "pos-vvnb-app-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (APP)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-kip-truong",
+     "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
      "positionId": "pos-vvnb-twr-ec",
-     "positionName": "Trực điều hành TWR Nội Bài (EC)",
+     "positionName": "Trực điều hành TWR Nội Bài",
      "totalSeconds": 27.33,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.76,
@@ -7047,7 +9187,7 @@
     },
     {
      "positionId": "pos-vvnb-twr-plc",
-     "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
      "totalSeconds": 48.58,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.35,
@@ -7056,12 +9196,42 @@
      "hasMappedTasks": true
     },
     {
-     "positionId": "pos-vvnb-gcu",
+     "positionId": "pos-vvnb-twr-aman",
+     "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-twr-giam-sat",
+     "positionName": "Trực giám sát tăng cường TWR",
+     "totalSeconds": 0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": false
+    },
+    {
+     "positionId": "pos-vvnb-gcu-ec",
      "positionName": "Trực điều hành GCU Nội Bài",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
      "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvnb-delivery",
+     "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "totalSeconds": 48.58,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.35,
+     "atwiPercentChuaKep": 1.35,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -7070,10 +9240,55 @@
  ],
  "positions": [
   {
-   "positionId": "pos-vvnb-app-ec",
-   "positionName": "Trực điều hành APP Nội Bài (EC)",
-   "positionNameEn": "Noi Bai Approach (Executive)",
-   "description": "Dieu hanh chien thuat tiep can Noi Bai: giam sat, huan lenh toc do/do cao/huong bay, phat hien xung dot.",
+   "positionId": "pos-vvnb-app-kip-truong",
+   "positionName": "Trực Kíp trưởng APP Nội Bài",
+   "positionNameEn": "APP Shift Supervisor (SUP APP)",
+   "description": "Nguoi chiu trach nhiem cao nhat trong kip truc APP. Quyet dinh thoi diem ket hop/tach phan khu TMC va ARR trong khung gio 17h00-22h00 UTC. Co the tham gia truc tiep dieu hanh tai TAT CA cac vi tri truc cua APP va TWR/GCU Noi Bai. Vi tri giam sat -- tai do duoc bang 0.",
+   "atcoCount": 1,
+   "taskCodes": [],
+   "hasMappedTasks": false,
+   "totalLocalizedLoadSec": 0,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 0.0,
+   "overallAtwiPercentChuaKep": 0.0,
+   "overallBand": "normal",
+   "peakAtwiPercent": 0.0,
+   "peakAtwiPercentChuaKep": 0.0,
+   "peakTimeLabel": "00:00"
+  },
+  {
+   "positionId": "pos-vvnb-tmc-ec",
+   "positionName": "Trực điều hành TMC Nội Bài",
+   "positionNameEn": "Noi Bai Terminal Control",
+   "description": "Dieu hanh phan khu Kiem soat trung tan. Khu vuc trach nhiem: vong tron ban kinh 75 km (40NM) tam dai DVOR/DME NOB, tru khu vuc trach nhiem phan khu ARR, dai kiem soat tai san bay Noi Bai va dai chi huy tai cac san bay Gia Lam, Kep, Hoa Lac, Kien An. Gioi han cao tu 750m den FL155. ACC Ha Noi uy quyen cho TMC Noi Bai quan ly vung troi tu mep ngoai CTR den 75 km cach NOB, tu mat dat den 750m (2500ft). NANG LUC: 40 tau bay di/den moi gio. Tan so 125.1 MHz (du phong 126.575). Vung troi loai C.",
+   "atcoCount": 1,
+   "taskCodes": [
+    "SURV_SCAN",
+    "TRAFFIC_COUNT_MONITOR",
+    "CONFLICT_CHECK",
+    "STCA_RESPONSE",
+    "VECTOR_OR_DIRECT",
+    "ALTITUDE_CHANGE",
+    "SPEED_CONTROL",
+    "WEATHER_DEVIATION",
+    "MILITARY_COORD",
+    "SYSTEM_DEGRADED"
+   ],
+   "hasMappedTasks": true,
+   "totalLocalizedLoadSec": 44904.16,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 40.24,
+   "overallAtwiPercentChuaKep": 40.24,
+   "overallBand": "normal",
+   "peakAtwiPercent": 75.14,
+   "peakAtwiPercentChuaKep": 75.14,
+   "peakTimeLabel": "12:00"
+  },
+  {
+   "positionId": "pos-vvnb-arr-ec",
+   "positionName": "Trực điều hành ARR Nội Bài",
+   "positionNameEn": "Noi Bai Arrival Control",
+   "description": "Dieu hanh phan khu Kiem soat den. Ranh gioi CAU HINH DONG theo huong duong CHC: khi dung 11L/R la da giac SONTA-SUDON-A1-A2 (750m-2300m); khi dung 29L/R la SUDON-A3-A4-A6 (750m-2300m) va SONTA-A5-A4-A6 (1500m-2300m). NANG LUC: 20 tau bay den moi gio. Tan so 121.0 MHz (du phong 120.075). Chuyen giao TMC -> ARR tai diem SONTA va SUDON khi tau bay dat 6000ft tro len; ARR -> TWR tai diem bat dau giai doan tiep can chot.",
    "atcoCount": 1,
    "taskCodes": [
     "SURV_SCAN",
@@ -7099,9 +9314,9 @@
   },
   {
    "positionId": "pos-vvnb-app-plc",
-   "positionName": "Trực hiệp đồng APP Nội Bài (PLC)",
-   "positionNameEn": "Noi Bai Approach (Planner)",
-   "description": "Phoi hop/chuyen giao cua APP Noi Bai voi ACC, TWR va cac phan khu lan can.",
+   "positionName": "Trực hiệp đồng APP Nội Bài",
+   "positionNameEn": "APP Coordination",
+   "description": "Hiep dong voi cac phan khu ACC Ha Noi va cac co so ATS lien quan. Chuyen giao voi ACC Ha Noi theo muc bay/diem tren tung duong bay (Phu luc 12 MANOP); voi TWR Cat Bi tai diem PHUTA (tau bay di 6000ft, tau bay den 5000ft); voi DCH Gia Lam tai do cao 900m (di) va 1200m (den). LUU Y: MANOP chi bo tri 01 vi tri hiep dong CHUNG cho ca hai phan khu TMC va ARR, khong phai moi phan khu mot vi tri nhu Tan Son Nhat.",
    "atcoCount": 1,
    "taskCodes": [
     "HANDOFF_COORD",
@@ -7118,10 +9333,44 @@
    "peakTimeLabel": "04:00"
   },
   {
+   "positionId": "pos-vvnb-app-aman",
+   "positionName": "Trực khai thác AMAN/DMAN (APP)",
+   "positionNameEn": "APP AMAN/DMAN Operator",
+   "description": "Sap xep thu tu tau bay den tren Timeline cua he thong AMAN/DMAN. Trong khung gio 17h00-22h00 UTC he thong tinh toan va xu ly HOAN TOAN TU DONG nen vi tri nay CO THE KHONG DUOC BO TRI NGUOI; truc kip truong bo tri lai khi ke hoach bay tang.",
+   "atcoCount": 1,
+   "taskCodes": [],
+   "hasMappedTasks": false,
+   "totalLocalizedLoadSec": 0,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 0.0,
+   "overallAtwiPercentChuaKep": 0.0,
+   "overallBand": "normal",
+   "peakAtwiPercent": 0.0,
+   "peakAtwiPercentChuaKep": 0.0,
+   "peakTimeLabel": "00:00"
+  },
+  {
+   "positionId": "pos-vvnb-twr-kip-truong",
+   "positionName": "Trực Kíp trưởng TWR/GCU Nội Bài",
+   "positionNameEn": "TWR/GCU Shift Supervisor",
+   "description": "Kip truong kip truc TWR/GCU Noi Bai. QUYET DINH DUONG CHC SU DUNG va noi dung ban tin ATIS. Khi co hoat dong bay hon hop HKDD-Quan su thi dam nhiem vai tro kip truong HKDD, chiu toan bo trach nhiem hiep dong voi chi huy bay quan su. Vi tri giam sat -- tai do duoc bang 0.",
+   "atcoCount": 1,
+   "taskCodes": [],
+   "hasMappedTasks": false,
+   "totalLocalizedLoadSec": 0,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 0.0,
+   "overallAtwiPercentChuaKep": 0.0,
+   "overallBand": "normal",
+   "peakAtwiPercent": 0.0,
+   "peakAtwiPercentChuaKep": 0.0,
+   "peakTimeLabel": "00:00"
+  },
+  {
    "positionId": "pos-vvnb-twr-ec",
-   "positionName": "Trực điều hành TWR Nội Bài (EC)",
-   "positionNameEn": "Noi Bai Tower (Executive)",
-   "description": "Dieu hanh duong CHC Noi Bai: sap xep thu tu cat/ha canh, giam sat tau bay trong khu vuc trach nhiem dai kiem soat tai san.",
+   "positionName": "Trực điều hành TWR Nội Bài",
+   "positionNameEn": "Noi Bai Aerodrome Control Tower",
+   "description": "Dieu hanh tai san Noi Bai. Khu vuc trach nhiem: vong tron ban kinh 10 km tam dai DVOR/DME NOB, tu mat dat/mat nuoc den va bao gom 600m (2000ft). Hai duong CHC 11L/29R (phia Bac) va 11R/29L (phia Nam) cach nhau 250m, khai thac PHU THUOC va duoc coi gan nhu la MOT duong CHC -- KHONG phan chia trach nhiem theo tung duong CHC, ca hai do CUNG 01 vi tri nay phu trach. Huong chu yeu la dau CHC 11 (109 do). Chi su dung dau 29L/R khi khong co hoat dong bay quan su tai Noi Bai. Vung troi loai C. Tan so 118.4 MHz (du phong 118.9).",
    "atcoCount": 1,
    "taskCodes": [
     "RUNWAY_SEQUENCE",
@@ -7141,9 +9390,83 @@
   },
   {
    "positionId": "pos-vvnb-twr-plc",
-   "positionName": "Trực hiệp đồng TWR Nội Bài (PLC)",
-   "positionNameEn": "Noi Bai Tower (Planner)",
-   "description": "Hiep dong cua TWR Noi Bai voi APP, GCU va cac co so lien quan; chuyen giao lien lac tau bay di/den.",
+   "positionName": "Trực hiệp đồng TWR/GCU Nội Bài",
+   "positionNameEn": "TWR/GCU Coordination",
+   "description": "Hiep dong voi Delivery, APP Noi Bai, GCU Noi Bai, ARO/AIS Noi Bai, chi huy bay quan su va Cang HKQT Noi Bai. Thong bao duong CHC su dung cho APP Noi Bai, ACC Ha Noi va cac don vi lien quan. MANOP bo tri 01 vi tri hiep dong CHUNG cho ca TWR lan GCU.",
+   "atcoCount": 1,
+   "taskCodes": [
+    "HANDOFF_COORD",
+    "CROSS_SECTOR_COORD",
+    "MILITARY_COORD"
+   ],
+   "hasMappedTasks": true,
+   "totalLocalizedLoadSec": 40804.96,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 36.56,
+   "overallAtwiPercentChuaKep": 36.56,
+   "overallBand": "normal",
+   "peakAtwiPercent": 67.09,
+   "peakAtwiPercentChuaKep": 67.09,
+   "peakTimeLabel": "04:00"
+  },
+  {
+   "positionId": "pos-vvnb-twr-aman",
+   "positionName": "Trực khai thác AMAN/DMAN (TWR)",
+   "positionNameEn": "TWR AMAN/DMAN Operator",
+   "description": "Cap nhat che do duong CHC, gio TOBT va thu tu khoi hanh vao he thong AMAN/DMAN.",
+   "atcoCount": 1,
+   "taskCodes": [],
+   "hasMappedTasks": false,
+   "totalLocalizedLoadSec": 0,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 0.0,
+   "overallAtwiPercentChuaKep": 0.0,
+   "overallBand": "normal",
+   "peakAtwiPercent": 0.0,
+   "peakAtwiPercentChuaKep": 0.0,
+   "peakTimeLabel": "00:00"
+  },
+  {
+   "positionId": "pos-vvnb-twr-giam-sat",
+   "positionName": "Trực giám sát tăng cường TWR",
+   "positionNameEn": "TWR Monitoring (augmented)",
+   "description": "Giam sat, tro giup KSVKL chinh va KSVKL hiep dong. Vi tri CO DIEU KIEN, do truc kip truong bo tri khi: so tau bay do mot vi tri kiem soat tai MOT THOI DIEM VUOT QUA 08 TAU BAY; hoac co hoat dong bay phuc tap (quan su, bat thuong, khan nguy, thoi tiet xau); hoac he thong truc trac/suy giam; hoac co chuyen co; hoac khi kip truong thay can thiet. Neu khong bo tri thi kip truong chiu trach nhiem giam sat toan kip. LUU Y: APP Noi Bai KHONG co vi tri giam sat trong danh sach vi tri truc, chi TWR/GCU moi co.",
+   "atcoCount": 1,
+   "taskCodes": [],
+   "hasMappedTasks": false,
+   "totalLocalizedLoadSec": 0,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 0.0,
+   "overallAtwiPercentChuaKep": 0.0,
+   "overallBand": "normal",
+   "peakAtwiPercent": 0.0,
+   "peakAtwiPercentChuaKep": 0.0,
+   "peakTimeLabel": "00:00"
+  },
+  {
+   "positionId": "pos-vvnb-gcu-ec",
+   "positionName": "Trực điều hành GCU Nội Bài",
+   "positionNameEn": "Noi Bai Ground Control",
+   "description": "Kiem soat di chuyen mat dat: duong lan va san do. Phia Nam tu vi tri do den cac diem cho truoc duong CHC 11R/29L tren duong lan S1, S3, S4, S5, S6, S7, S8, S9, S10; phia Bac tu vi tri do den cac diem cho truoc duong CHC 11L/29R tren duong lan N1, N2, N3, N4, N5. KHAC Tan Son Nhat: GCU Noi Bai KHONG chia phan khu (khong co GCU1/GCU2). Tan so 121.9 MHz (du phong 121.65).",
+   "atcoCount": 1,
+   "taskCodes": [
+    "AIRPORT_SURFACE_FEEDBACK"
+   ],
+   "hasMappedTasks": true,
+   "totalLocalizedLoadSec": 7819.32,
+   "availableCapacitySec": 111600.0,
+   "overallAtwiPercent": 7.01,
+   "overallAtwiPercentChuaKep": 7.01,
+   "overallBand": "normal",
+   "peakAtwiPercent": 13.3,
+   "peakAtwiPercentChuaKep": 13.3,
+   "peakTimeLabel": "08:00"
+  },
+  {
+   "positionId": "pos-vvnb-delivery",
+   "positionName": "Trực cấp huấn lệnh không lưu (Delivery)",
+   "positionNameEn": "Clearance Delivery",
+   "description": "Cap huan lenh duong dai; cap nhat vi tri do tau bay di; cap nhat gio TOBT cua chuyen bay trong khung gio 17h00-22h00 UTC de he thong A-CDM duoc lien tuc, chinh xac. Tan so 119.25 MHz (du phong 125.225).",
    "atcoCount": 1,
    "taskCodes": [
     "HANDOFF_COORD",
@@ -7158,28 +9481,9 @@
    "peakAtwiPercent": 67.09,
    "peakAtwiPercentChuaKep": 67.09,
    "peakTimeLabel": "04:00"
-  },
-  {
-   "positionId": "pos-vvnb-gcu",
-   "positionName": "Trực điều hành GCU Nội Bài",
-   "positionNameEn": "Noi Bai Ground Control",
-   "description": "Phu trach di chuyen mat dat tai Noi Bai: tu vi tri do tau bay den cac diem cho truoc duong CHC va nguoc lai.",
-   "atcoCount": 1,
-   "taskCodes": [
-    "AIRPORT_SURFACE_FEEDBACK"
-   ],
-   "hasMappedTasks": true,
-   "totalLocalizedLoadSec": 7819.32,
-   "availableCapacitySec": 111600.0,
-   "overallAtwiPercent": 7.01,
-   "overallAtwiPercentChuaKep": 7.01,
-   "overallBand": "normal",
-   "peakAtwiPercent": 13.3,
-   "peakAtwiPercentChuaKep": 13.3,
-   "peakTimeLabel": "08:00"
   }
  ],
  "scenarioIcao": "VVNB",
  "warnings": [],
- "generatedAt": "2026-12-25T19:15:21.696770Z"
+ "generatedAt": "2026-12-25T19:27:30.104866Z"
 }

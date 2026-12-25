@@ -509,9 +509,9 @@
    "arr": 319,
    "dep": 320,
    "duong_chc": "11L/11L",
-   "so_vi_tri_ksvkl": 5,
-   "so_vi_tri_chua_anh_xa": 0,
-   "so_ksvkl": 5,
+   "so_vi_tri_ksvkl": 12,
+   "so_vi_tri_chua_anh_xa": 5,
+   "so_ksvkl": 12,
    "gio_co_tau": 31,
    "tau_dong_thoi_dinh": 52,
    "gio_dinh_tau": "13:00",
@@ -523,20 +523,20 @@
    "so_cua_so_ngay_22": 7,
    "atwi_gop_ca_kich_ban": 87.59,
    "vi_tri_tai_cao_nhat_toan_ky": {
-    "ten": "Trực điều hành APP Nội Bài (EC)",
+    "ten": "Trực điều hành TMC Nội Bài",
     "pct": 50.37,
     "muc": "normal",
     "ksvkl": 1
    },
    "vi_tri_dinh": {
-    "ten": "Trực điều hành APP Nội Bài (EC)",
+    "ten": "Trực điều hành TMC Nội Bài",
     "pct": 75.14,
     "gio": "12:00",
     "ksvkl": 1
    },
    "tai_tung_vi_tri": [
     {
-     "ten": "Trực điều hành APP Nội Bài (EC)",
+     "ten": "Trực điều hành TMC Nội Bài",
      "ksvkl": 1,
      "pct": 50.37,
      "muc": "normal",
@@ -544,7 +544,15 @@
      "gio_dinh": "12:00"
     },
     {
-     "ten": "Trực hiệp đồng APP Nội Bài (PLC)",
+     "ten": "Trực điều hành ARR Nội Bài",
+     "ksvkl": 1,
+     "pct": 50.37,
+     "muc": "normal",
+     "dinh": 75.14,
+     "gio_dinh": "12:00"
+    },
+    {
+     "ten": "Trực hiệp đồng APP Nội Bài",
      "ksvkl": 1,
      "pct": 45.34,
      "muc": "normal",
@@ -552,7 +560,7 @@
      "gio_dinh": "04:00"
     },
     {
-     "ten": "Trực hiệp đồng TWR Nội Bài (PLC)",
+     "ten": "Trực hiệp đồng TWR/GCU Nội Bài",
      "ksvkl": 1,
      "pct": 45.34,
      "muc": "normal",
@@ -560,7 +568,15 @@
      "gio_dinh": "04:00"
     },
     {
-     "ten": "Trực điều hành TWR Nội Bài (EC)",
+     "ten": "Trực cấp huấn lệnh không lưu (Delivery)",
+     "ksvkl": 1,
+     "pct": 45.34,
+     "muc": "normal",
+     "dinh": 67.09,
+     "gio_dinh": "04:00"
+    },
+    {
+     "ten": "Trực điều hành TWR Nội Bài",
      "ksvkl": 1,
      "pct": 16.94,
      "muc": "normal",
