@@ -51,6 +51,19 @@ PHAN_KHU_TACH_APP_TWR = PHAN_KHU_TIEP_CAN - PHAN_KHU_GOP_01_NGUOI
 # buoc chuyen giao nao de ghi moc.
 CO_MOC_CHUYEN_GIAO_8NM = {"VVCI", "VVPQ"}
 
+# Hai co so KIEM SOAT DUONG DAI (ACC) -- khong phai san bay. Ma dung theo quy
+# uoc san co cua du an: cot fir_id trong du lieu ADS-B dung VVHN cho FIR Ha Noi
+# va VVHM cho FIR Ho Chi Minh (studies.json: "VVHM FIR / HCM ACC").
+ACC = {"VVHN", "VVHM"}
+SO_PHAN_KHU = {"VVHN": 4, "VVHM": 7}
+# Nang luc dieu hanh tung phan khu (tau bay/gio) -- ghi nguyen van trong MANOP
+NANG_LUC_PHAN_KHU = {
+    "VVHN": {"1": 60, "2": 52, "3": 52, "4": 60},
+    "VVHM": {"1": 60, "2": 72, "3": 72, "4": 72, "5": 72, "6": 60, "7": 52},
+}
+# ACC khong co duong CHC va khong co khu di chuyen mat dat
+TAC_VU_KHONG_AP_DUNG_CHO_ACC = {"RUNWAY_SEQUENCE", "AIRPORT_SURFACE_FEEDBACK"}
+
 
 @pytest.fixture(scope="module")
 def vi_tri() -> list[dict]:
@@ -304,18 +317,125 @@ def test_vvpq_co_hai_vi_tri_app_theo_pb06(vi_tri):
     assert {"pos-vvpq-app-ec", "pos-vvpq-app-plc"} <= pq, pq
 
 
+# ------------------------------------------------------- Noi Bai (VVNB)
+def test_vvnb_du_vi_tri_theo_manop(vi_tri):
+    """MANOP Noi Bai PB 04 muc 2.2.1: APP 05 vi tri + TWR/GCU 07 vi tri.
+
+    Truoc 25/12/2026 Noi Bai chi co 05 vi tri mau cua he thong, khong doi chieu
+    MANOP. Con so that la 12.
+    """
+    nb = {p["id"] for p in vi_tri if p["icao"] == "VVNB"}
+    assert len(nb) == 12, f"VVNB phai co 12 vi tri, dang co {len(nb)}"
+    for can in ("pos-vvnb-app-kip-truong", "pos-vvnb-tmc-ec", "pos-vvnb-arr-ec",
+                "pos-vvnb-app-plc", "pos-vvnb-app-aman",
+                "pos-vvnb-twr-kip-truong", "pos-vvnb-twr-ec",
+                "pos-vvnb-twr-plc", "pos-vvnb-twr-aman",
+                "pos-vvnb-twr-giam-sat", "pos-vvnb-gcu-ec",
+                "pos-vvnb-delivery"):
+        assert can in nb, f"VVNB thieu vi tri {can}"
+
+
+def test_vvnb_gcu_khong_chia_phan_khu(vi_tri):
+    """KHAC Tan Son Nhat: GCU Noi Bai chi co 01 vi tri dieu hanh.
+
+    Da quet 275 trang MANOP Noi Bai: khong co chuoi GCU1/GCU 1/GCU2 nao. Tao
+    GCU1/GCU2 cho Noi Bai la bia dat theo mau Tan Son Nhat.
+    """
+    sai = [p["id"] for p in vi_tri if p["icao"] == "VVNB"
+           and ("gcu1" in p["id"] or "gcu2" in p["id"])]
+    assert not sai, f"GCU Noi Bai khong chia phan khu, nhung co: {sai}"
+
+
+def test_vvnb_chi_co_mot_vi_tri_hiep_dong_app(vi_tri):
+    """MANOP Noi Bai bo tri 01 vi tri hiep dong CHUNG cho ca TMC lan ARR.
+
+    Khac Tan Son Nhat (moi phan khu mot vi tri hiep dong rieng). Tao hai vi tri
+    hiep dong cho Noi Bai la bia dat.
+    """
+    hd = [p["id"] for p in vi_tri if p["icao"] == "VVNB"
+          and "hiệp đồng" in p["name"].lower() and "APP" in p["name"]]
+    assert len(hd) == 1, f"APP Noi Bai phai co dung 01 vi tri hiep dong: {hd}"
+
+
+# ------------------------------------- ACC: co so kiem soat duong dai
+@pytest.mark.parametrize("ma", sorted(ACC))
+def test_acc_du_so_phan_khu(vi_tri, ma):
+    """ACC Ha Noi 04 phan khu, ACC Ho Chi Minh 07 phan khu."""
+    pk = {p["id"].split("-")[2] for p in vi_tri
+          if p["icao"] == ma and "-pk" in p["id"]}
+    assert len(pk) == SO_PHAN_KHU[ma], (
+        f"{ma} phai co {SO_PHAN_KHU[ma]} phan khu, dang co {len(pk)}: "
+        f"{sorted(pk)}"
+    )
+
+
+@pytest.mark.parametrize("ma", sorted(ACC))
+def test_acc_moi_phan_khu_co_ca_ec_va_plc(vi_tri, ma):
+    """MANOP: tai MOI phan khu co 01 vi tri dieu hanh + 01 vi tri hiep dong."""
+    for so in NANG_LUC_PHAN_KHU[ma]:
+        for vai in ("ec", "plc"):
+            pid = f"pos-{ma.lower()}-pk{so}-{vai}"
+            assert any(p["id"] == pid for p in vi_tri), f"thieu {pid}"
+
+
+@pytest.mark.parametrize("ma", sorted(ACC))
+def test_acc_khong_gan_tac_vu_duong_chc_va_mat_dat(vi_tri, ma):
+    """ACC khong co duong CHC va khong co khu di chuyen mat dat.
+
+    Gan RUNWAY_SEQUENCE hay AIRPORT_SURFACE_FEEDBACK cho ACC la bia tai: khong
+    co tac vu do o cơ so kiem soat duong dai.
+    """
+    for p in [x for x in vi_tri if x["icao"] == ma]:
+        thua = set(p["taskCodes"]) & TAC_VU_KHONG_AP_DUNG_CHO_ACC
+        assert not thua, f"{p['id']} gan tac vu khong ap dung cho ACC: {sorted(thua)}"
+
+
+@pytest.mark.parametrize("ma", sorted(ACC))
+def test_acc_ghi_nang_luc_tung_phan_khu(vi_tri, ma):
+    """Nang luc dieu hanh la con so dinh luong duy nhat MANOP cho san.
+
+    Thieu no thi khong doi chieu duoc ATWI do duoc voi nang luc cong bo.
+    """
+    for so, nang_luc in NANG_LUC_PHAN_KHU[ma].items():
+        p = next(x for x in vi_tri
+                 if x["id"] == f"pos-{ma.lower()}-pk{so}-ec")
+        assert str(nang_luc) in p["description"], (
+            f"{p['id']} khong ghi nang luc {nang_luc} tau bay/gio"
+        )
+
+
+def test_acc_hcm_canh_bao_chua_phe_duyet(vi_tri):
+    """Du thao PB 09 ACC HCM co so quyet dinh phe duyet BO TRONG.
+
+    Khong canh bao thi so lieu de bi dung nhu da duoc phe chuan.
+    """
+    for p in [x for x in vi_tri if x["icao"] == "VVHM"]:
+        assert "CHUA DUOC PHE DUYET" in (p.get("nguon") or ""), \
+            f"{p['id']} khong canh bao ve trang thai du thao"
+
+
+def test_acc_ha_noi_pk4_la_vung_uy_quyen(vi_tri):
+    """Phan khu 4 ACC Ha Noi la vung troi UY QUYEN cua ACC Ho Chi Minh.
+
+    Khong ghi ro thi se bi dem trung tai khi cong gop hai ACC.
+    """
+    p = next(x for x in vi_tri if x["id"] == "pos-vvhn-pk4-ec")
+    assert "UY QUYEN" in p["description"].upper(), \
+        "pos-vvhn-pk4-ec khong ghi ro day la vung troi uy quyen cua ACC HCM"
+
+
 # ------------------------------------------------------------ bao phu
-def test_du_26_san_bay(vi_tri):
+def test_du_28_co_so(vi_tri):
     """Truoc khi sua chi co 6 san; Long Thanh va 12 san le bi thieu hoan toan.
 
-    26 san = toan bo ICAO co mat trong kho du lieu du an (PTB base AIRAC +
-    aerodrome_layout + Long Thanh).
+    28 co so = 26 san bay (toan bo ICAO co trong kho du lieu du an: PTB base
+    AIRAC + aerodrome_layout + Long Thanh) + 02 co so kiem soat duong dai.
     """
     icaos = {p["icao"] for p in vi_tri}
-    can = SAN_LE | PHAN_KHU_TIEP_CAN | {"VVTS", "VVNB", "VVDN", "VVLT"}
-    assert len(can) == 26, f"danh muc doi chieu phai co 26 san, dang {len(can)}"
+    can = SAN_LE | PHAN_KHU_TIEP_CAN | {"VVTS", "VVNB", "VVDN", "VVLT"} | ACC
+    assert len(can) == 28, f"danh muc doi chieu phai co 28 co so, dang {len(can)}"
     thieu = can - icaos
-    assert not thieu, f"thieu san bay: {sorted(thieu)}"
+    assert not thieu, f"thieu co so: {sorted(thieu)}"
 
 
 @pytest.mark.parametrize("icao", sorted(SAN_LE_THEM))
