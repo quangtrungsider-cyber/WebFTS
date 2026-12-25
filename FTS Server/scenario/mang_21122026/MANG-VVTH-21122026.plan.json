@@ -1,0 +1,139 @@
+{
+ "_nguon": "sinh boi _gen_mang_21122026.py theo mang_21122026_rules.json",
+ "ten": "MANG-VVTH-21122026",
+ "icao": "VVTH",
+ "ngay": "2026-12-21",
+ "lop_ptb": [
+  "AIRAC-2026-10-29"
+ ],
+ "chinh_sach_bien": "bien_co_du_tru",
+ "tham_so": {
+  "du_tru_ft": 300,
+  "du_tru_bien_duoi_truoc_xuong_ft": 500
+ },
+ "duong_chc": {
+  "arr": "21",
+  "dep": "03",
+  "ly_do": "ARR: huong co nhieu IAP nhat (4 cai); DEP: huong co nhieu SID nhat (2 cai); khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH — LUU Y: 21 va 03 la hai dau doi nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co IAP cho mot dau va SID cho dau kia",
+  "can_xac_nhan": true,
+  "nguong_nguon": {
+   "RW03": "AIP AD 2.12 (AIP AD 2.12 (trang [8, 9]))",
+   "RW21": "AIP AD 2.12 (AIP AD 2.12 (trang [8, 9]))"
+  }
+ },
+ "cao_do_san_bay_ft": 20.0,
+ "cao_do_nguon": "airports.dat (navdata)",
+ "so_chuoi_den": 3,
+ "so_chuoi_di": 2,
+ "canh_bao_chuoi": [],
+ "chuyen": [
+  {
+   "callsign": "HVN1664",
+   "chieu": "ARR",
+   "loai_fpl": "A321",
+   "loai": "A321",
+   "anh_xa_loai": null,
+   "tu": "VVTS",
+   "den": "VVTH",
+   "doi_tac": "VVTS",
+   "gio_ke_hoach": false,
+   "t_moc_s": 21900,
+   "t_xuat_hien_s": 20784.9,
+   "t_bay_uoc_tinh_s": 1115.1,
+   "kep_ve_0": false,
+   "duong_chc": "21",
+   "ptb": [
+    "VVTH/STAR/KARAN 1H",
+    "VVTH/IAP/RNP Z 21"
+   ],
+   "mo_ta_ptb": "STAR KARAN 1H -> IAP RNP Z 21 tu IBUTA",
+   "chon_ptb": "lech 26 deg so voi phuong vi 230 deg toi san doi tac",
+   "khop_toa_do": null,
+   "so_diem": 8,
+   "diem_can_xac_nhan": 8
+  },
+  {
+   "callsign": "HVN1651",
+   "chieu": "ARR",
+   "loai_fpl": "A20N",
+   "loai": "A20N",
+   "anh_xa_loai": null,
+   "tu": "VVNB",
+   "den": "VVTH",
+   "doi_tac": "VVNB",
+   "gio_ke_hoach": false,
+   "t_moc_s": 23640,
+   "t_xuat_hien_s": 22871.3,
+   "t_bay_uoc_tinh_s": 768.7,
+   "kep_ve_0": false,
+   "duong_chc": "21",
+   "ptb": [
+    "VVTH/STAR/KAMGO 1N",
+    "VVTH/IAP/RNP Z 21"
+   ],
+   "mo_ta_ptb": "STAR KAMGO 1N -> IAP RNP Z 21 tu IBUTA",
+   "chon_ptb": "lech 24 deg so voi phuong vi 338 deg toi san doi tac",
+   "khop_toa_do": null,
+   "so_diem": 7,
+   "diem_can_xac_nhan": 7
+  },
+  {
+   "callsign": "HVN1665",
+   "chieu": "DEP",
+   "loai_fpl": "A321",
+   "loai": "A321",
+   "anh_xa_loai": null,
+   "tu": "VVTH",
+   "den": "VVTS",
+   "doi_tac": "VVTS",
+   "gio_ke_hoach": false,
+   "t_moc_s": 24840,
+   "t_xuat_hien_s": 24840.0,
+   "t_bay_uoc_tinh_s": 0.0,
+   "kep_ve_0": false,
+   "duong_chc": "03",
+   "ptb": [
+    "VVTH/SID/KARAN 1N"
+   ],
+   "mo_ta_ptb": "SID KARAN 1N 03",
+   "chon_ptb": "lech 27 deg so voi phuong vi 230 deg toi san doi tac",
+   "khop_toa_do": null,
+   "so_diem": 4,
+   "diem_can_xac_nhan": 3
+  },
+  {
+   "callsign": "HVN1650",
+   "chieu": "DEP",
+   "loai_fpl": "A20N",
+   "loai": "A20N",
+   "anh_xa_loai": null,
+   "tu": "VVTH",
+   "den": "VVNB",
+   "doi_tac": "VVNB",
+   "gio_ke_hoach": false,
+   "t_moc_s": 27360,
+   "t_xuat_hien_s": 27360.0,
+   "t_bay_uoc_tinh_s": 0.0,
+   "kep_ve_0": false,
+   "duong_chc": "03",
+   "ptb": [
+    "VVTH/SID/PCA 1N"
+   ],
+   "mo_ta_ptb": "SID PCA 1N 03",
+   "chon_ptb": "lech 5 deg so voi phuong vi 338 deg toi san doi tac",
+   "khop_toa_do": null,
+   "so_diem": 5,
+   "diem_can_xac_nhan": 3
+  }
+ ],
+ "bo_chuyen": [],
+ "tong": {
+  "chuyen": 4,
+  "arr": 2,
+  "dep": 2,
+  "bo": 0,
+  "lenh": 42,
+  "gio_ke_hoach": 0,
+  "kep_ve_0": 0
+ }
+}

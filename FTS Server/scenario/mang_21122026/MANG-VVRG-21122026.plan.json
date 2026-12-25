@@ -1,0 +1,188 @@
+{
+ "_nguon": "sinh boi _gen_mang_21122026.py theo mang_21122026_rules.json",
+ "ten": "MANG-VVRG-21122026",
+ "icao": "VVRG",
+ "ngay": "2026-12-21",
+ "lop_ptb": [
+  "AIRAC-2026-10-29"
+ ],
+ "chinh_sach_bien": "bien_co_du_tru",
+ "tham_so": {
+  "du_tru_ft": 300,
+  "du_tru_bien_duoi_truoc_xuong_ft": 500
+ },
+ "duong_chc": {
+  "arr": "26",
+  "dep": "08",
+  "ly_do": "ARR: huong co nhieu IAP nhat (2 cai); DEP: huong co nhieu SID nhat (4 cai); khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH — LUU Y: 26 va 08 la hai dau doi nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co IAP cho mot dau va SID cho dau kia",
+  "can_xac_nhan": true,
+  "nguong_nguon": {
+   "RW08": "AIP AD 2.12 (AIP AD 2.12 (trang [6, 7]))",
+   "RW26": "AIP AD 2.12 (AIP AD 2.12 (trang [6, 7]))"
+  }
+ },
+ "cao_do_san_bay_ft": 0.0,
+ "cao_do_nguon": "khong co trong airports.dat, dung 0 ft (can_xac_nhan)",
+ "so_chuoi_den": 4,
+ "so_chuoi_di": 4,
+ "canh_bao_chuoi": [],
+ "chuyen": [
+  {
+   "callsign": "VNC919",
+   "chieu": "ARR",
+   "loai_fpl": "P208",
+   "loai": "P208",
+   "anh_xa_loai": null,
+   "tu": "VVRG",
+   "den": "VVRG",
+   "doi_tac": "VVRG",
+   "gio_ke_hoach": false,
+   "t_moc_s": 17040,
+   "t_xuat_hien_s": 14360.9,
+   "t_bay_uoc_tinh_s": 2679.1,
+   "kep_ve_0": false,
+   "duong_chc": "26",
+   "ptb": [
+    "VVRG/STAR/DADEM 1L",
+    "VVRG/IAP/RNP Z 26"
+   ],
+   "mo_ta_ptb": "STAR DADEM 1L -> IAP RNP Z 26 tu RG613",
+   "chon_ptb": "vong tron (khong co toa do san doi tac)",
+   "khop_toa_do": null,
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
+  },
+  {
+   "callsign": "VNC919",
+   "chieu": "DEP",
+   "loai_fpl": "P208",
+   "loai": "P208",
+   "anh_xa_loai": null,
+   "tu": "VVRG",
+   "den": "VVRG",
+   "doi_tac": "VVRG",
+   "gio_ke_hoach": false,
+   "t_moc_s": 26220,
+   "t_xuat_hien_s": 26220.0,
+   "t_bay_uoc_tinh_s": 0.0,
+   "kep_ve_0": false,
+   "duong_chc": "08",
+   "ptb": [
+    "VVRG/SID/DADEM 1M"
+   ],
+   "mo_ta_ptb": "SID DADEM 1M 08",
+   "chon_ptb": "vong tron (khong co toa do san doi tac)",
+   "khop_toa_do": null,
+   "so_diem": 4,
+   "diem_can_xac_nhan": 2
+  },
+  {
+   "callsign": "VNC919",
+   "chieu": "ARR",
+   "loai_fpl": "P208",
+   "loai": "P208",
+   "anh_xa_loai": null,
+   "tu": "VVRG",
+   "den": "VVRG",
+   "doi_tac": "VVRG",
+   "gio_ke_hoach": false,
+   "t_moc_s": 30660,
+   "t_xuat_hien_s": 28060.4,
+   "t_bay_uoc_tinh_s": 2599.6,
+   "kep_ve_0": false,
+   "duong_chc": "26",
+   "ptb": [
+    "VVRG/STAR/KISAN 1L",
+    "VVRG/IAP/RNP Z 26"
+   ],
+   "mo_ta_ptb": "STAR KISAN 1L -> IAP RNP Z 26 tu RG613",
+   "chon_ptb": "vong tron (khong co toa do san doi tac)",
+   "khop_toa_do": null,
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
+  },
+  {
+   "callsign": "VNC919",
+   "chieu": "DEP",
+   "loai_fpl": "P208",
+   "loai": "P208",
+   "anh_xa_loai": null,
+   "tu": "VVRG",
+   "den": "VVRG",
+   "doi_tac": "VVRG",
+   "gio_ke_hoach": false,
+   "t_moc_s": 32640,
+   "t_xuat_hien_s": 32640.0,
+   "t_bay_uoc_tinh_s": 0.0,
+   "kep_ve_0": false,
+   "duong_chc": "08",
+   "ptb": [
+    "VVRG/SID/KISAN 1M"
+   ],
+   "mo_ta_ptb": "SID KISAN 1M 08",
+   "chon_ptb": "vong tron (khong co toa do san doi tac)",
+   "khop_toa_do": null,
+   "so_diem": 4,
+   "diem_can_xac_nhan": 2
+  },
+  {
+   "callsign": "VNC919",
+   "chieu": "ARR",
+   "loai_fpl": "P208",
+   "loai": "P208",
+   "anh_xa_loai": null,
+   "tu": "VVRG",
+   "den": "VVRG",
+   "doi_tac": "VVRG",
+   "gio_ke_hoach": false,
+   "t_moc_s": 38340,
+   "t_xuat_hien_s": 36880.3,
+   "t_bay_uoc_tinh_s": 1459.7,
+   "kep_ve_0": false,
+   "duong_chc": "26",
+   "ptb": [
+    "VVRG/STAR/POTIX 1L",
+    "VVRG/IAP/RNP Z 26"
+   ],
+   "mo_ta_ptb": "STAR POTIX 1L -> IAP RNP Z 26 tu AGOBI",
+   "chon_ptb": "vong tron (khong co toa do san doi tac)",
+   "khop_toa_do": null,
+   "so_diem": 5,
+   "diem_can_xac_nhan": 5
+  },
+  {
+   "callsign": "VNC919",
+   "chieu": "DEP",
+   "loai_fpl": "P208",
+   "loai": "P208",
+   "anh_xa_loai": null,
+   "tu": "VVRG",
+   "den": "VVRG",
+   "doi_tac": "VVRG",
+   "gio_ke_hoach": false,
+   "t_moc_s": 88200,
+   "t_xuat_hien_s": 88200.0,
+   "t_bay_uoc_tinh_s": 0.0,
+   "kep_ve_0": false,
+   "duong_chc": "08",
+   "ptb": [
+    "VVRG/SID/POTIX 1M"
+   ],
+   "mo_ta_ptb": "SID POTIX 1M 08",
+   "chon_ptb": "vong tron (khong co toa do san doi tac)",
+   "khop_toa_do": null,
+   "so_diem": 3,
+   "diem_can_xac_nhan": 2
+  }
+ ],
+ "bo_chuyen": [],
+ "tong": {
+  "chuyen": 6,
+  "arr": 3,
+  "dep": 3,
+  "bo": 0,
+  "lenh": 55,
+  "gio_ke_hoach": 0,
+  "kep_ve_0": 0
+ }
+}
