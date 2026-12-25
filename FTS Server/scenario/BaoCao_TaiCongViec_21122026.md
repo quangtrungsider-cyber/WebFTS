@@ -4,11 +4,11 @@ Nguồn: Vietnam ATWI Default Draft Model v0.1-draft (draft); cửa sổ 60 phú
 
 | ICAO | Sân bay | Lượt (đến/đi) | CHC | Tàu đỉnh | Giờ cao điểm | ATWI toàn kỳ | ATWI đỉnh | Mức tải |
 |---|---|---|---|---|---|---|---|---|
-| VVTS | Tân Sơn Nhất | 703 (352/351) | 07R/07L | 64 | 10:00 | 74.8 % | 144.5 % | Cần theo dõi |
-| VVNB | Nội Bài | 639 (319/320) | 11L/11L | 51 | 13:00 | 68.0 % | 124.4 % | Cần theo dõi |
-| VVDN | Đà Nẵng | 282 (141/141) | 35L/35L | 30 | 06:00 | 29.2 % | 63.7 % | Bình thường |
-| VVPQ | Phú Quốc | 163 (80/83) | 28/28 | 16 | 05:00 | 13.1 % | 36.2 % | Bình thường |
-| VVCR | Cam Ranh | 100 (48/52) | 20L/20R | 11 | 15:00 | 8.6 % | 21.8 % | Bình thường |
+| VVTS | Tân Sơn Nhất | 703 (352/351) | 07R/07L | 64 | 10:00 | 75.3 % | 145.7 % | Cao |
+| VVNB | Nội Bài | 639 (319/320) | 11L/11L | 51 | 13:00 | 68.6 % | 127.0 % | Cần theo dõi |
+| VVDN | Đà Nẵng | 282 (141/141) | 35L/35L | 30 | 06:00 | 29.6 % | 64.9 % | Bình thường |
+| VVPQ | Phú Quốc | 163 (80/83) | 28/28 | 16 | 05:00 | 13.0 % | 36.2 % | Bình thường |
+| VVCR | Cam Ranh | 100 (48/52) | 20L/20R | 11 | 15:00 | 8.7 % | 21.8 % | Bình thường |
 | VVDL | Liên Khương | 41 (20/21) | 09/09 | 6 | 13:00 | 3.9 % | 11.1 % | Bình thường |
 | VVCI | Cát Bi | 38 (19/19) | 25/25 | 6 | 13:00 | 3.6 % | 8.2 % | Bình thường |
 | VVVH | Vinh | 26 (13/13) | 35/35 | 5 | 02:00 | 2.6 % | 7.3 % | Bình thường |

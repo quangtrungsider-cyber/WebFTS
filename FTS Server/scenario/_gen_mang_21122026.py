@@ -294,6 +294,7 @@ def diem_tu_legs(legs, kind, role, wps, diem_phu, pid):
              "alt_raw": alt.get("raw"),
              "spd_aip_kt": spd["spd_kt"] if spd else None,
              "speed_type": spd["type"] if spd else None,
+             "vpa_deg": lg.get("vpa_deg"), "tch_m": lg.get("tch_m"),
              "can_xac_nhan": bool(lg.get("can_xac_nhan")), "ly_do": lg.get("ly_do")}
         if wp is None or lg["path_terminator"] == "HM":
             d["vi_sao_bo"] = ("HM (vong cho, khong bay)"
@@ -595,6 +596,21 @@ def dung_chuoi(icao: str) -> dict:
     for k, v in rw["nguong"].items():
         diem_phu[k] = v
     iaps_all = list(t.theo_loai("IAP"))
+    # Cao do CONG BO tai fix nguong `RW<so hieu>` — AIP in no o chang chot cua
+    # cac IAP ket thuc dung tai nguong. Day la nguon TOT NHAT cho cao do mat
+    # duong CHC: khong phu thuoc airports.dat (thieu 5/21 san).
+    alt_nguong: dict[str, float] = {}
+    for q in iaps_all:
+        for sg in q.get("segments") or []:
+            for lg in sg.get("legs") or []:
+                f = lg.get("fix") or ""
+                a = (lg.get("alt") or {})
+                v = a.get("upper_ft") if a.get("upper_ft") is not None else a.get("lower_ft")
+                if f.startswith("RW") and v is not None:
+                    m = re.match(r"RW(\d{2}[LRC]?)", f)
+                    if m:
+                        k = f"RW{m.group(1)}"
+                        alt_nguong[k] = min(alt_nguong.get(k, 1e9), float(v))
 
     # --- duong CHC su dung
     def pho_bien(ds, nhan):
@@ -729,12 +745,14 @@ def dung_chuoi(icao: str) -> dict:
     return {"icao": icao, "lop": list(t.lop), "rwy_arr": rwy_arr, "rwy_dep": rwy_dep,
             "ly_do_rwy": ly_do_rwy, "nguong": rw["nguong"],
             "nguong_nguon": rw["nguon"], "hdg": rw["hdg"], "dai": rw["dai"],
+            "alt_nguong": alt_nguong,
             "den": den, "di": di, "canh_bao": canh_bao[:40],
             "thr_arr": rw["nguong"][rwy_arr], "thr_dep": rw["nguong"][rwy_dep]}
 
 
 def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
-                     cao_dat_ft: float, dai_chc_m: float | None = None) -> dict | None:
+                     cao_dat_ft: float, dai_chc_m: float | None = None,
+                     alt_rw: float | None = None, rwy_ten: str = "") -> dict | None:
     """Dien muc tieu do cao/toc do cho mot chuoi + mot loai tau, tra ban sao."""
     import copy
     diem = copy.deepcopy(ch["diem"])
@@ -769,25 +787,71 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
         d_thr = hav_m((cuoi["lat"], cuoi["lon"]), thr)
         phia_truoc = lech_goc(brg((cuoi["lat"], cuoi["lon"]), thr), hdg_thr) < 60.0
         if d_thr > 200.0 and phia_truoc:
+            d_nm = d_thr / NM_M
+            # Thu tu uu tien cho CAO DO tai nguong — tri so CONG BO truoc, suy
+            # dien sau cung. Lay `cao_dat_ft + 50` lam lua chon duy nhat la SAI:
+            # airports.dat khong co VVDH/VVDL/VVRG/VVTX/VVVD nen tra ve 0 ft,
+            # VVDL (san cao 3.153 ft) bi dat nguong o 50 ft trong khi diem cong
+            # bo lien truoc o 3.744 ft cach 2,01 NM -> doan cuoi doi 1.834 ft/NM,
+            # tau qua nguong khi con 323 ft AGL. Do duoc tren mo phong that.
+            alt_thr, ng_alt = None, None
+            if alt_rw is not None:
+                alt_thr = float(alt_rw)
+                ng_alt = (f"do cao CONG BO tai fix nguong RW{rwy_ten} cua mot IAP "
+                          f"khac cung san")
+            elif cuoi.get("vpa_deg"):
+                tch = (cuoi.get("tch_m") or 15.24) * 3.28084
+                alt_thr = (cuoi["alt_ft"]
+                           - abs(math.tan(math.radians(cuoi["vpa_deg"])))
+                           * d_nm * 6076.12 + tch)
+                ng_alt = (f"suy tu MAPT {cuoi['ten']} ({cuoi['alt_ft']:.0f} ft) theo "
+                          f"GOC HA CONG BO {abs(cuoi['vpa_deg']):.1f} deg qua "
+                          f"{d_nm:.2f} NM + TCH {tch:.0f} ft")
+            elif cao_dat_ft > 0:
+                alt_thr = cao_dat_ft + 50.0
+                ng_alt = "cao do san bay (airports.dat) + TCH 50 ft"
+            if alt_thr is None:
+                return None          # khong co nguon nao -> KHONG bia, bo chuyen
             diem.append({
                 "ten": "NGUONG", "lat": thr[0], "lon": thr[1],
-                "alt_ft": cao_dat_ft + 50.0, "spd_kt": None,
+                "alt_ft": round(alt_thr), "spd_kt": None,
                 "toa_do_nguon": "nguong duong CHC (hai nguon, xem duong_chc.nguong_nguon)",
-                "alt_nguon": "cao do san bay + TCH 50 ft (tri so tieu chuan ICAO)",
-                "can_xac_nhan": True,
-                "ly_do": f"MAPT {cuoi['ten']} con cach nguong {d_thr / NM_M:.1f} NM; "
+                "alt_nguon": ng_alt, "can_xac_nhan": True,
+                "ly_do": f"MAPT {cuoi['ten']} con cach nguong {d_nm:.2f} NM; "
                          f"chen diem nguong de doan cuoi khong qua doc"})
+            # Do doc tinh toi MAT DUONG CHC tai diem chay xa, khong phai toi
+            # nguong: tau con 1.600 m duong CHC de hoan tat viec ha. Do toi
+            # nguong thoi thi QUA CHAT — VVTS co MAPT `TS510` o 377 ft cach
+            # nguong 0,53 NM (do la muc toi thieu LNAV, nam TREN duong ha vi tu
+            # do phi cong bay bang mat), cho 552 ft/NM va bo sach 352 chuyen den,
+            # trong khi mo phong that da do duoc ca 22 chuyen deu cham banh.
+            d_het = d_nm + 1600.0 / NM_M
+            mat_chc = max(0.0, alt_thr - 50.0)
+            doc = (cuoi["alt_ft"] - mat_chc) / max(d_het, 0.01)
+            if doc > 400.0:
+                raise SystemExit(
+                    f"[LOI] {ch['mo_ta']} / {loai}: tu {cuoi['ten']} "
+                    f"({cuoi['alt_ft']:.0f} ft) toi mat duong CHC ({mat_chc:.0f} ft) "
+                    f"qua {d_het:.2f} NM doi {doc:.0f} ft/NM — tau khong ha kip. "
+                    f"Nguon cao do nguong: {ng_alt}")
         dien_do_cao(diem, alt0, cao_dat_ft)
         dien_toc_do_den(diem, thr, loai, v_td)
         kiem_don_dieu(diem, "xuong", f"{ch['mo_ta']} / {loai}")
         # Diem chay xa sau nguong: tau tiep dat THAT va dung han, khong bao gio
         # toi waypoint cuoi (hai bay cung luc, xem rules.quy_tac_bat_buoc).
+        # Mat duong CHC (MSL) = cao do diem nguong tru TCH. Ghim 0 ft cho san
+        # tren cao la sai: VVDL cao 3.153 ft, lenh xuong 0 ft bat tau bay xuyen
+        # qua mat dat (engine khong co mo hinh dia hinh) thay vi dung lai tren
+        # duong CHC.
+        mat = max(0.0, (diem[-1]["alt_ft"] if diem[-1]["ten"] == "NGUONG"
+                        else cao_dat_ft + 50.0) - 50.0)
         xa = dich(thr, hdg_thr, 1600.0)
-        diem.append({"ten": "CHAYXA", "lat": xa[0], "lon": xa[1], "alt_ft": 0.0,
+        diem.append({"ten": "CHAYXA", "lat": xa[0], "lon": xa[1], "alt_ft": mat,
                      "spd_kt": 30.0, "toa_do_nguon": "tinh tu nguong + 1600 m tren tim",
-                     "alt_nguon": "ghim 0 ft de tau dung han",
+                     "alt_nguon": "mat duong CHC = cao do nguong - TCH 50 ft",
                      "spd_nguon": "toc do thoat ly duong CHC", "can_xac_nhan": True,
-                     "ly_do": "diem ky thuat, khong phai moc khai thac"})
+                     "ly_do": "diem ky thuat de tau tiep dat va dung han, khong "
+                              "phai moc khai thac"})
         xh = {"lat": diem[0]["lat"], "lon": diem[0]["lon"],
               "hdg_deg": round(brg((diem[0]["lat"], diem[0]["lon"]),
                                    (diem[1]["lat"], diem[1]["lon"])), 1),
@@ -942,7 +1006,8 @@ def main() -> None:
                 continue
             try:
                 hc = hoan_thien_chuoi(ch, loai, r["chieu"], thr, info["hdg"][rwy],
-                                      elev, info["dai"].get(rwy))
+                                      elev, info["dai"].get(rwy),
+                                      info["alt_nguong"].get(rwy), rwy[2:])
             except SystemExit as e:
                 bo.append({"callsign": r["callsign"], "chieu": r["chieu"], "ly_do": str(e)})
                 continue

@@ -459,7 +459,14 @@ def cat_cua_so(icao: str, t0: float, t1: float) -> tuple[Path, set[str]]:
     return tep, giu
 
 
-def chay_headless(ten_scn: str, t_max: float) -> dict[str, list]:
+def chay_headless(ten_scn: str, t_max: float, t_cre_cuoi: float = 0.0) -> dict[str, list]:
+    """Chay mo phong headless, lay mau 2 s mot lan.
+
+    `t_cre_cuoi`: thoi diem lenh CRE cuoi cung. KHONG duoc dung vong lap chi vi
+    het tau: giua mot chuyen di da roi khoi TMA va chuyen den ke tiep co the co
+    khoang trong hang chuc phut (VVBM: 36 phut). Dung som lam tau sau khong bao
+    gio duoc tao, va phep kiem bao "thieu tau" — bao dong gia do chinh bo do.
+    """
     os.chdir(FTS)
     sys.path.insert(0, str(FTS))
     import bluesky as bs
@@ -472,7 +479,7 @@ def chay_headless(ten_scn: str, t_max: float) -> dict[str, list]:
         bs.sim.step()
         if bs.traf.ntraf:
             co_tau = True
-        elif co_tau and bs.sim.simt > 120:
+        elif co_tau and bs.sim.simt > t_cre_cuoi + 120:
             break
         if bs.sim.simt < nxt:
             continue
@@ -507,7 +514,9 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
     if not giu:
         ghi("B0", False, "Cua so khong co tau nao")
         return
-    vet = chay_headless(f"mang_21122026/{tep.stem}", t_max)
+    t_cre_cuoi = max((t for t, c in doc_scn(tep)[0] if c.split()[0].upper() == "CRE"),
+                     default=0.0)
+    vet = chay_headless(f"mang_21122026/{tep.stem}", t_max, t_cre_cuoi)
     (RA_DIR / f"KIEMCHUNG-{icao}.track.json").write_text(
         json.dumps(vet, separators=(",", ":")), encoding="utf-8")
 
