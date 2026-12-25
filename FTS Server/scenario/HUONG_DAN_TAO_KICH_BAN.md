@@ -275,6 +275,24 @@ Mỗi mục dưới đây là một lỗi **đã xảy ra thật và đã đo đ
 
 > Ba bẫy trên đã được đưa vào chính sách mặc định `bien_co_du_tru` của `WebATM/server/ptb_targets.py` (Phase 7, 2026-12-09): lấy điểm qua `diem_cua_ptb` / `xuat_khong_che_kich_ban.py` là có sẵn dự trữ, giảm tốc sớm và giữ tốc độ. Khi **nối** nhiều PTB thành một chuỗi (STAR → IAP) hãy gọi `ap_dung_chinh_sach(chuoi, toc_do_xuat_hien)` trên chuỗi đã nối, để giới hạn tốc độ đầu IAP được đặt sớm ở fix cuối STAR và tốc độ vào được giữ trước giới hạn đầu tiên. Xem `_gen_vvdn_ptb_rnp_cuaso.py`.
 
+**Trị số độ cao tại fix `RWxx` KHÔNG phải lúc nào cũng là độ cao qua ngưỡng — ba nghĩa khác nhau, không phân biệt được bằng cấu trúc đoạn.** Dữ liệu PTB chuẩn đặt tên fix đầu/cuối đường CHC là `RW<số hiệu>` (quy ước ARINC 424), nhưng trị số độ cao gắn vào đó có thể là:
+
+| Nghĩa thật | Ví dụ đo được | Hậu quả nếu dùng thẳng |
+|---|---|---|
+| Độ cao qua ngưỡng | VVTS `ILS W 07R`: `RW07R @25 m` = 82 ft, sân cao 33 ft | đúng |
+| **Mức giảm tối thiểu (MDA)** của tiếp cận LNAV | VVPB `RNP Z 09`: MAPT `RW09 @275 m` = 902 ft, sân cao 48 ft | 4/4 tàu qua ngưỡng ở **846–852 ft** trên mặt đường CHC, không hạ cánh |
+| **Độ cao lên thẳng** của phương thức tiếp cận hụt | VVPQ `RNP Y/Z 28`: chặng `TF RW28` ở `320 m` = 1.050 ft, sân cao 23 ft | 6 tàu qua ngưỡng ở **1.027 ft** |
+
+Cả ba đều nằm trong đoạn `role = common`, nên **không lọc được bằng vai trò đoạn**. Cách xử lý đã dùng: đối chiếu trị số công bố với **một nguồn độc lập** (cao độ sân bay, hoặc trị số suy từ `vpa_deg` + `tch_m` công bố của chính chặng đó); lệch quá 300 ft thì bỏ trị số công bố và ghi lý do. Khi chuỗi kết thúc ngay tại ngưỡng mà trị số cao hơn (cao độ sân + TCH) quá 200 ft thì hạ về độ cao qua ngưỡng thật — engine không có "bay bằng mắt" nên giữ nguyên MDA là tàu không bao giờ tiếp đất.
+
+> **Phép kiểm rẻ tiền bắt được cả ba:** độ dốc từ điểm công bố cuối cùng tới **mặt đường CHC tại điểm chạy xả** phải ≤ 400 ft/NM. Đo tới *ngưỡng* thì quá chặt — VVTS có MAPT `TS510` ở 377 ft cách ngưỡng 0,53 NM (đó là mức tối thiểu LNAV, nằm **trên** đường hạ vì từ đó phi công bay bằng mắt), cho 552 ft/NM và loại sạch 352 chuyến đến trong khi mô phỏng thật đo được cả 22 chuyến đều chạm bánh.
+
+**`airports.dat` thiếu 5 sân bay Việt Nam.** VVDH, VVDL, VVRG, VVTX, VVVD không có trong `bluesky/resources/navdata/airports.dat` nên tra cao độ sân bay trả về 0 ft **mà không báo lỗi**. VVDL cao 3.153 ft bị đặt ngưỡng ở 50 ft, trong khi điểm công bố liền trước ở 3.744 ft cách 2,01 NM → đoạn cuối đòi **1.834 ft/NM**, tàu qua ngưỡng khi còn 323 ft. Đừng để một nguồn thiếu dữ liệu trả về giá trị mặc định im lặng: hoặc suy từ trị số công bố (`vpa_deg` + `tch_m`), hoặc dừng và báo.
+
+**Gộp hết các đoạn của một PTB = nối các phương án thay thế nhau.** Đây là bản dữ liệu-chuẩn của bẫy KMZ ở trên. VVTS `SID MALAY 2B` có **sáu** đoạn `role = common`; nối tất cả cho `TS828 12.959 ft → TS822 9.022 ft`. Quy tắc đúng: **chỉ nối hai đoạn khi đoạn sau bắt đầu đúng chỗ đoạn trước kết thúc**; đoạn không nối được vào đâu là một phương án riêng. Mỗi `transition` là một nhánh riêng, không phải phần nối tiếp của nhánh trước. Khử trùng lặp trước khi nối: AIP in lại cùng một đoạn ở nhiều trang.
+
+**Đoạn cuối SID không có ràng buộc thì nội suy sẽ KÉO TÀU XUỐNG.** VVNB `NAH 3C`: `IKOLU +FL160` rồi `NAH` không ràng buộc; lấy mốc cuối mặc định 10.000 ft làm tàu tụt **6.300 ft ngay sau khi leo**. Mốc cuối phải là mục tiêu đã biết gần nhất, không phải một trị số mặc định.
+
 **Ước lượng thời gian bay sai hàng chục giây.** Đã đo: trung bình 52 s, lớn nhất 85 s. Nếu kịch bản cần tàu chạm bánh đúng mốc thì **bắt buộc hiệu chuẩn** (bước 3). Và bù vào *mốc đi qua điểm vào* chứ không bù vào thời điểm tạo tàu — chuyến đầu thường phải sinh ngay tại thời điểm 0 nên giá trị âm bị kẹp và hiệu chuẩn mất tác dụng.
 
 ### 4.4 Bẫy khi **đo đạc** — dễ báo động giả
@@ -289,6 +307,17 @@ Bốn lỗi dưới đây từng làm kịch bản **đúng** bị báo sai:
 | Đo lệch tim đường CHC không giới hạn phạm vi | Sau khi rời đất tàu ra khỏi đường CHC → đo được **2.208 m** | Chỉ xét lúc còn lăn bánh (cao độ < 10 ft) |
 
 Và một lỗi kinh điển: tàu **đã hạ cánh xong** bị báo "đứng yên quá 600 s". Luôn loại tàu đã hoàn tất nhiệm vụ khỏi phép kiểm tra.
+
+Bốn lỗi nữa đo được khi kiểm chứng kịch bản toàn mạng 21/12/2026:
+
+| Cách đo sai | Hậu quả | Cách đo đúng |
+|---|---|---|
+| Dừng vòng lặp mô phỏng ngay khi `ntraf == 0` | Giữa một chuyến đi đã rời TMA và chuyến đến kế tiếp có khoảng trống **36 phút** (VVBM) → tàu sau không bao giờ được tạo, phép kiểm báo "thiếu tàu" | Chỉ dừng khi hết tàu **và** đã qua lệnh `CRE` cuối cùng |
+| Lấy mốc mặt đất từ `airports.dat` | Thiếu 5 sân → mốc bằng 0, VVDL (sân cao 3.153 ft) bị báo "còn 3.267 ft AGL" trong khi tàu đã ở đúng độ cao ngưỡng | Lấy từ **chính lộ trình**: cao độ waypoint cuối = mặt đường CHC |
+| Đối chiếu trần tốc độ theo toạ độ trên **mọi** PTB của sân | `NOCKA` của VVDN nằm trên 8 STAR nhưng chỉ `KUMUN 2L` công bố `-410` (221 kt) → báo 55 vi phạm đều là báo động giả | Chỉ đối chiếu với PTB mà **chuyến đó thật sự bay**; một fix xuất hiện ở nhiều chặng thì lấy trần nới lỏng nhất |
+| Gom nhiều lượt bay cùng callsign thành một bản ghi | VNC919 bay **6 lượt** qua VVRG trong ngày; bản ghi sau đè bản ghi trước nên mọi phép đối chiếu thời gian đều sai | Giữ **danh sách** bản ghi theo (callsign, chiều, sân bay) rồi đối chiếu song ánh theo thứ tự thời gian |
+
+> **Một callsign có thể bay nhiều lượt trong ngày** — mỗi lượt là một tàu riêng trong mô phỏng nên `acid` phải duy nhất, nếu không lệnh `CRE` thứ hai bị engine từ chối và bảng kế hoạch đếm thừa số tàu.
 
 > **Khi kiểm chứng báo lỗi, hãy nghi ngờ tiêu chí trước — nhưng phải *chứng minh* tiêu chí sai bằng số liệu, không mặc định vậy.** Trong kịch bản VVDN xen kẽ: 7 lỗi thật, 4 lỗi tiêu chí.
 
@@ -312,6 +341,16 @@ Và một lỗi kinh điển: tàu **đã hạ cánh xong** bị báo "đứng y
 | Tốc độ tiếp cận theo loại tàu bay | `APPROACH_SPEEDS` trong `_gen_kb5_1hour.py` | 20 loại |
 | Chiều dài thân tàu bay | `AIRCRAFT_LENGTH_M` cùng file | 20 loại |
 | Quy tắc phân cách đã số hoá | `FTS Server/data/compliance_rulesets/`, các `*_rules.json` | — |
+
+### Kịch bản nhiều sân bay từ một kế hoạch bay
+
+`_gen_mang_21122026.py` + `mang_21122026_rules.json` + `_verify_mang_21122026.py` sinh kịch bản cho **toàn bộ sân bay có chuyến trong một ngày** (21/12/2026: 21 sân, 2.144 lượt, giờ khai thác thật). Dùng lại được cho ngày khác bằng cách đổi đường dẫn kế hoạch bay trong file quy tắc. `_atwi_mang_21122026.py` chấm ATWI cho cả bộ, `_baocao_mang_21122026.py` xuất báo cáo Word so sánh.
+
+Ba điều cần biết khi đọc kế hoạch bay `.xlsx` của dự án:
+
+- **Cột A mang cả `ARR`/`DEP` lẫn `CNL`.** Dòng `CNL` là chuyến **bị huỷ**: không có ATD/ATA và không có `CRAFT_P`. Lọc chúng ra trước, nếu không sẽ tưởng là "dòng thiếu loại tàu" (đúng 133/1.690 dòng của ngày 21/12).
+- **Cột N là loại tàu kế hoạch, cột O là loại tàu đã thực hiện.** Dùng cột O.
+- **Khoảng 3 % lượt ghi mã loại không phải mã ICAO** (`ATEC`, `A350`, `737`, `B747`, `A32N`...). Giải theo thứ tự: file `.OPF` trực tiếp → `SYNONYM.NEW` của BADA (engine cũng tra ở đây, nên `GLF6 → GLEX__` là hợp lệ) → bảng ánh xạ trong file quy tắc, mỗi dòng kèm lý do và `can_xac_nhan`. Không giải được thì **bỏ chuyến** và ghi vào mục giới hạn dữ liệu.
 
 > **Dữ liệu KMZ không có cao độ và tốc độ** — chỉ hình học 2D. Cao độ/tốc độ nằm trong bảng mã hoá của AIP (docx/PDF). Vì vậy sân bay ngoài 7 cái trên **chưa sinh được kịch bản đầy đủ** nếu chưa số hoá dữ liệu đó.
 >
