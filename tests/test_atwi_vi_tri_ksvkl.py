@@ -28,6 +28,13 @@ SAN_LE_13 = {
     "VVDB", "VVVH", "VVTX", "VVDH", "VVPB", "VVCA", "VVPC",
     "VVPK", "VVDL", "VVBM", "VVRG", "VVCM", "VVCS",
 }
+# 05 san con lai trong kho du lieu du an -- nguoi dung yeu cau tao het
+# 25/12/2026. Chua duoc phan loai trong quy dinh 24/12 nen moi san phai co
+# ly do xac nhan RIENG (xem test_san_le_them_phai_neu_ly_do_rieng).
+SAN_LE_THEM = {"VVCT", "VVTH", "VVGB", "VVKP", "VVPR"}
+SAN_LE = SAN_LE_13 | SAN_LE_THEM
+# San bay QUAN SU -- chua xac nhan VATM co bo tri KSVKL truc hay khong
+SAN_QUAN_SU = {"VVKP", "VVPR"}
 # 03 phan khu tiep can: Cat Bi-Van Don (dat tai VVCI), Cam Ranh, Phu Quoc
 PHAN_KHU_TIEP_CAN = {"VVCI", "VVCR", "VVPQ"}
 
@@ -116,7 +123,7 @@ def test_khong_con_vi_tri_hiep_dong_bi_bo_trong(vi_tri):
 
 
 # ------------------------------------------------------- 13 san le (01 nguoi)
-@pytest.mark.parametrize("icao", sorted(SAN_LE_13))
+@pytest.mark.parametrize("icao", sorted(SAN_LE))
 def test_san_le_co_dung_01_vi_tri_01_nguoi(vi_tri, icao):
     cua_san = [p for p in vi_tri if p["icao"] == icao]
     assert len(cua_san) == 1, (
@@ -126,7 +133,7 @@ def test_san_le_co_dung_01_vi_tri_01_nguoi(vi_tri, icao):
     assert cua_san[0]["atcoCount"] == 1
 
 
-@pytest.mark.parametrize("icao", sorted(SAN_LE_13))
+@pytest.mark.parametrize("icao", sorted(SAN_LE))
 def test_san_le_gom_du_14_tac_vu(vi_tri, ma_tac_vu, icao):
     """01 nguoi lam HET viec trong CTR -> phai gom du bo tac vu."""
     p = next(x for x in vi_tri if x["icao"] == icao)
@@ -217,12 +224,46 @@ def test_vvpq_co_hai_vi_tri_app_theo_pb06(vi_tri):
 
 
 # ------------------------------------------------------------ bao phu
-def test_du_21_san_bay(vi_tri):
-    """Truoc khi sua chi co 6 san; Long Thanh va 12 san le bi thieu hoan toan."""
+def test_du_26_san_bay(vi_tri):
+    """Truoc khi sua chi co 6 san; Long Thanh va 12 san le bi thieu hoan toan.
+
+    26 san = toan bo ICAO co mat trong kho du lieu du an (PTB base AIRAC +
+    aerodrome_layout + Long Thanh).
+    """
     icaos = {p["icao"] for p in vi_tri}
-    can = SAN_LE_13 | PHAN_KHU_TIEP_CAN | {"VVVD", "VVTS", "VVNB", "VVDN", "VVLT"}
+    can = SAN_LE | PHAN_KHU_TIEP_CAN | {"VVVD", "VVTS", "VVNB", "VVDN", "VVLT"}
+    assert len(can) == 26, f"danh muc doi chieu phai co 26 san, dang {len(can)}"
     thieu = can - icaos
     assert not thieu, f"thieu san bay: {sorted(thieu)}"
+
+
+@pytest.mark.parametrize("icao", sorted(SAN_LE_THEM))
+def test_san_le_them_phai_neu_ly_do_rieng(vi_tri, icao):
+    """5 san ngoai quy dinh 24/12 khong duoc im lang tron vao nhom 13 san le.
+
+    Moi san phai co ly do xac nhan RIENG noi ro vi sao no duoc tao -- neu dung
+    chung mot cau voi 13 san le thi nguoi doc se tuong no cung duoc quy dinh
+    24/12 bao phu.
+    """
+    p = next(x for x in vi_tri if x["icao"] == icao)
+    assert p.get("can_xac_nhan") is True, f"{icao} thieu co can_xac_nhan"
+    ly_do = p.get("ly_do_xac_nhan") or ""
+    assert "24/12/2026 cho 13 san le" not in ly_do, (
+        f"{icao} dung ly do chung cua 13 san le -- phai neu ly do rieng"
+    )
+    assert len(ly_do) > 60, f"{icao} ly do qua so sai: {ly_do!r}"
+
+
+@pytest.mark.parametrize("icao", sorted(SAN_QUAN_SU))
+def test_san_quan_su_phai_canh_bao_ro(vi_tri, icao):
+    """Kep va Phan Rang la san QUAN SU -- chua xac nhan VATM co truc KSVKL.
+
+    Khong canh bao thi so lieu o day de bi dung lam can cu dinh bien.
+    """
+    p = next(x for x in vi_tri if x["icao"] == icao)
+    ly_do = (p.get("ly_do_xac_nhan") or "").upper()
+    assert "QUAN SU" in ly_do, f"{icao} khong neu ro la san bay quan su"
+    assert "KHONG DUOC DUNG LAM CAN CU DINH BIEN" in ly_do,         f"{icao} khong canh bao ve viec dung lam can cu dinh bien"
 
 
 def test_moi_vi_tri_deu_dan_nguon(vi_tri):
