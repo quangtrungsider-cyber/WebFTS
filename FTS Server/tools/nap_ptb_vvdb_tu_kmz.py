@@ -22,8 +22,8 @@ import json
 import math
 import os
 import sys
-import zipfile
 import xml.etree.ElementTree as ET
+import zipfile
 
 sys.stdout.reconfigure(encoding="utf-8")
 NS = "{http://www.opengis.net/kml/2.2}"
@@ -33,6 +33,12 @@ KMZ = (r"D:\OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH"
        r"\Ban ATCLAN\Đánh giá SDVT\VVDB.kmz")
 RA = os.path.join(REPO, "WebATM", "static", "data", "vatm_kmz",
                   "procedures_by_airport", "vatm_procedures_VVDB.geojson")
+# Ban do LOC theo id feature (`["match", ["get","id"], <danh sach id>, true, false]`
+# trong `VietnamKmlAirspaceControls.ts`), danh sach id lay tu `procedures_index.json`.
+# Ghi geojson ma KHONG cap nhat index thi moi id deu truot va LOP LUON RONG — dung
+# hien tuong "bat phuong thuc VVDB nhung khong len ban do".
+INDEX = os.path.join(REPO, "WebATM", "static", "data", "vatm_kmz",
+                     "procedures_index.json")
 
 # Ten phan doan trong KMZ -> loai phuong thuc. Chi anh xa cac ten GAP THAT;
 # ten la se duoc bao ra de nguoi dung quyet, KHONG doan.
@@ -198,16 +204,54 @@ def main():
         print(f"\n!! PHAN DOAN CHUA ANH XA DUOC (khong doan, bao de nguoi dung "
               f"quyet): {sorted(la_khong_ro)}")
 
+    # Muc index cho VVDB: {loai: {ten_phuong_thuc: [id feature]}}.
+    # Ten lay NGUYEN tu `procedure_name` cua chinh du lieu (ten thu muc KMZ, vi du
+    # "PBN SID 17"), KHONG anh xa sang ten cong bo ("BQ 2G"): mot thu muc KMZ gom
+    # NHIEU phuong thuc cong bo nen anh xa 1-1 la bia. `alias_ten_ptb.json` cung
+    # khong co muc VVDB vi quy tac R1-R10 khong bac duoc cau noi nay.
+    idx_moi: dict[str, dict[str, list[str]]] = {}
+    for f in feats:
+        pr = f["properties"]
+        loai, ten_ptb = pr.get("procedure_type"), pr.get("procedure_name")
+        if not loai or not ten_ptb:
+            continue          # feature khong thuoc phuong thuc nao (vd thu muc Waypoints)
+        idx_moi.setdefault(loai, {}).setdefault(ten_ptb, []).append(pr["id"])
+    print("\nMUC INDEX SE GHI (procedures_index.json):")
+    for loai in sorted(idx_moi):
+        print(f"   {loai:8s} {len(idx_moi[loai]):2d} phuong thuc, "
+              f"{sum(len(v) for v in idx_moi[loai].values()):3d} feature")
+
     if "--ghi" in sys.argv:
+        import shutil
         if os.path.exists(RA):
-            import shutil
             shutil.copy2(RA, RA + ".bak_truoc_kmz")
             print(f"\nDa sao luu ban cu -> {os.path.basename(RA)}.bak_truoc_kmz")
         json.dump({"type": "FeatureCollection", "features": feats},
                   open(RA, "w", encoding="utf-8"), ensure_ascii=False)
         print(f"Da ghi {RA} ({len(feats)} feature)")
+
+        with open(INDEX, encoding="utf-8") as f:
+            index = json.load(f)
+        shutil.copy2(INDEX, INDEX + ".bak_truoc_kmz_vvdb")
+        index["VVDB"] = idx_moi
+        with open(INDEX, "w", encoding="utf-8") as f:
+            json.dump(index, f, ensure_ascii=False, indent=1)
+        print(f"Da ghi {os.path.basename(INDEX)} (muc VVDB: "
+              f"{sum(len(v) for d in idx_moi.values() for v in d.values())} id)")
+
+        # Kiem chung: moi id trong index phai ton tai trong geojson, va nguoc lai
+        # moi feature thuoc phuong thuc phai co mat trong index.
+        ids_geo = {f["properties"]["id"] for f in feats}
+        ids_idx = {i for d in idx_moi.values() for v in d.values() for i in v}
+        thua = ids_idx - ids_geo
+        if thua:
+            print(f"!! {len(thua)} id trong index KHONG co trong geojson: "
+                  f"{sorted(thua)[:5]}")
+        else:
+            print(f"Kiem chung: {len(ids_idx)}/{len(ids_idx)} id trong index deu "
+                  f"co trong geojson — ban do loc duoc.")
     else:
-        print("\n(chay lai voi --ghi de ghi de tep geojson)")
+        print("\n(chay lai voi --ghi de ghi de tep geojson VA procedures_index.json)")
 
 
 if __name__ == "__main__":
