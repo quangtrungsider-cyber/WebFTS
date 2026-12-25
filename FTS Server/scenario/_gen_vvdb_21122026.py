@@ -341,10 +341,16 @@ def main():
     # gan 7 gio.
     # Don lai: GIU NGUYEN khoang cach TRONG tung cap (giu dung hinh thai cat/
     # ha that), chi rut khoang cach GIUA cac cap xuong `GIAN_CAP_S`.
-    # DANH DOI da noi ro voi nguoi dung: mat phan bo theo gio that, nen bang
-    # tai ATWI theo tung gio khong con phan anh ngay khai thac that nua.
-    GIAN_CAP_S = 300.0        # CAN XAC NHAN — tri so do nguoi dung chon
-    if "--giu-gio-that" not in sys.argv:
+    # MAC DINH LA GIU GIO THAT (sua 24/12). Ban dau de don lich lam mac dinh
+    # — SAI CHIEU. Nguoi dung ket luan: "khong nen don lich vi the se khong
+    # danh gia duoc tai cong viec".
+    # Ly do: tai cong viec phu thuoc SO TAU DONG THOI va PHAN BO THEO GIO.
+    # Don lich chi rut THOI GIAN CHAY (do duoc: 7 gio -> 1 gio 39), con so tau
+    # dong thoi KHONG DOI (van la 1), ma lai PHA MAT phan bo theo gio — tuc
+    # bang tai ATWI tung gio khong con phan anh ngay khai thac that.
+    # Giu `--don-lich` cho truong hop chi can chay nhanh de thu ky thuat.
+    GIAN_CAP_S = 300.0        # CAN XAC NHAN — chi dung khi --don-lich
+    if "--don-lich" in sys.argv:
         cap = {}
         for f in fpl:
             cap.setdefault(f["callsign"][:5], []).append(f)
@@ -366,7 +372,11 @@ def main():
                       for x in nhom)
             moc = het + GIAN_CAP_S
         print(f"[DON LICH] gian cach giua cac cap = {GIAN_CAP_S:.0f} s "
-              f"(dung --giu-gio-that de giu gio that)")
+              f"— CANH BAO: pha mat phan bo theo gio, KHONG dung de danh gia "
+              f"tai cong viec.")
+    else:
+        print("[GIO THAT] giu nguyen gio khai thac 07:29-14:15 "
+              "(dung --don-lich de chay nhanh, nhung se khong danh gia duoc tai)")
 
     L = ["# VVDB-21122026 — 4 chuyen THAT tai Dien Bien ngay 21/12/2026",
          "# Nguon: 21122026.xlsx (gio THUC TE ATD/ATA) + vatm_procedures_VVDB.geojson",
