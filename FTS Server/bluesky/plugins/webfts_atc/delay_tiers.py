@@ -142,7 +142,9 @@ class TangDieuHanh:
             thieu_nm = thieu.get(cs, 0.0)
             phai_cho = tre > TRE_TANG3_S or thieu_nm > THIEU_PHAI_CHO_NM
             if ctl.cho.dang_cho(cs):
-                self._vong_cho(t_sim, cs, tb, ten_if, tre, da_xu_ly)
+                self._vong_cho(
+                    t_sim, cs, tb, ten_if, tre, thieu_nm, da_xu_ly
+                )
             elif phai_cho and gan_khu_cho and d_thr > KHONG_VECTOR_TRONG_NM:
                 if not self._vao_vong_cho(t_sim, cs, tb, khu, tre, da_xu_ly):
                     self._vector(t_sim, cs, tb, truc, ten_if, tre, da_xu_ly)
@@ -192,9 +194,7 @@ class TangDieuHanh:
         """Hấp thụ trễ bằng `SPD` trong dải biên dạng tốc độ V4.1."""
         ctl = self.ctl
         st = ctl.tt(cs)
-        if st.dang_vector and self._nhap_lai_mach(
-            t_sim, cs, tb, truc, ten_if, da_xu_ly
-        ):
+        if st.dang_vector and self._nhap_lai_mach(t_sim, cs, tb, truc, ten_if, da_xu_ly):
             return
         d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
         if d_thr <= TRA_QUYEN_TOC_DO_NM:
@@ -413,19 +413,48 @@ class TangDieuHanh:
         tb: tv.TauBay,
         ten_if: str,
         tre: float,
+        thieu_nm: float,
         da_xu_ly: set[str],
     ) -> None:
-        """Vận hành vòng chờ; rời khu chờ khi đã hấp thụ đủ trễ."""
+        """Vận hành vòng chờ; rời khu chờ khi đã hấp thụ đủ trễ **và** đủ phân cách.
+
+        Điều kiện "đủ phân cách" (``thieu_nm <= 0``) là bắt buộc, không phải thêm
+        cho chặt: rời khu chờ khi chiếc phía trước còn cách 2,1 NM thì mọi chuyển
+        động đứng sau đó đều thành xung đột — đã đo đúng hai đợt LOS còn lại của
+        kịch bản ứng suất đều bắt đầu bằng một chiếc vừa rời chồng chờ. Đây cũng
+        là cách kiểm soát viên thật cho rời khu chờ: "khi chiếc trước đã N dặm".
+
+        `runway_swing` có quyền phủ quyết ở đây: trong giai đoạn đổi hướng đường
+        CHC, mạch bay của chuyến đang chờ vẫn là mạch của đầu CHC **cũ** cho tới
+        khi chuỗi `DELRTE`/`ADDWPT` chạy xong, nên cho nó rời khu chờ lúc đó là
+        thả nó vào đoạn tiếp cận chót NGƯỢC CHIỀU với đầu sắp khai thác.
+        """
         ctl = self.ctl
         c = ctl.cho.trang_thai(cs)
         if c is None:
+            return
+        if ctl.swing.dang_doi_chieu and cs in ctl.swing.dang_chuyen:
+            hd = ctl.cho.buoc(c, tb, t_sim)
+            if hd is not None and hd.lenh == "HDG":
+                try:
+                    h = float(hd.tham_so)
+                except ValueError:
+                    return
+                ctl.tt(cs).hdg_deg = None
+                if ctl.dat_hdg(t_sim, cs, h, hd.ly_do, khan=hd.khan):
+                    ctl.cho.xac_nhan(c, hd, t_sim)
+                    da_xu_ly.add(cs)
             return
         if ctl.cho.het_han_direct(cs):
             # Van an toàn: không bắt được điểm chờ sau 3 lần `DIRECT` → bỏ khu
             # chờ, trả về LNAV, để tầng 1/tầng 2 lo tiếp.
             self._roi_vong_cho(t_sim, cs, c, ten_if, tre, da_xu_ly)
             return
-        if tre <= TRE_TANG2_S and ctl.cho.san_sang_roi(c, tb):
+        if (
+            tre <= TRE_TANG2_S
+            and thieu_nm <= 0.0
+            and ctl.cho.san_sang_roi(c, tb)
+        ):
             self._roi_vong_cho(t_sim, cs, c, ten_if, tre, da_xu_ly)
             return
         hd = ctl.cho.buoc(c, tb, t_sim)

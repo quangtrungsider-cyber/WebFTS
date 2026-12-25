@@ -225,10 +225,18 @@ def test_vatc_on_mac_dinh_cau_hinh_C2(vatc):
 
 
 def test_cac_lenh_chua_hien_thuc_bao_ro_rang(vatc):
-    for ham in (vatc.vatc_swing_rwy, vatc.vatc_ask):
-        ok, msg = ham("")
-        assert ok is False
-        assert "chưa hiện thực" in msg
+    """`VATC_ASK` vẫn thuộc phần sau; `VATC_SWING_RWY` nay đã hiện thực."""
+    ok, msg = vatc.vatc_ask("")
+    assert ok is False
+    assert "chưa hiện thực" in msg
+
+
+def test_swing_rwy_tu_choi_sach_khi_plugin_dang_tat(vatc):
+    """Đã hiện thực (`runway_swing`) nhưng phải từ chối sạch khi plugin chưa bật."""
+    vatc.enabled = False
+    ok, msg = vatc.vatc_swing_rwy("C1")
+    assert ok is False
+    assert "Chưa bật" in msg
 
 
 def test_vatc_fua_ghi_nhan_trang_thai(vatc):

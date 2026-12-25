@@ -3,11 +3,13 @@
 PHÂN CHIA MÔ-ĐUN (ràng buộc dự án: mỗi mô-đun < 500 dòng, kiểu hợp thành như
 gói `proxy/` của WebATM)::
 
-    app_controller.py   điều phối + cổng phát lệnh + máy trạng thái pha
+    app_controller.py   điều phối + máy trạng thái pha chuyến bay
+    command_gate.py     cổng phát huấn lệnh (cooldown/hysteresis/TC-20)
     entry_deconfliction.py  M1 Entry Deconfliction
     aman_sequencer.py   M2 Dynamic AMAN (ETA_free / STA / đóng băng thứ tự)
     delay_tiers.py      M3 ba tầng điều hành theo độ trễ
     safety_net.py       M4 Final Monitor & Go-Around, M5 Tactical Safety Net
+    runway_swing.py     đổi hướng đường CHC động C1 ↔ C2
     holding_stack.py    hạ tầng tầng chờ của M3 tầng 3
     traffic_view.py     ảnh chụp traf chỉ-đọc + hình học dùng chung
     control_params.py   mọi ngưỡng điều hành, ghi rõ nguồn từng trị số
@@ -27,7 +29,6 @@ HAI NGUYÊN TẮC KHÔNG ĐƯỢC VI PHẠM
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
 from typing import Any
 
 from . import config as cfg
@@ -37,16 +38,10 @@ from .aman_sequencer import (
     DauVaoAman,
     MaTranNhieuDong,
 )
+from .command_gate import CongPhatLenh, TrangThaiDieuHanh
 from .control_params import (
-    BIEN_PHIA_NAM_NM,
-    COOLDOWN_S,
-    DU_BAO_LECH_S,
     GS_CHOT_DANH_DINH_KT,
     GS_TOI_THIEU_KT,
-    HYSTERESIS_ALT_FT,
-    HYSTERESIS_HDG_DEG,
-    HYSTERESIS_SPD_KT,
-    KHONG_VECTOR_TRONG_NM,
     M1_CHENH_CAO_FT,
     M1_CU_LY_NM,
 )
@@ -54,6 +49,7 @@ from .delay_tiers import TangDieuHanh
 from .entry_deconfliction import TachTangVao
 from .flight_state import Loai, Pha
 from .holding_stack import HoldingStack
+from .runway_swing import BoDoiChieuCHC
 from .safety_net import GiamSatChot, LuoiAnToan
 
 CHUOI_PHA_ARR = (
@@ -66,24 +62,7 @@ CHUOI_PHA_ARR = (
 )
 
 
-@dataclass
-class TrangThaiDieuHanh:
-    """Những gì KSVKL ảo đã cấp cho một tàu bay — cho cooldown và hysteresis."""
-
-    spd_kt: float | None = None
-    hdg_deg: float | None = None
-    alt_ft: float | None = None
-    t_lenh_cuoi_s: float = -1.0e9
-    khoa_ha_do_cao: bool = False
-    muc_khoa_ft: float | None = None
-    dang_vector: bool = False
-    t_vector_s: float = -1.0e9
-    hut_buoc: int = -1
-    t_canh_bao_s: float = -1.0e9
-    ghi_chu: dict[str, Any] = field(default_factory=dict)
-
-
-class AppController:
+class AppController(CongPhatLenh):
     """Điều hành tiếp cận. Gọi :meth:`tick` mỗi giây từ vòng lặp 1 Hz của plugin."""
 
     def __init__(self, atc: Any) -> None:
@@ -95,6 +74,7 @@ class AppController:
         self.m3 = TangDieuHanh(self)
         self.m4 = GiamSatChot(self)
         self.m5 = LuoiAnToan(self)
+        self.swing = BoDoiChieuCHC(self)
         self._tt: dict[str, TrangThaiDieuHanh] = {}
         #: Callsign đã chạm bánh — loại VĨNH VIỄN khỏi danh sách đến.
         self._da_ha_canh: set[str] = set()
@@ -115,6 +95,7 @@ class AppController:
     def xoa_sach(self) -> None:
         self.aman.xoa_sach()
         self.cho.xoa_sach()
+        self.swing.xoa_sach()
         self._tt.clear()
         self._da_ha_canh.clear()
         self.su_kien_los.clear()
@@ -127,53 +108,78 @@ class AppController:
         self.aman.quen(cs)
         self._tt.pop(cs, None)
 
-    def tt(self, callsign: str) -> TrangThaiDieuHanh:
-        cs = (callsign or "").upper()
-        st = self._tt.get(cs)
-        if st is None:
-            st = self._tt[cs] = TrangThaiDieuHanh()
-        return st
-
-    # ------------------------------------------------------------------
-    # hình học đường CHC đang dùng
-    # ------------------------------------------------------------------
-
     def truc(self) -> tv.TrucCHC | None:
         """Trục tim kéo dài của đầu CHC đang hạ cánh trong cấu hình hiện tại."""
+        return self.truc_cua_cfg(self.atc.cau_hinh_chc)
+
+    def truc_cua_cfg(self, ma_cfg: str) -> tv.TrucCHC | None:
+        """Trục tim kéo dài của đầu CHC hạ cánh trong MỘT cấu hình bất kỳ.
+
+        Phải tham số hoá theo cấu hình: trong giai đoạn đổi hướng có hai nhóm tàu
+        bay làm việc với hai đầu CHC khác nhau cùng lúc.
+        """
         model = self.atc.model
         if model is None:
             return None
-        ha, _ = model.chc_dang_dung(self.atc.cau_hinh_chc)
+        ha, _ = model.chc_dang_dung(ma_cfg)
         n = model.nguong(ha) if ha else None
         return tv.truc_tu_nguong(n) if n is not None else None
 
-    def ten_if(self) -> str:
-        """Lộ điểm IF của đầu CHC đang hạ cánh (Bảng 42a).
+    def diem_mach(self, truong: str, chc: str = "") -> str:
+        """Lộ điểm ở trường ``truong`` (hiện dùng ``"if"``) của một đầu CHC, Bảng 42a.
 
-        Khoá bảng có dạng ``"23L_23R"`` và danh sách ``if`` có dạng
+        Khoá bảng có dạng ``"23L_23R"`` và danh sách có dạng
         ``["LT753", "LT754"]`` — vị trí trong khoá ứng với vị trí trong danh
         sách, nên 23R → LT754 và 05L → LT453 đúng như Bảng 42a.
+
+        ``chc`` rỗng = đầu CHC **đang hạ cánh** của cấu hình hiện tại. `runway_swing`
+        truyền tên đầu CHC khác vào để dựng trước mạch của cấu hình đích.
         """
         model = self.atc.model
         if model is None:
             return ""
-        ha, _ = model.chc_dang_dung(self.atc.cau_hinh_chc)
-        if not ha:
+        ten = (chc or "").strip().upper()
+        if not ten:
+            ha, _ = model.chc_dang_dung(self.atc.cau_hinh_chc)
+            ten = (ha or "").upper()
+        if not ten:
             return ""
         goc = (self.atc.cau_hinh.get("mach_iaf_if", {}) or {}).get(self.atc.san_bay, {})
         for khoa, muc in goc.items():
             if khoa.startswith("_"):
                 continue
             dau = khoa.split("_")
-            ds_if = list(muc.get("if", ()))
-            if ha in dau and len(ds_if) == len(dau):
-                return str(ds_if[dau.index(ha)]).upper()
+            ds = list(muc.get(truong, ()))
+            if ten in dau and len(ds) == len(dau):
+                return str(ds[dau.index(ten)]).upper()
         return ""
 
+    def ten_if(self) -> str:
+        """Lộ điểm IF của đầu CHC đang hạ cánh (Bảng 42a)."""
+        return self.ten_if_cua_cfg(self.atc.cau_hinh_chc)
+
+    def ten_if_cua_cfg(self, ma_cfg: str) -> str:
+        """Lộ điểm IF của đầu CHC hạ cánh trong MỘT cấu hình bất kỳ.
+
+        PHẢI tra theo ``ma_cfg``, không được dùng cấu hình đang hoạt động: trong
+        giai đoạn đổi hướng, `phan_nhom` gọi hàm này cho cả cấu hình cũ lẫn cấu
+        hình mới trong cùng một tick, và nếu cả hai cùng trả IF của đầu cũ thì
+        nhóm chuyển đầu sẽ được dẫn về đúng cái đầu CHC vừa bị bỏ.
+        """
+        model = self.atc.model
+        if model is None:
+            return ""
+        ha, _ = model.chc_dang_dung(ma_cfg)
+        return self.diem_mach("if", ha or "")
+
     def cu_ly_chot_nm(self) -> float:
-        """Cự ly đoạn tiếp cận chót FAP→ngưỡng (Bảng 41)."""
+        """Cự ly đoạn tiếp cận chót FAP→ngưỡng của đầu đang dùng (Bảng 41)."""
         ha, _ = self.atc.model.chc_dang_dung(self.atc.cau_hinh_chc)
-        khoa = f"{self.atc.san_bay}_{(ha or '')[:2]}"
+        return self.cu_ly_chot_cua(ha or "")
+
+    def cu_ly_chot_cua(self, chc: str) -> float:
+        """Cự ly đoạn tiếp cận chót FAP→ngưỡng của MỘT đầu CHC (Bảng 41)."""
+        khoa = f"{self.atc.san_bay}_{(chc or '')[:2]}"
         return cfg.so_dau(self._chot.get(khoa, {}).get("cu_ly_nm"), 5.5)
 
     def cu_ly_if_nm(self) -> float:
@@ -200,147 +206,83 @@ class AppController:
     # cổng phát lệnh: cooldown + hysteresis + luật cứng TC-20
     # ------------------------------------------------------------------
 
-    def _phat_duoc(self) -> bool:
-        try:
-            return cfg.che_do_duoc_phat_lenh(self.atc.che_do)
-        except cfg.LoiCauHinh:
-            return False
-
-    def phat(
-        self,
-        t_sim: float,
-        cs: str,
-        lenh: str,
-        tham_so: str,
-        ly_do: str,
-        khan: bool = False,
-    ) -> bool:
-        """Phát một huấn lệnh. True = đã QUYẾT ĐỊNH phát (kể cả ở SHADOW)."""
-        st = self.tt(cs)
-        if not khan and (t_sim - st.t_lenh_cuoi_s) < COOLDOWN_S:
-            return False
-        da_phat = self.atc.phat_huan_lenh(cs, lenh, tham_so, ly_do)
-        st.t_lenh_cuoi_s = t_sim
-        if da_phat:
-            self.so_lenh_da_phat += 1
-            return True
-        # SHADOW: lệnh không xuống engine nhưng quyết định là có thật — phải ghi
-        # nhận, nếu không mỗi tick sẽ lặp lại đúng một quyết định.
-        return not self._phat_duoc()
-
-    def dat_spd(
-        self, t_sim: float, cs: str, kt: float, ly_do: str, khan: bool = False
-    ) -> bool:
-        st = self.tt(cs)
-        # ATC nói tốc độ theo bậc 10 kt; lượng tử hoá ở đây cộng với
-        # hysteresis 5 kt làm giảm hẳn số lệnh lặp khi độ trễ trôi nhẹ.
-        kt = round(kt / 10.0) * 10.0
-        if st.spd_kt is not None and abs(kt - st.spd_kt) < HYSTERESIS_SPD_KT:
-            return False
-        if self.phat(t_sim, cs, "SPD", f"{kt:.0f}", ly_do, khan):
-            st.spd_kt = kt
-            return True
-        return False
-
-    def dat_hdg(
-        self, t_sim: float, cs: str, deg: float, ly_do: str, khan: bool = False
-    ) -> bool:
-        st = self.tt(cs)
-        deg = round(deg) % 360.0
-        if st.hdg_deg is not None and tv.lech_goc(deg, st.hdg_deg) < HYSTERESIS_HDG_DEG:
-            return False
-        if self.phat(t_sim, cs, "HDG", f"{deg:.0f}", ly_do, khan):
-            st.hdg_deg = deg
-            return True
-        return False
-
-    def dat_alt(
-        self, t_sim: float, cs: str, ft: float, ly_do: str, khan: bool = False
-    ) -> bool:
-        st = self.tt(cs)
-        if st.alt_ft is not None and abs(ft - st.alt_ft) < HYSTERESIS_ALT_FT:
-            return False
-        if self.phat(t_sim, cs, "ALT", f"{ft:.0f}", ly_do, khan):
-            st.alt_ft = ft
-            return True
-        return False
-
-    def huong_an_toan(self, truc: tv.TrucCHC, tb: tv.TauBay, hdg: float) -> bool:
-        """Luật cứng TC-20: hướng này có giữ tàu bay ở phía NAM trục không?"""
-        if truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon) <= KHONG_VECTOR_TRONG_NM:
-            return False  # trong IF: bám trục tim, không vector
-        du_bao = truc.du_bao_lech_nam_nm(
-            tb.lat, tb.lon, hdg, max(tb.gs_kt, GS_TOI_THIEU_KT), DU_BAO_LECH_S
-        )
-        if du_bao >= BIEN_PHIA_NAM_NM:
-            return True
-        # Đang ở phía Bắc (bất thường): chỉ cho hướng ĐƯA VỀ phía Nam.
-        hien_tai = truc.lech_nam_nm(tb.lat, tb.lon)
-        return hien_tai < BIEN_PHIA_NAM_NM and du_bao > hien_tai
-
-    def ghi_su_kien(self, t_sim: float, cs: str, lenh: str, tham_so: str, ly_do: str) -> None:
-        """Ghi một sự kiện KHÔNG phải huấn lệnh vào nhật ký (``da_phat=False``)."""
-        st_fl = self.atc.flights.lay(cs)
-        self.atc.logger.ghi(
-            t_sim=t_sim,
-            callsign=cs,
-            lenh=lenh,
-            tham_so=tham_so,
-            che_do=self.atc.che_do,
-            da_phat=False,
-            pha=st_fl.pha.value if st_fl else "",
-            ly_do=ly_do,
-        )
-
-    # ------------------------------------------------------------------
-    # tick
-    # ------------------------------------------------------------------
-
     def tick(self, t_sim: float, anh: dict[str, tv.TauBay]) -> None:
-        """Một lượt điều hành. Thứ tự ưu tiên: M5 → M4 → M1 → M3."""
-        truc = self.truc()
-        ten_if = self.ten_if()
-        if truc is None or not ten_if:
-            return
-        arr = self._chon_arr(anh, ten_if)
-        self._tra_tang_cho_bo_roi(t_sim, arr)
-        self._don_chong_cho(t_sim, arr)
-        self._cap_nhat_pha(t_sim, arr, truc)
-        self._m2(t_sim, arr, truc, ten_if)
-        da_xu_ly: set[str] = set()
-        self._lnav_du_phong(t_sim, arr, da_xu_ly)
-        self.m5.chay(t_sim, arr, truc, da_xu_ly)
-        self.m4.chay(t_sim, arr, truc, ten_if, da_xu_ly)
-        self.m1.chay(t_sim, arr, truc, da_xu_ly)
-        self.m3.chay(t_sim, arr, truc, ten_if, da_xu_ly)
+        """Một lượt điều hành. Thứ tự ưu tiên: M5 → SWING → M4 → M1 → M3.
 
-    def _lnav_du_phong(
+        Bình thường chỉ có MỘT nhóm tàu bay (một đầu CHC đang hạ cánh). Trong
+        giai đoạn đổi hướng có HAI nhóm, mỗi nhóm một trục và một IF riêng:
+        M3/M4 chạy **theo nhóm** để Last ARR vẫn được dẫn về đầu cũ trong khi
+        nhóm kia đã được dẫn theo đầu mới; còn M1/M5 và lưới dự phòng quét
+        **toàn bộ** vì xung đột không phân biệt nhóm.
+        """
+        nhom = self.swing.phan_nhom(anh)
+        if not nhom:
+            return
+        tat_ca = {cs: tb for _, _, g in nhom for cs, tb in g.items()}
+        truc_chinh = nhom[0][0]
+        self._tra_tang_cho_bo_roi(t_sim, tat_ca)
+        self._don_chong_cho(t_sim, tat_ca)
+        for truc, _ten_if, g in nhom:
+            self._cap_nhat_pha(t_sim, g, truc)
+        self._m2(t_sim, nhom)
+        da_xu_ly: set[str] = set()
+        self._nav_du_phong(t_sim, tat_ca, da_xu_ly)
+        self.m5.chay(t_sim, tat_ca, truc_chinh, da_xu_ly)
+        self.swing.tick(t_sim, anh, da_xu_ly)
+        for truc, ten_if, g in nhom:
+            self.m4.chay(t_sim, g, truc, ten_if, da_xu_ly)
+        self.m1.chay(t_sim, tat_ca, truc_chinh, da_xu_ly)
+        for truc, ten_if, g in nhom:
+            self.m3.chay(t_sim, g, truc, ten_if, da_xu_ly)
+
+    def _nav_du_phong(
         self, t_sim: float, arr: dict[str, tv.TauBay], da_xu_ly: set[str]
     ) -> None:
-        """Hàng rào cuối: tàu bay không bám mạch mà cũng không ai đang dẫn nó.
+        """Hàng rào cuối: trả LNAV/VNAV cho tàu bay không còn ai đang dẫn.
 
-        `HDG` tắt LNAV. Nếu vì bất kỳ lý do gì mà tàu bay không còn ở trong vòng
-        chờ và cũng không còn trong một đợt vector, nó sẽ giữ nguyên hướng và bay
-        thẳng ra khỏi vùng trời — đã đo nhiều lần trong quá trình hiệu chỉnh, xa
-        nhất là **276 NM**. Lớp này trả nó về LNAV, không cần biết lỗi ở đâu.
+        `HDG` tắt LNAV, `ALT` tắt VNAV. Nếu vì bất kỳ lý do gì mà tàu bay không
+        còn trong vòng chờ, không còn bị M1 khoá tầng, không trong một đợt vector
+        và không đang bay tiếp cận hụt, thì nó phải đang bám mạch bay của chính
+        nó — cả ngang lẫn đứng.
+
+        Hai hỏng hóc đã ĐO ĐƯỢC mà lớp này bịt:
+         - LNAV tắt, không ai dẫn: tàu bay giữ nguyên hướng và bay thẳng ra khỏi
+           vùng trời, xa nhất **276 NM**.
+         - VNAV tắt sau khi RỜI VÒNG CHỜ: `_roi_vong_cho` chỉ phát `DIRECT <IF>`,
+           mà `selalt` vẫn là tầng chờ và `swvnav` vẫn False (do lệnh `ALT` lúc
+           vào khu chờ), nên tàu bay **bay bằng ở tầng chờ qua cả ngưỡng** — đo
+           được 8937 ft khi còn 3,69 NM và 8000 ft khi còn 9,76 NM, đúng hai cặp
+           sinh ra toàn bộ 27 mẫu LOS còn lại.
         """
         for cs, tb in arr.items():
-            if tb.lnav or cs in da_xu_ly:
+            if cs in da_xu_ly:
                 continue
-            if self.cho.dang_cho(cs) or self.tt(cs).dang_vector:
+            st = self.tt(cs)
+            if self.cho.dang_cho(cs) or st.dang_vector or st.khoa_ha_do_cao:
                 continue
+            if cs in self.swing.dang_chuyen:
+                continue  # đang dựng lại mạch cho đầu CHC mới, để SWING lo
             st_fl = self.atc.flights.lay(cs)
             if st_fl is not None and st_fl.pha is Pha.TIEP_CAN_HUT:
                 continue
-            if self.phat(
-                t_sim, cs, "LNAV", "ON",
-                "Dự phòng: LNAV đang TẮT mà không có vector/vòng chờ nào đang "
-                "chạy — trả tàu bay về mạch bay của chính nó",
-            ):
-                self.tt(cs).hdg_deg = None
-                da_xu_ly.add(cs)
+            if not tb.lnav:
+                if self.phat(
+                    t_sim, cs, "LNAV", "ON",
+                    "Dự phòng: LNAV đang TẮT mà không có vector/vòng chờ nào đang "
+                    "chạy — trả tàu bay về mạch bay của chính nó",
+                ):
+                    st.hdg_deg = None
+                    da_xu_ly.add(cs)
+            elif not tb.vnav:
+                if self.phat(
+                    t_sim, cs, "VNAV", "ON",
+                    "Dự phòng: VNAV đang TẮT mà không còn khoá tầng nào — trả lại "
+                    "biên dạng hạ độ cao của mạch bay",
+                ):
+                    st.alt_ft = None
+                    da_xu_ly.add(cs)
 
-    def _chon_arr(
+    def chon_arr_cua(
         self, anh: dict[str, tv.TauBay], ten_if: str
     ) -> dict[str, tv.TauBay]:
         """Tàu bay ĐẾN còn trên không, có IF của đường CHC đang dùng trên mạch bay.
@@ -382,10 +324,17 @@ class AppController:
         Phép kiểm an toàn xét **toàn bộ** tàu bay đến, không chỉ những chiếc đang
         chờ: mực đích phải không có chiếc nào khác trong vòng
         :data:`M1_CU_LY_NM` theo phương ngang và 1000 ft theo phương đứng.
+
+        Trong lúc đang đổi hướng đường CHC thì KHÔNG dồn chồng: cả đoàn bị giữ
+        tại khu chờ và phân cách ĐỨNG 1000 ft là thứ duy nhất còn giữ được, vì
+        chiếc đang dựng lại mạch bay trôi thẳng không theo vòng chờ nào. Dồn
+        xuống lúc đó là tự nguyện bỏ đi phép phân cách duy nhất còn hiệu lực.
         """
         for cs, muc in self.cho.don_chong():
             tb = arr.get(cs)
             if tb is None or not self._muc_trong_an_toan(cs, tb, arr, float(muc)):
+                continue
+            if self.swing.dang_doi_chieu:
                 continue
             self.tt(cs).alt_ft = None
             if self.dat_alt(
@@ -456,9 +405,29 @@ class AppController:
     # ------------------------------------------------------------------
 
     def _m2(
-        self, t_sim: float, arr: dict[str, tv.TauBay], truc: tv.TrucCHC, ten_if: str
+        self,
+        t_sim: float,
+        nhom: list[tuple[tv.TrucCHC, str, dict[str, tv.TauBay]]],
     ) -> None:
+        """Nạp số đo của MỌI nhóm vào cùng một hàng đợi AMAN.
+
+        Dùng chung một hàng đợi cho cả hai đầu CHC trong giai đoạn chuyển tiếp là
+        xấp xỉ **nghiêng về phía an toàn**: nó đòi giãn cách cả giữa những cặp
+        thực ra hạ hai đầu khác nhau. Giai đoạn đó chỉ kéo dài vài phút.
+        """
         d_if_thr = self.cu_ly_if_nm()
+        dau_vao: list[DauVaoAman] = []
+        for truc, ten_if, arr in nhom:
+            dau_vao.extend(self._dau_vao_aman(arr, truc, ten_if, d_if_thr))
+        self.aman.cap_nhat(t_sim, dau_vao)
+
+    def _dau_vao_aman(
+        self,
+        arr: dict[str, tv.TauBay],
+        truc: tv.TrucCHC,
+        ten_if: str,
+        d_if_thr: float,
+    ) -> list[DauVaoAman]:
         dau_vao: list[DauVaoAman] = []
         for cs, tb in arr.items():
             theo_mach = tb.cu_ly_con_lai_nm(ten_if)
@@ -483,10 +452,10 @@ class AppController:
                     dang_cho=self.cho.dang_cho(cs),
                 )
             )
-        self.aman.cap_nhat(t_sim, dau_vao)
+        return dau_vao
 
     def tom_tat(self) -> list[str]:
-        dong = [self.aman.tom_tat(), self.cho.tom_tat()]
+        dong = [self.aman.tom_tat(), self.cho.tom_tat(), self.swing.tom_tat()]
         cb = self.ma_tran.canh_bao()
         if cb:
             dong.append("CẢNH BÁO " + cb)

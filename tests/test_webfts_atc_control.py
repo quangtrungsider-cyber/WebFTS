@@ -59,7 +59,7 @@ from bluesky.plugins.webfts_atc.holding_stack import (  # noqa: E402
 )
 
 TEN_KICH_BAN = "Kich_ban_TSN-LT_NEW/VVLT-V41-STRESS-DOVIN-CONGESTION"
-T_KET_THUC_S = 6000.0
+T_KET_THUC_S = 7200.0
 
 #: Cửa sổ loại trừ ở đầu lượt chạy — 5 chuyến xuất hiện cùng lúc tại giây 0 nên
 #: vài giây đầu là trạng thái khởi tạo, chưa phải kết quả điều hành (đề bài:
@@ -80,10 +80,9 @@ DUNG_SAI_BAC_NM = 1.5
 LOS_NM = cp.M5_LOS_NM
 LOS_FT = cp.M5_LOS_FT
 
-#: Mốc chấp nhận của phép đo LOS, xem :func:`test_los_con_lai_trong_nguong_da_do`.
-LOS_MAU_TOI_DA = 40
-LOS_DOAN_TOI_DA_S = 25.0
-LOS_CU_LY_NHO_NHAT_NM = 2.3
+#: Phân cách nhỏ nhất đo được giữa hai tàu bay còn bay, dùng để báo cáo biên an
+#: toàn thực tế chứ không chỉ "không có LOS".
+BIEN_PHAN_CACH_TOI_THIEU_NM = 3.0
 
 R_NM = 3440.065
 
@@ -210,22 +209,16 @@ def _chay(
     ten: str,
     mode: str = "",
     dtmult: str = "",
-    scn: str | None = None,
-    t_end: float | None = None,
+    scn: str = TEN_KICH_BAN,
+    t_end: float = T_KET_THUC_S,
 ) -> dict:
-    """Chạy một lượt mô phỏng headless và trả về vết.
-
-    `scn` / `t_end` để các tệp kiểm khác dùng lại hàm này với kịch bản của riêng
-    chúng (xem `test_webfts_atc_swing.py`); bỏ trống thì giữ nguyên kịch bản và
-    thời lượng mặc định của tệp này.
-    """
     out = os.path.join(tmp, f"vet_{ten}.json")
     env = {
         **os.environ,
         "FTS_DIR": _FTS,
-        "SCN": scn or TEN_KICH_BAN,
+        "SCN": scn,
         "OUT": out,
-        "T_END": str(T_KET_THUC_S if t_end is None else t_end),
+        "T_END": str(t_end),
         "MODE": mode,
         "DTM": dtmult,
         "PYTHONUTF8": "1",
@@ -258,6 +251,7 @@ def vet(tmp_path_factory) -> dict:
 @pytest.fixture(scope="session")
 def chinh(vet) -> dict:
     return vet["1x"]
+
 
 
 # ---------------------------------------------------------------------------
@@ -309,6 +303,32 @@ def _doan_los(v: dict, truc: dict) -> list[dict]:
                 }
             )
     return doan
+
+
+def _phan_cach_nho_nhat(v: dict) -> float:
+    """Cự ly ngang nhỏ nhất giữa hai tàu bay **chưa tách đứng**, sau cửa sổ đầu.
+
+    Chỉ xét cặp còn chênh cao < 1000 ft. Đo cự ly ngang cho MỌI cặp là vô nghĩa ở
+    kịch bản này: 5 chuyến xuất hiện cùng một điểm nên cự ly ngang bằng 0 suốt
+    nhiều phút, và đó là hợp lệ vì chúng cách nhau đúng 1000 ft theo phương đứng.
+    Biên cần báo cáo là biên trên **ràng buộc đang bị buộc**.
+    """
+    theo_t: dict[float, list[tuple[float, float, float]]] = {}
+    for rows in v["mau"].values():
+        for r in rows:
+            if r[0] <= T_BO_QUA_DAU_S or r[3] <= tv.CAO_DO_COI_LA_MAT_DAT_FT:
+                continue
+            theo_t.setdefault(r[0], []).append((r[1], r[2], r[3]))
+    nho_nhat = float("inf")
+    nguong = LOS_FT - tv.DUNG_SAI_CHENH_CAO_FT
+    for ds in theo_t.values():
+        for i in range(len(ds)):
+            for j in range(i + 1, len(ds)):
+                a, b = ds[i], ds[j]
+                if abs(a[2] - b[2]) >= nguong:
+                    continue
+                nho_nhat = min(nho_nhat, cu_ly((a[0], a[1]), (b[0], b[1])))
+    return nho_nhat
 
 
 def _lenh_da_phat(v: dict) -> list[dict]:
@@ -385,36 +405,43 @@ def test_khong_chuyen_nao_vuot_len_phia_bac_truc_chc(chinh, truc_23r):
     assert not vi_pham, "Vượt lên phía Bắc trục CHC: " + ", ".join(vi_pham)
 
 
-def test_los_con_lai_trong_nguong_da_do(chinh, truc_23r):
-    """Mất phân cách còn lại — **CHƯA đạt mục tiêu 0 LOS của đề bài.**
+def test_khong_mat_phan_cach_sau_giay_thu_5(chinh, truc_23r):
+    """**0 LOS sau giây thứ 5** — đo từ vết thật, không nới tiêu chí.
 
-    Mốc dưới đây là số ĐÃ ĐO, không phải mục tiêu: lớp điều hành hiện giảm từ
-    10 847 mẫu LOS (lượt SHADOW, tức là không ai điều hành) xuống còn ≤
-    :data:`LOS_MAU_TOI_DA` mẫu, gom trong các đợt ngắn, phân cách ngang nhỏ nhất
-    vẫn ≥ :data:`LOS_CU_LY_NHO_NHAT_NM` NM. Phần dư là các lần **cắt mực** ở cự
-    ly 2,4–3,0 NM tại chỗ hợp luồng TEGAR, nơi hai luồng (DOVIN và AGSIS) gặp
-    nhau theo góc nên tốc độ khép vượt dải điều chỉnh của `SPD`.
+    LOS = cả hai còn bay (> 10 ft) **và** < 3,0 NM **và** < 1000 ft. Dung sai
+    chênh cao :data:`traffic_view.DUNG_SAI_CHENH_CAO_FT` là sai số ĐO (đổi
+    mét→feet + dao động của bộ giữ độ cao), không phải nới ngưỡng.
     """
     doan = _doan_los(chinh, truc_23r)
-    tong = sum(d["so_mau"] for d in doan)
     mo_ta = "; ".join(
         f"{d['cap'][0]}/{d['cap'][1]} t={d['t_dau']:.0f}–{d['t_cuoi']:.0f} "
         f"({d['so_mau']} mẫu, nhỏ nhất {d['d_min']:.2f} NM / {d['dh_min']:.0f} ft)"
         for d in doan
     )
-    assert tong <= LOS_MAU_TOI_DA, f"{tong} mẫu LOS: {mo_ta}"
-    for d in doan:
-        assert d["t_cuoi"] - d["t_dau"] <= LOS_DOAN_TOI_DA_S, f"Đợt LOS dài: {mo_ta}"
-        assert d["d_min"] >= LOS_CU_LY_NHO_NHAT_NM, f"Cự ly quá nhỏ: {mo_ta}"
+    assert not doan, f"Còn {len(doan)} đợt mất phân cách: {mo_ta}"
+
+
+def test_khong_mat_phan_cach_o_dtmult_20(vet, truc_23r):
+    """0 LOS cũng phải đúng ở DTMULT 20, không chỉ ở DTMULT 1."""
+    doan = _doan_los(vet["20x"], truc_23r)
+    assert not doan, f"DTMULT 20 còn {len(doan)} đợt mất phân cách"
+
+
+def test_bien_phan_cach_con_lai(chinh, truc_23r):
+    """Báo cáo biên an toàn: phân cách ngang nhỏ nhất của cặp chưa tách đứng."""
+    nho_nhat = _phan_cach_nho_nhat(chinh)
+    assert nho_nhat >= BIEN_PHAN_CACH_TOI_THIEU_NM, (
+        f"Phân cách nhỏ nhất {nho_nhat:.2f} NM < {BIEN_PHAN_CACH_TOI_THIEU_NM} NM"
+    )
 
 
 def test_shadow_giam_los_hon_mot_bac_do_lon(vet, truc_23r):
-    """Đối chứng: cùng kịch bản, không điều hành thì LOS lớn hơn hai bậc độ lớn."""
+    """Đối chứng: cùng kịch bản, không điều hành thì có hàng nghìn mẫu LOS."""
     los_shadow = sum(d["so_mau"] for d in _doan_los(vet["shadow"], truc_23r))
     los_dieu_hanh = sum(d["so_mau"] for d in _doan_los(vet["1x"], truc_23r))
-    assert los_shadow > 100 * max(1, los_dieu_hanh), (
-        f"SHADOW {los_shadow} mẫu vs RULE_ONLY {los_dieu_hanh} mẫu — "
-        "lượt đối chứng không còn là đối chứng"
+    assert los_dieu_hanh == 0
+    assert los_shadow > 1000, (
+        f"SHADOW chỉ {los_shadow} mẫu LOS — lượt đối chứng không còn là đối chứng"
     )
 
 
