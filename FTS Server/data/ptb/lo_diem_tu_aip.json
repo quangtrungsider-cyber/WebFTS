@@ -194,6 +194,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [19, 20])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 1,
     "toa_do_lech": [],
@@ -440,6 +441,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [25, 26])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 0,
     "toa_do_lech": [],
@@ -650,6 +652,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [19, 20])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 0,
     "toa_do_lech": [],
@@ -860,6 +863,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [21, 22])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 0,
     "toa_do_lech": [],
@@ -1058,6 +1062,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [20, 21])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 0,
     "toa_do_lech": [],
@@ -1276,6 +1281,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [24, 25])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 42,
     "toa_do_lech": [],
@@ -1886,6 +1892,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [70, 71, 72, 73, 74])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 125,
     "toa_do_lech": [],
@@ -2017,6 +2024,7 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [23])",
+   "xung_dot_nguon": [],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 0,
     "toa_do_lech": [],
@@ -2243,7 +2251,7 @@
     },
     "VH913": {
      "lat": 19.0211944,
-     "lon": 105.8732222
+     "lon": 105.9232222
     },
     "VH914": {
      "lat": 19.0870556,
@@ -2267,16 +2275,32 @@
     }
    },
    "nguon": "AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' (trang [20, 21])",
+   "xung_dot_nguon": [
+    {
+     "diem": "VH913",
+     "chon": "KMZ",
+     "lech_m": 5256,
+     "aip": {
+      "lat": 19.0211944,
+      "lon": 105.8732222
+     },
+     "kmz": {
+      "lat": 19.0211944,
+      "lon": 105.9232222
+     },
+     "chang_dat_aip": "0/2",
+     "chang_dat_kmz": "2/2",
+     "ly_do": "bang toa do AIP khong khop cu ly/huong CONG BO cua chinh bang ma hoa phuong thuc; hinh hoc KMZ thi khop",
+     "can_xac_nhan": true
+    }
+   ],
    "kiem_chung": {
     "toa_do_doi_chieu_voi_ptb": 20,
     "toa_do_lech": [],
-    "chang_kiem_chung_dat": 110,
-    "chang_kiem_chung_hong": 2,
+    "chang_kiem_chung_dat": 112,
+    "chang_kiem_chung_hong": 0,
     "chang_bo_qua_thieu_du_lieu": 18,
-    "chi_tiet_hong": [
-     "VVVH/STAR/TEBIR 1J VH914->VH913: cu ly do 4.02 NM vs cong bo 5.35 NM",
-     "VVVH/STAR/TEBIR 1J VH913->VH912: cu ly do 6.53 NM vs cong bo 5.35 NM"
-    ]
+    "chi_tiet_hong": []
    },
    "canh_bao": []
   }

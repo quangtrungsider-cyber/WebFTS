@@ -119,6 +119,117 @@ def _ptb_moi_nhat():
     return PTB_DIR / lop[-1] if lop else None
 
 
+def diem_kmz(icao: str) -> dict:
+    """Lo diem lay tu hinh hoc KMZ chinh thuc — NGUON DOC LAP voi bang toa do AIP."""
+    f = (REPO / "WebATM" / "static" / "data" / "vatm_kmz"
+         / "procedures_by_airport" / f"vatm_procedures_{icao}.geojson")
+    if not f.exists():
+        return {}
+    ra = {}
+    for ft in json.loads(f.read_text(encoding="utf-8")).get("features", []):
+        g = ft.get("geometry") or {}
+        if g.get("type") != "Point":
+            continue
+        nm = str(ft.get("properties", {}).get("name") or "")
+        m = re.fullmatch(r"(?:WP\s+)?([A-Z][A-Z0-9]{2,6})", nm.strip())
+        if m:
+            co = g["coordinates"]
+            ra.setdefault(m.group(1), (round(co[1], 7), round(co[0], 7)))
+    return ra
+
+
+def _diem_chang_cong_bo(icao: str):
+    """[(fix_truoc, fix_sau, dist_nm, course_true)] tu PTB chuan — de cham diem toa do."""
+    lop = _ptb_moi_nhat()
+    f = (lop / f"{icao}.json") if lop else None
+    if not f or not f.exists():
+        return []
+    d = json.loads(f.read_text(encoding="utf-8"))
+    ra = []
+    for p in d.get("procedures", []):
+        for s in p.get("segments", []):
+            legs = s.get("legs", [])
+            for k in range(1, len(legs)):
+                a, b = legs[k - 1].get("fix"), legs[k].get("fix")
+                if a and b and a != b:
+                    ra.append((a, b, legs[k].get("dist_nm"), legs[k].get("course_true")))
+    return ra
+
+
+def _diem_so(tra: dict, chang, ten: str, dung_sai_nm=0.3, dung_sai_goc=3.0):
+    """Dem so chang DAT / tong so chang do duoc, cho rieng cac chang dung `ten`."""
+    dat = tong = 0
+    for a, b, dnm, crs in chang:
+        if ten not in (a, b) or a not in tra or b not in tra:
+            continue
+        if dnm is None and crs is None:
+            continue
+        tong += 1
+        ok = True
+        if dnm is not None:
+            do_nm = cu_ly_m(tra[a], tra[b]) / M_MOI_NM
+            if abs(do_nm - dnm) > max(dung_sai_nm, 0.03 * dnm):
+                ok = False
+        if crs is not None and lech_goc(phuong_vi(tra[a], tra[b]), crs) > dung_sai_goc:
+            ok = False
+        dat += ok
+    return dat, tong
+
+
+def doi_chieu_kmz(icao: str, diem: dict):
+    """So bang toa do AIP voi hinh hoc KMZ; khi lech thi CHAM DIEM bang cu ly/huong
+    cong bo cua cac chang di qua diem do va giu ben nao khop hon.
+
+    Vi sao can: bang toa do AIP VVVH ghi VH913 = 1055223.6E trong khi KMZ (va cac
+    so cu ly/huong cong bo trong chinh bang ma hoa phuong thuc) deu noi 1055523.6E —
+    lech 3 phut kinh do, tuc 5.256 m. Dung so AIP thi hai chang lech 1,3 NM va 30°;
+    dung so KMZ thi ca ba chang lech <= 0,02 NM va <= 1,4°. Sai so nay KHONG the
+    phat hien bang cach doc ky hon — phai doi chieu nguon.
+    """
+    kmz = diem_kmz(icao)
+    chang = _diem_chang_cong_bo(icao)
+    sua, xung_dot = {}, []
+    for ten, pt_aip in diem.items():
+        pt_kmz = kmz.get(ten)
+        if pt_kmz is None:
+            sua[ten] = pt_aip
+            continue
+        d = cu_ly_m(pt_aip, pt_kmz)
+        if d <= 100:
+            sua[ten] = pt_aip           # hai nguon khop — giu AIP
+            continue
+        # Lech dang ke: cham diem ca hai bang so CONG BO cua cac chang qua diem nay
+        tra_a = {**diem, ten: pt_aip}
+        tra_k = {**diem, ten: pt_kmz}
+        da, ta = _diem_so(tra_a, chang, ten)
+        dk, tk = _diem_so(tra_k, chang, ten)
+        if dk > da:
+            sua[ten] = pt_kmz
+            xung_dot.append({
+                "diem": ten, "chon": "KMZ", "lech_m": round(d),
+                "aip": {"lat": pt_aip[0], "lon": pt_aip[1]},
+                "kmz": {"lat": pt_kmz[0], "lon": pt_kmz[1]},
+                "chang_dat_aip": f"{da}/{ta}", "chang_dat_kmz": f"{dk}/{tk}",
+                "ly_do": "bang toa do AIP khong khop cu ly/huong CONG BO cua chinh "
+                         "bang ma hoa phuong thuc; hinh hoc KMZ thi khop",
+                "can_xac_nhan": True,
+            })
+        else:
+            sua[ten] = pt_aip
+            if da == dk:
+                xung_dot.append({
+                    "diem": ten, "chon": "AIP (khong phan dinh duoc)",
+                    "lech_m": round(d),
+                    "aip": {"lat": pt_aip[0], "lon": pt_aip[1]},
+                    "kmz": {"lat": pt_kmz[0], "lon": pt_kmz[1]},
+                    "chang_dat_aip": f"{da}/{ta}", "chang_dat_kmz": f"{dk}/{tk}",
+                    "ly_do": "hai nguon lech nhung so chang do duoc khong du de "
+                             "phan dinh — CAN NGUOI XAC NHAN",
+                    "can_xac_nhan": True,
+                })
+    return sua, xung_dot
+
+
 def kiem_chung(icao: str, diem: dict, dung_sai_nm=0.3, dung_sai_goc=3.0):
     """Doi chieu voi PTB chuan: toa do san co, va cu ly/huong cong bo cua tung chang."""
     lop = _ptb_moi_nhat()
@@ -213,16 +324,20 @@ def main():
           f"{'chang DAT':>11}{'chang HONG':>12}{'bo qua':>8}  ghi chu")
     print("-" * 104)
     for ic in ds:
-        diem, trang, cb = trich_lo_diem(ic)
-        if not diem:
+        diem_aip, trang, cb = trich_lo_diem(ic)
+        if not diem_aip:
             print(f"{ic:<6}{'—':>8}  {('; '.join(cb) or 'khong thay bang lo diem')}")
             continue
+        diem, xung_dot = doi_chieu_kmz(ic, diem_aip)
         kq = kiem_chung(ic, diem)
         tong[ic] = {"lo_diem": {k: {"lat": v[0], "lon": v[1]} for k, v in sorted(diem.items())},
                     "nguon": f"AIP AD 2 muc 'Cac lo diem RNP SID/STAR/IAP/Transition' "
                              f"(trang {trang})",
+                    "xung_dot_nguon": xung_dot,
                     "kiem_chung": kq, "canh_bao": cb}
         ghi = []
+        if xung_dot:
+            ghi.append(f"{len(xung_dot)} xung dot AIP/KMZ")
         if kq.get("toa_do_lech"):
             ghi.append(f"{len(kq['toa_do_lech'])} diem LECH so voi PTB")
         if cb:
@@ -232,6 +347,10 @@ def main():
               f"{kq.get('chang_kiem_chung_dat', 0):>11}"
               f"{kq.get('chang_kiem_chung_hong', 0):>12}"
               f"{kq.get('chang_bo_qua_thieu_du_lieu', 0):>8}  {'; '.join(ghi)}")
+        for x in xung_dot:
+            print(f"      [XUNG DOT] {x['diem']}: AIP va KMZ lech {x['lech_m']:,} m — "
+                  f"chang dat AIP {x['chang_dat_aip']} vs KMZ {x['chang_dat_kmz']} "
+                  f"-> chon {x['chon']}")
         for ln in (kq.get("chi_tiet_hong") or [])[:3]:
             print(f"      [!] {ln}")
         for ln in (kq.get("toa_do_lech") or [])[:3]:
