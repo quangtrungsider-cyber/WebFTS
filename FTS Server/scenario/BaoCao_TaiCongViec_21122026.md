@@ -2,7 +2,7 @@
 
 Nguồn: Vietnam ATWI Default Draft Model v0.1-draft (draft); cửa sổ 60 phút; t=0 ứng với 00:00 UTC 21/12/2026.
 
-| ICAO | Sân bay | Lượt (đến/đi) | CHC | Tàu đỉnh | Giờ cao điểm | ATWI toàn kỳ | ATWI đỉnh | Mức tải |
+| ICAO | Sân bay | Lượt (đến/đi) | CHC | Tàu trong giờ đông nhất | Giờ đông nhất | ATWI toàn kỳ | ATWI đỉnh | Mức tải |
 |---|---|---|---|---|---|---|---|---|
 | VVTS | Tân Sơn Nhất | 703 (352/351) | 07R/07L | 64 | 10:00 | 97.9 % | 145.7 % | Tới hạn |
 | VVNB | Nội Bài | 639 (319/320) | 11L/11L | 51 | 13:00 | 85.0 % | 127.0 % | Tới hạn |

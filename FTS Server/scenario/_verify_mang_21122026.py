@@ -452,7 +452,10 @@ def cat_cua_so(icao: str, t0: float, t1: float) -> tuple[Path, set[str]]:
     nho = nho or 0.0
     out = [(max(0.0, t - nho) if t > 0 else t, c) for t, c in out]
     out.sort(key=lambda x: x[0])
-    tep = RA_DIR / f"KIEMCHUNG-{icao}.scn"
+    # Tien to `_` theo quy uoc cua du an: tep helper khong hien trong
+    # danh sach khoi chay cua giao dien (scenarios_api.collect_visible_scenarios
+    # loai tep co stem bat dau bang `_`), nhung `IC` van nap duoc.
+    tep = RA_DIR / f"_KIEMCHUNG-{icao}.scn"
     tep.write_text("\n".join(
         f"{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{t % 60:06.3f}>{c}"
         for t, c in out) + "\n", encoding="utf-8", newline="\n")
@@ -517,7 +520,7 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
     t_cre_cuoi = max((t for t, c in doc_scn(tep)[0] if c.split()[0].upper() == "CRE"),
                      default=0.0)
     vet = chay_headless(f"mang_21122026/{tep.stem}", t_max, t_cre_cuoi)
-    (RA_DIR / f"KIEMCHUNG-{icao}.track.json").write_text(
+    (RA_DIR / f"_KIEMCHUNG-{icao}.track.json").write_text(
         json.dumps(vet, separators=(",", ":")), encoding="utf-8")
 
     ghi("B1", set(vet) == giu,
@@ -638,7 +641,7 @@ def main() -> None:
         A = phan_A(ic)
         if ns.mo_phong:
             phan_B(ic, A, cs, ns.t_max)
-        (RA_DIR / f"KIEMCHUNG-{ic}.ketqua.json").write_text(json.dumps({
+        (RA_DIR / f"_KIEMCHUNG-{ic}.ketqua.json").write_text(json.dumps({
             "icao": ic, "co_mo_phong": bool(ns.mo_phong),
             "muc": [{"ma": m, "ket_qua": ("DAT" if k is True else
                                           "KHONG DAT" if k is False else "SO LIEU"),

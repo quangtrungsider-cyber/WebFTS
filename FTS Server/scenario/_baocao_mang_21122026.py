@@ -3,7 +3,7 @@
 Doc:
   mang_21122026/ATWI-TONGHOP.json        ket qua ATWI (Phase 4)
   mang_21122026/MANG-*.plan.json         ke hoach sinh kich ban (Phase 3)
-  mang_21122026/KIEMCHUNG-*.ketqua.json  ket qua kiem chung (neu co)
+  mang_21122026/_KIEMCHUNG-*.ketqua.json  ket qua kiem chung (neu co)
   KHAOSAT-21122026.json / KHAOSAT-PTB-22SAN.json   buoc khao sat
 
 Ra: FTS Server/scenario/BaoCao_TaiCongViec_21122026.docx (+ ban .md de doc nhanh)
@@ -54,7 +54,7 @@ def ten_san() -> dict[str, str]:
 
 def kiem_chung() -> dict[str, dict]:
     ra = {}
-    for f in RA_DIR.glob("KIEMCHUNG-*.ketqua.json"):
+    for f in RA_DIR.glob("_KIEMCHUNG-*.ketqua.json"):
         d = json.loads(f.read_text(encoding="utf-8"))
         ra[d["icao"]] = d
     return ra
@@ -79,6 +79,9 @@ def main() -> None:
              for p in RA_DIR.glob("MANG-*-21122026.plan.json")}
     tomtat = json.loads((RA_DIR / "TOMTAT.json").read_text(encoding="utf-8"))
     khao = json.loads((HERE / "KHAOSAT-21122026.json").read_text(encoding="utf-8"))
+    vt_all = json.loads((REPO / "FTS Server/data/atwi_positions.json")
+                        .read_text(encoding="utf-8"))
+    n_vt, n_vt_san = len(vt_all), len({p.get("icao") for p in vt_all})
 
     d = Document()
     for s in d.styles:
@@ -134,7 +137,8 @@ def main() -> None:
         ("Mô hình ATWI", f"{T['mo_hinh_ten']} (phiên bản {T['mo_hinh_phien_ban']}, trạng "
                          f"thái {T['mo_hinh_trang_thai']}, "
                          f"{'ĐÃ' if T['duoc_duyet_cho_kpi'] else 'CHƯA'} được duyệt cho KPI)"),
-        ("Vị trí KSVKL", "atwi_positions.json — 55 vị trí/26 sân bay, nguồn MANOP"),
+        ("Vị trí KSVKL", f"atwi_positions.json — {n_vt} vị trí/{n_vt_san} sân bay, "
+                         f"nguồn MANOP"),
     ]:
         dong_bang(tb, [a, b], co=10)
 
@@ -162,8 +166,8 @@ def main() -> None:
     tb = d.add_table(rows=1, cols=9)
     tb.style = "Light Grid Accent 1"
     tb.alignment = WD_TABLE_ALIGNMENT.CENTER
-    tieu_de = ["ICAO", "Sân bay", "Lượt\n(đến/đi)", "CHC", "Tàu\nđỉnh", "Giờ\ncao điểm",
-               "ATWI\ntoàn kỳ", "ATWI\nđỉnh", "Mức tải"]
+    tieu_de = ["ICAO", "Sân bay", "Lượt\n(đến/đi)", "CHC", "Tàu trong\ngiờ đông nhất",
+               "Giờ\nđông nhất", "ATWI\ntoàn kỳ", "ATWI\nđỉnh", "Mức tải"]
     for o, v in zip(tb.rows[0].cells, tieu_de):
         o.text = ""
         r = o.paragraphs[0].add_run(v)
@@ -188,7 +192,10 @@ def main() -> None:
         "Trị số không bị kẹp ở 150 % để giữ được thứ tự giữa các sân quá tải. "
         "«Toàn kỳ» là 24 khung giờ của ngày 21/12; chuyến hạ cánh sang ngày 22 vẫn "
         "nằm trong kịch bản nhưng không tính vào cột này, nếu không thì sân có nhiều "
-        "chuyến đêm sẽ bị pha loãng so với sân không có.").italic = True
+        "chuyến đêm sẽ bị pha loãng so với sân không có. Cột «tàu trong giờ đông nhất» "
+        "đếm số tàu CÓ MẶT trong khung giờ đó (gồm cả tàu vào từ giờ trước còn đang "
+        "bay), không phải số tàu đồng thời tại một thời điểm, cũng không phải số lượt "
+        "cất/hạ cánh trong giờ.").italic = True
 
     # --------------------------------------------------- tai theo vi tri truc
     d.add_heading("5. Tải theo vị trí trực — sân bay có nhiều hơn một vị trí", level=1)
@@ -397,8 +404,8 @@ def main() -> None:
           f"Nguồn: {T['mo_hinh_ten']} v{T['mo_hinh_phien_ban']} "
           f"({T['mo_hinh_trang_thai']}); cửa sổ {T['cua_so_s'] / 60:.0f} phút; "
           f"t=0 ứng với 00:00 UTC 21/12/2026.", "",
-          "| ICAO | Sân bay | Lượt (đến/đi) | CHC | Tàu đỉnh | Giờ cao điểm | "
-          "ATWI toàn kỳ | ATWI đỉnh | Mức tải |",
+          "| ICAO | Sân bay | Lượt (đến/đi) | CHC | Tàu trong giờ đông nhất | "
+          "Giờ đông nhất | ATWI toàn kỳ | ATWI đỉnh | Mức tải |",
           "|---|---|---|---|---|---|---|---|---|"]
     for x in san:
         md.append(f"| {x['icao']} | {ten.get(x['icao'], '')} | {x['so_chuyen']} "
