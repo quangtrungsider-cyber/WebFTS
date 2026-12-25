@@ -1,0 +1,3560 @@
+{
+  "kich_ban": "VVTS-48F-TS426",
+  "he_so_dia_phuong_hoa": 1.0,
+  "cua_so_giay": 300.0,
+  "vi_tri": {
+    "pos-vvts-arr-ec": {
+      "ten": "Trực điều hành ARR Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Arrival (Executive)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "TMC Tan Son Nhat (40 NM, 1500 ft - FL165)",
+      "tac_vu": [
+        "SURV_SCAN",
+        "TRAFFIC_COUNT_MONITOR",
+        "CONFLICT_CHECK",
+        "STCA_RESPONSE",
+        "VECTOR_OR_DIRECT",
+        "ALTITUDE_CHANGE",
+        "SPEED_CONTROL",
+        "WEATHER_DEVIATION",
+        "MILITARY_COORD",
+        "SYSTEM_DEGRADED"
+      ],
+      "atwi_dinh_phan_tram": 198.0,
+      "cua_so_dinh": [
+        900.0,
+        1200.0
+      ],
+      "so_tau_cua_so_dinh": 16,
+      "atwi_trung_binh_phan_tram": 106.7,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 59.67,
+      "ghi_chu": "CAN TREN. MANOP tach ARR TSN va TMC TSN thanh HAI phan khu rieng, nhung ranh gioi ARR TSN la CAU HINH DONG theo huong duong CHC su dung (nhieu da giac theo tang do cao) va du an chua so hoa duoc. Vi vay ca hai vi tri deu do tren CUNG vung TMC 40 NM -- con so nay la tai NEU mot vi tri ganh toan bo vung, KHONG phai tai thuc te sau khi chia hai phan khu. Tai thuc te moi vi tri se THAP HON.",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 10,
+          "tai_giay": 342.0,
+          "tai_proxy_giay": 252.0,
+          "tai_that_giay": 90.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 114.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 30.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 9,
+            "ALTITUDE_CHANGE": 8,
+            "SPEED_CONTROL": 8,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 12,
+          "tai_giay": 450.0,
+          "tai_proxy_giay": 342.0,
+          "tai_that_giay": 108.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 150.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 36.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 12,
+            "TRAFFIC_COUNT_MONITOR": 12,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 12,
+            "ALTITUDE_CHANGE": 11,
+            "SPEED_CONTROL": 11,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 13,
+          "tai_giay": 421.0,
+          "tai_proxy_giay": 304.0,
+          "tai_that_giay": 117.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 140.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 39.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 13,
+            "TRAFFIC_COUNT_MONITOR": 13,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 10,
+            "ALTITUDE_CHANGE": 12,
+            "SPEED_CONTROL": 8,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 16,
+          "tai_giay": 594.0,
+          "tai_proxy_giay": 442.0,
+          "tai_that_giay": 152.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 198.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 50.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 16,
+            "TRAFFIC_COUNT_MONITOR": 16,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 15,
+            "ALTITUDE_CHANGE": 15,
+            "SPEED_CONTROL": 14,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 19,
+          "tai_giay": 563.0,
+          "tai_proxy_giay": 384.0,
+          "tai_that_giay": 179.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 187.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 59.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 19,
+            "TRAFFIC_COUNT_MONITOR": 19,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 13,
+            "ALTITUDE_CHANGE": 14,
+            "SPEED_CONTROL": 11,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 18,
+          "tai_giay": 546.0,
+          "tai_proxy_giay": 376.0,
+          "tai_that_giay": 170.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 182.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 56.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 18,
+            "TRAFFIC_COUNT_MONITOR": 18,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 10,
+            "ALTITUDE_CHANGE": 16,
+            "SPEED_CONTROL": 12,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 17,
+          "tai_giay": 529.0,
+          "tai_proxy_giay": 376.0,
+          "tai_that_giay": 153.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 176.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 51.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 17,
+            "TRAFFIC_COUNT_MONITOR": 17,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 12,
+            "ALTITUDE_CHANGE": 16,
+            "SPEED_CONTROL": 9,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 15,
+          "tai_giay": 451.0,
+          "tai_proxy_giay": 308.0,
+          "tai_that_giay": 143.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 150.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 47.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 15,
+            "TRAFFIC_COUNT_MONITOR": 15,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 11,
+            "ALTITUDE_CHANGE": 12,
+            "SPEED_CONTROL": 7,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 15,
+          "tai_giay": 443.0,
+          "tai_proxy_giay": 300.0,
+          "tai_that_giay": 143.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 147.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 47.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 15,
+            "TRAFFIC_COUNT_MONITOR": 15,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 9,
+            "ALTITUDE_CHANGE": 12,
+            "SPEED_CONTROL": 9,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 14,
+          "tai_giay": 396.0,
+          "tai_proxy_giay": 270.0,
+          "tai_that_giay": 126.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 132.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 42.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 14,
+            "TRAFFIC_COUNT_MONITOR": 14,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 8,
+            "ALTITUDE_CHANGE": 11,
+            "SPEED_CONTROL": 8,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 12,
+          "tai_giay": 318.0,
+          "tai_proxy_giay": 210.0,
+          "tai_that_giay": 108.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 106.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 36.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 12,
+            "TRAFFIC_COUNT_MONITOR": 12,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 6,
+            "ALTITUDE_CHANGE": 9,
+            "SPEED_CONTROL": 6,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 281.0,
+          "tai_proxy_giay": 200.0,
+          "tai_that_giay": 81.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 93.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 27.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 9,
+            "TRAFFIC_COUNT_MONITOR": 9,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 6,
+            "ALTITUDE_CHANGE": 8,
+            "SPEED_CONTROL": 6,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 7,
+          "tai_giay": 181.0,
+          "tai_proxy_giay": 118.0,
+          "tai_that_giay": 63.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 60.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 21.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 7,
+            "TRAFFIC_COUNT_MONITOR": 7,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 3,
+            "ALTITUDE_CHANGE": 5,
+            "SPEED_CONTROL": 4,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 6,
+          "tai_giay": 164.0,
+          "tai_proxy_giay": 110.0,
+          "tai_that_giay": 54.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 18.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 6,
+            "TRAFFIC_COUNT_MONITOR": 6,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 3,
+            "ALTITUDE_CHANGE": 5,
+            "SPEED_CONTROL": 3,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 4,
+          "tai_giay": 64.0,
+          "tai_proxy_giay": 28.0,
+          "tai_that_giay": 36.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 21.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 12.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 4,
+            "TRAFFIC_COUNT_MONITOR": 4,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 2,
+            "SPEED_CONTROL": 1,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 1,
+          "tai_giay": 19.0,
+          "tai_proxy_giay": 10.0,
+          "tai_that_giay": 9.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 6.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 3.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 1,
+            "TRAFFIC_COUNT_MONITOR": 1,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 1,
+            "SPEED_CONTROL": 0,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0.0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 0,
+            "SPEED_CONTROL": 0,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0.0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 0,
+            "SPEED_CONTROL": 0,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-arr-plc": {
+      "ten": "Trực hiệp đồng ARR Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Arrival (Planner)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "TMC Tan Son Nhat (40 NM, 1500 ft - FL165)",
+      "tac_vu": [
+        "HANDOFF_COORD",
+        "CROSS_SECTOR_COORD"
+      ],
+      "atwi_dinh_phan_tram": 110.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 10,
+      "atwi_trung_binh_phan_tram": 29.33,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 110.0,
+      "ghi_chu": "CAN TREN. MANOP tach ARR TSN va TMC TSN thanh HAI phan khu rieng, nhung ranh gioi ARR TSN la CAU HINH DONG theo huong duong CHC su dung (nhieu da giac theo tang do cao) va du an chua so hoa duoc. Vi vay ca hai vi tri deu do tren CUNG vung TMC 40 NM -- con so nay la tai NEU mot vi tri ganh toan bo vung, KHONG phai tai thuc te sau khi chia hai phan khu. Tai thuc te moi vi tri se THAP HON.",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 10,
+          "tai_giay": 330.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 330.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 110.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 110.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 10,
+            "CROSS_SECTOR_COORD": 10
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 12,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 13,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 16,
+          "tai_giay": 198.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 198.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 66.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 66.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 6,
+            "CROSS_SECTOR_COORD": 6
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 19,
+          "tai_giay": 165.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 165.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 55.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 55.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 5,
+            "CROSS_SECTOR_COORD": 5
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 18,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 17,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 15,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 15,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 14,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 12,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 7,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 6,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 4,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-tmc-ec": {
+      "ten": "Trực điều hành TMC Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Terminal (Executive)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "TMC Tan Son Nhat (40 NM, 1500 ft - FL165)",
+      "tac_vu": [
+        "SURV_SCAN",
+        "TRAFFIC_COUNT_MONITOR",
+        "CONFLICT_CHECK",
+        "STCA_RESPONSE",
+        "VECTOR_OR_DIRECT",
+        "ALTITUDE_CHANGE",
+        "SPEED_CONTROL",
+        "WEATHER_DEVIATION",
+        "MILITARY_COORD",
+        "SYSTEM_DEGRADED"
+      ],
+      "atwi_dinh_phan_tram": 198.0,
+      "cua_so_dinh": [
+        900.0,
+        1200.0
+      ],
+      "so_tau_cua_so_dinh": 16,
+      "atwi_trung_binh_phan_tram": 106.7,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 59.67,
+      "ghi_chu": "CAN TREN. MANOP tach ARR TSN va TMC TSN thanh HAI phan khu rieng, nhung ranh gioi ARR TSN la CAU HINH DONG theo huong duong CHC su dung (nhieu da giac theo tang do cao) va du an chua so hoa duoc. Vi vay ca hai vi tri deu do tren CUNG vung TMC 40 NM -- con so nay la tai NEU mot vi tri ganh toan bo vung, KHONG phai tai thuc te sau khi chia hai phan khu. Tai thuc te moi vi tri se THAP HON.",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 10,
+          "tai_giay": 342.0,
+          "tai_proxy_giay": 252.0,
+          "tai_that_giay": 90.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 114.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 30.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 9,
+            "ALTITUDE_CHANGE": 8,
+            "SPEED_CONTROL": 8,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 12,
+          "tai_giay": 450.0,
+          "tai_proxy_giay": 342.0,
+          "tai_that_giay": 108.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 150.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 36.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 12,
+            "TRAFFIC_COUNT_MONITOR": 12,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 12,
+            "ALTITUDE_CHANGE": 11,
+            "SPEED_CONTROL": 11,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 13,
+          "tai_giay": 421.0,
+          "tai_proxy_giay": 304.0,
+          "tai_that_giay": 117.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 140.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 39.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 13,
+            "TRAFFIC_COUNT_MONITOR": 13,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 10,
+            "ALTITUDE_CHANGE": 12,
+            "SPEED_CONTROL": 8,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 16,
+          "tai_giay": 594.0,
+          "tai_proxy_giay": 442.0,
+          "tai_that_giay": 152.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 198.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 50.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 16,
+            "TRAFFIC_COUNT_MONITOR": 16,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 15,
+            "ALTITUDE_CHANGE": 15,
+            "SPEED_CONTROL": 14,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 19,
+          "tai_giay": 563.0,
+          "tai_proxy_giay": 384.0,
+          "tai_that_giay": 179.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 187.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 59.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 19,
+            "TRAFFIC_COUNT_MONITOR": 19,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 13,
+            "ALTITUDE_CHANGE": 14,
+            "SPEED_CONTROL": 11,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 18,
+          "tai_giay": 546.0,
+          "tai_proxy_giay": 376.0,
+          "tai_that_giay": 170.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 182.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 56.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 18,
+            "TRAFFIC_COUNT_MONITOR": 18,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 10,
+            "ALTITUDE_CHANGE": 16,
+            "SPEED_CONTROL": 12,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 17,
+          "tai_giay": 529.0,
+          "tai_proxy_giay": 376.0,
+          "tai_that_giay": 153.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 176.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 51.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 17,
+            "TRAFFIC_COUNT_MONITOR": 17,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 12,
+            "ALTITUDE_CHANGE": 16,
+            "SPEED_CONTROL": 9,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 15,
+          "tai_giay": 451.0,
+          "tai_proxy_giay": 308.0,
+          "tai_that_giay": 143.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 150.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 47.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 15,
+            "TRAFFIC_COUNT_MONITOR": 15,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 11,
+            "ALTITUDE_CHANGE": 12,
+            "SPEED_CONTROL": 7,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 15,
+          "tai_giay": 443.0,
+          "tai_proxy_giay": 300.0,
+          "tai_that_giay": 143.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 147.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 47.67,
+          "dem_tac_vu": {
+            "SURV_SCAN": 15,
+            "TRAFFIC_COUNT_MONITOR": 15,
+            "CONFLICT_CHECK": 1,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 9,
+            "ALTITUDE_CHANGE": 12,
+            "SPEED_CONTROL": 9,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 14,
+          "tai_giay": 396.0,
+          "tai_proxy_giay": 270.0,
+          "tai_that_giay": 126.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 132.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 42.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 14,
+            "TRAFFIC_COUNT_MONITOR": 14,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 8,
+            "ALTITUDE_CHANGE": 11,
+            "SPEED_CONTROL": 8,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 12,
+          "tai_giay": 318.0,
+          "tai_proxy_giay": 210.0,
+          "tai_that_giay": 108.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 106.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 36.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 12,
+            "TRAFFIC_COUNT_MONITOR": 12,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 6,
+            "ALTITUDE_CHANGE": 9,
+            "SPEED_CONTROL": 6,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 281.0,
+          "tai_proxy_giay": 200.0,
+          "tai_that_giay": 81.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 93.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 27.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 9,
+            "TRAFFIC_COUNT_MONITOR": 9,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 6,
+            "ALTITUDE_CHANGE": 8,
+            "SPEED_CONTROL": 6,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 7,
+          "tai_giay": 181.0,
+          "tai_proxy_giay": 118.0,
+          "tai_that_giay": 63.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 60.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 21.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 7,
+            "TRAFFIC_COUNT_MONITOR": 7,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 3,
+            "ALTITUDE_CHANGE": 5,
+            "SPEED_CONTROL": 4,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 6,
+          "tai_giay": 164.0,
+          "tai_proxy_giay": 110.0,
+          "tai_that_giay": 54.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.67,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 18.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 6,
+            "TRAFFIC_COUNT_MONITOR": 6,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 3,
+            "ALTITUDE_CHANGE": 5,
+            "SPEED_CONTROL": 3,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 4,
+          "tai_giay": 64.0,
+          "tai_proxy_giay": 28.0,
+          "tai_that_giay": 36.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 21.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 12.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 4,
+            "TRAFFIC_COUNT_MONITOR": 4,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 2,
+            "SPEED_CONTROL": 1,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 1,
+          "tai_giay": 19.0,
+          "tai_proxy_giay": 10.0,
+          "tai_that_giay": 9.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 6.33,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 3.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 1,
+            "TRAFFIC_COUNT_MONITOR": 1,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 1,
+            "SPEED_CONTROL": 0,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0.0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 0,
+            "SPEED_CONTROL": 0,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0.0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "CONFLICT_CHECK": 0,
+            "STCA_RESPONSE": 0,
+            "VECTOR_OR_DIRECT": 0,
+            "ALTITUDE_CHANGE": 0,
+            "SPEED_CONTROL": 0,
+            "WEATHER_DEVIATION": 0,
+            "MILITARY_COORD": 0,
+            "SYSTEM_DEGRADED": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-tmc-plc": {
+      "ten": "Trực hiệp đồng TMC Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Terminal (Planner)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "TMC Tan Son Nhat (40 NM, 1500 ft - FL165)",
+      "tac_vu": [
+        "HANDOFF_COORD",
+        "CROSS_SECTOR_COORD"
+      ],
+      "atwi_dinh_phan_tram": 110.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 10,
+      "atwi_trung_binh_phan_tram": 29.33,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 110.0,
+      "ghi_chu": "CAN TREN. MANOP tach ARR TSN va TMC TSN thanh HAI phan khu rieng, nhung ranh gioi ARR TSN la CAU HINH DONG theo huong duong CHC su dung (nhieu da giac theo tang do cao) va du an chua so hoa duoc. Vi vay ca hai vi tri deu do tren CUNG vung TMC 40 NM -- con so nay la tai NEU mot vi tri ganh toan bo vung, KHONG phai tai thuc te sau khi chia hai phan khu. Tai thuc te moi vi tri se THAP HON.",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 10,
+          "tai_giay": 330.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 330.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 110.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 110.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 10,
+            "CROSS_SECTOR_COORD": 10
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 12,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 13,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 16,
+          "tai_giay": 198.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 198.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 66.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 66.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 6,
+            "CROSS_SECTOR_COORD": 6
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 19,
+          "tai_giay": 165.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 165.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 55.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 55.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 5,
+            "CROSS_SECTOR_COORD": 5
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 18,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 17,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 15,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 15,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 14,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 12,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 7,
+          "tai_giay": 66.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 66.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 22.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 22.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 2,
+            "CROSS_SECTOR_COORD": 2
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 6,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 4,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-twr-ec": {
+      "ten": "Trực điều hành TWR Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Tower (Executive)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "CTR Tan Son Nhat (mat dat - 2500 ft)",
+      "tac_vu": [
+        "RUNWAY_SEQUENCE",
+        "SURV_SCAN",
+        "TRAFFIC_COUNT_MONITOR",
+        "WEATHER_DEVIATION"
+      ],
+      "atwi_dinh_phan_tram": 54.0,
+      "cua_so_dinh": [
+        600.0,
+        900.0
+      ],
+      "so_tau_cua_so_dinh": 10,
+      "atwi_trung_binh_phan_tram": 35.83,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 54.0,
+      "ghi_chu": "",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 5,
+          "tai_giay": 63.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 63.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 21.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 21.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 1,
+            "SURV_SCAN": 5,
+            "TRAFFIC_COUNT_MONITOR": 5,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 9,
+          "tai_giay": 153.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 153.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 51.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 51.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 9,
+            "TRAFFIC_COUNT_MONITOR": 9,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 10,
+          "tai_giay": 162.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 162.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 54.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 54.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 10,
+            "TRAFFIC_COUNT_MONITOR": 10,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 153.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 153.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 51.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 51.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 4,
+            "SURV_SCAN": 9,
+            "TRAFFIC_COUNT_MONITOR": 9,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 5,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 3,
+            "SURV_SCAN": 5,
+            "TRAFFIC_COUNT_MONITOR": 5,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 1,
+          "tai_giay": 9.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 9.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 3.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 3.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 0,
+            "SURV_SCAN": 1,
+            "TRAFFIC_COUNT_MONITOR": 1,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 0,
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 0,
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 0,
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "WEATHER_DEVIATION": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "RUNWAY_SEQUENCE": 0,
+            "SURV_SCAN": 0,
+            "TRAFFIC_COUNT_MONITOR": 0,
+            "WEATHER_DEVIATION": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-twr-plc": {
+      "ten": "Trực hiệp đồng TWR Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Tower (Planner)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "CTR Tan Son Nhat (mat dat - 2500 ft)",
+      "tac_vu": [
+        "HANDOFF_COORD",
+        "CROSS_SECTOR_COORD",
+        "MILITARY_COORD"
+      ],
+      "atwi_dinh_phan_tram": 55.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 5,
+      "atwi_trung_binh_phan_tram": 29.33,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 55.0,
+      "ghi_chu": "",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 5,
+          "tai_giay": 165.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 165.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 55.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 55.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 5,
+            "CROSS_SECTOR_COORD": 5,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 9,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0,
+            "MILITARY_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0,
+            "MILITARY_COORD": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-delivery": {
+      "ten": "Trực cấp huấn lệnh không lưu (Delivery)",
+      "ten_en": "Clearance Delivery",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "CTR Tan Son Nhat (mat dat - 2500 ft)",
+      "tac_vu": [
+        "HANDOFF_COORD",
+        "CROSS_SECTOR_COORD"
+      ],
+      "atwi_dinh_phan_tram": 55.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 5,
+      "atwi_trung_binh_phan_tram": 29.33,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 55.0,
+      "ghi_chu": "",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 5,
+          "tai_giay": 165.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 165.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 55.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 55.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 5,
+            "CROSS_SECTOR_COORD": 5
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 9,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-gcu1-ec": {
+      "ten": "Trực điều hành GCU 1 Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Ground 1",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "CTR Tan Son Nhat (mat dat - 2500 ft)",
+      "tac_vu": [
+        "AIRPORT_SURFACE_FEEDBACK"
+      ],
+      "atwi_dinh_phan_tram": 0.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 5,
+      "atwi_trung_binh_phan_tram": 0.0,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 0.0,
+      "ghi_chu": "",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 9,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-gcu1-plc": {
+      "ten": "Trực hiệp đồng GCU 1 Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Ground 1 (Planner)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "CTR Tan Son Nhat (mat dat - 2500 ft)",
+      "tac_vu": [
+        "HANDOFF_COORD",
+        "CROSS_SECTOR_COORD"
+      ],
+      "atwi_dinh_phan_tram": 55.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 5,
+      "atwi_trung_binh_phan_tram": 29.33,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 55.0,
+      "ghi_chu": "",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 5,
+          "tai_giay": 165.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 165.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 55.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 55.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 5,
+            "CROSS_SECTOR_COORD": 5
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 9,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-gcu2-ec": {
+      "ten": "Trực điều hành GCU 2 Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Ground 2",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "CTR Tan Son Nhat (mat dat - 2500 ft)",
+      "tac_vu": [
+        "AIRPORT_SURFACE_FEEDBACK"
+      ],
+      "atwi_dinh_phan_tram": 0.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 5,
+      "atwi_trung_binh_phan_tram": 0.0,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 0.0,
+      "ghi_chu": "",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 9,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 10,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "AIRPORT_SURFACE_FEEDBACK": 0
+          }
+        }
+      ]
+    },
+    "pos-vvts-gcu2-plc": {
+      "ten": "Trực hiệp đồng GCU 2 Tân Sơn Nhất",
+      "ten_en": "Tan Son Nhat Ground 2 (Planner)",
+      "icao": "VVTS",
+      "so_ksvkl": 1,
+      "vung": "CTR Tan Son Nhat (mat dat - 2500 ft)",
+      "tac_vu": [
+        "HANDOFF_COORD",
+        "CROSS_SECTOR_COORD"
+      ],
+      "atwi_dinh_phan_tram": 55.0,
+      "cua_so_dinh": [
+        0.0,
+        300.0
+      ],
+      "so_tau_cua_so_dinh": 5,
+      "atwi_trung_binh_phan_tram": 29.33,
+      "atwi_dinh_chi_tu_du_lieu_that_phan_tram": 55.0,
+      "ghi_chu": "",
+      "cua_so": [
+        {
+          "tu_giay": 0.0,
+          "den_giay": 300.0,
+          "so_tau": 5,
+          "tai_giay": 165.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 165.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 55.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 55.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 5,
+            "CROSS_SECTOR_COORD": 5
+          }
+        },
+        {
+          "tu_giay": 300.0,
+          "den_giay": 600.0,
+          "so_tau": 9,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 600.0,
+          "den_giay": 900.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 900.0,
+          "den_giay": 1200.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1200.0,
+          "den_giay": 1500.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1500.0,
+          "den_giay": 1800.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 1800.0,
+          "den_giay": 2100.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2100.0,
+          "den_giay": 2400.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2400.0,
+          "den_giay": 2700.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 2700.0,
+          "den_giay": 3000.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 3000.0,
+          "den_giay": 3300.0,
+          "so_tau": 10,
+          "tai_giay": 132.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 132.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 44.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 44.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 4,
+            "CROSS_SECTOR_COORD": 4
+          }
+        },
+        {
+          "tu_giay": 3300.0,
+          "den_giay": 3600.0,
+          "so_tau": 9,
+          "tai_giay": 99.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 99.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 33.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 33.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 3,
+            "CROSS_SECTOR_COORD": 3
+          }
+        },
+        {
+          "tu_giay": 3600.0,
+          "den_giay": 3900.0,
+          "so_tau": 5,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 3900.0,
+          "den_giay": 4200.0,
+          "so_tau": 1,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4200.0,
+          "den_giay": 4500.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4500.0,
+          "den_giay": 4800.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 4800.0,
+          "den_giay": 5100.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 300.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        },
+        {
+          "tu_giay": 5100.0,
+          "den_giay": 5187.0,
+          "so_tau": 0,
+          "tai_giay": 0.0,
+          "tai_proxy_giay": 0,
+          "tai_that_giay": 0.0,
+          "suc_giay": 87.0,
+          "atwi_phan_tram": 0.0,
+          "atwi_chi_tu_du_lieu_that_phan_tram": 0.0,
+          "dem_tac_vu": {
+            "HANDOFF_COORD": 0,
+            "CROSS_SECTOR_COORD": 0
+          }
+        }
+      ]
+    }
+  },
+  "so_tau_bay": 48,
+  "thoi_luong_giay": 5187.0,
+  "can_cu_tac_vu": {
+    "SURV_SCAN": "THAT: so tau hien dien trong vung trach nhiem",
+    "TRAFFIC_COUNT_MONITOR": "THAT: so tau hien dien trong vung trach nhiem",
+    "CONFLICT_CHECK": "THAT: cap tau CAT HUONG (lech > 30 do), ca hai tren 50 ft AGL, duoi 3.0 NM / 1000 ft (ICAO Doc 4444 khu vuc tiep can). DA LOAI: cap noi duoi cung tuyen (gian cach binh thuong) va cap co tau duoi 50 ft (phan cach do quy tac duong CHC)",
+    "STCA_RESPONSE": "THAT: nhu tren nhung duoi 1.5 NM / 500 ft",
+    "VECTOR_OR_DIRECT": "PROXY: doi huong that > 15 do trong cua so",
+    "ALTITUDE_CHANGE": "PROXY: doi muc bay that > 500 ft trong cua so",
+    "SPEED_CONTROL": "PROXY: doi toc do that > 15 kt trong cua so",
+    "HANDOFF_COORD": "THAT: so lan tau vao vung trach nhiem",
+    "CROSS_SECTOR_COORD": "THAT: so lan tau vao vung trach nhiem",
+    "RUNWAY_SEQUENCE": "THAT: so lan cat qua nguong 50 ft AGL (cat/ha canh)",
+    "WEATHER_DEVIATION": "KHONG: kich ban khong co thoi tiet xau -> muc do 0",
+    "MILITARY_COORD": "KHONG: kich ban khong co hoat dong quan su -> muc do 0",
+    "SYSTEM_DEGRADED": "KHONG: kich ban khong co suy giam he thong -> muc do 0",
+    "AIRPORT_SURFACE_FEEDBACK": "KHONG: kich ban chua mo phong pha lan/gate"
+  }
+}

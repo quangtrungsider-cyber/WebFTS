@@ -6,15 +6,15 @@
     "atcoOnPosition": 1,
     "availableSecondsPerAtcoPerHour": 3600,
     "coefficients": {
-      "airportCoeff": 0.1,
-      "complexityCoeff": 0.15,
-      "coordinationCoeff": 0.12,
-      "degradedCoeff": 0.2,
-      "militaryCoeff": 0.1,
-      "weatherCoeff": 0.1
+      "airportCoeff": 0.14,
+      "complexityCoeff": 0.12,
+      "coordinationCoeff": 0.16,
+      "degradedCoeff": 0.3,
+      "militaryCoeff": 0.22,
+      "weatherCoeff": 0.18
     },
     "thresholds": {
-      "highMax": 90,
+      "highMax": 85,
       "normalMax": 60,
       "watchMax": 75
     },
@@ -29,10 +29,10 @@
       "reviewedBy": null,
       "approvedBy": null,
       "createdAt": "2026-05-28T00:00:00.000Z",
-      "updatedAt": "2026-10-27T20:10:12.028386Z",
+      "updatedAt": "2026-12-25T00:00:00.000000Z",
       "reviewedAt": null,
       "approvedAt": null,
-      "notes": "Initial AI-generated/draft ATWI model. Not approved for official KPI reporting."
+      "notes": "He so va nguong lay tu dac ta goc v2.1 (FTS_ATWI_Vietnam_Localized_Task_Index_v2_1_Guided.xlsx, trang Params), dong bo voi ban va fbe6767. TRUOC 25/12/2026 file nay van giu he so cu nen ban va fbe6767 VO HIEU: ma doc bang coefficients.get(key, mac_dinh_moi) ma key van ton tai voi gia tri cu. Mo hinh van o trang thai draft, chua duoc phe duyet cho KPI chinh thuc."
     }
   }
 ]

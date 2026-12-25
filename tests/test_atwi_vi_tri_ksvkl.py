@@ -1,0 +1,231 @@
+"""Kiem chung DOC LAP du lieu vi tri KSVKL trong atwi_positions.json.
+
+Doc thang file du lieu va tu tinh lai tu dau -- KHONG dung lai bat ky ham nao
+cua bo sinh du lieu. Muc dich: bat loi that, khong phai chung minh bo sinh tu
+nhat quan voi chinh no.
+
+Can cu doi chieu:
+  1. Quy dinh cua nguoi dung 24/12/2026 (13 san le = 01 nguoi toan CTR;
+     03 phan khu tiep can = 01 nguoi, CTR -> chuyen giao TWR tai 8 NM).
+  2. MANOP APP/TWR Tan Son Nhat PB 05 / ban thao PB 06.
+  3. Tai lieu khai thac Trung tam KSKL Long Thanh TLKT.QLBMN-LT PB 01.
+
+Chay: .venv/Scripts/python.exe -m pytest tests/test_atwi_vi_tri_ksvkl.py -q
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+DATA = Path("FTS Server/data")
+F_POS = DATA / "atwi_positions.json"
+F_TASK = DATA / "atwi_task_index.json"
+
+# 13 san le: tai tinh cho 01 nguoi trong TOAN BO CTR (quy dinh 24/12/2026)
+SAN_LE_13 = {
+    "VVDB", "VVVH", "VVTX", "VVDH", "VVPB", "VVCA", "VVPC",
+    "VVPK", "VVDL", "VVBM", "VVRG", "VVCM", "VVCS",
+}
+# 03 phan khu tiep can: Cat Bi-Van Don (dat tai VVCI), Cam Ranh, Phu Quoc
+PHAN_KHU_TIEP_CAN = {"VVCI", "VVCR", "VVPQ"}
+
+
+@pytest.fixture(scope="module")
+def vi_tri() -> list[dict]:
+    return json.loads(F_POS.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def ma_tac_vu() -> set[str]:
+    return {t["code"] for t in json.loads(F_TASK.read_text(encoding="utf-8"))}
+
+
+# --------------------------------------------------------------- toan ven
+def test_moi_truong_bat_buoc_deu_co(vi_tri):
+    bat_buoc = {"id", "icao", "name", "nameEn", "description", "taskCodes",
+                "atcoCount", "source", "createdAt", "updatedAt"}
+    for p in vi_tri:
+        thieu = bat_buoc - set(p)
+        assert not thieu, f"{p.get('id')} thieu truong: {sorted(thieu)}"
+
+
+def test_id_duy_nhat(vi_tri):
+    ids = [p["id"] for p in vi_tri]
+    trung = {i for i in ids if ids.count(i) > 1}
+    assert not trung, f"id bi trung: {sorted(trung)}"
+
+
+def test_moi_ma_tac_vu_deu_ton_tai_trong_bang_tac_vu(vi_tri, ma_tac_vu):
+    """Loi nay lam vi tri am tham bao 0 % ma khong ai biet."""
+    for p in vi_tri:
+        la = set(p["taskCodes"]) - ma_tac_vu
+        assert not la, f"{p['id']} tham chieu ma tac vu khong ton tai: {sorted(la)}"
+
+
+def test_atco_count_hop_le(vi_tri):
+    for p in vi_tri:
+        assert isinstance(p["atcoCount"], int) and p["atcoCount"] >= 1, \
+            f"{p['id']} co atcoCount khong hop le: {p['atcoCount']!r}"
+
+
+def test_icao_dung_dinh_dang(vi_tri):
+    for p in vi_tri:
+        ic = p["icao"]
+        assert len(ic) == 4 and ic.isupper() and ic.startswith("VV"), \
+            f"{p['id']} co icao la: {ic!r}"
+
+
+# -------------------------------------------------- co "chiu tai" nhat quan
+def test_co_chiu_tai_khop_voi_viec_co_tac_vu(vi_tri):
+    """chiuTaiATWI phai phan anh dung thuc te co tac vu hay khong.
+
+    Day la co de giao dien/bao cao phan biet 'vi tri giam sat khong chiu tai'
+    voi 'vi tri chiu tai nhung QUEN anh xa tac vu' -- loi thu hai tung lam 5
+    vi tri hiep dong luon bao 0 %.
+    """
+    for p in vi_tri:
+        assert "chiuTaiATWI" in p, f"{p['id']} thieu co chiuTaiATWI"
+        assert p["chiuTaiATWI"] == bool(p["taskCodes"]), (
+            f"{p['id']}: chiuTaiATWI={p['chiuTaiATWI']} nhung co "
+            f"{len(p['taskCodes'])} tac vu"
+        )
+
+
+def test_vi_tri_khong_chiu_tai_phai_giai_trinh(vi_tri):
+    """Vi tri bao 0 % phai noi RO vi sao, neu khong se bi hieu la loi du lieu."""
+    for p in vi_tri:
+        if p["chiuTaiATWI"]:
+            continue
+        assert p.get("can_xac_nhan") is True, \
+            f"{p['id']} khong chiu tai nhung khong gan co can_xac_nhan"
+        assert p.get("ly_do_xac_nhan"), \
+            f"{p['id']} khong chiu tai nhung khong neu ly do"
+
+
+def test_khong_con_vi_tri_hiep_dong_bi_bo_trong(vi_tri):
+    """Hoi quy cho loi cu: 5 vi tri 'Truc hiep dong' co taskCodes rong.
+
+    Vi tri hiep dong LA vi tri chiu tai (chuyen giao, phoi hop lien co so),
+    khac han vi tri Kip truong/giam sat. Bo trong la bo sot, khong phai ban chat.
+    """
+    loi = [p["id"] for p in vi_tri
+           if "hiệp đồng" in p["name"].lower() and not p["taskCodes"]]
+    assert not loi, f"vi tri hiep dong bi bo trong tac vu: {loi}"
+
+
+# ------------------------------------------------------- 13 san le (01 nguoi)
+@pytest.mark.parametrize("icao", sorted(SAN_LE_13))
+def test_san_le_co_dung_01_vi_tri_01_nguoi(vi_tri, icao):
+    cua_san = [p for p in vi_tri if p["icao"] == icao]
+    assert len(cua_san) == 1, (
+        f"{icao} la san le -> tai tinh cho 01 nguoi trong toan bo CTR, "
+        f"nhung dang co {len(cua_san)} vi tri: {[p['id'] for p in cua_san]}"
+    )
+    assert cua_san[0]["atcoCount"] == 1
+
+
+@pytest.mark.parametrize("icao", sorted(SAN_LE_13))
+def test_san_le_gom_du_14_tac_vu(vi_tri, ma_tac_vu, icao):
+    """01 nguoi lam HET viec trong CTR -> phai gom du bo tac vu."""
+    p = next(x for x in vi_tri if x["icao"] == icao)
+    thieu = ma_tac_vu - set(p["taskCodes"])
+    assert not thieu, f"{icao} ({p['id']}) thieu tac vu: {sorted(thieu)}"
+
+
+# --------------------------------------------- 03 phan khu tiep can (01 nguoi)
+@pytest.mark.parametrize("icao", sorted(PHAN_KHU_TIEP_CAN))
+def test_phan_khu_tiep_can_co_vi_tri_app(vi_tri, icao):
+    app = [p for p in vi_tri if p["icao"] == icao and "app" in p["id"]]
+    assert app, f"{icao} la phan khu tiep can nhung khong co vi tri APP nao"
+    for p in app:
+        assert p["atcoCount"] == 1, \
+            f"{p['id']}: phan khu tiep can tinh tai cho 01 nguoi"
+
+
+@pytest.mark.parametrize("icao", sorted(PHAN_KHU_TIEP_CAN))
+def test_phan_khu_tiep_can_neu_ro_moc_chuyen_giao(vi_tri, icao):
+    """Pham vi phai ghi moc chuyen giao TWR -- neu khong thi khong biet do den dau."""
+    app = [p for p in vi_tri if p["icao"] == icao and "app" in p["id"]]
+    assert any("8 NM" in (p.get("phamVi") or "") for p in app), (
+        f"{icao}: khong vi tri APP nao ghi moc chuyen giao 8 NM trong phamVi"
+    )
+
+
+# ----------------------------------------------------- Long Thanh (VVLT)
+def test_vvlt_co_dung_03_vi_tri_theo_tlkt(vi_tri):
+    """TLKT.QLBMN-LT muc 2.8.2.1: kip truc dieu hanh bay TOI THIEU 03 vi tri."""
+    lt = [p for p in vi_tri if p["icao"] == "VVLT"]
+    assert len(lt) == 3, f"VVLT phai co 03 vi tri, dang co {len(lt)}"
+    ids = {p["id"] for p in lt}
+    assert ids == {"pos-vvlt-kip-truong", "pos-vvlt-ec", "pos-vvlt-plc"}, ids
+
+
+def test_vvlt_khong_co_vi_tri_app(vi_tri):
+    """Long Thanh KHONG cung cap dich vu kiem soat tiep can.
+
+    Dich vu do phan khu ARR Long Thanh thuoc APP Tan Son Nhat dam nhiem
+    (TLKT muc 2.3.1 + tr.165, tr.199). Tao vi tri APP cho VVLT la bia dat.
+    """
+    sai = [p["id"] for p in vi_tri
+           if p["icao"] == "VVLT" and "app" in p["id"].lower()]
+    assert not sai, f"VVLT khong co dich vu tiep can, nhung co: {sai}"
+
+
+def test_vvlt_khong_co_gcu_hay_delivery(vi_tri):
+    """TLKT khong bo tri truc rieng GCU/Delivery tai Long Thanh."""
+    sai = [p["id"] for p in vi_tri if p["icao"] == "VVLT"
+           and ("gcu" in p["id"].lower() or "delivery" in p["id"].lower())]
+    assert not sai, f"VVLT khong bo tri truc GCU/Delivery, nhung co: {sai}"
+
+
+# ------------------------------------------------- Tan Son Nhat (VVTS)
+def test_vvts_du_vi_tri_theo_manop(vi_tri):
+    """MANOP PB 05 Chuong 2 'Cac vi tri lam viec': APP 5 + TWR 5 + GCU 5.
+
+    (02 vi tri APP Phu Quoc cua ban thao PB 06 duoc xep vao VVPQ theo vung
+    troi, khong vao VVTS.)
+    """
+    ts = [p for p in vi_tri if p["icao"] == "VVTS"]
+    assert len(ts) == 15, f"VVTS phai co 15 vi tri, dang co {len(ts)}"
+    ids = {p["id"] for p in ts}
+    for can in ("pos-vvts-arr-ec", "pos-vvts-arr-plc", "pos-vvts-tmc-ec",
+                "pos-vvts-tmc-plc", "pos-vvts-twr-ec", "pos-vvts-twr-plc",
+                "pos-vvts-delivery", "pos-vvts-gcu1-ec", "pos-vvts-gcu1-plc",
+                "pos-vvts-gcu2-ec", "pos-vvts-gcu2-plc"):
+        assert can in ids, f"VVTS thieu vi tri {can}"
+
+
+def test_vvts_co_hai_phan_khu_arr_va_tmc(vi_tri):
+    """MANOP tach ro ARR TSN va TMC TSN -- hai phan khu, khong phai mot."""
+    ts = {p["id"] for p in vi_tri if p["icao"] == "VVTS"}
+    assert {"pos-vvts-arr-ec", "pos-vvts-tmc-ec"} <= ts
+
+
+def test_vvts_co_hai_phan_khu_gcu(vi_tri):
+    """MANOP: 'GCU TSN chia 02 phan khu: GCU 1 va GCU 2'."""
+    ts = {p["id"] for p in vi_tri if p["icao"] == "VVTS"}
+    assert {"pos-vvts-gcu1-ec", "pos-vvts-gcu2-ec"} <= ts
+
+
+# --------------------------------------------------------- Phu Quoc (VVPQ)
+def test_vvpq_co_hai_vi_tri_app_theo_pb06(vi_tri):
+    """Ban thao PB 06: '+ 01 vi tri dieu hanh APP PQ; + 01 vi tri hiep dong APP PQ'."""
+    pq = {p["id"] for p in vi_tri if p["icao"] == "VVPQ"}
+    assert {"pos-vvpq-app-ec", "pos-vvpq-app-plc"} <= pq, pq
+
+
+# ------------------------------------------------------------ bao phu
+def test_du_21_san_bay(vi_tri):
+    """Truoc khi sua chi co 6 san; Long Thanh va 12 san le bi thieu hoan toan."""
+    icaos = {p["icao"] for p in vi_tri}
+    can = SAN_LE_13 | PHAN_KHU_TIEP_CAN | {"VVVD", "VVTS", "VVNB", "VVDN", "VVLT"}
+    thieu = can - icaos
+    assert not thieu, f"thieu san bay: {sorted(thieu)}"
+
+
+def test_moi_vi_tri_deu_dan_nguon(vi_tri):
+    """Du lieu to chuc khong duoc bia -- phai dan nguon hoac gan co xac nhan."""
+    for p in vi_tri:
+        assert p.get("nguon"), f"{p['id']} khong dan nguon phan cong"
