@@ -57,10 +57,17 @@ PLAN = os.path.join(HERE, f"{TEN}.plan.json")
 # bay"): truoc dung DIEM QUY CHIEU san bay (21.402179, 103.000513) tu
 # vatm_aerodromes.geojson — LECH 3,2 km VE PHIA BAC. Diem quy chieu la tam quy
 # uoc cua san bay, KHONG phai nguong duong CHC.
-# Do lai tu chinh du lieu phuong thuc: dem toa do dau/cuoi cua moi chang
-# LineString, diem (21.37349, 103.00788) xuat hien 26 LAN — nhieu gap 1,6 lan
-# diem ke tiep. Do la noi moi SID/STAR/IAP hoi tu, tuc nguong duong CHC.
-THR35 = (21.37349, 103.00788)
+# SUA LAN 3 (24/12): tri 21.37349 cung SAI — do la diem `DB881` cua SID, chon
+# nham vi dem tan suat toa do (xuat hien 26 lan) thay vi doc xem diem do LA GI.
+# Nguong THAT xac minh bang HAI NGUON DOC LAP, khop nhau 3 m:
+#   - OpenStreetMap: dau NAM duong CHC 17/35 = (21.385527, 103.004835);
+#     duong CHC dai 2.411 m, khop 2.400 m cong bo.
+#   - KMZ chinh thuc: chang tiep can chot `1050-RWY35` cua PBN RNP APCH 35
+#     ket thuc tai (21.38550, 103.00483) @ 1.629 ft; VVDB cao ~1.611 ft nen
+#     do chinh la mat duong CHC.
+# BA LAN SAI NGUONG deu cung mot goc: suy ra mot gia tri roi khong doi chieu
+# lai voi nguon doc lap.
+THR35 = (21.385527, 103.004835)
 HDG35 = 350.0          # huong CHC 35
 # Quy dinh 3.10.2 (nguoi dung xac nhan ap cho ca VVLT 22/12): cong 10 NM
 # 160-180 kt, cong 5 NM 150-160 kt. Dung de dien toc do cho waypoint khong co
@@ -154,64 +161,89 @@ def nm(a, b):
 
 
 def chuoi_den(proc):
-    """Chuoi diem RNP Z 35 tu DOXIG vao nguong 35.
+    """Chuoi diem PBN: STAR 35 (nhanh DOXIG) noi voi RNP APCH 35.
 
-    Lay DUNG cac chang co khong che cong bo, noi theo thu tu hinh hoc:
-      DOXIG @FL120/-425 -> DB553 -> DB552 @2150 -> SIF01 -> DB551 -> RWY35
-    Moi chang trong KMZ la mot LineString; lay diem DAU lam waypoint va mang
-    theo khong che cua chinh chang do.
+    SUA 24/12 — truoc dung `RNP Z 35` + SID `LADON 2A` cua BO DU LIEU CU, va
+    tung ket luan nham "VVDB khong co SID/STAR PBN". KMZ chinh thuc (816
+    feature, nap o commit 1534122) cho thay CO: `PBN STAR 35`, `PBN SID 17`,
+    `PBN RNP APCH 35`. Nguoi dung yeu cau PBN ngay tu dau.
+
+    DO CAO lay NGUYEN tu KMZ (`start_alt_ft`/`end_alt_ft` — thanh phan thu ba
+    cua toa do 3 chieu), KHONG suy tu duong 3 do nhu ban truoc. Day la tri so
+    CONG BO:
+      PBN STAR 35  : BQ -> BEKLI -> KAGMA -> DOXIG, toan tuyen 12.000 ft
+      PBN RNP APCH : DOXIG 12.000 -> DB553 9.022 -> DB552 7.054 -> SIF01 6.070
+                     -> DB551 5.249 -> 1050 3.445 -> RWY35 1.629 ft
+    VVDB cao ~1.611 ft nen 1.629 ft tai nguong la dung mat duong CHC.
     """
-    leg = {p.get("name"): (p, g) for p, g in proc["RNP Z 35"]}
     ra = []
 
-    def them(ten_chang, ten_diem):
-        p, g = leg[ten_chang]
-        co = g["coordinates"][0]
-        ra.append({
-            "ten": ten_diem, "lat": co[1], "lon": co[0],
-            "alt_ft": alt_ft(p.get("start_alt_raw")),
-            "spd_kt": spd_kt(p.get("start_speed_raw")),
-            "alt_raw": p.get("start_alt_raw"),
-            "spd_raw": p.get("start_speed_raw"),
-        })
+    def them(ptb, ten_chang, ten_diem, lay_cuoi=False, segment=None):
+        # `segment` BAT BUOC khi mot ten chang xuat hien o NHIEU NHANH. Chang
+        # `DOXIG-DB553` co o ca `Initial DOXIG` (12.000 ft) lan `Initial
+        # KAGMA` (7.054 ft); khong loc thi lay nham nhanh dau tien gap.
+        for pr, g in proc[ptb]:
+            if pr.get("name") != ten_chang or pr.get("la_vung_bao_ve"):
+                continue
+            if segment and pr.get("segment") != segment:
+                continue
+            if g["type"] != "LineString":
+                continue
+            co = g["coordinates"][-1 if lay_cuoi else 0]
+            a = pr.get("end_alt_ft") if lay_cuoi else pr.get("start_alt_ft")
+            ra.append({"ten": ten_diem, "lat": co[1], "lon": co[0],
+                       "alt_ft": a, "spd_kt": None,
+                       "alt_raw": f"KMZ {a} ft", "spd_raw": None,
+                       "phuong_thuc": ptb})
+            return
+        raise SystemExit(f"[LOI] khong thay chang {ten_chang!r} trong {ptb!r}")
 
-    them("DOXIG-DB553", "DOXIG")
-    them("DB553-DB552", "DB553")
-    # DB552 xuat hien o nhieu ban sao chang DB552-SIF01; lay ban dau tien.
-    p, g = leg["DB552-SIF01"]
-    co = g["coordinates"][0]
-    ra.append({"ten": "DB552", "lat": co[1], "lon": co[0],
-               "alt_ft": alt_ft(p.get("start_alt_raw")),
-               "spd_kt": spd_kt(p.get("start_speed_raw")),
-               "alt_raw": p.get("start_alt_raw"),
-               "spd_raw": p.get("start_speed_raw")})
-    them("SIF01-DB551", "SIF01")
-    them("DB551-1050", "DB551")
-    ra.append({"ten": "RWY35", "lat": THR35[0], "lon": THR35[1],
-               "alt_ft": 0.0, "spd_kt": None, "alt_raw": None, "spd_raw": None})
-    # Diem `1050` o 21.38550 nam PHIA BAC nguong 21.37349, tuc DA VUOT qua
-    # nguong — no la diem CHAY XA cuoi duong CHC, khong phai diem tiep can.
-    # Phai xep SAU nguong. Giu lai vi engine XOA tau tai waypoint cuoi (muc
-    # 4.1 cua HUONG_DAN_TAO_KICH_BAN.md) — bai hoc TSRO cua bo VVTS-48F.
-    p, g = leg["1050-RWY35"]
-    co = g["coordinates"][0]
-    ra.append({"ten": "RO1050", "lat": co[1], "lon": co[0],
-               "alt_ft": 0.0, "spd_kt": None, "alt_raw": None, "spd_raw": None,
-               "sau_nguong": True})
+    STAR = "PBN STAR 35"
+    IAP = "PBN RNP APCH 35 2.5%_MAPT DB556 FULL"
+    them(STAR, "BQ-BEKLI", "BQ")
+    them(STAR, "BEKLI-KAGMA", "BEKLI")
+    them(STAR, "KAGMA-DOXIG", "KAGMA")
+    # DOXIG: lay tu nhanh `Initial DOXIG` cua IAP (12.000 ft, dau tiep can)
+    them(IAP, "DOXIG-DB553", "DOXIG", segment="Initial DOXIG")
+    them(IAP, "DB553-DB552", "DB553", segment="Initial DOXIG")
+    them(IAP, "DB552-SIF01", "DB552")
+    them(IAP, "SIF01-DB551", "SIF01")
+    them(IAP, "DB551-1050", "DB551")
+    them(IAP, "1050-RWY35", "FAF1050")
+    # Diem cuoi chang chot CHINH LA nguong — khop toa do THR35 trong 3 m.
+    them(IAP, "1050-RWY35", "RWY35", lay_cuoi=True)
     return ra
 
 
 def chuoi_di(proc):
-    """Chuoi diem SID LADON 2A — CAN XAC NHAN, khong co khong che do cao."""
-    leg = {p.get("name"): (p, g) for p, g in proc["LADON 2A"]}
-    ra = [{"ten": "RWY35", "lat": THR35[0], "lon": THR35[1],
-           "alt_ft": None, "spd_kt": None}]
-    for ten_chang, ten_diem in (("CD", "DB_CD"), ("VI", "DB_VI"),
-                                ("CF LADON", "LADON")):
-        p, g = leg[ten_chang]
-        co = g["coordinates"][-1]
-        ra.append({"ten": ten_diem, "lat": co[1], "lon": co[0],
-                   "alt_ft": None, "spd_kt": None})
+    """Chuoi diem `PBN SID 17` — nhanh CF DB991 -> LADON.
+
+    SUA 24/12: truoc dung SID `LADON 2A` (dan duong truyen thong, KHONG co
+    khong che do cao nao) vi bo du lieu cu khong co SID PBN. KMZ chinh thuc
+    co `PBN SID 17` voi do cao cong bo day du.
+
+    Nhanh CF DB991: xuat phat (21.38287, 103.00551) @ 1.592 ft -> DB991
+    5.428 ft -> LADON 9.022 ft. Do la DER 17 (dau nam duong CHC) — tau cat
+    canh huong 17 chay da tu dau BAC roi roi dat gan dau nam.
+    """
+    SID = "PBN SID 17"
+    ra = []
+
+    def them(ten_chang, ten_diem, lay_cuoi=False):
+        for pr, g in proc[SID]:
+            if (pr.get("name") != ten_chang or pr.get("la_vung_bao_ve")
+                    or g["type"] != "LineString"):
+                continue
+            co = g["coordinates"][-1 if lay_cuoi else 0]
+            a_ft = pr.get("end_alt_ft") if lay_cuoi else pr.get("start_alt_ft")
+            ra.append({"ten": ten_diem, "lat": co[1], "lon": co[0],
+                       "alt_ft": a_ft, "spd_kt": None, "phuong_thuc": SID})
+            return
+        raise SystemExit(f"[LOI] khong thay chang {ten_chang!r} trong {SID!r}")
+
+    them("CF DB991", "DER17")       # diem bat dau SID @1.592 ft
+    them("DB991-LADON", "DB991")    # @5.428 ft
+    them("DB991-LADON", "LADON", lay_cuoi=True)   # @9.022 ft
     return ra
 
 
@@ -256,18 +288,24 @@ def dien_toc_do(chuoi):
     # SAN, khong phai muc tieu. Dung tri cong bo lam muc tieu thi tau xuong
     # 2150 ft tai DB552 (11,3 NM) roi phai LEO lai 3499 ft tai SIF01 (7,6 NM).
     # Dung: bam duong 3 do, va nang len khi san cong bo cao hon.
+    # SUA 24/12: KHONG ghi de do cao CONG BO. Ban truoc dung duong 3 do + TCH
+    # 50 ft vi bo du lieu cu khong co do cao; KMZ chinh thuc co day du nen cu
+    # dung nguyen. Chi suy cho diem NAO THIEU.
     for x in chuoi:
-        if x["ten"] == "RWY35":
-            continue
-        ly = round(x["cu_ly_nm"] * 6076.12 * math.tan(math.radians(3.0)) + 50.0, 0)
-        san = x["alt_ft"]
-        x["alt_ft"] = max(ly, san) if san is not None else ly
-        x["alt_nguon"] = ("duong 3 do + TCH 50 ft" if san is None or ly >= san
-                          else f"san cong bo {x['alt_raw']}")
-    # Khoa don dieu: cu ly giam thi do cao khong duoc tang.
+        if x["alt_ft"] is None:
+            x["alt_ft"] = round(
+                x["cu_ly_nm"] * 6076.12 * math.tan(math.radians(3.0)) + 50.0, 0)
+            x["alt_nguon"] = "duong 3 do + TCH 50 ft (CAN XAC NHAN)"
+        else:
+            x["alt_nguon"] = "do cao CONG BO tu KMZ"
+    # Kiem don dieu — BAO LOI chu khong sua lang le: do cao cong bo ma khong
+    # don dieu la dau hieu ghep nham nhanh phuong thuc.
     for i in range(1, len(chuoi)):
-        if chuoi[i]["alt_ft"] > chuoi[i - 1]["alt_ft"]:
-            chuoi[i]["alt_ft"] = chuoi[i - 1]["alt_ft"]
+        if chuoi[i]["alt_ft"] > chuoi[i - 1]["alt_ft"] + 1.0:
+            raise SystemExit(
+                f"[LOI] do cao KHONG don dieu: {chuoi[i-1]['ten']} "
+                f"{chuoi[i-1]['alt_ft']:.0f} ft -> {chuoi[i]['ten']} "
+                f"{chuoi[i]['alt_ft']:.0f} ft. Nhieu kha nang ghep nham nhanh.")
     return chuoi
 
 
