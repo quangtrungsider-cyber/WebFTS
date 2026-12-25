@@ -794,19 +794,42 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
             # VVDL (san cao 3.153 ft) bi dat nguong o 50 ft trong khi diem cong
             # bo lien truoc o 3.744 ft cach 2,01 NM -> doan cuoi doi 1.834 ft/NM,
             # tau qua nguong khi con 323 ft AGL. Do duoc tren mo phong that.
-            alt_thr, ng_alt = None, None
-            if alt_rw is not None:
-                alt_thr = float(alt_rw)
-                ng_alt = (f"do cao CONG BO tai fix nguong RW{rwy_ten} cua mot IAP "
-                          f"khac cung san")
-            elif cuoi.get("vpa_deg"):
+            # Hai ung vien doc lap, lay cai nao qua duoc PHEP DOI CHIEU.
+            ung_vpa = ung_rw = None
+            if cuoi.get("vpa_deg"):
                 tch = (cuoi.get("tch_m") or 15.24) * 3.28084
-                alt_thr = (cuoi["alt_ft"]
+                ung_vpa = (cuoi["alt_ft"]
                            - abs(math.tan(math.radians(cuoi["vpa_deg"])))
                            * d_nm * 6076.12 + tch)
+            if alt_rw is not None:
+                ung_rw = float(alt_rw)
+            # Tri so CONG BO tai fix `RW<so hieu>` KHONG phai luc nao cung la cao
+            # do qua nguong: VVPQ `RNP Y/Z 28` ghi chang `TF RW28` o 320 m
+            # (= 1.050 ft) trong khi san cao 23 ft — do la cao do LEN THANG cua
+            # phuong thuc tiep can hut, gan vao chinh fix nguong theo quy uoc
+            # ARINC, va khong phan biet duoc bang cau truc doan. Phai doi chieu
+            # voi mot nguon doc lap truoc khi dung; lech > 300 ft thi bo.
+            moc = (cao_dat_ft + 50.0) if cao_dat_ft > 0 else ung_vpa
+            bo_rw = None
+            if ung_rw is not None and moc is not None and abs(ung_rw - moc) > 300.0:
+                bo_rw = (f"bo tri so cong bo tai RW{rwy_ten} ({ung_rw:.0f} ft): "
+                         f"lech {abs(ung_rw - moc):.0f} ft so voi moc doi chieu "
+                         f"{moc:.0f} ft — nhieu kha nang la cao do len thang cua "
+                         f"phuong thuc tiep can hut")
+                ung_rw = None
+            alt_thr, ng_alt = None, None
+            if ung_rw is not None:
+                alt_thr = ung_rw
+                ng_alt = (f"do cao CONG BO tai fix nguong RW{rwy_ten} cua mot IAP "
+                          f"cung san, doi chieu voi moc {moc:.0f} ft"
+                          if moc is not None else
+                          f"do cao CONG BO tai fix nguong RW{rwy_ten}")
+            elif ung_vpa is not None:
+                alt_thr = ung_vpa
                 ng_alt = (f"suy tu MAPT {cuoi['ten']} ({cuoi['alt_ft']:.0f} ft) theo "
                           f"GOC HA CONG BO {abs(cuoi['vpa_deg']):.1f} deg qua "
-                          f"{d_nm:.2f} NM + TCH {tch:.0f} ft")
+                          f"{d_nm:.2f} NM + TCH "
+                          f"{(cuoi.get('tch_m') or 15.24) * 3.28084:.0f} ft")
             elif cao_dat_ft > 0:
                 alt_thr = cao_dat_ft + 50.0
                 ng_alt = "cao do san bay (airports.dat) + TCH 50 ft"
@@ -818,22 +841,34 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
                 "toa_do_nguon": "nguong duong CHC (hai nguon, xem duong_chc.nguong_nguon)",
                 "alt_nguon": ng_alt, "can_xac_nhan": True,
                 "ly_do": f"MAPT {cuoi['ten']} con cach nguong {d_nm:.2f} NM; "
-                         f"chen diem nguong de doan cuoi khong qua doc"})
+                         f"chen diem nguong de doan cuoi khong qua doc"
+                         + (f". {bo_rw}" if bo_rw else "")})
             # Do doc tinh toi MAT DUONG CHC tai diem chay xa, khong phai toi
             # nguong: tau con 1.600 m duong CHC de hoan tat viec ha. Do toi
             # nguong thoi thi QUA CHAT — VVTS co MAPT `TS510` o 377 ft cach
             # nguong 0,53 NM (do la muc toi thieu LNAV, nam TREN duong ha vi tu
             # do phi cong bay bang mat), cho 552 ft/NM va bo sach 352 chuyen den,
             # trong khi mo phong that da do duoc ca 22 chuyen deu cham banh.
-            d_het = d_nm + 1600.0 / NM_M
             mat_chc = max(0.0, alt_thr - 50.0)
-            doc = (cuoi["alt_ft"] - mat_chc) / max(d_het, 0.01)
-            if doc > 400.0:
-                raise SystemExit(
-                    f"[LOI] {ch['mo_ta']} / {loai}: tu {cuoi['ten']} "
-                    f"({cuoi['alt_ft']:.0f} ft) toi mat duong CHC ({mat_chc:.0f} ft) "
-                    f"qua {d_het:.2f} NM doi {doc:.0f} ft/NM — tau khong ha kip. "
-                    f"Nguon cao do nguong: {ng_alt}")
+        else:
+            # Chuoi da ket thuc ngay tai nguong. Do cao cong bo o do co the la
+            # MUC GIAM TOI THIEU (MDA) chu khong phai cao do qua nguong: VVPB
+            # `RNP Z 09` ghi MAPT `RW09` o 275 m (902 ft) trong khi san cao 48 ft
+            # — tu do phi cong phai bay bang mat. Engine khong co "bay bang mat"
+            # nen giu 902 ft tai nguong lam tau qua nguong o 848 ft tren mat
+            # duong CHC (do duoc tren mo phong that). Ha ve cao do qua nguong
+            # that khi biet cao do san bay, va ghi ro ly do.
+            mat_chc = max(0.0, cao_dat_ft) if cao_dat_ft > 0 else None
+            if (mat_chc is not None and cuoi.get("alt_ft") is not None
+                    and cuoi["alt_ft"] > mat_chc + 50.0 + 200.0):
+                cu = cuoi["alt_ft"]
+                cuoi["alt_ft"] = mat_chc + 50.0
+                cuoi["alt_nguon"] = (
+                    f"ha tu tri so cong bo {cu:.0f} ft ve cao do san bay "
+                    f"{mat_chc:.0f} ft + TCH 50 ft: tri so cong bo tai MAPT nam "
+                    f"ngay tai nguong la MUC GIAM TOI THIEU, khong phai cao do "
+                    f"qua nguong")
+                cuoi["can_xac_nhan"] = True
         dien_do_cao(diem, alt0, cao_dat_ft)
         dien_toc_do_den(diem, thr, loai, v_td)
         kiem_don_dieu(diem, "xuong", f"{ch['mo_ta']} / {loai}")
@@ -843,8 +878,7 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
         # tren cao la sai: VVDL cao 3.153 ft, lenh xuong 0 ft bat tau bay xuyen
         # qua mat dat (engine khong co mo hinh dia hinh) thay vi dung lai tren
         # duong CHC.
-        mat = max(0.0, (diem[-1]["alt_ft"] if diem[-1]["ten"] == "NGUONG"
-                        else cao_dat_ft + 50.0) - 50.0)
+        mat = mat_chc if mat_chc is not None else max(0.0, cao_dat_ft)
         xa = dich(thr, hdg_thr, 1600.0)
         diem.append({"ten": "CHAYXA", "lat": xa[0], "lon": xa[1], "alt_ft": mat,
                      "spd_kt": 30.0, "toa_do_nguon": "tinh tu nguong + 1600 m tren tim",
@@ -852,6 +886,18 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
                      "spd_nguon": "toc do thoat ly duong CHC", "can_xac_nhan": True,
                      "ly_do": "diem ky thuat de tau tiep dat va dung han, khong "
                               "phai moc khai thac"})
+        # PHEP KIEM CUOI CUNG — ap cho MOI chuoi den, du co chen diem nguong hay
+        # khong: tu diem CONG BO cuoi cung toi mat duong CHC phai <= 400 ft/NM.
+        cb_cuoi = next((d for d in reversed(diem)
+                        if d.get("alt_type") and d.get("alt_ft") is not None), None)
+        if cb_cuoi is not None:
+            d_het = hav_m((cb_cuoi["lat"], cb_cuoi["lon"]), (xa[0], xa[1])) / NM_M
+            doc = (cb_cuoi["alt_ft"] - mat) / max(d_het, 0.01)
+            if doc > 400.0:
+                raise SystemExit(
+                    f"[LOI] {ch['mo_ta']} / {loai}: tu {cb_cuoi['ten']} "
+                    f"({cb_cuoi['alt_ft']:.0f} ft) toi mat duong CHC ({mat:.0f} ft) "
+                    f"qua {d_het:.2f} NM doi {doc:.0f} ft/NM — tau khong ha kip.")
         xh = {"lat": diem[0]["lat"], "lon": diem[0]["lon"],
               "hdg_deg": round(brg((diem[0]["lat"], diem[0]["lon"]),
                                    (diem[1]["lat"], diem[1]["lon"])), 1),

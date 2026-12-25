@@ -1,6 +1,6 @@
 {
  "icao": "VVTS",
- "co_mo_phong": true,
+ "co_mo_phong": false,
  "muc": [
   {
    "ma": "A0",
@@ -61,41 +61,11 @@
    "ma": "A8",
    "ket_qua": "SO LIEU",
    "mo_ta": "Phan bo theo gio: 29 khung gio co tau, dong nhat 10:00 UTC voi 42 tau xuat hien"
-  },
-  {
-   "ma": "B1",
-   "ket_qua": "DAT",
-   "mo_ta": "Moi tau trong cua so xuat hien trong mo phong: 42/42"
-  },
-  {
-   "ma": "B2",
-   "ket_qua": "DAT",
-   "mo_ta": "Khong tau nao troi (toc do tinh tu dich chuyen giua hai mau <= 650 kt)"
-  },
-  {
-   "ma": "B3",
-   "ket_qua": "DAT",
-   "mo_ta": "Chuyen DEN ha toi nguong: 24 tau, tat ca toi trong 0,6 NM va <= 120 ft AGL"
-  },
-  {
-   "ma": "B4",
-   "ket_qua": "DAT",
-   "mo_ta": "Chuyen DI roi dat va leo > 1.000 ft AGL: 18 tau"
-  },
-  {
-   "ma": "B5",
-   "ket_qua": "DAT",
-   "mo_ta": "Khong tau nao dang bay ma dung yen (loai tau da cham banh)"
-  },
-  {
-   "ma": "B6",
-   "ket_qua": "SO LIEU",
-   "mo_ta": "Lech do cao tai fix: trung vi 0 ft, p90 108 ft, lon nhat 391 ft (394 fix)"
   }
  ],
  "tong": {
-  "dat": 16,
+  "dat": 11,
   "khong_dat": 0,
-  "so_lieu": 2
+  "so_lieu": 1
  }
 }

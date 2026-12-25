@@ -539,28 +539,33 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
     ghi("B2", not troi, "Khong tau nao troi (toc do tinh tu dich chuyen giua hai "
         "mau <= 650 kt)" + (f"; {len(troi)} tau, vd {troi[:3]}" if troi else ""))
 
-    # B3 — chuyen DEN phai ha den gan nguong.
-    elev = plan["cao_do_san_bay_ft"]
+    # B3 — chuyen DEN phai ha den gan nguong. MOC MAT DAT lay tu CHINH LO TRINH
+    # (cao do waypoint cuoi = mat duong CHC) chu khong tu `cao_do_san_bay_ft`:
+    # airports.dat khong co VVDH/VVDL/VVRG/VVTX/VVVD nen moc do bang 0, va VVDL
+    # (san cao 3.153 ft) bi bao "con 3.267 ft AGL" trong khi tau da o dung cao
+    # do nguong — bao dong gia do chinh bo do.
     bang, kem = [], []
     for a in sorted(giu):
-        if A["nhan"][a]["chieu"] != "ARR" or a not in vet:
+        if A["nhan"][a]["chieu"] != "ARR" or a not in vet or not A["ch"][a]["wpt"]:
             continue
+        mat = A["ch"][a]["wpt"][-1]["alt"] or 0.0
         v = vet[a]
-        d_min, agl_cuoi = 1e9, None
+        d_min, cao_cuoi = 1e9, None
         for m in v:
             d = hav((m[1], m[2]), A["thr"][:2]) / NM_M
             if d < d_min:
-                d_min, agl_cuoi = d, m[3] - elev
+                d_min, cao_cuoi = d, m[3] - mat
         bang.append((a, round(hav((v[0][1], v[0][2]), A["thr"][:2]) / NM_M, 1),
-                     round(v[0][3]), round(d_min, 2), round(agl_cuoi)))
-        if d_min > 0.6 or agl_cuoi > 120:
-            kem.append((a, round(d_min, 2), round(agl_cuoi)))
+                     round(v[0][3]), round(d_min, 2), round(cao_cuoi), round(mat)))
+        if d_min > 0.6 or cao_cuoi > 120:
+            kem.append((a, round(d_min, 2), round(cao_cuoi)))
     ghi("B3", not kem and bool(bang),
         f"Chuyen DEN ha toi nguong: {len(bang)} tau, tat ca toi trong 0,6 NM va "
-        f"<= 120 ft AGL" + (f"; {len(kem)} tau khong dat: {kem[:4]}" if kem else ""))
+        f"<= 120 ft tren mat duong CHC"
+        + (f"; {len(kem)} tau khong dat: {kem[:4]}" if kem else ""))
     for b in bang[:8]:
-        print(f"       {b[0]:9s} tha {b[1]:6.1f} NM / {b[2]:6d} ft -> "
-              f"gan nhat {b[3]:5.2f} NM / {b[4]:5d} ft AGL")
+        print(f"       {b[0]:9s} tha {b[1]:6.1f} NM / {b[2]:6d} ft -> gan nhat "
+              f"{b[3]:5.2f} NM / {b[4]:5d} ft tren mat CHC ({b[5]} ft MSL)")
 
     # B4 — chuyen DI phai roi dat va leo.
     bang_d, kem_d = [], []
@@ -568,7 +573,7 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
         if A["nhan"][a]["chieu"] != "DEP" or a not in vet:
             continue
         v = vet[a]
-        cao = max(m[3] for m in v) - elev
+        cao = max(m[3] for m in v) - v[0][3]      # so voi cao do luc roi dat
         xa = max(hav((m[1], m[2]), A["thr_d"][:2]) for m in v) / NM_M
         bang_d.append((a, round(cao), round(xa, 1)))
         if cao < 1000:
@@ -587,7 +592,11 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
         if len(v) < 10:
             continue
         cuoi = v[-1]
-        if cuoi[3] - elev > 200:       # con dang bay ma khong nhuc nhich
+        # Moc mat dat = cao do waypoint cuoi cua chinh tau do (mat duong CHC);
+        # chuyen DI khong co moc thi lay cao do luc xuat hien.
+        wpt = A["ch"].get(a, {}).get("wpt") or []
+        mat_a = (wpt[-1]["alt"] if wpt and wpt[-1]["alt"] is not None else v[0][3])
+        if cuoi[3] - mat_a > 200:       # con dang bay ma khong nhuc nhich
             xa = max(hav((m[1], m[2]), (cuoi[1], cuoi[2])) for m in v[-10:])
             if xa < 50:
                 dung.append((a, round(cuoi[3])))
