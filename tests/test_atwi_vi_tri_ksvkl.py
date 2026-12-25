@@ -31,7 +31,7 @@ SAN_LE_13 = {
 # 05 san con lai trong kho du lieu du an -- nguoi dung yeu cau tao het
 # 25/12/2026. Chua duoc phan loai trong quy dinh 24/12 nen moi san phai co
 # ly do xac nhan RIENG (xem test_san_le_them_phai_neu_ly_do_rieng).
-SAN_LE_THEM = {"VVCT", "VVTH", "VVGB", "VVKP", "VVPR"}
+SAN_LE_THEM = {"VVCT", "VVTH", "VVGB", "VVKP", "VVPR", "VVVD"}
 SAN_LE = SAN_LE_13 | SAN_LE_THEM
 # San bay QUAN SU -- chua xac nhan VATM co bo tri KSVKL truc hay khong
 SAN_QUAN_SU = {"VVKP", "VVPR"}
@@ -160,6 +160,28 @@ def test_phan_khu_tiep_can_neu_ro_moc_chuyen_giao(vi_tri, icao):
     )
 
 
+def test_dai_le_khac_san_co_app_tai_cho(vi_tri, ma_tac_vu):
+    """Chot lai ranh gioi giua hai mo hinh, de khong ai gan nham lan nua.
+
+    Van Don / Ca Mau / Can Tho: KHONG co phan khu tiep can dat tai cho -> 01
+    KSVKL lam het viec trong CTR -> day du 14 tac vu.
+    Cat Bi / Cam Ranh / Phu Quoc: CO phan khu tiep can tai cho -> vi tri TWR
+    tach bach khoi APP -> KHONG duoc gan du 14 tac vu (se trung voi APP).
+    """
+    for icao in ("VVVD", "VVCM", "VVCT"):
+        p = next(x for x in vi_tri if x["icao"] == icao)
+        assert set(p["taskCodes"]) == ma_tac_vu, (
+            f"{icao} la dai le khong co APP tai cho -> phai du 14 tac vu"
+        )
+    for icao in ("VVCI", "VVCR", "VVPQ"):
+        twr = next(x for x in vi_tri
+                   if x["icao"] == icao and x["id"].endswith("-twr"))
+        assert set(twr["taskCodes"]) != ma_tac_vu, (
+            f"{twr['id']}: san nay CO phan khu tiep can tai cho, vi tri TWR "
+            f"khong duoc gan du 14 tac vu (se trung voi vi tri APP)"
+        )
+
+
 # ----------------------------------------------------- Long Thanh (VVLT)
 def test_vvlt_co_dung_03_vi_tri_theo_tlkt(vi_tri):
     """TLKT.QLBMN-LT muc 2.8.2.1: kip truc dieu hanh bay TOI THIEU 03 vi tri."""
@@ -231,7 +253,7 @@ def test_du_26_san_bay(vi_tri):
     aerodrome_layout + Long Thanh).
     """
     icaos = {p["icao"] for p in vi_tri}
-    can = SAN_LE | PHAN_KHU_TIEP_CAN | {"VVVD", "VVTS", "VVNB", "VVDN", "VVLT"}
+    can = SAN_LE | PHAN_KHU_TIEP_CAN | {"VVTS", "VVNB", "VVDN", "VVLT"}
     assert len(can) == 26, f"danh muc doi chieu phai co 26 san, dang {len(can)}"
     thieu = can - icaos
     assert not thieu, f"thieu san bay: {sorted(thieu)}"

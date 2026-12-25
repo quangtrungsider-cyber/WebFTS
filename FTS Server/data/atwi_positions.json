@@ -445,7 +445,7 @@
     "nguon": "Quy dinh cua nguoi dung 24/12/2026: tai duoc tinh cho 01 KSVKL trong toan bo khu vuc kiem soat tai san (CTR), tu khi tau bay vao CTR den khi ha canh. O cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don; Quyet dinh 853/QD-CHK), nen mo hinh hoa thanh 01 vi tri dai dien gom day du tac vu thay vi tach EC/PLC.",
     "chiuTaiATWI": true,
     "can_xac_nhan": true,
-    "ly_do_xac_nhan": "San bay quoc te Can Tho KHONG nam trong danh sach 13 san le lan 03 phan khu tiep can cua quy dinh 24/12/2026. Nguoi dung yeu cau tao het cac san le ngay 25/12/2026 nen tam ap mo hinh 01 nguoi toan CTR. Can xac nhan Can Tho co phan khu kiem soat tiep can rieng hay khong -- neu co thi phai tach vi tri APP nhu Cam Ranh."
+    "ly_do_xac_nhan": "Nguoi dung XAC NHAN 25/12/2026: Can Tho cung la dai le nhu Van Don va Ca Mau. Vi vay ap mo hinh 01 nguoi toan CTR voi day du bo tac vu, KHONG tach vi tri APP rieng. Phan cong chi tiet van chua doi chieu MANOP rieng cua dai Can Tho (khong co trong kho tai lieu) nen van giu co nay."
   },
   {
     "id": "pos-vvth-ctr",
@@ -576,6 +576,38 @@
     "ly_do_xac_nhan": "San bay Phan Rang la san bay QUAN SU. Chua xac nhan VATM co bo tri KSVKL truc tai day hay khong, va neu co thi theo van ban nao. Vi tri nay duoc tao de phuc vu mo phong, KHONG duoc dung lam can cu dinh bien khi chua xac nhan."
   },
   {
+    "id": "pos-vvvd-ctr",
+    "icao": "VVVD",
+    "name": "Trực điều hành TWR Vân Đồn (toàn CTR)",
+    "nameEn": "Van Don TWR Controller (whole CTR)",
+    "description": "01 KSVKL dam nhiem TOAN BO khu vuc kiem soat tai san (CTR) Van Don, tu khi tau bay vao CTR den khi ha canh -- bao gom giam sat, phat hien xung dot, huan lenh dan dat/do cao/toc do, sap xep thu tu cat ha canh va hiep dong chuyen giao. San Van Don CHUA co du lieu so do mat dat nen pha lan khong mo phong duoc; phan tai AIRPORT_SURFACE_FEEDBACK se bang 0 cho toi khi co du lieu taxi/gate that.",
+    "taskCodes": [
+      "SURV_SCAN",
+      "TRAFFIC_COUNT_MONITOR",
+      "CONFLICT_CHECK",
+      "STCA_RESPONSE",
+      "VECTOR_OR_DIRECT",
+      "ALTITUDE_CHANGE",
+      "SPEED_CONTROL",
+      "HANDOFF_COORD",
+      "CROSS_SECTOR_COORD",
+      "RUNWAY_SEQUENCE",
+      "WEATHER_DEVIATION",
+      "MILITARY_COORD",
+      "SYSTEM_DEGRADED",
+      "AIRPORT_SURFACE_FEEDBACK"
+    ],
+    "atcoCount": 1,
+    "source": "system_seed",
+    "createdAt": "2026-12-25T00:00:00.000000Z",
+    "updatedAt": "2026-12-25T00:00:00.000000Z",
+    "phamVi": "Toan bo CTR: tu khi tau bay vao CTR den khi ha canh",
+    "nguon": "Quy dinh cua nguoi dung 24/12/2026: tai duoc tinh cho 01 KSVKL trong toan bo khu vuc kiem soat tai san (CTR), tu khi tau bay vao CTR den khi ha canh. O cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don; Quyet dinh 853/QD-CHK), nen mo hinh hoa thanh 01 vi tri dai dien gom day du tac vu thay vi tach EC/PLC.",
+    "chiuTaiATWI": true,
+    "can_xac_nhan": true,
+    "ly_do_xac_nhan": "Nguoi dung XAC NHAN 25/12/2026: Van Don la dai le. Khac voi Cat Bi, Cam Ranh va Phu Quoc -- nhung noi CO phan khu kiem soat tiep can dat tai cho nen vi tri TWR tach bach khoi APP -- Van Don KHONG co APP tai cho (dich vu tiep can do phan khu Cat Bi-Van Don dam nhiem). Vi vay 01 KSVKL tai Van Don lam het viec trong CTR va duoc gan day du bo tac vu, giong Ca Mau chu khong giong Cat Bi. Phan cong chi tiet chua doi chieu MANOP Van Don ban day du."
+  },
+  {
     "id": "pos-vvci-app-ctr",
     "icao": "VVCI",
     "name": "Trực điều hành tiếp cận Cát Bi – Vân Đồn",
@@ -684,31 +716,6 @@
     "name": "Trực điều hành TWR Cát Bi",
     "nameEn": "Cat Bi Tower",
     "description": "Dieu hanh tai san Cat Bi: sap xep thu tu cat/ha canh tren duong CHC, giam sat tau bay trong khu vuc trach nhiem cua dai kiem soat tai san, kiem ca di chuyen mat dat. San Cat Bi CHUA co du lieu so do mat dat nen tai mat dat se bang 0 cho toi khi co du lieu taxi/gate that.",
-    "taskCodes": [
-      "RUNWAY_SEQUENCE",
-      "SURV_SCAN",
-      "TRAFFIC_COUNT_MONITOR",
-      "WEATHER_DEVIATION",
-      "AIRPORT_SURFACE_FEEDBACK",
-      "HANDOFF_COORD",
-      "CROSS_SECTOR_COORD"
-    ],
-    "atcoCount": 1,
-    "source": "system_seed",
-    "createdAt": "2026-12-25T00:00:00.000000Z",
-    "updatedAt": "2026-12-25T00:00:00.000000Z",
-    "phamVi": "Khu vuc trach nhiem dai kiem soat tai san + khu di chuyen",
-    "nguon": "Quy dinh 24/12/2026 (01 nguoi/vi tri). Phan cong chi tiet chua doi chieu MANOP rieng cua tung dai.",
-    "chiuTaiATWI": true,
-    "can_xac_nhan": true,
-    "ly_do_xac_nhan": "Chua co MANOP TWR rieng cua dai nay trong kho tai lieu."
-  },
-  {
-    "id": "pos-vvvd-twr",
-    "icao": "VVVD",
-    "name": "Trực điều hành TWR Vân Đồn",
-    "nameEn": "Van Don Tower",
-    "description": "Dieu hanh tai san Van Don: sap xep thu tu cat/ha canh tren duong CHC, giam sat tau bay trong khu vuc trach nhiem cua dai kiem soat tai san, kiem ca di chuyen mat dat. San Van Don CHUA co du lieu so do mat dat nen tai mat dat se bang 0 cho toi khi co du lieu taxi/gate that.",
     "taskCodes": [
       "RUNWAY_SEQUENCE",
       "SURV_SCAN",
