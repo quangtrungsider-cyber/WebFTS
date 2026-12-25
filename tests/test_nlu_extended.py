@@ -448,8 +448,19 @@ def test_holding_blocks_the_whole_sentence(pipeline):
 
 
 def test_whitelists_stay_consistent():
-    assert ALLOWED_VERBS == {"HDG", "ALT", "SPD", "DCT", "VS", "COM"}
-    assert ADVISORY_VERBS == {"COM"}
+    """Điều PHẢI giữ nguyên khi tập lệnh lớn lên: tập TIỀN TỐ lệnh engine.
+
+    Từ 25/12 có thêm 12 lệnh tại sân/mặt đất, nhưng cả 12 đều chỉ ghi nhận nên
+    `ALLOWED_ENGINE_HEADS` không được nhúc nhích — đó mới là hàng rào thật.
+    """
+    sau_lenh_duong_dai = {"HDG", "ALT", "SPD", "DCT", "VS", "COM"}
+    muoi_hai_lenh_mat_dat = {
+        "CLEARED_TAKEOFF", "CANCEL_TAKEOFF", "CLEARED_LAND", "GO_AROUND",
+        "LINE_UP", "BACKTRACK", "CROSS_RWY", "VACATE", "HOLD_SHORT", "TAXI",
+        "START_UP", "CONTINUE_APPROACH",
+    }
+    assert ALLOWED_VERBS == sau_lenh_duong_dai | muoi_hai_lenh_mat_dat
+    assert ADVISORY_VERBS == {"COM"} | muoi_hai_lenh_mat_dat
     assert ALLOWED_ENGINE_HEADS == {"HDG", "ALT", "SPD", "DCT", "VS", "AT"}
     assert not (ALLOWED_ENGINE_HEADS & FORBIDDEN_COMMANDS)
     # `HOLD` phải nằm trong danh sách đen: nó TẠM DỪNG cả mô phỏng.

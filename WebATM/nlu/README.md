@@ -60,6 +60,8 @@ mà không dùng tới. Phân vai ngôn ngữ trong gói này:
 | `validator.py` | Tầng 3 — điều phối: danh sách trắng, số hiệu tàu bay, hàng rào cuối |
 | `rules.py` | Tầng 3 — luật của bốn lệnh gốc + dựng chuỗi lệnh engine |
 | `rules_advanced.py` | Tầng 3 — luật của nhóm mở rộng: tốc độ lên/xuống, tần số, điều kiện |
+| `ground.py` | Tầng 1 — bảng mẫu thoại nhóm tại sân/mặt đất ("nghe thấy gì") |
+| `ground_rules.py` | Tầng 3+4 — kiểm chứng và câu đọc lại nhóm tại sân/mặt đất ("có cho phép không, đọc lại thế nào") |
 | `context.py` | Bối cảnh cho tầng 3: `TrafficSnapshot` (phiên mô phỏng), `NavigationData` (điểm trọng yếu) |
 | `readback.py` | Tầng 4 — câu đọc lại |
 | `__init__.py` | Mặt tiền `NluPipeline` ghép bốn tầng |
@@ -76,7 +78,8 @@ hơn: **cùng một câu luôn cho cùng một kết quả**. LLM chỉ còn vi�
 
 ## 2. Tập lệnh được phép (danh sách trắng HẸP)
 
-Sáu loại ý định. Mọi thứ khác bị từ chối.
+Mười tám loại ý định: **sáu** lệnh tác động lên tàu bay (bảng ngay dưới) và
+**mười hai** lệnh tại sân/mặt đất chỉ ghi nhận (mục 2b). Mọi thứ khác bị từ chối.
 
 | Ý định | Chuỗi engine sinh ra | Ví dụ câu huấn lệnh |
 |---|---|---|
@@ -106,6 +109,64 @@ Tầng 1 nhận được cả:
 * mệnh đề điều kiện đặt ở đầu câu hoặc giữa câu — chỉ những mệnh đề đứng **sau**
   nó mới bị trì hoãn ("descend FL200 after passing DOVIN speed 250" → độ cao có
   hiệu lực ngay, tốc độ chờ qua DOVIN).
+
+## 2b. Nhóm tại sân / mặt đất — mười hai lệnh chỉ GHI NHẬN
+
+Nguồn của tập lệnh này không phải sách thoại mà là **thoại thật**:
+`tools/trich_huan_lenh_thuc_te.py` trích 4.102 lượt thoại tiếng Anh từ 115 bản
+chép ghi âm trong hồ sơ điều tra sự cố, trong đó 1.799 lượt là của kiểm soát
+viên, rồi đếm tần suất từng họ huấn lệnh ra
+`FTS Server/data/huan_lenh_thuc_te.json`. Kết quả cho thấy sáu lệnh ban đầu chỉ
+phủ 853/1.799 lượt, và **mười hai họ dưới đây đều có tần suất cao hơn `SPD`**
+(20 lượt) mà lớp này đã phục vụ từ đầu.
+
+| Ý định | Lượt đếm được | Ví dụ câu thật | Readback |
+|---|---:|---|---|
+| `HOLD_SHORT` | 107 | "HVN1441 hold possition" · "hold short of RWY35R" | "holding position" |
+| `TAXI` | 95 | "VJC423 taxi to stand 6A via N4 and N5" | "taxi to stand 6A via N4 N5" |
+| `VACATE` | 90 | "PIC6150 vacate RWY via G3" | "vacate via G3" |
+| `CLEARED_LAND` | 60 | "PIC6150 wind 240 6kt RWY20L clear to land" | "runway two zero left cleared to land" |
+| `CONTINUE_APPROACH` | 55 | "PIC6150 continue approach RWY20L" | "continue approach runway two zero left" |
+| `START_UP` | 33 | "HVN1423 start up approve" · "push back approved face south" | "start up approved" |
+| `CLEARED_TAKEOFF` | 32 | "VJC651 wind 360 degree 14 kt RWY35R clear for take off" | "runway three five right cleared for take-off" |
+| `LINE_UP` | 31 | "VJC651 line up RWY35R via E" | "line up runway three five right via E" |
+| `GO_AROUND` | 28 | "HVN128 go around" | "going around" |
+| `CROSS_RWY` | 22 | "VJC651 cross RWY35R" | "cross runway three five right" |
+| `BACKTRACK` | 11 | "VJC423 backtrack at the end" | "backtrack" |
+| `CANCEL_TAKEOFF` | 3 | "cancel take off" | "cancel take-off" |
+
+**Cả mười hai đều `engine_command = None`, `advisory = True`.** Ba phép đo trên
+engine thật (`tests/test_nlu_headless_ground.py`) là căn cứ:
+
+1. Rà cả 206 lệnh của engine: không có `LAND`, `TAKEOFF`, `LINEUP`, `BACKTRACK`,
+   `VACATE`, `HOLDSHORT`, `STARTUP`, `PUSHBACK`, `GOAROUND`, `CROSS`.
+2. `TAXI` thì **có** — và đó mới là chỗ nguy hiểm. Nó là công tắc **toàn cục**
+   của plugin AREA (`TAXI ON/OFF [alt]`, tham số kiểu bool), không phải huấn
+   lệnh lăn. Đo: `TAXI VJC651 E` → engine từ chối với lý do "Could not parse
+   VJC651 as bool". Vì vậy `TAXI`/`TAXION`/`TAXIOFF`/`TAXIROUTE` nằm trong
+   `FORBIDDEN_COMMANDS` làm hàng rào thứ hai.
+3. `TAXION acid [spd] [length_m]` (`plugins/surfacetaxi.py`) là lệnh lăn theo
+   tàu bay duy nhất, nhưng chỉ nhận tốc độ và chiều dài — **tên đường lăn trong
+   huấn lệnh không có chỗ nào để đi vào engine**. Lộ trình lăn thật phải nạp sẵn
+   bằng `TAXIROUTE` + `PCALL` từ tệp kịch bản, tức là thứ dựng trước chứ không
+   phải một huấn lệnh xác nhận một lần.
+
+Bắn cả loạt chuỗi lệnh "trông như huấn lệnh mặt đất" vào engine: toàn bộ ô điều
+khiển (`selalt`, `selspd`, `hdg`, `swlnav`, `swvnav`) không đổi, không tàu bay
+nào biến mất. Nên câu readback của nhóm này **luôn** kèm cảnh báo tiếng Việt nói
+thẳng rằng tàu bay sẽ không chuyển động.
+
+Ba điểm khác biệt so với nhóm đường dài:
+
+* **Không lệnh nào nhận mệnh đề điều kiện** — không có chuỗi lệnh engine nào để
+  trì hoãn. Riêng cất cánh, hạ cánh và huỷ cất cánh còn bị cấm dứt khoát bởi
+  TLKT Đài KSKL Cà Mau PB04 mục 1.3 (xem `VERB_CAM_DIEU_KIEN`).
+* **`CLEARED_TAKEOFF`, `CLEARED_LAND`, `CROSS_RWY` bắt buộc nêu số hiệu đường
+  CHC**; thiếu thì từ chối, không tự điền hộ. Các lệnh còn lại thì đường CHC đã
+  rõ trong ngữ cảnh vì tàu bay đang ở ngay trên nó.
+* **Tầng 2 (LLM) không được xuất lệnh nhóm này** (`LLM_VERBS` hẹp hơn
+  `ALLOWED_VERBS`): ngữ pháp thoại mặt đất cực kỳ khuôn mẫu nên tầng 1 phủ hết,
+  đưa vào lược đồ của mô hình chỉ tạo thêm chỗ để nó đoán sai.
 
 ### Engine KHÔNG hỗ trợ — nhận ra rồi từ chối kèm lý do
 

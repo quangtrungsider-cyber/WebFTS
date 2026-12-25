@@ -16,7 +16,15 @@ from typing import Any
 
 from .context import NavigationData
 from .rules_advanced import check_altitude_rate
-from .schema import FORBIDDEN_COMMANDS, Intent, Issue, Verb, error, warning
+from .schema import (
+    ADVISORY_VERBS,
+    FORBIDDEN_COMMANDS,
+    Intent,
+    Issue,
+    Verb,
+    error,
+    warning,
+)
 
 _FIX_RE = re.compile(r"^[A-Z][A-Z0-9]{1,5}$")
 
@@ -42,12 +50,19 @@ GENERIC_SPEED_RANGE_KT = (100, 350)
 def _render_base(intent: Intent) -> str | None:
     """Chuỗi lệnh engine cho riêng phần hành động, CHƯA bọc điều kiện.
 
-    Trả về None cho lệnh chỉ GHI NHẬN (`COM`) — engine không có khái niệm tần số
-    nên không có gì để gửi. Xem `rules_advanced.COM_ADVISORY`.
+    Trả về None cho MỌI lệnh chỉ GHI NHẬN (`ADVISORY_VERBS`): `COM` vì engine
+    không có khái niệm tần số, và cả nhóm tại sân/mặt đất vì engine không có lệnh
+    nào nhận được nội dung của chúng. Xem `rules_advanced.COM_ADVISORY` và
+    `ground.GROUND_ADVISORY`.
+
+    Kiểm theo TẬP `ADVISORY_VERBS` chứ không liệt từng lệnh: thêm một lệnh ghi
+    nhận mới mà quên sửa chỗ này thì nó rơi xuống nhánh cuối và bị dựng thành
+    `DCT <tàu bay> None` — chuỗi lệnh sai nhưng vẫn lọt hàng rào tiền tố, vì
+    `DCT` nằm trong danh sách trắng.
     """
     cs = intent.callsign
     p = intent.params
-    if intent.verb is Verb.COM:
+    if intent.verb.value in ADVISORY_VERBS:
         return None
     if intent.verb is Verb.HDG:
         return f"HDG {cs} {int(p['heading_deg'])}"

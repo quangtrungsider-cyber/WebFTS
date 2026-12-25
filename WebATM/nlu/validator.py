@@ -49,6 +49,8 @@ from collections.abc import Sequence
 from typing import Any
 
 from .context import AirwayNavigationData, NavigationData, TrafficSnapshot
+from .ground import GROUND_VERBS
+from .ground_rules import check_ground, reject_conditional
 from .rules import (
     ALTITUDE_RANGE_FT,
     FLIGHT_LEVEL_RANGE,
@@ -189,15 +191,20 @@ def validate(
         )
     elif intent.verb is Verb.COM:
         check_communication(params, issues)
+    elif intent.verb in GROUND_VERBS:
+        check_ground(intent.verb, params, issues)
     else:
         _check_direct(params, issues, navdata, traffic.route_of(callsign))
 
     # 3b. Mệnh đề điều kiện (nếu có) kiểm SAU phần hành động: điểm điều kiện là
     #     một ràng buộc độc lập với trị số của lệnh gốc.
     if params.get("at_fix"):
-        check_conditional(
-            intent.verb, params, issues, navdata, traffic.route_of(callsign)
-        )
+        if intent.verb in GROUND_VERBS:
+            issues.append(reject_conditional(intent.verb))
+        else:
+            check_conditional(
+                intent.verb, params, issues, navdata, traffic.route_of(callsign)
+            )
     intent.params = params
 
     if any(i.severity.value == "error" for i in issues):

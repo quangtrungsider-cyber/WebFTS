@@ -36,6 +36,14 @@ dev = [
 where = ["."]
 include = ["WebATM*"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "headless: chạy engine Vatm-Engine thật (chậm, vài phút). Bỏ qua bằng -m 'not headless'",
+    "stt: cần mô hình Whisper đã tải + giọng đọc thật trên máy. Bỏ qua bằng -m 'not stt'",
+]
+
 [tool.ruff]
 line-length = 88
 target-version = "py313"

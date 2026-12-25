@@ -45,6 +45,11 @@ _NOT_AIRLINE_PREFIX: frozenset[str] = frozenset(
         "FL", "FT", "KT", "KTS", "NM", "KM", "UTC", "FPM",
         "TO", "AT", "ON", "IN", "BY", "OF", "AND", "THE",
         "HDG", "ALT", "SPD", "DCT", "VS", "COM",
+        # Nhóm huấn lệnh tại sân sinh ra những cụm trông y hệt số hiệu tàu bay:
+        # "RWY35R" tách ra là tiền tố RWY + "35R", "CAT I" thành CAT + số. Hàng
+        # rào chính vẫn là việc mẫu động từ được che trước khi dò số hiệu; đây là
+        # hàng rào thứ hai cho những câu mà mẫu không khớp trọn vẹn.
+        "RWY", "RUNWAY", "CAT", "TWY", "TAXIWAY", "QNH", "SQ", "DME",
     }
 )
 

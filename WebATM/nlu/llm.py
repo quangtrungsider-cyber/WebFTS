@@ -30,8 +30,8 @@ from typing import Any
 
 from .llm_schema import LLM_INTENT_SCHEMA, SYSTEM_PROMPT
 from .schema import (
-    ALLOWED_VERBS,
     FORBIDDEN_COMMANDS,
+    LLM_VERBS,
     Intent,
     Issue,
     Source,
@@ -313,7 +313,11 @@ def _command_from_payload(item: Any, text: str) -> Intent:
     if not isinstance(item, dict):
         raise ValueError("Phần tử trong 'commands' không phải đối tượng JSON.")
     verb_raw = str(item.get("verb", "")).upper()
-    if verb_raw not in ALLOWED_VERBS:
+    # Kiểm theo `LLM_VERBS` chứ KHÔNG theo `ALLOWED_VERBS`: nhóm huấn lệnh tại
+    # sân/mặt đất cố ý vắng mặt trong lược đồ của mô hình (ngữ pháp khuôn mẫu
+    # nên tầng 1 phủ hết), nên nếu mô hình vẫn tự ý xuất một lệnh nhóm đó thì
+    # đó là dấu hiệu nó đang đoán — phải từ chối, không nhận bừa.
+    if verb_raw not in LLM_VERBS:
         raise ValueError(f"Lệnh '{verb_raw}' không nằm trong danh sách cho phép.")
     verb = Verb(verb_raw)
 

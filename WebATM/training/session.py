@@ -333,9 +333,12 @@ class TrainingSession:
 
         results = []
         for command in commands:
-            # Lệnh chỉ GHI NHẬN (chuyển tần số) không có chuỗi lệnh engine — xem
-            # `WebATM/nlu/rules_advanced.COM_ADVISORY`. Gửi chuỗi rỗng xuống node
-            # huấn luyện thì vừa vô nghĩa vừa báo cáo sai là "đã phát lệnh".
+            # Lệnh chỉ GHI NHẬN không có chuỗi lệnh engine: chuyển tần số (xem
+            # `WebATM/nlu/rules_advanced.COM_ADVISORY`) và cả nhóm huấn lệnh tại
+            # sân/mặt đất (xem `WebATM/nlu/ground.GROUND_ADVISORY`). Gửi chuỗi
+            # rỗng xuống node huấn luyện thì vừa vô nghĩa vừa báo cáo sai là "đã
+            # phát lệnh". Kiểm theo cờ `advisory` nên thêm lệnh ghi nhận mới
+            # không phải đụng vào đây.
             if command.advisory:
                 results.append(
                     {

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Trích tập huấn lệnh THẬT từ các bản chép ghi âm thoại vô tuyến.
 
 Nguồn là hồ sơ điều tra sự cố — KHÔNG nằm trong kho mã và KHÔNG được sao chép
@@ -237,7 +236,7 @@ def doc_gio(raw: str) -> str | None:
     t = re.sub(r"\s+", "", (raw or "").strip())
     if not t:
         return None
-    for i, rx in enumerate(_RE_GIO):
+    for rx in _RE_GIO:
         m = rx.fullmatch(t)
         if not m:
             continue
@@ -309,7 +308,6 @@ def doc_docx(duong_dan: str, nhan: str) -> tuple[list[Luot], list[str]]:
     for bang in doc.tables:
         for row in bang.rows:
             o = _o_duy_nhat(row)
-            o = [x for x in o]
             if not any(o):
                 continue
             if len(o) == 1:
@@ -460,9 +458,9 @@ def doc_het(ung_vien: list[tuple[str, str, str]]) -> tuple[list[Luot], list[str]
     luot: list[Luot] = []
     loi: list[str] = []
     for dd, duoi, nhan in ung_vien:
-        l, e = doc_docx(dd, nhan) if duoi == ".docx" else doc_pdf(dd, nhan)
-        luot.extend(l)
-        loi.extend(e)
+        them, canh_bao = doc_docx(dd, nhan) if duoi == ".docx" else doc_pdf(dd, nhan)
+        luot.extend(them)
+        loi.extend(canh_bao)
     return luot, loi
 
 

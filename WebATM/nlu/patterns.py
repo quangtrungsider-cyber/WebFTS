@@ -18,6 +18,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from .ground import GROUND_BARE_KEYWORDS, GROUND_PATTERNS
 from .schema import Verb
 
 # ---------------------------------------------------------------------------
@@ -215,6 +216,12 @@ PATTERNS: tuple[tuple[Verb, re.Pattern[str], Any], ...] = (
         re.compile(r"\b(?:CONTACT|MONITOR)\s+(?P<fac>[A-Z][A-Z ]{2,40}?)\s*$"),
         _com_params,
     ),
+    # --- Nhóm tại sân / mặt đất ------------------------------------------
+    # Đặt CUỐI bảng có chủ ý: nhóm này toàn mẫu dài và đặc trưng (có từ khoá
+    # riêng như TAKE OFF, LINE UP, VACATE), nên không có nguy cơ nuốt mất mẫu
+    # của nhóm đường dài; ngược lại, để trước thì mẫu "CONTINUE APPROACH RWY20L"
+    # có thể tranh chấp vị trí với các mẫu ALT/SPD ở ngay sau nó trong cùng câu.
+    *GROUND_PATTERNS,
 )
 
 #: Từ khoá "trần" — có mặt nghĩa là người dùng ĐỊNH ra lệnh đó nhưng thiếu trị
@@ -226,6 +233,7 @@ BARE_KEYWORDS: tuple[tuple[Verb, re.Pattern[str]], ...] = (
     (Verb.DCT, re.compile(r"\b(?:DIRECT)\b")),
     (Verb.VS, re.compile(rf"\b(?:EXPEDITE|RATE\s+OF\s+\w+|{_FPM_UNIT})\b")),
     (Verb.COM, re.compile(r"\b(?:CONTACT|MONITOR\s+FREQUENCY|FREQUENCY)\b")),
+    *GROUND_BARE_KEYWORDS,
 )
 
 # ---------------------------------------------------------------------------
@@ -234,8 +242,14 @@ BARE_KEYWORDS: tuple[tuple[Verb, re.Pattern[str]], ...] = (
 
 #: Vòng chờ. Engine KHÔNG có lệnh vòng chờ (xem `rules_advanced`), nên mẫu này
 #: chỉ để nhận ra ý định rồi từ chối kèm lý do, thay vì trả về "không hiểu".
+#: `(?!…)` loại ba cách nói MẶT ĐẤT bắt đầu bằng cùng chữ "hold": "hold short",
+#: "hold position" và "holding point" (xem `ground.py`). Thiếu nó thì một câu
+#: mặt đất chưa đủ tham số — ví dụ "hold short" không nêu điểm — sẽ bị chặn ở
+#: nhánh vòng chờ (`parse()` xét vòng chờ TRƯỚC mọi thứ khác) và kiểm soát viên
+#: nhận được một lý do từ chối hoàn toàn sai: "engine không có vòng chờ", trong
+#: khi lỗi thật chỉ là thiếu tên điểm chờ.
 HOLDING_RE = re.compile(
-    r"\b(?:ENTER\s+(?:THE\s+)?)?HOLD(?:ING)?\b"
+    r"\b(?:ENTER\s+(?:THE\s+)?)?HOLD(?:ING)?\b(?!\s+(?:SHORT|POS|POINT))"
     r"(?:\s+(?:PATTERN|AS\s+PUBLISHED))?"
     r"(?:\s+(?:AT|OVER|ABOVE)\s+(?P<fix>[A-Z][A-Z0-9]{1,5}))?"
 )

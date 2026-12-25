@@ -40,11 +40,49 @@ class Verb(StrEnum):
     #: Chuyển tần số / liên lạc — KHÔNG có lệnh engine tương ứng, chỉ GHI NHẬN.
     COM = "COM"
 
+    # --- Nhóm tại sân / mặt đất ------------------------------------------
+    # Mười hai lệnh dưới đây đều KHÔNG có lệnh engine tương ứng; cơ sở đo đạc
+    # và lý do nằm ở `ground.py`. Tập lệnh chọn theo tần suất ĐẾM ĐƯỢC trên
+    # 1.799 lượt phát thật của kiểm soát viên, xem
+    # `FTS Server/data/huan_lenh_thuc_te.json`.
+    CLEARED_TAKEOFF = "CLEARED_TAKEOFF"
+    CANCEL_TAKEOFF = "CANCEL_TAKEOFF"
+    CLEARED_LAND = "CLEARED_LAND"
+    GO_AROUND = "GO_AROUND"
+    LINE_UP = "LINE_UP"
+    BACKTRACK = "BACKTRACK"
+    CROSS_RWY = "CROSS_RWY"
+    VACATE = "VACATE"
+    HOLD_SHORT = "HOLD_SHORT"
+    TAXI = "TAXI"
+    START_UP = "START_UP"
+    CONTINUE_APPROACH = "CONTINUE_APPROACH"
+
 
 ALLOWED_VERBS: frozenset[str] = frozenset(v.value for v in Verb)
 
+#: Tập lệnh tầng 2 (LLM) được phép xuất — CỐ Ý hẹp hơn `ALLOWED_VERBS`.
+#: Nhóm tại sân/mặt đất có ngữ pháp cực kỳ khuôn mẫu nên tầng 1 phủ 100%; đưa
+#: thêm 12 lệnh vào lược đồ của mô hình chỉ tạo thêm chỗ để nó đoán sai, mà
+#: những lệnh ấy lại không có tác dụng gì lên engine để bù lại.
+LLM_VERBS: frozenset[str] = frozenset(
+    {Verb.HDG.value, Verb.ALT.value, Verb.SPD.value, Verb.DCT.value,
+     Verb.VS.value, Verb.COM.value}
+)
+
 #: Ý định không sinh chuỗi lệnh engine nào (lệnh "ghi nhận").
-ADVISORY_VERBS: frozenset[str] = frozenset({Verb.COM.value})
+ADVISORY_VERBS: frozenset[str] = frozenset(
+    {Verb.COM.value}
+    | {
+        v.value
+        for v in (
+            Verb.CLEARED_TAKEOFF, Verb.CANCEL_TAKEOFF, Verb.CLEARED_LAND,
+            Verb.GO_AROUND, Verb.LINE_UP, Verb.BACKTRACK, Verb.CROSS_RWY,
+            Verb.VACATE, Verb.HOLD_SHORT, Verb.TAXI, Verb.START_UP,
+            Verb.CONTINUE_APPROACH,
+        )
+    }
+)
 
 #: Tiền tố hợp lệ của chuỗi lệnh engine. `AT` có mặt vì huấn lệnh điều kiện bọc
 #: lệnh gốc lại; `COM` vắng mặt vì nó không sinh chuỗi lệnh nào.
@@ -79,6 +117,14 @@ FORBIDDEN_COMMANDS: frozenset[str] = frozenset(
         "ASAS",
         "CDMETHOD",
         "RESOMETHOD",
+        # `TAXI` của engine là công tắc TOÀN CỤC của plugin AREA (`TAXI ON/OFF`,
+        # kiểu tham số bool), KHÔNG phải huấn lệnh lăn — xem `ground.py`. Để ở
+        # đây làm hàng rào thứ hai: nếu mai này ai đó nới `ALLOWED_VERBS` cho
+        # nhóm mặt đất, chuỗi lệnh vẫn không thể chạm vào công tắc chung ấy.
+        "TAXI",
+        "TAXION",
+        "TAXIOFF",
+        "TAXIROUTE",
     }
 )
 

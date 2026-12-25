@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+from .ground_rules import READBACK_BUILDERS
 from .lexicon import digits_to_words
 from .schema import Readback, ValidatedCommand, Verb
 
@@ -97,6 +98,9 @@ _BUILDERS = {
     Verb.DCT: _dct_phrase,
     Verb.VS: _vs_phrase,
     Verb.COM: _com_phrase,
+    # Nhóm tại sân/mặt đất dựng câu readback ở `ground_rules.py`, cùng chỗ với
+    # luật kiểm chứng của nó — xem phần đầu tệp đó để biết vì sao gom lại.
+    **READBACK_BUILDERS,
 }
 
 
