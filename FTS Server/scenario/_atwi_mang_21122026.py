@@ -66,9 +66,27 @@ def main() -> None:
         dinh_ngay1 = max(ngay1, key=lambda w: w["atwiPercentChuaKep"]) if ngay1 else None
         # Vi tri KSVKL co tai cao nhat (tri so tra loi "nguoi NAY co qua tai
         # khong", khac voi ATWI gop giả định 01 KSVKL lam tat ca).
-        vt = [p for p in r["positions"] if p["hasMappedTasks"]]
-        vt_dinh = max(vt, key=lambda p: p["peakAtwiPercentChuaKep"]) if vt else None
-        vt_ky = max(vt, key=lambda p: p["overallAtwiPercentChuaKep"]) if vt else None
+        # Tinh lai tai tung vi tri CHI TREN NGAY 21/12 cho khop voi bang chinh:
+        # tri so trong `r["positions"]` tinh tren ca 33 gio kich ban.
+        vt = []
+        for p in r["positions"]:
+            if not p["hasMappedTasks"]:
+                continue
+            ds = [pr for w in ngay1 for pr in w["positionResults"]
+                  if pr["positionId"] == p["positionId"]]
+            if not ds:
+                continue
+            tai = sum(x["totalSeconds"] for x in ds)
+            suc = sum(x["availableCapacitySec"] for x in ds)
+            pct = tai / suc * 100 if suc else 0.0
+            i_dinh = max(range(len(ds)), key=lambda i: ds[i]["atwiPercentChuaKep"])
+            vt.append({**p, "pct_ngay1": pct,
+                       "dinh_ngay1": ds[i_dinh]["atwiPercentChuaKep"],
+                       "gio_dinh_ngay1": ngay1[i_dinh]["timestampLabel"],
+                       "muc_ngay1": ("critical" if pct >= 85 else "high" if pct >= 75
+                                     else "watch" if pct >= 60 else "normal")})
+        vt_dinh = max(vt, key=lambda p: p["dinh_ngay1"]) if vt else None
+        vt_ky = max(vt, key=lambda p: p["pct_ngay1"]) if vt else None
         tong.append({
             "icao": icao,
             "so_chuyen": plan["tong"]["chuyen"],
@@ -90,15 +108,18 @@ def main() -> None:
             "so_cua_so_ngay_21": len(ngay1), "so_cua_so_ngay_22": len(ngay2),
             "atwi_gop_ca_kich_ban": r["overallAtwiPercentChuaKep"],
             "vi_tri_tai_cao_nhat_toan_ky": (
-                {"ten": vt_ky["positionName"],
-                 "pct": vt_ky["overallAtwiPercentChuaKep"],
-                 "muc": vt_ky["overallBand"], "ksvkl": vt_ky["atcoCount"]}
+                {"ten": vt_ky["positionName"], "pct": round(vt_ky["pct_ngay1"], 2),
+                 "muc": vt_ky["muc_ngay1"], "ksvkl": vt_ky["atcoCount"]}
                 if vt_ky else None),
             "vi_tri_dinh": (
-                {"ten": vt_dinh["positionName"],
-                 "pct": vt_dinh["peakAtwiPercentChuaKep"],
-                 "gio": vt_dinh["peakTimeLabel"], "ksvkl": vt_dinh["atcoCount"]}
+                {"ten": vt_dinh["positionName"], "pct": vt_dinh["dinh_ngay1"],
+                 "gio": vt_dinh["gio_dinh_ngay1"], "ksvkl": vt_dinh["atcoCount"]}
                 if vt_dinh else None),
+            "tai_tung_vi_tri": [
+                {"ten": p["positionName"], "ksvkl": p["atcoCount"],
+                 "pct": round(p["pct_ngay1"], 2), "muc": p["muc_ngay1"],
+                 "dinh": p["dinh_ngay1"], "gio_dinh": p["gio_dinh_ngay1"]}
+                for p in sorted(vt, key=lambda x: -x["pct_ngay1"])],
             "nap_lo_trinh_waypoint": r["waypointNapLoTrinh"],
             "xung_dot_cap": sum(w["conflictCount"] for w in r["timeseries"]),
             "heavy": r["heavyWakeCount"], "medium": r["mediumWakeCount"],
@@ -121,7 +142,7 @@ def main() -> None:
               f"{dinh_ngay1['timestampLabel'] if dinh_ngay1 else '-'} | "
               f"{len(pos)} vi tri"
               + (f" | nang nhat: {vt_dinh['positionName'][:32]} "
-                 f"{vt_dinh['peakAtwiPercentChuaKep']:.0f}%" if vt_dinh else ""))
+                 f"{vt_dinh['dinh_ngay1']:.0f}%" if vt_dinh else ""))
 
     tong.sort(key=lambda x: -x["so_chuyen"])
     (RA_DIR / "ATWI-TONGHOP.json").write_text(json.dumps({

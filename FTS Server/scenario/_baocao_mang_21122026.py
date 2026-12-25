@@ -208,6 +208,23 @@ def main() -> None:
             ky["ten"] if ky else "—", f"{ky['pct']:.1f} %" if ky else "—",
             di["ten"] if di else "—",
             f"{di['pct']:.1f} % ({di['gio']})" if di else "—"])
+    for x in nhieu:
+        d.add_paragraph(f"{x['icao']} — {ten.get(x['icao'], '')}: tải từng vị trí "
+                        f"(ngày 21/12)", style="List Bullet")
+        tb2 = d.add_table(rows=1, cols=4)
+        tb2.style = "Light List Accent 1"
+        for o, v in zip(tb2.rows[0].cells, ["Vị trí trực", "ATWI toàn kỳ",
+                                           "ATWI đỉnh (giờ)", "Mức tải"]):
+            o.text = ""
+            r = o.paragraphs[0].add_run(v)
+            r.bold = True
+            r.font.size = Pt(9)
+        for p in x.get("tai_tung_vi_tri", []):
+            hang = dong_bang(tb2, [p["ten"], f"{p['pct']:.1f} %",
+                                   f"{p['dinh']:.1f} % ({p['gio_dinh']})",
+                                   MUC_VN[p["muc"]]], co=9)
+            hang.cells[3].paragraphs[0].runs[0].font.color.rgb = MAU_MUC[p["muc"]]
+
     chua = sum(x["so_vi_tri_chua_anh_xa"] for x in san)
     if chua:
         d.add_paragraph(
