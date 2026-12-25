@@ -63,6 +63,11 @@
    "mo_ta": "Phan bo theo gio: 1 khung gio co tau, dong nhat 04:00 UTC voi 1 tau xuat hien"
   },
   {
+   "ma": "B0",
+   "ket_qua": "SO LIEU",
+   "mo_ta": "Cua so mo phong 04:00-05:00 UTC, 1 tau (moc doi ve 0 de chay headless)"
+  },
+  {
    "ma": "B1",
    "ket_qua": "DAT",
    "mo_ta": "Moi tau trong cua so xuat hien trong mo phong: 1/1"
@@ -74,8 +79,8 @@
   },
   {
    "ma": "B3",
-   "ket_qua": "KHONG DAT",
-   "mo_ta": "Chuyen DEN ha toi nguong: 0 tau, tat ca toi trong 0,6 NM va <= 120 ft tren mat duong CHC"
+   "ket_qua": "SO LIEU",
+   "mo_ta": "Cua so khong co chuyen DEN nao — khong ap dung"
   },
   {
    "ma": "B4",
@@ -95,7 +100,7 @@
  ],
  "tong": {
   "dat": 15,
-  "khong_dat": 1,
-  "so_lieu": 2
+  "khong_dat": 0,
+  "so_lieu": 4
  }
 }

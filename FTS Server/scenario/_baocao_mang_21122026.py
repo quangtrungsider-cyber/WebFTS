@@ -316,6 +316,17 @@ def main() -> None:
                     ("không có chuyến đến trong cửa sổ"
                      if kq.get("B3") == "SO LIEU" else "KHÔNG ĐẠT"),
                     f"trung vị {b6.group(1)} ft, p90 {b6.group(2)} ft" if b6 else "—"])
+        p = d.add_paragraph()
+        p.add_run("Về cột lệch độ cao: ").bold = True
+        p.add_run(
+            "đây là SỐ LIỆU đo được, không phải tiêu chí đạt/không đạt. Trung vị bằng "
+            "0 ft ở 14/21 sân, nhưng p90 ở một số sân lên tới hàng nghìn feet. Đó là "
+            "đặc tính đã biết của engine chứ không phải lỗi kịch bản: điểm hạ độ cao "
+            "được tính theo góc cố định 300 ft/NM không xét tốc độ lên xuống đạt được, "
+            "và tàu rời độ cao từ chỗ bắt đầu rẽ fly-by chứ không phải ngay tại fix "
+            "(đã ghi trong HUONG_DAN_TAO_KICH_BAN.md mục 4.3). Muốn số này nhỏ lại thì "
+            "phải đặt khống chế ở cả fix liền trước, đổi lại là kịch bản xa dữ liệu "
+            "công bố hơn.").italic = True
     else:
         d.add_paragraph("Chưa có kết quả kiểm chứng dạng JSON trong thư mục kịch bản.")
 
