@@ -51,12 +51,15 @@ mà không dùng tới. Phân vai ngôn ngữ trong gói này:
 
 | Tệp | Vai trò |
 |---|---|
-| `schema.py` | Lược đồ dùng chung: `Verb`, `Intent`, `Issue`, `ParseOutcome`, danh sách trắng/đen, lược đồ JSON cho LLM |
-| `lexicon.py` | Từ vựng + chuẩn hoá: bảng chữ cái ICAO, số đọc rời |
-| `grammar.py` | Tầng 1 — bộ phân tích tất định |
+| `schema.py` | Lược đồ dùng chung: `Verb`, `Intent`, `Issue`, `ParseOutcome`, danh sách trắng/đen |
+| `lexicon.py` | Từ vựng + chuẩn hoá: bảng chữ cái ICAO, số đọc rời, dấu thập phân của tần số |
+| `patterns.py` | Tầng 1 — bảng mẫu thoại (phần DỮ LIỆU: thêm cách nói mới chỉ sửa ở đây) |
+| `grammar.py` | Tầng 1 — lắp ráp: dò số hiệu, gộp mệnh đề, gắn điều kiện, chặn mâu thuẫn |
+| `llm_schema.py` | Tầng 2 — câu nhắc hệ thống + lược đồ JSON nghiêm ngặt |
 | `llm.py` | Tầng 2 — `LLMProvider` trừu tượng + 3 cài đặt sẵn |
 | `validator.py` | Tầng 3 — điều phối: danh sách trắng, số hiệu tàu bay, hàng rào cuối |
-| `rules.py` | Tầng 3 — luật của từng lệnh + dựng chuỗi lệnh engine |
+| `rules.py` | Tầng 3 — luật của bốn lệnh gốc + dựng chuỗi lệnh engine |
+| `rules_advanced.py` | Tầng 3 — luật của nhóm mở rộng: tốc độ lên/xuống, tần số, điều kiện |
 | `context.py` | Bối cảnh cho tầng 3: `TrafficSnapshot` (phiên mô phỏng), `NavigationData` (điểm trọng yếu) |
 | `readback.py` | Tầng 4 — câu đọc lại |
 | `__init__.py` | Mặt tiền `NluPipeline` ghép bốn tầng |
@@ -73,23 +76,43 @@ hơn: **cùng một câu luôn cho cùng một kết quả**. LLM chỉ còn vi�
 
 ## 2. Tập lệnh được phép (danh sách trắng HẸP)
 
-Chỉ bốn lệnh. Mọi thứ khác bị từ chối.
+Sáu loại ý định. Mọi thứ khác bị từ chối.
 
-| Lệnh | Chuỗi engine sinh ra | Ví dụ câu huấn lệnh |
+| Ý định | Chuỗi engine sinh ra | Ví dụ câu huấn lệnh |
 |---|---|---|
 | `HDG` | `HDG VJC890 234` | "VJC890 turn left heading 234" |
 | `ALT` | `ALT HVN307 FL090` | "HVN307 descend flight level 090" |
+| `ALT` + tốc độ | `ALT HVN307 FL200 -1500` | "HVN307 descend flight level 200 rate of descent 1500 feet per minute" |
 | `SPD` | `SPD QTR970 180` | "QTR970 reduce speed 180 knots" |
 | `DCT` | `DCT KAL470 DOVIN` | "KAL470 direct DOVIN" |
+| `VS` | `VS KAL470 -3000` | "KAL470 descend at 3000 feet per minute" |
+| `COM` | **không có** (chỉ ghi nhận) | "KAL470 contact Ho Chi Minh Control on 125.5" |
+
+Bốn ý định có tác dụng lên tàu bay còn nhận thêm **mệnh đề điều kiện**:
+
+| Điều kiện | Chuỗi engine sinh ra | Ví dụ |
+|---|---|---|
+| `at_fix` | `AT KAL470 DOVIN DO ALT KAL470 FL200` | "KAL470 after passing DOVIN descend flight level 200" |
 
 Tầng 1 nhận được cả:
 
 * số hiệu viết thẳng (`VJC890`) lẫn đọc theo bảng chữ cái ICAO
   ("victor juliett charlie eight nine zero");
 * trị số viết thẳng (`234`) lẫn đọc rời ("two three four", "zero niner zero");
-* đơn vị `feet` / `FL` / `knots`;
+* tần số viết thẳng (`125.5`) lẫn đọc theo thoại ("one two five decimal five");
+* đơn vị `feet` / `FL` / `knots` / `feet per minute`;
 * nhiều mệnh đề trong một câu cho **cùng một** tàu bay
-  ("VJC890 turn left heading 234 descend flight level 090" → 2 lệnh).
+  ("VJC890 turn left heading 234 descend flight level 090" → 2 lệnh);
+* mệnh đề điều kiện đặt ở đầu câu hoặc giữa câu — chỉ những mệnh đề đứng **sau**
+  nó mới bị trì hoãn ("descend FL200 after passing DOVIN speed 250" → độ cao có
+  hiệu lực ngay, tốc độ chờ qua DOVIN).
+
+### Engine KHÔNG hỗ trợ — nhận ra rồi từ chối kèm lý do
+
+| Nhóm | Vì sao |
+|---|---|
+| **Vòng chờ** (holding) | Engine không có lệnh vòng chờ. `HOLD` của nó là lệnh **tạm dừng mô phỏng**: đo được `HOLD` trần đưa trạng thái OP → HOLD và thời gian mô phỏng đứng yên ở 12,45 s suốt 200 bước; còn `HOLD <tàu bay> <điểm> LEFT` bị từ chối vì thừa tham số (mô phỏng chạy tiếp, tàu bay không vào vòng chờ nào). Racetrack phải dựng bằng chuỗi HDG/DIRECT theo thời gian (`plugins/webfts_atc/holding_pattern.py`), tức là một bộ điều khiển vòng kín — không thể là một huấn lệnh đơn lẻ xác nhận một lần. |
+| **Chuyển tần số** | Engine không có khái niệm tần số liên lạc (đã rà cả 206 lệnh; `wpfreq` trong navdb là tần số đài VOR/NDB). Huấn lệnh vẫn được hiểu và đọc lại để luyện thoại, nhưng `engine_command = None`, `advisory = True`, và **không có gì được gửi xuống engine** — nhật ký kiểm toán ghi `nlu_command_acknowledged` chứ không phải `nlu_command_sent`. |
 
 ### Bị cấm tuyệt đối
 
@@ -97,6 +120,10 @@ Tầng 1 nhận được cả:
 `ORIG`, `OP`, `HOLD`, `PCALL`, `SCHEDULE`, `SEED`, `DT`, `FF`, … (xem
 `FORBIDDEN_COMMANDS` trong `schema.py`). Đây là **hàng rào thứ hai**: nếu ai đó
 lỡ nới danh sách trắng, lớp kiểm chứng vẫn chặn được các lệnh nguy hiểm/có bẫy.
+
+Huấn lệnh điều kiện là cửa **duy nhất** lồng được một chuỗi lệnh thứ hai
+(`AT … DO <lệnh>`), nên hàng rào cuối kiểm cả phần lồng: từ đầu tiên sau `DO`
+cũng phải nằm trong `ALLOWED_ENGINE_HEADS`.
 
 ---
 
@@ -131,6 +158,21 @@ tiếp trên engine**, xem `tests/test_nlu_headless.py` và mục 7.
 | `txt2spd` hiểu trị số 0.1–1.0 là **số Mach** | Dải tốc độ loại trừ khoảng đó; lệnh luôn là số nguyên knot | — |
 | Lệnh `HDG` **không mang chiều quay** | Cảnh báo `hdg_turn_direction_ignored`, nêu đích danh phía tàu sẽ quay theo vệt bay hiện tại | Phát "turn left heading 234" cho tàu ở 065° → tàu quay **sang phải +169,6°** |
 | Dải BADA là chặn ở mực nước biển | Cảnh báo `spd_min_altitude_dependent` trên mọi lệnh SPD | B77W: Vstall công bố 178 kt, nhưng Vmin thật ở FL300 là **231,4 kt** |
+
+**Năm bẫy của nhóm huấn lệnh mở rộng** — đo bằng
+`tests/test_nlu_headless_extended.py`.
+
+| Bẫy | Nơi kiểm chứng xử lý | Số đo |
+|---|---|---|
+| `VS` **không có mực bay đích thì không làm gì**: tốc độ lên/xuống thực tế là `swaltsel × sign(selalt − alt) × \|vs\|`, mà `swaltsel` chỉ bật khi còn chênh lệch độ cao | **Từ chối** `vs_no_target_altitude`; không có dữ liệu `vs` để xác minh thì cũng từ chối (`vs_state_unverified`) | Phát `VS 1500` cho tàu bay bay bằng FL300 → `selvs = 1500 ft/phút`, độ cao đứng yên **30000,0 ft** và `vs = 0,0 ft/phút` suốt 400 s, engine không báo lỗi |
+| Engine **bỏ qua DẤU** của `VS` | **Từ chối** `vs_direction_conflict` khi chiều yêu cầu ngược chiều tàu bay đang đi; mọi readback đều nói rõ chiều lấy từ mực bay đích | Hai tàu bay cùng hạ độ cao, một bên `VS +3000` một bên `VS −3000` → vết bay **giống hệt** (cùng 29031,9 ft tại t = 61 s) |
+| Lệnh lồng trong `AT … DO …` **bắt buộc mang số hiệu tàu bay**: nhánh "tự chèn số hiệu" của engine là mã chết (nó đọc `Command.annotations`, mà `ALT`/`SPD`/`HDG` đăng ký bằng chú giải kiểu Python nên `annotations` rỗng) | `render_engine_command` luôn dựng `AT <acid> <điểm> DO <LỆNH> <acid> …` | `AT x XONUS DO ALT FL240` xếp hàng đúng chuỗi `ALT FL240`; tới lúc qua XONUS engine báo *"Aircraft with callsign FL240 not found"* và `selalt` **giữ nguyên 30000 ft** |
+| `AT` **bật lại dẫn đường ngang**: `route.at()` kết thúc bằng `Route.direct()`, hàm này đặt `swlnav = True` (`route.py` dòng 1134) | Cảnh báo `at_enables_lnav`, nói rõ tàu bay đang bay vector sẽ bỏ vector | Tàu bay vector hướng 180 (swlnav = False từ t = 20 s) nhận lệnh điều kiện lúc t = 25 s → **swlnav True tại t = 25,5 s**, bỏ vector quay về XONUS |
+| **Lỗi engine**: `AT acid fix FL240/250` ghi TỐC ĐỘ vào ô ràng buộc ĐỘ CAO (`route.py` dòng 740 dùng `wpalt` thay vì `wpspd`) | Dạng kết hợp **không bao giờ được sinh** — chỉ dựng `AT … DO <lệnh>` | `AT x ITBAM FL240/250` → `wpalt[ITBAM] = 422,0 ft` (chính là 250 kt quy ra m/s rồi đổi sang bộ); tàu bay lao từ FL300 xuống, còn 27332 ft sau 300 s và vẫn đang xuống |
+
+Ngoài ra, tác dụng phụ của lệnh lồng **xảy ra muộn**, đúng lúc qua điểm — cảnh
+báo `at_deferred_side_effects`. Đo được độ trễ **81 s** trong kịch bản kiểm
+chứng (phát lúc t = 20,0 s, cờ `swvnav` tắt lúc t = 101,5 s).
 
 **Mọi lệnh bị từ chối đều kèm LÝ DO đọc được bằng tiếng Việt**, ví dụ:
 
@@ -282,15 +324,25 @@ print(outcome.readback.text)
 ## 7. Kiểm thử
 
 ```bash
-python -m pytest -q                            # 114 ca (73 logic + 41 headless)
-python -m pytest tests/test_nlu.py -q          # 73 ca, thuần logic, ~0,5 s
-python -m pytest tests/test_nlu_headless.py -q # 41 ca, CHẠY ENGINE THẬT, ~8 s
-python -m pytest -q -m "not headless"          # bỏ phần cần engine
+python -m pytest -q                                      # 186 ca (121 logic + 65 headless)
+python -m pytest tests/test_nlu.py -q                    # 73 ca  — bốn lệnh gốc, thuần logic
+python -m pytest tests/test_nlu_extended.py -q           # 48 ca  — nhóm mở rộng, thuần logic
+python -m pytest tests/test_nlu_headless.py -q           # 41 ca  — CHẠY ENGINE THẬT, ~8 s
+python -m pytest tests/test_nlu_headless_extended.py -q  # 24 ca  — CHẠY ENGINE THẬT, ~9 s
+python -m pytest -q -m "not headless"                    # bỏ phần cần engine
 ```
 
-`tests/test_nlu.py` **không bao giờ gọi API Anthropic thật** (dùng
-`FakeProvider`) và **không cần engine** (trạng thái phiên tiêm bằng
-`TrafficSnapshot.from_traffic_data`).
+`tests/test_nlu.py` và `tests/test_nlu_extended.py` **không bao giờ gọi API
+Anthropic thật** (dùng `FakeProvider`) và **không cần engine** (trạng thái phiên
+tiêm bằng `TrafficSnapshot.from_traffic_data`).
+
+Hai tệp headless dùng chung quy ước đo nhưng kịch bản khác nhau: tệp gốc đo bốn
+lệnh cơ bản, tệp `_extended` cần tàu bay **thực sự bay qua một lộ điểm** thì huấn
+lệnh điều kiện mới kích hoạt được, nên nó đặt tàu bay cách XONUS 15 NM và đo
+quanh thời điểm qua điểm (t ≈ 101,5 s). Phần hạ tầng của nó nằm ở
+`tests/nlu_headless_harness.py`. Lệnh `HOLD` được đo trong **một tiến trình
+riêng, chặn cứng số bước**: nó đóng băng mô phỏng nên vòng lặp
+`while simt < t_end: step()` sẽ treo vĩnh viễn nếu chạy chung.
 
 `tests/test_nlu_headless.py` thì ngược lại: nó **chạy thật** Vatm-Engine
 headless (`bs.init(mode='sim', detached=True)`), nạp đúng những chuỗi lệnh do
@@ -323,17 +375,46 @@ lại xem tàu bay có đạt đúng trị số đã readback không. Kịch b�
    → Thêm cảnh báo `hdg_turn_direction_ignored`, dùng vệt bay thật trong
    `TrafficSnapshot.track_deg` để nêu đích danh phía tàu sẽ quay.
 
+### Nhóm mở rộng — số đo và phát hiện
+
+| Lệnh | Đo được | Dung sai |
+|---|---|---|
+| `ALT … FL280 -1500` | ổn định đúng **−1500 ft/phút** (lệch nhiều nhất dưới 60 ft/phút trong cửa sổ 35 s), dừng ở 28 000 ft | ±150 ft/phút |
+| `VS … -3000` | từ −1500 lên **−3000 ft/phút** sau khi phát | ±150 ft/phút |
+| `AT … DO ALT …` | `selalt` 30 000 → **24 000 ft** đúng tại t = 101,5 s (thời điểm qua XONUS) | ±50 ft |
+| `AT … DO SPD …` | `selspd` 280 → **250 kt** đúng tại thời điểm qua điểm | ±2 kt |
+| `AT … DO HDG …` | bắt đúng hướng **270,0°** sau khi qua điểm | ±1,0° |
+| nhiều mệnh đề | `ALT` + `SPD` cùng có hiệu lực: 28 000 ft **và** 250 kt | ±50 ft / ±2 kt |
+
+3. **`VS` đứng một mình là lệnh rỗng nếu tàu bay đang bay bằng.** Xem bảng bẫy ở
+   mục 3. → Lớp kiểm chứng đọc `vs` từ `ACDATA` và **từ chối** khi tàu bay không
+   lên/xuống, hoặc lên/xuống ngược chiều yêu cầu. `ACDATA` **không** phát
+   `selalt`, nên `vs` là dấu hiệu duy nhất cho biết tàu bay có đang bám một mực
+   bay đích hay không.
+4. **Nhánh "tự chèn số hiệu" của `AT … DO` là mã chết.** Xem bảng bẫy ở mục 3.
+   → Chuỗi lệnh lồng luôn được dựng kèm số hiệu tàu bay.
+5. **`AT` bật lại `swlnav`.** Xem bảng bẫy ở mục 3. → Cảnh báo
+   `at_enables_lnav`. Không chặn được vì `ACDATA` không phát `swlnav`.
+6. **`HOLD` đóng băng mô phỏng.** Đo: trạng thái OP → HOLD, thời gian mô phỏng
+   đứng yên ở **12,45 s** suốt 200 bước. → Vòng chờ bị từ chối kèm lý do thay vì
+   "làm gần đúng", và `HOLD` nằm trong `FORBIDDEN_COMMANDS`.
+
 ---
 
 ## 8. Còn thiếu gì để dùng thật
 
-1. **Giao diện.** Chưa có ô nhập + hộp readback trên `frontend/`. Luồng hai
-   bước parse → confirm đã sẵn sàng cho UI nhưng chưa ai gọi.
-2. **Giọng nói.** Cố ý chưa làm. Khi làm, STT chỉ nên thay chỗ "người gõ" —
-   bốn tầng phía sau giữ nguyên, và readback vẫn phải bắt xác nhận.
-3. **Phủ mẫu câu.** Tầng 1 mới phủ các mẫu liệt kê ở mục 2. Mẫu thật khác
-   (huấn lệnh điều kiện "after passing…", tốc độ Mach, QNH, vòng chờ, chuyển
-   tần số) chưa có — hiện rơi xuống tầng 2 hoặc báo không hiểu.
+1. **Phủ mẫu câu.** Tầng 1 mới phủ các mẫu liệt kê ở mục 2. Còn thiếu: tốc độ
+   **Mach**, **QNH/độ cao chuyển tiếp**, huấn lệnh điều kiện theo **cự ly/thời
+   gian** ("10 miles before DOVIN", "at 1230 UTC" — engine chỉ có điều kiện theo
+   lộ điểm nên hai dạng này cũng sẽ phải từ chối), và **vòng chờ** (engine không
+   hỗ trợ, xem mục 2).
+2. **`VS` chưa dùng được khi tàu bay đang bay bằng.** Đúng theo hành vi engine,
+   nhưng nghĩa là thoại thật kiểu "expedite descent" sau một lệnh mực bay **đã
+   ổn định** sẽ bị từ chối. Muốn làm đúng phải biết `selalt`, mà `ACDATA` không
+   phát trường đó — cần mở thêm kênh dữ liệu từ proxy.
+3. **Điều kiện chỉ gắn theo vị trí trong câu.** Một câu có **hai** mệnh đề điều
+   kiện bị trả về "mơ hồ" thay vì xử lý; thoại thật hiếm nhưng không phải không
+   có.
 4. **Dữ liệu dẫn đường còn hẹp — đã hẹp bớt (23/12/2026).**
    `AirwayNavigationData` nay hợp nhất **hai** nguồn và có **298 điểm**:
 

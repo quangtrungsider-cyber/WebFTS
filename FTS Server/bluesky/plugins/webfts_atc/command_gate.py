@@ -1,0 +1,172 @@
+"""Cổng phát huấn lệnh của bộ điều hành — cooldown, hysteresis, luật cứng TC-20.
+
+Tách khỏi `app_controller.py` theo ràng buộc "mỗi mô-đun < 500 dòng". Đây là
+phần **cắt ngang**: M1–M5 và `runway_swing` đều gọi vào, nên nó được đưa vào
+`AppController` bằng **lớp trộn (mixin)** chứ không bằng hợp thành — hợp thành
+sẽ buộc đổi toàn bộ `ctl.phat(...)` thành `ctl.cong.phat(...)` ở năm mô-đun, mà
+không thêm được tính tách bạch nào: cổng này vốn là một phần hành vi của chính bộ
+điều hành, không phải một dịch vụ độc lập.
+
+BỐN HÀNG RÀO, theo đúng thứ tự áp dụng:
+ 1. **Cooldown 12 s** mỗi tàu bay cho lệnh THƯỜNG (`control_params.COOLDOWN_S`).
+    Lệnh KHẨN (`khan=True`) bỏ qua mốc này và chỉ còn chịu giãn cách 5 s của hàng
+    rào lớp nền (`khoa_cung.giay_toi_thieu_giua_hai_huan_lenh_cung_tau`).
+ 2. **Hysteresis** 5 kt / 5° / 400 ft — không phát lại cùng một trị số.
+ 3. **Lượng tử hoá** tốc độ về bậc 10 kt (KSVKL nói tốc độ theo bậc 10 kt).
+ 4. **Luật cứng TC-20** cho mọi lệnh `HDG`: xem :meth:`CongPhatLenh.huong_an_toan`.
+
+Chế độ `SHADOW`: `phat` vẫn trả True (đã QUYẾT ĐỊNH phát) nhưng lệnh không xuống
+engine — nếu trả False thì mỗi tick sẽ lặp lại đúng một quyết định và nhật ký
+SHADOW trở thành vô dụng.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from . import config as cfg
+from . import traffic_view as tv
+from .control_params import (
+    BIEN_PHIA_NAM_NM,
+    COOLDOWN_S,
+    DU_BAO_LECH_S,
+    GS_TOI_THIEU_KT,
+    HYSTERESIS_ALT_FT,
+    HYSTERESIS_HDG_DEG,
+    HYSTERESIS_SPD_KT,
+    KHONG_VECTOR_TRONG_NM,
+)
+
+
+@dataclass
+class TrangThaiDieuHanh:
+    """Những gì KSVKL ảo đã cấp cho một tàu bay — cho cooldown và hysteresis."""
+
+    spd_kt: float | None = None
+    hdg_deg: float | None = None
+    alt_ft: float | None = None
+    t_lenh_cuoi_s: float = -1.0e9
+    khoa_ha_do_cao: bool = False
+    muc_khoa_ft: float | None = None
+    dang_vector: bool = False
+    t_vector_s: float = -1.0e9
+    hut_buoc: int = -1
+    t_canh_bao_s: float = -1.0e9
+    ghi_chu: dict[str, Any] = field(default_factory=dict)
+
+
+class CongPhatLenh:
+    """Cổng phát huấn lệnh. Trộn vào `AppController`, không dùng độc lập."""
+
+    atc: Any
+    so_lenh_da_phat: int
+    _tt: dict[str, TrangThaiDieuHanh]
+
+    def tt(self, callsign: str) -> TrangThaiDieuHanh:
+        cs = (callsign or "").upper()
+        st = self._tt.get(cs)
+        if st is None:
+            st = self._tt[cs] = TrangThaiDieuHanh()
+        return st
+
+    # ------------------------------------------------------------------
+    # hình học đường CHC đang dùng
+    # ------------------------------------------------------------------
+
+    def _phat_duoc(self) -> bool:
+        try:
+            return cfg.che_do_duoc_phat_lenh(self.atc.che_do)
+        except cfg.LoiCauHinh:
+            return False
+
+    def phat(
+        self,
+        t_sim: float,
+        cs: str,
+        lenh: str,
+        tham_so: str,
+        ly_do: str,
+        khan: bool = False,
+    ) -> bool:
+        """Phát một huấn lệnh. True = đã QUYẾT ĐỊNH phát (kể cả ở SHADOW)."""
+        st = self.tt(cs)
+        if not khan and (t_sim - st.t_lenh_cuoi_s) < COOLDOWN_S:
+            return False
+        da_phat = self.atc.phat_huan_lenh(cs, lenh, tham_so, ly_do)
+        st.t_lenh_cuoi_s = t_sim
+        if da_phat:
+            self.so_lenh_da_phat += 1
+            return True
+        # SHADOW: lệnh không xuống engine nhưng quyết định là có thật — phải ghi
+        # nhận, nếu không mỗi tick sẽ lặp lại đúng một quyết định.
+        return not self._phat_duoc()
+
+    def dat_spd(
+        self, t_sim: float, cs: str, kt: float, ly_do: str, khan: bool = False
+    ) -> bool:
+        st = self.tt(cs)
+        # ATC nói tốc độ theo bậc 10 kt; lượng tử hoá ở đây cộng với
+        # hysteresis 5 kt làm giảm hẳn số lệnh lặp khi độ trễ trôi nhẹ.
+        kt = round(kt / 10.0) * 10.0
+        if st.spd_kt is not None and abs(kt - st.spd_kt) < HYSTERESIS_SPD_KT:
+            return False
+        if self.phat(t_sim, cs, "SPD", f"{kt:.0f}", ly_do, khan):
+            st.spd_kt = kt
+            return True
+        return False
+
+    def dat_hdg(
+        self, t_sim: float, cs: str, deg: float, ly_do: str, khan: bool = False
+    ) -> bool:
+        st = self.tt(cs)
+        deg = round(deg) % 360.0
+        if st.hdg_deg is not None and tv.lech_goc(deg, st.hdg_deg) < HYSTERESIS_HDG_DEG:
+            return False
+        if self.phat(t_sim, cs, "HDG", f"{deg:.0f}", ly_do, khan):
+            st.hdg_deg = deg
+            return True
+        return False
+
+    def dat_alt(
+        self, t_sim: float, cs: str, ft: float, ly_do: str, khan: bool = False
+    ) -> bool:
+        st = self.tt(cs)
+        if st.alt_ft is not None and abs(ft - st.alt_ft) < HYSTERESIS_ALT_FT:
+            return False
+        if self.phat(t_sim, cs, "ALT", f"{ft:.0f}", ly_do, khan):
+            st.alt_ft = ft
+            return True
+        return False
+
+    def huong_an_toan(self, truc: tv.TrucCHC, tb: tv.TauBay, hdg: float) -> bool:
+        """Luật cứng TC-20: hướng này có giữ tàu bay ở phía NAM trục không?"""
+        if truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon) <= KHONG_VECTOR_TRONG_NM:
+            return False  # trong IF: bám trục tim, không vector
+        du_bao = truc.du_bao_lech_nam_nm(
+            tb.lat, tb.lon, hdg, max(tb.gs_kt, GS_TOI_THIEU_KT), DU_BAO_LECH_S
+        )
+        if du_bao >= BIEN_PHIA_NAM_NM:
+            return True
+        # Đang ở phía Bắc (bất thường): chỉ cho hướng ĐƯA VỀ phía Nam.
+        hien_tai = truc.lech_nam_nm(tb.lat, tb.lon)
+        return hien_tai < BIEN_PHIA_NAM_NM and du_bao > hien_tai
+
+    def ghi_su_kien(self, t_sim: float, cs: str, lenh: str, tham_so: str, ly_do: str) -> None:
+        """Ghi một sự kiện KHÔNG phải huấn lệnh vào nhật ký (``da_phat=False``)."""
+        st_fl = self.atc.flights.lay(cs)
+        self.atc.logger.ghi(
+            t_sim=t_sim,
+            callsign=cs,
+            lenh=lenh,
+            tham_so=tham_so,
+            che_do=self.atc.che_do,
+            da_phat=False,
+            pha=st_fl.pha.value if st_fl else "",
+            ly_do=ly_do,
+        )
+
+    # ------------------------------------------------------------------
+    # tick
+    # ------------------------------------------------------------------
+

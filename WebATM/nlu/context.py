@@ -18,6 +18,7 @@ from typing import Any
 
 _M_TO_FT = 1.0 / 0.3048
 _MS_TO_KT = 1.0 / 0.514444
+_MS_TO_FPM = 60.0 / 0.3048
 
 _FIX_RE = re.compile(r"^[A-Z][A-Z0-9]{1,5}$")
 
@@ -153,6 +154,11 @@ class TrafficSnapshot:
     #: trị số là do gió và không đáng kể với mục đích duy nhất của trường này:
     #: xác định phía quay ngắn hơn, phục vụ cảnh báo chiều quay của lệnh HDG.
     track_deg: Mapping[str, float] = field(default_factory=dict)
+    #: Tốc độ lên/xuống (ft/phút, dương = leo). Lớp kiểm chứng cần nó để chặn
+    #: lệnh `VS` không có tác dụng: engine chỉ dùng tốc độ lên/xuống khi còn
+    #: chênh lệch độ cao, mà ACDATA KHÔNG phát `selalt` nên đây là dấu hiệu duy
+    #: nhất cho biết tàu bay có đang bám một mực bay đích hay không.
+    vertical_speed_fpm: Mapping[str, float] = field(default_factory=dict)
     routes: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
 
     # -- dựng -------------------------------------------------------------
@@ -181,11 +187,13 @@ class TrafficSnapshot:
         alts = column("alt")
         tas = column("tas")
         trk = column("trk")
+        vs = column("vs")
 
         types: dict[str, str] = {}
         altitude_ft: dict[str, float] = {}
         ground_speed_kt: dict[str, float] = {}
         track_deg: dict[str, float] = {}
+        vertical_speed_fpm: dict[str, float] = {}
         for i, acid in enumerate(ids):
             if actypes[i]:
                 types[acid] = str(actypes[i]).upper()
@@ -195,6 +203,8 @@ class TrafficSnapshot:
                 ground_speed_kt[acid] = float(tas[i]) * _MS_TO_KT
             if isinstance(trk[i], int | float):
                 track_deg[acid] = float(trk[i]) % 360.0
+            if isinstance(vs[i], int | float):
+                vertical_speed_fpm[acid] = float(vs[i]) * _MS_TO_FPM
 
         routes: dict[str, tuple[str, ...]] = {}
         for acid, entry in (route_cache or {}).items():
@@ -211,6 +221,7 @@ class TrafficSnapshot:
             altitude_ft=altitude_ft,
             ground_speed_kt=ground_speed_kt,
             track_deg=track_deg,
+            vertical_speed_fpm=vertical_speed_fpm,
             routes=routes,
         )
 
@@ -243,3 +254,6 @@ class TrafficSnapshot:
 
     def track_of(self, callsign: str) -> float | None:
         return self.track_deg.get(callsign.upper())
+
+    def vertical_speed_of(self, callsign: str) -> float | None:
+        return self.vertical_speed_fpm.get(callsign.upper())
