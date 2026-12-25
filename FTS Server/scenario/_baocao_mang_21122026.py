@@ -302,15 +302,19 @@ def main() -> None:
                 r.font.size = Pt(9)
             for ic in sorted(co_sim):
                 m = {x["ma"]: x["mo_ta"] for x in kc[ic]["muc"]}
-                cs = re.search(r"cua so ([\d:]+–[\d:]+) UTC, (\d+) tau", str(m))
+                kq = {x["ma"]: x["ket_qua"] for x in kc[ic]["muc"]}
+                # Khung gio lay tu muc A8 (co trong MOI ban ghi) chu khong tu
+                # dong in ra man hinh cua phan B.
+                a8 = re.search(r"dong nhat (\d{2}:\d{2}) UTC", m.get("A8", ""))
                 b1 = re.search(r"(\d+)/(\d+)", m.get("B1", ""))
                 b3 = re.search(r"(\d+) tau, tat ca", m.get("B3", ""))
                 b6 = re.search(r"trung vi (\d+) ft, p90 (\d+) ft", m.get("B6", ""))
                 dong_bang(tb, [
-                    ic, cs.group(1) if cs else "giờ cao điểm",
+                    ic, (a8.group(1) if a8 else "giờ cao điểm") + " UTC",
                     f"{b1.group(1)}/{b1.group(2)}" if b1 else "—",
-                    f"{b3.group(1)} tàu, đạt" if b3 else
-                    ("KHÔNG ĐẠT" if "B3" in m else "không có chuyến đến"),
+                    f"{b3.group(1)} tàu, đạt" if b3 and kq.get("B3") == "DAT" else
+                    ("không có chuyến đến trong cửa sổ"
+                     if kq.get("B3") == "SO LIEU" else "KHÔNG ĐẠT"),
                     f"trung vị {b6.group(1)} ft, p90 {b6.group(2)} ft" if b6 else "—"])
     else:
         d.add_paragraph("Chưa có kết quả kiểm chứng dạng JSON trong thư mục kịch bản.")
@@ -397,12 +401,17 @@ def main() -> None:
         f"{dinh_nhat['icao']} với ATWI gộp {dinh_nhat['atwi_gop_dinh']:.1f} % "
         f"({dinh_nhat['tau_dong_thoi_dinh']} tàu bay đồng thời ở giờ đông nhất).",
         style="List Bullet")
+    le = [x for x in san if x["so_vi_tri_ksvkl"] == 1]
     d.add_paragraph(
         "Chênh lệch giữa các sân rất lớn: từ "
         f"{min(x['atwi_gop_toan_ky'] for x in san):.1f} % đến "
-        f"{max(x['atwi_gop_toan_ky'] for x in san):.1f} % toàn kỳ. Mười ba sân lẻ có "
-        "01 KSVKL phụ trách toàn bộ CTR đều ở mức Bình thường với tải toàn kỳ dưới 4 %, "
-        "nhưng giờ cao điểm của một số sân đã lên tới hai chữ số.", style="List Bullet")
+        f"{max(x['atwi_gop_toan_ky'] for x in san):.1f} % toàn kỳ. "
+        f"{len(le)} sân có 01 KSVKL phụ trách toàn bộ CTR, tải toàn kỳ từ "
+        f"{min(x['atwi_gop_toan_ky'] for x in le):.1f} % đến "
+        f"{max(x['atwi_gop_toan_ky'] for x in le):.1f} % và đều ở mức Bình thường, "
+        f"nhưng giờ cao điểm cao nhất trong nhóm đã lên "
+        f"{max(x['atwi_gop_dinh'] for x in le):.1f} % "
+        f"({max(le, key=lambda x: x['atwi_gop_dinh'])['icao']}).", style="List Bullet")
     d.add_paragraph(
         "Khuyến nghị tiếp theo: bổ sung dữ liệu khí tượng và hoạt động quân sự để nâng "
         "mức bối cảnh khỏi 0; dựng pha lăn cho các sân đã có sơ đồ mặt đất để bảng so "

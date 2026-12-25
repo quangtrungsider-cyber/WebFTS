@@ -517,6 +517,9 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
     if not giu:
         ghi("B0", False, "Cua so khong co tau nao")
         return
+    ghi("B0", None, f"Cua so mo phong {int(t0 // 3600):02d}:{int(t0 % 3600 // 60):02d}"
+                    f"-{int(t1 // 3600):02d}:{int(t1 % 3600 // 60):02d} UTC, "
+                    f"{len(giu)} tau (moc doi ve 0 de chay headless)")
     t_cre_cuoi = max((t for t, c in doc_scn(tep)[0] if c.split()[0].upper() == "CRE"),
                      default=0.0)
     vet = chay_headless(f"mang_21122026/{tep.stem}", t_max, t_cre_cuoi)
@@ -562,10 +565,16 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
                      round(v[0][3]), round(d_min, 2), round(cao_cuoi), round(mat)))
         if d_min > 0.6 or cao_cuoi > 120:
             kem.append((a, round(d_min, 2), round(cao_cuoi)))
-    ghi("B3", not kem and bool(bang),
-        f"Chuyen DEN ha toi nguong: {len(bang)} tau, tat ca toi trong 0,6 NM va "
-        f"<= 120 ft tren mat duong CHC"
-        + (f"; {len(kem)} tau khong dat: {kem[:4]}" if kem else ""))
+    # Cua so khong co chuyen DEN nao thi phep kiem KHONG AP DUNG, khong phai
+    # KHONG DAT: VVVD chi sinh duoc mot luot cat canh (san chi co ILS U 03
+    # truyen thong nen khong dung duoc chuoi tiep can) — bao "0 tau khong dat"
+    # la bao dong gia.
+    co_arr = any(A["nhan"][a]["chieu"] == "ARR" for a in giu)
+    ghi("B3", None if not co_arr else not kem,
+        (f"Chuyen DEN ha toi nguong: {len(bang)} tau, tat ca toi trong 0,6 NM va "
+         f"<= 120 ft tren mat duong CHC"
+         + (f"; {len(kem)} tau khong dat: {kem[:4]}" if kem else ""))
+        if co_arr else "Cua so khong co chuyen DEN nao — khong ap dung")
     for b in bang[:8]:
         print(f"       {b[0]:9s} tha {b[1]:6.1f} NM / {b[2]:6d} ft -> gan nhat "
               f"{b[3]:5.2f} NM / {b[4]:5d} ft tren mat CHC ({b[5]} ft MSL)")
