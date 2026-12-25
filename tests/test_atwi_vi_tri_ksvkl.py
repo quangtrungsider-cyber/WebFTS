@@ -37,11 +37,19 @@ SAN_LE = SAN_LE_13 | SAN_LE_THEM
 SAN_QUAN_SU = {"VVKP", "VVPR"}
 # 03 phan khu tiep can: Cat Bi-Van Don (dat tai VVCI), Cam Ranh, Phu Quoc
 PHAN_KHU_TIEP_CAN = {"VVCI", "VVCR", "VVPQ"}
-# Trong do Cat Bi GOP vi tri tiep can va vi tri tai san thanh 01 (nguoi dung
-# xac nhan 25/12/2026: "cat bi cung chi 1 nguoi lam het thoi"), nen vi tri cua
-# no mang day du 14 tac vu chu khong tach APP/TWR nhu Cam Ranh va Phu Quoc.
-PHAN_KHU_GOP_01_NGUOI = {"VVCI"}
+# Cat Bi va Cam Ranh GOP vi tri tiep can voi vi tri tai san thanh 01 -- nguoi
+# dung xac nhan 25/12/2026 ("cat bi cung chi 1 nguoi lam het thoi"; "cam ranh
+# thi giong app cat bi"), nen vi tri cua chung mang day du 14 tac vu.
+PHAN_KHU_GOP_01_NGUOI = {"VVCI", "VVCR"}
+# Chi Phu Quoc con tach APP/TWR: ban thao MANOP PB 06 dat 02 vi tri APP Phu
+# Quoc tai tang 4 ATCC Ho Chi Minh -- KHONG cung nguoi voi TWR Phu Quoc.
 PHAN_KHU_TACH_APP_TWR = PHAN_KHU_TIEP_CAN - PHAN_KHU_GOP_01_NGUOI
+# Moc chuyen giao 8 NM chi co nghia khi APP va TWR la HAI nguoi khac nhau:
+#   Cat Bi  -> chuyen giao cho TWR Van Don (san ve tinh)
+#   Phu Quoc-> chuyen giao cho TWR Phu Quoc (APP dat tai ATCC HCM)
+# Cam Ranh gop 01 nguoi va khong co san ve tinh -> dieu hanh LIEN TUC, khong co
+# buoc chuyen giao nao de ghi moc.
+CO_MOC_CHUYEN_GIAO_8NM = {"VVCI", "VVPQ"}
 
 
 @pytest.fixture(scope="module")
@@ -168,12 +176,29 @@ def test_phan_khu_tiep_can_co_vi_tri_app(vi_tri, icao):
             f"{p['id']}: phan khu tiep can tinh tai cho 01 nguoi"
 
 
-@pytest.mark.parametrize("icao", sorted(PHAN_KHU_TIEP_CAN))
-def test_phan_khu_tiep_can_neu_ro_moc_chuyen_giao(vi_tri, icao):
-    """Pham vi phai ghi moc chuyen giao TWR -- neu khong thi khong biet do den dau."""
+@pytest.mark.parametrize("icao", sorted(CO_MOC_CHUYEN_GIAO_8NM))
+def test_phan_khu_co_chuyen_giao_phai_ghi_moc(vi_tri, icao):
+    """Noi APP va TWR la hai nguoi khac nhau thi pham vi phai ghi moc 8 NM.
+
+    Khong ghi thi khong biet vi tri do chiu tai den dau.
+    """
     app = _vi_tri_dam_nhiem_tiep_can(vi_tri, icao)
     assert any("8 NM" in (p.get("phamVi") or "") for p in app), (
         f"{icao}: khong vi tri nao ghi moc chuyen giao 8 NM trong phamVi"
+    )
+
+
+@pytest.mark.parametrize("icao",
+                         sorted(PHAN_KHU_GOP_01_NGUOI - CO_MOC_CHUYEN_GIAO_8NM))
+def test_phan_khu_gop_khong_co_san_ve_tinh_thi_dieu_hanh_lien_tuc(vi_tri, icao):
+    """Cam Ranh: 01 nguoi, khong san ve tinh -> KHONG duoc ghi chuyen giao APP->TWR.
+
+    Ghi moc chuyen giao o day la sai su that: chuyen giao cho chinh minh.
+    """
+    p = next(x for x in vi_tri if x["icao"] == icao)
+    pham_vi = p.get("phamVi") or ""
+    assert "lien tuc" in pham_vi.lower(), (
+        f"{icao}: phai ghi ro la dieu hanh lien tuc, dang la {pham_vi!r}"
     )
 
 
