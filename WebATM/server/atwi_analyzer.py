@@ -125,7 +125,8 @@ def load_recording_dataset(recording_id: str) -> dict:
         "warnings": warnings
     }
 
-def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec: float = 300.0) -> dict:
+def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec: float = 300.0,
+                           context_levels: dict | None = None) -> dict:
     """
     Core function that:
     1. Loads dataset using load_recording_dataset.
@@ -144,6 +145,14 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
         from server.compliance_airport_detector import detect_airport
     except (ImportError, ModuleNotFoundError):
         from .compliance_airport_detector import detect_airport
+    try:
+        from server.atwi_scenario import chuan_hoa_muc, he_so_dia_phuong_hoa
+    except (ImportError, ModuleNotFoundError):
+        from .atwi_scenario import chuan_hoa_muc, he_so_dia_phuong_hoa
+
+    context_levels, context_level_source = chuan_hoa_muc(context_levels)
+    if context_level_source == "mac_dinh_0":
+        context_levels = None      # suy bao thu tu so dem su kien, xem duoi
 
 
     models = read_models()
@@ -311,20 +320,35 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
                 continue
 
             base_effort = float(task_def.get("baseEffortSec", 0.0))
-            
-            # Simple average context factors (we can estimate them based on traffic density)
-            # Complexity scales with aircraft count
+
+            # Complexity scales with aircraft count -- PHAN MO RONG cua du an,
+            # khong co trong dac ta v2.1 (xem atwi_scenario.he_so_dia_phuong_hoa).
             complexity_factor = min(3.0, aircraft_count / 10.0)
-            
-            # Localized effort formula matching server/atwi_api.py
+
+            # He so boi canh tinh theo MUC DO 0-3 cua dac ta goc v2.1, khong
+            # phai nhi phan. Ban cu viet `1.0 if count > 0 else 0.0`, tuc LUON
+            # coi moi tinh huong la MUC 1: voi dong mau W06 (thoi tiet 3, quan
+            # su 3, suy giam 2) he so ra 1,70 thay vi 2,80 -- thieu 39 % tai va
+            # xep nham Critical (103,8 %) thanh Binh thuong (~63 %). Xem
+            # tests/test_atwi_dac_ta_v21.py.
+            #
+            # Muc do la DANH GIA CUA CHUYEN GIA ve tinh huong, khong suy duoc
+            # tu vet bay. Khong truyen vao thi suy BAO THU tu so dem su kien
+            # (co su kien -> muc 1) va ghi ro nguon o `contextLevelSource`:
+            # ket qua bang het ban cu, nhung cong thuc thi dung.
+            muc = (context_levels if context_levels else {
+                "weather": 1 if window_counts["WEATHER_DEVIATION"] > 0 else 0,
+                "military": 1 if window_counts["MILITARY_COORD"] > 0 else 0,
+                "airportSurface": 1 if window_counts["AIRPORT_SURFACE_FEEDBACK"] > 0 else 0,
+                "degraded": 1 if window_counts["SYSTEM_DEGRADED"] > 0 else 0,
+            })
             localized_single = base_effort * (
-                1.0
-                + float(coefficients.get("complexityCoeff", 0.12)) * complexity_factor
-                + float(coefficients.get("weatherCoeff", 0.18)) * (1.0 if window_counts["WEATHER_DEVIATION"] > 0 else 0.0)
-                + float(coefficients.get("militaryCoeff", 0.22)) * (1.0 if window_counts["MILITARY_COORD"] > 0 else 0.0)
-                + float(coefficients.get("coordinationCoeff", 0.16)) * (1.0 if window_counts["HANDOFF_COORD"] > 0 else 0.0)
-                + float(coefficients.get("airportCoeff", 0.14)) * (1.0 if window_counts["AIRPORT_SURFACE_FEEDBACK"] > 0 else 0.0)
-                + float(coefficients.get("degradedCoeff", 0.30)) * (1.0 if window_counts["SYSTEM_DEGRADED"] > 0 else 0.0)
+                he_so_dia_phuong_hoa(muc, coefficients, complexity_factor)
+                # `coordinationCoeff` khong nam trong bon so hang cua dac ta
+                # v2.1 nhung co trong mo hinh cua du an; giu nguyen cach tinh cu
+                # cho duong "ban ghi" de khong lam doi ket qua da cong bo.
+                + float(coefficients.get("coordinationCoeff", 0.16))
+                * (1.0 if window_counts["HANDOFF_COORD"] > 0 else 0.0)
             )
 
             total_sec = localized_single * count
@@ -488,8 +512,17 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
         "capacityScalingMethod": "window_duration",
         "scenarioIcao": scenario_icao,
         "airportDetectionMethod": airport_detection_method,
-        "positions": position_summaries
+        "positions": position_summaries,
+        "contextLevelSource": ("nguoi_dung_nhap" if context_levels
+                               else "suy_tu_so_dem_su_kien_muc_1"),
+        "contextLevels": context_levels,
     }
+    if not context_levels:
+        warnings.append(
+            "Muc do boi canh (thoi tiet / quan su / mat dat / suy giam he thong) "
+            "duoc suy tu so dem su kien va chi dat toi MUC 1 -- vet bay khong "
+            "chua thong tin de phan biet muc 2 va 3. Truyen `contextLevels` neu "
+            "can danh gia dung dac ta v2.1.")
 
     # Write output files to simulation results folder
     target_dir = safe_resolve_recording_path(recording_id)
