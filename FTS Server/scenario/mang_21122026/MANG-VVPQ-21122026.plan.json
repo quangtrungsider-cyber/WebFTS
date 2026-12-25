@@ -12,9 +12,9 @@
   "du_tru_bien_duoi_truoc_xuong_ft": 500
  },
  "duong_chc": {
-  "arr": "10",
+  "arr": "28",
   "dep": "28",
-  "ly_do": "ARR: huong co nhieu IAP nhat (6 cai); DEP: huong co nhieu SID nhat (6 cai); khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH — LUU Y: 10 va 28 la hai dau doi nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co IAP cho mot dau va SID cho dau kia",
+  "ly_do": "thu to hop ARR 28 / DEP 28; khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH",
   "can_xac_nhan": true,
   "nguong_nguon": {
    "RW10L": "runway_geometry (verified)",
@@ -27,12 +27,14 @@
  },
  "cao_do_san_bay_ft": 23.0,
  "cao_do_nguon": "airports.dat (navdata)",
- "so_chuoi_den": 6,
+ "so_chuoi_den": 5,
  "so_chuoi_di": 8,
  "canh_bao_chuoi": [],
  "chuyen": [
   {
    "callsign": "SPQ1955",
+   "callsign_goc": "SPQ1955",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -42,22 +44,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 2460,
-   "t_xuat_hien_s": 1410.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 1873.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ1202",
+   "callsign_goc": "SPQ1202",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -82,6 +86,8 @@
   },
   {
    "callsign": "VJC329",
+   "callsign_goc": "VJC329",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -91,22 +97,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 6480,
-   "t_xuat_hien_s": 5430.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 5893.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ1954",
+   "callsign_goc": "SPQ1954",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -131,6 +139,8 @@
   },
   {
    "callsign": "HVN1823",
+   "callsign_goc": "HVN1823",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -140,22 +150,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 7440,
-   "t_xuat_hien_s": 6390.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 6853.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "HVN1237",
+   "callsign_goc": "HVN1237",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -165,22 +177,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 8100,
-   "t_xuat_hien_s": 7312.6,
-   "t_bay_uoc_tinh_s": 787.4,
+   "t_xuat_hien_s": 7486.1,
+   "t_bay_uoc_tinh_s": 613.9,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ755",
+   "callsign_goc": "SPQ755",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -205,6 +219,8 @@
   },
   {
    "callsign": "SPQ1961",
+   "callsign_goc": "SPQ1961",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -214,22 +230,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 8520,
-   "t_xuat_hien_s": 7470.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 7933.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "AXM543",
+   "callsign_goc": "AXM543",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -239,22 +257,24 @@
    "doi_tac": "WMKK",
    "gio_ke_hoach": false,
    "t_moc_s": 8760,
-   "t_xuat_hien_s": 6895.8,
-   "t_bay_uoc_tinh_s": 1864.2,
+   "t_xuat_hien_s": 7027.0,
+   "t_bay_uoc_tinh_s": 1733.0,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/HOTUN 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/HOTUN 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR HOTUN 1F (ADBOP 1H TRANSITION) -> IAP ILS Z 10 tu PQ210",
-   "chon_ptb": "lech 21 deg so voi phuong vi 197 deg toi san doi tac",
+   "mo_ta_ptb": "STAR HOTUN 1E (ADBOP 1H TRANSITION) -> IAP ILS Z 28 tu PQ428",
+   "chon_ptb": "lech 20 deg so voi phuong vi 197 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "N77999",
+   "callsign_goc": "N77999",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "GLF6",
    "loai": "GLF6",
@@ -279,6 +299,8 @@
   },
   {
    "callsign": "VSV5305",
+   "callsign_goc": "VSV5305",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B39M",
    "loai": "B39M",
@@ -303,6 +325,8 @@
   },
   {
    "callsign": "KZR174",
+   "callsign_goc": "KZR174",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -327,6 +351,8 @@
   },
   {
    "callsign": "VJC328",
+   "callsign_goc": "VJC328",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -351,6 +377,8 @@
   },
   {
    "callsign": "HVN1831",
+   "callsign_goc": "HVN1831",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -360,22 +388,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 10380,
-   "t_xuat_hien_s": 9292.2,
-   "t_bay_uoc_tinh_s": 1087.8,
+   "t_xuat_hien_s": 9771.6,
+   "t_bay_uoc_tinh_s": 608.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "HVN1822",
+   "callsign_goc": "HVN1822",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -400,6 +430,8 @@
   },
   {
    "callsign": "SPQ2963",
+   "callsign_goc": "SPQ2963",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -409,22 +441,24 @@
    "doi_tac": "VVDN",
    "gio_ke_hoach": false,
    "t_moc_s": 11520,
-   "t_xuat_hien_s": 10759.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 10928.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 2 deg so voi phuong vi 35 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 34 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "AXM544",
+   "callsign_goc": "AXM544",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -449,6 +483,8 @@
   },
   {
    "callsign": "SPQ1209",
+   "callsign_goc": "SPQ1209",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -458,22 +494,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 12240,
-   "t_xuat_hien_s": 11479.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 11648.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "KZR162",
+   "callsign_goc": "KZR162",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B763",
    "loai": "B763",
@@ -498,6 +536,8 @@
   },
   {
    "callsign": "HVN1236",
+   "callsign_goc": "HVN1236",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -522,6 +562,8 @@
   },
   {
    "callsign": "SPQ729",
+   "callsign_goc": "SPQ729",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -546,6 +588,8 @@
   },
   {
    "callsign": "SPQ1963",
+   "callsign_goc": "SPQ1963",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -555,22 +599,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 13260,
-   "t_xuat_hien_s": 12210.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 12673.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "VJC450",
+   "callsign_goc": "VJC450",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -595,6 +641,8 @@
   },
   {
    "callsign": "SPQ2501",
+   "callsign_goc": "SPQ2501",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -604,22 +652,24 @@
    "doi_tac": "VVCI",
    "gio_ke_hoach": false,
    "t_moc_s": 13740,
-   "t_xuat_hien_s": 12979.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 13148.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 23 deg so voi phuong vi 14 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 20 deg so voi phuong vi 13 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ701",
+   "callsign_goc": "SPQ701",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -644,6 +694,8 @@
   },
   {
    "callsign": "TVJ980",
+   "callsign_goc": "TVJ980",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -653,22 +705,24 @@
    "doi_tac": "VTBS",
    "gio_ke_hoach": false,
    "t_moc_s": 14340,
-   "t_xuat_hien_s": 13903.1,
-   "t_bay_uoc_tinh_s": 436.9,
+   "t_xuat_hien_s": 13581.3,
+   "t_bay_uoc_tinh_s": 758.7,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 6 deg so voi phuong vi 318 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 3 deg so voi phuong vi 318 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "HVN1830",
+   "callsign_goc": "HVN1830",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -693,6 +747,8 @@
   },
   {
    "callsign": "SPQ2953",
+   "callsign_goc": "SPQ2953",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -702,22 +758,24 @@
    "doi_tac": "VVCR",
    "gio_ke_hoach": false,
    "t_moc_s": 14880,
-   "t_xuat_hien_s": 13777.4,
-   "t_bay_uoc_tinh_s": 1102.6,
+   "t_xuat_hien_s": 14262.9,
+   "t_bay_uoc_tinh_s": 617.1,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 30 deg so voi phuong vi 70 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 31 deg so voi phuong vi 70 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "VJC717",
+   "callsign_goc": "VJC717",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -727,22 +785,24 @@
    "doi_tac": "VVDN",
    "gio_ke_hoach": false,
    "t_moc_s": 15180,
-   "t_xuat_hien_s": 14419.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 14588.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 2 deg so voi phuong vi 35 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 34 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "HKE599",
+   "callsign_goc": "HKE599",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -767,6 +827,8 @@
   },
   {
    "callsign": "SPQ1215",
+   "callsign_goc": "SPQ1215",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -776,22 +838,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 15780,
-   "t_xuat_hien_s": 15019.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 15188.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "HVN1825",
+   "callsign_goc": "HVN1825",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -801,22 +865,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 16080,
-   "t_xuat_hien_s": 14992.2,
-   "t_bay_uoc_tinh_s": 1087.8,
+   "t_xuat_hien_s": 15471.6,
+   "t_bay_uoc_tinh_s": 608.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ2962",
+   "callsign_goc": "SPQ2962",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -841,6 +907,8 @@
   },
   {
    "callsign": "VJC345",
+   "callsign_goc": "VJC345",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -850,22 +918,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 16800,
-   "t_xuat_hien_s": 15673.5,
-   "t_bay_uoc_tinh_s": 1126.5,
+   "t_xuat_hien_s": 16169.5,
+   "t_bay_uoc_tinh_s": 630.5,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ1967",
+   "callsign_goc": "SPQ1967",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -875,22 +945,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 17520,
-   "t_xuat_hien_s": 16470.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 16933.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ510",
+   "callsign_goc": "SPQ510",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -915,6 +987,8 @@
   },
   {
    "callsign": "AXB3542",
+   "callsign_goc": "AXB3542",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -924,22 +998,24 @@
    "doi_tac": "VIDP",
    "gio_ke_hoach": false,
    "t_moc_s": 17880,
-   "t_xuat_hien_s": 17364.0,
-   "t_bay_uoc_tinh_s": 516.0,
+   "t_xuat_hien_s": 16982.6,
+   "t_bay_uoc_tinh_s": 897.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 14 deg so voi phuong vi 310 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 11 deg so voi phuong vi 310 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VSV5319",
+   "callsign_goc": "VSV5319",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B752",
    "loai": "B752",
@@ -964,6 +1040,8 @@
   },
   {
    "callsign": "SPQ2500",
+   "callsign_goc": "SPQ2500",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -988,6 +1066,8 @@
   },
   {
    "callsign": "TVJ981",
+   "callsign_goc": "TVJ981",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -1012,6 +1092,8 @@
   },
   {
    "callsign": "SPQ2952",
+   "callsign_goc": "SPQ2952",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -1036,6 +1118,8 @@
   },
   {
    "callsign": "SPQ1214",
+   "callsign_goc": "SPQ1214",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1059,7 +1143,9 @@
    "diem_can_xac_nhan": 3
   },
   {
-   "callsign": "SPQ1209",
+   "callsign": "SPQ1209X2",
+   "callsign_goc": "SPQ1209",
+   "luot_thu": 2,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1069,22 +1155,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 19980,
-   "t_xuat_hien_s": 18930.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 19393.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "AIQ660",
+   "callsign_goc": "AIQ660",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -1094,22 +1182,24 @@
    "doi_tac": "VTBD",
    "gio_ke_hoach": false,
    "t_moc_s": 20280,
-   "t_xuat_hien_s": 19768.7,
-   "t_bay_uoc_tinh_s": 511.3,
+   "t_xuat_hien_s": 19390.6,
+   "t_bay_uoc_tinh_s": 889.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 5 deg so voi phuong vi 319 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 2 deg so voi phuong vi 319 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VJC451",
+   "callsign_goc": "VJC451",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1119,22 +1209,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 20520,
-   "t_xuat_hien_s": 19759.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 19928.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "VJC716",
+   "callsign_goc": "VJC716",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1159,6 +1251,8 @@
   },
   {
    "callsign": "VJC321",
+   "callsign_goc": "VJC321",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1168,22 +1262,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 20880,
-   "t_xuat_hien_s": 19830.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 20293.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "VJC1322",
+   "callsign_goc": "VJC1322",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1208,6 +1304,8 @@
   },
   {
    "callsign": "HVN1824",
+   "callsign_goc": "HVN1824",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1232,6 +1330,8 @@
   },
   {
    "callsign": "TVJ984",
+   "callsign_goc": "TVJ984",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -1241,22 +1341,24 @@
    "doi_tac": "VTBS",
    "gio_ke_hoach": false,
    "t_moc_s": 21600,
-   "t_xuat_hien_s": 21163.1,
-   "t_bay_uoc_tinh_s": 436.9,
+   "t_xuat_hien_s": 20841.3,
+   "t_bay_uoc_tinh_s": 758.7,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 6 deg so voi phuong vi 318 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 3 deg so voi phuong vi 318 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "SPQ1964",
+   "callsign_goc": "SPQ1964",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1281,6 +1383,8 @@
   },
   {
    "callsign": "WFL7508",
+   "callsign_goc": "WFL7508",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -1305,6 +1409,8 @@
   },
   {
    "callsign": "SPQ754",
+   "callsign_goc": "SPQ754",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1314,22 +1420,24 @@
    "doi_tac": "WMKK",
    "gio_ke_hoach": false,
    "t_moc_s": 22380,
-   "t_xuat_hien_s": 20617.5,
-   "t_bay_uoc_tinh_s": 1762.5,
+   "t_xuat_hien_s": 20739.9,
+   "t_bay_uoc_tinh_s": 1640.1,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/HOTUN 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/HOTUN 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR HOTUN 1F (ADBOP 1H TRANSITION) -> IAP ILS Z 10 tu PQ210",
-   "chon_ptb": "lech 21 deg so voi phuong vi 197 deg toi san doi tac",
+   "mo_ta_ptb": "STAR HOTUN 1E (ADBOP 1H TRANSITION) -> IAP ILS Z 28 tu PQ428",
+   "chon_ptb": "lech 20 deg so voi phuong vi 197 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VJC6853",
+   "callsign_goc": "VJC6853",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -1354,6 +1462,8 @@
   },
   {
    "callsign": "VJC440",
+   "callsign_goc": "VJC440",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -1378,6 +1488,8 @@
   },
   {
    "callsign": "HVN1239",
+   "callsign_goc": "HVN1239",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1387,22 +1499,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 23040,
-   "t_xuat_hien_s": 22252.6,
-   "t_bay_uoc_tinh_s": 787.4,
+   "t_xuat_hien_s": 22426.1,
+   "t_bay_uoc_tinh_s": 613.9,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ1969",
+   "callsign_goc": "SPQ1969",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1412,22 +1526,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 23280,
-   "t_xuat_hien_s": 22230.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 22693.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ751",
+   "callsign_goc": "SPQ751",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1452,6 +1568,8 @@
   },
   {
    "callsign": "SPQ1219",
+   "callsign_goc": "SPQ1219",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A332",
    "loai": "A332",
@@ -1461,22 +1579,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 23640,
-   "t_xuat_hien_s": 22857.9,
-   "t_bay_uoc_tinh_s": 782.1,
+   "t_xuat_hien_s": 23030.8,
+   "t_bay_uoc_tinh_s": 609.2,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "AIQ661",
+   "callsign_goc": "AIQ661",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -1501,6 +1621,8 @@
   },
   {
    "callsign": "AXB3541",
+   "callsign_goc": "AXB3541",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -1525,6 +1647,8 @@
   },
   {
    "callsign": "SPQ502",
+   "callsign_goc": "SPQ502",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1549,6 +1673,8 @@
   },
   {
    "callsign": "VJC762",
+   "callsign_goc": "VJC762",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1573,6 +1699,8 @@
   },
   {
    "callsign": "VJC449",
+   "callsign_goc": "VJC449",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1582,22 +1710,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 25980,
-   "t_xuat_hien_s": 25192.6,
-   "t_bay_uoc_tinh_s": 787.4,
+   "t_xuat_hien_s": 25366.1,
+   "t_bay_uoc_tinh_s": 613.9,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "TVJ985",
+   "callsign_goc": "TVJ985",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -1622,6 +1752,8 @@
   },
   {
    "callsign": "VSV5330",
+   "callsign_goc": "VSV5330",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B39M",
    "loai": "B39M",
@@ -1631,22 +1763,24 @@
    "doi_tac": "UAII",
    "gio_ke_hoach": false,
    "t_moc_s": 26820,
-   "t_xuat_hien_s": 26380.5,
-   "t_bay_uoc_tinh_s": 439.5,
+   "t_xuat_hien_s": 26057.2,
+   "t_bay_uoc_tinh_s": 762.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 1 deg so voi phuong vi 323 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 2 deg so voi phuong vi 323 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "HVN1827",
+   "callsign_goc": "HVN1827",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1656,22 +1790,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 27240,
-   "t_xuat_hien_s": 26152.2,
-   "t_bay_uoc_tinh_s": 1087.8,
+   "t_xuat_hien_s": 26631.6,
+   "t_bay_uoc_tinh_s": 608.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "VJC320",
+   "callsign_goc": "VJC320",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1696,6 +1832,8 @@
   },
   {
    "callsign": "SPQ1968",
+   "callsign_goc": "SPQ1968",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1720,6 +1858,8 @@
   },
   {
    "callsign": "SPQ702",
+   "callsign_goc": "SPQ702",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1729,22 +1869,24 @@
    "doi_tac": "VTBS",
    "gio_ke_hoach": false,
    "t_moc_s": 27960,
-   "t_xuat_hien_s": 27473.7,
-   "t_bay_uoc_tinh_s": 486.3,
+   "t_xuat_hien_s": 27113.5,
+   "t_bay_uoc_tinh_s": 846.5,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 6 deg so voi phuong vi 318 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 3 deg so voi phuong vi 318 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "HVN1238",
+   "callsign_goc": "HVN1238",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1769,6 +1911,8 @@
   },
   {
    "callsign": "VJC984",
+   "callsign_goc": "VJC984",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1778,22 +1922,24 @@
    "doi_tac": "WSSS",
    "gio_ke_hoach": false,
    "t_moc_s": 28260,
-   "t_xuat_hien_s": 26435.2,
-   "t_bay_uoc_tinh_s": 1824.8,
+   "t_xuat_hien_s": 26562.1,
+   "t_bay_uoc_tinh_s": 1697.9,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/HOTUN 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/HOTUN 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR HOTUN 1F (ADBOP 1H TRANSITION) -> IAP ILS Z 10 tu PQ210",
+   "mo_ta_ptb": "STAR HOTUN 1E (ADBOP 1H TRANSITION) -> IAP ILS Z 28 tu PQ428",
    "chon_ptb": "lech 3 deg so voi phuong vi 180 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "SPQ720",
+   "callsign_goc": "SPQ720",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1803,22 +1949,24 @@
    "doi_tac": "WSSS",
    "gio_ke_hoach": false,
    "t_moc_s": 28440,
-   "t_xuat_hien_s": 26677.5,
-   "t_bay_uoc_tinh_s": 1762.5,
+   "t_xuat_hien_s": 26799.9,
+   "t_bay_uoc_tinh_s": 1640.1,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/HOTUN 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/HOTUN 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR HOTUN 1F (ADBOP 1H TRANSITION) -> IAP ILS Z 10 tu PQ210",
+   "mo_ta_ptb": "STAR HOTUN 1E (ADBOP 1H TRANSITION) -> IAP ILS Z 28 tu PQ428",
    "chon_ptb": "lech 3 deg so voi phuong vi 180 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "SPQ2965",
+   "callsign_goc": "SPQ2965",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -1828,22 +1976,24 @@
    "doi_tac": "VVDN",
    "gio_ke_hoach": false,
    "t_moc_s": 28800,
-   "t_xuat_hien_s": 27995.9,
-   "t_bay_uoc_tinh_s": 804.1,
+   "t_xuat_hien_s": 28172.8,
+   "t_bay_uoc_tinh_s": 627.2,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 2 deg so voi phuong vi 35 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 34 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ1227",
+   "callsign_goc": "SPQ1227",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1853,22 +2003,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 29100,
-   "t_xuat_hien_s": 28339.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 28508.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ1970",
+   "callsign_goc": "SPQ1970",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1893,6 +2045,8 @@
   },
   {
    "callsign": "VJC324",
+   "callsign_goc": "VJC324",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1917,6 +2071,8 @@
   },
   {
    "callsign": "TOM425",
+   "callsign_goc": "TOM425",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B788",
    "loai": "B788",
@@ -1941,6 +2097,8 @@
   },
   {
    "callsign": "SPQ1975",
+   "callsign_goc": "SPQ1975",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -1950,22 +2108,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 30780,
-   "t_xuat_hien_s": 29730.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 30193.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "HVN1826",
+   "callsign_goc": "HVN1826",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -1990,6 +2150,8 @@
   },
   {
    "callsign": "SPQ201",
+   "callsign_goc": "SPQ201",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A332",
    "loai": "A332",
@@ -2014,6 +2176,8 @@
   },
   {
    "callsign": "VJC983",
+   "callsign_goc": "VJC983",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -2038,6 +2202,8 @@
   },
   {
    "callsign": "SPQ1972",
+   "callsign_goc": "SPQ1972",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2062,6 +2228,8 @@
   },
   {
    "callsign": "SPQ451",
+   "callsign_goc": "SPQ451",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2071,22 +2239,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 33120,
-   "t_xuat_hien_s": 32359.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 32528.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ2966",
+   "callsign_goc": "SPQ2966",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -2111,6 +2281,8 @@
   },
   {
    "callsign": "AXM545",
+   "callsign_goc": "AXM545",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2120,22 +2292,24 @@
    "doi_tac": "WMKK",
    "gio_ke_hoach": false,
    "t_moc_s": 33480,
-   "t_xuat_hien_s": 31627.8,
-   "t_bay_uoc_tinh_s": 1852.2,
+   "t_xuat_hien_s": 31755.8,
+   "t_bay_uoc_tinh_s": 1724.2,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/HOTUN 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/HOTUN 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR HOTUN 1F (ADBOP 1H TRANSITION) -> IAP ILS Z 10 tu PQ210",
-   "chon_ptb": "lech 21 deg so voi phuong vi 197 deg toi san doi tac",
+   "mo_ta_ptb": "STAR HOTUN 1E (ADBOP 1H TRANSITION) -> IAP ILS Z 28 tu PQ428",
+   "chon_ptb": "lech 20 deg so voi phuong vi 197 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "SPQ1226",
+   "callsign_goc": "SPQ1226",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2160,6 +2334,8 @@
   },
   {
    "callsign": "TVJ982",
+   "callsign_goc": "TVJ982",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -2169,22 +2345,24 @@
    "doi_tac": "VTBS",
    "gio_ke_hoach": false,
    "t_moc_s": 35220,
-   "t_xuat_hien_s": 34783.1,
-   "t_bay_uoc_tinh_s": 436.9,
+   "t_xuat_hien_s": 34461.3,
+   "t_bay_uoc_tinh_s": 758.7,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 6 deg so voi phuong vi 318 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 3 deg so voi phuong vi 318 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "NWS3832",
+   "callsign_goc": "NWS3832",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B772",
    "loai": "B772",
@@ -2209,6 +2387,8 @@
   },
   {
    "callsign": "VFC8075",
+   "callsign_goc": "VFC8075",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "AT72",
    "loai": "AT72",
@@ -2218,22 +2398,24 @@
    "doi_tac": "VVCT",
    "gio_ke_hoach": false,
    "t_moc_s": 35580,
-   "t_xuat_hien_s": 34179.7,
-   "t_bay_uoc_tinh_s": 1400.3,
+   "t_xuat_hien_s": 34796.9,
+   "t_bay_uoc_tinh_s": 783.1,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 7 deg so voi phuong vi 93 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 8 deg so voi phuong vi 93 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "HVN1829",
+   "callsign_goc": "HVN1829",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -2243,22 +2425,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 35820,
-   "t_xuat_hien_s": 34732.2,
-   "t_bay_uoc_tinh_s": 1087.8,
+   "t_xuat_hien_s": 35211.6,
+   "t_bay_uoc_tinh_s": 608.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "VJC715",
+   "callsign_goc": "VJC715",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2268,22 +2452,24 @@
    "doi_tac": "VVDN",
    "gio_ke_hoach": false,
    "t_moc_s": 36060,
-   "t_xuat_hien_s": 35299.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 35468.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 2 deg so voi phuong vi 35 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 34 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "AFL283",
+   "callsign_goc": "AFL283",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -2308,6 +2494,8 @@
   },
   {
    "callsign": "SPQ1974",
+   "callsign_goc": "SPQ1974",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2332,6 +2520,8 @@
   },
   {
    "callsign": "VSV5339",
+   "callsign_goc": "VSV5339",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B39M",
    "loai": "B39M",
@@ -2356,6 +2546,8 @@
   },
   {
    "callsign": "VJC325",
+   "callsign_goc": "VJC325",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2365,22 +2557,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 36780,
-   "t_xuat_hien_s": 35730.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 36193.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ454",
+   "callsign_goc": "SPQ454",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2405,6 +2599,8 @@
   },
   {
    "callsign": "AXM546",
+   "callsign_goc": "AXM546",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2429,6 +2625,8 @@
   },
   {
    "callsign": "SPQ1233",
+   "callsign_goc": "SPQ1233",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -2438,22 +2636,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 38400,
-   "t_xuat_hien_s": 37612.6,
-   "t_bay_uoc_tinh_s": 787.4,
+   "t_xuat_hien_s": 37786.1,
+   "t_bay_uoc_tinh_s": 613.9,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ1232",
+   "callsign_goc": "SPQ1232",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2478,6 +2678,8 @@
   },
   {
    "callsign": "TVJ983",
+   "callsign_goc": "TVJ983",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -2502,6 +2704,8 @@
   },
   {
    "callsign": "VJC441",
+   "callsign_goc": "VJC441",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2511,22 +2715,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 39240,
-   "t_xuat_hien_s": 38441.0,
-   "t_bay_uoc_tinh_s": 799.0,
+   "t_xuat_hien_s": 38618.0,
+   "t_bay_uoc_tinh_s": 622.0,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ750",
+   "callsign_goc": "SPQ750",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2536,22 +2742,24 @@
    "doi_tac": "WMKK",
    "gio_ke_hoach": false,
    "t_moc_s": 39540,
-   "t_xuat_hien_s": 37777.5,
-   "t_bay_uoc_tinh_s": 1762.5,
+   "t_xuat_hien_s": 37899.9,
+   "t_bay_uoc_tinh_s": 1640.1,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/HOTUN 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/HOTUN 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR HOTUN 1F (ADBOP 1H TRANSITION) -> IAP ILS Z 10 tu PQ210",
-   "chon_ptb": "lech 21 deg so voi phuong vi 197 deg toi san doi tac",
+   "mo_ta_ptb": "STAR HOTUN 1E (ADBOP 1H TRANSITION) -> IAP ILS Z 28 tu PQ428",
+   "chon_ptb": "lech 20 deg so voi phuong vi 197 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VFC8074",
+   "callsign_goc": "VFC8074",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "AT72",
    "loai": "AT72",
@@ -2576,6 +2784,8 @@
   },
   {
    "callsign": "HVN1828",
+   "callsign_goc": "HVN1828",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -2600,6 +2810,8 @@
   },
   {
    "callsign": "HKE568",
+   "callsign_goc": "HKE568",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -2609,22 +2821,24 @@
    "doi_tac": "VHHH",
    "gio_ke_hoach": false,
    "t_moc_s": 39960,
-   "t_xuat_hien_s": 39155.9,
-   "t_bay_uoc_tinh_s": 804.1,
+   "t_xuat_hien_s": 39332.8,
+   "t_bay_uoc_tinh_s": 627.2,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 1 deg so voi phuong vi 37 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 3 deg so voi phuong vi 37 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "TGW538",
+   "callsign_goc": "TGW538",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2634,22 +2848,24 @@
    "doi_tac": "WSSS",
    "gio_ke_hoach": false,
    "t_moc_s": 40380,
-   "t_xuat_hien_s": 38527.8,
-   "t_bay_uoc_tinh_s": 1852.2,
+   "t_xuat_hien_s": 38655.8,
+   "t_bay_uoc_tinh_s": 1724.2,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/HOTUN 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/HOTUN 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR HOTUN 1F (ADBOP 1H TRANSITION) -> IAP ILS Z 10 tu PQ210",
+   "mo_ta_ptb": "STAR HOTUN 1E (ADBOP 1H TRANSITION) -> IAP ILS Z 28 tu PQ428",
    "chon_ptb": "lech 3 deg so voi phuong vi 180 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VJC6843",
+   "callsign_goc": "VJC6843",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2659,22 +2875,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 40680,
-   "t_xuat_hien_s": 39919.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 40088.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "VJC714",
+   "callsign_goc": "VJC714",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2699,6 +2917,8 @@
   },
   {
    "callsign": "VJC761",
+   "callsign_goc": "VJC761",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2708,22 +2928,24 @@
    "doi_tac": "VVCI",
    "gio_ke_hoach": false,
    "t_moc_s": 41040,
-   "t_xuat_hien_s": 40279.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 40448.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 23 deg so voi phuong vi 14 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 20 deg so voi phuong vi 13 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SJX705",
+   "callsign_goc": "SJX705",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2733,22 +2955,24 @@
    "doi_tac": "RCTP",
    "gio_ke_hoach": false,
    "t_moc_s": 41280,
-   "t_xuat_hien_s": 40519.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 40688.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 9 deg so voi phuong vi 45 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 12 deg so voi phuong vi 45 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "VJC445",
+   "callsign_goc": "VJC445",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2758,22 +2982,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 41580,
-   "t_xuat_hien_s": 40781.0,
-   "t_bay_uoc_tinh_s": 799.0,
+   "t_xuat_hien_s": 40958.0,
+   "t_bay_uoc_tinh_s": 622.0,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ1234",
+   "callsign_goc": "SPQ1234",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -2798,6 +3024,8 @@
   },
   {
    "callsign": "VJC978",
+   "callsign_goc": "VJC978",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2822,6 +3050,8 @@
   },
   {
    "callsign": "HVN1833",
+   "callsign_goc": "HVN1833",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -2831,22 +3061,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 43440,
-   "t_xuat_hien_s": 42352.2,
-   "t_bay_uoc_tinh_s": 1087.8,
+   "t_xuat_hien_s": 42831.6,
+   "t_bay_uoc_tinh_s": 608.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "VJC442",
+   "callsign_goc": "VJC442",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2871,6 +3103,8 @@
   },
   {
    "callsign": "HKE569",
+   "callsign_goc": "HKE569",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -2895,6 +3129,8 @@
   },
   {
    "callsign": "TGW539",
+   "callsign_goc": "TGW539",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2919,6 +3155,8 @@
   },
   {
    "callsign": "VJC334",
+   "callsign_goc": "VJC334",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2943,6 +3181,8 @@
   },
   {
    "callsign": "VJC446",
+   "callsign_goc": "VJC446",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -2967,6 +3207,8 @@
   },
   {
    "callsign": "SPQ315",
+   "callsign_goc": "SPQ315",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -2991,6 +3233,8 @@
   },
   {
    "callsign": "SJX706",
+   "callsign_goc": "SJX706",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3015,6 +3259,8 @@
   },
   {
    "callsign": "VJC332",
+   "callsign_goc": "VJC332",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3039,6 +3285,8 @@
   },
   {
    "callsign": "VAG1421",
+   "callsign_goc": "VAG1421",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -3048,22 +3296,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 46860,
-   "t_xuat_hien_s": 45772.2,
-   "t_bay_uoc_tinh_s": 1087.8,
+   "t_xuat_hien_s": 46251.6,
+   "t_bay_uoc_tinh_s": 608.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "HVN1832",
+   "callsign_goc": "HVN1832",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -3088,6 +3338,8 @@
   },
   {
    "callsign": "SPQ511",
+   "callsign_goc": "SPQ511",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3097,22 +3349,24 @@
    "doi_tac": "RCTP",
    "gio_ke_hoach": false,
    "t_moc_s": 47520,
-   "t_xuat_hien_s": 46759.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 46928.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 9 deg so voi phuong vi 45 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 12 deg so voi phuong vi 45 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ501",
+   "callsign_goc": "SPQ501",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3122,22 +3376,24 @@
    "doi_tac": "VHHH",
    "gio_ke_hoach": false,
    "t_moc_s": 48840,
-   "t_xuat_hien_s": 48079.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 48248.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 1 deg so voi phuong vi 37 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 3 deg so voi phuong vi 37 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "JNA135",
+   "callsign_goc": "JNA135",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3147,22 +3403,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 50580,
-   "t_xuat_hien_s": 49880.9,
-   "t_bay_uoc_tinh_s": 699.1,
+   "t_xuat_hien_s": 50040.2,
+   "t_bay_uoc_tinh_s": 539.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ1239",
+   "callsign_goc": "SPQ1239",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3172,22 +3430,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 51060,
-   "t_xuat_hien_s": 50299.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 50468.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "VAG1420",
+   "callsign_goc": "VAG1420",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -3212,6 +3472,8 @@
   },
   {
    "callsign": "SPQ1978",
+   "callsign_goc": "SPQ1978",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3236,6 +3498,8 @@
   },
   {
    "callsign": "ESR581",
+   "callsign_goc": "ESR581",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3245,22 +3509,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 52860,
-   "t_xuat_hien_s": 52160.9,
-   "t_bay_uoc_tinh_s": 699.1,
+   "t_xuat_hien_s": 52320.2,
+   "t_bay_uoc_tinh_s": 539.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "JJA2315",
+   "callsign_goc": "JJA2315",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3270,22 +3536,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 53400,
-   "t_xuat_hien_s": 52700.9,
-   "t_bay_uoc_tinh_s": 699.1,
+   "t_xuat_hien_s": 52860.2,
+   "t_bay_uoc_tinh_s": 539.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ1244",
+   "callsign_goc": "SPQ1244",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3310,6 +3578,8 @@
   },
   {
    "callsign": "KAL485",
+   "callsign_goc": "KAL485",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -3319,22 +3589,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 55380,
-   "t_xuat_hien_s": 54563.8,
-   "t_bay_uoc_tinh_s": 816.2,
+   "t_xuat_hien_s": 54744.3,
+   "t_bay_uoc_tinh_s": 635.7,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "JNA136",
+   "callsign_goc": "JNA136",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3359,6 +3631,8 @@
   },
   {
    "callsign": "VJC341",
+   "callsign_goc": "VJC341",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -3368,22 +3642,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 56520,
-   "t_xuat_hien_s": 55393.5,
-   "t_bay_uoc_tinh_s": 1126.5,
+   "t_xuat_hien_s": 55889.5,
+   "t_bay_uoc_tinh_s": 630.5,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "TWB055",
+   "callsign_goc": "TWB055",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B738",
    "loai": "B738",
@@ -3393,22 +3669,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 57720,
-   "t_xuat_hien_s": 56959.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 57128.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "ESR582",
+   "callsign_goc": "ESR582",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3433,6 +3711,8 @@
   },
   {
    "callsign": "ESR981",
+   "callsign_goc": "ESR981",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3442,22 +3722,24 @@
    "doi_tac": "RKPK",
    "gio_ke_hoach": false,
    "t_moc_s": 58560,
-   "t_xuat_hien_s": 57860.9,
-   "t_bay_uoc_tinh_s": 699.1,
+   "t_xuat_hien_s": 58020.2,
+   "t_bay_uoc_tinh_s": 539.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 2 deg so voi phuong vi 38 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 5 deg so voi phuong vi 38 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "JJA2316",
+   "callsign_goc": "JJA2316",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3482,6 +3764,8 @@
   },
   {
    "callsign": "VJC443",
+   "callsign_goc": "VJC443",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -3491,22 +3775,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 61440,
-   "t_xuat_hien_s": 60641.0,
-   "t_bay_uoc_tinh_s": 799.0,
+   "t_xuat_hien_s": 60818.0,
+   "t_bay_uoc_tinh_s": 622.0,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "VJC5561",
+   "callsign_goc": "VJC5561",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -3531,6 +3817,8 @@
   },
   {
    "callsign": "KAL486",
+   "callsign_goc": "KAL486",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -3555,6 +3843,8 @@
   },
   {
    "callsign": "TWB056",
+   "callsign_goc": "TWB056",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B738",
    "loai": "B738",
@@ -3579,6 +3869,8 @@
   },
   {
    "callsign": "ESR982",
+   "callsign_goc": "ESR982",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3603,6 +3895,8 @@
   },
   {
    "callsign": "VJC976",
+   "callsign_goc": "VJC976",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -3627,6 +3921,8 @@
   },
   {
    "callsign": "VJC337",
+   "callsign_goc": "VJC337",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3636,22 +3932,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 69900,
-   "t_xuat_hien_s": 68850.7,
-   "t_bay_uoc_tinh_s": 1049.3,
+   "t_xuat_hien_s": 69313.6,
+   "t_bay_uoc_tinh_s": 586.4,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/TATEM 1B",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/TIHAN 1C",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR TATEM 1B (TUNPO 1E TRANSITION) -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 24 deg so voi phuong vi 76 deg toi san doi tac",
+   "mo_ta_ptb": "STAR TIHAN 1C (TUNPO 1D TRANSITION) -> IAP ILS Z 28 tu PQ228",
+   "chon_ptb": "lech 25 deg so voi phuong vi 76 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 5,
    "diem_can_xac_nhan": 5
   },
   {
    "callsign": "SPQ450",
+   "callsign_goc": "SPQ450",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3676,6 +3974,8 @@
   },
   {
    "callsign": "VJC968",
+   "callsign_goc": "VJC968",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3700,6 +4000,8 @@
   },
   {
    "callsign": "SPQ455",
+   "callsign_goc": "SPQ455",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3709,22 +4011,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 79440,
-   "t_xuat_hien_s": 78679.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 78848.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "VJC979",
+   "callsign_goc": "VJC979",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3734,22 +4038,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 84540,
-   "t_xuat_hien_s": 83779.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 83948.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ314",
+   "callsign_goc": "SPQ314",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3759,22 +4065,24 @@
    "doi_tac": "VAAH",
    "gio_ke_hoach": false,
    "t_moc_s": 86100,
-   "t_xuat_hien_s": 85613.7,
-   "t_bay_uoc_tinh_s": 486.3,
+   "t_xuat_hien_s": 85253.5,
+   "t_bay_uoc_tinh_s": 846.5,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 297 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 23 deg so voi phuong vi 297 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "SPQ1203",
+   "callsign_goc": "SPQ1203",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3784,22 +4092,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 87540,
-   "t_xuat_hien_s": 86779.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 86948.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
-   "callsign": "VJC451",
+   "callsign": "VJC451X2",
+   "callsign_goc": "VJC451",
+   "luot_thu": 2,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3809,22 +4119,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 90600,
-   "t_xuat_hien_s": 89839.9,
-   "t_bay_uoc_tinh_s": 760.1,
+   "t_xuat_hien_s": 90008.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 27 deg so voi phuong vi 9 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 25 deg so voi phuong vi 9 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "HKE598",
+   "callsign_goc": "HKE598",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -3834,22 +4146,24 @@
    "doi_tac": "VHHH",
    "gio_ke_hoach": false,
    "t_moc_s": 96660,
-   "t_xuat_hien_s": 95872.6,
-   "t_bay_uoc_tinh_s": 787.4,
+   "t_xuat_hien_s": 96046.1,
+   "t_bay_uoc_tinh_s": 613.9,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 1 deg so voi phuong vi 37 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 3 deg so voi phuong vi 37 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "QNT2233",
+   "callsign_goc": "QNT2233",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3859,15 +4173,15 @@
    "doi_tac": "UZTT",
    "gio_ke_hoach": false,
    "t_moc_s": 98400,
-   "t_xuat_hien_s": 97913.7,
-   "t_bay_uoc_tinh_s": 486.3,
+   "t_xuat_hien_s": 97808.2,
+   "t_bay_uoc_tinh_s": 591.8,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
    "chon_ptb": "vong tron (khong co toa do san doi tac)",
    "khop_toa_do": null,
    "so_diem": 4,
@@ -3875,6 +4189,8 @@
   },
   {
    "callsign": "KZR645",
+   "callsign_goc": "KZR645",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -3884,22 +4200,24 @@
    "doi_tac": "UAAA",
    "gio_ke_hoach": false,
    "t_moc_s": 99000,
-   "t_xuat_hien_s": 98513.7,
-   "t_bay_uoc_tinh_s": 486.3,
+   "t_xuat_hien_s": 98153.5,
+   "t_bay_uoc_tinh_s": 846.5,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 6 deg so voi phuong vi 330 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 9 deg so voi phuong vi 330 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "KZR161",
+   "callsign_goc": "KZR161",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B763",
    "loai": "B763",
@@ -3909,22 +4227,24 @@
    "doi_tac": "UAAA",
    "gio_ke_hoach": false,
    "t_moc_s": 100380,
-   "t_xuat_hien_s": 99931.3,
-   "t_bay_uoc_tinh_s": 448.7,
+   "t_xuat_hien_s": 99601.1,
+   "t_bay_uoc_tinh_s": 778.9,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 6 deg so voi phuong vi 330 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 9 deg so voi phuong vi 330 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VJC6854",
+   "callsign_goc": "VJC6854",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A333",
    "loai": "A333",
@@ -3934,22 +4254,24 @@
    "doi_tac": "UWKD",
    "gio_ke_hoach": false,
    "t_moc_s": 103080,
-   "t_xuat_hien_s": 102556.9,
-   "t_bay_uoc_tinh_s": 523.1,
+   "t_xuat_hien_s": 102170.5,
+   "t_bay_uoc_tinh_s": 909.5,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 5 deg so voi phuong vi 329 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 8 deg so voi phuong vi 329 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VSV5356",
+   "callsign_goc": "VSV5356",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "B38M",
    "loai": "B38M",
@@ -3959,22 +4281,24 @@
    "doi_tac": "UACC",
    "gio_ke_hoach": false,
    "t_moc_s": 104460,
-   "t_xuat_hien_s": 104023.1,
-   "t_bay_uoc_tinh_s": 436.9,
+   "t_xuat_hien_s": 103701.3,
+   "t_bay_uoc_tinh_s": 758.7,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 9 deg so voi phuong vi 333 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 13 deg so voi phuong vi 333 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   },
   {
    "callsign": "VJC977",
+   "callsign_goc": "VJC977",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -3984,22 +4308,24 @@
    "doi_tac": "RKSI",
    "gio_ke_hoach": false,
    "t_moc_s": 111840,
-   "t_xuat_hien_s": 111041.0,
-   "t_bay_uoc_tinh_s": 799.0,
+   "t_xuat_hien_s": 111218.0,
+   "t_bay_uoc_tinh_s": 622.0,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/OSOTA 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/OSOTA 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR OSOTA 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 33 deg toi san doi tac",
+   "mo_ta_ptb": "STAR OSOTA 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 1 deg so voi phuong vi 33 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 4,
    "diem_can_xac_nhan": 4
   },
   {
    "callsign": "SPQ200",
+   "callsign_goc": "SPQ200",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A332",
    "loai": "A332",
@@ -4009,19 +4335,19 @@
    "doi_tac": "UUEE",
    "gio_ke_hoach": false,
    "t_moc_s": 113100,
-   "t_xuat_hien_s": 112598.7,
-   "t_bay_uoc_tinh_s": 501.3,
+   "t_xuat_hien_s": 112228.5,
+   "t_bay_uoc_tinh_s": 871.5,
    "kep_ve_0": false,
-   "duong_chc": "10",
+   "duong_chc": "28",
    "ptb": [
-    "VVPQ/STAR/NUMDI 1F",
-    "VVPQ/IAP/ILS Z 10"
+    "VVPQ/STAR/NUMDI 1E",
+    "VVPQ/IAP/ILS Z 28"
    ],
-   "mo_ta_ptb": "STAR NUMDI 1F -> IAP ILS Z 10 tu PQ310",
-   "chon_ptb": "lech 3 deg so voi phuong vi 327 deg toi san doi tac",
+   "mo_ta_ptb": "STAR NUMDI 1E -> IAP ILS Z 28 tu PQ328",
+   "chon_ptb": "lech 6 deg so voi phuong vi 327 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 4
+   "so_diem": 6,
+   "diem_can_xac_nhan": 6
   }
  ],
  "bo_chuyen": [],
@@ -4030,7 +4356,7 @@
   "arr": 80,
   "dep": 83,
   "bo": 0,
-  "lenh": 1441,
+  "lenh": 1460,
   "gio_ke_hoach": 0,
   "kep_ve_0": 0
  }

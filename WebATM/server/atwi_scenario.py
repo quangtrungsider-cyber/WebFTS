@@ -278,7 +278,8 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
                           window_duration_sec: float = 300.0,
                           muc_boi_canh: dict | None = None,
                           lay_mau_s: float = 10.0,
-                          moc_goc_s: float | None = None) -> dict:
+                          moc_goc_s: float | None = None,
+                          nap_lo_trinh_s: float = 30.0) -> dict:
     """Tinh ATWI cho mot tep kich ban. Khong doc dia, khong dung Flask."""
     kb = doc_kich_ban(noi_dung)
     aircraft = kb["aircraft"]
@@ -330,6 +331,26 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
     # Moc chia cua so. `moc_goc_s=0` cho cua so TRUNG KHOP DONG HO (kich ban
     # MANG-* dat t=0 ung voi 00:00 UTC), nho the moi so sanh duoc tai tung gio
     # giua cac san bay ma khong phai quy doi.
+    # `ADDWPT` phat trong `nap_lo_trinh_s` giay dau cua mot tau la NAP LO TRINH
+    # (dinh nghia duong bay cho mo phong), KHONG phai huan lenh dan dat. Dem moi
+    # waypoint thanh mot tac vu VECTOR_OR_DIRECT lam no chiem 61,5 % tong tai o
+    # VVTS (7.423 waypoint) va bien do phu du lieu phuong thuc thanh tai cong
+    # viec: san co chuoi PTB dai trong hon ban ron bat ke luu luong. Tinh MOT
+    # tac vu moi tau cho huan lenh bay theo phuong thuc cong bo, con `ADDWPT`
+    # phat ve sau (doi lo trinh giua chung) van dem tung cai.
+    nap_xong: dict[str, float] = {cs: a["spawn_time"] + nap_lo_trinh_s
+                                  for cs, a in aircraft.items()}
+    nap_lo_trinh = 0
+    for c in kb["commands"]:
+        if c["cmd"] == "ADDWPT" and c["args"]:
+            cs = c["args"][0].upper()
+            if cs in nap_xong and c["t"] <= nap_xong[cs]:
+                c["_nap_lo_trinh"] = True
+                nap_lo_trinh += 1
+    huan_lenh_ptb = {cs: a["spawn_time"] for cs, a in aircraft.items()
+                     if any(c.get("_nap_lo_trinh") and c["args"]
+                            and c["args"][0].upper() == cs for c in kb["commands"])}
+
     goc = t_min if moc_goc_s is None else float(moc_goc_s)
     i_dau = int(math.floor((t_min - goc) / window_duration_sec))
     n_win = int(math.ceil((t_max - goc) / window_duration_sec)) - i_dau
@@ -360,7 +381,10 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
         lenh_w = [c for c in kb["commands"] if w0 <= c["t"] < w1]
         n_alt = sum(1 for c in lenh_w if c["cmd"] == "ALT")
         n_spd = sum(1 for c in lenh_w if c["cmd"] == "SPD")
-        n_wpt = sum(1 for c in lenh_w if c["cmd"] == "ADDWPT")
+        # Dan dat = ADDWPT phat ve sau + mot huan lenh bay theo PTB moi tau
+        n_wpt = (sum(1 for c in lenh_w
+                     if c["cmd"] == "ADDWPT" and not c.get("_nap_lo_trinh"))
+                 + sum(1 for t0 in huan_lenh_ptb.values() if w0 <= t0 < w1))
         cap = {frozenset({c["ac1"], c["ac2"]}) for c in xung_dot if w0 <= c["t"] < w1}
         n_xd = len(cap)
         n_hdoff = vao + ra_
@@ -408,9 +432,15 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
             kq_vt.append({"positionId": p["id"], "positionName": p["name"],
                           "totalSeconds": round(tai, 2),
                           "availableCapacitySec": round(suc_p, 2),
-                          "atwiPercent": pct, "band": _band(pct, thresholds),
+                          "atwiPercent": pct,
+                          # Tri so CHUA KEP: kep o 150 % lam mat thu tu giua cac
+                          # san qua tai (VVTS va VVNB deu ra 150 %), ma so sanh
+                          # thu tu lai la muc dich cua bao cao.
+                          "atwiPercentChuaKep": round(tai / suc_p * 100, 2) if suc_p else 0.0,
+                          "band": _band(pct, thresholds),
                           "hasMappedTasks": bool(p["taskCodes"])})
-        pct = round(min(150.0, max(0.0, tong_s / suc * 100)), 2) if suc > 0 else 0.0
+        pct_tho = tong_s / suc * 100 if suc > 0 else 0.0
+        pct = round(min(150.0, max(0.0, pct_tho)), 2)
         chuoi.append({
             "windowIndex": i, "startTime": round(w0, 1), "endTime": round(w1, 1),
             "timestampLabel": f"{int(w0 // 3600) % 24:02d}:{int(w0 % 3600 // 60):02d}",
@@ -418,24 +448,29 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
             "spawns": vao, "exits": ra_,
             "totalLocalizedLoadSec": round(tong_s, 2),
             "availableCapacitySec": round(suc, 2),
-            "atwiPercent": pct, "band": _band(pct, thresholds),
+            "atwiPercent": pct, "atwiPercentChuaKep": round(pct_tho, 2),
+            "band": _band(pct, thresholds),
             "taskResults": chi_tiet, "positionResults": kq_vt})
 
     suc_tong = (n_win * window_duration_sec / 3600.0) * atco * giay_gio
     tai_tong = sum(w["totalLocalizedLoadSec"] for w in chuoi)
-    pct_tong = round(min(150.0, max(0.0, tai_tong / suc_tong * 100)), 2) if suc_tong else 0.0
-    dinh = max(chuoi, key=lambda x: x["atwiPercent"]) if chuoi else None
+    pct_tong_tho = tai_tong / suc_tong * 100 if suc_tong else 0.0
+    pct_tong = round(min(150.0, max(0.0, pct_tong_tho)), 2)
+    dinh = max(chuoi, key=lambda x: x["atwiPercentChuaKep"]) if chuoi else None
 
     tt_vi_tri = []
     for p in positions:
         tai = sum(tai_vi_tri.get(p["id"], []))
         suc_p = (n_win * window_duration_sec / 3600.0) * p["atcoCount"] * giay_gio
-        pct_p = round(min(150.0, max(0.0, tai / suc_p * 100)), 2) if suc_p else 0.0
+        pct_p_tho = tai / suc_p * 100 if suc_p else 0.0
+        pct_p = round(min(150.0, max(0.0, pct_p_tho)), 2)
         d = None
         for w in chuoi:
             for pr in w["positionResults"]:
-                if pr["positionId"] == p["id"] and (d is None or pr["atwiPercent"] > d[0]):
-                    d = (pr["atwiPercent"], w["timestampLabel"])
+                if pr["positionId"] == p["id"] and (
+                        d is None or pr["atwiPercentChuaKep"] > d[2]):
+                    d = (pr["atwiPercent"], w["timestampLabel"],
+                         pr["atwiPercentChuaKep"])
         tt_vi_tri.append({
             "positionId": p["id"], "positionName": p["name"],
             "positionNameEn": p.get("nameEn"), "description": p.get("description", ""),
@@ -443,8 +478,11 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
             "hasMappedTasks": bool(p["taskCodes"]),
             "totalLocalizedLoadSec": round(tai, 2),
             "availableCapacitySec": round(suc_p, 2),
-            "overallAtwiPercent": pct_p, "overallBand": _band(pct_p, thresholds),
+            "overallAtwiPercent": pct_p,
+            "overallAtwiPercentChuaKep": round(pct_p_tho, 2),
+            "overallBand": _band(pct_p, thresholds),
             "peakAtwiPercent": d[0] if d else 0.0,
+            "peakAtwiPercentChuaKep": d[2] if d else 0.0,
             "peakTimeLabel": d[1] if d else None})
 
     pha = []
@@ -475,8 +513,11 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
         "approvedForKpi": model["metadata"]["approvedForKpi"],
         "simulationDurationSec": round(duration, 2),
         "windowDurationSec": window_duration_sec,
-        "overallAtwiPercent": pct_tong, "overallBand": _band(pct_tong, thresholds),
+        "overallAtwiPercent": pct_tong,
+        "overallAtwiPercentChuaKep": round(pct_tong_tho, 2),
+        "overallBand": _band(pct_tong, thresholds),
         "peakAtwiPercent": dinh["atwiPercent"] if dinh else 0.0,
+        "peakAtwiPercentChuaKep": dinh["atwiPercentChuaKep"] if dinh else 0.0,
         "peakTimeLabel": dinh["timestampLabel"] if dinh else None,
         "totalLocalizedLoadSec": round(tai_tong, 2),
         "availableCapacitySec": round(suc_tong, 2),
@@ -484,6 +525,8 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
         "heavyWakeCount": sum(1 for a in aircraft.values() if _wake(a["type"]) == "H"),
         "mediumWakeCount": sum(1 for a in aircraft.values() if _wake(a["type"]) == "M"),
         "waypointCount": sum(len(a["waypoints"]) for a in aircraft.values()),
+        "waypointNapLoTrinh": nap_lo_trinh,
+        "napLoTrinhNguongS": nap_lo_trinh_s,
         "mucBoiCanh": muc, "mucBoiCanhNguon": muc_nguon,
         "heSoDiaPhuongHoaBoiCanh": round(he_so_dia_phuong_hoa(muc, coefficients, 0.0), 4),
         "taskResults": pha, "timeseries": chuoi, "positions": tt_vi_tri,

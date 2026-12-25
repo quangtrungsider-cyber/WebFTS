@@ -13,8 +13,8 @@
  },
  "duong_chc": {
   "arr": "21",
-  "dep": "03",
-  "ly_do": "ARR: huong co nhieu IAP nhat (4 cai); DEP: huong co nhieu SID nhat (2 cai); khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH — LUU Y: 21 va 03 la hai dau doi nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co IAP cho mot dau va SID cho dau kia",
+  "dep": "21",
+  "ly_do": "thu to hop ARR 21 / DEP 21; khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH",
   "can_xac_nhan": true,
   "nguong_nguon": {
    "RW03": "AIP AD 2.12 (AIP AD 2.12 (trang [8, 9]))",
@@ -29,6 +29,8 @@
  "chuyen": [
   {
    "callsign": "HVN1664",
+   "callsign_goc": "HVN1664",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -54,6 +56,8 @@
   },
   {
    "callsign": "HVN1651",
+   "callsign_goc": "HVN1651",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -79,6 +83,8 @@
   },
   {
    "callsign": "HVN1665",
+   "callsign_goc": "HVN1665",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -91,18 +97,20 @@
    "t_xuat_hien_s": 24840.0,
    "t_bay_uoc_tinh_s": 0.0,
    "kep_ve_0": false,
-   "duong_chc": "03",
+   "duong_chc": "21",
    "ptb": [
-    "VVTH/SID/KARAN 1N"
+    "VVTH/SID/KARAN 1P"
    ],
-   "mo_ta_ptb": "SID KARAN 1N 03",
-   "chon_ptb": "lech 27 deg so voi phuong vi 230 deg toi san doi tac",
+   "mo_ta_ptb": "SID KARAN 1P 21",
+   "chon_ptb": "lech 26 deg so voi phuong vi 230 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 4,
-   "diem_can_xac_nhan": 3
+   "so_diem": 3,
+   "diem_can_xac_nhan": 2
   },
   {
    "callsign": "HVN1650",
+   "callsign_goc": "HVN1650",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -115,14 +123,14 @@
    "t_xuat_hien_s": 27360.0,
    "t_bay_uoc_tinh_s": 0.0,
    "kep_ve_0": false,
-   "duong_chc": "03",
+   "duong_chc": "21",
    "ptb": [
-    "VVTH/SID/PCA 1N"
+    "VVTH/SID/PCA 1P"
    ],
-   "mo_ta_ptb": "SID PCA 1N 03",
-   "chon_ptb": "lech 5 deg so voi phuong vi 338 deg toi san doi tac",
+   "mo_ta_ptb": "SID PCA 1P 21",
+   "chon_ptb": "lech 4 deg so voi phuong vi 338 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 5,
+   "so_diem": 6,
    "diem_can_xac_nhan": 3
   }
  ],

@@ -1,0 +1,5470 @@
+{
+ "ngay": "2026-12-21",
+ "mo_hinh": "atwi-model-vietnam-default-draft",
+ "mo_hinh_ten": "Vietnam ATWI Default Draft Model",
+ "mo_hinh_phien_ban": "0.1-draft",
+ "mo_hinh_trang_thai": "draft",
+ "duoc_duyet_cho_kpi": false,
+ "he_so": {
+  "airportCoeff": 0.14,
+  "complexityCoeff": 0.12,
+  "coordinationCoeff": 0.16,
+  "degradedCoeff": 0.3,
+  "militaryCoeff": 0.22,
+  "weatherCoeff": 0.18
+ },
+ "nguong": {
+  "highMax": 85,
+  "normalMax": 60,
+  "watchMax": 75
+ },
+ "cua_so_s": 3600.0,
+ "moc_goc": "t=0 ung voi 00:00 UTC 21/12/2026",
+ "san_bay": [
+  {
+   "icao": "VVTS",
+   "so_chuyen": 703,
+   "arr": 352,
+   "dep": 351,
+   "duong_chc": "07R/07L",
+   "so_vi_tri_ksvkl": 15,
+   "so_vi_tri_chua_anh_xa": 4,
+   "so_ksvkl": 15,
+   "gio_co_tau": 32,
+   "tau_dong_thoi_dinh": 64,
+   "gio_dinh_tau": "10:00",
+   "atwi_gop_toan_ky": 74.76,
+   "atwi_gop_muc": "watch",
+   "atwi_gop_dinh": 144.54,
+   "atwi_gop_gio_dinh": "10:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực hiệp đồng ARR Tân Sơn Nhất",
+    "pct": 39.24,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực hiệp đồng ARR Tân Sơn Nhất",
+    "pct": 74.91,
+    "gio": "10:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 7423,
+   "xung_dot_cap": 331,
+   "heavy": 119,
+   "medium": 584,
+   "waypoint": 7423,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 21,
+     "atwi": 44.83,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 21,
+     "ra": 7
+    },
+    {
+     "gio": "01:00",
+     "tau": 48,
+     "atwi": 96.48,
+     "muc": "critical",
+     "xung_dot": 6,
+     "vao": 33,
+     "ra": 22
+    },
+    {
+     "gio": "02:00",
+     "tau": 55,
+     "atwi": 120.7,
+     "muc": "critical",
+     "xung_dot": 19,
+     "vao": 30,
+     "ra": 41
+    },
+    {
+     "gio": "03:00",
+     "tau": 49,
+     "atwi": 107.52,
+     "muc": "critical",
+     "xung_dot": 11,
+     "vao": 34,
+     "ra": 30
+    },
+    {
+     "gio": "04:00",
+     "tau": 54,
+     "atwi": 116.77,
+     "muc": "critical",
+     "xung_dot": 12,
+     "vao": 36,
+     "ra": 33
+    },
+    {
+     "gio": "05:00",
+     "tau": 54,
+     "atwi": 119.53,
+     "muc": "critical",
+     "xung_dot": 21,
+     "vao": 33,
+     "ra": 35
+    },
+    {
+     "gio": "06:00",
+     "tau": 52,
+     "atwi": 114.24,
+     "muc": "critical",
+     "xung_dot": 22,
+     "vao": 33,
+     "ra": 30
+    },
+    {
+     "gio": "07:00",
+     "tau": 55,
+     "atwi": 115.6,
+     "muc": "critical",
+     "xung_dot": 17,
+     "vao": 32,
+     "ra": 35
+    },
+    {
+     "gio": "08:00",
+     "tau": 57,
+     "atwi": 120.55,
+     "muc": "critical",
+     "xung_dot": 14,
+     "vao": 38,
+     "ra": 33
+    },
+    {
+     "gio": "09:00",
+     "tau": 63,
+     "atwi": 137.62,
+     "muc": "critical",
+     "xung_dot": 25,
+     "vao": 38,
+     "ra": 40
+    },
+    {
+     "gio": "10:00",
+     "tau": 64,
+     "atwi": 144.54,
+     "muc": "critical",
+     "xung_dot": 26,
+     "vao": 42,
+     "ra": 41
+    },
+    {
+     "gio": "11:00",
+     "tau": 52,
+     "atwi": 117.0,
+     "muc": "critical",
+     "xung_dot": 22,
+     "vao": 29,
+     "ra": 39
+    },
+    {
+     "gio": "12:00",
+     "tau": 51,
+     "atwi": 120.93,
+     "muc": "critical",
+     "xung_dot": 13,
+     "vao": 38,
+     "ra": 34
+    },
+    {
+     "gio": "13:00",
+     "tau": 54,
+     "atwi": 118.17,
+     "muc": "critical",
+     "xung_dot": 18,
+     "vao": 36,
+     "ra": 33
+    },
+    {
+     "gio": "14:00",
+     "tau": 59,
+     "atwi": 130.45,
+     "muc": "critical",
+     "xung_dot": 24,
+     "vao": 38,
+     "ra": 36
+    },
+    {
+     "gio": "15:00",
+     "tau": 57,
+     "atwi": 122.74,
+     "muc": "critical",
+     "xung_dot": 21,
+     "vao": 35,
+     "ra": 35
+    },
+    {
+     "gio": "16:00",
+     "tau": 49,
+     "atwi": 94.97,
+     "muc": "critical",
+     "xung_dot": 17,
+     "vao": 26,
+     "ra": 27
+    },
+    {
+     "gio": "17:00",
+     "tau": 47,
+     "atwi": 96.45,
+     "muc": "critical",
+     "xung_dot": 17,
+     "vao": 26,
+     "ra": 28
+    },
+    {
+     "gio": "18:00",
+     "tau": 32,
+     "atwi": 60.33,
+     "muc": "watch",
+     "xung_dot": 7,
+     "vao": 13,
+     "ra": 23
+    },
+    {
+     "gio": "19:00",
+     "tau": 25,
+     "atwi": 47.12,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 16,
+     "ra": 13
+    },
+    {
+     "gio": "20:00",
+     "tau": 17,
+     "atwi": 23.91,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 13
+    },
+    {
+     "gio": "21:00",
+     "tau": 11,
+     "atwi": 16.92,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 7,
+     "ra": 5
+    },
+    {
+     "gio": "22:00",
+     "tau": 23,
+     "atwi": 49.06,
+     "muc": "normal",
+     "xung_dot": 4,
+     "vao": 17,
+     "ra": 16
+    },
+    {
+     "gio": "23:00",
+     "tau": 39,
+     "atwi": 95.8,
+     "muc": "critical",
+     "xung_dot": 10,
+     "vao": 32,
+     "ra": 24
+    },
+    {
+     "gio": "00:00",
+     "tau": 20,
+     "atwi": 30.79,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 5,
+     "ra": 18
+    },
+    {
+     "gio": "01:00",
+     "tau": 5,
+     "atwi": 6.18,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "02:00",
+     "tau": 8,
+     "atwi": 9.41,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 2
+    },
+    {
+     "gio": "03:00",
+     "tau": 6,
+     "atwi": 5.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 5
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "06:00",
+     "tau": 2,
+     "atwi": 2.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "07:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 1406,
+     "ty_trong": 32.92
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 697,
+     "ty_trong": 19.58
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 703,
+     "ty_trong": 13.18
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 1132,
+     "ty_trong": 8.82
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 1132,
+     "ty_trong": 7.06
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 217,
+     "ty_trong": 6.07
+    }
+   ]
+  },
+  {
+   "icao": "VVNB",
+   "so_chuyen": 639,
+   "arr": 319,
+   "dep": 320,
+   "duong_chc": "11L/11L",
+   "so_vi_tri_ksvkl": 5,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 5,
+   "gio_co_tau": 31,
+   "tau_dong_thoi_dinh": 51,
+   "gio_dinh_tau": "13:00",
+   "atwi_gop_toan_ky": 68.0,
+   "atwi_gop_muc": "watch",
+   "atwi_gop_dinh": 124.36,
+   "atwi_gop_gio_dinh": "13:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực hiệp đồng APP Nội Bài (PLC)",
+    "pct": 36.58,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực hiệp đồng APP Nội Bài (PLC)",
+    "pct": 65.28,
+    "gio": "13:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 3371,
+   "xung_dot_cap": 286,
+   "heavy": 136,
+   "medium": 503,
+   "waypoint": 3371,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 14,
+     "atwi": 32.48,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 14,
+     "ra": 8
+    },
+    {
+     "gio": "01:00",
+     "tau": 31,
+     "atwi": 67.77,
+     "muc": "watch",
+     "xung_dot": 1,
+     "vao": 24,
+     "ra": 16
+    },
+    {
+     "gio": "02:00",
+     "tau": 36,
+     "atwi": 77.33,
+     "muc": "high",
+     "xung_dot": 6,
+     "vao": 22,
+     "ra": 26
+    },
+    {
+     "gio": "03:00",
+     "tau": 45,
+     "atwi": 109.9,
+     "muc": "critical",
+     "xung_dot": 13,
+     "vao": 35,
+     "ra": 31
+    },
+    {
+     "gio": "04:00",
+     "tau": 47,
+     "atwi": 113.75,
+     "muc": "critical",
+     "xung_dot": 20,
+     "vao": 33,
+     "ra": 33
+    },
+    {
+     "gio": "05:00",
+     "tau": 46,
+     "atwi": 105.48,
+     "muc": "critical",
+     "xung_dot": 15,
+     "vao": 32,
+     "ra": 29
+    },
+    {
+     "gio": "06:00",
+     "tau": 50,
+     "atwi": 110.8,
+     "muc": "critical",
+     "xung_dot": 16,
+     "vao": 32,
+     "ra": 33
+    },
+    {
+     "gio": "07:00",
+     "tau": 49,
+     "atwi": 115.56,
+     "muc": "critical",
+     "xung_dot": 23,
+     "vao": 33,
+     "ra": 34
+    },
+    {
+     "gio": "08:00",
+     "tau": 50,
+     "atwi": 117.6,
+     "muc": "critical",
+     "xung_dot": 18,
+     "vao": 35,
+     "ra": 33
+    },
+    {
+     "gio": "09:00",
+     "tau": 50,
+     "atwi": 120.55,
+     "muc": "critical",
+     "xung_dot": 23,
+     "vao": 33,
+     "ra": 37
+    },
+    {
+     "gio": "10:00",
+     "tau": 48,
+     "atwi": 115.64,
+     "muc": "critical",
+     "xung_dot": 19,
+     "vao": 35,
+     "ra": 33
+    },
+    {
+     "gio": "11:00",
+     "tau": 43,
+     "atwi": 93.31,
+     "muc": "critical",
+     "xung_dot": 11,
+     "vao": 28,
+     "ra": 28
+    },
+    {
+     "gio": "12:00",
+     "tau": 47,
+     "atwi": 113.6,
+     "muc": "critical",
+     "xung_dot": 19,
+     "vao": 32,
+     "ra": 35
+    },
+    {
+     "gio": "13:00",
+     "tau": 51,
+     "atwi": 124.36,
+     "muc": "critical",
+     "xung_dot": 22,
+     "vao": 38,
+     "ra": 34
+    },
+    {
+     "gio": "14:00",
+     "tau": 48,
+     "atwi": 109.44,
+     "muc": "critical",
+     "xung_dot": 17,
+     "vao": 32,
+     "ra": 33
+    },
+    {
+     "gio": "15:00",
+     "tau": 40,
+     "atwi": 86.7,
+     "muc": "critical",
+     "xung_dot": 9,
+     "vao": 25,
+     "ra": 28
+    },
+    {
+     "gio": "16:00",
+     "tau": 37,
+     "atwi": 81.94,
+     "muc": "high",
+     "xung_dot": 10,
+     "vao": 25,
+     "ra": 24
+    },
+    {
+     "gio": "17:00",
+     "tau": 38,
+     "atwi": 88.63,
+     "muc": "critical",
+     "xung_dot": 12,
+     "vao": 25,
+     "ra": 29
+    },
+    {
+     "gio": "18:00",
+     "tau": 28,
+     "atwi": 60.53,
+     "muc": "watch",
+     "xung_dot": 6,
+     "vao": 19,
+     "ra": 17
+    },
+    {
+     "gio": "19:00",
+     "tau": 25,
+     "atwi": 50.01,
+     "muc": "normal",
+     "xung_dot": 4,
+     "vao": 14,
+     "ra": 18
+    },
+    {
+     "gio": "20:00",
+     "tau": 12,
+     "atwi": 19.13,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 5,
+     "ra": 10
+    },
+    {
+     "gio": "21:00",
+     "tau": 12,
+     "atwi": 23.87,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 10,
+     "ra": 8
+    },
+    {
+     "gio": "22:00",
+     "tau": 14,
+     "atwi": 25.47,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 10,
+     "ra": 8
+    },
+    {
+     "gio": "23:00",
+     "tau": 25,
+     "atwi": 57.81,
+     "muc": "normal",
+     "xung_dot": 11,
+     "vao": 19,
+     "ra": 16
+    },
+    {
+     "gio": "00:00",
+     "tau": 23,
+     "atwi": 47.85,
+     "muc": "normal",
+     "xung_dot": 3,
+     "vao": 14,
+     "ra": 20
+    },
+    {
+     "gio": "01:00",
+     "tau": 8,
+     "atwi": 14.03,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 5,
+     "ra": 7
+    },
+    {
+     "gio": "02:00",
+     "tau": 5,
+     "atwi": 7.95,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 3
+    },
+    {
+     "gio": "03:00",
+     "tau": 5,
+     "atwi": 8.57,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 5
+    },
+    {
+     "gio": "04:00",
+     "tau": 2,
+     "atwi": 3.07,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 0
+    },
+    {
+     "gio": "05:00",
+     "tau": 2,
+     "atwi": 2.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 2
+    },
+    {
+     "gio": "06:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 1278,
+     "ty_trong": 33.72
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 634,
+     "ty_trong": 20.08
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 639,
+     "ty_trong": 13.49
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 932,
+     "ty_trong": 8.2
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 932,
+     "ty_trong": 6.56
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 179,
+     "ty_trong": 5.67
+    }
+   ]
+  },
+  {
+   "icao": "VVDN",
+   "so_chuyen": 282,
+   "arr": 141,
+   "dep": 141,
+   "duong_chc": "35L/35L",
+   "so_vi_tri_ksvkl": 5,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 5,
+   "gio_co_tau": 27,
+   "tau_dong_thoi_dinh": 30,
+   "gio_dinh_tau": "06:00",
+   "atwi_gop_toan_ky": 29.22,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 63.73,
+   "atwi_gop_gio_dinh": "06:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực hiệp đồng APP Đà Nẵng (PLC)",
+    "pct": 16.24,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực hiệp đồng APP Đà Nẵng (PLC)",
+    "pct": 35.02,
+    "gio": "06:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 2371,
+   "xung_dot_cap": 55,
+   "heavy": 10,
+   "medium": 272,
+   "waypoint": 2371,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 4,
+     "atwi": 6.7,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 14,
+     "atwi": 23.65,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 10,
+     "ra": 7
+    },
+    {
+     "gio": "02:00",
+     "tau": 16,
+     "atwi": 28.87,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 9,
+     "ra": 12
+    },
+    {
+     "gio": "03:00",
+     "tau": 14,
+     "atwi": 24.2,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 10,
+     "ra": 8
+    },
+    {
+     "gio": "04:00",
+     "tau": 22,
+     "atwi": 48.14,
+     "muc": "normal",
+     "xung_dot": 6,
+     "vao": 16,
+     "ra": 16
+    },
+    {
+     "gio": "05:00",
+     "tau": 25,
+     "atwi": 53.62,
+     "muc": "normal",
+     "xung_dot": 4,
+     "vao": 19,
+     "ra": 15
+    },
+    {
+     "gio": "06:00",
+     "tau": 30,
+     "atwi": 63.73,
+     "muc": "watch",
+     "xung_dot": 4,
+     "vao": 20,
+     "ra": 19
+    },
+    {
+     "gio": "07:00",
+     "tau": 30,
+     "atwi": 58.33,
+     "muc": "normal",
+     "xung_dot": 3,
+     "vao": 18,
+     "ra": 17
+    },
+    {
+     "gio": "08:00",
+     "tau": 30,
+     "atwi": 61.31,
+     "muc": "watch",
+     "xung_dot": 5,
+     "vao": 18,
+     "ra": 19
+    },
+    {
+     "gio": "09:00",
+     "tau": 24,
+     "atwi": 44.72,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 13,
+     "ra": 18
+    },
+    {
+     "gio": "10:00",
+     "tau": 25,
+     "atwi": 51.46,
+     "muc": "normal",
+     "xung_dot": 3,
+     "vao": 18,
+     "ra": 15
+    },
+    {
+     "gio": "11:00",
+     "tau": 29,
+     "atwi": 62.46,
+     "muc": "watch",
+     "xung_dot": 5,
+     "vao": 20,
+     "ra": 19
+    },
+    {
+     "gio": "12:00",
+     "tau": 25,
+     "atwi": 48.82,
+     "muc": "normal",
+     "xung_dot": 4,
+     "vao": 14,
+     "ra": 17
+    },
+    {
+     "gio": "13:00",
+     "tau": 20,
+     "atwi": 39.92,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 13,
+     "ra": 15
+    },
+    {
+     "gio": "14:00",
+     "tau": 22,
+     "atwi": 44.63,
+     "muc": "normal",
+     "xung_dot": 4,
+     "vao": 17,
+     "ra": 12
+    },
+    {
+     "gio": "15:00",
+     "tau": 24,
+     "atwi": 47.66,
+     "muc": "normal",
+     "xung_dot": 6,
+     "vao": 14,
+     "ra": 17
+    },
+    {
+     "gio": "16:00",
+     "tau": 16,
+     "atwi": 28.87,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 9,
+     "ra": 12
+    },
+    {
+     "gio": "17:00",
+     "tau": 14,
+     "atwi": 27.29,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 10,
+     "ra": 10
+    },
+    {
+     "gio": "18:00",
+     "tau": 9,
+     "atwi": 13.27,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 5
+    },
+    {
+     "gio": "19:00",
+     "tau": 13,
+     "atwi": 23.47,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 9,
+     "ra": 8
+    },
+    {
+     "gio": "20:00",
+     "tau": 6,
+     "atwi": 7.24,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 6
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 11,
+     "atwi": 22.86,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 10,
+     "ra": 8
+    },
+    {
+     "gio": "00:00",
+     "tau": 6,
+     "atwi": 7.95,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 4
+    },
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 2.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 2
+    },
+    {
+     "gio": "02:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "03:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 564,
+     "ty_trong": 35.02
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 276,
+     "ty_trong": 20.55
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 282,
+     "ty_trong": 14.01
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 434,
+     "ty_trong": 8.98
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 434,
+     "ty_trong": 7.18
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 82,
+     "ty_trong": 6.09
+    }
+   ]
+  },
+  {
+   "icao": "VVPQ",
+   "so_chuyen": 163,
+   "arr": 80,
+   "dep": 83,
+   "duong_chc": "28/28",
+   "so_vi_tri_ksvkl": 4,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 4,
+   "gio_co_tau": 32,
+   "tau_dong_thoi_dinh": 16,
+   "gio_dinh_tau": "05:00",
+   "atwi_gop_toan_ky": 13.08,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 36.19,
+   "atwi_gop_gio_dinh": "05:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Phú Quốc",
+    "pct": 10.17,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Phú Quốc",
+    "pct": 27.22,
+    "gio": "05:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 725,
+   "xung_dot_cap": 22,
+   "heavy": 16,
+   "medium": 147,
+   "waypoint": 725,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "01:00",
+     "tau": 5,
+     "atwi": 8.77,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 2
+    },
+    {
+     "gio": "02:00",
+     "tau": 11,
+     "atwi": 23.08,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 8,
+     "ra": 10
+    },
+    {
+     "gio": "03:00",
+     "tau": 14,
+     "atwi": 29.75,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 13,
+     "ra": 10
+    },
+    {
+     "gio": "04:00",
+     "tau": 14,
+     "atwi": 29.33,
+     "muc": "normal",
+     "xung_dot": 4,
+     "vao": 10,
+     "ra": 12
+    },
+    {
+     "gio": "05:00",
+     "tau": 16,
+     "atwi": 36.19,
+     "muc": "normal",
+     "xung_dot": 3,
+     "vao": 14,
+     "ra": 12
+    },
+    {
+     "gio": "06:00",
+     "tau": 16,
+     "atwi": 35.66,
+     "muc": "normal",
+     "xung_dot": 3,
+     "vao": 12,
+     "ra": 14
+    },
+    {
+     "gio": "07:00",
+     "tau": 14,
+     "atwi": 30.66,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 12,
+     "ra": 12
+    },
+    {
+     "gio": "08:00",
+     "tau": 9,
+     "atwi": 16.19,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 7,
+     "ra": 6
+    },
+    {
+     "gio": "09:00",
+     "tau": 13,
+     "atwi": 27.2,
+     "muc": "normal",
+     "xung_dot": 3,
+     "vao": 10,
+     "ra": 11
+    },
+    {
+     "gio": "10:00",
+     "tau": 16,
+     "atwi": 34.44,
+     "muc": "normal",
+     "xung_dot": 3,
+     "vao": 13,
+     "ra": 12
+    },
+    {
+     "gio": "11:00",
+     "tau": 13,
+     "atwi": 26.68,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 10,
+     "ra": 11
+    },
+    {
+     "gio": "12:00",
+     "tau": 11,
+     "atwi": 22.2,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 9,
+     "ra": 8
+    },
+    {
+     "gio": "13:00",
+     "tau": 7,
+     "atwi": 12.04,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 4,
+     "ra": 6
+    },
+    {
+     "gio": "14:00",
+     "tau": 6,
+     "atwi": 12.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 6
+    },
+    {
+     "gio": "15:00",
+     "tau": 5,
+     "atwi": 10.19,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 4
+    },
+    {
+     "gio": "16:00",
+     "tau": 5,
+     "atwi": 9.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 4
+    },
+    {
+     "gio": "17:00",
+     "tau": 3,
+     "atwi": 5.64,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "18:00",
+     "tau": 3,
+     "atwi": 7.17,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "19:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "20:00",
+     "tau": 2,
+     "atwi": 4.89,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "21:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "23:00",
+     "tau": 2,
+     "atwi": 4.44,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "03:00",
+     "tau": 3,
+     "atwi": 6.48,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "04:00",
+     "tau": 2,
+     "atwi": 3.5,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 2,
+     "atwi": 3.16,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 326,
+     "ty_trong": 36.73
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 159,
+     "ty_trong": 21.5
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 163,
+     "ty_trong": 14.69
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 201,
+     "ty_trong": 7.55
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 201,
+     "ty_trong": 6.04
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 45,
+     "ty_trong": 5.93
+    }
+   ]
+  },
+  {
+   "icao": "VVCR",
+   "so_chuyen": 100,
+   "arr": 48,
+   "dep": 52,
+   "duong_chc": "20L/20R",
+   "so_vi_tri_ksvkl": 3,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 3,
+   "gio_co_tau": 29,
+   "tau_dong_thoi_dinh": 11,
+   "gio_dinh_tau": "15:00",
+   "atwi_gop_toan_ky": 8.57,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 21.82,
+   "atwi_gop_gio_dinh": "15:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành tiếp cận Cam Ranh",
+    "pct": 7.98,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành tiếp cận Cam Ranh",
+    "pct": 20.69,
+    "gio": "15:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 553,
+   "xung_dot_cap": 4,
+   "heavy": 10,
+   "medium": 90,
+   "waypoint": 553,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 5,
+     "atwi": 9.75,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 3
+    },
+    {
+     "gio": "02:00",
+     "tau": 6,
+     "atwi": 10.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 5
+    },
+    {
+     "gio": "03:00",
+     "tau": 7,
+     "atwi": 13.49,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 6,
+     "ra": 5
+    },
+    {
+     "gio": "04:00",
+     "tau": 7,
+     "atwi": 12.41,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 6
+    },
+    {
+     "gio": "05:00",
+     "tau": 7,
+     "atwi": 13.01,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 6,
+     "ra": 5
+    },
+    {
+     "gio": "06:00",
+     "tau": 9,
+     "atwi": 16.44,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 7,
+     "ra": 5
+    },
+    {
+     "gio": "07:00",
+     "tau": 10,
+     "atwi": 17.11,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 6,
+     "ra": 8
+    },
+    {
+     "gio": "08:00",
+     "tau": 6,
+     "atwi": 10.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 5
+    },
+    {
+     "gio": "09:00",
+     "tau": 4,
+     "atwi": 7.28,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "10:00",
+     "tau": 3,
+     "atwi": 5.18,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "11:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "12:00",
+     "tau": 4,
+     "atwi": 6.81,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "13:00",
+     "tau": 6,
+     "atwi": 10.57,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 4
+    },
+    {
+     "gio": "14:00",
+     "tau": 7,
+     "atwi": 11.08,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 5
+    },
+    {
+     "gio": "15:00",
+     "tau": 11,
+     "atwi": 21.82,
+     "muc": "normal",
+     "xung_dot": 2,
+     "vao": 10,
+     "ra": 6
+    },
+    {
+     "gio": "16:00",
+     "tau": 8,
+     "atwi": 10.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 6
+    },
+    {
+     "gio": "17:00",
+     "tau": 10,
+     "atwi": 19.32,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 8,
+     "ra": 6
+    },
+    {
+     "gio": "18:00",
+     "tau": 9,
+     "atwi": 13.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 6
+    },
+    {
+     "gio": "19:00",
+     "tau": 6,
+     "atwi": 9.65,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 5
+    },
+    {
+     "gio": "20:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "21:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "23:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 2.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 3,
+     "atwi": 4.75,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "03:00",
+     "tau": 2,
+     "atwi": 3.16,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 200,
+     "ty_trong": 36.31
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 96,
+     "ty_trong": 20.9
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 100,
+     "ty_trong": 14.54
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 141,
+     "ty_trong": 8.54
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 32,
+     "ty_trong": 6.85
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 141,
+     "ty_trong": 6.83
+    }
+   ]
+  },
+  {
+   "icao": "VVDL",
+   "so_chuyen": 41,
+   "arr": 20,
+   "dep": 21,
+   "duong_chc": "09/09",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 21,
+   "tau_dong_thoi_dinh": 6,
+   "gio_dinh_tau": "13:00",
+   "atwi_gop_toan_ky": 3.86,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 11.05,
+   "atwi_gop_gio_dinh": "13:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Liên Khương (toàn CTR)",
+    "pct": 3.86,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Liên Khương (toàn CTR)",
+    "pct": 11.05,
+    "gio": "13:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 275,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 41,
+   "waypoint": 275,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 3,
+     "atwi": 5.41,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "02:00",
+     "tau": 3,
+     "atwi": 6.22,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "03:00",
+     "tau": 4,
+     "atwi": 7.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 4
+    },
+    {
+     "gio": "04:00",
+     "tau": 4,
+     "atwi": 7.86,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 2
+    },
+    {
+     "gio": "05:00",
+     "tau": 2,
+     "atwi": 2.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 2
+    },
+    {
+     "gio": "06:00",
+     "tau": 3,
+     "atwi": 6.71,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "07:00",
+     "tau": 2,
+     "atwi": 3.53,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 0
+    },
+    {
+     "gio": "08:00",
+     "tau": 4,
+     "atwi": 5.5,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "09:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "10:00",
+     "tau": 2,
+     "atwi": 4.66,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "11:00",
+     "tau": 3,
+     "atwi": 4.37,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 0
+    },
+    {
+     "gio": "12:00",
+     "tau": 5,
+     "atwi": 6.8,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 4
+    },
+    {
+     "gio": "13:00",
+     "tau": 6,
+     "atwi": 11.05,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 4
+    },
+    {
+     "gio": "14:00",
+     "tau": 4,
+     "atwi": 5.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "15:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "16:00",
+     "tau": 2,
+     "atwi": 2.96,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "17:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 2,
+     "atwi": 3.5,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 82,
+     "ty_trong": 35.45
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 38,
+     "ty_trong": 19.69
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 41,
+     "ty_trong": 14.18
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 21,
+     "ty_trong": 10.81
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 58,
+     "ty_trong": 8.35
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 58,
+     "ty_trong": 6.68
+    }
+   ]
+  },
+  {
+   "icao": "VVCI",
+   "so_chuyen": 38,
+   "arr": 19,
+   "dep": 19,
+   "duong_chc": "25/25",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 19,
+   "tau_dong_thoi_dinh": 6,
+   "gio_dinh_tau": "13:00",
+   "atwi_gop_toan_ky": 3.64,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 8.19,
+   "atwi_gop_gio_dinh": "13:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành Cát Bi (toàn CTR + tiếp cận Cát Bi – Vân Đồn)",
+    "pct": 3.64,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành Cát Bi (toàn CTR + tiếp cận Cát Bi – Vân Đồn)",
+    "pct": 8.19,
+    "gio": "13:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 310,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 38,
+   "waypoint": 310,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 3.07,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 0
+    },
+    {
+     "gio": "02:00",
+     "tau": 4,
+     "atwi": 5.97,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "03:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "04:00",
+     "tau": 4,
+     "atwi": 5.88,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 4,
+     "atwi": 4.72,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 3
+    },
+    {
+     "gio": "06:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "07:00",
+     "tau": 4,
+     "atwi": 6.32,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "08:00",
+     "tau": 5,
+     "atwi": 7.16,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "09:00",
+     "tau": 4,
+     "atwi": 5.97,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "10:00",
+     "tau": 3,
+     "atwi": 5.21,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "11:00",
+     "tau": 2,
+     "atwi": 2.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "12:00",
+     "tau": 4,
+     "atwi": 5.85,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "13:00",
+     "tau": 6,
+     "atwi": 8.19,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 4
+    },
+    {
+     "gio": "14:00",
+     "tau": 4,
+     "atwi": 7.95,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 4
+    },
+    {
+     "gio": "15:00",
+     "tau": 2,
+     "atwi": 4.66,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "16:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "17:00",
+     "tau": 2,
+     "atwi": 4.89,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 76,
+     "ty_trong": 34.91
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 36,
+     "ty_trong": 19.81
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 38,
+     "ty_trong": 13.95
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 19,
+     "ty_trong": 10.41
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 59,
+     "ty_trong": 9.04
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 59,
+     "ty_trong": 7.23
+    }
+   ]
+  },
+  {
+   "icao": "VVVH",
+   "so_chuyen": 26,
+   "arr": 13,
+   "dep": 13,
+   "duong_chc": "35/35",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 20,
+   "tau_dong_thoi_dinh": 5,
+   "gio_dinh_tau": "02:00",
+   "atwi_gop_toan_ky": 2.6,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 7.28,
+   "atwi_gop_gio_dinh": "06:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Vinh (toàn CTR)",
+    "pct": 2.6,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Vinh (toàn CTR)",
+    "pct": 7.28,
+    "gio": "06:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 160,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 26,
+   "waypoint": 160,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "01:00",
+     "tau": 3,
+     "atwi": 4.6,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 0
+    },
+    {
+     "gio": "02:00",
+     "tau": 5,
+     "atwi": 6.07,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "03:00",
+     "tau": 2,
+     "atwi": 2.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 2
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 2,
+     "atwi": 3.5,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 4,
+     "atwi": 7.28,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "07:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "08:00",
+     "tau": 2,
+     "atwi": 2.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "09:00",
+     "tau": 4,
+     "atwi": 6.32,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "10:00",
+     "tau": 2,
+     "atwi": 2.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 2
+    },
+    {
+     "gio": "11:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "12:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "13:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "14:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "15:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "16:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "17:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 52,
+     "ty_trong": 33.0
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 25,
+     "ty_trong": 19.0
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 20,
+     "ty_trong": 15.13
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 26,
+     "ty_trong": 13.21
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 40,
+     "ty_trong": 8.47
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 40,
+     "ty_trong": 6.78
+    }
+   ]
+  },
+  {
+   "icao": "VVCS",
+   "so_chuyen": 24,
+   "arr": 12,
+   "dep": 12,
+   "duong_chc": "11/11",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 14,
+   "tau_dong_thoi_dinh": 4,
+   "gio_dinh_tau": "03:00",
+   "atwi_gop_toan_ky": 2.39,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 7.28,
+   "atwi_gop_gio_dinh": "03:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Côn Đảo (toàn CTR)",
+    "pct": 2.39,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Côn Đảo (toàn CTR)",
+    "pct": 7.28,
+    "gio": "03:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 143,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 24,
+   "waypoint": 143,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 2,
+     "atwi": 4.89,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "02:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "03:00",
+     "tau": 4,
+     "atwi": 7.28,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 3,
+     "atwi": 5.09,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 4,
+     "atwi": 6.93,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 4
+    },
+    {
+     "gio": "07:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "08:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "09:00",
+     "tau": 4,
+     "atwi": 5.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "10:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "11:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "12:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "13:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "14:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "15:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "16:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "17:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "00:00",
+     "tau": 2,
+     "atwi": 4.44,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 48,
+     "ty_trong": 34.57
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 24,
+     "ty_trong": 20.72
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 24,
+     "ty_trong": 13.81
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 14,
+     "ty_trong": 12.03
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 33,
+     "ty_trong": 7.92
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 33,
+     "ty_trong": 6.34
+    }
+   ]
+  },
+  {
+   "icao": "VVPB",
+   "so_chuyen": 24,
+   "arr": 12,
+   "dep": 12,
+   "duong_chc": "09/09",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 16,
+   "tau_dong_thoi_dinh": 5,
+   "gio_dinh_tau": "10:00",
+   "atwi_gop_toan_ky": 2.52,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 9.95,
+   "atwi_gop_gio_dinh": "10:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Phú Bài (toàn CTR)",
+    "pct": 2.52,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Phú Bài (toàn CTR)",
+    "pct": 9.95,
+    "gio": "10:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 144,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 24,
+   "waypoint": 144,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "02:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "03:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 2,
+     "atwi": 4.66,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "06:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "08:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "09:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "10:00",
+     "tau": 5,
+     "atwi": 9.95,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 5,
+     "ra": 4
+    },
+    {
+     "gio": "11:00",
+     "tau": 5,
+     "atwi": 8.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 4,
+     "ra": 2
+    },
+    {
+     "gio": "12:00",
+     "tau": 3,
+     "atwi": 3.11,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 3
+    },
+    {
+     "gio": "13:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "14:00",
+     "tau": 2,
+     "atwi": 4.44,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "15:00",
+     "tau": 2,
+     "atwi": 3.95,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "16:00",
+     "tau": 2,
+     "atwi": 3.16,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "17:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 2,
+     "atwi": 4.44,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 48,
+     "ty_trong": 34.14
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 24,
+     "ty_trong": 20.44
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 24,
+     "ty_trong": 13.67
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 16,
+     "ty_trong": 13.53
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 32,
+     "ty_trong": 7.59
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 32,
+     "ty_trong": 6.07
+    }
+   ]
+  },
+  {
+   "icao": "VVCT",
+   "so_chuyen": 20,
+   "arr": 10,
+   "dep": 10,
+   "duong_chc": "06/06",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 16,
+   "tau_dong_thoi_dinh": 4,
+   "gio_dinh_tau": "08:00",
+   "atwi_gop_toan_ky": 2.11,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 6.7,
+   "atwi_gop_gio_dinh": "08:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Cần Thơ (toàn CTR)",
+    "pct": 2.11,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Cần Thơ (toàn CTR)",
+    "pct": 6.7,
+    "gio": "08:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 108,
+   "xung_dot_cap": 1,
+   "heavy": 0,
+   "medium": 20,
+   "waypoint": 108,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 2,
+     "atwi": 3.95,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "03:00",
+     "tau": 2,
+     "atwi": 3.16,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 3,
+     "atwi": 3.8,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "08:00",
+     "tau": 4,
+     "atwi": 6.7,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 4
+    },
+    {
+     "gio": "09:00",
+     "tau": 3,
+     "atwi": 6.22,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "10:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "11:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "12:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "13:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "14:00",
+     "tau": 2,
+     "atwi": 5.32,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "15:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "16:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "17:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "00:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 4.44,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 40,
+     "ty_trong": 32.45
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 21,
+     "ty_trong": 20.39
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 16,
+     "ty_trong": 15.48
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 20,
+     "ty_trong": 12.97
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 27,
+     "ty_trong": 7.3
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 27,
+     "ty_trong": 5.84
+    }
+   ]
+  },
+  {
+   "icao": "VVTX",
+   "so_chuyen": 16,
+   "arr": 8,
+   "dep": 8,
+   "duong_chc": "13/13",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 11,
+   "tau_dong_thoi_dinh": 3,
+   "gio_dinh_tau": "02:00",
+   "atwi_gop_toan_ky": 1.59,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 6.94,
+   "atwi_gop_gio_dinh": "02:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Thọ Xuân (toàn CTR)",
+    "pct": 1.59,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Thọ Xuân (toàn CTR)",
+    "pct": 6.94,
+    "gio": "02:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 96,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 16,
+   "waypoint": 96,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 3,
+     "atwi": 6.94,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "03:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "06:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "08:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "09:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "10:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "11:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "12:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "13:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "14:00",
+     "tau": 2,
+     "atwi": 3.16,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "15:00",
+     "tau": 3,
+     "atwi": 5.99,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "16:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "17:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "00:00",
+     "tau": 3,
+     "atwi": 5.09,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 1
+    },
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 2.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 2
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 32,
+     "ty_trong": 34.48
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 15,
+     "ty_trong": 19.38
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 11,
+     "ty_trong": 14.16
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 16,
+     "ty_trong": 13.81
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 21,
+     "ty_trong": 7.54
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 21,
+     "ty_trong": 6.03
+    }
+   ]
+  },
+  {
+   "icao": "VVBM",
+   "so_chuyen": 15,
+   "arr": 7,
+   "dep": 8,
+   "duong_chc": "09/09",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 15,
+   "tau_dong_thoi_dinh": 3,
+   "gio_dinh_tau": "09:00",
+   "atwi_gop_toan_ky": 2.78,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 4.98,
+   "atwi_gop_gio_dinh": "09:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Buôn Ma Thuột (toàn CTR)",
+    "pct": 2.78,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Buôn Ma Thuột (toàn CTR)",
+    "pct": 4.98,
+    "gio": "09:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 80,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 15,
+   "waypoint": 80,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 3.16,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "02:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "03:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "04:00",
+     "tau": 2,
+     "atwi": 2.96,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 2,
+     "atwi": 2.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 2,
+     "atwi": 2.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "07:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "08:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "09:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "10:00",
+     "tau": 2,
+     "atwi": 2.96,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "11:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "12:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "13:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "14:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 30,
+     "ty_trong": 30.68
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 16,
+     "ty_trong": 19.6
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 15,
+     "ty_trong": 18.36
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 15,
+     "ty_trong": 12.27
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 24,
+     "ty_trong": 8.18
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 24,
+     "ty_trong": 6.55
+    }
+   ]
+  },
+  {
+   "icao": "VVPC",
+   "so_chuyen": 12,
+   "arr": 6,
+   "dep": 6,
+   "duong_chc": "15/15",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 11,
+   "tau_dong_thoi_dinh": 5,
+   "gio_dinh_tau": "07:00",
+   "atwi_gop_toan_ky": 1.43,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 6.42,
+   "atwi_gop_gio_dinh": "07:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Phù Cát (toàn CTR)",
+    "pct": 1.43,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Phù Cát (toàn CTR)",
+    "pct": 6.42,
+    "gio": "07:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 66,
+   "xung_dot_cap": 1,
+   "heavy": 0,
+   "medium": 12,
+   "waypoint": 66,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "03:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "04:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 2,
+     "atwi": 3.95,
+     "muc": "normal",
+     "xung_dot": 1,
+     "vao": 2,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 5,
+     "atwi": 6.42,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "08:00",
+     "tau": 5,
+     "atwi": 6.3,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 3
+    },
+    {
+     "gio": "09:00",
+     "tau": 2,
+     "atwi": 2.39,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 2
+    },
+    {
+     "gio": "10:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "11:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "12:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "13:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "14:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "15:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "16:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "17:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 24,
+     "ty_trong": 30.17
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 13,
+     "ty_trong": 19.51
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 11,
+     "ty_trong": 16.42
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 12,
+     "ty_trong": 12.07
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 21,
+     "ty_trong": 8.83
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 21,
+     "ty_trong": 7.06
+    }
+   ]
+  },
+  {
+   "icao": "VVCA",
+   "so_chuyen": 10,
+   "arr": 5,
+   "dep": 5,
+   "duong_chc": "14/14",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 11,
+   "tau_dong_thoi_dinh": 2,
+   "gio_dinh_tau": "01:00",
+   "atwi_gop_toan_ky": 1.14,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 3.73,
+   "atwi_gop_gio_dinh": "01:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Chu Lai (toàn CTR)",
+    "pct": 1.14,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Chu Lai (toàn CTR)",
+    "pct": 3.73,
+    "gio": "01:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 67,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 10,
+   "waypoint": 67,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    },
+    {
+     "gio": "03:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "08:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "09:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "10:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "11:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "12:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "13:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "14:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "15:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "16:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "17:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 20,
+     "ty_trong": 30.85
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 11,
+     "ty_trong": 20.33
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 11,
+     "ty_trong": 20.33
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 10,
+     "ty_trong": 12.34
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 13,
+     "ty_trong": 6.68
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 13,
+     "ty_trong": 5.35
+    }
+   ]
+  },
+  {
+   "icao": "VVPK",
+   "so_chuyen": 10,
+   "arr": 4,
+   "dep": 6,
+   "duong_chc": "09/09",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 9,
+   "tau_dong_thoi_dinh": 3,
+   "gio_dinh_tau": "01:00",
+   "atwi_gop_toan_ky": 2.21,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 6.94,
+   "atwi_gop_gio_dinh": "01:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Pleiku (toàn CTR)",
+    "pct": 2.21,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Pleiku (toàn CTR)",
+    "pct": 6.94,
+    "gio": "01:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 67,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 10,
+   "waypoint": 67,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 3,
+     "atwi": 6.94,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 3
+    },
+    {
+     "gio": "02:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "03:00",
+     "tau": 2,
+     "atwi": 2.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "06:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "08:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "09:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "10:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "11:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "12:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 20,
+     "ty_trong": 32.08
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 11,
+     "ty_trong": 21.16
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 9,
+     "ty_trong": 17.25
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 10,
+     "ty_trong": 12.83
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 12,
+     "ty_trong": 6.41
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 12,
+     "ty_trong": 5.13
+    }
+   ]
+  },
+  {
+   "icao": "VVDH",
+   "so_chuyen": 6,
+   "arr": 3,
+   "dep": 3,
+   "duong_chc": "11/11",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 4,
+   "tau_dong_thoi_dinh": 3,
+   "gio_dinh_tau": "02:00",
+   "atwi_gop_toan_ky": 3.77,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 5.76,
+   "atwi_gop_gio_dinh": "02:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Đồng Hới (toàn CTR)",
+    "pct": 3.77,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Đồng Hới (toàn CTR)",
+    "pct": 5.76,
+    "gio": "02:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 34,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 6,
+   "waypoint": 34,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "02:00",
+     "tau": 3,
+     "atwi": 5.76,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 3,
+     "ra": 2
+    },
+    {
+     "gio": "03:00",
+     "tau": 3,
+     "atwi": 5.21,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 12,
+     "ty_trong": 34.11
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 6,
+     "ty_trong": 20.43
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 6,
+     "ty_trong": 13.67
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 4,
+     "ty_trong": 13.57
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 8,
+     "ty_trong": 7.58
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 8,
+     "ty_trong": 6.06
+    }
+   ]
+  },
+  {
+   "icao": "VVRG",
+   "so_chuyen": 6,
+   "arr": 3,
+   "dep": 3,
+   "duong_chc": "08/08",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 8,
+   "tau_dong_thoi_dinh": 2,
+   "gio_dinh_tau": "07:00",
+   "atwi_gop_toan_ky": 0.8,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 3.73,
+   "atwi_gop_gio_dinh": "07:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+    "pct": 0.8,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+    "pct": 3.73,
+    "gio": "07:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 30,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 6,
+   "waypoint": 30,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "03:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "05:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "06:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "07:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "08:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "09:00",
+     "tau": 2,
+     "atwi": 3.73,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 1
+    },
+    {
+     "gio": "10:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "11:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "12:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "13:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "14:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "15:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "16:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "17:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "18:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "19:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "20:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "21:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "22:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "23:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "00:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "01:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 12,
+     "ty_trong": 27.55
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 8,
+     "ty_trong": 21.98
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 8,
+     "ty_trong": 21.98
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 6,
+     "ty_trong": 11.04
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 10,
+     "ty_trong": 7.64
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 10,
+     "ty_trong": 6.12
+    }
+   ]
+  },
+  {
+   "icao": "VVDB",
+   "so_chuyen": 4,
+   "arr": 2,
+   "dep": 2,
+   "duong_chc": "35/17",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 5,
+   "tau_dong_thoi_dinh": 2,
+   "gio_dinh_tau": "08:00",
+   "atwi_gop_toan_ky": 1.68,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 2.96,
+   "atwi_gop_gio_dinh": "08:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Điện Biên (toàn CTR)",
+    "pct": 1.68,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Điện Biên (toàn CTR)",
+    "pct": 2.96,
+    "gio": "08:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 30,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 4,
+   "waypoint": 30,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "07:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "08:00",
+     "tau": 2,
+     "atwi": 2.96,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "09:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    },
+    {
+     "gio": "10:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "11:00",
+     "tau": 0,
+     "atwi": 0.0,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 0
+    },
+    {
+     "gio": "12:00",
+     "tau": 1,
+     "atwi": 2.45,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    },
+    {
+     "gio": "13:00",
+     "tau": 1,
+     "atwi": 2.67,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 8,
+     "ty_trong": 28.71
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 5,
+     "ty_trong": 21.52
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 5,
+     "ty_trong": 21.52
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 4,
+     "ty_trong": 11.48
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 6,
+     "ty_trong": 7.18
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 6,
+     "ty_trong": 5.75
+    }
+   ]
+  },
+  {
+   "icao": "VVTH",
+   "so_chuyen": 4,
+   "arr": 2,
+   "dep": 2,
+   "duong_chc": "21/21",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 3,
+   "tau_dong_thoi_dinh": 3,
+   "gio_dinh_tau": "06:00",
+   "atwi_gop_toan_ky": 3.46,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 4.98,
+   "atwi_gop_gio_dinh": "06:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Tuy Hoà (toàn CTR)",
+    "pct": 3.46,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Tuy Hoà (toàn CTR)",
+    "pct": 4.98,
+    "gio": "06:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 24,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 4,
+   "waypoint": 24,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 2.02,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "06:00",
+     "tau": 3,
+     "atwi": 4.98,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 2,
+     "ra": 2
+    },
+    {
+     "gio": "07:00",
+     "tau": 2,
+     "atwi": 3.38,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 2
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 8,
+     "ty_trong": 33.0
+    },
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 4,
+     "ty_trong": 19.78
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 3,
+     "ty_trong": 14.79
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 4,
+     "ty_trong": 13.18
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 6,
+     "ty_trong": 8.25
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 6,
+     "ty_trong": 6.6
+    }
+   ]
+  },
+  {
+   "icao": "VVVD",
+   "so_chuyen": 1,
+   "arr": 0,
+   "dep": 1,
+   "duong_chc": "03/03",
+   "so_vi_tri_ksvkl": 1,
+   "so_vi_tri_chua_anh_xa": 0,
+   "so_ksvkl": 1,
+   "gio_co_tau": 2,
+   "tau_dong_thoi_dinh": 1,
+   "gio_dinh_tau": "04:00",
+   "atwi_gop_toan_ky": 1.97,
+   "atwi_gop_muc": "normal",
+   "atwi_gop_dinh": 2.25,
+   "atwi_gop_gio_dinh": "04:00",
+   "vi_tri_tai_cao_nhat_toan_ky": {
+    "ten": "Trực điều hành TWR Vân Đồn (toàn CTR)",
+    "pct": 1.97,
+    "muc": "normal",
+    "ksvkl": 1
+   },
+   "vi_tri_dinh": {
+    "ten": "Trực điều hành TWR Vân Đồn (toàn CTR)",
+    "pct": 2.25,
+    "gio": "04:00",
+    "ksvkl": 1
+   },
+   "nap_lo_trinh_waypoint": 4,
+   "xung_dot_cap": 0,
+   "heavy": 0,
+   "medium": 1,
+   "waypoint": 4,
+   "muc_boi_canh_nguon": "mac_dinh_0",
+   "theo_gio": [
+    {
+     "gio": "04:00",
+     "tau": 1,
+     "atwi": 2.25,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 1,
+     "ra": 0
+    },
+    {
+     "gio": "05:00",
+     "tau": 1,
+     "atwi": 1.69,
+     "muc": "normal",
+     "xung_dot": 0,
+     "vao": 0,
+     "ra": 1
+    }
+   ],
+   "ty_trong_tac_vu": [
+    {
+     "ma": "CROSS_SECTOR_COORD",
+     "so_lan": 2,
+     "ty_trong": 25.72
+    },
+    {
+     "ma": "RUNWAY_SEQUENCE",
+     "so_lan": 2,
+     "ty_trong": 25.72
+    },
+    {
+     "ma": "HANDOFF_COORD",
+     "so_lan": 2,
+     "ty_trong": 21.43
+    },
+    {
+     "ma": "VECTOR_OR_DIRECT",
+     "so_lan": 1,
+     "ty_trong": 8.57
+    },
+    {
+     "ma": "TRAFFIC_COUNT_MONITOR",
+     "so_lan": 2,
+     "ty_trong": 7.14
+    },
+    {
+     "ma": "SURV_SCAN",
+     "so_lan": 2,
+     "ty_trong": 5.72
+    }
+   ]
+  }
+ ]
+}

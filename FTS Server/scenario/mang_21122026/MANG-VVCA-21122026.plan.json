@@ -12,9 +12,9 @@
   "du_tru_bien_duoi_truoc_xuong_ft": 500
  },
  "duong_chc": {
-  "arr": "32",
+  "arr": "14",
   "dep": "14",
-  "ly_do": "ARR: huong co nhieu IAP nhat (4 cai); DEP: huong co nhieu SID nhat (3 cai); khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH — LUU Y: 32 va 14 la hai dau doi nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co IAP cho mot dau va SID cho dau kia",
+  "ly_do": "thu to hop ARR 14 / DEP 14; khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH",
   "can_xac_nhan": true,
   "nguong_nguon": {
    "RW14": "AIP AD 2.12 (AIP AD 2.12 (trang [6, 7]))",
@@ -29,6 +29,8 @@
  "chuyen": [
   {
    "callsign": "HVN1641",
+   "callsign_goc": "HVN1641",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -38,22 +40,24 @@
    "doi_tac": "VVNB",
    "gio_ke_hoach": false,
    "t_moc_s": 5520,
-   "t_xuat_hien_s": 4084.0,
-   "t_bay_uoc_tinh_s": 1436.0,
+   "t_xuat_hien_s": 4704.7,
+   "t_bay_uoc_tinh_s": 815.3,
    "kep_ve_0": false,
-   "duong_chc": "32",
+   "duong_chc": "14",
    "ptb": [
-    "VVCA/STAR/DAN 1G",
-    "VVCA/IAP/RNP Z 32"
+    "VVCA/STAR/DAN 1F",
+    "VVCA/IAP/RNP Z 14"
    ],
-   "mo_ta_ptb": "STAR DAN 1G -> IAP RNP Z 32 tu AROMU",
+   "mo_ta_ptb": "STAR DAN 1F -> IAP RNP Z 14 tu TAMKY",
    "chon_ptb": "lech 12 deg so voi phuong vi 335 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
+   "so_diem": 5,
+   "diem_can_xac_nhan": 5
   },
   {
    "callsign": "VJC371",
+   "callsign_goc": "VJC371",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -78,6 +82,8 @@
   },
   {
    "callsign": "HVN1640",
+   "callsign_goc": "HVN1640",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A20N",
    "loai": "A20N",
@@ -102,6 +108,8 @@
   },
   {
    "callsign": "HVN1464",
+   "callsign_goc": "HVN1464",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -111,22 +119,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 14220,
-   "t_xuat_hien_s": 12846.4,
-   "t_bay_uoc_tinh_s": 1373.6,
+   "t_xuat_hien_s": 12700.4,
+   "t_bay_uoc_tinh_s": 1519.6,
    "kep_ve_0": false,
-   "duong_chc": "32",
+   "duong_chc": "14",
    "ptb": [
-    "VVCA/STAR/BANSU 1G",
-    "VVCA/IAP/RNP Z 32"
+    "VVCA/STAR/BANSU 1F",
+    "VVCA/IAP/RNP Z 14"
    ],
-   "mo_ta_ptb": "STAR BANSU 1G -> IAP RNP Z 32 tu SOTIN",
-   "chon_ptb": "lech 2 deg so voi phuong vi 204 deg toi san doi tac",
+   "mo_ta_ptb": "STAR BANSU 1F -> IAP RNP Z 14 tu IBIDU",
+   "chon_ptb": "lech 1 deg so voi phuong vi 204 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 6,
-   "diem_can_xac_nhan": 5
+   "so_diem": 9,
+   "diem_can_xac_nhan": 9
   },
   {
    "callsign": "HVN1465",
+   "callsign_goc": "HVN1465",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -151,6 +161,8 @@
   },
   {
    "callsign": "VJC376",
+   "callsign_goc": "VJC376",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -160,22 +172,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 35640,
-   "t_xuat_hien_s": 34266.4,
-   "t_bay_uoc_tinh_s": 1373.6,
+   "t_xuat_hien_s": 34120.4,
+   "t_bay_uoc_tinh_s": 1519.6,
    "kep_ve_0": false,
-   "duong_chc": "32",
+   "duong_chc": "14",
    "ptb": [
-    "VVCA/STAR/BANSU 1G",
-    "VVCA/IAP/RNP Z 32"
+    "VVCA/STAR/BANSU 1F",
+    "VVCA/IAP/RNP Z 14"
    ],
-   "mo_ta_ptb": "STAR BANSU 1G -> IAP RNP Z 32 tu SOTIN",
-   "chon_ptb": "lech 2 deg so voi phuong vi 204 deg toi san doi tac",
+   "mo_ta_ptb": "STAR BANSU 1F -> IAP RNP Z 14 tu IBIDU",
+   "chon_ptb": "lech 1 deg so voi phuong vi 204 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 6,
-   "diem_can_xac_nhan": 5
+   "so_diem": 9,
+   "diem_can_xac_nhan": 9
   },
   {
    "callsign": "VJC377",
+   "callsign_goc": "VJC377",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -200,6 +214,8 @@
   },
   {
    "callsign": "HVN1468",
+   "callsign_goc": "HVN1468",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -209,22 +225,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 41100,
-   "t_xuat_hien_s": 39742.5,
-   "t_bay_uoc_tinh_s": 1357.5,
+   "t_xuat_hien_s": 39602.8,
+   "t_bay_uoc_tinh_s": 1497.2,
    "kep_ve_0": false,
-   "duong_chc": "32",
+   "duong_chc": "14",
    "ptb": [
-    "VVCA/STAR/BANSU 1G",
-    "VVCA/IAP/RNP Z 32"
+    "VVCA/STAR/BANSU 1F",
+    "VVCA/IAP/RNP Z 14"
    ],
-   "mo_ta_ptb": "STAR BANSU 1G -> IAP RNP Z 32 tu SOTIN",
-   "chon_ptb": "lech 2 deg so voi phuong vi 204 deg toi san doi tac",
+   "mo_ta_ptb": "STAR BANSU 1F -> IAP RNP Z 14 tu IBIDU",
+   "chon_ptb": "lech 1 deg so voi phuong vi 204 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 6,
-   "diem_can_xac_nhan": 5
+   "so_diem": 9,
+   "diem_can_xac_nhan": 9
   },
   {
    "callsign": "HVN1469",
+   "callsign_goc": "HVN1469",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -249,6 +267,8 @@
   },
   {
    "callsign": "VJC370",
+   "callsign_goc": "VJC370",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -258,19 +278,19 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 87720,
-   "t_xuat_hien_s": 86346.4,
-   "t_bay_uoc_tinh_s": 1373.6,
+   "t_xuat_hien_s": 86200.4,
+   "t_bay_uoc_tinh_s": 1519.6,
    "kep_ve_0": false,
-   "duong_chc": "32",
+   "duong_chc": "14",
    "ptb": [
-    "VVCA/STAR/BANSU 1G",
-    "VVCA/IAP/RNP Z 32"
+    "VVCA/STAR/BANSU 1F",
+    "VVCA/IAP/RNP Z 14"
    ],
-   "mo_ta_ptb": "STAR BANSU 1G -> IAP RNP Z 32 tu SOTIN",
-   "chon_ptb": "lech 2 deg so voi phuong vi 204 deg toi san doi tac",
+   "mo_ta_ptb": "STAR BANSU 1F -> IAP RNP Z 14 tu IBIDU",
+   "chon_ptb": "lech 1 deg so voi phuong vi 204 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 6,
-   "diem_can_xac_nhan": 5
+   "so_diem": 9,
+   "diem_can_xac_nhan": 9
   }
  ],
  "bo_chuyen": [],
@@ -279,7 +299,7 @@
   "arr": 5,
   "dep": 5,
   "bo": 0,
-  "lenh": 102,
+  "lenh": 112,
   "gio_ke_hoach": 0,
   "kep_ve_0": 0
  }

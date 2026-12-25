@@ -242,7 +242,7 @@ def san_bay_doi_tac() -> dict[str, tuple[float, float]]:
 # ------------------------------------------------------------ nguong duong CHC
 def nguong_va_che_do(icao: str) -> dict:
     """Nguong CHC tu HAI nguon + che do duong CHC. Lech > 150 m -> bao loi."""
-    nguong, nguon, hdg, modes = {}, {}, {}, []
+    nguong, nguon, hdg, modes, dai = {}, {}, {}, [], {}
     f = RWG_DIR / f"{icao}.json"
     if f.exists():
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -252,6 +252,8 @@ def nguong_va_che_do(icao: str) -> dict:
                 nguong[k] = (r["thresholdLat"], r["thresholdLon"])
                 hdg[k] = r["trueHeadingDeg"]
                 nguon[k] = "runway_geometry (verified)"
+                dai[k] = hav_m(nguong[k], (r["oppositeThresholdLat"],
+                                           r["oppositeThresholdLon"]))
             modes = d.get("runwayModes") or []
     aip = json.loads((RWG_DIR / "nguong_chc_tu_aip.json").read_text(encoding="utf-8"))
     for so, v in aip["san_bay"].get(icao, {}).items():
@@ -267,7 +269,8 @@ def nguong_va_che_do(icao: str) -> dict:
             nguong[k] = (v["lat"], v["lon"])
             hdg[k] = v["true_brg_deg"]
             nguon[k] = f"AIP AD 2.12 ({v['nguon']})"
-    return {"nguong": nguong, "hdg": hdg, "nguon": nguon, "modes": modes}
+        dai[k] = float(v["dai_cong_bo_m"])
+    return {"nguong": nguong, "hdg": hdg, "nguon": nguon, "modes": modes, "dai": dai}
 
 
 # ----------------------------------------------------------------- chuoi diem
@@ -605,10 +608,28 @@ def dung_chuoi(icao: str) -> dict:
         k = max(sorted(dem), key=lambda x: dem[x])
         return k, f"huong co nhieu {nhan} nhat ({dem[k]} cai)"
 
+    def rwy_cua_iap(q: dict) -> list[str]:
+        """Duong CHC cua mot IAP. Thieu `runways` -> suy tu TEN FIX cua MAPT.
+
+        Bo PTB chuan dat ten fix dau/cuoi duong CHC la `RW<so hieu>` (quy uoc
+        ARINC 424), nen MAPT `RW13` noi ro IAP do phuc vu duong 13. Khong suy thi
+        IAP co `runways: []` duoc dung cho MOI duong CHC — do duoc o VVTX: `RNP Z
+        13` bi dung cho duong 31, chuoi tiep can ket thuc cach nguong 3.203 m,
+        dung bang cu ly giua hai dau duong CHC.
+        """
+        if q.get("runways"):
+            return list(q["runways"])
+        for s in q.get("segments") or []:
+            for lg in s.get("legs") or []:
+                if lg.get("fix_role") == "MAPT" and (lg.get("fix") or "").startswith("RW"):
+                    m = re.match(r"RW(\d{2}[LRC]?)", lg["fix"])
+                    if m:
+                        return [m.group(1)]
+        return []
+
     def chuoi_den_cho(rwy: str, canh_bao: list) -> list[dict]:
         """STAR (tung nhanh) noi vao IAP cua `rwy`."""
-        iaps = [p for p in iaps_all
-                if rwy[2:] in (p.get("runways") or []) or not p.get("runways")]
+        iaps = [p for p in iaps_all if rwy[2:] in rwy_cua_iap(p)]
         ra_: list[dict] = []
         for p in sorted(t.theo_loai("STAR"), key=lambda x: x["name"]):
             if p["runways"] and rwy[2:] not in p["runways"]:
@@ -672,7 +693,7 @@ def dung_chuoi(icao: str) -> dict:
         if a in rw["nguong"] and d in rw["nguong"]:
             ung_vien.append((a, d, f"che do khai thac '{m['mode']}' "
                                    f"(runway_geometry/{icao}.json)", 1))
-    pa, ly_a = pho_bien(iaps_all, "IAP")
+    pa, ly_a = pho_bien([{"runways": rwy_cua_iap(p)} for p in iaps_all], "IAP")
     pd, ly_d = pho_bien(t.theo_loai("SID"), "SID")
     if pa and pd:
         ung_vien.append((pa, pd, f"ARR: {ly_a}; DEP: {ly_d}", 0))
@@ -687,24 +708,33 @@ def dung_chuoi(icao: str) -> dict:
         cb: list[str] = []
         den = chuoi_den_cho(a, cb)
         di = chuoi_di_cho(d, cb)
-        diem_so = (min(len(den), 1) + min(len(di), 1), uu, len(den) + len(di))
+        # CUNG CHIEU la tieu chi manh: ha canh huong nay ma cat canh huong
+        # nguoc lai la cau hinh doi dau, khong khai thac duoc trong thuc te va
+        # sinh ra xung dot gia. Do duoc o VVNB: chon 11L-ARR/29L-DEP cho 976
+        # cap CONFLICT_CHECK va day ATWI len cao hon Tan Son Nhat du it chuyen
+        # hon. VVNB khong co SID cong bo cho 11R nen che do khai thac
+        # 11L-ARR/11R-DEP khong dung duoc; phuong an dung la 11L cho ca hai.
+        cung_chieu = 1 if lech_goc(rw["hdg"][a], rw["hdg"][d]) < 90.0 else 0
+        diem_so = (min(len(den), 1) + min(len(di), 1), uu, cung_chieu,
+                   len(den) + len(di))
         if tot is None or diem_so > tot[0]:
             tot = (diem_so, a, d, ly, den, di, cb)
     _, rwy_arr, rwy_dep, ly_do_rwy, den, di, canh_bao = tot
     ly_do_rwy += "; khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH"
-    if rwy_arr != rwy_dep and rwy_arr[2:4] != rwy_dep[2:4]:
-        ly_do_rwy += (f" — LUU Y: {rwy_arr[2:]} va {rwy_dep[2:]} la hai dau doi "
-                      f"nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co "
-                      f"IAP cho mot dau va SID cho dau kia")
+    if lech_goc(rw["hdg"][rwy_arr], rw["hdg"][rwy_dep]) >= 90.0:
+        ly_do_rwy += (f" — CANH BAO: {rwy_arr[2:]} (den) va {rwy_dep[2:]} (di) la "
+                      f"hai huong NGUOC NHAU, khong phai cau hinh khai thac thuc "
+                      f"te; khong co to hop cung chieu nao dung duoc chuoi cho ca "
+                      f"hai pha. So xung dot cua san nay bi thoi phong")
     return {"icao": icao, "lop": list(t.lop), "rwy_arr": rwy_arr, "rwy_dep": rwy_dep,
             "ly_do_rwy": ly_do_rwy, "nguong": rw["nguong"],
-            "nguong_nguon": rw["nguon"], "hdg": rw["hdg"],
+            "nguong_nguon": rw["nguon"], "hdg": rw["hdg"], "dai": rw["dai"],
             "den": den, "di": di, "canh_bao": canh_bao[:40],
             "thr_arr": rw["nguong"][rwy_arr], "thr_dep": rw["nguong"][rwy_dep]}
 
 
 def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
-                     cao_dat_ft: float) -> dict | None:
+                     cao_dat_ft: float, dai_chc_m: float | None = None) -> dict | None:
     """Dien muc tieu do cao/toc do cho mot chuoi + mot loai tau, tra ban sao."""
     import copy
     diem = copy.deepcopy(ch["diem"])
@@ -768,7 +798,16 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
     else:
         v_cc, ng_v = v_cat_canh(loai)
         nhom = nhom_nhieu_dong(loai)
-        cl = RULES["do_cao_toc_do_xuat_hien"]["di"]["cu_ly_roi_dat_m"].get(nhom, 2000)
+        cl = float(RULES["do_cao_toc_do_xuat_hien"]["di"]["cu_ly_roi_dat_m"].get(nhom, 2000))
+        ghi_cl = ""
+        # Cu ly chay da theo nhom tau co the DAI HON duong CHC: VVCS dai 1.829 m
+        # trong khi MEDIUM la 2.000 m -> diem roi dat roi ra NGOAI duong CHC. Kep
+        # ve 85 % chieu dai cong bo (chua TODA/khu bao hiem, nen day la can duoi
+        # an toan chu khong phai cu ly chay da that).
+        if dai_chc_m and cl > 0.85 * dai_chc_m:
+            cl = round(0.85 * dai_chc_m)
+            ghi_cl = (f"; kep ve 85 % chieu dai CHC cong bo {dai_chc_m:.0f} m "
+                      f"(cu ly chay da {nhom} vuot duong CHC)")
         rd = dich(thr, hdg_thr, float(cl))
         ap_dung_chinh_sach(diem)
         # Diem cuoi SID thuong KHONG co rang buoc (chuyen tiep sang duong bay).
@@ -783,8 +822,8 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
         kiem_don_dieu(diem, "len", f"{ch['mo_ta']} / {loai}")
         xh = {"lat": rd[0], "lon": rd[1], "hdg_deg": hdg_thr, "alt_ft": 0.0,
               "spd_kt": 0.0,
-              "ghi_chu": f"diem roi dat {cl} m tu nguong ({nhom}); "
-                         f"toc do cat canh {v_cc:.0f} kt ({ng_v})",
+              "ghi_chu": f"diem roi dat {cl:.0f} m tu nguong ({nhom}); "
+                         f"toc do cat canh {v_cc:.0f} kt ({ng_v}){ghi_cl}",
               "v_cat_canh": v_cc}
         bay = diem
     if any(d.get("alt_ft") is None or d.get("spd_kt") is None for d in bay):
@@ -877,6 +916,11 @@ def main() -> None:
 
         dong, chuyen, bo = [], [], []
         dem_arr = dem_dep = 0
+        # Mot callsign co the bay NHIEU luot trong ngay qua cung mot san (VVRG:
+        # VNC919 bay 6 luot = 3 vong). Moi luot la mot tau rieng trong mo phong,
+        # nen acid phai DUY NHAT — neu khong lenh CRE thu hai bi engine tu choi
+        # va bang ke hoach dem thua so tau.
+        lan: dict[str, int] = {}
         for r in ds:
             loai, ghi_loai = giai_loai(r["loai_fpl"])
             if loai is None:
@@ -897,7 +941,8 @@ def main() -> None:
                            "ly_do": f"khong co chuoi {r['chieu']} dung duoc cho {rwy}"})
                 continue
             try:
-                hc = hoan_thien_chuoi(ch, loai, r["chieu"], thr, info["hdg"][rwy], elev)
+                hc = hoan_thien_chuoi(ch, loai, r["chieu"], thr, info["hdg"][rwy],
+                                      elev, info["dai"].get(rwy))
             except SystemExit as e:
                 bo.append({"callsign": r["callsign"], "chieu": r["chieu"], "ly_do": str(e)})
                 continue
@@ -910,7 +955,9 @@ def main() -> None:
             else:
                 dem_dep += 1
 
-            acid = r["callsign"]
+            lan[r["callsign"]] = lan.get(r["callsign"], 0) + 1
+            acid = (r["callsign"] if lan[r["callsign"]] == 1
+                    else f"{r['callsign']}X{lan[r['callsign']]}")
             xh, bay = hc["xuat_hien"], hc["diem_bay"]
             if r["chieu"] == "ARR":
                 tt = 0.0
@@ -944,7 +991,9 @@ def main() -> None:
                 dong.append(f"{fmt_t(t0 + 21)}>{acid} VNAV ON")
 
             chuyen.append({
-                "callsign": acid, "chieu": r["chieu"], "loai_fpl": r["loai_fpl"],
+                "callsign": acid, "callsign_goc": r["callsign"],
+                "luot_thu": lan[r["callsign"]],
+                "chieu": r["chieu"], "loai_fpl": r["loai_fpl"],
                 "loai": loai, "anh_xa_loai": ghi_loai or None,
                 "tu": r["tu"], "den": r["den"], "doi_tac": r["doi_tac"],
                 "gio_ke_hoach": r["gio_ke_hoach"], "t_moc_s": r["t"],

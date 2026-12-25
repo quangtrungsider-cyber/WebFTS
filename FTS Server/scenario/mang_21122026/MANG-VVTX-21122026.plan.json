@@ -12,9 +12,9 @@
   "du_tru_bien_duoi_truoc_xuong_ft": 500
  },
  "duong_chc": {
-  "arr": "31",
+  "arr": "13",
   "dep": "13",
-  "ly_do": "ARR: huong co nhieu IAP nhat (3 cai); DEP: huong co nhieu SID nhat (2 cai); khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH — LUU Y: 31 va 13 la hai dau doi nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co IAP cho mot dau va SID cho dau kia",
+  "ly_do": "thu to hop ARR 13 / DEP 13; khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH",
   "can_xac_nhan": true,
   "nguong_nguon": {
    "RW13": "AIP AD 2.12 (AIP AD 2.12 (trang [8, 9]))",
@@ -23,12 +23,14 @@
  },
  "cao_do_san_bay_ft": 0.0,
  "cao_do_nguon": "khong co trong airports.dat, dung 0 ft (can_xac_nhan)",
- "so_chuoi_den": 4,
+ "so_chuoi_den": 3,
  "so_chuoi_di": 2,
  "canh_bao_chuoi": [],
  "chuyen": [
   {
    "callsign": "VJC249",
+   "callsign_goc": "VJC249",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -53,6 +55,8 @@
   },
   {
    "callsign": "HVN1273",
+   "callsign_goc": "HVN1273",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -77,6 +81,8 @@
   },
   {
    "callsign": "VJC241",
+   "callsign_goc": "VJC241",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -101,6 +107,8 @@
   },
   {
    "callsign": "VAG1120",
+   "callsign_goc": "VAG1120",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -110,22 +118,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 9480,
-   "t_xuat_hien_s": 7487.5,
-   "t_bay_uoc_tinh_s": 1992.5,
+   "t_xuat_hien_s": 7770.3,
+   "t_bay_uoc_tinh_s": 1709.7,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   },
   {
    "callsign": "VAG1123",
+   "callsign_goc": "VAG1123",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A320",
    "loai": "A320",
@@ -150,6 +160,8 @@
   },
   {
    "callsign": "VJC254",
+   "callsign_goc": "VJC254",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -159,22 +171,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 45120,
-   "t_xuat_hien_s": 43137.8,
-   "t_bay_uoc_tinh_s": 1982.2,
+   "t_xuat_hien_s": 43423.3,
+   "t_bay_uoc_tinh_s": 1696.7,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   },
   {
    "callsign": "VJC255",
+   "callsign_goc": "VJC255",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -199,6 +213,8 @@
   },
   {
    "callsign": "VJC252",
+   "callsign_goc": "VJC252",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -208,22 +224,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 51840,
-   "t_xuat_hien_s": 49882.7,
-   "t_bay_uoc_tinh_s": 1957.3,
+   "t_xuat_hien_s": 50174.8,
+   "t_bay_uoc_tinh_s": 1665.2,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   },
   {
    "callsign": "HVN1278",
+   "callsign_goc": "HVN1278",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -233,22 +251,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 53220,
-   "t_xuat_hien_s": 51237.8,
-   "t_bay_uoc_tinh_s": 1982.2,
+   "t_xuat_hien_s": 51523.3,
+   "t_bay_uoc_tinh_s": 1696.7,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   },
   {
    "callsign": "VJC253",
+   "callsign_goc": "VJC253",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -273,6 +293,8 @@
   },
   {
    "callsign": "HVN1279",
+   "callsign_goc": "HVN1279",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -297,6 +319,8 @@
   },
   {
    "callsign": "VJC244",
+   "callsign_goc": "VJC244",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -306,22 +330,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 56580,
-   "t_xuat_hien_s": 54622.7,
-   "t_bay_uoc_tinh_s": 1957.3,
+   "t_xuat_hien_s": 54914.8,
+   "t_bay_uoc_tinh_s": 1665.2,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   },
   {
    "callsign": "VJC251",
+   "callsign_goc": "VJC251",
+   "luot_thu": 1,
    "chieu": "DEP",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -346,6 +372,8 @@
   },
   {
    "callsign": "VJC248",
+   "callsign_goc": "VJC248",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A321",
    "loai": "A321",
@@ -355,22 +383,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 88800,
-   "t_xuat_hien_s": 86817.8,
-   "t_bay_uoc_tinh_s": 1982.2,
+   "t_xuat_hien_s": 87103.3,
+   "t_bay_uoc_tinh_s": 1696.7,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   },
   {
    "callsign": "HVN1272",
+   "callsign_goc": "HVN1272",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -380,22 +410,24 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 90960,
-   "t_xuat_hien_s": 89002.7,
-   "t_bay_uoc_tinh_s": 1957.3,
+   "t_xuat_hien_s": 89294.8,
+   "t_bay_uoc_tinh_s": 1665.2,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   },
   {
    "callsign": "VJC240",
+   "callsign_goc": "VJC240",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "A21N",
    "loai": "A21N",
@@ -405,19 +437,19 @@
    "doi_tac": "VVTS",
    "gio_ke_hoach": false,
    "t_moc_s": 91560,
-   "t_xuat_hien_s": 89602.7,
-   "t_bay_uoc_tinh_s": 1957.3,
+   "t_xuat_hien_s": 89894.8,
+   "t_bay_uoc_tinh_s": 1665.2,
    "kep_ve_0": false,
-   "duong_chc": "31",
+   "duong_chc": "13",
    "ptb": [
-    "VVTX/STAR/VIN 1Q",
+    "VVTX/STAR/VIN 1P",
     "VVTX/IAP/RNP Z 13"
    ],
-   "mo_ta_ptb": "STAR VIN 1Q -> IAP RNP Z 13 tu TX851",
-   "chon_ptb": "lech 1 deg so voi phuong vi 173 deg toi san doi tac",
+   "mo_ta_ptb": "STAR VIN 1P -> IAP RNP Z 13 tu TX851",
+   "chon_ptb": "lech 2 deg so voi phuong vi 173 deg toi san doi tac",
    "khop_toa_do": null,
-   "so_diem": 12,
-   "diem_can_xac_nhan": 9
+   "so_diem": 8,
+   "diem_can_xac_nhan": 7
   }
  ],
  "bo_chuyen": [],
@@ -426,7 +458,7 @@
   "arr": 8,
   "dep": 8,
   "bo": 0,
-  "lenh": 200,
+  "lenh": 168,
   "gio_ke_hoach": 0,
   "kep_ve_0": 0
  }

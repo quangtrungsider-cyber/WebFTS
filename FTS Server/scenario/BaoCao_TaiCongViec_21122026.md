@@ -1,0 +1,44 @@
+# Báo cáo so sánh tải công việc KSVKL giữa các sân bay — 21/12/2026
+
+Nguồn: Vietnam ATWI Default Draft Model v0.1-draft (draft); cửa sổ 60 phút; t=0 ứng với 00:00 UTC 21/12/2026.
+
+| ICAO | Sân bay | Lượt (đến/đi) | CHC | Tàu đỉnh | Giờ cao điểm | ATWI toàn kỳ | ATWI đỉnh | Mức tải |
+|---|---|---|---|---|---|---|---|---|
+| VVTS | Tân Sơn Nhất | 703 (352/351) | 07R/07L | 64 | 10:00 | 74.8 % | 144.5 % | Cần theo dõi |
+| VVNB | Nội Bài | 639 (319/320) | 11L/11L | 51 | 13:00 | 68.0 % | 124.4 % | Cần theo dõi |
+| VVDN | Đà Nẵng | 282 (141/141) | 35L/35L | 30 | 06:00 | 29.2 % | 63.7 % | Bình thường |
+| VVPQ | Phú Quốc | 163 (80/83) | 28/28 | 16 | 05:00 | 13.1 % | 36.2 % | Bình thường |
+| VVCR | Cam Ranh | 100 (48/52) | 20L/20R | 11 | 15:00 | 8.6 % | 21.8 % | Bình thường |
+| VVDL | Liên Khương | 41 (20/21) | 09/09 | 6 | 13:00 | 3.9 % | 11.1 % | Bình thường |
+| VVCI | Cát Bi | 38 (19/19) | 25/25 | 6 | 13:00 | 3.6 % | 8.2 % | Bình thường |
+| VVVH | Vinh | 26 (13/13) | 35/35 | 5 | 02:00 | 2.6 % | 7.3 % | Bình thường |
+| VVCS | Côn Đảo | 24 (12/12) | 11/11 | 4 | 03:00 | 2.4 % | 7.3 % | Bình thường |
+| VVPB | Phú Bài | 24 (12/12) | 09/09 | 5 | 10:00 | 2.5 % | 9.9 % | Bình thường |
+| VVCT | Cần Thơ | 20 (10/10) | 06/06 | 4 | 08:00 | 2.1 % | 6.7 % | Bình thường |
+| VVTX | Thọ Xuân | 16 (8/8) | 13/13 | 3 | 02:00 | 1.6 % | 6.9 % | Bình thường |
+| VVBM | Buôn Ma Thuột | 15 (7/8) | 09/09 | 3 | 09:00 | 2.8 % | 5.0 % | Bình thường |
+| VVPC | Phù Cát | 12 (6/6) | 15/15 | 5 | 07:00 | 1.4 % | 6.4 % | Bình thường |
+| VVCA | Chu Lai | 10 (5/5) | 14/14 | 2 | 01:00 | 1.1 % | 3.7 % | Bình thường |
+| VVPK | Pleiku | 10 (4/6) | 09/09 | 3 | 01:00 | 2.2 % | 6.9 % | Bình thường |
+| VVDH | Đồng Hới | 6 (3/3) | 11/11 | 3 | 02:00 | 3.8 % | 5.8 % | Bình thường |
+| VVRG | Rạch Giá | 6 (3/3) | 08/08 | 2 | 07:00 | 0.8 % | 3.7 % | Bình thường |
+| VVDB | Điện Biên | 4 (2/2) | 35/17 | 2 | 08:00 | 1.7 % | 3.0 % | Bình thường |
+| VVTH | Tuy Hoà | 4 (2/2) | 21/21 | 3 | 06:00 | 3.5 % | 5.0 % | Bình thường |
+| VVVD | Vân Đồn | 1 (0/1) | 03/03 | 1 | 04:00 | 2.0 % | 2.2 % | Bình thường |
+
+## Giới hạn dữ liệu
+
+1. **Không có tải khu vực mặt đất (GCU) ở BẤT KỲ sân bay nào.** Kịch bản không dựng pha lăn. Chỉ 6 sân có sơ đồ mặt đất (VVBM, VVDN, VVLT, VVNB, VVTS và VVDB nạp từ OpenStreetMap), nhưng kịch bản này không dùng pha lăn ở sân nào để bảng so sánh đồng nhất. Hạng mục AIRPORT_SURFACE_FEEDBACK bằng 0 ở mọi sân — KHÔNG được dùng để so sánh tải mặt đất.
+2. **Bối cảnh khai thác đặt bằng 0.** Thời tiết, hoạt động quân sự và suy giảm hệ thống đều ở mức 0 vì dự án không có dữ liệu khí tượng/quân sự ngày 21/12/2026. Theo đặc tả ATWI v2.1 các yếu tố này nhân tải lên tới 2,80 lần ở mức cao nhất. Bảng so sánh vì vậy chỉ phản ánh TẢI GIAO THÔNG, không phản ánh bối cảnh khai thác.
+3. **Đường CHC sử dụng là GIẢ ĐỊNH.** Không có dữ liệu gió (METAR/TAF) ngày 21/12/2026 nên không suy được đường CHC thực tế đang khai thác. Mỗi sân chọn tổ hợp đến/đi dựng được nhiều chuỗi phương thức nhất, ưu tiên chế độ khai thác công bố trong runway_geometry. Đường CHC khác có thể cho chuỗi dài ngắn khác và do đó tải khác.
+4. **Phương thức bay cho từng chuyến là quy tắc CHỌN, không phải dữ liệu.** Kế hoạch bay không ghi SID/STAR thực tế được cấp. Mỗi chuyến chọn phương thức có hướng khớp nhất với sân bay đối tác (theo phương vị); không biết toạ độ sân đối tác thì phân bố vòng tròn với seed cố định.
+5. **Năm lượt không sinh được kịch bản.** Bốn lượt loại tàu 'ATEC' (không phải mã loại ICAO, không có trong BADA và không có trong bảng ánh xạ) và một lượt đến Vân Đồn: sân này chỉ công bố ILS U 03 là phương thức dẫn đường truyền thống, chưa được nhập bảng mô tả, nên không dựng được chuỗi tiếp cận.
+6. **Vân Đồn chỉ có chuyến đi.** Hệ quả của mục trên: ATWI của VVVD chỉ phản ánh một lượt cất cánh.
+7. **Không có sân bay Gia Lâm (VVGL).** Kế hoạch bay có 1 lượt cất cánh từ VVGL nhưng dự án không có phương thức bay lẫn ngưỡng đường CHC của sân này.
+8. **Mô hình ATWI chưa được duyệt cho KPI.** Vietnam ATWI Default Draft Model đang ở trạng thái 'draft', approvedForKpi = False. Hệ số và ngưỡng có thể còn thay đổi; thứ tự giữa các sân bền hơn trị số tuyệt đối.
+9. **Hệ số complexity không nằm trong đặc tả v2.1.** Mô hình có thêm complexityCoeff = 0.12 nhân với mật độ giao thông. Mười ba dòng mẫu của đặc tả gốc khớp chính xác với bốn số hạng bối cảnh mà không cần số hạng này; đây là phần mở rộng của dự án.
+10. **Số KSVKL trên mỗi vị trí đều bằng 1.** atwi_positions.json đặt atcoCount = 1 cho mọi vị trí. Vị trí thực tế có hai người trực (EC + PLC) sẽ cho ATWI thấp hơn một nửa.
+11. **Giờ thực tế không đầy đủ với mọi chuyến.** Một số dòng thiếu ATD/ATA; những chuyến đó dùng giờ kế hoạch ETD/ETA và được đánh dấu trong plan.json. Tổng số lượt phải dùng giờ kế hoạch: 0.
+
+Chuyến bị huỷ (CNL) đã loại: 133 dòng.
+Sân bay có chuyến nhưng không sinh được kịch bản: 1.

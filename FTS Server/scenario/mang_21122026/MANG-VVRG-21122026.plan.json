@@ -12,9 +12,9 @@
   "du_tru_bien_duoi_truoc_xuong_ft": 500
  },
  "duong_chc": {
-  "arr": "26",
+  "arr": "08",
   "dep": "08",
-  "ly_do": "ARR: huong co nhieu IAP nhat (2 cai); DEP: huong co nhieu SID nhat (4 cai); khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH — LUU Y: 26 va 08 la hai dau doi nhau cua cung mot duong CHC; do bo PTB RNP cong bo chi co IAP cho mot dau va SID cho dau kia",
+  "ly_do": "thu to hop ARR 08 / DEP 08; khong co du lieu gio ngay 21/12/2026 nen day la GIA DINH",
   "can_xac_nhan": true,
   "nguong_nguon": {
    "RW08": "AIP AD 2.12 (AIP AD 2.12 (trang [6, 7]))",
@@ -29,6 +29,8 @@
  "chuyen": [
   {
    "callsign": "VNC919",
+   "callsign_goc": "VNC919",
+   "luot_thu": 1,
    "chieu": "ARR",
    "loai_fpl": "P208",
    "loai": "P208",
@@ -38,22 +40,24 @@
    "doi_tac": "VVRG",
    "gio_ke_hoach": false,
    "t_moc_s": 17040,
-   "t_xuat_hien_s": 14360.9,
-   "t_bay_uoc_tinh_s": 2679.1,
+   "t_xuat_hien_s": 14035.5,
+   "t_bay_uoc_tinh_s": 3004.5,
    "kep_ve_0": false,
-   "duong_chc": "26",
+   "duong_chc": "08",
    "ptb": [
-    "VVRG/STAR/DADEM 1L",
-    "VVRG/IAP/RNP Z 26"
+    "VVRG/STAR/DADEM 1K",
+    "VVRG/IAP/RNP Z 08"
    ],
-   "mo_ta_ptb": "STAR DADEM 1L -> IAP RNP Z 26 tu RG613",
+   "mo_ta_ptb": "STAR DADEM 1K -> IAP RNP Z 08 tu RG813",
    "chon_ptb": "vong tron (khong co toa do san doi tac)",
    "khop_toa_do": null,
    "so_diem": 6,
    "diem_can_xac_nhan": 6
   },
   {
-   "callsign": "VNC919",
+   "callsign": "VNC919X2",
+   "callsign_goc": "VNC919",
+   "luot_thu": 2,
    "chieu": "DEP",
    "loai_fpl": "P208",
    "loai": "P208",
@@ -77,7 +81,9 @@
    "diem_can_xac_nhan": 2
   },
   {
-   "callsign": "VNC919",
+   "callsign": "VNC919X3",
+   "callsign_goc": "VNC919",
+   "luot_thu": 3,
    "chieu": "ARR",
    "loai_fpl": "P208",
    "loai": "P208",
@@ -87,22 +93,24 @@
    "doi_tac": "VVRG",
    "gio_ke_hoach": false,
    "t_moc_s": 30660,
-   "t_xuat_hien_s": 28060.4,
-   "t_bay_uoc_tinh_s": 2599.6,
+   "t_xuat_hien_s": 28431.1,
+   "t_bay_uoc_tinh_s": 2228.9,
    "kep_ve_0": false,
-   "duong_chc": "26",
+   "duong_chc": "08",
    "ptb": [
-    "VVRG/STAR/KISAN 1L",
-    "VVRG/IAP/RNP Z 26"
+    "VVRG/STAR/KISAN 1K",
+    "VVRG/IAP/RNP Z 08"
    ],
-   "mo_ta_ptb": "STAR KISAN 1L -> IAP RNP Z 26 tu RG613",
+   "mo_ta_ptb": "STAR KISAN 1K -> IAP RNP Z 08 tu RG813",
    "chon_ptb": "vong tron (khong co toa do san doi tac)",
    "khop_toa_do": null,
    "so_diem": 6,
    "diem_can_xac_nhan": 6
   },
   {
-   "callsign": "VNC919",
+   "callsign": "VNC919X4",
+   "callsign_goc": "VNC919",
+   "luot_thu": 4,
    "chieu": "DEP",
    "loai_fpl": "P208",
    "loai": "P208",
@@ -126,7 +134,9 @@
    "diem_can_xac_nhan": 2
   },
   {
-   "callsign": "VNC919",
+   "callsign": "VNC919X5",
+   "callsign_goc": "VNC919",
+   "luot_thu": 5,
    "chieu": "ARR",
    "loai_fpl": "P208",
    "loai": "P208",
@@ -136,22 +146,24 @@
    "doi_tac": "VVRG",
    "gio_ke_hoach": false,
    "t_moc_s": 38340,
-   "t_xuat_hien_s": 36880.3,
-   "t_bay_uoc_tinh_s": 1459.7,
+   "t_xuat_hien_s": 35656.0,
+   "t_bay_uoc_tinh_s": 2684.0,
    "kep_ve_0": false,
-   "duong_chc": "26",
+   "duong_chc": "08",
    "ptb": [
-    "VVRG/STAR/POTIX 1L",
-    "VVRG/IAP/RNP Z 26"
+    "VVRG/STAR/POTIX 1K",
+    "VVRG/IAP/RNP Z 08"
    ],
-   "mo_ta_ptb": "STAR POTIX 1L -> IAP RNP Z 26 tu AGOBI",
+   "mo_ta_ptb": "STAR POTIX 1K -> IAP RNP Z 08 tu RG813",
    "chon_ptb": "vong tron (khong co toa do san doi tac)",
    "khop_toa_do": null,
-   "so_diem": 5,
-   "diem_can_xac_nhan": 5
+   "so_diem": 7,
+   "diem_can_xac_nhan": 7
   },
   {
-   "callsign": "VNC919",
+   "callsign": "VNC919X6",
+   "callsign_goc": "VNC919",
+   "luot_thu": 6,
    "chieu": "DEP",
    "loai_fpl": "P208",
    "loai": "P208",
@@ -181,7 +193,7 @@
   "arr": 3,
   "dep": 3,
   "bo": 0,
-  "lenh": 55,
+  "lenh": 57,
   "gio_ke_hoach": 0,
   "kep_ve_0": 0
  }
