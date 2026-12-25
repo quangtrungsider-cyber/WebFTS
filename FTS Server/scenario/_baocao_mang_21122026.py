@@ -330,9 +330,12 @@ def main() -> None:
          "TẢI GIAO THÔNG, không phản ánh bối cảnh khai thác."),
         ("Đường CHC sử dụng là GIẢ ĐỊNH",
          "Không có dữ liệu gió (METAR/TAF) ngày 21/12/2026 nên không suy được đường CHC "
-         "thực tế đang khai thác. Mỗi sân chọn tổ hợp đến/đi dựng được nhiều chuỗi "
-         "phương thức nhất, ưu tiên chế độ khai thác công bố trong runway_geometry. "
-         "Đường CHC khác có thể cho chuỗi dài ngắn khác và do đó tải khác."),
+         "thực tế đang khai thác. Thứ tự chọn: (1) dựng được chuỗi cho cả hai chiều, "
+         "(2) là chế độ khai thác công bố trong runway_geometry, (3) đến và đi CÙNG "
+         "CHIỀU, (4) nhiều chuỗi phương thức nhất. Đường CHC khác có thể cho chuỗi dài "
+         "ngắn khác và do đó tải khác. Riêng Điện Biên buộc phải dùng hai đầu ngược "
+         "nhau (hạ 35, cất 17) vì bộ PTB RNP công bố chỉ có IAP cho đầu 35 và SID cho "
+         "đầu 17 — đã ghi cảnh báo trong plan.json."),
         ("Phương thức bay cho từng chuyến là quy tắc CHỌN, không phải dữ liệu",
          "Kế hoạch bay không ghi SID/STAR thực tế được cấp. Mỗi chuyến chọn phương thức "
          "có hướng khớp nhất với sân bay đối tác (theo phương vị); không biết toạ độ sân "
@@ -358,10 +361,21 @@ def main() -> None:
         ("Số KSVKL trên mỗi vị trí đều bằng 1",
          "atwi_positions.json đặt atcoCount = 1 cho mọi vị trí. Vị trí thực tế có hai "
          "người trực (EC + PLC) sẽ cho ATWI thấp hơn một nửa."),
-        ("Giờ thực tế không đầy đủ với mọi chuyến",
-         "Một số dòng thiếu ATD/ATA; những chuyến đó dùng giờ kế hoạch ETD/ETA và được "
-         "đánh dấu trong plan.json. Tổng số lượt phải dùng giờ kế hoạch: "
-         + str(sum(p["tong"]["gio_ke_hoach"] for p in plans.values())) + "."),
+        ("Chia vị trí trực chưa đồng nhất giữa các phân khu tiếp cận",
+         "Theo quy tắc của chủ dự án, ba phân khu tiếp cận (Cát Bi–Vân Đồn, Cam Ranh, "
+         "Phú Quốc) mỗi nơi 01 KSVKL đảm nhiệm tới điểm chuyển giao TWR ở 8 NM. Cát Bi "
+         "và Cam Ranh đã gộp về 01 vị trí; Phú Quốc vẫn tách làm bốn (APP EC, APP PLC, "
+         "TWR, GCU) vì sân này có sơ đồ tổ chức trích từ CONOPS APP Phú Quốc mục 5.5, "
+         "khác với mẫu đại diện dùng cho các sân còn lại. Bảng tải theo vị trí của "
+         "Phú Quốc vì vậy không so sánh trực tiếp được với Cát Bi và Cam Ranh — cần "
+         "chủ dự án quyết định giữ hay gộp."),
+        ("Giờ thực tế",
+         f"{sum(p['tong']['chuyen'] for p in plans.values())}/"
+         f"{sum(p['tong']['chuyen'] for p in plans.values())} chuyến dùng GIỜ THỰC TẾ "
+         f"(ATD/ATA). Số chuyến phải lùi về giờ kế hoạch ETD/ETA: "
+         + str(sum(p["tong"]["gio_ke_hoach"] for p in plans.values()))
+         + ". Số chuyến bị kẹp về mốc 0 vì thời điểm thả rơi vào trước 00:00: "
+         + str(sum(p["tong"]["kep_ve_0"] for p in plans.values())) + "."),
     ]
     for a, b in gh:
         p = d.add_paragraph(style="List Number")
