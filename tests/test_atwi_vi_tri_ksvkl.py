@@ -37,6 +37,11 @@ SAN_LE = SAN_LE_13 | SAN_LE_THEM
 SAN_QUAN_SU = {"VVKP", "VVPR"}
 # 03 phan khu tiep can: Cat Bi-Van Don (dat tai VVCI), Cam Ranh, Phu Quoc
 PHAN_KHU_TIEP_CAN = {"VVCI", "VVCR", "VVPQ"}
+# Trong do Cat Bi GOP vi tri tiep can va vi tri tai san thanh 01 (nguoi dung
+# xac nhan 25/12/2026: "cat bi cung chi 1 nguoi lam het thoi"), nen vi tri cua
+# no mang day du 14 tac vu chu khong tach APP/TWR nhu Cam Ranh va Phu Quoc.
+PHAN_KHU_GOP_01_NGUOI = {"VVCI"}
+PHAN_KHU_TACH_APP_TWR = PHAN_KHU_TIEP_CAN - PHAN_KHU_GOP_01_NGUOI
 
 
 @pytest.fixture(scope="module")
@@ -142,10 +147,22 @@ def test_san_le_gom_du_14_tac_vu(vi_tri, ma_tac_vu, icao):
 
 
 # --------------------------------------------- 03 phan khu tiep can (01 nguoi)
+def _vi_tri_dam_nhiem_tiep_can(vi_tri, icao) -> list[dict]:
+    """Vi tri ganh phan tiep can cua san.
+
+    Hoac la vi tri APP rieng (Cam Ranh, Phu Quoc), hoac la vi tri gop 01 nguoi
+    kiem ca tiep can lan tai san (Cat Bi).
+    """
+    if icao in PHAN_KHU_GOP_01_NGUOI:
+        return [p for p in vi_tri
+                if p["icao"] == icao and p["id"].endswith("-ctr")]
+    return [p for p in vi_tri if p["icao"] == icao and "app" in p["id"]]
+
+
 @pytest.mark.parametrize("icao", sorted(PHAN_KHU_TIEP_CAN))
 def test_phan_khu_tiep_can_co_vi_tri_app(vi_tri, icao):
-    app = [p for p in vi_tri if p["icao"] == icao and "app" in p["id"]]
-    assert app, f"{icao} la phan khu tiep can nhung khong co vi tri APP nao"
+    app = _vi_tri_dam_nhiem_tiep_can(vi_tri, icao)
+    assert app, f"{icao} la phan khu tiep can nhung khong co vi tri nao ganh"
     for p in app:
         assert p["atcoCount"] == 1, \
             f"{p['id']}: phan khu tiep can tinh tai cho 01 nguoi"
@@ -154,9 +171,9 @@ def test_phan_khu_tiep_can_co_vi_tri_app(vi_tri, icao):
 @pytest.mark.parametrize("icao", sorted(PHAN_KHU_TIEP_CAN))
 def test_phan_khu_tiep_can_neu_ro_moc_chuyen_giao(vi_tri, icao):
     """Pham vi phai ghi moc chuyen giao TWR -- neu khong thi khong biet do den dau."""
-    app = [p for p in vi_tri if p["icao"] == icao and "app" in p["id"]]
+    app = _vi_tri_dam_nhiem_tiep_can(vi_tri, icao)
     assert any("8 NM" in (p.get("phamVi") or "") for p in app), (
-        f"{icao}: khong vi tri APP nao ghi moc chuyen giao 8 NM trong phamVi"
+        f"{icao}: khong vi tri nao ghi moc chuyen giao 8 NM trong phamVi"
     )
 
 
@@ -173,13 +190,30 @@ def test_dai_le_khac_san_co_app_tai_cho(vi_tri, ma_tac_vu):
         assert set(p["taskCodes"]) == ma_tac_vu, (
             f"{icao} la dai le khong co APP tai cho -> phai du 14 tac vu"
         )
-    for icao in ("VVCI", "VVCR", "VVPQ"):
+    for icao in sorted(PHAN_KHU_TACH_APP_TWR):
         twr = next(x for x in vi_tri
                    if x["icao"] == icao and x["id"].endswith("-twr"))
         assert set(twr["taskCodes"]) != ma_tac_vu, (
             f"{twr['id']}: san nay CO phan khu tiep can tai cho, vi tri TWR "
             f"khong duoc gan du 14 tac vu (se trung voi vi tri APP)"
         )
+
+
+@pytest.mark.parametrize("icao", sorted(PHAN_KHU_GOP_01_NGUOI))
+def test_phan_khu_gop_chi_co_dung_01_vi_tri(vi_tri, ma_tac_vu, icao):
+    """Cat Bi: 01 nguoi lam het ca tiep can lan tai san -> dung 01 vi tri.
+
+    Neu de 02 vi tri (APP rieng + TWR rieng) thi bao cao se chia doi tai cua
+    cung mot con nguoi, lam ca hai dong deu trong nhe hon thuc te.
+    """
+    cua_san = [p for p in vi_tri if p["icao"] == icao]
+    assert len(cua_san) == 1, (
+        f"{icao} gop 01 nguoi nhung dang co {len(cua_san)} vi tri: "
+        f"{[p['id'] for p in cua_san]}"
+    )
+    p = cua_san[0]
+    assert p["atcoCount"] == 1
+    assert set(p["taskCodes"]) == ma_tac_vu,         f"{icao} kiem ca tiep can lan tai san -> phai du 14 tac vu"
 
 
 # ----------------------------------------------------- Long Thanh (VVLT)

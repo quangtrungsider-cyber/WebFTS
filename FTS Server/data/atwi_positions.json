@@ -608,11 +608,11 @@
     "ly_do_xac_nhan": "Nguoi dung XAC NHAN 25/12/2026: Van Don la dai le. Khac voi Cat Bi, Cam Ranh va Phu Quoc -- nhung noi CO phan khu kiem soat tiep can dat tai cho nen vi tri TWR tach bach khoi APP -- Van Don KHONG co APP tai cho (dich vu tiep can do phan khu Cat Bi-Van Don dam nhiem). Vi vay 01 KSVKL tai Van Don lam het viec trong CTR va duoc gan day du bo tac vu, giong Ca Mau chu khong giong Cat Bi. Phan cong chi tiet chua doi chieu MANOP Van Don ban day du."
   },
   {
-    "id": "pos-vvci-app-ctr",
+    "id": "pos-vvci-ctr",
     "icao": "VVCI",
-    "name": "Trực điều hành tiếp cận Cát Bi – Vân Đồn",
-    "nameEn": "Cat Bi - Van Don Approach",
-    "description": "01 KSVKL dam nhiem phan khu kiem soat tiep can dung chung cho Cat Bi va Van Don, tu khi tau bay vao CTR den khi chuyen giao cho TWR tai 8 NM cach them.",
+    "name": "Trực điều hành Cát Bi (toàn CTR + tiếp cận Cát Bi – Vân Đồn)",
+    "nameEn": "Cat Bi Controller (whole CTR + Cat Bi - Van Don Approach)",
+    "description": "01 KSVKL dam nhiem DONG THOI hai vai: (1) phan khu kiem soat tiep can dung chung cho Cat Bi va Van Don, va (2) dieu hanh tai san Cat Bi -- giam sat, phat hien xung dot, huan lenh dan dat/do cao/toc do, sap xep thu tu cat ha canh, hiep dong chuyen giao va di chuyen mat dat. Voi tau bay di/den Van Don thi chuyen giao cho TWR Van Don tai 8 NM cach them; voi tau bay di/den chinh Cat Bi thi dieu hanh lien tuc den khi ha canh, khong co buoc chuyen giao trung gian. San Cat Bi CHUA co du lieu so do mat dat nen phan tai AIRPORT_SURFACE_FEEDBACK se bang 0 cho toi khi co du lieu taxi/gate that.",
     "taskCodes": [
       "SURV_SCAN",
       "TRAFFIC_COUNT_MONITOR",
@@ -621,21 +621,23 @@
       "VECTOR_OR_DIRECT",
       "ALTITUDE_CHANGE",
       "SPEED_CONTROL",
+      "HANDOFF_COORD",
+      "CROSS_SECTOR_COORD",
+      "RUNWAY_SEQUENCE",
       "WEATHER_DEVIATION",
       "MILITARY_COORD",
       "SYSTEM_DEGRADED",
-      "HANDOFF_COORD",
-      "CROSS_SECTOR_COORD"
+      "AIRPORT_SURFACE_FEEDBACK"
     ],
     "atcoCount": 1,
     "source": "system_seed",
     "createdAt": "2026-12-25T00:00:00.000000Z",
     "updatedAt": "2026-12-25T00:00:00.000000Z",
-    "phamVi": "Vao CTR -> chuyen giao TWR tai 8 NM cach them",
+    "phamVi": "Phan khu tiep can Cat Bi-Van Don + toan bo CTR Cat Bi, den khi ha canh (tau bay Van Don: chuyen giao TWR Van Don tai 8 NM cach them)",
     "nguon": "Quy dinh cua nguoi dung 24/12/2026: tai duoc tinh cho 01 KSVKL, tu khi tau bay vao CTR den khi chuyen giao TWR tai 8 NM cach them. LUU Y DOI CHIEU: MANOP APP/TWR Tan Son Nhat PB 05/PB 06 ghi moc chuyen giao la \"cu ly tu 8NM-12NM tren truc canh nam\" (mot DAI, moc hoan tat ASSUME tren he thong ATM), khong phai \"8 NM cach them\". Mo hinh tai dung can duoi 8 NM theo quy dinh cua nguoi dung.",
     "chiuTaiATWI": true,
     "can_xac_nhan": true,
-    "ly_do_xac_nhan": "Chua co MANOP phan khu tiep can Cat Bi-Van Don trong kho tai lieu; ranh gioi va diem chuyen giao can xac nhan."
+    "ly_do_xac_nhan": "Nguoi dung XAC NHAN 25/12/2026: Cat Bi cung chi 01 nguoi lam het, nen gop vi tri tiep can va vi tri tai san thanh 01. Chua co MANOP phan khu tiep can Cat Bi-Van Don trong kho tai lieu; ranh gioi va diem chuyen giao van can xac nhan."
   },
   {
     "id": "pos-vvcr-app-ctr",
@@ -709,31 +711,6 @@
     "updatedAt": "2026-12-25T00:00:00.000000Z",
     "nguon": "MANOP APP/TWR Tan Son Nhat -- ban thao PB 06 (05/5/2026) bo sung phan khu kiem soat tiep can Phu Quoc, Chuong 2 muc \"Cac vi tri lam viec\": \"+ 01 vi tri dieu hanh APP PQ; + 01 vi tri hiep dong APP PQ\". Hai vi tri dat tai tang 4 toa nha ATCC Ho Chi Minh, thuoc kip truc APP Phu Quoc. Co so phap ly vien dan: Quyet dinh 1699/CHK-QLHDB ngay 31/3/2026 (CONOPS vung troi trung tan APP Phu Quoc) va Quyet dinh 2878/QD-QLB ngay 20/4/2026 (De an thiet lap phan khu). LUU Y: so quyet dinh phe chuan PB 06 con de trong trong ban thao -- phan APP PQ CHUA duoc phe chuan tai thoi diem tai lieu nay.",
     "chiuTaiATWI": true
-  },
-  {
-    "id": "pos-vvci-twr",
-    "icao": "VVCI",
-    "name": "Trực điều hành TWR Cát Bi",
-    "nameEn": "Cat Bi Tower",
-    "description": "Dieu hanh tai san Cat Bi: sap xep thu tu cat/ha canh tren duong CHC, giam sat tau bay trong khu vuc trach nhiem cua dai kiem soat tai san, kiem ca di chuyen mat dat. San Cat Bi CHUA co du lieu so do mat dat nen tai mat dat se bang 0 cho toi khi co du lieu taxi/gate that.",
-    "taskCodes": [
-      "RUNWAY_SEQUENCE",
-      "SURV_SCAN",
-      "TRAFFIC_COUNT_MONITOR",
-      "WEATHER_DEVIATION",
-      "AIRPORT_SURFACE_FEEDBACK",
-      "HANDOFF_COORD",
-      "CROSS_SECTOR_COORD"
-    ],
-    "atcoCount": 1,
-    "source": "system_seed",
-    "createdAt": "2026-12-25T00:00:00.000000Z",
-    "updatedAt": "2026-12-25T00:00:00.000000Z",
-    "phamVi": "Khu vuc trach nhiem dai kiem soat tai san + khu di chuyen",
-    "nguon": "Quy dinh 24/12/2026 (01 nguoi/vi tri). Phan cong chi tiet chua doi chieu MANOP rieng cua tung dai.",
-    "chiuTaiATWI": true,
-    "can_xac_nhan": true,
-    "ly_do_xac_nhan": "Chua co MANOP TWR rieng cua dai nay trong kho tai lieu."
   },
   {
     "id": "pos-vvcr-twr",
