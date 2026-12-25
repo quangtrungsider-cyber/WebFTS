@@ -168,6 +168,40 @@ def test_luu_cau_hinh_doi_quyen_quan_tri(client):
     assert r.status_code in (401, 403), r.status_code
 
 
+def test_kiem_khoa_api_doi_quyen_quan_tri(client):
+    """`ai-test` gọi THẬT tới nhà cung cấp bằng khoá đang lưu, nên để ngỏ thì:
+
+    1. **Tốn tiền** — mỗi lượt là một yêu cầu tính phí, ai chạm được tới cổng
+       8082 cũng bấm được bao nhiêu lần tuỳ thích. Máy này đang nghe ở
+       `0.0.0.0` nên "ai" ở đây là cả mạng, không chỉ người ngồi tại máy.
+    2. **Máy dò khoá** — thân yêu cầu nhận `apiKey` tuỳ ý, nên route trả lời hộ
+       câu hỏi "khoá này còn sống không". Kẻ lấy trộm được một khoá bất kỳ chỉ
+       cần gửi vào đây là biết, mà không để lại dấu vết nào bên phía nhà cung
+       cấp mang tên mình.
+
+    Bài này phải chặn TRƯỚC khi vào thân hàm: nếu quyền bị kiểm muộn hơn lệnh
+    gọi ra ngoài thì tiền đã mất rồi. Không truyền khoá trong thân yêu cầu nên
+    dù hàng rào có thủng, bài kiểm cũng không tự gọi ra mạng thật.
+    """
+    r = client.post("/api/settings/platform/ai-test", json={"provider": "claude"})
+    assert r.status_code in (401, 403), (
+        f"ai-test trả {r.status_code} — route này gọi API tính phí nên phải đòi"
+        f" quyền settings.manage_platform"
+    )
+
+
+def test_kiem_khoa_api_co_quyen_thi_qua_duoc_hang_rao(client):
+    """Mặt kia: có quyền thì phải vào được thân hàm. Dùng `rule_based` để nhánh
+    xử lý KHÔNG gọi ra mạng — bài kiểm không bao giờ được tiêu tiền thật."""
+    r = client.post(
+        "/api/settings/platform/ai-test",
+        json={"provider": "rule_based"},
+        headers=_quyen_quan_tri(),
+    )
+    assert r.status_code == 200, r.get_data(as_text=True)
+    assert r.get_json()["nha_cung_cap"] == "Rule-based"
+
+
 # ===========================================================================
 # 3. TỆP KHÔNG ĐƯỢC QUAY LẠI GIT
 # ===========================================================================
