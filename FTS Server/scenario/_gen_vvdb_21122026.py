@@ -334,6 +334,40 @@ def main():
     t0 = min(phut(f["atd"] if f["chieu"] == "DEP" else f["ata"]) for f in fpl)
     t0 = (t0 // 60) * 60
 
+    # DON LICH (24/12, nguoi dung yeu cau). Bon chuyen that rai suot mot ngay
+    # khai thac 07:29-14:15, trong do co KHOANG TRONG 3 gio 23 phut giua
+    # HVN1805 cat canh (08:56) va HVN7804 vao (12:06). Mo phong van phai chay
+    # qua ba tieng ruoi do du khong co tau bay nao -> toan bo kich ban dai
+    # gan 7 gio.
+    # Don lai: GIU NGUYEN khoang cach TRONG tung cap (giu dung hinh thai cat/
+    # ha that), chi rut khoang cach GIUA cac cap xuong `GIAN_CAP_S`.
+    # DANH DOI da noi ro voi nguoi dung: mat phan bo theo gio that, nen bang
+    # tai ATWI theo tung gio khong con phan anh ngay khai thac that nua.
+    GIAN_CAP_S = 300.0        # CAN XAC NHAN — tri so do nguoi dung chon
+    if "--giu-gio-that" not in sys.argv:
+        cap = {}
+        for f in fpl:
+            cap.setdefault(f["callsign"][:5], []).append(f)
+        # Sap cac cap theo thoi diem som nhat cua chung
+        def som(nhom):
+            return min(phut(x["atd"] if x["chieu"] == "DEP" else x["ata"])
+                       for x in nhom)
+        nhom_sx = sorted(cap.values(), key=som)
+        moc = t0
+        for nhom in nhom_sx:
+            goc = som(nhom)
+            lech = goc - moc
+            for x in nhom:
+                for k in ("atd", "ata"):
+                    g = phut(x[k]) - lech
+                    x[k] = x[k][:2] + f"{int(g // 3600):02d}{int(g % 3600 // 60):02d}"
+            # Cap sau bat dau sau khi cap nay xong + GIAN_CAP_S
+            het = max(phut(x["atd"] if x["chieu"] == "DEP" else x["ata"])
+                      for x in nhom)
+            moc = het + GIAN_CAP_S
+        print(f"[DON LICH] gian cach giua cac cap = {GIAN_CAP_S:.0f} s "
+              f"(dung --giu-gio-that de giu gio that)")
+
     L = ["# VVDB-21122026 — 4 chuyen THAT tai Dien Bien ngay 21/12/2026",
          "# Nguon: 21122026.xlsx (gio THUC TE ATD/ATA) + vatm_procedures_VVDB.geojson",
          "# Pha den: RNP Z 35 (PBN that). Pha di: SID LADON 2A (dan duong truyen",
