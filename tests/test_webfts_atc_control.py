@@ -205,14 +205,27 @@ json.dump({
 """
 
 
-def _chay(tmp: str, ten: str, mode: str = "", dtmult: str = "") -> dict:
+def _chay(
+    tmp: str,
+    ten: str,
+    mode: str = "",
+    dtmult: str = "",
+    scn: str | None = None,
+    t_end: float | None = None,
+) -> dict:
+    """Chạy một lượt mô phỏng headless và trả về vết.
+
+    `scn` / `t_end` để các tệp kiểm khác dùng lại hàm này với kịch bản của riêng
+    chúng (xem `test_webfts_atc_swing.py`); bỏ trống thì giữ nguyên kịch bản và
+    thời lượng mặc định của tệp này.
+    """
     out = os.path.join(tmp, f"vet_{ten}.json")
     env = {
         **os.environ,
         "FTS_DIR": _FTS,
-        "SCN": TEN_KICH_BAN,
+        "SCN": scn or TEN_KICH_BAN,
         "OUT": out,
-        "T_END": str(T_KET_THUC_S),
+        "T_END": str(T_KET_THUC_S if t_end is None else t_end),
         "MODE": mode,
         "DTM": dtmult,
         "PYTHONUTF8": "1",
