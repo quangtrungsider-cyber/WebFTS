@@ -50,6 +50,42 @@ function AIGenerationTab() {
     }
   };
 
+  // KIEM TRA KHOA API (them 24/12 theo yeu cau nguoi dung). Truoc do giao dien
+  // chi co nut Luu; khoa sai/het han/bi thu hoi deu luu duoc va bao thanh cong,
+  // nguoi dung chi phat hien khi sinh kich ban that va that bai.
+  // Gui ca khoa VUA GO (chua luu) de thu TRUOC khi luu.
+  const [dangThu, setDangThu] = useState(false);
+  const [ketQuaThu, setKetQuaThu] = useState<
+    { ok: boolean; text: string } | null
+  >(null);
+
+  const handleTest = async () => {
+    setDangThu(true); setKetQuaThu(null); setError('');
+    try {
+      const khoa = provider === 'claude' ? claudeKey
+                 : provider === 'gemini' ? geminiKey : '';
+      const r = await fetch('/api/settings/platform/ai-test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ provider, apiKey: khoa }),
+      });
+      const d = await r.json();
+      setKetQuaThu(
+        d.ok
+          ? { ok: true,
+              text: d.ghi_chu
+                ? `${d.nha_cung_cap}: ${d.ghi_chu}`
+                : `${d.nha_cung_cap} — ${d.model} trả lời bình thường`
+                  + (d.token_da_dung ? ` (${d.token_da_dung} token)` : '') }
+          : { ok: false, text: d.ly_do || 'Không rõ lý do.' },
+      );
+    } catch (e) {
+      setKetQuaThu({ ok: false, text: (e as Error).message });
+    } finally {
+      setDangThu(false);
+    }
+  };
+
   return (
     <div className="u-stack">
       <FormField label={t('settings.ai.provider')}>
@@ -102,10 +138,19 @@ function AIGenerationTab() {
 
       {error && <Alert tone="danger">{error}</Alert>}
       {saved && <Alert tone="success">{t('settings.ai.saved')}</Alert>}
+      {ketQuaThu && (
+        <Alert tone={ketQuaThu.ok ? 'success' : 'danger'}>
+          {ketQuaThu.ok ? '✔ Khoá hoạt động — ' : '✖ Khoá không dùng được — '}
+          {ketQuaThu.text}
+        </Alert>
+      )}
 
       <FormActions>
-        <Button variant="primary" onClick={handleSave} disabled={saving} loading={saving}>
+        <Button variant="primary" onClick={handleSave} disabled={saving || dangThu} loading={saving}>
           {saving ? t('settings.ai.saving') : t('common.save')}
+        </Button>
+        <Button variant="default" onClick={handleTest} disabled={saving || dangThu} loading={dangThu}>
+          {dangThu ? 'Đang kiểm tra…' : 'Kiểm tra khoá'}
         </Button>
       </FormActions>
     </div>
