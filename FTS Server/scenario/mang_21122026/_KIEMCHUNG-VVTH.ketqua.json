@@ -1,6 +1,6 @@
 {
  "icao": "VVTH",
- "co_mo_phong": true,
+ "co_mo_phong": false,
  "muc": [
   {
    "ma": "A0",
@@ -30,7 +30,7 @@
   {
    "ma": "A4",
    "ket_qua": "DAT",
-   "mo_ta": "Diem roi dat cua chuyen DI nam tren tim RW21 (lech ngang <= 30 m) va trong chieu dai cong bo (2901 m)"
+   "mo_ta": "Chuyen DI bat dau dung cho: 0 tau co pha lan kiem tai diem cho (lech ngang <= 130 m), 4 tau con lai kiem tai diem roi dat tren tim RW21 (<= 30 m); ca hai phai trong chieu dai cong bo (2901 m)"
   },
   {
    "ma": "A5a",
@@ -61,41 +61,11 @@
    "ma": "A8",
    "ket_qua": "SO LIEU",
    "mo_ta": "Phan bo theo gio: 3 khung gio co tau, dong nhat 06:00 UTC voi 2 tau xuat hien"
-  },
-  {
-   "ma": "B1",
-   "ket_qua": "DAT",
-   "mo_ta": "Moi tau trong cua so xuat hien trong mo phong: 2/2"
-  },
-  {
-   "ma": "B2",
-   "ket_qua": "DAT",
-   "mo_ta": "Khong tau nao troi (toc do tinh tu dich chuyen giua hai mau <= 650 kt)"
-  },
-  {
-   "ma": "B3",
-   "ket_qua": "DAT",
-   "mo_ta": "Chuyen DEN ha toi nguong: 1 tau, tat ca toi trong 0,6 NM va <= 120 ft tren mat duong CHC"
-  },
-  {
-   "ma": "B4",
-   "ket_qua": "DAT",
-   "mo_ta": "Chuyen DI roi dat va leo > 1.000 ft AGL: 1 tau"
-  },
-  {
-   "ma": "B5",
-   "ket_qua": "DAT",
-   "mo_ta": "Khong tau nao dang bay ma dung yen (loai tau da cham banh)"
-  },
-  {
-   "ma": "B6",
-   "ket_qua": "SO LIEU",
-   "mo_ta": "Lech do cao tai fix: trung vi 3 ft, p90 1563 ft, lon nhat 1563 ft (8 fix)"
   }
  ],
  "tong": {
-  "dat": 16,
+  "dat": 11,
   "khong_dat": 0,
-  "so_lieu": 2
+  "so_lieu": 1
  }
 }

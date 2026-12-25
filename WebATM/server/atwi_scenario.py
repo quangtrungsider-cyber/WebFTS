@@ -396,7 +396,14 @@ def danh_gia_tep_kich_ban(noi_dung: str, model: dict, task_definitions: list,
             "CROSS_SECTOR_COORD": max(1, int(n_hdoff * 0.5)) if n_hdoff else 0,
             "RUNWAY_SEQUENCE": max(1, int(n_ac * 0.2)) if n_ac else 0,
             "WEATHER_DEVIATION": 0, "MILITARY_COORD": 0,
-            "SYSTEM_DEGRADED": 0, "AIRPORT_SURFACE_FEEDBACK": 0,
+            "SYSTEM_DEGRADED": 0,
+            # Tai khu vuc mat dat: MOT tac vu hiep dong cho MOI TAU dang lan
+            # trong cua so, khong phai mot tac vu moi lenh `MOVE`. Dem tung lenh
+            # se lap lai dung sai lam cua `ADDWPT` o tren: mot chuyen lan 3 km
+            # phat 285 lenh MOVE, bien DO DAI TUYEN LAN thanh tai cong viec.
+            "AIRPORT_SURFACE_FEEDBACK": len(
+                {c["args"][0].upper() for c in lenh_w
+                 if c["cmd"] == "MOVE" and c["args"]}),
         }
         dem = {k: v for k, v in dem.items() if k in task_dict}
         for k, v in dem.items():

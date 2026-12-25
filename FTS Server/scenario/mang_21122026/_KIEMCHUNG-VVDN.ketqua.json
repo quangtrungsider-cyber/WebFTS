@@ -30,7 +30,7 @@
   {
    "ma": "A4",
    "ket_qua": "DAT",
-   "mo_ta": "Diem roi dat cua chuyen DI nam tren tim RW35L (lech ngang <= 30 m) va trong chieu dai cong bo (None m)"
+   "mo_ta": "Chuyen DI bat dau dung cho: 141 tau co pha lan kiem tai diem cho (lech ngang <= 130 m), 141 tau con lai kiem tai diem roi dat tren tim RW35L (<= 30 m); ca hai phai trong chieu dai cong bo (None m)"
   },
   {
    "ma": "A5a",
@@ -63,6 +63,11 @@
    "mo_ta": "Phan bo theo gio: 25 khung gio co tau, dong nhat 06:00 UTC voi 20 tau xuat hien"
   },
   {
+   "ma": "B0",
+   "ket_qua": "SO LIEU",
+   "mo_ta": "Cua so mo phong 06:00-07:00 UTC, 20 tau (moc doi ve 0 de chay headless)"
+  },
+  {
    "ma": "B1",
    "ket_qua": "DAT",
    "mo_ta": "Moi tau trong cua so xuat hien trong mo phong: 20/20"
@@ -88,14 +93,29 @@
    "mo_ta": "Khong tau nao dang bay ma dung yen (loai tau da cham banh)"
   },
   {
+   "ma": "C1",
+   "ket_qua": "DAT",
+   "mo_ta": "Vet lan bam TIM DUONG LAN CONG BO: 10 tau, 2582 mau; trung vi 0.44 m, p99 2.73 m, lon nhat 7.86 m (nguong 8 m)"
+  },
+  {
+   "ma": "C2",
+   "ket_qua": "DAT",
+   "mo_ta": "Khong tau nao troi khi lan (toc do tinh tu dich chuyen giua hai mau <= 40 kt)"
+  },
+  {
+   "ma": "C3",
+   "ket_qua": "DAT",
+   "mo_ta": "Phan cach mat dat tren VET: 746 cap-giay, sat nhat 1200 m / yeu cau 62 m giua HVN127 va TVJ961"
+  },
+  {
    "ma": "B6",
    "ket_qua": "SO LIEU",
-   "mo_ta": "Lech do cao tai fix: trung vi 0 ft, p90 71 ft, lon nhat 4434 ft (170 fix)"
+   "mo_ta": "Lech do cao tai fix: trung vi 0 ft, p90 77 ft, lon nhat 4438 ft (170 fix)"
   }
  ],
  "tong": {
-  "dat": 16,
+  "dat": 19,
   "khong_dat": 0,
-  "so_lieu": 2
+  "so_lieu": 3
  }
 }

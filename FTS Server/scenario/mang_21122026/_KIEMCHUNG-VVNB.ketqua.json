@@ -30,7 +30,7 @@
   {
    "ma": "A4",
    "ket_qua": "DAT",
-   "mo_ta": "Diem roi dat cua chuyen DI nam tren tim RW11L (lech ngang <= 30 m) va trong chieu dai cong bo (3200 m)"
+   "mo_ta": "Chuyen DI bat dau dung cho: 320 tau co pha lan kiem tai diem cho (lech ngang <= 130 m), 319 tau con lai kiem tai diem roi dat tren tim RW11L (<= 30 m); ca hai phai trong chieu dai cong bo (3200 m)"
   },
   {
    "ma": "A5a",
@@ -60,7 +60,12 @@
   {
    "ma": "A8",
    "ket_qua": "SO LIEU",
-   "mo_ta": "Phan bo theo gio: 30 khung gio co tau, dong nhat 13:00 UTC voi 38 tau xuat hien"
+   "mo_ta": "Phan bo theo gio: 30 khung gio co tau, dong nhat 13:00 UTC voi 40 tau xuat hien"
+  },
+  {
+   "ma": "B0",
+   "ket_qua": "SO LIEU",
+   "mo_ta": "Cua so mo phong 13:00-14:00 UTC, 38 tau (moc doi ve 0 de chay headless)"
   },
   {
    "ma": "B1",
@@ -88,14 +93,29 @@
    "mo_ta": "Khong tau nao dang bay ma dung yen (loai tau da cham banh)"
   },
   {
+   "ma": "C1",
+   "ket_qua": "DAT",
+   "mo_ta": "Vet lan bam TIM DUONG LAN CONG BO: 16 tau, 2432 mau; trung vi 0.16 m, p99 4.56 m, lon nhat 5.52 m (nguong 8 m)"
+  },
+  {
+   "ma": "C2",
+   "ket_qua": "DAT",
+   "mo_ta": "Khong tau nao troi khi lan (toc do tinh tu dich chuyen giua hai mau <= 40 kt)"
+  },
+  {
+   "ma": "C3",
+   "ket_qua": "DAT",
+   "mo_ta": "Phan cach mat dat tren VET: 1120 cap-giay, sat nhat 193 m / yeu cau 61 m giua SPQ941 va VJC6042"
+  },
+  {
    "ma": "B6",
    "ket_qua": "SO LIEU",
-   "mo_ta": "Lech do cao tai fix: trung vi 0 ft, p90 2364 ft, lon nhat 2809 ft (166 fix)"
+   "mo_ta": "Lech do cao tai fix: trung vi 0 ft, p90 2349 ft, lon nhat 2786 ft (166 fix)"
   }
  ],
  "tong": {
-  "dat": 16,
+  "dat": 19,
   "khong_dat": 0,
-  "so_lieu": 2
+  "so_lieu": 3
  }
 }

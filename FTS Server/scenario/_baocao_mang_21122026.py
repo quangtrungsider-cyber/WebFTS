@@ -82,6 +82,8 @@ def main() -> None:
     vt_all = json.loads((REPO / "FTS Server/data/atwi_positions.json")
                         .read_text(encoding="utf-8"))
     n_vt, n_vt_san = len(vt_all), len({p.get("icao") for p in vt_all})
+    co_lan = sorted(ic for ic, pl in plans.items()
+                    if any(c.get("pha_lan") for c in pl["chuyen"]))
 
     d = Document()
     for s in d.styles:
@@ -198,6 +200,15 @@ def main() -> None:
         "cất/hạ cánh trong giờ.").italic = True
 
     # --------------------------------------------------- tai theo vi tri truc
+    if co_lan:
+        p = d.add_paragraph()
+        p.add_run("Pha lăn: ").bold = True
+        p.add_run(
+            f"{', '.join(co_lan)} có pha lăn từ bến đỗ ra điểm chờ cho chuyến đi "
+            f"(tổng {sum(1 for ic in co_lan for c in plans[ic]['chuyen'] if c.get('pha_lan'))} "
+            f"chuyến). Hạng mục tải khu vực mặt đất vì vậy chỉ khác 0 ở ba sân này — "
+            f"xem mục giới hạn dữ liệu số 1 trước khi so sánh cột ATWI.").italic = True
+
     d.add_heading("5. Tải theo vị trí trực — sân bay có nhiều hơn một vị trí", level=1)
     nhieu = [x for x in san if x["so_vi_tri_ksvkl"] > 1]
     tb = d.add_table(rows=1, cols=6)
@@ -333,11 +344,38 @@ def main() -> None:
     # ------------------------------------------------------- GIOI HAN DU LIEU
     d.add_heading("9. GIỚI HẠN DỮ LIỆU — đọc trước khi dùng bảng so sánh", level=1)
     gh = [
-        ("Không có tải khu vực mặt đất (GCU) ở BẤT KỲ sân bay nào",
-         "Kịch bản không dựng pha lăn. Chỉ 6 sân có sơ đồ mặt đất (VVBM, VVDN, VVLT, "
-         "VVNB, VVTS và VVDB nạp từ OpenStreetMap), nhưng kịch bản này không dùng pha "
-         "lăn ở sân nào để bảng so sánh đồng nhất. Hạng mục AIRPORT_SURFACE_FEEDBACK "
-         "bằng 0 ở mọi sân — KHÔNG được dùng để so sánh tải mặt đất."),
+        ("Chỉ 3/21 sân có tải khu vực mặt đất — cột ATWI KHÔNG đồng nhất giữa các sân",
+         f"Pha lăn chỉ dựng được ở {', '.join(co_lan)}: đó là những sân vừa có tim "
+         "đường lăn vừa có bến đỗ, và mạng đường lăn chạm được đường CHC. Ba sân còn "
+         "lại trong nhóm 6 sân có sơ đồ mặt đất đều thiếu một mảnh: Buôn Ma Thuột "
+         "không có tim đường lăn, Điện Biên không có bến đỗ (chỉ có 9 đoạn đường lăn "
+         "từ OpenStreetMap), Long Thành có đủ tệp nhưng không có chuyến nào ngày "
+         "21/12. 18 sân không có sơ đồ mặt đất. Hệ quả: hạng mục "
+         "AIRPORT_SURFACE_FEEDBACK chiếm khoảng 8 % tổng tải ở ba sân có pha lăn và "
+         "bằng 0 ở 18 sân còn lại, nên ba sân đó bị tính CAO HƠN một cách hệ thống. "
+         "So sánh công bằng thì phải trừ hạng mục này ra, hoặc chờ bổ sung sơ đồ mặt "
+         "đất cho các sân còn lại."),
+        ("Pha lăn chỉ có chiều ĐI, chưa có chiều ĐẾN",
+         "Chuyến đi lăn từ bến ra điểm chờ; chuyến đến dừng tại điểm chạy xả trên "
+         "đường CHC và chưa lăn về bến. Lý do: thời điểm chuyển sang điều khiển bằng "
+         "MOVE phải khớp vị trí thật, nếu sớm thì lệnh đầu tiên kéo tàu đi (đã đo "
+         "11.669 m trong 1 giây ở lần trước). Với chuyến đi, thời điểm rời bến do "
+         "kịch bản tự định nên khớp chắc chắn; với chuyến đến thì phải biết mốc chạm "
+         "bánh THẬT, tức phải chạy hiệu chuẩn một lượt mô phỏng cho từng sân trước. "
+         "Tải mặt đất vì vậy mới có khoảng một nửa."),
+        ("Số hiệu bến đỗ là quy tắc PHÂN BỔ, không phải dữ liệu",
+         "Kế hoạch bay không ghi bến đỗ. Mỗi chuyến đi được gán bến theo vòng tròn "
+         "với seed cố định. Cự ly lăn vì vậy đúng về phân bố nhưng không đúng cho "
+         "từng chuyến cụ thể."),
+        ("Tốc độ lăn là GIẢ ĐỊNH",
+         "Long Thành có bảng giới hạn tốc độ cho từng nút trong hồ sơ định tuyến "
+         "(10 kt tại bến, 15 kt tại nút giao, 20 kt trên đường lăn chính); ba sân có "
+         "pha lăn ở đây KHÔNG có dữ liệu tương đương, nên lấy theo bộ trị số của Long "
+         "Thành để ít nhất nhất quán trong dự án. Gia tốc ngang giới hạn 0,10 g cũng "
+         "lấy từ Long Thành: hai cung bo cua có thật trong hồ sơ thiết kế (End-Around "
+         "15 kt/60,4 m và RET 45 kt/536,6 m) đều cho 0,1006–0,1019 g — hai cung độc "
+         "lập cho cùng một trị nên đó là hằng số thiết kế, nhưng áp sang sân khác vẫn "
+         "là diễn giải."),
         ("Bối cảnh khai thác đặt bằng 0",
          "Thời tiết, hoạt động quân sự và suy giảm hệ thống đều ở mức 0 vì dự án không "
          "có dữ liệu khí tượng/quân sự ngày 21/12/2026. Theo đặc tả ATWI v2.1 các yếu tố "

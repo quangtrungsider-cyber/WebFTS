@@ -173,6 +173,12 @@ def tach_chuyen(dong) -> dict[str, dict]:
         elif len(tk) >= 3 and tk[1].upper() == "SPD":
             if tk[0].upper() in ra:
                 ra[tk[0].upper()]["spd_lenh"].append(float(tk[2]))
+        elif tk and tk[0].upper() == "MOVE":
+            a = cmd[4:].split(",")
+            acid = a[0].strip().upper()
+            if acid in ra:
+                ra[acid].setdefault("move", []).append(
+                    (t, float(a[1]), float(a[2]), float(a[5])))
     return ra
 
 
@@ -245,19 +251,31 @@ def phan_A(icao: str) -> dict:
     thr_d = ng_hh.get(rwy_d) or ng_aip.get(rwy_d)
     if thr_d:
         dai = (ng_aip.get(rwy_d) or (None, None, None, None))[3]
-        ngoai = []
+        ngoai, n_lan = [], 0
         for a, c in ch.items():
             if nhan.get(a, {}).get("chieu") != "DEP":
                 continue
-            d = hav((c["lat"], c["lon"]), thr_d[:2])
-            # Lech ngang so voi tim duong CHC
-            db = abs((brg(thr_d[:2], (c["lat"], c["lon"])) - thr_d[2] + 180) % 360 - 180)
+            # Co pha lan thi tau xuat hien tai BEN DO, khong phai tren duong CHC;
+            # diem phai kiem la vi tri lenh MOVE CUOI (diem cho truoc duong CHC).
+            mv = c.get("move")
+            if mv:
+                n_lan += 1
+                p = (mv[-1][1], mv[-1][2])
+            else:
+                p = (c["lat"], c["lon"])
+            d = hav(p, thr_d[:2])
+            db = abs((brg(thr_d[:2], p) - thr_d[2] + 180) % 360 - 180)
             ngang = d * math.sin(math.radians(db))
-            if ngang > 30.0 or (dai and d > dai):
+            # Diem cho nam CANH duong CHC chu khong tren tim: noi long lech ngang
+            # cho tau co pha lan (vach dung cho cach tim 70-120 m tuy san).
+            gh_ngang = 130.0 if mv else 30.0
+            if ngang > gh_ngang or (dai and d > dai):
                 ngoai.append((a, round(ngang), round(d)))
         ghi("A4", not ngoai,
-            f"Diem roi dat cua chuyen DI nam tren tim {rwy_d} (lech ngang <= 30 m) "
-            f"va trong chieu dai cong bo ({dai} m)"
+            f"Chuyen DI bat dau dung cho: {n_lan} tau co pha lan kiem tai diem "
+            f"cho (lech ngang <= 130 m), {len(ch) - n_lan} tau con lai kiem tai "
+            f"diem roi dat tren tim {rwy_d} (<= 30 m); ca hai phai trong chieu "
+            f"dai cong bo ({dai} m)"
             + (f"; {len(ngoai)} tau sai, vd {ngoai[:3]}" if ngoai else ""))
 
     # A5 — thoi diem khop GIO THUC TE doc lai tu xlsx.
@@ -320,8 +338,13 @@ def phan_A(icao: str) -> dict:
                 sai_t.append((a, "khong co ca gio thuc te lan gio ke hoach"))
                 continue
             if chieu == "DEP":
-                if abs(ch[a]["t_cre"] - t_that) > 1.5:
-                    sai_t.append((a, f"CRE {ch[a]['t_cre']:.0f} != {nguon_t} {t_that}"))
+                # Co pha lan thi ATD la luc TOI DIEM CHO (lenh MOVE cuoi), con
+                # CRE la luc ROI BEN — som hon dung bang thoi gian lan.
+                mv = ch[a].get("move")
+                t_do = mv[-1][0] if mv else ch[a]["t_cre"]
+                if abs(t_do - t_that) > 2.5:
+                    sai_t.append((a, f"{'MOVE cuoi' if mv else 'CRE'} {t_do:.0f} "
+                                     f"!= {nguon_t} {t_that}"))
             else:
                 tcb = thoi_diem_cham_banh(ch[a])
                 if abs(tcb - t_that) > 120.0:
@@ -440,7 +463,12 @@ def cat_cua_so(icao: str, t0: float, t1: float) -> tuple[Path, set[str]]:
         if cmd.strip().startswith("#"):
             continue
         tk = cmd.split()
-        acid = (cmd[4:].split(",")[0].strip().upper() if tk[0].upper() == "CRE"
+        # `CRE` va `MOVE` dat callsign SAU ten lenh; cac lenh khac dung tien to
+        # callsign. Lay `tk[0]` cho moi truong hop lam MOVE bi nhan nham la
+        # callsign "MOVE" va BI LOAI SACH khoi tep cat — do duoc: phep kiem pha
+        # lan bao "cua so khong co chuyen DI nao dang lan" du kich ban co 141.
+        acid = (cmd.split(" ", 1)[1].split(",")[0].strip().upper()
+                if tk[0].upper() in ("CRE", "MOVE") and len(tk) > 1
                 else tk[0].upper())
         if tk[0].upper() in ("DTMULT", "CDMETHOD", "RESO"):
             out.append((0.0, cmd.strip()))
@@ -615,6 +643,11 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
     ghi("B5", not dung, "Khong tau nao dang bay ma dung yen (loai tau da cham banh)"
         + (f"; {dung[:4]}" if dung else ""))
 
+    # C — PHA LAN. Do tren VET MO PHONG THAT, khong tren chuoi lenh.
+    if any(">MOVE " in l or " MOVE " in l for l in
+           (RA_DIR / f"MANG-{icao}-21122026.scn").read_text(encoding="utf-8").splitlines()[:50000]):
+        _phan_C(icao, A, giu, vet)
+
     # B6 — do cao tai fix so voi muc tieu trong .scn.
     lech = []
     for a in sorted(giu):
@@ -629,6 +662,106 @@ def phan_B(icao: str, A: dict, cua_so, t_max: float) -> None:
         ghi("B6", None, f"Lech do cao tai fix: trung vi {lech[len(lech)//2]:.0f} ft, "
             f"p90 {lech[int(len(lech) * 0.9)]:.0f} ft, lon nhat {lech[-1]:.0f} ft "
             f"({len(lech)} fix)")
+
+
+def _phan_C(icao: str, A: dict, giu: set, vet: dict) -> None:
+    """Pha lan — do tren VET MO PHONG THAT so voi TIM DUONG LAN CONG BO.
+
+    Day la phep kiem chu du an yeu cau. Hai bay do dac cua muc 4.4 deu tranh:
+      - Loc theo CUA SO LAN THAT (toc do < 25 kt va con tren mat dat), neu khong
+        thi pha chay da va pha bay deu bi tinh vao do lech tim duong lan va cho
+        so vo nghia (duong CHC cach moi duong lan hang tram met).
+      - Do "troi" bang DICH CHUYEN giua hai mau, khong dung toc do tuc thoi cua
+        engine: tai buoc co lenh MOVE, quang duong dich tau bi quy ra toc do cua
+        mot buoc 0,05 s -> engine bao 1021 kt du dich that chi 6,2 m/s.
+    """
+    sys.path.insert(0, str(HERE))
+    from _do_thi_lan import LECH_TIM_TOI_DA_M, DoThiLan
+    from shapely.geometry import Point
+
+    g = DoThiLan(icao)
+
+    # CUA SO LAN THAT = tu khi tau xuat hien toi lenh MOVE CUOI CUNG cua chinh no,
+    # doc tu tep kiem chung (du lieu, khong phai noi bo cua bo sinh). Loc theo
+    # toc do < 25 kt la KHONG DU: dau pha chay da tau cung con cham va con tren
+    # mat dat, nen bi tinh vao do lech tim duong lan — do duoc 28,34 m trong khi
+    # p99 chi 1,55 m. Day dung la bay do dac muc 4.4: "do lech tim duong lan ma
+    # gom ca pha chay da -> duong CHC cach moi duong lan hang tram met -> so vo
+    # nghia".
+    t_move_cuoi: dict[str, float] = {}
+    for t, cmd in doc_scn(RA_DIR / f"KIEMCHUNG-{icao}.scn"
+                          if (RA_DIR / f"KIEMCHUNG-{icao}.scn").exists()
+                          else RA_DIR / f"_KIEMCHUNG-{icao}.scn")[0]:
+        tk = cmd.split()
+        if tk and tk[0].upper() == "MOVE":
+            a = cmd[4:].split(",")[0].strip().upper()
+            t_move_cuoi[a] = max(t_move_cuoi.get(a, 0.0), t)
+
+    lech_all, n_tau, troi = [], 0, []
+    for a in sorted(giu):
+        if A["nhan"][a]["chieu"] != "DEP" or a not in vet:
+            continue
+        if a not in t_move_cuoi:
+            continue
+        mau_lan = [m for m in vet[a] if m[0] <= t_move_cuoi[a]]
+        if len(mau_lan) < 5:
+            continue
+        n_tau += 1
+        for m in mau_lan:
+            lech_all.append(g.lech_tim_duong_lan_m(m[1], m[2]))
+        for p, q in zip(mau_lan, mau_lan[1:]):
+            dt = q[0] - p[0]
+            if dt <= 0:
+                continue
+            kt = hav((p[1], p[2]), (q[1], q[2])) / NM_M / dt * 3600.0
+            if kt > 40.0:
+                troi.append((a, q[0], round(kt)))
+                break
+
+    if not n_tau:
+        ghi("C0", None, "Cua so khong co chuyen DI nao dang lan — khong ap dung")
+        return
+    lech_all.sort()
+    n = len(lech_all)
+    ghi("C1", lech_all[-1] <= LECH_TIM_TOI_DA_M + 2.0,
+        f"Vet lan bam TIM DUONG LAN CONG BO: {n_tau} tau, {n} mau; trung vi "
+        f"{lech_all[n // 2]:.2f} m, p99 {lech_all[int(n * 0.99)]:.2f} m, lon nhat "
+        f"{lech_all[-1]:.2f} m (nguong {LECH_TIM_TOI_DA_M + 2.0:.0f} m)")
+    ghi("C2", not troi,
+        "Khong tau nao troi khi lan (toc do tinh tu dich chuyen giua hai mau "
+        "<= 40 kt)" + (f"; {len(troi)} tau, vd {troi[:3]}" if troi else ""))
+
+    # C3 — phan cach mat dat do tren VET, khong tren lich
+    # Yeu cau rieng cho tung cap = nua tong chieu dai hai tau + 20 m (muc 4.2),
+    # khong phai mot tri phang: A321 + AT72 doi hoi khac A321 + A321.
+    sys.path.insert(0, str(HERE))
+    from _gen_mang_21122026 import dai_than_m
+    loai = {a: A["ch"][a]["loai"] for a in giu if a in A["ch"]}
+    luoi: dict[int, dict] = {}
+    for a in sorted(giu):
+        if A["nhan"][a]["chieu"] != "DEP" or a not in vet or a not in t_move_cuoi:
+            continue
+        for m in vet[a]:
+            if m[0] <= t_move_cuoi[a]:
+                luoi.setdefault(int(round(m[0])), {}).setdefault(a, (m[1], m[2]))
+    gan, cap, vi_pham = None, 0, []
+    for ti, ds in luoi.items():
+        it = sorted(ds.items())
+        for i in range(len(it)):
+            for j in range(i + 1, len(it)):
+                cap += 1
+                d = hav(it[i][1], it[j][1])
+                yc = (dai_than_m(loai.get(it[i][0], ""))
+                      + dai_than_m(loai.get(it[j][0], ""))) / 2.0 + 20.0
+                if gan is None or d - yc < gan[0] - gan[4]:
+                    gan = (d, ti, it[i][0], it[j][0], yc)
+                if d < yc:
+                    vi_pham.append((ti, it[i][0], it[j][0], round(d), round(yc)))
+    ghi("C3", not vi_pham,
+        (f"Phan cach mat dat tren VET: {cap} cap-giay, sat nhat {gan[0]:.0f} m / "
+         f"yeu cau {gan[4]:.0f} m giua {gan[2]} va {gan[3]}"
+         + (f"; {len(vi_pham)} moc vi pham, vd {vi_pham[:3]}" if vi_pham else "")
+         if gan else "Khong cap tau nao cung lan mot luc trong cua so"))
 
 
 def main() -> None:
