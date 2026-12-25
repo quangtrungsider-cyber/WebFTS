@@ -42,6 +42,18 @@ T_PHAT_SWING_S = 300.0
 NGUONG_LAST_ARR_NM = 15.0
 SO_CHUYEN = 8
 
+# `VATC_SWING_RWY` hiện CHƯA hiện thực: `webfts_atc/entry.py` đăng ký sẵn tên lệnh
+# nhưng trả về "chưa hiện thực (thuộc runway_swing, Milestone 1 phần sau)". Vì vậy mô
+# phỏng không đổi đầu CHC — cả 8 chuyến hạ 23R. Hai phép kiểm khẳng định hành vi đổi
+# đầu được đánh dấu `xfail(strict=True)`: khi `runway_swing` được hiện thực, chúng sẽ
+# XPASS và làm bộ kiểm HỎNG, buộc phải bỏ dấu này — không âm thầm trôi qua.
+# Sáu phép kiểm còn lại (đủ 8 chuyến hạ, không mất phân cách ở 1x/20x, không đối đầu,
+# không dùng MOVE) vẫn đúng và vẫn ĐẠT khi chưa đổi đầu.
+CHUA_HIEN_THUC = (
+    "VATC_SWING_RWY chưa hiện thực (webfts_atc/entry.py: thuộc runway_swing, "
+    "Milestone 1 phần sau) nên mô phỏng không đổi đầu CHC"
+)
+
 CHAM_BANH_FT = 60.0          # xem bẫy 2 trong docstring
 LOS_NGANG_NM = 3.0
 LOS_DOC_FT = 1000.0
@@ -143,6 +155,7 @@ def test_khong_mat_phan_cach_o_dtmult_20(vet_swing):
     assert not dot, f"DTMULT 20 còn {len(dot)} cặp mất phân cách: {dot[:3]}"
 
 
+@pytest.mark.xfail(strict=True, reason=CHUA_HIEN_THUC)
 def test_last_arr_ha_not_dau_cu_con_lai_chuyen_dau_moi(vet_swing):
     """Quy tắc Last ARR suy từ vết, không chốt cứng tên chuyến."""
     mau = vet_swing["1x"]["mau"]
@@ -160,6 +173,7 @@ def test_last_arr_ha_not_dau_cu_con_lai_chuyen_dau_moi(vet_swing):
     assert not sai, f"Sai quy tắc Last ARR (acid, NM lúc phát lệnh, thực, mong): {sai}"
 
 
+@pytest.mark.xfail(strict=True, reason=CHUA_HIEN_THUC)
 def test_co_ca_hai_nhom_dau_cu_va_dau_moi(vet_swing):
     """Kịch bản phải thực sự chia hai nhóm — nếu dồn hết một đầu thì vô nghĩa."""
     dau = [d for _t, d in _cham_banh(vet_swing["1x"]["mau"]).values()]
