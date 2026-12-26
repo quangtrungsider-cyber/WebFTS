@@ -37,19 +37,21 @@ SAN_LE = SAN_LE_13 | SAN_LE_THEM
 SAN_QUAN_SU = {"VVKP", "VVPR"}
 # 03 phan khu tiep can: Cat Bi-Van Don (dat tai VVCI), Cam Ranh, Phu Quoc
 PHAN_KHU_TIEP_CAN = {"VVCI", "VVCR", "VVPQ"}
-# Cat Bi va Cam Ranh GOP vi tri tiep can voi vi tri tai san thanh 01 -- nguoi
-# dung xac nhan 25/12/2026 ("cat bi cung chi 1 nguoi lam het thoi"; "cam ranh
-# thi giong app cat bi"), nen vi tri cua chung mang day du 14 tac vu.
-PHAN_KHU_GOP_01_NGUOI = {"VVCI", "VVCR"}
-# Chi Phu Quoc con tach APP/TWR: ban thao MANOP PB 06 dat 02 vi tri APP Phu
-# Quoc tai tang 4 ATCC Ho Chi Minh -- KHONG cung nguoi voi TWR Phu Quoc.
+# Cam Ranh GOP vi tri tiep can voi vi tri tai san thanh 01 -- nguoi dung xac
+# nhan 25/12/2026 ("cam ranh thi giong app cat bi"), nen vi tri cua no mang day
+# du 14 tac vu.
+PHAN_KHU_GOP_01_NGUOI = {"VVCR"}
+# Cat Bi va Phu Quoc TACH APP/TWR, moi ben mot cap dieu hanh + hiep dong:
+#   Cat Bi  -- MANOP TLKT.QLBMB-APP/TWR CBI muc 2.8.2.1 ghi 05 vi tri, tach
+#              bach ca APP lan TWR (nguoi dung quyet 26/12/2026 sau khi doi
+#              chieu tai lieu; truoc do tam gop thanh 01 theo uoc luong ban dau)
+#   Phu Quoc-- ban thao MANOP PB 06 dat 02 vi tri APP Phu Quoc tai tang 4 ATCC
+#              Ho Chi Minh, KHONG cung nguoi voi TWR Phu Quoc
 PHAN_KHU_TACH_APP_TWR = PHAN_KHU_TIEP_CAN - PHAN_KHU_GOP_01_NGUOI
-# Moc chuyen giao 8 NM chi co nghia khi APP va TWR la HAI nguoi khac nhau:
-#   Cat Bi  -> chuyen giao cho TWR Van Don (san ve tinh)
-#   Phu Quoc-> chuyen giao cho TWR Phu Quoc (APP dat tai ATCC HCM)
+# Moc chuyen giao 8 NM chi co nghia khi APP va TWR la HAI nguoi khac nhau.
 # Cam Ranh gop 01 nguoi va khong co san ve tinh -> dieu hanh LIEN TUC, khong co
 # buoc chuyen giao nao de ghi moc.
-CO_MOC_CHUYEN_GIAO_8NM = {"VVCI", "VVPQ"}
+CO_MOC_CHUYEN_GIAO_8NM = PHAN_KHU_TACH_APP_TWR
 
 # Hai co so KIEM SOAT DUONG DAI (ACC) -- khong phai san bay. Ma dung theo quy
 # uoc san co cua du an: cot fir_id trong du lieu ADS-B dung VVHN cho FIR Ha Noi
@@ -220,8 +222,9 @@ def test_dai_le_khac_san_co_app_tai_cho(vi_tri, ma_tac_vu):
 
     Van Don / Ca Mau / Can Tho: KHONG co phan khu tiep can dat tai cho -> 01
     KSVKL lam het viec trong CTR -> day du 14 tac vu.
-    Cat Bi / Cam Ranh / Phu Quoc: CO phan khu tiep can tai cho -> vi tri TWR
-    tach bach khoi APP -> KHONG duoc gan du 14 tac vu (se trung voi APP).
+    Cat Bi / Phu Quoc: CO phan khu tiep can tai cho va vi tri APP tach bach
+    -> vi tri TWR KHONG duoc gan du 14 tac vu (se trung voi vi tri APP).
+    Cam Ranh nam o nhom GOP nen khong thuoc phep kiem nay.
     """
     for icao in ("VVVD", "VVCM", "VVCT"):
         p = next(x for x in vi_tri if x["icao"] == icao)
@@ -229,12 +232,15 @@ def test_dai_le_khac_san_co_app_tai_cho(vi_tri, ma_tac_vu):
             f"{icao} la dai le khong co APP tai cho -> phai du 14 tac vu"
         )
     for icao in sorted(PHAN_KHU_TACH_APP_TWR):
-        twr = next(x for x in vi_tri
-                   if x["icao"] == icao and x["id"].endswith("-twr"))
-        assert set(twr["taskCodes"]) != ma_tac_vu, (
-            f"{twr['id']}: san nay CO phan khu tiep can tai cho, vi tri TWR "
-            f"khong duoc gan du 14 tac vu (se trung voi vi tri APP)"
-        )
+        # id co the la "...-twr" (Phu Quoc) hoac "...-twr-ec" (Cat Bi)
+        twrs = [x for x in vi_tri if x["icao"] == icao
+                and ("-twr" in x["id"]) and "plc" not in x["id"]]
+        assert twrs, f"{icao} tach APP/TWR nhung khong co vi tri TWR nao"
+        for twr in twrs:
+            assert set(twr["taskCodes"]) != ma_tac_vu, (
+                f"{twr['id']}: san nay CO phan khu tiep can tai cho, vi tri TWR "
+                f"khong duoc gan du 14 tac vu (se trung voi vi tri APP)"
+            )
 
 
 @pytest.mark.parametrize("icao", sorted(PHAN_KHU_GOP_01_NGUOI))
@@ -252,6 +258,81 @@ def test_phan_khu_gop_chi_co_dung_01_vi_tri(vi_tri, ma_tac_vu, icao):
     p = cua_san[0]
     assert p["atcoCount"] == 1
     assert set(p["taskCodes"]) == ma_tac_vu,         f"{icao} kiem ca tiep can lan tai san -> phai du 14 tac vu"
+
+
+# --------------------------------------------------------- Cat Bi (VVCI)
+def test_vvci_du_05_vi_tri_theo_manop(vi_tri):
+    """MANOP Cat Bi muc 2.8.2.1: 01 quan ly kip + APP (DH+HD) + TWR (DH+HD).
+
+    Nguyen van: "01 vi tri KSVKL thuc hien nhiem vu quan ly, dieu hanh kip /
+    Tai co so Kiem soat tiep can Cat Bi: 01 vi tri truc dieu hanh / 01 vi tri
+    truc hiep dong / Tai Co so kiem soat tai san Cat Bi: 01 vi tri truc dieu
+    hanh / 01 vi tri truc hiep dong".
+
+    Bon chuc danh duoc mo ta thanh bon muc rieng (2.7.1-2.7.4) voi trach nhiem
+    va nang luc rieng; APP va TWR la HAI co so co van ban hiep dong voi nhau va
+    chuyen giao kiem soat cho nhau -- khong the do cung mot nguoi dam nhiem.
+    """
+    ci = {p["id"] for p in vi_tri if p["icao"] == "VVCI"}
+    assert len(ci) == 5, f"VVCI phai co 05 vi tri, dang co {len(ci)}: {sorted(ci)}"
+    assert ci == {"pos-vvci-quan-ly-kip", "pos-vvci-app-ec", "pos-vvci-app-plc",
+                  "pos-vvci-twr-ec", "pos-vvci-twr-plc"}, sorted(ci)
+
+
+def test_vvci_quan_ly_kip_khong_gan_tac_vu(vi_tri):
+    """Nguoi quan ly kip Cat Bi NGOI MOT VI TRI KHAI THAC, khong giam sat thuan.
+
+    Muc 2.6.3.1: "truc tiep thuc hien cong tac dieu hanh bay trong ca truc tai
+    vi tri truc dieu hanh/truc hiep dong (tai APP Cat Bi hoac TWR Cat Bi)".
+    Tai cua ho DA nam o chinh vi tri ho ngoi, nen gan them tac vu o day se DEM
+    TRUNG. Day la ly do khac han voi cac vi tri Kip truong giam sat thuan tuy.
+    """
+    p = next(x for x in vi_tri if x["id"] == "pos-vvci-quan-ly-kip")
+    assert p["taskCodes"] == [], "gan tac vu o day se dem trung tai"
+    ly_do = (p.get("ly_do_xac_nhan") or "").lower()
+    assert "dem trung" in ly_do, \
+        "phai neu RO ly do la tranh dem trung, khong phai vi la vi tri giam sat"
+
+
+def test_vvci_app_phuc_vu_ca_van_don(vi_tri):
+    """APP Cat Bi cung cap dich vu cho CA Cat Bi VA Van Don (MANOP muc 2.1).
+
+    Khu vuc trach nhiem la 02 nua cung tron 30NM tam ARP Cat Bi va DVOR/DME
+    Van Don noi bang hai tiep tuyen -- mot vung hop nhat, khong chia phan khu.
+    """
+    p = next(x for x in vi_tri if x["id"] == "pos-vvci-app-ec")
+    assert "Van Don" in p["description"], \
+        "pos-vvci-app-ec khong ghi ro co phuc vu Van Don"
+
+
+def test_vvci_khong_co_truc_rieng_gcu_hay_delivery(vi_tri):
+    """MANOP Cat Bi KHONG bo tri truc rieng GCU/Delivery.
+
+    Phan vi du huan lenh (4.4.3.5) co nhac "GCU Cat Bi"/"contact GROUND" nhung
+    danh muc vi tri truc (2.8.2.1) khong he co -- nghi sot mau tu MANOP Noi Bai.
+    Tao vi tri GCU/Delivery rieng cho Cat Bi la bia dat.
+    """
+    sai = [p["id"] for p in vi_tri if p["icao"] == "VVCI"
+           and ("gcu" in p["id"].lower() or "delivery" in p["id"].lower())]
+    assert not sai, f"VVCI khong bo tri truc GCU/Delivery rieng, nhung co: {sai}"
+
+
+def test_vvci_twr_gom_ca_tac_vu_mat_dat(vi_tri):
+    """Khong co truc GCU rieng -> vi tri TWR phai kiem ca di chuyen mat dat.
+
+    Neu khong gan thi tai mat dat cua Cat Bi bien mat khoi bao cao ma khong ai
+    biet vi sao.
+    """
+    p = next(x for x in vi_tri if x["id"] == "pos-vvci-twr-ec")
+    assert "AIRPORT_SURFACE_FEEDBACK" in p["taskCodes"], \
+        "TWR Cat Bi kiem ca mat dat nen phai co AIRPORT_SURFACE_FEEDBACK"
+
+
+def test_vvci_canh_bao_du_thao_chua_ky(vi_tri):
+    """MANOP Cat Bi trong kho la du thao Phong Khong luu, CHUA KY BAN HANH."""
+    for p in [x for x in vi_tri if x["icao"] == "VVCI"]:
+        assert "CHUA KY BAN HANH" in (p.get("nguon") or ""), \
+            f"{p['id']} khong canh bao ve trang thai du thao"
 
 
 # ----------------------------------------------------- Long Thanh (VVLT)
