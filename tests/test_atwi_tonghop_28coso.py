@@ -1,0 +1,177 @@
+"""Kiem chung DOC LAP bang tong hop ATWI 28 co so.
+
+Doc file ket qua + atwi_positions.json roi TU doi chieu -- khong goi lai ham
+nao cua bo tong hop. Muc dich chinh: bat truong hop bang bao "da danh gia"
+nhung thuc ra khong co du lieu, va bat truong hop bo sot co so.
+
+Chay: .venv/Scripts/python.exe -m pytest tests/test_atwi_tonghop_28coso.py -q
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+DATA = Path("FTS Server/data")
+F_TH = Path("FTS Server/scenario/atwi_acc/ATWI-TONGHOP-28COSO.json")
+F_HN = Path("FTS Server/scenario/atwi_acc/atwi_vvhn_acc_hanoi.json")
+
+# ACC khong co duong CHC va khong co khu di chuyen mat dat
+TAC_VU_KHONG_AP_DUNG_CHO_ACC = {"RUNWAY_SEQUENCE", "AIRPORT_SURFACE_FEEDBACK"}
+
+
+@pytest.fixture(scope="module")
+def th() -> dict:
+    if not F_TH.exists():
+        pytest.skip(f"chua chay bo tong hop: thieu {F_TH}")
+    return json.loads(F_TH.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def vi_tri() -> list[dict]:
+    return json.loads((DATA / "atwi_positions.json").read_text(encoding="utf-8"))
+
+
+def test_du_28_co_so(th):
+    assert th["tong_so_co_so"] == 28, \
+        f"bang phai co du 28 co so, dang co {th['tong_so_co_so']}"
+    assert len(th["co_so"]) == 28
+
+
+def test_bang_phu_het_co_so_trong_du_lieu_vi_tri(th, vi_tri):
+    """Khong duoc bo sot co so nao co trong atwi_positions.json."""
+    trong_bang = {x["icao"] for x in th["co_so"]}
+    trong_du_lieu = {p["icao"] for p in vi_tri}
+    thieu = trong_du_lieu - trong_bang
+    assert not thieu, f"bang tong hop bo sot co so: {sorted(thieu)}"
+    thua = trong_bang - trong_du_lieu
+    assert not thua, f"bang co co so khong ton tai trong du lieu: {sorted(thua)}"
+
+
+def test_so_vi_tri_moi_co_so_khop_du_lieu_goc(th, vi_tri):
+    """Tu dem lai tu atwi_positions.json, khong tin con so trong bang."""
+    dem = {}
+    for p in vi_tri:
+        dem.setdefault(p["icao"], [0, 0])
+        dem[p["icao"]][0] += 1
+        if p["taskCodes"]:
+            dem[p["icao"]][1] += 1
+    for x in th["co_so"]:
+        tong, chiu_tai = dem[x["icao"]]
+        assert x["so_vi_tri"] == tong, (
+            f"{x['icao']}: bang ghi {x['so_vi_tri']} vi tri, du lieu goc co {tong}"
+        )
+        assert x["so_vi_tri_chiu_tai"] == chiu_tai, x["icao"]
+
+
+def test_tong_so_vi_tri_khop(th, vi_tri):
+    assert th["tong_so_vi_tri"] == len(vi_tri)
+    assert th["tong_so_vi_tri_chiu_tai"] == sum(1 for p in vi_tri if p["taskCodes"])
+
+
+def test_co_so_danh_gia_duoc_phai_co_nguon_va_cua_so(th):
+    """Khong duoc bao 'da danh gia' ma khong noi do tu nguon nao."""
+    for x in th["co_so"]:
+        if not x["danh_gia_duoc"]:
+            continue
+        assert x.get("nguon"), f"{x['icao']} danh gia duoc nhung khong ghi nguon"
+        assert x.get("cua_so_phut"), f"{x['icao']} khong ghi do dai cua so"
+        assert x.get("atwi_gop_dinh") is not None, f"{x['icao']} khong co so dinh"
+
+
+def test_co_so_khong_danh_gia_duoc_phai_neu_ly_do_va_can_gi(th):
+    """Bo trong im lang se bi hieu nham la tai = 0."""
+    for x in th["co_so"]:
+        if x["danh_gia_duoc"]:
+            continue
+        assert x.get("ly_do_khong_danh_gia_duoc"), \
+            f"{x['icao']} khong neu ly do khong danh gia duoc"
+        assert x.get("can_de_danh_gia_duoc"), \
+            f"{x['icao']} khong neu can gi de danh gia duoc"
+        assert x.get("atwi_gop_dinh") is None, \
+            f"{x['icao']} khong danh gia duoc ma lai co so ATWI"
+
+
+def test_acc_hcm_khong_danh_gia_duoc(th):
+    """ACC HCM co 07 phan khu nhung du lieu chi phu 2/7 trong 20 phut.
+
+    Neu bang bao da danh gia duoc thi tuc la ai do da bia so lieu cho 5 phan
+    khu khong co du lieu.
+    """
+    x = next(c for c in th["co_so"] if c["icao"] == "VVHM")
+    assert x["danh_gia_duoc"] is False
+    ly_do = x["ly_do_khong_danh_gia_duoc"]
+    assert "2/07" in ly_do or "02/07" in ly_do, ly_do
+
+
+def test_canh_bao_khong_so_sanh_truc_tiep(th):
+    """Ba nguon va hai co cua so khac nhau -> phai canh bao.
+
+    Khong canh bao thi nguoi doc se xep hang Long Thanh (cua so 5 phut) canh
+    cac san 60 phut va ket luan sai.
+    """
+    cb = th.get("canh_bao_so_sanh") or ""
+    assert "KHONG xep hang" in cb or "khong so sanh" in cb.lower(), cb
+    cua_so = {x["cua_so_phut"] for x in th["co_so"] if x["danh_gia_duoc"]}
+    assert len(cua_so) > 1, "canh bao chi can thiet khi that su co nhieu co cua so"
+
+
+def test_mo_hinh_van_la_draft_chua_duyet_cho_kpi(th):
+    """Mo hinh ATWI chua duoc phe duyet cho KPI chinh thuc -- phai ghi ro."""
+    assert th.get("duoc_duyet_cho_kpi") is False, \
+        "neu da duyet cho KPI thi phai sua lai ca loat ghi chu trong du an"
+
+
+# ------------------------------------------------- ACC Ha Noi (vet bay that)
+@pytest.fixture(scope="module")
+def hn() -> dict:
+    if not F_HN.exists():
+        pytest.skip(f"chua chay bo ACC: thieu {F_HN}")
+    return json.loads(F_HN.read_text(encoding="utf-8"))
+
+
+def test_acc_hanoi_du_04_phan_khu(hn):
+    pk = {r["phan_khu"] for r in hn["vi_tri"].values()}
+    assert pk == {"1", "2", "3", "4"}, pk
+
+
+def test_acc_hanoi_moi_phan_khu_co_ca_ec_va_plc(hn):
+    for so in ("1", "2", "3", "4"):
+        for vai in ("ec", "plc"):
+            assert f"pos-vvhn-pk{so}-{vai}" in hn["vi_tri"], \
+                f"thieu pos-vvhn-pk{so}-{vai}"
+
+
+def test_acc_hanoi_khong_dem_tac_vu_duong_chc_va_mat_dat(hn):
+    """ACC khong co duong CHC/khu mat dat -> cac tac vu do phai bang 0."""
+    for r in hn["vi_tri"].values():
+        for w in r["cua_so"]:
+            for c in TAC_VU_KHONG_AP_DUNG_CHO_ACC & set(w["dem_tac_vu"]):
+                assert w["dem_tac_vu"][c] == 0, f"{r['ten']} {w['gio_utc']}: {c}"
+
+
+def test_acc_hanoi_tai_that_cong_proxy_bang_tong(hn):
+    for r in hn["vi_tri"].values():
+        for w in r["cua_so"]:
+            assert w["tai_that_giay"] + w["tai_proxy_giay"] == \
+                pytest.approx(w["tai_giay"], abs=0.02), r["ten"]
+
+
+def test_acc_hanoi_ghi_nang_luc_cong_bo_de_doi_chieu(hn):
+    """Thieu nang luc cong bo thi khong biet luu luong do duoc la cao hay thap."""
+    for r in hn["vi_tri"].values():
+        assert r.get("nang_luc_cong_bo_tau_gio"), \
+            f"{r['ten']} khong ghi nang luc cong bo"
+        assert r.get("ty_le_dinh_tren_nang_luc_phan_tram") is not None, r["ten"]
+
+
+def test_acc_hanoi_nguon_la_vet_bay_that(hn):
+    """Day la co so DUY NHAT trong ca bang dung vet bay that, phai ghi ro."""
+    assert "THAT" in (hn.get("nguon") or ""), hn.get("nguon")
+    assert "Khong phai mo phong" in (hn.get("nguon") or "")
+
+
+def test_acc_hanoi_moi_tac_vu_deu_phan_loai_duoc(hn):
+    for c, cc in hn["can_cu_tac_vu"].items():
+        assert cc.startswith(("THAT", "PROXY", "KHONG")), f"{c}: {cc!r}"

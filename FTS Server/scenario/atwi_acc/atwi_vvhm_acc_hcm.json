@@ -1,0 +1,25 @@
+{
+ "icao": "VVHM",
+ "danh_gia_duoc": false,
+ "ly_do": "KHONG DU DU LIEU. Co so kiem soat duong dai Ho Chi Minh co 07 phan khu, nhung du lieu vet bay duy nhat co trong du an (HCM_S1S5_KPI_20260605_0730-0750.track.json) chi phu 02/07 phan khu (Sector 1 va Sector 5) va chi trong 20 phut (07:30-07:50 UTC ngay 05/6/2026). Khong the suy ra tai toan ky cho 7 phan khu tu do. Cac kich ban MANG-<ICAO>-21122026 cung khong dung duoc: moi kich ban chi mo phong vung quanh mot san bay, khong co vet bay xuyen FIR nen khong do duoc tai duong dai.",
+ "can_de_danh_gia_duoc": "Vet bay ADS-B toan FIR Ho Chi Minh trong it nhat 24 gio, co gan phan khu 1-7 -- tuong duong tep han_tracks_20260605.csv da co cho ACC Ha Noi.",
+ "da_co_mot_phan": {
+  "nguon": "FTS Server\\scenario\\sector_kpi_hcm_s1_s5\\HCM_S1S5_KPI_20260605_0730-0750.track.json",
+  "phan_khu_co_du_lieu": [
+   "1",
+   "5"
+  ],
+  "khoang_thoi_gian": "07:30-07:50 UTC ngay 05/6/2026 (20 phut)",
+  "ket_qua_da_co_trong_du_an": "sector_kpi_hcm_s1_s5/sector_atwi_result.json va sector_kpi_hcm_pk1_pk5_split/sector_atwi_result_new.json"
+ },
+ "nang_luc_cong_bo_tau_gio": {
+  "1": 60,
+  "2": 72,
+  "3": 72,
+  "4": 72,
+  "5": 72,
+  "6": 60,
+  "7": 52
+ },
+ "so_vi_tri_trong_du_lieu": 15
+}
