@@ -5,6 +5,8 @@ from pathlib import Path
 
 from flask import jsonify
 
+from .auth_manager import require_permission
+
 # Root of the project (two levels up from this file: server/ → WebATM/ → project root)
 _PROJECT_ROOT = Path(__file__).parent.parent.parent
 DATA_DIR = _PROJECT_ROOT / "FTS Server" / "data" / "aerodrome_layout" / "datasets"
@@ -113,6 +115,7 @@ def register_aerodrome_layout_routes(app):
     """Register all /api/aerodrome-layout/* routes."""
 
     @app.route("/api/aerodrome-layout/datasets", methods=["GET"])
+    @require_permission("aixm.read")
     def list_aerodrome_datasets():
         datasets = []
         if DATA_DIR.exists():
@@ -122,10 +125,12 @@ def register_aerodrome_layout_routes(app):
         return jsonify(datasets)
 
     @app.route("/api/aerodrome-layout/active", methods=["GET"])
+    @require_permission("aixm.read")
     def get_active_aerodrome_dataset():
         return jsonify({"activeDatasetId": _get_active_dataset_id()})
 
     @app.route("/api/aerodrome-layout/datasets/<dataset_id>/activate", methods=["POST"])
+    @require_permission("aixm.activate")
     def activate_aerodrome_dataset(dataset_id):
         dataset_path = DATA_DIR / dataset_id
         if not dataset_path.exists():
@@ -134,6 +139,7 @@ def register_aerodrome_layout_routes(app):
         return jsonify({"success": True, "activeDatasetId": dataset_id})
 
     @app.route("/api/aerodrome-layout/datasets/<dataset_id>/airports", methods=["GET"])
+    @require_permission("aixm.read")
     def list_aerodrome_airports(dataset_id):
         dataset_path = DATA_DIR / dataset_id
         if not dataset_path.exists():
@@ -154,6 +160,7 @@ def register_aerodrome_layout_routes(app):
         return jsonify(result)
 
     @app.route("/api/aerodrome-layout/active/airports/<icao>/layers", methods=["GET"])
+    @require_permission("aixm.read")
     def get_aerodrome_layers(icao):
         dataset_id = _get_active_dataset_id()
         if not dataset_id:
@@ -165,9 +172,11 @@ def register_aerodrome_layout_routes(app):
         return jsonify({"icao": icao.upper(), "layers": layers})
 
     @app.route("/api/aerodrome-layout/discover", methods=["GET"])
+    @require_permission("aixm.read")
     def discover_aerodrome_data():
         return jsonify({"candidatePaths": [], "selectedPath": ""})
 
     @app.route("/api/aerodrome-layout/import-xplane", methods=["POST"])
+    @require_permission("aixm.import")
     def import_xplane_aerodrome():
         return jsonify({"error": "X-Plane import not supported in this version"}), 400

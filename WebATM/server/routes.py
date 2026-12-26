@@ -15,6 +15,7 @@ from flask import abort, current_app, jsonify, render_template, request
 from werkzeug.utils import secure_filename
 
 from ..logger import get_logger
+from .auth_manager import require_auth, require_permission
 
 logger = get_logger()
 
@@ -124,6 +125,7 @@ def register_basic_routes(app, session_manager):
         return index()
 
     @app.route("/api/simulation/command", methods=["POST"])
+    @require_permission("simulation.command_send")
     def send_command():
         """Send command to simulation."""
         try:
@@ -146,6 +148,7 @@ def register_basic_routes(app, session_manager):
             return jsonify({"error": "Failed to send command"}), 500
 
     @app.route("/api/server/config", methods=["GET"])
+    @require_auth
     def get_server_config():
         """Get current server configuration."""
         try:
@@ -163,6 +166,7 @@ def register_basic_routes(app, session_manager):
             return jsonify({"error": "Failed to get server config"}), 500
 
     @app.route("/api/server/config", methods=["POST"])
+    @require_permission("settings.manage_platform")
     def update_server_config():
         """Update server configuration and reconnect."""
         try:
@@ -267,6 +271,7 @@ def register_basic_routes(app, session_manager):
             )
 
     @app.route("/api/server/disconnect", methods=["POST"])
+    @require_permission("settings.manage_platform")
     def disconnect_server():
         """Disconnect from current server."""
         try:
@@ -290,6 +295,7 @@ def register_basic_routes(app, session_manager):
             )
 
     @app.route("/api/aircraft/models", methods=["GET"])
+    @require_auth
     def get_aircraft_models():
         """Get available 3D aircraft models."""
         try:
@@ -429,6 +435,7 @@ def register_basic_routes(app, session_manager):
     # BlueSky File Upload System Routes
 
     @app.route("/api/bluesky/configure-base-path", methods=["POST"])
+    @require_permission("settings.manage_platform")
     def configure_bluesky_base_path():
         """Configure BlueSky base directory path."""
         try:
@@ -500,6 +507,7 @@ def register_basic_routes(app, session_manager):
             ), 500
 
     @app.route("/api/bluesky/upload/<file_type>", methods=["POST"])
+    @require_permission("scenarios.create")
     def upload_bluesky_file(file_type):
         """Upload files to BlueSky directories."""
         try:
@@ -623,6 +631,7 @@ def register_basic_routes(app, session_manager):
             ), 500
 
     @app.route("/api/bluesky/list/<file_type>", methods=["GET"])
+    @require_permission("scenarios.read")
     def list_bluesky_files(file_type):
         """List files in BlueSky directories."""
         try:
@@ -705,6 +714,7 @@ def register_basic_routes(app, session_manager):
             ), 500
 
     @app.route("/api/bluesky/analyze-report", methods=["POST"])
+    @require_permission("scenarios.read")
     def analyze_report():
         """Upload and analyze a Word document using AI."""
         try:
@@ -746,6 +756,7 @@ def register_basic_routes(app, session_manager):
 
     @app.route("/api/bluesky/browse/<file_type>", methods=["GET"])
     @app.route("/api/bluesky/browse/<file_type>/<path:subpath>", methods=["GET"])
+    @require_permission("scenarios.read")
     def browse_bluesky_directory(file_type, subpath=""):
         """Browse files and folders in BlueSky directories with subdirectory navigation."""
         try:
@@ -915,6 +926,7 @@ def register_basic_routes(app, session_manager):
             ), 500
 
     @app.route("/api/bluesky/<file_type>/<filename>", methods=["DELETE"])
+    @require_permission("scenarios.archive")
     def delete_bluesky_file(file_type, filename):
         """Delete files from BlueSky directories."""
         try:
@@ -983,6 +995,7 @@ def register_basic_routes(app, session_manager):
             ), 500
 
     @app.route("/api/bluesky/filestatus", methods=["GET"])
+    @require_permission("scenarios.read")
     def get_bluesky_file_status():
         """Get BlueSky file system configuration status."""
         try:
@@ -1016,6 +1029,7 @@ def register_basic_routes(app, session_manager):
             ), 500
 
     @app.route("/api/simulation/export-word-report", methods=["GET"])
+    @require_permission("kpi.read")
     def export_word_report():
         """Export simulation logs and analysis into a Microsoft Word (.docx) report."""
         try:
