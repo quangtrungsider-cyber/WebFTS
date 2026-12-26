@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from flask import jsonify, request
-from .auth_manager import require_permission
+from .auth_manager import require_auth, require_permission
 
 _SETTINGS_FILE = Path(__file__).parent.parent.parent / "FTS Server" / "data" / "platform_settings.json"
 
@@ -48,6 +48,7 @@ def get_raw_ai_config() -> dict:
 
 def register_platform_settings_routes(app):
     @app.route("/api/settings/platform", methods=["GET"])
+    @require_auth
     def get_platform_settings():
         settings = _load()
         # Mask keys before sending to frontend
@@ -84,6 +85,7 @@ def register_platform_settings_routes(app):
         return jsonify({"success": True})
 
     @app.route("/api/settings/platform/ai-status", methods=["GET"])
+    @require_auth
     def get_ai_status():
         """Return which providers are configured (for UI indicator).
 

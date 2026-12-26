@@ -62,11 +62,11 @@ def test_tep_vang_mat_route_van_tra_200(client):
     """Trước đây tệp luôn có vì Git mang theo. Nay không còn, nên hai route này
     phải sống được với thư mục dữ liệu rỗng — nếu không thì mọi bản sao mới sẽ
     hỏng trang Cài đặt ngay lần mở đầu tiên."""
-    r = client.get("/api/settings/platform")
+    r = client.get("/api/settings/platform", headers=_quyen_quan_tri())
     assert r.status_code == 200
     assert r.get_json()["aiGeneration"]["provider"] == "rule_based"
 
-    r = client.get("/api/settings/platform/ai-status")
+    r = client.get("/api/settings/platform/ai-status", headers=_quyen_quan_tri())
     assert r.status_code == 200
     assert r.get_json() == {
         "provider": "rule_based",
@@ -106,7 +106,9 @@ def test_khoa_bi_che_khi_tra_ve_giao_dien(client, tmp_path):
         json.dumps({"aiGeneration": {"provider": "claude", "claudeApiKey": _KHOA_GIA}}),
         encoding="utf-8",
     )
-    body = client.get("/api/settings/platform").get_json()
+    body = client.get(
+        "/api/settings/platform", headers=_quyen_quan_tri()
+    ).get_json()
     tra_ve = body["aiGeneration"]["claudeApiKey"]
     assert _KHOA_GIA not in json.dumps(body)
     assert tra_ve == "****ABCD"
@@ -134,7 +136,9 @@ def test_luu_lai_bang_chuoi_da_che_thi_khong_xoa_mat_khoa(client, tmp_path):
         json.dumps({"aiGeneration": {"provider": "claude", "claudeApiKey": _KHOA_GIA}}),
         encoding="utf-8",
     )
-    che = client.get("/api/settings/platform").get_json()["aiGeneration"]
+    che = client.get(
+        "/api/settings/platform", headers=_quyen_quan_tri()
+    ).get_json()["aiGeneration"]
     assert che["claudeApiKey"] == "****ABCD"
 
     r = client.put(

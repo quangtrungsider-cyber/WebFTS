@@ -77,7 +77,7 @@ docker run -p 8082:8082 webatm:latest
 - `FLASK_ENV` - Set to 'production' for production deployment
 - `BLUESKY_SERVER_HOST` - Vatm-Engine server hostname/IP address (default: localhost)
 - `WEB_PORT` - Web server port (default: 8082)
-- `WEB_HOST` - Web server bind address (default: localhost for security, use 0.0.0.0 for Docker)
+- `WEB_HOST` - Web server bind address. **Default is `0.0.0.0`** (`WebATM/main.py`), i.e. every interface — the UI is reachable from the whole network, not just this machine. Set `WEB_HOST=localhost` to restrict it. Do not assume the server is only locally reachable.
 - `HEARTBEAT_INTERVAL` - Heartbeat interval in seconds (default: 30)
 
 #### Vatm-Engine Server Configuration
@@ -356,7 +356,7 @@ docker run -p 8082:8082 webatm:latest
 
 **Environment Variables:**
 - `FLASK_ENV=production` - Production mode
-- `WEB_HOST=0.0.0.0` - Container networking (use `localhost` for local dev)
+- `WEB_HOST=0.0.0.0` - Bind address; this is already the default, so container networking needs no override. Pass `localhost` to restrict the server to the machine it runs on.
 - `WEB_PORT=8082` - Web server port
 - `BLUESKY_SERVER_HOST=localhost` - Vatm-Engine server location
 - `HEARTBEAT_INTERVAL=30` - Connection heartbeat interval
@@ -386,7 +386,7 @@ docker run -p 8082:8082 webatm:latest
 - Use `pyproject.toml` for Python configuration
 - Follow modular composition pattern in proxy package
 - Run linting tools before committing
-- Production deployments require `WEB_HOST=0.0.0.0`
+- `WEB_HOST` already defaults to `0.0.0.0`, so production needs no override — but that also means the UI answers on every interface by default. Harden by setting `WEB_HOST=localhost` plus a reverse proxy, not by assuming the default is safe.
 - Vatm-Engine ports (11000/11001) are not configurable
 
 ## Authoring simulation scenarios
