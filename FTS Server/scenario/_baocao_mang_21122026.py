@@ -82,6 +82,17 @@ def main() -> None:
     vt_all = json.loads((REPO / "FTS Server/data/atwi_positions.json")
                         .read_text(encoding="utf-8"))
     n_vt, n_vt_san = len(vt_all), len({p.get("icao") for p in vt_all})
+    # Dem theo san de muc gioi han du lieu TU DOC tu du lieu. Ghi cung ten san
+    # vao van ban da tung sai ngay hom sau: nhanh khac doi Cat Bi tu 01 vi tri
+    # gop thanh 05 theo MANOP, cau "Cat Bi va Cam Ranh da gop ve 01" thanh sai
+    # trong khi so lieu trong bang van dung.
+    n_vt_theo_san: dict[str, int] = {}
+    n_ksvkl_theo_san: dict[str, int] = {}
+    for p in vt_all:
+        ic = p.get("icao")
+        if ic:
+            n_vt_theo_san[ic] = n_vt_theo_san.get(ic, 0) + 1
+            n_ksvkl_theo_san[ic] = n_ksvkl_theo_san.get(ic, 0) + (p.get("atcoCount") or 0)
     co_lan = sorted(ic for ic, pl in plans.items()
                     if any(c.get("pha_lan") for c in pl["chuyen"]))
 
@@ -416,12 +427,21 @@ def main() -> None:
          "người trực (EC + PLC) sẽ cho ATWI thấp hơn một nửa."),
         ("Chia vị trí trực chưa đồng nhất giữa các phân khu tiếp cận",
          "Theo quy tắc của chủ dự án, ba phân khu tiếp cận (Cát Bi–Vân Đồn, Cam Ranh, "
-         "Phú Quốc) mỗi nơi 01 KSVKL đảm nhiệm tới điểm chuyển giao TWR ở 8 NM. Cát Bi "
-         "và Cam Ranh đã gộp về 01 vị trí; Phú Quốc vẫn tách làm bốn (APP EC, APP PLC, "
-         "TWR, GCU) vì sân này có sơ đồ tổ chức trích từ CONOPS APP Phú Quốc mục 5.5, "
-         "khác với mẫu đại diện dùng cho các sân còn lại. Bảng tải theo vị trí của "
-         "Phú Quốc vì vậy không so sánh trực tiếp được với Cát Bi và Cam Ranh — cần "
-         "chủ dự án quyết định giữ hay gộp."),
+         "Phú Quốc) mỗi nơi 01 KSVKL đảm nhiệm tới điểm chuyển giao TWR ở 8 NM. Số "
+         "vị trí thực tế đang khai báo trong atwi_positions.json: "
+         + "; ".join(f"{ic} {n_vt_theo_san.get(ic, 0)} vị trí/"
+                     f"{n_ksvkl_theo_san.get(ic, 0)} KSVKL"
+                     for ic in ("VVCI", "VVVD", "VVCR", "VVPQ")
+                     if ic in n_vt_theo_san)
+         + ". Nguồn khác nhau nên cách chia khác nhau: Cát Bi lấy từ MANOP thật, "
+         "Phú Quốc từ CONOPS APP Phú Quốc mục 5.5, Cam Ranh và Vân Đồn là một vị "
+         "trí gộp toàn CTR. Hai hệ quả: (a) bảng tải theo vị trí của bốn sân này "
+         "không so sánh trực tiếp được với nhau; (b) giả định về số người trực lệch "
+         f"nhau tới {max(n_ksvkl_theo_san.get(ic, 1) for ic in ('VVCI', 'VVVD', 'VVCR', 'VVPQ') if ic in n_ksvkl_theo_san)} "
+         f"lần, nên sân chia nhiều vị trí trông nhẹ tải hơn ở bảng mục 5 dù tổng "
+         "khối lượng công việc như nhau. Cột ATWI gộp ở bảng chính KHÔNG bị ảnh "
+         "hưởng vì nó tính theo giả định 01 KSVKL làm tất cả. Cách chia nào đúng là "
+         "quyết định của chủ dự án."),
         ("Giờ thực tế",
          f"{sum(p['tong']['chuyen'] for p in plans.values())}/"
          f"{sum(p['tong']['chuyen'] for p in plans.values())} chuyến dùng GIỜ THỰC TẾ "
