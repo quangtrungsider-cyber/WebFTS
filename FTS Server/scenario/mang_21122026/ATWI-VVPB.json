@@ -4,15 +4,15 @@
  "modelVersion": "0.1-draft",
  "modelStatus": "draft",
  "approvedForKpi": false,
- "simulationDurationSec": 82861.65,
+ "simulationDurationSec": 82780.35,
  "windowDurationSec": 3600.0,
- "overallAtwiPercent": 2.52,
- "overallAtwiPercentChuaKep": 2.52,
+ "overallAtwiPercent": 2.51,
+ "overallAtwiPercentChuaKep": 2.51,
  "overallBand": "normal",
- "peakAtwiPercent": 9.95,
- "peakAtwiPercentChuaKep": 9.95,
+ "peakAtwiPercent": 10.92,
+ "peakAtwiPercentChuaKep": 10.92,
  "peakTimeLabel": "10:00",
- "totalLocalizedLoadSec": 2180.07,
+ "totalLocalizedLoadSec": 2167.59,
  "availableCapacitySec": 86400.0,
  "aircraftCount": 24,
  "departuresCount": 12,
@@ -37,8 +37,8 @@
    "taskName": "Handoff coordination",
    "category": "coordination",
    "count": 48,
-   "totalSeconds": 744.3,
-   "workloadSharePercent": 34.14
+   "totalSeconds": 743.4,
+   "workloadSharePercent": 34.3
   },
   {
    "taskDefinitionId": "task-cross-sector-coord",
@@ -46,8 +46,8 @@
    "taskName": "Cross-sector coordination",
    "category": "coordination",
    "count": 24,
-   "totalSeconds": 445.62,
-   "workloadSharePercent": 20.44
+   "totalSeconds": 445.19,
+   "workloadSharePercent": 20.54
   },
   {
    "taskDefinitionId": "task-vector-direct",
@@ -55,8 +55,8 @@
    "taskName": "Vector or direct routing instruction",
    "category": "communication",
    "count": 24,
-   "totalSeconds": 298.08,
-   "workloadSharePercent": 13.67
+   "totalSeconds": 297.5,
+   "workloadSharePercent": 13.72
   },
   {
    "taskDefinitionId": "task-runway-sequence",
@@ -64,26 +64,26 @@
    "taskName": "Runway sequencing decision",
    "category": "planning",
    "count": 16,
-   "totalSeconds": 294.93,
-   "workloadSharePercent": 13.53
+   "totalSeconds": 294.71,
+   "workloadSharePercent": 13.6
   },
   {
    "taskDefinitionId": "task-traffic-count-monitor",
    "taskCode": "TRAFFIC_COUNT_MONITOR",
    "taskName": "Traffic count monitoring",
    "category": "surveillance",
-   "count": 32,
-   "totalSeconds": 165.4,
-   "workloadSharePercent": 7.59
+   "count": 31,
+   "totalSeconds": 159.86,
+   "workloadSharePercent": 7.37
   },
   {
    "taskDefinitionId": "task-surv-scan",
    "taskCode": "SURV_SCAN",
    "taskName": "Surveillance scan",
    "category": "surveillance",
-   "count": 32,
-   "totalSeconds": 132.32,
-   "workloadSharePercent": 6.07
+   "count": 31,
+   "totalSeconds": 127.89,
+   "workloadSharePercent": 5.9
   },
   {
    "taskDefinitionId": "task-speed-control",
@@ -91,8 +91,8 @@
    "taskName": "Speed control instruction",
    "category": "communication",
    "count": 12,
-   "totalSeconds": 99.46,
-   "workloadSharePercent": 4.56
+   "totalSeconds": 99.08,
+   "workloadSharePercent": 4.57
   }
  ],
  "timeseries": [
@@ -1945,11 +1945,11 @@
    "activeAircraftCount": 5,
    "conflictCount": 0,
    "spawns": 5,
-   "exits": 4,
-   "totalLocalizedLoadSec": 358.28,
+   "exits": 5,
+   "totalLocalizedLoadSec": 393.26,
    "availableCapacitySec": 3600.0,
-   "atwiPercent": 9.95,
-   "atwiPercentChuaKep": 9.95,
+   "atwiPercent": 10.92,
+   "atwiPercentChuaKep": 10.92,
    "band": "normal",
    "taskResults": [
     {
@@ -1961,7 +1961,7 @@
      "baseEffortSec": 4.0,
      "localizedSingleTaskSec": 4.24,
      "totalSeconds": 21.2,
-     "workloadSharePercent": 5.92
+     "workloadSharePercent": 5.39
     },
     {
      "taskDefinitionId": "task-traffic-count-monitor",
@@ -1972,7 +1972,7 @@
      "baseEffortSec": 5.0,
      "localizedSingleTaskSec": 5.3,
      "totalSeconds": 26.5,
-     "workloadSharePercent": 7.4
+     "workloadSharePercent": 6.74
     },
     {
      "taskDefinitionId": "task-conflict-check",
@@ -2005,7 +2005,7 @@
      "baseEffortSec": 12.0,
      "localizedSingleTaskSec": 12.72,
      "totalSeconds": 63.6,
-     "workloadSharePercent": 17.75
+     "workloadSharePercent": 16.17
     },
     {
      "taskDefinitionId": "task-altitude-change",
@@ -2027,29 +2027,29 @@
      "baseEffortSec": 8.0,
      "localizedSingleTaskSec": 8.48,
      "totalSeconds": 8.48,
-     "workloadSharePercent": 2.37
+     "workloadSharePercent": 2.16
     },
     {
      "taskDefinitionId": "task-handoff-coord",
      "taskCode": "HANDOFF_COORD",
      "taskName": "Handoff coordination",
      "category": "coordination",
-     "count": 9,
+     "count": 10,
      "baseEffortSec": 15.0,
      "localizedSingleTaskSec": 15.9,
-     "totalSeconds": 143.1,
-     "workloadSharePercent": 39.94
+     "totalSeconds": 159.0,
+     "workloadSharePercent": 40.43
     },
     {
      "taskDefinitionId": "task-cross-sector-coord",
      "taskCode": "CROSS_SECTOR_COORD",
      "taskName": "Cross-sector coordination",
      "category": "coordination",
-     "count": 4,
+     "count": 5,
      "baseEffortSec": 18.0,
      "localizedSingleTaskSec": 19.08,
-     "totalSeconds": 76.32,
-     "workloadSharePercent": 21.3
+     "totalSeconds": 95.4,
+     "workloadSharePercent": 24.26
     },
     {
      "taskDefinitionId": "task-runway-sequence",
@@ -2060,7 +2060,7 @@
      "baseEffortSec": 18.0,
      "localizedSingleTaskSec": 19.08,
      "totalSeconds": 19.08,
-     "workloadSharePercent": 5.33
+     "workloadSharePercent": 4.85
     },
     {
      "taskDefinitionId": "task-weather-deviation",
@@ -2111,10 +2111,10 @@
     {
      "positionId": "pos-vvpb-ctr",
      "positionName": "Trực điều hành TWR Phú Bài (toàn CTR)",
-     "totalSeconds": 358.28,
+     "totalSeconds": 393.26,
      "availableCapacitySec": 3600.0,
-     "atwiPercent": 9.95,
-     "atwiPercentChuaKep": 9.95,
+     "atwiPercent": 10.92,
+     "atwiPercentChuaKep": 10.92,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -2126,14 +2126,14 @@
    "endTime": 43200.0,
    "timestampLabel": "11:00",
    "dayOffset": 0,
-   "activeAircraftCount": 5,
+   "activeAircraftCount": 4,
    "conflictCount": 0,
    "spawns": 4,
-   "exits": 2,
-   "totalLocalizedLoadSec": 304.22,
+   "exits": 1,
+   "totalLocalizedLoadSec": 256.76,
    "availableCapacitySec": 3600.0,
-   "atwiPercent": 8.45,
-   "atwiPercentChuaKep": 8.45,
+   "atwiPercent": 7.13,
+   "atwiPercentChuaKep": 7.13,
    "band": "normal",
    "taskResults": [
     {
@@ -2141,22 +2141,22 @@
      "taskCode": "SURV_SCAN",
      "taskName": "Surveillance scan",
      "category": "surveillance",
-     "count": 5,
+     "count": 4,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.24,
-     "totalSeconds": 21.2,
-     "workloadSharePercent": 6.97
+     "localizedSingleTaskSec": 4.19,
+     "totalSeconds": 16.77,
+     "workloadSharePercent": 6.53
     },
     {
      "taskDefinitionId": "task-traffic-count-monitor",
      "taskCode": "TRAFFIC_COUNT_MONITOR",
      "taskName": "Traffic count monitoring",
      "category": "surveillance",
-     "count": 5,
+     "count": 4,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.3,
-     "totalSeconds": 26.5,
-     "workloadSharePercent": 8.71
+     "localizedSingleTaskSec": 5.24,
+     "totalSeconds": 20.96,
+     "workloadSharePercent": 8.16
     },
     {
      "taskDefinitionId": "task-conflict-check",
@@ -2165,7 +2165,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.48,
+     "localizedSingleTaskSec": 8.38,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -2176,7 +2176,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.9,
+     "localizedSingleTaskSec": 15.72,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -2187,9 +2187,9 @@
      "category": "communication",
      "count": 4,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.72,
-     "totalSeconds": 50.88,
-     "workloadSharePercent": 16.72
+     "localizedSingleTaskSec": 12.58,
+     "totalSeconds": 50.3,
+     "workloadSharePercent": 19.59
     },
     {
      "taskDefinitionId": "task-altitude-change",
@@ -2198,7 +2198,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.6,
+     "localizedSingleTaskSec": 10.48,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -2209,31 +2209,31 @@
      "category": "communication",
      "count": 4,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.48,
-     "totalSeconds": 33.92,
-     "workloadSharePercent": 11.15
+     "localizedSingleTaskSec": 8.38,
+     "totalSeconds": 33.54,
+     "workloadSharePercent": 13.06
     },
     {
      "taskDefinitionId": "task-handoff-coord",
      "taskCode": "HANDOFF_COORD",
      "taskName": "Handoff coordination",
      "category": "coordination",
-     "count": 6,
+     "count": 5,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.9,
-     "totalSeconds": 95.4,
-     "workloadSharePercent": 31.36
+     "localizedSingleTaskSec": 15.72,
+     "totalSeconds": 78.6,
+     "workloadSharePercent": 30.61
     },
     {
      "taskDefinitionId": "task-cross-sector-coord",
      "taskCode": "CROSS_SECTOR_COORD",
      "taskName": "Cross-sector coordination",
      "category": "coordination",
-     "count": 3,
+     "count": 2,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 19.08,
-     "totalSeconds": 57.24,
-     "workloadSharePercent": 18.82
+     "localizedSingleTaskSec": 18.86,
+     "totalSeconds": 37.73,
+     "workloadSharePercent": 14.69
     },
     {
      "taskDefinitionId": "task-runway-sequence",
@@ -2242,9 +2242,9 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 19.08,
-     "totalSeconds": 19.08,
-     "workloadSharePercent": 6.27
+     "localizedSingleTaskSec": 18.86,
+     "totalSeconds": 18.86,
+     "workloadSharePercent": 7.35
     },
     {
      "taskDefinitionId": "task-weather-deviation",
@@ -2253,7 +2253,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 21.2,
+     "localizedSingleTaskSec": 20.96,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -2264,7 +2264,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 21.2,
+     "localizedSingleTaskSec": 20.96,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -2275,7 +2275,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 26.5,
+     "localizedSingleTaskSec": 26.2,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -2286,7 +2286,7 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.96,
+     "localizedSingleTaskSec": 16.77,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
@@ -2295,10 +2295,10 @@
     {
      "positionId": "pos-vvpb-ctr",
      "positionName": "Trực điều hành TWR Phú Bài (toàn CTR)",
-     "totalSeconds": 304.22,
+     "totalSeconds": 256.76,
      "availableCapacitySec": 3600.0,
-     "atwiPercent": 8.45,
-     "atwiPercentChuaKep": 8.45,
+     "atwiPercent": 7.13,
+     "atwiPercentChuaKep": 7.13,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -4537,17 +4537,17 @@
     "AIRPORT_SURFACE_FEEDBACK"
    ],
    "hasMappedTasks": true,
-   "totalLocalizedLoadSec": 2180.11,
+   "totalLocalizedLoadSec": 2167.63,
    "availableCapacitySec": 86400.0,
-   "overallAtwiPercent": 2.52,
-   "overallAtwiPercentChuaKep": 2.52,
+   "overallAtwiPercent": 2.51,
+   "overallAtwiPercentChuaKep": 2.51,
    "overallBand": "normal",
-   "peakAtwiPercent": 9.95,
-   "peakAtwiPercentChuaKep": 9.95,
+   "peakAtwiPercent": 10.92,
+   "peakAtwiPercentChuaKep": 10.92,
    "peakTimeLabel": "10:00"
   }
  ],
  "scenarioIcao": "VVPB",
  "warnings": [],
- "generatedAt": "2026-12-25T19:27:30.146324Z"
+ "generatedAt": "2026-12-26T07:56:14.299696Z"
 }

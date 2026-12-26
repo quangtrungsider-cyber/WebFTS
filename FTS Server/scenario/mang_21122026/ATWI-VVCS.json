@@ -4,15 +4,15 @@
  "modelVersion": "0.1-draft",
  "modelStatus": "draft",
  "approvedForKpi": false,
- "simulationDurationSec": 86650.34,
+ "simulationDurationSec": 86575.47,
  "windowDurationSec": 3600.0,
- "overallAtwiPercent": 2.39,
- "overallAtwiPercentChuaKep": 2.39,
+ "overallAtwiPercent": 2.38,
+ "overallAtwiPercentChuaKep": 2.38,
  "overallBand": "normal",
  "peakAtwiPercent": 7.28,
  "peakAtwiPercentChuaKep": 7.28,
  "peakTimeLabel": "03:00",
- "totalLocalizedLoadSec": 2154.16,
+ "totalLocalizedLoadSec": 2142.87,
  "availableCapacitySec": 90000.0,
  "aircraftCount": 24,
  "departuresCount": 12,
@@ -37,8 +37,8 @@
    "taskName": "Handoff coordination",
    "category": "coordination",
    "count": 48,
-   "totalSeconds": 744.66,
-   "workloadSharePercent": 34.57
+   "totalSeconds": 743.94,
+   "workloadSharePercent": 34.72
   },
   {
    "taskDefinitionId": "task-cross-sector-coord",
@@ -46,8 +46,8 @@
    "taskName": "Cross-sector coordination",
    "category": "coordination",
    "count": 24,
-   "totalSeconds": 446.27,
-   "workloadSharePercent": 20.72
+   "totalSeconds": 445.83,
+   "workloadSharePercent": 20.81
   },
   {
    "taskDefinitionId": "task-vector-direct",
@@ -55,8 +55,8 @@
    "taskName": "Vector or direct routing instruction",
    "category": "communication",
    "count": 24,
-   "totalSeconds": 297.5,
-   "workloadSharePercent": 13.81
+   "totalSeconds": 297.22,
+   "workloadSharePercent": 13.87
   },
   {
    "taskDefinitionId": "task-runway-sequence",
@@ -64,26 +64,26 @@
    "taskName": "Runway sequencing decision",
    "category": "planning",
    "count": 14,
-   "totalSeconds": 259.13,
-   "workloadSharePercent": 12.03
+   "totalSeconds": 258.91,
+   "workloadSharePercent": 12.08
   },
   {
    "taskDefinitionId": "task-traffic-count-monitor",
    "taskCode": "TRAFFIC_COUNT_MONITOR",
    "taskName": "Traffic count monitoring",
    "category": "surveillance",
-   "count": 33,
-   "totalSeconds": 170.7,
-   "workloadSharePercent": 7.92
+   "count": 32,
+   "totalSeconds": 165.4,
+   "workloadSharePercent": 7.72
   },
   {
    "taskDefinitionId": "task-surv-scan",
    "taskCode": "SURV_SCAN",
    "taskName": "Surveillance scan",
    "category": "surveillance",
-   "count": 33,
-   "totalSeconds": 136.56,
-   "workloadSharePercent": 6.34
+   "count": 32,
+   "totalSeconds": 132.32,
+   "workloadSharePercent": 6.17
   },
   {
    "taskDefinitionId": "task-speed-control",
@@ -91,8 +91,8 @@
    "taskName": "Speed control instruction",
    "category": "communication",
    "count": 12,
-   "totalSeconds": 99.36,
-   "workloadSharePercent": 4.61
+   "totalSeconds": 99.26,
+   "workloadSharePercent": 4.63
   }
  ],
  "timeseries": [
@@ -1393,6 +1393,190 @@
    "activeAircraftCount": 2,
    "conflictCount": 0,
    "spawns": 2,
+   "exits": 2,
+   "totalLocalizedLoadSec": 167.94,
+   "availableCapacitySec": 3600.0,
+   "atwiPercent": 4.66,
+   "atwiPercentChuaKep": 4.66,
+   "band": "normal",
+   "taskResults": [
+    {
+     "taskDefinitionId": "task-surv-scan",
+     "taskCode": "SURV_SCAN",
+     "taskName": "Surveillance scan",
+     "category": "surveillance",
+     "count": 2,
+     "baseEffortSec": 4.0,
+     "localizedSingleTaskSec": 4.1,
+     "totalSeconds": 8.19,
+     "workloadSharePercent": 4.88
+    },
+    {
+     "taskDefinitionId": "task-traffic-count-monitor",
+     "taskCode": "TRAFFIC_COUNT_MONITOR",
+     "taskName": "Traffic count monitoring",
+     "category": "surveillance",
+     "count": 2,
+     "baseEffortSec": 5.0,
+     "localizedSingleTaskSec": 5.12,
+     "totalSeconds": 10.24,
+     "workloadSharePercent": 6.1
+    },
+    {
+     "taskDefinitionId": "task-conflict-check",
+     "taskCode": "CONFLICT_CHECK",
+     "taskName": "Conflict check",
+     "category": "conflict_monitoring",
+     "count": 0,
+     "baseEffortSec": 8.0,
+     "localizedSingleTaskSec": 8.19,
+     "totalSeconds": 0.0,
+     "workloadSharePercent": 0.0
+    },
+    {
+     "taskDefinitionId": "task-stca-response",
+     "taskCode": "STCA_RESPONSE",
+     "taskName": "STCA response assessment",
+     "category": "conflict_monitoring",
+     "count": 0,
+     "baseEffortSec": 15.0,
+     "localizedSingleTaskSec": 15.36,
+     "totalSeconds": 0.0,
+     "workloadSharePercent": 0.0
+    },
+    {
+     "taskDefinitionId": "task-vector-direct",
+     "taskCode": "VECTOR_OR_DIRECT",
+     "taskName": "Vector or direct routing instruction",
+     "category": "communication",
+     "count": 2,
+     "baseEffortSec": 12.0,
+     "localizedSingleTaskSec": 12.29,
+     "totalSeconds": 24.58,
+     "workloadSharePercent": 14.64
+    },
+    {
+     "taskDefinitionId": "task-altitude-change",
+     "taskCode": "ALTITUDE_CHANGE",
+     "taskName": "Altitude change instruction",
+     "category": "communication",
+     "count": 0,
+     "baseEffortSec": 10.0,
+     "localizedSingleTaskSec": 10.24,
+     "totalSeconds": 0.0,
+     "workloadSharePercent": 0.0
+    },
+    {
+     "taskDefinitionId": "task-speed-control",
+     "taskCode": "SPEED_CONTROL",
+     "taskName": "Speed control instruction",
+     "category": "communication",
+     "count": 1,
+     "baseEffortSec": 8.0,
+     "localizedSingleTaskSec": 8.19,
+     "totalSeconds": 8.19,
+     "workloadSharePercent": 4.88
+    },
+    {
+     "taskDefinitionId": "task-handoff-coord",
+     "taskCode": "HANDOFF_COORD",
+     "taskName": "Handoff coordination",
+     "category": "coordination",
+     "count": 4,
+     "baseEffortSec": 15.0,
+     "localizedSingleTaskSec": 15.36,
+     "totalSeconds": 61.44,
+     "workloadSharePercent": 36.59
+    },
+    {
+     "taskDefinitionId": "task-cross-sector-coord",
+     "taskCode": "CROSS_SECTOR_COORD",
+     "taskName": "Cross-sector coordination",
+     "category": "coordination",
+     "count": 2,
+     "baseEffortSec": 18.0,
+     "localizedSingleTaskSec": 18.43,
+     "totalSeconds": 36.86,
+     "workloadSharePercent": 21.95
+    },
+    {
+     "taskDefinitionId": "task-runway-sequence",
+     "taskCode": "RUNWAY_SEQUENCE",
+     "taskName": "Runway sequencing decision",
+     "category": "planning",
+     "count": 1,
+     "baseEffortSec": 18.0,
+     "localizedSingleTaskSec": 18.43,
+     "totalSeconds": 18.43,
+     "workloadSharePercent": 10.97
+    },
+    {
+     "taskDefinitionId": "task-weather-deviation",
+     "taskCode": "WEATHER_DEVIATION",
+     "taskName": "Weather deviation handling",
+     "category": "weather",
+     "count": 0,
+     "baseEffortSec": 20.0,
+     "localizedSingleTaskSec": 20.48,
+     "totalSeconds": 0.0,
+     "workloadSharePercent": 0.0
+    },
+    {
+     "taskDefinitionId": "task-military-coord",
+     "taskCode": "MILITARY_COORD",
+     "taskName": "Military coordination",
+     "category": "military_sua",
+     "count": 0,
+     "baseEffortSec": 20.0,
+     "localizedSingleTaskSec": 20.48,
+     "totalSeconds": 0.0,
+     "workloadSharePercent": 0.0
+    },
+    {
+     "taskDefinitionId": "task-system-degraded",
+     "taskCode": "SYSTEM_DEGRADED",
+     "taskName": "Degraded system handling",
+     "category": "system",
+     "count": 0,
+     "baseEffortSec": 25.0,
+     "localizedSingleTaskSec": 25.6,
+     "totalSeconds": 0.0,
+     "workloadSharePercent": 0.0
+    },
+    {
+     "taskDefinitionId": "task-airport-surface-feedback",
+     "taskCode": "AIRPORT_SURFACE_FEEDBACK",
+     "taskName": "Airport surface feedback handling",
+     "category": "airport_surface",
+     "count": 0,
+     "baseEffortSec": 16.0,
+     "localizedSingleTaskSec": 16.38,
+     "totalSeconds": 0.0,
+     "workloadSharePercent": 0.0
+    }
+   ],
+   "positionResults": [
+    {
+     "positionId": "pos-vvcs-ctr",
+     "positionName": "Trực điều hành TWR Côn Đảo (toàn CTR)",
+     "totalSeconds": 167.93,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 4.66,
+     "atwiPercentChuaKep": 4.66,
+     "band": "normal",
+     "hasMappedTasks": true
+    }
+   ]
+  },
+  {
+   "windowIndex": 8,
+   "startTime": 28800.0,
+   "endTime": 32400.0,
+   "timestampLabel": "08:00",
+   "dayOffset": 0,
+   "activeAircraftCount": 2,
+   "conflictCount": 0,
+   "spawns": 2,
    "exits": 1,
    "totalLocalizedLoadSec": 134.14,
    "availableCapacitySec": 3600.0,
@@ -1563,190 +1747,6 @@
      "availableCapacitySec": 3600.0,
      "atwiPercent": 3.73,
      "atwiPercentChuaKep": 3.73,
-     "band": "normal",
-     "hasMappedTasks": true
-    }
-   ]
-  },
-  {
-   "windowIndex": 8,
-   "startTime": 28800.0,
-   "endTime": 32400.0,
-   "timestampLabel": "08:00",
-   "dayOffset": 0,
-   "activeAircraftCount": 3,
-   "conflictCount": 0,
-   "spawns": 2,
-   "exits": 2,
-   "totalLocalizedLoadSec": 179.23,
-   "availableCapacitySec": 3600.0,
-   "atwiPercent": 4.98,
-   "atwiPercentChuaKep": 4.98,
-   "band": "normal",
-   "taskResults": [
-    {
-     "taskDefinitionId": "task-surv-scan",
-     "taskCode": "SURV_SCAN",
-     "taskName": "Surveillance scan",
-     "category": "surveillance",
-     "count": 3,
-     "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.14,
-     "totalSeconds": 12.43,
-     "workloadSharePercent": 6.94
-    },
-    {
-     "taskDefinitionId": "task-traffic-count-monitor",
-     "taskCode": "TRAFFIC_COUNT_MONITOR",
-     "taskName": "Traffic count monitoring",
-     "category": "surveillance",
-     "count": 3,
-     "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.18,
-     "totalSeconds": 15.54,
-     "workloadSharePercent": 8.67
-    },
-    {
-     "taskDefinitionId": "task-conflict-check",
-     "taskCode": "CONFLICT_CHECK",
-     "taskName": "Conflict check",
-     "category": "conflict_monitoring",
-     "count": 0,
-     "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.29,
-     "totalSeconds": 0.0,
-     "workloadSharePercent": 0.0
-    },
-    {
-     "taskDefinitionId": "task-stca-response",
-     "taskCode": "STCA_RESPONSE",
-     "taskName": "STCA response assessment",
-     "category": "conflict_monitoring",
-     "count": 0,
-     "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.54,
-     "totalSeconds": 0.0,
-     "workloadSharePercent": 0.0
-    },
-    {
-     "taskDefinitionId": "task-vector-direct",
-     "taskCode": "VECTOR_OR_DIRECT",
-     "taskName": "Vector or direct routing instruction",
-     "category": "communication",
-     "count": 2,
-     "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.43,
-     "totalSeconds": 24.86,
-     "workloadSharePercent": 13.87
-    },
-    {
-     "taskDefinitionId": "task-altitude-change",
-     "taskCode": "ALTITUDE_CHANGE",
-     "taskName": "Altitude change instruction",
-     "category": "communication",
-     "count": 0,
-     "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.36,
-     "totalSeconds": 0.0,
-     "workloadSharePercent": 0.0
-    },
-    {
-     "taskDefinitionId": "task-speed-control",
-     "taskCode": "SPEED_CONTROL",
-     "taskName": "Speed control instruction",
-     "category": "communication",
-     "count": 1,
-     "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.29,
-     "totalSeconds": 8.29,
-     "workloadSharePercent": 4.63
-    },
-    {
-     "taskDefinitionId": "task-handoff-coord",
-     "taskCode": "HANDOFF_COORD",
-     "taskName": "Handoff coordination",
-     "category": "coordination",
-     "count": 4,
-     "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.54,
-     "totalSeconds": 62.16,
-     "workloadSharePercent": 34.68
-    },
-    {
-     "taskDefinitionId": "task-cross-sector-coord",
-     "taskCode": "CROSS_SECTOR_COORD",
-     "taskName": "Cross-sector coordination",
-     "category": "coordination",
-     "count": 2,
-     "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.65,
-     "totalSeconds": 37.3,
-     "workloadSharePercent": 20.81
-    },
-    {
-     "taskDefinitionId": "task-runway-sequence",
-     "taskCode": "RUNWAY_SEQUENCE",
-     "taskName": "Runway sequencing decision",
-     "category": "planning",
-     "count": 1,
-     "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.65,
-     "totalSeconds": 18.65,
-     "workloadSharePercent": 10.41
-    },
-    {
-     "taskDefinitionId": "task-weather-deviation",
-     "taskCode": "WEATHER_DEVIATION",
-     "taskName": "Weather deviation handling",
-     "category": "weather",
-     "count": 0,
-     "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.72,
-     "totalSeconds": 0.0,
-     "workloadSharePercent": 0.0
-    },
-    {
-     "taskDefinitionId": "task-military-coord",
-     "taskCode": "MILITARY_COORD",
-     "taskName": "Military coordination",
-     "category": "military_sua",
-     "count": 0,
-     "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.72,
-     "totalSeconds": 0.0,
-     "workloadSharePercent": 0.0
-    },
-    {
-     "taskDefinitionId": "task-system-degraded",
-     "taskCode": "SYSTEM_DEGRADED",
-     "taskName": "Degraded system handling",
-     "category": "system",
-     "count": 0,
-     "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.9,
-     "totalSeconds": 0.0,
-     "workloadSharePercent": 0.0
-    },
-    {
-     "taskDefinitionId": "task-airport-surface-feedback",
-     "taskCode": "AIRPORT_SURFACE_FEEDBACK",
-     "taskName": "Airport surface feedback handling",
-     "category": "airport_surface",
-     "count": 0,
-     "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.58,
-     "totalSeconds": 0.0,
-     "workloadSharePercent": 0.0
-    }
-   ],
-   "positionResults": [
-    {
-     "positionId": "pos-vvcs-ctr",
-     "positionName": "Trực điều hành TWR Côn Đảo (toàn CTR)",
-     "totalSeconds": 179.23,
-     "availableCapacitySec": 3600.0,
-     "atwiPercent": 4.98,
-     "atwiPercentChuaKep": 4.98,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -4721,10 +4721,10 @@
     "AIRPORT_SURFACE_FEEDBACK"
    ],
    "hasMappedTasks": true,
-   "totalLocalizedLoadSec": 2154.18,
+   "totalLocalizedLoadSec": 2142.88,
    "availableCapacitySec": 90000.0,
-   "overallAtwiPercent": 2.39,
-   "overallAtwiPercentChuaKep": 2.39,
+   "overallAtwiPercent": 2.38,
+   "overallAtwiPercentChuaKep": 2.38,
    "overallBand": "normal",
    "peakAtwiPercent": 7.28,
    "peakAtwiPercentChuaKep": 7.28,
@@ -4733,5 +4733,5 @@
  ],
  "scenarioIcao": "VVCS",
  "warnings": [],
- "generatedAt": "2026-12-25T19:27:25.085392Z"
+ "generatedAt": "2026-12-26T07:56:08.880495Z"
 }
