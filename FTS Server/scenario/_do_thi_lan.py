@@ -78,6 +78,7 @@ class DoThiLan:
         self.icao = icao
         self.dung_sai_m = dung_sai_m
         self.canh_bao: list[str] = []
+        self._hop_chc = None
         self._nap()
 
     # ------------------------------------------------------------- dung graph
@@ -208,8 +209,17 @@ class DoThiLan:
                 ra.append(i)
         return ra
 
-    def duong_di(self, dau: int, cuoi: int) -> tuple[list[int], float]:
-        """Dijkstra. Tra (chuoi nut, tong cu ly m); khong co duong -> ([], inf)."""
+    def duong_di(self, dau: int, cuoi: int, phat: set | None = None,
+                 he_so_phat: float = 4.0) -> tuple[list[int], float]:
+        """Dijkstra. Tra (chuoi nut, tong cu ly m); khong co duong -> ([], inf).
+
+        `phat`: tap canh (dang frozenset{u, v}) bi PHAT trong so. Dung de tach
+        luong den khoi luong di: canh ma chuyen DI da dung se dat hon `he_so_phat`
+        lan voi chuyen DEN, nen Dijkstra tu tim duong lan khac neu co. Day la
+        cach dua ra "he thong mot chieu" tu chinh lich bay, vi ho so so do mat dat
+        cua VVDN/VVNB/VVTS KHONG ghi chieu luu thong cua tung duong lan.
+        Cu ly tra ve van la cu ly THAT, khong gom phat.
+        """
         if dau == cuoi:
             return [dau], 0.0
         d = {dau: 0.0}
@@ -222,6 +232,8 @@ class DoThiLan:
             if du > d.get(u, float("inf")):
                 continue
             for v, w in self.ke[u]:
+                if phat and frozenset((u, v)) in phat:
+                    w = w * he_so_phat
                 nd = du + w
                 if nd < d.get(v, float("inf")):
                     d[v] = nd
@@ -232,7 +244,11 @@ class DoThiLan:
         duong = [cuoi]
         while duong[-1] != dau:
             duong.append(truoc[duong[-1]])
-        return duong[::-1], d[cuoi]
+        duong = duong[::-1]
+        # Cu ly THAT (khong gom phat) de bo sinh tinh thoi gian lan dung
+        dai = sum(math.dist(self.nut[a], self.nut[b])
+                  for a, b in zip(duong, duong[1:]))
+        return duong, dai
 
     def toa_do_duong(self, duong: list[int]) -> list[tuple[float, float]]:
         """Chuoi nut -> chuoi (lat, lon)."""
@@ -248,6 +264,24 @@ class DoThiLan:
         tren duong lan THAT.
         """
         return Point(*self.sang_met(lat, lon)).distance(self.hop_tim)
+
+    def lech_tim_mat_dat_m(self, lat: float, lon: float) -> float:
+        """Cu ly toi TIM MAT DUONG gan nhat — duong lan HOAC duong CHC.
+
+        Pha chay xa cua chuyen den nam tren DUONG CHC chu khong tren duong lan,
+        nen do voi rieng tim duong lan se cho so vo nghia (dung bay do dac 4.4).
+        Bat bien dung la "tau o tren mot tim mat duong CONG BO nao do".
+        """
+        p = Point(*self.sang_met(lat, lon))
+        d = p.distance(self.hop_tim)
+        if self._hop_chc is None:
+            ds = []
+            for t1, t2 in doc_duong_chc(self.icao).values():
+                ds.append(LineString([self.sang_met(*t1), self.sang_met(*t2)]))
+            self._hop_chc = MultiLineString(ds) if ds else None
+        if self._hop_chc is not None:
+            d = min(d, p.distance(self._hop_chc))
+        return d
 
     def thong_ke(self) -> dict:
         return {

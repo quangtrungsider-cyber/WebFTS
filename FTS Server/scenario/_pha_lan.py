@@ -142,6 +142,77 @@ def thoi_gian_lan(mau) -> float:
     return mau[-1][0] if mau else 0.0
 
 
+# --- pha CHAY XA cua chuyen den ---------------------------------------------
+NHIP_CHAY_XA_S = 0.5          # 139 kt = 71 m/s -> 36 m moi mau; nhip 2 s cho 142 m
+GIA_TOC_PHANH_MPS2 = 1.5      # khuon da kiem chung TSN-2CAP: 1,5 kt moi 0,5 s
+
+
+def mau_chay_xa(p0, hdg_deg: float, v0_ms: float, v_cuoi_ms: float,
+                nhip_s: float = NHIP_CHAY_XA_S,
+                a_phanh: float = GIA_TOC_PHANH_MPS2):
+    """Chay xa THANG tren tim duong CHC tu `p0` theo `hdg_deg`, giam toc deu.
+
+    Tra [(t, x, y, hdg, v)] voi mau DAU TIEN dung tai `p0` va DUNG toc do `v0_ms`
+    — do la dieu kien de chuyen sang MOVE khong keo tau (muc 4.2). Khuon lay tu
+    kich ban da kiem chung TSN-2CAP-25LR: `DELRTE` roi `MOVE` bat dau o dung toc
+    do that (138,4 kt khi lenh ghi 140) va giam 1,5 kt moi 0,5 s.
+    """
+    ra = []
+    t, v = 0.0, v0_ms
+    x, y = p0
+    ux = math.sin(math.radians(hdg_deg))
+    uy = math.cos(math.radians(hdg_deg))
+    while True:
+        ra.append((t, x, y, hdg_deg, v))
+        if v <= v_cuoi_ms + 1e-6:
+            break
+        v_moi = max(v_cuoi_ms, v - a_phanh * nhip_s)
+        ds = (v + v_moi) / 2.0 * nhip_s
+        x += ux * ds
+        y += uy * ds
+        v = v_moi
+        t += nhip_s
+    return ra
+
+
+def noi_chay_xa_va_lan(mau_xa, mau_lan_):
+    """Noi hai chuoi mau: `mau_lan_` duoc doi moc thoi gian tiep sau `mau_xa`.
+
+    Bo mau dau cua chuoi lan (trung voi mau cuoi cua chay xa ve thoi gian).
+    """
+    if not mau_xa:
+        return mau_lan_
+    t_nen = mau_xa[-1][0]
+    return mau_xa + [(t + t_nen, x, y, h, v) for t, x, y, h, v in mau_lan_[1:]]
+
+
+# DA THU VA BO: chen DUNG CHO de giai xung dot mat dat cua chuyen DEN.
+#
+# Do duoc tren VVDN (141 den + 141 di, toan ngay 21/12), so moc vi pham phan cach:
+#     khong giai gi                              140
+#     tach luong den/di sang duong lan khac       117
+#     tach luong + chen dung CHINH GIUA tuyen   1.424
+#     tach luong + giu DUNG TAI LOI RA          4.916
+#
+# Chen dung lam TE HON vi tau dung lai chinh no tro thanh vat can co dinh tren
+# mang duong lan dung chung, va loi lan truyen sang moi tau sau. Giu tai loi ra
+# con te hon vi loi ra nam tren tuyen cua MOI chuyen den.
+#
+# Nguyen nhan cau truc: ca 141 chuyen den dung MOT nut loi ra, ca 141 chuyen di
+# hoi tu ve MOT nut cho, tren mang duong lan VO HUONG dung chung. Moi cach noi
+# tiep hoa phan ung (reactive) deu tao nut that tai dung hai diem do.
+#
+# Cach dung la DINH TUYEN THEO DAT CHO: khoa nut/canh theo cua so thoi gian va
+# lap ke hoach ca tuyen truoc, de viec dung cho duoc TINH TRUOC chu khong chen
+# sau. Ngoai ra can du lieu ma ho so so do mat dat cua VVDN/VVNB/VVTS khong co:
+# vi tri loi ra nhanh (VVLT co `Dist_from_THR_m`, ba san nay khong) va nhieu vi
+# tri cho truoc duong CHC.
+
+def ghi_chiem(chiem: dict, acid: str, mau, t0: float) -> None:
+    for t, x, y, _h, _v in mau:
+        chiem.setdefault(int(round(t0 + t)), []).append((acid, x, y))
+
+
 def soat_phan_cach(tau: dict, dai_m: dict, bien_m: float = 20.0) -> list[dict]:
     """Cap tau cung o mat dat qua gan nhau. `tau[acid] = [(t_abs, x, y)]`.
 

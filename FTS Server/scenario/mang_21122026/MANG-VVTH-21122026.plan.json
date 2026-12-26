@@ -26,61 +26,8 @@
  "so_chuoi_den": 3,
  "so_chuoi_di": 2,
  "canh_bao_chuoi": [],
+ "pha_lan_soat_phan_cach": null,
  "chuyen": [
-  {
-   "callsign": "HVN1664",
-   "callsign_goc": "HVN1664",
-   "luot_thu": 1,
-   "chieu": "ARR",
-   "loai_fpl": "A321",
-   "loai": "A321",
-   "anh_xa_loai": null,
-   "tu": "VVTS",
-   "den": "VVTH",
-   "doi_tac": "VVTS",
-   "gio_ke_hoach": false,
-   "t_moc_s": 21900,
-   "t_xuat_hien_s": 20784.9,
-   "t_bay_uoc_tinh_s": 1115.1,
-   "kep_ve_0": false,
-   "duong_chc": "21",
-   "ptb": [
-    "VVTH/STAR/KARAN 1H",
-    "VVTH/IAP/RNP Z 21"
-   ],
-   "mo_ta_ptb": "STAR KARAN 1H -> IAP RNP Z 21 tu IBUTA",
-   "chon_ptb": "lech 26 deg so voi phuong vi 230 deg toi san doi tac",
-   "khop_toa_do": null,
-   "so_diem": 8,
-   "diem_can_xac_nhan": 8
-  },
-  {
-   "callsign": "HVN1651",
-   "callsign_goc": "HVN1651",
-   "luot_thu": 1,
-   "chieu": "ARR",
-   "loai_fpl": "A20N",
-   "loai": "A20N",
-   "anh_xa_loai": null,
-   "tu": "VVNB",
-   "den": "VVTH",
-   "doi_tac": "VVNB",
-   "gio_ke_hoach": false,
-   "t_moc_s": 23640,
-   "t_xuat_hien_s": 22871.3,
-   "t_bay_uoc_tinh_s": 768.7,
-   "kep_ve_0": false,
-   "duong_chc": "21",
-   "ptb": [
-    "VVTH/STAR/KAMGO 1N",
-    "VVTH/IAP/RNP Z 21"
-   ],
-   "mo_ta_ptb": "STAR KAMGO 1N -> IAP RNP Z 21 tu IBUTA",
-   "chon_ptb": "lech 24 deg so voi phuong vi 338 deg toi san doi tac",
-   "khop_toa_do": null,
-   "so_diem": 7,
-   "diem_can_xac_nhan": 7
-  },
   {
    "callsign": "HVN1665",
    "callsign_goc": "HVN1665",
@@ -105,7 +52,8 @@
    "chon_ptb": "lech 26 deg so voi phuong vi 230 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 3,
-   "diem_can_xac_nhan": 2
+   "diem_can_xac_nhan": 2,
+   "pha_lan": null
   },
   {
    "callsign": "HVN1650",
@@ -131,7 +79,64 @@
    "chon_ptb": "lech 4 deg so voi phuong vi 338 deg toi san doi tac",
    "khop_toa_do": null,
    "so_diem": 6,
-   "diem_can_xac_nhan": 3
+   "diem_can_xac_nhan": 3,
+   "pha_lan": null
+  },
+  {
+   "callsign": "HVN1664",
+   "callsign_goc": "HVN1664",
+   "luot_thu": 1,
+   "chieu": "ARR",
+   "loai_fpl": "A321",
+   "loai": "A321",
+   "anh_xa_loai": null,
+   "tu": "VVTS",
+   "den": "VVTH",
+   "doi_tac": "VVTS",
+   "gio_ke_hoach": false,
+   "t_moc_s": 21900,
+   "t_xuat_hien_s": 20798.9,
+   "t_bay_uoc_tinh_s": 1101.1,
+   "kep_ve_0": false,
+   "duong_chc": "21",
+   "ptb": [
+    "VVTH/STAR/KARAN 1H",
+    "VVTH/IAP/RNP Z 21"
+   ],
+   "mo_ta_ptb": "STAR KARAN 1H -> IAP RNP Z 21 tu IBUTA",
+   "chon_ptb": "lech 26 deg so voi phuong vi 230 deg toi san doi tac",
+   "khop_toa_do": null,
+   "so_diem": 8,
+   "diem_can_xac_nhan": 8,
+   "pha_lan": null
+  },
+  {
+   "callsign": "HVN1651",
+   "callsign_goc": "HVN1651",
+   "luot_thu": 1,
+   "chieu": "ARR",
+   "loai_fpl": "A20N",
+   "loai": "A20N",
+   "anh_xa_loai": null,
+   "tu": "VVNB",
+   "den": "VVTH",
+   "doi_tac": "VVNB",
+   "gio_ke_hoach": false,
+   "t_moc_s": 23640,
+   "t_xuat_hien_s": 22885.6,
+   "t_bay_uoc_tinh_s": 754.4,
+   "kep_ve_0": false,
+   "duong_chc": "21",
+   "ptb": [
+    "VVTH/STAR/KAMGO 1N",
+    "VVTH/IAP/RNP Z 21"
+   ],
+   "mo_ta_ptb": "STAR KAMGO 1N -> IAP RNP Z 21 tu IBUTA",
+   "chon_ptb": "lech 24 deg so voi phuong vi 338 deg toi san doi tac",
+   "khop_toa_do": null,
+   "so_diem": 7,
+   "diem_can_xac_nhan": 7,
+   "pha_lan": null
   }
  ],
  "bo_chuyen": [],

@@ -54,6 +54,29 @@ NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 # Hai tau toi diem cho cach nhau duoi nguong nay thi phai xep hang
 PHAN_CACH_CHO_S = 60.0
 
+# Chuoi diem sau nguong. CHI de tau khong bi xoa ngay tai nguong — KHONG dung de
+# giam toc.
+#
+# Da thu dat bac thang 110/60/30/12/5 kt tren tim duong CHC: KHONG AN THUA. Do
+# duoc tren mo phong that, CAS giu DUNG 139,1 kt khong doi suot ca chuoi roi tau
+# bi xoa khi con cach diem cuoi 96-126 m. Nguyen nhan: bo gioi han hieu nang
+# BADA ghim toc do o `vmin` cua loai tau — day chinh la hien tuong da ghi o muc
+# 4.1 ("bi bo gioi han hieu nang BADA day len dung toc do toi thieu sach canh
+# roi giu phang o do"), chi khac la lan nay no chan viec GIAM toc.
+#
+# => Khong the giam toc tau den bang `ADDWPT`/`VNAV`. Pha chay xa phai dieu khien
+# bang `MOVE` (MOVE ghi thang vi tri nen khong qua bo gioi han hieu nang). Khuon
+# da kiem chung cua du an (TSN-2CAP-25LR): `ADDWPT <nguong> 0 140` -> `DELRTE`
+# -> `MOVE` bat dau DUNG toc do that roi giam 1,5 kt moi 0,5 s.
+CU_LY_DIEM_HY_SINH_M = 600.0
+
+# Cu ly thoat ly duong CHC sau nguong (m) — GIA DINH. Ho so so do mat dat cua
+# VVDN/VVNB/VVTS khong danh dau loi ra nhanh (VVLT co `Dist_from_THR_m` nhung ba
+# san nay khong), nen lay 1.500 m: nam giua pham vi thoat ly thuc te cua tau thon
+# hep (1.200-1.800 m) theo ICAO Doc 9157 Part 2 muc 2.9 (Rapid exit taxiways).
+CU_LY_LOI_RA_M = 1500.0
+TOC_DO_THOAT_LY_KT = 15.0
+
 
 # ------------------------------------------------------------------ hinh hoc
 def hav_m(a, b) -> float:
@@ -871,6 +894,29 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
                     f"ngay tai nguong la MUC GIAM TOI THIEU, khong phai cao do "
                     f"qua nguong")
                 cuoi["can_xac_nhan"] = True
+        # MAPT nam GAN nguong cung la MUC GIAM TOI THIEU, khong phai do cao phai
+        # bay. Da xu ly ca "MAPT dung tai nguong" (VVPB) o tren; day la ca MAPT
+        # cach nguong duoi 1,5 NM: VVTS `TS510` o 377 ft cach nguong 0,53 NM, doi
+        # 557 ft/NM de toi nguong — tau khong ha kip va 352 chuyen den bi bo. Ha
+        # ve duong 3 do danh muc + TCH, cung cach da lam cho VVPB.
+        if mat_chc is not None:
+            for dd in diem:
+                if not dd.get("alt_type") or dd.get("alt_ft") is None:
+                    continue
+                c_nm = hav_m((dd["lat"], dd["lon"]), thr) / NM_M
+                if not (0.05 < c_nm <= 1.5):
+                    continue
+                danh_muc = (mat_chc + 50.0
+                            + c_nm * 6076.12 * math.tan(math.radians(3.0)))
+                if dd["alt_ft"] > danh_muc + 100.0:
+                    cu = dd["alt_ft"]
+                    dd["alt_ft"] = round(danh_muc)
+                    dd["alt_nguon"] = (
+                        f"ha tu tri so cong bo {cu:.0f} ft ve duong 3 do + TCH "
+                        f"({danh_muc:.0f} ft tai {c_nm:.2f} NM): tri so cong bo "
+                        f"tai MAPT gan nguong la MUC GIAM TOI THIEU, khong phai "
+                        f"do cao phai bay")
+                    dd["can_xac_nhan"] = True
         dien_do_cao(diem, alt0, cao_dat_ft)
         dien_toc_do_den(diem, thr, loai, v_td)
         kiem_don_dieu(diem, "xuong", f"{ch['mo_ta']} / {loai}")
@@ -880,14 +926,28 @@ def hoan_thien_chuoi(ch: dict, loai: str, chieu: str, thr, hdg_thr: float,
         # tren cao la sai: VVDL cao 3.153 ft, lenh xuong 0 ft bat tau bay xuyen
         # qua mat dat (engine khong co mo hinh dia hinh) thay vi dung lai tren
         # duong CHC.
+        # CHUOI CHAY XA — nhieu moc giam toc, khong phai mot diem duy nhat.
+        #
+        # Ban truoc chi co MOT diem CHAYXA o +1.600 m voi 30 kt. Do duoc tren mo
+        # phong that: tau bi engine XOA tai waypoint cuoi khi VAN DANG 139 kt va
+        # 52 ft, cach CHAYXA 51-124 m — no chua he dung, chua he tiep dat. Dung
+        # bay 4.1: "dat waypoint cuoi dung ngay diem cham banh thi tau bi xoa
+        # truoc khi kip tiep dat". Mot moc 30 k) cach nguong 1.600 m la qua xa de
+        # giam tu 139 kt, nen tau toi noi van nhanh roi bi xoa.
+        #
+        # Nay trai thanh bac thang tren tim duong CHC roi NOI them diem HY SINH
+        # o cuoi: tau se dung han truoc khi toi diem do nen khong bao gio bi xoa.
         mat = mat_chc if mat_chc is not None else max(0.0, cao_dat_ft)
-        xa = dich(thr, hdg_thr, 1600.0)
-        diem.append({"ten": "CHAYXA", "lat": xa[0], "lon": xa[1], "alt_ft": mat,
-                     "spd_kt": 30.0, "toa_do_nguon": "tinh tu nguong + 1600 m tren tim",
-                     "alt_nguon": "mat duong CHC = cao do nguong - TCH 50 ft",
-                     "spd_nguon": "toc do thoat ly duong CHC", "can_xac_nhan": True,
-                     "ly_do": "diem ky thuat de tau tiep dat va dung han, khong "
-                              "phai moc khai thac"})
+        q = dich(thr, hdg_thr, CU_LY_DIEM_HY_SINH_M)
+        diem.append({
+            "ten": "HYSINH", "lat": q[0], "lon": q[1], "alt_ft": mat,
+            "spd_kt": diem[-1].get("spd_kt") or v_td,
+            "toa_do_nguon": f"tinh tu nguong + {CU_LY_DIEM_HY_SINH_M:.0f} m tren tim CHC",
+            "alt_nguon": "mat duong CHC", "spd_nguon": "giu toc do cham banh",
+            "can_xac_nhan": True,
+            "ly_do": "diem HY SINH de tau khong bi engine xoa ngay tai nguong; "
+                     "pha chay xa va pha lan dieu khien bang MOVE, khong qua day"})
+        xa = (q[0], q[1])
         # PHEP KIEM CUOI CUNG — ap cho MOI chuoi den, du co chen diem nguong hay
         # khong: tu diem CONG BO cuoi cung toi mat duong CHC phai <= 400 ft/NM.
         cb_cuoi = next((d for d in reversed(diem)
@@ -1008,6 +1068,50 @@ def chuan_bi_lan(icao: str, rwy_dep: str, thr):
             "tuyen": tuyen, "cu_ly_nguong_m": math.dist(g.nut[nut_cho], pt)}, None
 
 
+def chuan_bi_lan_den(lan: dict, icao: str, rwy_arr: str, thr_arr):
+    """Bo sung cho pha lan CHIEU DEN: tuyen tu LOI RA ve tung ben do.
+
+    Loi ra = nut tren mang duong lan gan tim duong CHC nhat o cu ly
+    `CU_LY_LOI_RA_M` sau nguong — day la cu ly thoat ly dien hinh cua tau thuong
+    mai, GIA DINH vi ho so khong ghi vi tri loi ra nhanh cho cac san nay.
+    """
+    import _do_thi_lan as DT
+    g = lan["do_thi"]
+    chc = DT.doc_duong_chc(icao)
+    so = rwy_arr[2:]
+    if so not in chc:
+        return None, f"{icao}: khong co hinh hoc duong CHC den {so}"
+    t1, t2 = chc[so]
+    hdg = brg(t1, t2)
+    diem_ra = dich(thr_arr, hdg, CU_LY_LOI_RA_M)
+    p_ra = g.sang_met(*diem_ra)
+    quanh = g.nut_quanh_tim_chc(t1, t2, trong_m=60.0)
+    if not quanh:
+        return None, f"{icao}: mang duong lan khong cham duong CHC den {so}"
+    nut_ra = min(quanh, key=lambda i: math.dist(g.nut[i], p_ra))
+    # Tap canh ma MOI tuyen DI dung — phat trong so khi dinh tuyen chuyen DEN de
+    # tach hai luong sang duong lan khac nhau. 133/140 moc vi pham phan cach mat
+    # dat do duoc o VVDN la cap ARR-DEP DOI DAU tren cung duong lan.
+    canh_di = set()
+    for duong_di_, _d, _i in lan["tuyen"].values():
+        for a, b in zip(duong_di_, duong_di_[1:]):
+            canh_di.add(frozenset((a, b)))
+    tuyen_ve = {}
+    for b in lan["ben"]:
+        i, d0 = g.nut_gan(b["lat"], b["lon"])
+        if d0 > 120.0:
+            continue
+        duong, dai = g.duong_di(nut_ra, i, phat=canh_di)
+        if duong and len(duong) >= 3:
+            tuyen_ve[b["ten"]] = (duong, dai)
+    if not tuyen_ve:
+        return None, f"{icao}: khong co duong tu loi ra ve ben nao"
+    return {"nut_ra": nut_ra, "hdg_chc": hdg, "tuyen_ve": tuyen_ve,
+            "so_canh_di_bi_phat": len(canh_di),
+            "cu_ly_loi_ra_m": CU_LY_LOI_RA_M,
+            "lech_loi_ra_m": math.dist(g.nut[nut_ra], p_ra)}, None
+
+
 def cao_dat_ft(icao: str) -> tuple[float, str]:
     """Cao do san bay (ft) tu airports.dat (cot cuoi)."""
     for ln in NAVDATA.read_text(encoding="latin-1").splitlines():
@@ -1045,6 +1149,18 @@ def main() -> None:
     ap.add_argument("--pha-lan", action="store_true",
                     help="Them pha lan tu ben do ra diem cho cho chuyen DI "
                          "(chi san co so do mat dat dung duoc)")
+    ap.add_argument("--pha-lan-den", action="store_true",
+                    help="CHUA DUNG DUOC. Them pha lan chieu den (chay xa + ve "
+                         "ben). Co che da chay dung: hieu chuan moc qua nguong, "
+                         "DELRTE roi MOVE tu dung trang thai da do, vet bam tim "
+                         "mat duong. Nhung LAP LICH chua giai duoc xung dot: ca "
+                         "141 chuyen den dung MOT nut loi ra va ca 141 chuyen di "
+                         "hoi tu ve MOT nut cho tren mang duong lan vo huong, "
+                         "nen moi cach noi tiep hoa deu tao nut that. Do duoc o "
+                         "VVDN: khong giai 140 moc vi pham, chen dung giua tuyen "
+                         "1.424, giu tai loi ra 4.523. Can dinh tuyen theo DAT "
+                         "CHO (khoa nut/canh theo cua so thoi gian) va du lieu "
+                         "loi ra nhanh / nhieu vi tri cho.")
     ns = ap.parse_args()
 
     fpl = doc_fpl()
@@ -1077,8 +1193,16 @@ def main() -> None:
     tong = {"san": 0, "chuyen": 0, "bo": 0, "lenh": 0}
     tomtat = []
     for icao in chon:
+        # Chuyen DI xep TRUOC chuyen DEN: chuyen DI buoc phai toi diem cho dung
+        # vao ATD nen khong co du dia doi thoi gian, con chuyen DEN thi co (du an
+        # khong mo hinh hoa moc vao ben). Giai xung dot mat dat vi vay phai chen
+        # dung cho vao chuyen DEN, nen chuyen DI can duoc xep lich truoc.
+        # Thu tu phat lenh trong tep khong doi vi `dong` duoc sap theo moc thoi
+        # gian o cuoi.
         ds = sorted(theo_san.get(icao, []),
-                    key=lambda r: (r["t"] if r["t"] is not None else 0, r["callsign"]))
+                    key=lambda r: (r["chieu"] == "ARR",
+                                   r["t"] if r["t"] is not None else 0,
+                                   r["callsign"]))
         if cs:
             ds = [r for r in ds if r["t"] is not None and cs[0] <= r["t"] < cs[1]]
         if not ds:
@@ -1098,8 +1222,24 @@ def main() -> None:
                         if ns.pha_lan else (None, "khong bat --pha-lan"))
         if ns.pha_lan and lan is None:
             print(f"   [pha lan] {lan_loi}")
+        # Pha lan CHIEU DEN can them tep hieu chuan (buoc 3). Khong co thi bo
+        # qua chieu den chu khong doan moc cham banh.
+        lan_den, calib = None, None
+        if lan and ns.pha_lan_den:
+            f_cal = RA_DIR / f"HIEUCHUAN-{icao}.json"
+            if f_cal.exists():
+                calib = json.loads(f_cal.read_text(encoding="utf-8"))["to_hop"]
+                lan_den, loi_den = chuan_bi_lan_den(
+                    lan, icao, info["rwy_arr"], info["thr_arr"])
+                if lan_den is None:
+                    print(f"   [pha lan den] {loi_den}")
+            else:
+                print(f"   [pha lan den] chua co HIEUCHUAN-{icao}.json — chay "
+                      f"_hieu_chuan_den.py truoc; bo qua chieu den")
         vet_lan: dict[str, list] = {}       # acid -> [(t_abs, x, y)] de soat phan cach
         cho_ban: dict[str, float] = {}      # acid -> thoi diem toi diem cho
+        chiem: dict[int, list] = {}         # giay -> [(acid, x, y)] da xep lich
+        dai_tau_da: dict[str, float] = {}
 
         dong, chuyen, bo = [], [], []
         dem_arr = dem_dep = 0
@@ -1166,6 +1306,50 @@ def main() -> None:
                                 f"{d['alt_ft']:.0f},{d['spd_kt']:.0f}")
                 dong.append(f"{fmt_t(t0 + 1)}>{acid} LNAV ON")
                 dong.append(f"{fmt_t(t0 + 1)}>{acid} VNAV ON")
+                # --- pha chay xa + lan ve ben, dung moc DA HIEU CHUAN
+                if lan_den and calib:
+                    hc = calib.get(f"{ch['mo_ta']}||{loai}")
+                    if hc:
+                        G, PL = lan["do_thi"], lan["PL"]
+                        tens = sorted(lan_den["tuyen_ve"])
+                        ten_ben = tens[(dem_arr - 1) % len(tens)]
+                        duong_ve, dai_ve = lan_den["tuyen_ve"][ten_ben]
+                        # Chay xa: bat dau DUNG tai mau da hieu chuan, DUNG toc do
+                        # that -> khong co cu keo nao khi chuyen giao.
+                        p0 = G.sang_met(hc["lat"], hc["lon"])
+                        xa = PL.mau_chay_xa(p0, hc["hdg_deg"],
+                                            hc["gs_kt"] * PL.KT_MS,
+                                            TOC_DO_THOAT_LY_KT * PL.KT_MS)
+                        # Noi tu cuoi chay xa vao nut loi ra roi ve ben
+                        dv = [(xa[-1][1], xa[-1][2])] + [G.nut[k] for k in duong_ve]
+                        vv = PL.ho_so_toc_do(dv, PL.TOC_DO_LAN_KT * PL.KT_MS,
+                                             PL.TOC_DO_BEN_KT * PL.KT_MS,
+                                             PL.GIA_TOC_MPS2,
+                                             PL.GIA_TOC_NGANG_G * 9.80665)
+                        vv[0] = TOC_DO_THOAT_LY_KT * PL.KT_MS
+                        mv = PL.mau_theo_nhip(dv, vv, PL.NHIP_MOVE_S)
+                        mau = PL.noi_chay_xa_va_lan(xa, mv)
+                        t_cham = t0 + hc["dt_s"]
+                        PL.ghi_chiem(chiem, acid, mau, t_cham)
+                        dai_tau_da[acid] = dai_than_m(loai)
+                        dong.append(f"{fmt_t(t_cham)}>DELRTE {acid}")
+                        dong += PL.chuoi_move(acid, mau, G, t_cham,
+                                              hc["alt_ft"], fmt_t)
+                        vet_lan[acid] = [(t_cham + t, x, y)
+                                         for t, x, y, _h, _v in mau]
+                        ghi_lan = {
+                            "ben": ten_ben, "cu_ly_lan_m": round(dai_ve, 1),
+                            "cu_ly_chay_xa_m": round(
+                                math.dist(p0, (xa[-1][1], xa[-1][2])), 1),
+                            "thoi_gian_lan_s": round(PL.thoi_gian_lan(mau), 1),
+                            "so_lenh_move": len(mau),
+                            "t_qua_nguong_s": round(t_cham, 1),
+                            "hieu_chuan": {k: hc[k] for k in
+                                           ("dt_s", "gs_kt", "cu_ly_toi_nguong_m")},
+                            "can_xac_nhan": True,
+                            "ly_do": "ben do phan bo vong tron; cu ly loi ra "
+                                     f"{CU_LY_LOI_RA_M:.0f} m la gia dinh (ho so "
+                                     "khong danh dau loi ra nhanh)"}
             else:
                 t0 = float(r["t"])
                 kep, tt = False, 0.0
@@ -1225,6 +1409,8 @@ def main() -> None:
                                 f"{lo0:.7f},{mau[0][3]:.1f},0,0")
                     dong += PL.chuoi_move(acid, mau, G, t_ben, 0.0, fmt_t)
                     vet_lan[acid] = [(t_ben + t, x, y) for t, x, y, _h, _v in mau]
+                    PL.ghi_chiem(chiem, acid, mau, t_ben)
+                    dai_tau_da[acid] = dai_than_m(loai)
                     ghi_lan = {"ben": ten_ben, "cu_ly_lan_m": round(dai_tuyen, 1),
                                "thoi_gian_lan_s": round(t_lan, 1),
                                "so_lenh_move": len(mau),
