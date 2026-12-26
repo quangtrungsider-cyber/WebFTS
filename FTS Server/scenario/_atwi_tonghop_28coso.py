@@ -58,6 +58,65 @@ LY_DO_KHONG_CO_KICH_BAN = {
 }
 
 
+F_MD = HERE / "BaoCao_ATWI_28CoSo.md"
+MOC_BAT_DAU = "<!-- BANG-TU-SINH:BAT-DAU -->"
+MOC_KET_THUC = "<!-- BANG-TU-SINH:KET-THUC -->"
+
+
+def _pct(v) -> str:
+    """So thap phan kieu Viet Nam: dau phay, kem dau %."""
+    return "—" if v is None else f"{v:.2f} %".replace(".", ",")
+
+
+def ghi_bang_vao_bao_cao(dong: list[dict]) -> None:
+    """Ghi de khoi bang trong bao cao .md bang so liet ra tu JSON.
+
+    Truoc day bang nay duoc GO TAY, va da lech that: bo tong hop doc lai
+    ATWI-TONGHOP.json moi (Tan Son Nhat 180,99 %) trong khi bao cao van ghi so
+    cu (192,86 %). Tu sinh de khong con cho lech.
+    """
+    if not F_MD.exists():
+        print(f"  (bo qua: khong thay {F_MD.name})")
+        return
+    noi_dung = F_MD.read_text(encoding="utf-8")
+    if MOC_BAT_DAU not in noi_dung or MOC_KET_THUC not in noi_dung:
+        print(f"  (bo qua: {F_MD.name} khong co moc BANG-TU-SINH)")
+        return
+
+    hang = ["| ICAO | Cơ sở | Đỉnh | Toàn kỳ | Vị trí | Cửa sổ | Vị trí nặng nhất |",
+            "|---|---|---:|---:|---:|---:|---|"]
+    for x in dong:
+        if not x["danh_gia_duoc"]:
+            hang.append(f"| {x['icao']} | {x['ten']} | — | — | "
+                        f"{x['so_vi_tri']} | — | **không đánh giá được** |")
+            continue
+        dinh = _pct(x.get("atwi_gop_dinh"))
+        toan = _pct(x.get("atwi_gop_toan_ky"))
+        # To dam cac co so vuot nguong toi han (85 %)
+        if (x.get("atwi_gop_dinh") or 0) > 85:
+            dinh = f"**{dinh}**"
+        if (x.get("atwi_gop_toan_ky") or 0) > 85:
+            toan = f"**{toan}**"
+        cs = f"{x['cua_so_phut']} ph"
+        if x["cua_so_phut"] != 60:
+            cs = f"**{cs}**"
+        nang = x.get("vi_tri_nang_nhat") or "—"
+        hang.append(f"| {x['icao']} | {x['ten']} | {dinh} | {toan} | "
+                    f"{x['so_vi_tri']} | {cs} | {nang} |")
+
+    toi_han = [x["ten"] for x in dong
+               if x["danh_gia_duoc"] and (x.get("atwi_gop_dinh") or 0) > 85]
+    hang.append("")
+    hang.append(f"{len(toi_han)} cơ sở vượt ngưỡng tới hạn: "
+                f"**{', '.join(toi_han)}**.")
+
+    i = noi_dung.index(MOC_BAT_DAU) + len(MOC_BAT_DAU)
+    j = noi_dung.index(MOC_KET_THUC)
+    moi = noi_dung[:i] + "\n" + "\n".join(hang) + "\n" + noi_dung[j:]
+    F_MD.write_text(moi, encoding="utf-8")
+    print(f"  Da ghi lai bang {len(dong)} dong vao {F_MD.name}")
+
+
 def main() -> None:
     vi_tri = json.loads((DATA / "atwi_positions.json").read_text(encoding="utf-8"))
     so_vt = {}
@@ -191,6 +250,7 @@ def main() -> None:
     RA.parent.mkdir(parents=True, exist_ok=True)
     RA.write_text(json.dumps(kq, ensure_ascii=False, indent=1) + "\n",
                   encoding="utf-8")
+    ghi_bang_vao_bao_cao(dong)
 
     print(f"{kq['tong_so_co_so']} co so | danh gia duoc "
           f"{kq['danh_gia_duoc']} | khong "

@@ -175,3 +175,54 @@ def test_acc_hanoi_nguon_la_vet_bay_that(hn):
 def test_acc_hanoi_moi_tac_vu_deu_phan_loai_duoc(hn):
     for c, cc in hn["can_cu_tac_vu"].items():
         assert cc.startswith(("THAT", "PROXY", "KHONG")), f"{c}: {cc!r}"
+
+
+# ---------------------------------------- bang trong bao cao .md khop JSON
+F_MD = Path("FTS Server/scenario/BaoCao_ATWI_28CoSo.md")
+
+
+def _bang_trong_bao_cao() -> dict[str, tuple[str, str]]:
+    """{ICAO: (dinh, toan_ky)} doc tu khoi BANG-TU-SINH cua bao cao."""
+    if not F_MD.exists():
+        pytest.skip(f"thieu {F_MD}")
+    txt = F_MD.read_text(encoding="utf-8")
+    i = txt.find("<!-- BANG-TU-SINH:BAT-DAU -->")
+    j = txt.find("<!-- BANG-TU-SINH:KET-THUC -->")
+    if i < 0 or j < 0:
+        pytest.skip("bao cao khong co moc BANG-TU-SINH")
+    ra = {}
+    for ln in txt[i:j].splitlines():
+        if not ln.startswith("| VV"):
+            continue
+        o = [c.strip() for c in ln.strip("|").split("|")]
+        ra[o[0]] = (o[2], o[3])
+    return ra
+
+
+def test_bao_cao_md_co_du_28_dong(th):
+    """Bang trong bao cao phai phu het 28 co so, khong sot dong nao."""
+    bang = _bang_trong_bao_cao()
+    assert len(bang) == 28, f"bao cao chi co {len(bang)} dong, can 28"
+    assert set(bang) == {x["icao"] for x in th["co_so"]}
+
+
+def test_so_trong_bao_cao_md_khop_json(th):
+    """Hoi quy cho loi that: bang .md tung duoc GO TAY va da lech voi JSON.
+
+    Luc do bao cao ghi Tan Son Nhat 192,86 % trong khi JSON la 180,99 % --
+    chenh 12 diem phan tram, du de ket luan sai. Nay bang do bo tong hop tu
+    ghi; test nay chot lai de khong ai go tay de len nua.
+    """
+    bang = _bang_trong_bao_cao()
+    for x in th["co_so"]:
+        dinh_md, toan_md = bang[x["icao"]]
+        for cot, gia_tri in (("dinh", x.get("atwi_gop_dinh")),
+                             ("toan ky", x.get("atwi_gop_toan_ky"))):
+            thuc = dinh_md if cot == "dinh" else toan_md
+            if gia_tri is None:
+                assert thuc == "—", f"{x['icao']} cot {cot}: JSON None, md={thuc!r}"
+                continue
+            so = thuc.replace("*", "").replace("%", "").replace(",", ".").strip()
+            assert float(so) == pytest.approx(gia_tri, abs=0.01), (
+                f"{x['icao']} cot {cot}: md={thuc!r} nhung JSON={gia_tri}"
+            )

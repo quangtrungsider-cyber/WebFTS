@@ -28,38 +28,43 @@ ACC Hà Nội là cơ sở **duy nhất** trong cả bảng dùng vệt bay th�
 
 Ngưỡng: Bình thường ≤ 60 % · Theo dõi ≤ 75 % · Cao ≤ 85 % · **Tới hạn > 85 %**
 
+Bảng dưới đây **do `_atwi_tonghop_28coso.py` tự ghi** từ `ATWI-TONGHOP-28COSO.json` —
+không gõ tay, nên không lệch với số liệu gốc. Chạy lại bộ tổng hợp là bảng tự cập nhật.
+
+<!-- BANG-TU-SINH:BAT-DAU -->
 | ICAO | Cơ sở | Đỉnh | Toàn kỳ | Vị trí | Cửa sổ | Vị trí nặng nhất |
 |---|---|---:|---:|---:|---:|---|
-| VVTS | Tân Sơn Nhất | **192,86 %** | **133,53 %** | 15 | 60 ph | Trực điều hành ARR |
-| VVNB | Nội Bài | **160,33 %** | **109,26 %** | 12 | 60 ph | — |
-| VVLT | Long Thành | **153,00 %** | — | 3 | **5 ph** | Trực điều hành (EC) |
-| VVDN | Đà Nẵng | **96,37 %** | 49,09 % | 5 | 60 ph | — |
-| VVHN | **ACC Hà Nội** | 73,25 % | — | 9 | 60 ph | Trực điều hành Phân khu 1 |
-| VVPQ | Phú Quốc | 36,19 % | 16,44 % | 4 | 60 ph | Trực điều hành TWR |
-| VVCR | Cam Ranh | 21,82 % | 10,14 % | 1 | 60 ph | — |
-| VVDL | Liên Khương | 11,05 % | 4,01 % | 1 | 60 ph | — |
-| VVPB | Phú Bài | 9,95 % | 2,52 % | 1 | 60 ph | — |
-| VVCI | Cát Bi | 8,19 % | 3,85 % | 5 | 60 ph | — |
-| VVVH | Vinh | 7,28 % | 2,67 % | 1 | 60 ph | — |
-| VVCS | Côn Đảo | 7,28 % | 2,31 % | 1 | 60 ph | — |
-| VVTX | Thọ Xuân | 6,94 % | 1,40 % | 1 | 60 ph | — |
-| VVPK | Pleiku | 6,94 % | 2,21 % | 1 | 60 ph | — |
-| VVCT | Cần Thơ | 6,70 % | 2,10 % | 1 | 60 ph | — |
-| VVPC | Phù Cát | 6,42 % | 1,42 % | 1 | 60 ph | — |
-| VVDH | Đồng Hới | 5,76 % | 3,77 % | 1 | 60 ph | — |
-| VVBM | Buôn Ma Thuột | 4,98 % | 2,78 % | 1 | 60 ph | — |
-| VVTH | Tuy Hoà | 4,98 % | 3,46 % | 1 | 60 ph | — |
-| VVCA | Chu Lai | 3,73 % | 1,12 % | 1 | 60 ph | — |
-| VVRG | Rạch Giá | 3,73 % | 0,69 % | 1 | 60 ph | — |
-| VVDB | Điện Biên | 2,96 % | 1,68 % | 1 | 60 ph | — |
-| VVVD | Vân Đồn | 2,25 % | 1,97 % | 1 | 60 ph | — |
+| VVTS | Tân Sơn Nhất | **180,99 %** | **128,32 %** | 15 | 60 ph | Trực điều hành ARR Tân Sơn Nhất |
+| VVNB | Nội Bài | **153,91 %** | **105,16 %** | 12 | 60 ph | Trực điều hành TMC Nội Bài |
+| VVLT | Long Thành | **153,00 %** | — | 3 | **5 ph** | Trực điều hành Long Thành (EC) |
+| VVDN | Đà Nẵng | **94,29 %** | 48,15 % | 5 | 60 ph | Trực điều hành APP Đà Nẵng (EC) |
+| VVHN | ACC Hà Nội | 73,25 % | — | 9 | 60 ph | Trực điều hành Phân khu 1 ACC Hà Nội |
+| VVPQ | Phú Quốc | 35,66 % | 16,25 % | 4 | 60 ph | Trực điều hành TWR Phú Quốc |
+| VVCR | Cam Ranh | 20,85 % | 9,90 % | 1 | 60 ph | Trực điều hành Cam Ranh (toàn CTR + tiếp cận) |
+| VVDL | Liên Khương | 11,05 % | 4,01 % | 1 | 60 ph | Trực điều hành TWR Liên Khương (toàn CTR) |
+| VVPB | Phú Bài | 10,92 % | 2,51 % | 1 | 60 ph | Trực điều hành TWR Phú Bài (toàn CTR) |
+| VVCI | Cát Bi | 8,19 % | 3,85 % | 5 | 60 ph | Trực hiệp đồng APP Cát Bi |
+| VVVH | Vinh | 7,28 % | 2,67 % | 1 | 60 ph | Trực điều hành TWR Vinh (toàn CTR) |
+| VVCS | Côn Đảo | 7,28 % | 2,30 % | 1 | 60 ph | Trực điều hành TWR Côn Đảo (toàn CTR) |
+| VVTX | Thọ Xuân | 6,94 % | 1,40 % | 1 | 60 ph | Trực điều hành TWR Thọ Xuân (toàn CTR) |
+| VVPK | Pleiku | 6,94 % | 2,21 % | 1 | 60 ph | Trực điều hành TWR Pleiku (toàn CTR) |
+| VVCT | Cần Thơ | 6,70 % | 2,07 % | 1 | 60 ph | Trực điều hành TWR Cần Thơ (toàn CTR) |
+| VVPC | Phù Cát | 6,42 % | 1,42 % | 1 | 60 ph | Trực điều hành TWR Phù Cát (toàn CTR) |
+| VVDH | Đồng Hới | 5,76 % | 3,77 % | 1 | 60 ph | Trực điều hành TWR Đồng Hới (toàn CTR) |
+| VVBM | Buôn Ma Thuột | 4,98 % | 2,78 % | 1 | 60 ph | Trực điều hành TWR Buôn Ma Thuột (toàn CTR) |
+| VVTH | Tuy Hoà | 4,98 % | 3,46 % | 1 | 60 ph | Trực điều hành TWR Tuy Hoà (toàn CTR) |
+| VVCA | Chu Lai | 3,73 % | 1,12 % | 1 | 60 ph | Trực điều hành TWR Chu Lai (toàn CTR) |
+| VVRG | Rạch Giá | 3,73 % | 0,69 % | 1 | 60 ph | Trực điều hành TWR Rạch Giá (toàn CTR) |
+| VVDB | Điện Biên | 2,96 % | 1,68 % | 1 | 60 ph | Trực điều hành TWR Điện Biên (toàn CTR) |
+| VVVD | Vân Đồn | 2,25 % | 1,97 % | 1 | 60 ph | Trực điều hành TWR Vân Đồn (toàn CTR) |
 | VVHM | ACC Hồ Chí Minh | — | — | 15 | — | **không đánh giá được** |
 | VVCM | Cà Mau | — | — | 1 | — | **không đánh giá được** |
 | VVGB | Gia Bình | — | — | 1 | — | **không đánh giá được** |
 | VVKP | Kép | — | — | 1 | — | **không đánh giá được** |
 | VVPR | Phan Rang | — | — | 1 | — | **không đánh giá được** |
 
-Bốn cơ sở vượt ngưỡng tới hạn: **Tân Sơn Nhất, Nội Bài, Long Thành, Đà Nẵng**.
+4 cơ sở vượt ngưỡng tới hạn: **Tân Sơn Nhất, Nội Bài, Long Thành, Đà Nẵng**.
+<!-- BANG-TU-SINH:KET-THUC -->
 
 ---
 
