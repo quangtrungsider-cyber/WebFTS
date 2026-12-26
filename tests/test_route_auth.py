@@ -22,6 +22,9 @@ thân hàm, nên không bài nào chạm tới việc thật.
 
 from __future__ import annotations
 
+import os
+import re
+
 import pytest
 from flask import Flask
 
@@ -173,6 +176,51 @@ def test_co_quyen_thi_qua_duoc_hang_rao(client):
     )
     assert r.status_code == 200, r.get_data(as_text=True)
     assert "aiGeneration" in r.get_json()
+
+
+# ---------------------------------------------------------------------------
+# Phía giao diện: 403 KHÔNG được phá phiên
+# ---------------------------------------------------------------------------
+
+_GOC_KHO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_AUTH_PROVIDER = os.path.join(
+    _GOC_KHO, "frontend", "src", "auth", "AuthProvider.tsx"
+)
+
+
+def test_bo_chan_fetch_khong_dieu_huong_cung():
+    """Bộ chặn fetch TUYỆT ĐỐI không được gán `window.location.href`.
+
+    Trước 26/12 nó gán `'/unauthorized'` khi gặp 403 và `'/login?redirect=…'`
+    khi gặp 401. Cả hai đều sai theo hai cách:
+
+    * Ứng dụng dùng `HashRouter`, nên đường dẫn thật nằm sau dấu thăng. Gán một
+      đường dẫn KHÔNG có dấu thăng thì Flask trả `index.html` qua nhánh SPA, app
+      khởi động lại với hash rỗng rồi nhảy về dashboard — không bao giờ tới được
+      trang định tới.
+    * Đó là TẢI LẠI TOÀN TRANG. Vòng dò `/api/server/status` chạy 10 giây một
+      lần, nên chỉ cần một lượt dò bị từ chối là mất sạch phiên radar đang mở.
+
+    Điều hướng theo quyền là việc của `ProtectedRoute` (dùng `<Navigate>` của
+    React Router), không phải của bộ chặn fetch. Bài này kiểm MÃ NGUỒN chứ không
+    kiểm bản build: bản build phụ thuộc bộ rút gọn nên chuỗi đổi dạng theo từng
+    phiên bản webpack, còn ở nguồn thì ý định hiện rõ ràng.
+
+    Không có bộ chạy test frontend nào trong dự án (`npm test` chỉ `exit 1`),
+    nên bất biến này được canh từ đây thay vì dựng cả một khung kiểm thử mới.
+    """
+    if not os.path.exists(_AUTH_PROVIDER):
+        pytest.skip("Không tìm thấy frontend/src/auth/AuthProvider.tsx")
+    with open(_AUTH_PROVIDER, encoding="utf-8") as f:
+        nguon = f.read()
+    # Bỏ phần chú thích khối: chính chú thích giải thích vì sao KHÔNG làm vậy
+    # có nhắc lại nguyên văn đoạn mã cũ.
+    khong_chu_thich = re.sub(r"/\*.*?\*/", "", nguon, flags=re.DOTALL)
+    khong_chu_thich = re.sub(r"//[^\n]*", "", khong_chu_thich)
+    assert not re.search(r"location\s*\.\s*href\s*=", khong_chu_thich), (
+        "AuthProvider.tsx lại gán `window.location.href` — điều hướng theo quyền"
+        " phải đi qua ProtectedRoute/React Router, xem lý do ở docstring."
+    )
 
 
 def test_vai_khong_du_quyen_bi_tu_choi_403(client):
