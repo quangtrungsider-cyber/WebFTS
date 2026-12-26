@@ -1,8 +1,12 @@
-"""Chuyen BaoCao_KiemChung_VVDN_XenKe.md sang .docx (python-docx).
+"""Chuyen bao cao Markdown sang .docx (python-docx).
 
-Chi ho tro dung tap Markdown da dung trong bao cao do: tieu de #/##/###,
-bang | ... |, danh sach -, danh sach so, blockquote >, in dam **...**,
-ma inline `...`, khoi ma ```...```, duong ke ngang ---.
+Chi ho tro dung tap Markdown da dung trong cac bao cao cua du an: tieu de
+#/##/###, bang | ... |, danh sach -, danh sach so, blockquote >, in dam
+**...**, ma inline `...`, khoi ma ```...```, duong ke ngang ---.
+
+Khong co doi so: giu hanh vi cu, chuyen BaoCao_KiemChung_VVDN_XenKe.md.
+Co doi so:
+    python _md2docx_baocao.py <tep.md> [tep_ra.docx]
 """
 from __future__ import annotations
 
@@ -37,8 +41,9 @@ def add_runs(par, text):
             par.add_run(phan)
 
 
-def main():
-    lines = SRC.read_text(encoding="utf-8").splitlines()
+def main(src: Path = SRC, out: Path | None = None):
+    out = out or src.with_suffix(".docx")
+    lines = src.read_text(encoding="utf-8").splitlines()
     doc = Document()
     st = doc.styles["Normal"]
     st.font.name = "Calibri"
@@ -111,9 +116,14 @@ def main():
             add_runs(doc.add_paragraph(), ln)
         i += 1
 
-    doc.save(OUT)
-    print(f"Da ghi {OUT.name}")
+    doc.save(out)
+    print(f"Da ghi {out.name}")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        _src = Path(sys.argv[1])
+        _out = Path(sys.argv[2]) if len(sys.argv) > 2 else None
+        main(_src, _out)
+    else:
+        main(SRC, OUT)
