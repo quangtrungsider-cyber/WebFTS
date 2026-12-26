@@ -342,3 +342,28 @@ FTS Server/data/users.json
 # Trong so mo hinh nhan dang giong noi (faster-whisper). ~500 MB/mo hinh,
 # tai lai bang: python script/tai_mo_hinh_whisper.py
 models/whisper/
+
+# Du lieu bay thang 11 da hop nhat — 44 MB, tai tao duoc bang
+# `FTS Server/tools/hop_nhat_fpl_thang11.py` tu nguon OneDrive. Khong commit.
+FTS Server/data/fpl_thang11_hop_nhat.json
+
+# Ket qua tinh ATWI toan quoc (`FTS Server/tools/tinh_atwi_moi_co_so.py`) —
+# sinh ra tu mot lenh, khong phai nguon. Ban ghi tach theo tung co so cua cong
+# cu do (~44 MB moi lan chay, rieng ACC Ho Chi Minh 12 MB) thi da nam trong
+# `FTS Server/.gitignore` qua muc `simulation_results/`.
+results/
+
+# Kich ban THAM DO tran quy mo engine — 3,6 MB tau bay tong hop, KHONG phai
+# nguon va khong co y nghia khai thac. Sinh lai y het (seed co dinh) bang:
+#   .venv/Scripts/python.exe "FTS Server/scenario/_capacity_probe/do_tran_engine.py" --sinh-kich-ban
+# Rieng ket_qua_do_tran.json thi COMMIT — do la so lieu da do, khong tai tao
+# duoc neu khong chay lai 2 gio.
+FTS Server/scenario/_capacity_probe/*.scn
+
+# Kich ban toan quoc thang 11 — 405 MB, tai tao duoc bang
+# `FTS Server/scenario/_gen_toan_quoc_thang11.py` va
+# `FTS Server/tools/chuan_bi_kich_ban_toan_quoc.py` (seed co dinh). Khong commit.
+FTS Server/data/kich_ban_toan_quoc_*.json
+FTS Server/scenario/thang11_atwi/*.scn
+FTS Server/scenario/thang11_atwi/*.plan.json
+FTS Server/scenario/thang11_atwi/*.track.json

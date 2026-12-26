@@ -849,15 +849,18 @@ def register_atwi_routes(app):
                 if base_effort < 0:
                     base_effort = 0
 
-                # Formula for localized task effort
+                # Formula for localized task effort.
+                # Gia tri du phong da sua 26/12/2026 ve dung dac ta v2.1
+                # (0,18 / 0,22 / 0,14 / 0,30). Truoc do la 0,10/0,10/0,10/0,20 —
+                # lech han dac ta, va se duoc dung neu model thieu he so.
                 localized_single = base_effort * (
                     1.0
                     + float(coefficients.get("complexityCoeff", 0.15)) * complexity
-                    + float(coefficients.get("weatherCoeff", 0.10)) * weather
-                    + float(coefficients.get("militaryCoeff", 0.10)) * military
-                    + float(coefficients.get("coordinationCoeff", 0.12)) * coordination
-                    + float(coefficients.get("airportCoeff", 0.10)) * airport
-                    + float(coefficients.get("degradedCoeff", 0.20)) * degraded
+                    + float(coefficients.get("weatherCoeff", 0.18)) * weather
+                    + float(coefficients.get("militaryCoeff", 0.22)) * military
+                    + float(coefficients.get("coordinationCoeff", 0.16)) * coordination
+                    + float(coefficients.get("airportCoeff", 0.14)) * airport
+                    + float(coefficients.get("degradedCoeff", 0.30)) * degraded
                 ) * evidence_factor
 
                 total_sec = localized_single * count
@@ -1516,7 +1519,8 @@ def register_atwi_routes(app):
                 for p in positions:
                     p_load = sum(tb["totalSeconds"] for tb in task_breakdown if tb["taskCode"] in p["taskCodes"])
                     p_capacity = (w_dur / 3600.0) * p["atcoCount"] * avail_sec_per_hour
-                    p_atwi = round(min(150.0, max(0.0, (p_load / p_capacity) * 100)), 2) if p_capacity > 0 else 0.0
+                    # Khong kep tran — xem ghi chu trong atwi_analyzer.py.
+                    p_atwi = round(max(0.0, (p_load / p_capacity) * 100), 2) if p_capacity > 0 else 0.0
                     position_window_loads[p["id"]].append(p_load)
                     position_results.append({
                         "positionId": p["id"],
@@ -1529,7 +1533,9 @@ def register_atwi_routes(app):
                     })
 
                 atwi_percent = (total_localized_load_sec / available_capacity_sec) * 100 if available_capacity_sec > 0 else 0.0
-                atwi_percent = round(min(150.0, max(0.0, atwi_percent)), 2)
+                # Khong kep tran: phan vuot 100 % la thieu hut nhan luc do duoc,
+                # khong phai loi can che. Xem ghi chu trong atwi_analyzer.py.
+                atwi_percent = round(max(0.0, atwi_percent), 2)
 
                 normal_max = thresholds.get("normalMax", 60)
                 watch_max = thresholds.get("watchMax", 75)
@@ -1566,7 +1572,7 @@ def register_atwi_routes(app):
             overall_available_capacity_sec = (duration / 3600.0) * atco_on_pos * avail_sec_per_hour
             overall_load_sec = sum(wd["totalLocalizedLoadSec"] for wd in timeseries_data)
             overall_atwi_percent = (overall_load_sec / overall_available_capacity_sec) * 100 if overall_available_capacity_sec > 0 else 0.0
-            overall_atwi_percent = round(min(150.0, max(0.0, overall_atwi_percent)), 2)
+            overall_atwi_percent = round(max(0.0, overall_atwi_percent), 2)  # khong kep tran
 
             if overall_atwi_percent < thresholds.get("normalMax", 60):
                 overall_band = "normal"
@@ -1592,7 +1598,7 @@ def register_atwi_routes(app):
             for p in positions:
                 p_total_load = sum(position_window_loads.get(p["id"], []))
                 p_overall_capacity = (duration / 3600.0) * p["atcoCount"] * avail_sec_per_hour
-                p_overall_atwi = round(min(150.0, max(0.0, (p_total_load / p_overall_capacity) * 100)), 2) if p_overall_capacity > 0 else 0.0
+                p_overall_atwi = round(max(0.0, (p_total_load / p_overall_capacity) * 100), 2) if p_overall_capacity > 0 else 0.0
                 p_peak_entry = None
                 for wd in timeseries_data:
                     for pr in wd["positionResults"]:

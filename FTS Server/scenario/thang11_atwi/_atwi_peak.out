@@ -1,0 +1,66 @@
+
+Vet bay      : FTS Server/scenario/thang11_atwi/TOANQUOC-PEAK-20261129.track.json
+Mo hinh ATWI : atwi-model-vietnam-default-draft (approvedForKpi=False)
+Co so tinh duoc    : 34
+Co so KHONG tinh duoc: 0
+Mau: dau vao 823,649 | da gan 733,851 | cat 8 NM 731 | ngoai moi co so 89,067 -> bat bien DAT
+
+don_vi       loai            KSVKL    mean%     p95%     max%   max_tho%  muc_tai   gio_dinh_VN
+VVBM         san_bay             1     1.38    15.22    24.36      24.36  normal    2026-11-29 08:39:10 +07
+VVCA         san_bay             1     0.93      0.0    40.51      40.51  normal    2026-11-29 10:39:10 +07
+VVCI         san_bay             1      1.9    16.58    30.21      30.21  normal    2026-11-29 10:09:10 +07
+VVCR         san_bay             5     1.24     5.39    12.54      12.54  normal    2026-11-29 19:49:10 +07
+VVCS         san_bay             1     2.15    19.28    41.89      41.89  normal    2026-11-29 11:59:10 +07
+VVCT         san_bay             1     1.65    15.22    33.99      33.99  normal    2026-11-30 08:44:10 +07
+VVDB         san_bay             5     0.03      0.0     3.52       3.52  normal    2026-11-29 14:49:10 +07
+VVDH         san_bay             1     2.49    15.22    29.87      29.87  normal    2026-11-29 10:44:10 +07
+VVDL         san_bay             1     4.12    24.36    51.16      51.16  normal    2026-11-30 06:49:10 +07
+VVDN         san_bay             5     4.76    13.56    20.48      20.48  normal    2026-11-29 13:04:10 +07
+VVNB         san_bay             5    10.88     27.4    49.87      49.87  normal    2026-11-29 19:34:10 +07
+VVPB         san_bay             1     2.34    19.28    40.51      40.51  normal    2026-11-29 20:39:10 +07
+VVPC         san_bay             1     1.65     17.0    31.24      31.24  normal    2026-11-29 14:44:10 +07
+VVPK         san_bay             1     3.03    16.94    34.14      34.14  normal    2026-11-29 11:09:10 +07
+VVPQ         san_bay             5     1.58      6.5    12.75      12.75  normal    2026-11-29 08:49:10 +07
+VVRG         san_bay             1     0.08      0.0    18.27      18.27  normal    2026-11-29 18:09:10 +07
+VVTH         san_bay             1      0.3      0.0    35.36      35.36  normal    2026-11-29 13:34:10 +07
+VVTS         san_bay             5     8.05    21.23    36.66      36.66  normal    2026-11-29 20:14:10 +07
+VVTX         san_bay             1     1.02    13.62    41.89      41.89  normal    2026-11-29 13:39:10 +07
+VVVD         san_bay             1     0.12      0.0    14.21      14.21  normal    2026-11-29 11:44:10 +07
+VVVH         san_bay             1     2.38    19.28    31.24      31.24  normal    2026-11-29 17:29:10 +07
+VVHM         acc                14    25.47    47.09    57.55      57.55  normal    2026-11-29 17:09:10 +07
+VVHN         acc                 8    32.65     65.2    75.22      75.22  high      2026-11-29 17:59:10 +07
+VVHM-1       acc_phan_khu        2    29.46    67.73    95.56      95.56  critical  2026-11-29 19:04:10 +07
+VVHM-2       acc_phan_khu        2    38.07    84.53   106.67     106.67  critical  2026-11-29 08:34:10 +07
+VVHM-3       acc_phan_khu        2    31.31    79.96   121.47     121.47  critical  2026-11-29 17:09:10 +07
+VVHM-4       acc_phan_khu        2    12.89    31.27    57.82      57.82  normal    2026-11-29 17:09:10 +07
+VVHM-5       acc_phan_khu        2    29.79    63.01    82.33      82.33  high      2026-11-29 10:24:10 +07
+VVHM-6       acc_phan_khu        2     18.9    46.14    63.06      63.06  watch     2026-11-29 20:44:10 +07
+VVHM-7       acc_phan_khu        2    36.01    85.69   125.44     125.44  critical  2026-11-29 16:09:10 +07
+VVHN-1       acc_phan_khu        2    37.62    88.42   135.44     135.44  critical  2026-11-29 17:44:10 +07
+VVHN-2       acc_phan_khu        2    26.66    69.11    97.39      97.39  critical  2026-11-29 19:19:10 +07
+VVHN-3       acc_phan_khu        2     25.5    59.19    88.62      88.62  critical  2026-11-29 10:49:10 +07
+VVHN-4       acc_phan_khu        2    43.48    98.53   147.76     147.76  critical  2026-11-29 16:04:10 +07
+
+DO NHAY BAN KINH CTR (chi cac san KHONG co da giac CTR that — ca hai con so deu can_xac_nhan=true):
+don_vi        10NM%      16.2NM%   chenh_lech  ghi chu
+VVCI          30.21        32.96         2.75  240 -> 641 mau
+VVCS          41.89        65.49         23.6  650 -> 992 mau
+VVDB           3.52         4.06         0.54  38 -> 52 mau
+VVRG          18.27        18.27          0.0  30 -> 49 mau
+VVTX          41.89        41.89          0.0  273 -> 422 mau
+VVVD          14.21        21.65         7.44  9 -> 35 mau
+VVVH          31.24        39.14          7.9  740 -> 1044 mau
+
+[CANH BAO] Mo hinh 'atwi-model-vietnam-default-draft' CHUA duoc duyet dung cho KPI (approvedForKpi=False, status=draft). Con so chi dung de ho tro quyet dinh.
+
+[CANH BAO] 7 san dung VONG TRON THAY THE 10 NM thay cho da giac CTR that (VVCI, VVCS, VVDB, VVRG, VVTX, VVVD, VVVH), tran 7000 ft. can_xac_nhan=true — xep hang tai cua cac san nay PHU THUOC vao ban kinh, xem atwi_do_nhay_ban_kinh_ctr.csv.
+
+[CANH BAO] Xung dot duoc TINH TU VET BAY bang hinh hoc CPA cua WebATM/training/conflict.py (ban chuyen the statebased.py cua engine), KHONG phai xung dot do kiem soat vien ghi nhan. Chuan phan cach: 5.0 NM / 1000 ft / tam nhin 300 s, nguon 'D:\Coding\Dự án FTS\WebFTS v4\FTS Server\settings.cfg', can_xac_nhan=True. Bo buoc nay thi CONFLICT_CHECK va STCA_RESPONSE (hai tac vu nang nhat: 8,0 s va 15,0 s) deu bang 0 ma con so ATWI van ra.
+
+[CANH BAO] Phep cat 8 NM cua VVCI, VVVD lay moc tu DIEM QUY CHIEU SAN BAY chu khong phai them duong CHC — khong co tep FTS Server/data/runway_geometry/<ICAO>.json da xac thuc cho cac san nay. Sai lech toi da ~1 NM. Ket hop voi vong tron thay the 10 NM, vung tinh duoc cua cac san nay chi con VANH KHAN 8-10 NM quanh ARP.
+
+Da ghi:
+  results\atwi_thang11\atwi_summary_all_units.csv
+  results\atwi_thang11\atwi_timeseries_by_unit.csv
+  results\atwi_thang11\atwi_chi_so_thanh_phan.json
+  results\atwi_thang11\atwi_do_nhay_ban_kinh_ctr.csv

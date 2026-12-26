@@ -1,0 +1,86 @@
+{
+  "B_bang_chuyen_bay_toan_quoc": [
+    {
+      "tep": "kich_ban_toan_quoc_20261119.json",
+      "ngay": "2026-11-19",
+      "loai_ngay": "typical",
+      "so_chuyen": 2660,
+      "chuoi_diem_trung_binh_nm": 340.2,
+      "toc_do_quy_uoc_kt": 400.0,
+      "dong_thoi_dinh": 141,
+      "phut_dinh_utc": "12:00",
+      "dong_thoi_p95": 125,
+      "dong_thoi_trung_vi": 88
+    },
+    {
+      "tep": "kich_ban_toan_quoc_20261129.json",
+      "ngay": "2026-11-29",
+      "loai_ngay": "peak",
+      "so_chuyen": 2844,
+      "chuoi_diem_trung_binh_nm": 337.7,
+      "toc_do_quy_uoc_kt": 400.0,
+      "dong_thoi_dinh": 142,
+      "phut_dinh_utc": "12:12",
+      "dong_thoi_p95": 131,
+      "dong_thoi_trung_vi": 92
+    }
+  ],
+  "A_adsb_fir_ha_noi": {
+    "nguon": "D:\\Coding\\Dự án FTS\\WebFTS v4\\vietnam_ats_routes_pack\\ADSB 05.6.2026\\r72_tracks_20260605\\r72_tracks_20260605.csv",
+    "so_ban_ghi": 4134175,
+    "so_phut_co_du_lieu": 1484,
+    "phan_bo_fir": {
+      "VVHN": 4131858,
+      "": 2308,
+      "VVHM": 9
+    },
+    "dong_thoi_dinh": 280,
+    "phut_dinh_utc": "2026-06-05T12:40",
+    "top10_phut_dong_nhat": [
+      {
+        "phut_utc": "2026-06-05T12:40",
+        "so_tau_bay": 280
+      },
+      {
+        "phut_utc": "2026-06-05T12:44",
+        "so_tau_bay": 277
+      },
+      {
+        "phut_utc": "2026-06-05T12:39",
+        "so_tau_bay": 277
+      },
+      {
+        "phut_utc": "2026-06-05T12:29",
+        "so_tau_bay": 277
+      },
+      {
+        "phut_utc": "2026-06-05T12:33",
+        "so_tau_bay": 276
+      },
+      {
+        "phut_utc": "2026-06-05T07:08",
+        "so_tau_bay": 275
+      },
+      {
+        "phut_utc": "2026-06-05T12:46",
+        "so_tau_bay": 274
+      },
+      {
+        "phut_utc": "2026-06-05T12:43",
+        "so_tau_bay": 274
+      },
+      {
+        "phut_utc": "2026-06-05T12:41",
+        "so_tau_bay": 274
+      },
+      {
+        "phut_utc": "2026-06-05T12:31",
+        "so_tau_bay": 274
+      }
+    ],
+    "dong_thoi_p99": 274,
+    "dong_thoi_p95": 268,
+    "dong_thoi_trung_vi": 229,
+    "ghi_chu": "Dem theo phut, chi tinh tau bay CO ban tin ADS-B trong phut do -> la CAN DUOI cua so tau bay dong thoi thuc. Chi FIR Ha Noi, CHUA co FIR Ho Chi Minh."
+  }
+}

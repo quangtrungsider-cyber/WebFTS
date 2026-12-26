@@ -125,7 +125,62 @@ def load_recording_dataset(recording_id: str) -> dict:
         "warnings": warnings
     }
 
-def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec: float = 300.0) -> dict:
+#: Khoa mac dinh cho muc do boi canh — TAT CA BANG 0.
+#: Dac ta v2.1 ghi ro cac yeu to nay la MUC DO 0-3 do CHUYEN GIA danh gia tinh
+#: huong, KHONG suy ra duoc tu vet bay. Kich ban sinh tu ke hoach bay khong
+#: mang thong tin thoi tiet / hoat dong quan su / mat san / suy giam he thong,
+#: nen mac dinh phai la 0 — khong duoc doan.
+MUC_DO_BOI_CANH_0 = {
+    "weather": 0, "military": 0, "airport": 0, "degraded": 0, "coordination": 0,
+}
+
+
+def muc_do_boi_canh(nguon: dict | None) -> dict:
+    """Doc muc do boi canh 0-3 tu metadata, kep ve [0,3], thieu thi 0."""
+    ra = dict(MUC_DO_BOI_CANH_0)
+    if not nguon:
+        return ra
+    for k in ra:
+        v = nguon.get(k)
+        if v is None:
+            continue
+        try:
+            ra[k] = max(0, min(3, int(round(float(v)))))
+        except (TypeError, ValueError):
+            continue
+    return ra
+
+
+def he_so_dia_phuong_hoa(coefficients: dict, levels: dict,
+                         complexity_factor: float = 0.0) -> float:
+    """He so dia phuong hoa theo DAC TA v2.1.
+
+        Localized = Base x (1 + 0,18 x Weather + 0,22 x Military
+                              + 0,14 x Airport_Surface + 0,30 x Degraded)
+
+    Da sua 26/12/2026. TRUOC DO ma nhan he so voi CO NHI PHAN
+    `(1.0 if window_counts[...] > 0 else 0.0)` — tuc luon coi moi tinh huong la
+    MUC 1 bat ke thuc te la muc 2 hay 3. Voi dong mau W06 cua dac ta (thoi tiet
+    3 + quan su 3 + suy giam 2) cach cu cho he so 1,70 thay vi 2,80, tuc THIEU
+    39,3 % tai va xep nham tu Critical (103,8 %) xuong Normal (~63 %).
+
+    Hai so hang `coordination` va `complexity` la MO RONG NGOAI dac ta — dac ta
+    chi co 4 yeu to. Giu lai de khong lam hong hanh vi san co, nhung goi rieng
+    de bao cao duoc ca hai chieu.
+    """
+    return (
+        1.0
+        + float(coefficients.get("weatherCoeff", 0.18)) * levels["weather"]
+        + float(coefficients.get("militaryCoeff", 0.22)) * levels["military"]
+        + float(coefficients.get("airportCoeff", 0.14)) * levels["airport"]
+        + float(coefficients.get("degradedCoeff", 0.30)) * levels["degraded"]
+        + float(coefficients.get("coordinationCoeff", 0.16)) * levels["coordination"]
+        + float(coefficients.get("complexityCoeff", 0.12)) * complexity_factor
+    )
+
+
+def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec: float = 300.0,
+                           context_levels: dict | None = None) -> dict:
     """
     Core function that:
     1. Loads dataset using load_recording_dataset.
@@ -157,6 +212,15 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
     dataset = load_recording_dataset(recording_id)
     if "error" in dataset:
         return dataset
+
+    # Muc do boi canh 0-3: uu tien tham so goi ham, roi den metadata cua ban
+    # ghi, cuoi cung la model. Khong co o dau thi TAT CA BANG 0 — xem ghi chu
+    # cua `MUC_DO_BOI_CANH_0`, day la danh gia cua chuyen gia chu khong suy ra
+    # duoc tu vet bay.
+    context_levels = muc_do_boi_canh(
+        context_levels
+        or (dataset.get("metadata") or {}).get("contextLevels")
+        or model.get("contextLevels"))
 
     track_samples = dataset["trackSamples"]
     events = dataset["events"]
@@ -280,9 +344,23 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
         if window_counts["STCA_RESPONSE"] == 0 and window_counts["CONFLICT_CHECK"] > 0:
             window_counts["STCA_RESPONSE"] = max(1, int(window_counts["CONFLICT_CHECK"] * 0.5))
 
-        # Add default seed/constant tasks to make results feel real & complete
-        # e.g., planning runway sequence or general tasks
-        if window_counts["RUNWAY_SEQUENCE"] == 0 and aircraft_count > 0:
+        # Sap xep thu tu duong CHC: chi bom cho co so THAT SU lam viec nay.
+        #
+        # SUA 26/12/2026. Chu thich cu cua doan nay la "Add default seed/constant
+        # tasks to make results feel real & complete" — tuc tac vu DON CHO DEP SO,
+        # khong phai phep do. Va no bom vo dieu kien cho MOI co so co tau bay.
+        #
+        # Hau qua do duoc: voi phan khu 4 ACC Ha Noi, RUNWAY_SEQUENCE chiem
+        # 15,7 % tong tai — trong khi phan khu DUONG DAI khong he sap xep duong
+        # CHC. Cau hinh vi tri truc cua ACC dung dan KHONG liet ke ma nay, nhung
+        # luat nay chay TRUOC khi loc theo vi tri nen van duoc tinh vao.
+        #
+        # Nay chi bom khi co it nhat mot vi tri truc cua co so do mang
+        # RUNWAY_SEQUENCE — dai san bay (TWR) thi co, phan khu ACC thi khong.
+        co_runway_seq = any("RUNWAY_SEQUENCE" in (p.get("taskCodes") or [])
+                            for p in positions)
+        if (co_runway_seq and window_counts["RUNWAY_SEQUENCE"] == 0
+                and aircraft_count > 0):
             window_counts["RUNWAY_SEQUENCE"] = max(1, int(aircraft_count * 0.2))
 
         # Sum cumulative counts
@@ -303,6 +381,7 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
             available_capacity_sec = 300.0
 
         total_localized_load_sec = 0.0
+        total_localized_load_dac_ta_sec = 0.0
         task_breakdown = []
 
         for code, count in window_counts.items():
@@ -311,24 +390,21 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
                 continue
 
             base_effort = float(task_def.get("baseEffortSec", 0.0))
-            
-            # Simple average context factors (we can estimate them based on traffic density)
-            # Complexity scales with aircraft count
+
+            # Do phuc tap la so hang MO RONG NGOAI dac ta v2.1 (dac ta chi co 4
+            # yeu to Weather/Military/Airport_Surface/Degraded). Giu lai vi day
+            # la yeu to DUY NHAT suy duoc tu chinh vet bay, nhung tach rieng de
+            # bao cao duoc ca hai chieu: co va khong co so hang nay.
             complexity_factor = min(3.0, aircraft_count / 10.0)
-            
-            # Localized effort formula matching server/atwi_api.py
-            localized_single = base_effort * (
-                1.0
-                + float(coefficients.get("complexityCoeff", 0.12)) * complexity_factor
-                + float(coefficients.get("weatherCoeff", 0.18)) * (1.0 if window_counts["WEATHER_DEVIATION"] > 0 else 0.0)
-                + float(coefficients.get("militaryCoeff", 0.22)) * (1.0 if window_counts["MILITARY_COORD"] > 0 else 0.0)
-                + float(coefficients.get("coordinationCoeff", 0.16)) * (1.0 if window_counts["HANDOFF_COORD"] > 0 else 0.0)
-                + float(coefficients.get("airportCoeff", 0.14)) * (1.0 if window_counts["AIRPORT_SURFACE_FEEDBACK"] > 0 else 0.0)
-                + float(coefficients.get("degradedCoeff", 0.30)) * (1.0 if window_counts["SYSTEM_DEGRADED"] > 0 else 0.0)
-            )
+
+            localized_single = base_effort * he_so_dia_phuong_hoa(
+                coefficients, context_levels, complexity_factor)
+            localized_dac_ta = base_effort * he_so_dia_phuong_hoa(
+                coefficients, context_levels, 0.0)
 
             total_sec = localized_single * count
             total_localized_load_sec += total_sec
+            total_localized_load_dac_ta_sec += localized_dac_ta * count
 
             task_breakdown.append({
                 "taskDefinitionId": task_def["id"],
@@ -338,6 +414,9 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
                 "count": count,
                 "baseEffortSec": base_effort,
                 "localizedSingleTaskSec": round(localized_single, 2),
+                # Con so theo DUNG dac ta v2.1 (4 yeu to, khong co so hang
+                # do phuc tap mo rong) — de bao cao duoc ca hai chieu.
+                "localizedSingleTaskSecDacTa": round(localized_dac_ta, 2),
                 "totalSeconds": round(total_sec, 2),
                 "workloadSharePercent": 0.0
             })
@@ -348,8 +427,26 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
                 tb["workloadSharePercent"] = round((tb["totalSeconds"] / total_localized_load_sec) * 100, 2)
 
         atwi_percent = (total_localized_load_sec / available_capacity_sec) * 100
-        # Clamp to reasonable bounds
-        atwi_percent = round(min(150.0, max(0.0, atwi_percent)), 2)
+        # KHONG kep tran (bo `min(150.0, ...)` ngay 26/12/2026).
+        #
+        # ATWI doc theo nghia NHU CAU / NANG LUC — khoi viec luu luong doi hoi
+        # so voi khoi viec bien che cung cap duoc — thi khong co tran. Phan
+        # vuot 100 % chinh la THIEU HUT NHAN LUC DO DUOC, va do la dai luong
+        # nghien cuu dinh bien can. Phep kep cu lam mot phan khu 151 % va mot
+        # phan khu 206 % hien ra y het nhau, xoa mat muc do nghiem trong.
+        #
+        # Chi chan duoi o 0: tai am khong co nghia vat ly.
+        #
+        # Giao dien khong hong: bieu do o AtwiWorkloadPage.tsx tu kep thang hien
+        # thi bang `Math.min(120, bin.atwiPercent)`, va `get_atwi_band` phan
+        # muc theo nguong `>= highMax` nen moi gia tri tren 150 van roi dung
+        # vao muc Nguy cap.
+        atwi_percent = round(max(0.0, atwi_percent), 2)
+        # Con so theo DUNG 4 yeu to cua dac ta v2.1, bo so hang do phuc tap mo
+        # rong. Bao cao ca hai de nguoi doc thay so hang mo rong dong gop bao
+        # nhieu, thay vi phai tin mot con so duy nhat.
+        atwi_percent_dac_ta = round(max(0.0,
+            (total_localized_load_dac_ta_sec / available_capacity_sec) * 100), 2)
 
         band = get_atwi_band(atwi_percent, model.get("thresholds", {}))
 
@@ -361,7 +458,8 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
         for p in positions:
             p_load = sum(tb["totalSeconds"] for tb in task_breakdown if tb["taskCode"] in p["taskCodes"])
             p_capacity = (actual_window_duration / 3600.0) * p["atcoCount"] * avail_sec_per_hour
-            p_atwi = round(min(150.0, max(0.0, (p_load / p_capacity) * 100)), 2) if p_capacity > 0 else 0.0
+            # Khong kep tran — xem ghi chu tai cho tinh `atwi_percent`.
+            p_atwi = round(max(0.0, (p_load / p_capacity) * 100), 2) if p_capacity > 0 else 0.0
             position_window_loads[p["id"]].append(p_load)
             position_results.append({
                 "positionId": p["id"],
@@ -380,6 +478,9 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
             "timestampLabel": f"{int(w_start//60):02d}:{int(w_start%60):02d}",
             "activeAircraftCount": aircraft_count,
             "totalLocalizedLoadSec": round(total_localized_load_sec, 2),
+            "totalLocalizedLoadDacTaSec": round(total_localized_load_dac_ta_sec, 2),
+            "atwiPercentDacTa": atwi_percent_dac_ta,
+            "contextLevels": dict(context_levels),
             "availableCapacitySec": round(available_capacity_sec, 2),
             "atwiPercent": atwi_percent,
             "band": band,
@@ -395,7 +496,7 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
     
     overall_load_sec = sum(item["totalLocalizedLoadSec"] for item in timeseries_data)
     overall_atwi = (overall_load_sec / overall_available_capacity_sec) * 100 if overall_available_capacity_sec > 0 else 0.0
-    overall_atwi = round(min(150.0, max(0.0, overall_atwi)), 2)
+    overall_atwi = round(max(0.0, overall_atwi), 2)      # khong kep tran
     overall_band = get_atwi_band(overall_atwi, model.get("thresholds", {}))
 
     # Overall task breakdown
@@ -432,7 +533,7 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
     for p in positions:
         p_total_load = sum(position_window_loads.get(p["id"], []))
         p_overall_capacity = (total_duration_sec / 3600.0) * p["atcoCount"] * overall_avail_sec_per_hour
-        p_overall_atwi = round(min(150.0, max(0.0, (p_total_load / p_overall_capacity) * 100)), 2) if p_overall_capacity > 0 else 0.0
+        p_overall_atwi = round(max(0.0, (p_total_load / p_overall_capacity) * 100), 2) if p_overall_capacity > 0 else 0.0
         p_peak_entry = None
         for wd in timeseries_data:
             for pr in wd.get("positionResults", []):

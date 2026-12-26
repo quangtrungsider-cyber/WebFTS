@@ -1,0 +1,1587 @@
+{
+  "sinh_luc": "2026-12-26T06:19:40.430224Z",
+  "tep_vet_bay": "D:\\Coding\\Dự án FTS\\WebFTS v4\\FTS Server\\scenario\\thang11_atwi\\TOANQUOC-PEAK-20261129.s30.track.json",
+  "thoi_diem_goc_UTC": "2026-11-29T00:00:00Z",
+  "nguon_thoi_diem_goc": "tham_so_dong_lenh",
+  "mo_hinh_ATWI": {
+    "id": "atwi-model-vietnam-default-draft",
+    "version": "0.1-draft",
+    "status": "draft",
+    "approvedForKpi": false,
+    "atcoOnPosition": 1,
+    "availableSecondsPerAtcoPerHour": 3600,
+    "thresholds": {
+      "highMax": 85,
+      "normalMax": 60,
+      "watchMax": 75
+    },
+    "ham_duoc_goi": "WebATM.server.atwi_analyzer.analyze_recording_atwi"
+  },
+  "tham_so": {
+    "cua_so_giay": 300.0,
+    "nguon_ctr": "chinh",
+    "uu_tien": "ctr",
+    "cat_nm": 8.0,
+    "phan_khu_tiep_can": [
+      "VVCI",
+      "VVVD"
+    ],
+    "ban_kinh_thay_the_nm": 10.0,
+    "ban_kinh_do_nhay_nm": 16.2,
+    "tran_thay_the_ft": 7000.0,
+    "nguong_leo_ha_fpm": 300.0,
+    "tai_kich_hoat_s": 300.0,
+    "nguong_doi_huong_deg": 15.0,
+    "nguong_doi_cao_ft": 500.0,
+    "nguong_doi_toc_kt": 15.0,
+    "khong_suy_dien_lenh": false,
+    "khong_phat_hien_tiem_can": false
+  },
+  "chuan_phan_cach": {
+    "rpz_nm": 5.0,
+    "hpz_ft": 1000.0,
+    "lookahead_s": 300.0,
+    "source": "D:\\Coding\\Dự án FTS\\WebFTS v4\\FTS Server\\settings.cfg",
+    "note": "Mặc định của engine (asas_pzr / asas_pzh / asas_dtlookahead). CHƯA phải phân cách ra-đa công bố cho TMA Long Thành — Tân Sơn Nhất: kịch bản FTS của cụm này phát ZONER 3, còn ma trận nhiễu động trong compliance_rulesets chỉ áp cho cặp cất-hạ trên chặng cuối. Cần người có thẩm quyền xác nhận trị dùng cho buồng tập.",
+    "can_xac_nhan": true,
+    "ham_duoc_goi": "WebATM.training.conflict.detect (CPA, ban chuyen the bluesky/traffic/asas/statebased.py)",
+    "co_so_xung_dot": "TINH TU VET BAY MO PHONG, khong phai xung dot do kiem soat vien ghi nhan",
+    "vi_sao_bat_buoc": "atwi_analyzer.py:330-331 lay CONFLICT_CHECK va STCA_RESPONSE tu conflict_log.jsonl chu KHONG tu truong conflictStatus cua mau vet bay. De nhat ky rong thi hai tac vu nang nhat (8,0 s va 15,0 s) bang 0 ma ATWI van ra con so trong hop ly."
+  },
+  "phan_khu_tiep_can": {
+    "ap_dung_cat_nm": 8.0,
+    "san_ap_dung": [
+      "VVCI",
+      "VVVD"
+    ],
+    "moc_cat": {
+      "VVCI": "DIEM QUY CHIEU SAN BAY (ARP) — khong co them duong CHC da xac thuc; sai lech toi da ~1 NM so voi them that",
+      "VVVD": "DIEM QUY CHIEU SAN BAY (ARP) — khong co them duong CHC da xac thuc; sai lech toi da ~1 NM so voi them that"
+    },
+    "lui_ve_arp": [
+      "VVCI",
+      "VVVD"
+    ],
+    "lech_voi_de_bai": "De bai xep Cam Ranh (VVCR) va Phu Quoc (VVPQ) vao nhom phan khu tiep can, nhung atwi_positions.json xep hai san nay la dai du 5 vi tri (co TWR va GCU). Nguoi dung chot 26/12/2026 THEO CAU HINH: khong ap phep cat 8 NM cho VVCR/VVPQ, vi cat se lam cac vi tri TWR/GCU cua chung rong hoan toan. Phu Quoc co nguon that (CONOPS APP Phu Quoc muc 5.5). Bat bang --phan-khu-tiep-can neu muon doi."
+  },
+  "do_nhay_ban_kinh_ctr": {
+    "ban_kinh_chinh_nm": 10.0,
+    "ban_kinh_do_nhay_nm": 16.2,
+    "san_ap_dung": [
+      "VVCI",
+      "VVCS",
+      "VVDB",
+      "VVRG",
+      "VVTX",
+      "VVVD",
+      "VVVH"
+    ],
+    "can_xac_nhan": true,
+    "ly_do": "Ca hai phuong an ban kinh deu la VONG TRON THAY THE — khong san nao trong nhom nay co da giac CTR that trong repo. Ban kinh 10 NM do nguoi dung chot 26/12/2026; 16,2 NM la trung vi ban kinh tuong duong cua 15 CTR that. Xep hang tai cua cac san nay PHU THUOC vao lua chon nay.",
+    "ket_qua": {
+      "VVCI": {
+        "so_mau": 218,
+        "so_tau_bay": 36,
+        "ATWI_mean": 2.19,
+        "ATWI_max": 32.96,
+        "ATWI_max_chua_kep": 32.96,
+        "ma_ban_ghi": "recording_20261226_131901_VVCIr162"
+      },
+      "VVCS": {
+        "so_mau": 325,
+        "so_tau_bay": 31,
+        "ATWI_mean": 2.65,
+        "ATWI_max": 65.49,
+        "ATWI_max_chua_kep": 65.49,
+        "ma_ban_ghi": "recording_20261226_131901_VVCSr162"
+      },
+      "VVDB": {
+        "so_mau": 18,
+        "so_tau_bay": 2,
+        "ATWI_mean": 0.03,
+        "ATWI_max": 4.06,
+        "ATWI_max_chua_kep": 4.06,
+        "ma_ban_ghi": "recording_20261226_131901_VVDBr162"
+      },
+      "VVRG": {
+        "so_mau": 16,
+        "so_tau_bay": 2,
+        "ATWI_mean": 0.13,
+        "ATWI_max": 18.27,
+        "ATWI_max_chua_kep": 18.27,
+        "ma_ban_ghi": "recording_20261226_131901_VVRGr162"
+      },
+      "VVTX": {
+        "so_mau": 136,
+        "so_tau_bay": 17,
+        "ATWI_mean": 1.22,
+        "ATWI_max": 41.89,
+        "ATWI_max_chua_kep": 41.89,
+        "ma_ban_ghi": "recording_20261226_131901_VVTXr162"
+      },
+      "VVVD": {
+        "so_mau": 11,
+        "so_tau_bay": 3,
+        "ATWI_mean": 0.16,
+        "ATWI_max": 21.65,
+        "ATWI_max_chua_kep": 21.65,
+        "ma_ban_ghi": "recording_20261226_131901_VVVDr162"
+      },
+      "VVVH": {
+        "so_mau": 343,
+        "so_tau_bay": 37,
+        "ATWI_mean": 2.54,
+        "ATWI_max": 39.14,
+        "ATWI_max_chua_kep": 39.14,
+        "ma_ban_ghi": "recording_20261226_131901_VVVHr162"
+      }
+    }
+  },
+  "can_xac_nhan": {
+    "nguong_leo_ha_fpm": {
+      "gia_tri": 300.0,
+      "can_xac_nhan": true,
+      "ly_do": "nguong phan loai leo/ha KHONG co trong nguon chuan nao cua repo — day la tham so dong lenh, khong phai so do."
+    },
+    "da_giac_phan_khu_ACC": {
+      "nguon": "acc_sectors_unified.geojson",
+      "can_xac_nhan": true,
+      "ly_do": "Đa giác lấy từ KMZ Google Earth, tự gắn nhãn 'Decision-support / Non-operational' — không phải dữ liệu khai thác. Người dùng chốt dùng nguồn này 26/12/2026 cho ACC Hà Nội; sau đó phải mở rộng sang ACC Hồ Chí Minh vì đa giác AIP ENR 2.1 thủng vùng tây nam (Phú Quốc cách đa giác gần nhất 64 NM)."
+    },
+    "lenh_proxy_quy_dao": {
+      "can_xac_nhan": true,
+      "ly_do": "HDG/ALT/SPD duoc suy tu BIEN DOI THAT cua quy dao giua dau va cuoi moi cua so, KHONG phai huan lenh da xac nhan. Chay lai voi --khong-suy-dien-lenh de chi lay phan do duoc."
+    }
+  },
+  "bat_bien_so_mau": {
+    "tong_mau_dau_vao": 274074,
+    "tong_mau_da_gan_cho_don_vi_la": 244207,
+    "mau_bi_cat_8nm": 237,
+    "mau_phan_khu_tiep_can_thieu_moc_cat": 0,
+    "mau_ngoai_moi_co_so": 29630,
+    "mau_thuoc_CTR_khong_co_vi_tri_truc": 0,
+    "dat": true
+  },
+  "don_vi": {
+    "VVBM": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 144,
+      "so_tau_bay": 17,
+      "ty_le_mau_dang_leo": 0.4167,
+      "ty_le_mau_dang_ha": 0.4583,
+      "ty_le_mau_bay_bang": 0.125,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 8,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 8,
+      "so_lenh_proxy_quy_dao": 61,
+      "ATWI_max_chua_kep": 24.36,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvbm-ctr",
+          "ten": "KSVKL điều hành CTR Buôn Ma Thuột",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 1.29,
+          "ATWI_dinh": 24.36,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVCA": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 99,
+      "so_tau_bay": 11,
+      "ty_le_mau_dang_leo": 0.4141,
+      "ty_le_mau_dang_ha": 0.4747,
+      "ty_le_mau_bay_bang": 0.1111,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 6,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 6,
+      "so_lenh_proxy_quy_dao": 35,
+      "ATWI_max_chua_kep": 32.96,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvca-ctr",
+          "ten": "KSVKL điều hành CTR Chu Lai",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.82,
+          "ATWI_dinh": 32.96,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVCI": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 69,
+      "so_tau_bay": 35,
+      "ty_le_mau_dang_leo": 0.4928,
+      "ty_le_mau_dang_ha": 0.4783,
+      "ty_le_mau_bay_bang": 0.029,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 27,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 27,
+      "so_lenh_proxy_quy_dao": 29,
+      "ATWI_max_chua_kep": 26.73,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvci-app-phankhu",
+          "ten": "KSVKL phân khu tiếp cận Cát Bi – Vân Đồn (Cát Bi)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.95,
+          "ATWI_dinh": 20.64,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVCR": {
+      "loai": "san_bay",
+      "so_KSVKL": 5,
+      "so_mau": 396,
+      "so_tau_bay": 106,
+      "ty_le_mau_dang_leo": 0.2904,
+      "ty_le_mau_dang_ha": 0.447,
+      "ty_le_mau_bay_bang": 0.2626,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 53,
+      "so_su_kien_tiem_can": 9,
+      "so_cap_tiem_can": 9,
+      "so_lenh_do_duoc": 53,
+      "so_lenh_proxy_quy_dao": 235,
+      "ATWI_max_chua_kep": 11.43,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvcr-gcu",
+          "ten": "Trực điều hành GCU",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvcr-twr-ec",
+          "ten": "Trực điều hành TWR (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 1.74,
+          "ATWI_dinh": 6.27,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvcr-twr-plc",
+          "ten": "Trực hiệp đồng TWR (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 0
+        },
+        {
+          "id": "pos-vvcr-app-ec",
+          "ten": "Trực điều hành APP (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 3.22,
+          "ATWI_dinh": 40.4,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvcr-app-plc",
+          "ten": "Trực hiệp đồng APP (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.7,
+          "ATWI_dinh": 10.45,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 2
+        }
+      ]
+    },
+    "VVCS": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 201,
+      "so_tau_bay": 31,
+      "ty_le_mau_dang_leo": 0.4478,
+      "ty_le_mau_dang_ha": 0.4776,
+      "ty_le_mau_bay_bang": 0.0746,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 16,
+      "so_su_kien_tiem_can": 2,
+      "so_cap_tiem_can": 2,
+      "so_lenh_do_duoc": 16,
+      "so_lenh_proxy_quy_dao": 84,
+      "ATWI_max_chua_kep": 41.89,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvcs-ctr",
+          "ten": "KSVKL điều hành CTR Côn Sơn",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 2.05,
+          "ATWI_dinh": 41.89,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVCT": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 204,
+      "so_tau_bay": 20,
+      "ty_le_mau_dang_leo": 0.4559,
+      "ty_le_mau_dang_ha": 0.4167,
+      "ty_le_mau_bay_bang": 0.1275,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 10,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 10,
+      "so_lenh_proxy_quy_dao": 73,
+      "ATWI_max_chua_kep": 30.56,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvct-ctr",
+          "ten": "KSVKL điều hành CTR Cần Thơ",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 1.61,
+          "ATWI_dinh": 30.56,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVDB": {
+      "loai": "san_bay",
+      "so_KSVKL": 5,
+      "so_mau": 13,
+      "so_tau_bay": 2,
+      "ty_le_mau_dang_leo": 0.4615,
+      "ty_le_mau_dang_ha": 0.3846,
+      "ty_le_mau_bay_bang": 0.1538,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 1,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 1,
+      "so_lenh_proxy_quy_dao": 7,
+      "ATWI_max_chua_kep": 3.52,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvdb-gcu",
+          "ten": "Truc dieu hanh GCU",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvdb-twr-ec",
+          "ten": "Truc dieu hanh TWR (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.06,
+          "ATWI_dinh": 6.09,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvdb-twr-plc",
+          "ten": "Truc hiep dong TWR (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.06,
+          "ATWI_dinh": 6.09,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvdb-app-ec",
+          "ten": "Truc dieu hanh APP (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.09,
+          "ATWI_dinh": 9.13,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvdb-app-plc",
+          "ten": "Truc hiep dong APP (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.1,
+          "ATWI_dinh": 11.5,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVDH": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 596,
+      "so_tau_bay": 26,
+      "ty_le_mau_dang_leo": 0.1191,
+      "ty_le_mau_dang_ha": 0.1443,
+      "ty_le_mau_bay_bang": 0.7366,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 20,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 20,
+      "so_lenh_proxy_quy_dao": 49,
+      "ATWI_max_chua_kep": 27.81,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvdh-ctr",
+          "ten": "KSVKL điều hành CTR Đồng Hới",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 2.4,
+          "ATWI_dinh": 27.81,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVDL": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 502,
+      "so_tau_bay": 46,
+      "ty_le_mau_dang_leo": 0.3187,
+      "ty_le_mau_dang_ha": 0.4163,
+      "ty_le_mau_bay_bang": 0.2649,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 32,
+      "so_su_kien_tiem_can": 3,
+      "so_cap_tiem_can": 3,
+      "so_lenh_do_duoc": 32,
+      "so_lenh_proxy_quy_dao": 155,
+      "ATWI_max_chua_kep": 51.16,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvdl-ctr",
+          "ten": "KSVKL điều hành CTR Liên Khương",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 3.89,
+          "ATWI_dinh": 51.16,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVDN": {
+      "loai": "san_bay",
+      "so_KSVKL": 5,
+      "so_mau": 3807,
+      "so_tau_bay": 263,
+      "ty_le_mau_dang_leo": 0.4592,
+      "ty_le_mau_dang_ha": 0.4447,
+      "ty_le_mau_bay_bang": 0.0961,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 136,
+      "so_su_kien_tiem_can": 54,
+      "so_cap_tiem_can": 54,
+      "so_lenh_do_duoc": 136,
+      "so_lenh_proxy_quy_dao": 1220,
+      "ATWI_max_chua_kep": 18.56,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvdn-gcu",
+          "ten": "Trực điều hành GCU",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvdn-twr-ec",
+          "ten": "Trực điều hành TWR (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 3.95,
+          "ATWI_dinh": 6.63,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvdn-twr-plc",
+          "ten": "Trực hiệp đồng TWR (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 0
+        },
+        {
+          "id": "pos-vvdn-app-ec",
+          "ten": "Trực điều hành APP (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 16.55,
+          "ATWI_dinh": 77.39,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvdn-app-plc",
+          "ten": "Trực hiệp đồng APP (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 1.85,
+          "ATWI_dinh": 16.13,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 2
+        }
+      ]
+    },
+    "VVHM": {
+      "loai": "acc",
+      "so_KSVKL": 14,
+      "so_mau": 136845,
+      "so_tau_bay": 1552,
+      "ty_le_mau_dang_leo": 0.0684,
+      "ty_le_mau_dang_ha": 0.0674,
+      "ty_le_mau_bay_bang": 0.8642,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 0,
+      "so_su_kien_tiem_can": 611,
+      "so_cap_tiem_can": 594,
+      "so_lenh_do_duoc": 0,
+      "so_lenh_proxy_quy_dao": 8125,
+      "ATWI_max_chua_kep": 56.45,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk1-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 1 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk1-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 1 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhm-pk2-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 2 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk2-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 2 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhm-pk3-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 3 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk3-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 3 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhm-pk4-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 4 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk4-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 4 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhm-pk5-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 5 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk5-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 5 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhm-pk6-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 6 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk6-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 6 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhm-pk7-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 7 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk7-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 7 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHM-1": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 22879,
+      "so_tau_bay": 805,
+      "ty_le_mau_dang_leo": 0.0339,
+      "ty_le_mau_dang_ha": 0.043,
+      "ty_le_mau_bay_bang": 0.9232,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 661,
+      "so_su_kien_tiem_can": 58,
+      "so_cap_tiem_can": 57,
+      "so_lenh_do_duoc": 661,
+      "so_lenh_proxy_quy_dao": 731,
+      "ATWI_max_chua_kep": 92.93,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk1-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 1 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 36.92,
+          "ATWI_dinh": 108.77,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk1-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 1 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 47.04,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHM-2": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 23913,
+      "so_tau_bay": 798,
+      "ty_le_mau_dang_leo": 0.1352,
+      "ty_le_mau_dang_ha": 0.0503,
+      "ty_le_mau_bay_bang": 0.8145,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 893,
+      "so_su_kien_tiem_can": 154,
+      "so_cap_tiem_can": 153,
+      "so_lenh_do_duoc": 893,
+      "so_lenh_proxy_quy_dao": 1563,
+      "ATWI_max_chua_kep": 106.65,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk2-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 2 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 48.8,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk2-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 2 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 62.54,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "watch",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHM-3": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 23169,
+      "so_tau_bay": 686,
+      "ty_le_mau_dang_leo": 0.0609,
+      "ty_le_mau_dang_ha": 0.038,
+      "ty_le_mau_bay_bang": 0.901,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 481,
+      "so_su_kien_tiem_can": 48,
+      "so_cap_tiem_can": 48,
+      "so_lenh_do_duoc": 481,
+      "so_lenh_proxy_quy_dao": 1454,
+      "ATWI_max_chua_kep": 121.47,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk3-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 3 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 43.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk3-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 3 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 50.42,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHM-4": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 15407,
+      "so_tau_bay": 370,
+      "ty_le_mau_dang_leo": 0.0012,
+      "ty_le_mau_dang_ha": 0.0001,
+      "ty_le_mau_bay_bang": 0.9987,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 193,
+      "so_su_kien_tiem_can": 22,
+      "so_cap_tiem_can": 22,
+      "so_lenh_do_duoc": 193,
+      "so_lenh_proxy_quy_dao": 9,
+      "ATWI_max_chua_kep": 57.82,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk4-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 4 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 16.76,
+          "ATWI_dinh": 73.25,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk4-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 4 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 19.56,
+          "ATWI_dinh": 92.52,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHM-5": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 30270,
+      "so_tau_bay": 504,
+      "ty_le_mau_dang_leo": 0.0093,
+      "ty_le_mau_dang_ha": 0.0119,
+      "ty_le_mau_bay_bang": 0.9789,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 374,
+      "so_su_kien_tiem_can": 42,
+      "so_cap_tiem_can": 42,
+      "so_lenh_do_duoc": 374,
+      "so_lenh_proxy_quy_dao": 633,
+      "ATWI_max_chua_kep": 75.83,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk5-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 5 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 40.29,
+          "ATWI_dinh": 103.72,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk5-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 5 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 46.08,
+          "ATWI_dinh": 120.47,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHM-6": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 9019,
+      "so_tau_bay": 286,
+      "ty_le_mau_dang_leo": 0.0571,
+      "ty_le_mau_dang_ha": 0.3097,
+      "ty_le_mau_bay_bang": 0.6332,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 402,
+      "so_su_kien_tiem_can": 46,
+      "so_cap_tiem_can": 40,
+      "so_lenh_do_duoc": 402,
+      "so_lenh_proxy_quy_dao": 1492,
+      "ATWI_max_chua_kep": 60.18,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk6-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 6 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 25.55,
+          "ATWI_dinh": 99.67,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk6-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 6 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 31.18,
+          "ATWI_dinh": 106.57,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHM-7": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 12188,
+      "so_tau_bay": 769,
+      "ty_le_mau_dang_leo": 0.2562,
+      "ty_le_mau_dang_ha": 0.2461,
+      "ty_le_mau_bay_bang": 0.4977,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 782,
+      "so_su_kien_tiem_can": 220,
+      "so_cap_tiem_can": 216,
+      "so_lenh_do_duoc": 782,
+      "so_lenh_proxy_quy_dao": 3014,
+      "ATWI_max_chua_kep": 115.76,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhm-pk7-ec",
+          "ten": "ACC Hồ Chí Minh — Phân khu 7 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 49.68,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhm-pk7-plc",
+          "ten": "ACC Hồ Chí Minh — Phân khu 7 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 61.02,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "watch",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHN": {
+      "loai": "acc",
+      "so_KSVKL": 8,
+      "so_mau": 89289,
+      "so_tau_bay": 1912,
+      "ty_le_mau_dang_leo": 0.105,
+      "ty_le_mau_dang_ha": 0.0915,
+      "ty_le_mau_bay_bang": 0.8035,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 0,
+      "so_su_kien_tiem_can": 642,
+      "so_cap_tiem_can": 640,
+      "so_lenh_do_duoc": 0,
+      "so_lenh_proxy_quy_dao": 6492,
+      "ATWI_max_chua_kep": 72.38,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhn-pk1-ec",
+          "ten": "ACC Hà Nội — Phân khu 1 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk1-plc",
+          "ten": "ACC Hà Nội — Phân khu 1 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhn-pk2-ec",
+          "ten": "ACC Hà Nội — Phân khu 2 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk2-plc",
+          "ten": "ACC Hà Nội — Phân khu 2 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhn-pk3-ec",
+          "ten": "ACC Hà Nội — Phân khu 3 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk3-plc",
+          "ten": "ACC Hà Nội — Phân khu 3 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        },
+        {
+          "id": "pos-vvhn-pk4-ec",
+          "ten": "ACC Hà Nội — Phân khu 4 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk4-plc",
+          "ten": "ACC Hà Nội — Phân khu 4 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 150.0,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "critical",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHN-1": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 18930,
+      "so_tau_bay": 850,
+      "ty_le_mau_dang_leo": 0.2128,
+      "ty_le_mau_dang_ha": 0.2219,
+      "ty_le_mau_bay_bang": 0.5653,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 561,
+      "so_su_kien_tiem_can": 204,
+      "so_cap_tiem_can": 204,
+      "so_lenh_do_duoc": 561,
+      "so_lenh_proxy_quy_dao": 2890,
+      "ATWI_max_chua_kep": 133.91,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhn-pk1-ec",
+          "ten": "ACC Hà Nội — Phân khu 1 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 55.32,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk1-plc",
+          "ten": "ACC Hà Nội — Phân khu 1 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 63.68,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "watch",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHN-2": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 17055,
+      "so_tau_bay": 534,
+      "ty_le_mau_dang_leo": 0.148,
+      "ty_le_mau_dang_ha": 0.1361,
+      "ty_le_mau_bay_bang": 0.7159,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 525,
+      "so_su_kien_tiem_can": 89,
+      "so_cap_tiem_can": 89,
+      "so_lenh_do_duoc": 525,
+      "so_lenh_proxy_quy_dao": 1639,
+      "ATWI_max_chua_kep": 89.62,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhn-pk2-ec",
+          "ten": "ACC Hà Nội — Phân khu 2 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 36.74,
+          "ATWI_dinh": 145.6,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk2-plc",
+          "ten": "ACC Hà Nội — Phân khu 2 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 44.48,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHN-3": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 23690,
+      "so_tau_bay": 795,
+      "ty_le_mau_dang_leo": 0.0214,
+      "ty_le_mau_dang_ha": 0.007,
+      "ty_le_mau_bay_bang": 0.9717,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 415,
+      "so_su_kien_tiem_can": 110,
+      "so_cap_tiem_can": 110,
+      "so_lenh_do_duoc": 415,
+      "so_lenh_proxy_quy_dao": 272,
+      "ATWI_max_chua_kep": 88.62,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhn-pk3-ec",
+          "ten": "ACC Hà Nội — Phân khu 3 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 33.47,
+          "ATWI_dinh": 121.05,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk3-plc",
+          "ten": "ACC Hà Nội — Phân khu 3 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 39.88,
+          "ATWI_dinh": 146.03,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVHN-4": {
+      "loai": "acc_phan_khu",
+      "so_KSVKL": 2,
+      "so_mau": 29614,
+      "so_tau_bay": 1055,
+      "ty_le_mau_dang_leo": 0.0782,
+      "ty_le_mau_dang_ha": 0.0501,
+      "ty_le_mau_bay_bang": 0.8717,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 569,
+      "so_su_kien_tiem_can": 258,
+      "so_cap_tiem_can": 258,
+      "so_lenh_do_duoc": 569,
+      "so_lenh_proxy_quy_dao": 1791,
+      "ATWI_max_chua_kep": 147.76,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvhn-pk4-ec",
+          "ten": "ACC Hà Nội — Phân khu 4 (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 61.86,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "watch",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvhn-pk4-plc",
+          "ten": "ACC Hà Nội — Phân khu 4 (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 70.95,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "watch",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVNB": {
+      "loai": "san_bay",
+      "so_KSVKL": 5,
+      "so_mau": 7352,
+      "so_tau_bay": 651,
+      "ty_le_mau_dang_leo": 0.4033,
+      "ty_le_mau_dang_ha": 0.508,
+      "ty_le_mau_bay_bang": 0.0887,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 325,
+      "so_su_kien_tiem_can": 368,
+      "so_cap_tiem_can": 368,
+      "so_lenh_do_duoc": 325,
+      "so_lenh_proxy_quy_dao": 2563,
+      "ATWI_max_chua_kep": 43.03,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvnb-gcu",
+          "ten": "Trực điều hành GCU",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvnb-twr-ec",
+          "ten": "Trực điều hành TWR (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 5.38,
+          "ATWI_dinh": 13.98,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvnb-twr-plc",
+          "ten": "Trực hiệp đồng TWR (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 0
+        },
+        {
+          "id": "pos-vvnb-app-ec",
+          "ten": "Trực điều hành APP (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 39.81,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvnb-app-plc",
+          "ten": "Trực hiệp đồng APP (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 4.56,
+          "ATWI_dinh": 29.13,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 2
+        }
+      ]
+    },
+    "VVPB": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 221,
+      "so_tau_bay": 28,
+      "ty_le_mau_dang_leo": 0.4615,
+      "ty_le_mau_dang_ha": 0.3982,
+      "ty_le_mau_bay_bang": 0.1403,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 14,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 14,
+      "so_lenh_proxy_quy_dao": 100,
+      "ATWI_max_chua_kep": 40.51,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvpb-ctr",
+          "ten": "KSVKL điều hành CTR Phú Bài",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 2.09,
+          "ATWI_dinh": 40.51,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVPC": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 218,
+      "so_tau_bay": 16,
+      "ty_le_mau_dang_leo": 0.3991,
+      "ty_le_mau_dang_ha": 0.4083,
+      "ty_le_mau_bay_bang": 0.1927,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 8,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 8,
+      "so_lenh_proxy_quy_dao": 66,
+      "ATWI_max_chua_kep": 27.81,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvpc-ctr",
+          "ten": "KSVKL điều hành CTR Phù Cát",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 1.57,
+          "ATWI_dinh": 27.81,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVPK": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 486,
+      "so_tau_bay": 46,
+      "ty_le_mau_dang_leo": 0.0905,
+      "ty_le_mau_dang_ha": 0.0905,
+      "ty_le_mau_bay_bang": 0.8189,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 41,
+      "so_su_kien_tiem_can": 1,
+      "so_cap_tiem_can": 1,
+      "so_lenh_do_duoc": 41,
+      "so_lenh_proxy_quy_dao": 45,
+      "ATWI_max_chua_kep": 34.14,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvpk-ctr",
+          "ten": "KSVKL điều hành CTR Pleiku",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 2.87,
+          "ATWI_dinh": 34.13,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVPQ": {
+      "loai": "san_bay",
+      "so_KSVKL": 5,
+      "so_mau": 539,
+      "so_tau_bay": 147,
+      "ty_le_mau_dang_leo": 0.5677,
+      "ty_le_mau_dang_ha": 0.2152,
+      "ty_le_mau_bay_bang": 0.2171,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 63,
+      "so_su_kien_tiem_can": 11,
+      "so_cap_tiem_can": 11,
+      "so_lenh_do_duoc": 63,
+      "so_lenh_proxy_quy_dao": 296,
+      "ATWI_max_chua_kep": 13.1,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvpq-gcu",
+          "ten": "Trực điều hành GCU",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvpq-twr",
+          "ten": "Trực điều hành TWR",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 2.13,
+          "ATWI_dinh": 6.36,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvpq-twr-gcu-coord",
+          "ten": "Trực hiệp đồng TWR/GCU",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 0
+        },
+        {
+          "id": "pos-vvpq-app-exec",
+          "ten": "Trực điều hành APP",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 4.07,
+          "ATWI_dinh": 48.76,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvpq-app-coord",
+          "ten": "Trực hiệp đồng APP",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.84,
+          "ATWI_dinh": 10.45,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 2
+        }
+      ]
+    },
+    "VVRG": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 10,
+      "so_tau_bay": 1,
+      "ty_le_mau_dang_leo": 0.4,
+      "ty_le_mau_dang_ha": 0.1,
+      "ty_le_mau_bay_bang": 0.5,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 1,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 1,
+      "so_lenh_proxy_quy_dao": 2,
+      "ATWI_max_chua_kep": 18.27,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvrg-ctr",
+          "ten": "KSVKL điều hành CTR Rạch Giá",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.08,
+          "ATWI_dinh": 18.27,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVTH": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 30,
+      "so_tau_bay": 4,
+      "ty_le_mau_dang_leo": 0.3667,
+      "ty_le_mau_dang_ha": 0.4333,
+      "ty_le_mau_bay_bang": 0.2,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 2,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 2,
+      "so_lenh_proxy_quy_dao": 11,
+      "ATWI_max_chua_kep": 27.81,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvth-ctr",
+          "ten": "KSVKL điều hành CTR Tuy Hoà",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.26,
+          "ATWI_dinh": 27.81,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVTS": {
+      "loai": "san_bay",
+      "so_KSVKL": 5,
+      "so_mau": 2856,
+      "so_tau_bay": 747,
+      "ty_le_mau_dang_leo": 0.2209,
+      "ty_le_mau_dang_ha": 0.5798,
+      "ty_le_mau_bay_bang": 0.1992,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 375,
+      "so_su_kien_tiem_can": 440,
+      "so_cap_tiem_can": 440,
+      "so_lenh_do_duoc": 375,
+      "so_lenh_proxy_quy_dao": 1319,
+      "ATWI_max_chua_kep": 38.9,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvts-gcu",
+          "ten": "Trực điều hành GCU",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvts-twr-ec",
+          "ten": "Trực điều hành TWR (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 4.8,
+          "ATWI_dinh": 6.72,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 1
+        },
+        {
+          "id": "pos-vvts-twr-plc",
+          "ten": "Trực hiệp đồng TWR (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.0,
+          "ATWI_dinh": 0.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 0
+        },
+        {
+          "id": "pos-vvts-app-ec",
+          "ten": "Trực điều hành APP (EC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 25.42,
+          "ATWI_dinh": 150.0,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 10
+        },
+        {
+          "id": "pos-vvts-app-plc",
+          "ten": "Trực hiệp đồng APP (PLC)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 5.18,
+          "ATWI_dinh": 33.6,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 2
+        }
+      ]
+    },
+    "VVTX": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 85,
+      "so_tau_bay": 17,
+      "ty_le_mau_dang_leo": 0.3294,
+      "ty_le_mau_dang_ha": 0.5294,
+      "ty_le_mau_bay_bang": 0.1412,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 9,
+      "so_su_kien_tiem_can": 1,
+      "so_cap_tiem_can": 1,
+      "so_lenh_do_duoc": 9,
+      "so_lenh_proxy_quy_dao": 43,
+      "ATWI_max_chua_kep": 41.89,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvtx-ctr",
+          "ten": "KSVKL điều hành CTR Thọ Xuân",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 1.01,
+          "ATWI_dinh": 41.89,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    },
+    "VVVD": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 2,
+      "so_tau_bay": 2,
+      "ty_le_mau_dang_leo": 0.5,
+      "ty_le_mau_dang_ha": 0.5,
+      "ty_le_mau_bay_bang": 0.0,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 1,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 1,
+      "so_lenh_proxy_quy_dao": 0,
+      "ATWI_max_chua_kep": 14.21,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvvd-app-phankhu",
+          "ten": "KSVKL phân khu tiếp cận Cát Bi – Vân Đồn (Vân Đồn)",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 0.03,
+          "ATWI_dinh": 8.12,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 12
+        }
+      ]
+    },
+    "VVVH": {
+      "loai": "san_bay",
+      "so_KSVKL": 1,
+      "so_mau": 243,
+      "so_tau_bay": 37,
+      "ty_le_mau_dang_leo": 0.3745,
+      "ty_le_mau_dang_ha": 0.3457,
+      "ty_le_mau_bay_bang": 0.2798,
+      "so_lan_chuyen_giao_phan_khu_vao_co_so": 23,
+      "so_su_kien_tiem_can": 0,
+      "so_cap_tiem_can": 0,
+      "so_lenh_do_duoc": 23,
+      "so_lenh_proxy_quy_dao": 81,
+      "ATWI_max_chua_kep": 31.24,
+      "vi_tri_truc": [
+        {
+          "id": "pos-vvvh-ctr",
+          "ten": "KSVKL điều hành CTR Vinh",
+          "soKSVKL": 1,
+          "ATWI_toan_cuoc": 2.27,
+          "ATWI_dinh": 31.24,
+          "muc_tai": "normal",
+          "so_ma_tac_vu": 13
+        }
+      ]
+    }
+  },
+  "acc": {
+    "VVHM": {
+      "so_tau_bay": 1552,
+      "so_tau_cat_ha_tai_san_bay_VN": 1093,
+      "so_tau_qua_canh": 459,
+      "ty_trong_cat_ha": 0.7043,
+      "ty_trong_qua_canh": 0.2957,
+      "so_lan_chuyen_giao_giua_cac_phan_khu": 2899,
+      "ghi_chu": "'cat_ha' = mau DAU hoac mau CUOI cua tau bay nam trong mot da giac CTR. Tau bay cat/ha tai san bay KHONG co da giac CTR se bi xep nham thanh 'qua_canh' — xem muc san_bay_khong_co_CTR."
+    },
+    "VVHN": {
+      "so_tau_bay": 1912,
+      "so_tau_cat_ha_tai_san_bay_VN": 1032,
+      "so_tau_qua_canh": 880,
+      "ty_trong_cat_ha": 0.5397,
+      "ty_trong_qua_canh": 0.4603,
+      "so_lan_chuyen_giao_giua_cac_phan_khu": 1279,
+      "ghi_chu": "'cat_ha' = mau DAU hoac mau CUOI cua tau bay nam trong mot da giac CTR. Tau bay cat/ha tai san bay KHONG co da giac CTR se bi xep nham thanh 'qua_canh' — xem muc san_bay_khong_co_CTR."
+    }
+  },
+  "khong_tinh_duoc": [],
+  "san_bay_khong_co_CTR": {
+    "danh_sach": [],
+    "ly_do": "khong co da giac CTR trong nguon 'chinh'",
+    "khong_gan_ban_kinh_thay_the": true
+  },
+  "ctr_bi_bo_qua": [],
+  "hanh_vi_ham_san_pham_can_biet": [
+    "atwi_analyzer.py:349 — cua so nao co tau bay ma KHONG co lenh RUNWAY_SEQUENCE thi duoc gan mac dinh max(1, 0.2 x so_tau_bay). Voi phan khu ACC duong dai day la tac vu KHONG co that (khong ai sap xep duong CHC o FL350) nhung tep nay KHONG sua ma san pham.",
+    "atwi_analyzer.py:344 — STCA_RESPONSE = 0 ma co xung dot thi duoc gan max(1, 0.5 x so_xung_dot).",
+    "atwi_analyzer.py:417 — moi con so ATWI bi kep o 150 %. Cot ATWI_*_chua_kep la con so truoc khi kep.",
+    "atwi_analyzer.py:288 — bo vi tri truc duoc loc theo MA ICAO, nen ban ghi cua mot phan khu ACC van cham diem cho ca 8/14 vi tri cua ACC do. Chi cac vi tri trong truong `vi_tri_truc` o day moi thuoc dung co so.",
+    "atwi_analyzer.py:327 — window_counts KHONG co CROSS_SECTOR_COORD, nen tac vu nay luon = 0 du atwi_task_index.json co dinh nghia no."
+  ],
+  "canh_bao": [
+    "Mo hinh 'atwi-model-vietnam-default-draft' CHUA duoc duyet dung cho KPI (approvedForKpi=False, status=draft). Con so chi dung de ho tro quyet dinh.",
+    "7 san dung VONG TRON THAY THE 10 NM thay cho da giac CTR that (VVCI, VVCS, VVDB, VVRG, VVTX, VVVD, VVVH), tran 7000 ft. can_xac_nhan=true — xep hang tai cua cac san nay PHU THUOC vao ban kinh, xem atwi_do_nhay_ban_kinh_ctr.csv.",
+    "Xung dot duoc TINH TU VET BAY bang hinh hoc CPA cua WebATM/training/conflict.py (ban chuyen the statebased.py cua engine), KHONG phai xung dot do kiem soat vien ghi nhan. Chuan phan cach: 5.0 NM / 1000 ft / tam nhin 300 s, nguon 'D:\\Coding\\Dự án FTS\\WebFTS v4\\FTS Server\\settings.cfg', can_xac_nhan=True. Bo buoc nay thi CONFLICT_CHECK va STCA_RESPONSE (hai tac vu nang nhat: 8,0 s va 15,0 s) deu bang 0 ma con so ATWI van ra.",
+    "Phep cat 8 NM cua VVCI, VVVD lay moc tu DIEM QUY CHIEU SAN BAY chu khong phai them duong CHC — khong co tep FTS Server/data/runway_geometry/<ICAO>.json da xac thuc cho cac san nay. Sai lech toi da ~1 NM. Ket hop voi vong tron thay the 10 NM, vung tinh duoc cua cac san nay chi con VANH KHAN 8-10 NM quanh ARP."
+  ],
+  "disclaimer": "ATWI la chi so ho tro quyet dinh cho mo phong. Khong phai cong cu khai thac, khong phai phe chuan an toan, khong dung de danh gia nang luc tung kiem soat vien."
+}
