@@ -50,9 +50,13 @@ GAN CO SO (khong co diem nao tu bia):
     4/5 cap da do duoc (Noi Bai, Cam Ranh, Phu Quoc, Tan Son Nhat), nen neu
     TMA thang CTR thi cac vi tri TWR/GCU se rong. Dao thu tu bang `--uu-tien`.
   - Phan khu tiep can (`nhom == "phan_khu_tiep_can"` trong atwi_positions):
-    cat o 8 NM cach THEM DUONG CHC (`FTS Server/data/runway_geometry/*.json`,
-    chi dung tep `geometryStatus == "verified"`), theo quy dinh "01 nguoi
-    dieu hanh tu khi tau bay vao CTR den khi chuyen giao cho TWR tai 8 NM".
+    diem chuyen giao o 8 NM cach THEM DUONG CHC
+    (`FTS Server/data/runway_geometry/*.json`, chi dung tep
+    `geometryStatus == "verified"`), theo quy dinh "01 nguoi dieu hanh tu khi
+    tau bay vao CTR den khi chuyen giao cho TWR tai 8 NM". Vong 8 NM la RANH
+    GIOI CHIA DOI chu khong phai phep loai bo: NGOAI 8 NM -> `<ICAO>-APP`,
+    TRONG 8 NM -> `<ICAO>-TWR`. Chi khi san do khong co vi tri truc TWR thi
+    phan trong 8 NM moi bi loai (ly do `cat_8nm`).
   - TACH TWR/APP: san bay nao vua co vi tri APP vua co vi tri khac (TWR/GCU)
     thi duoc tach thanh HAI DON VI LA — `<ICAO>-TWR` nhan tai CTR, `<ICAO>-APP`
     nhan tai TMA — cong mot dong GOP `<ICAO>` (khong phai don vi la, dung mau
@@ -749,12 +753,35 @@ def danh_muc_co_so(vi_tri: list[dict], phan_khu_acc: dict[str, set[str]]) -> lis
     return ra
 
 
+#: Dinh danh DUY NHAT cua tien trinh dang chay, gan vao duoi ma ban ghi.
+#:
+#: LOI DA SUA (27/12/2026) — DOC TRUOC KHI BO: `dau_thoi_gian` chi co do phan
+#: giai MOT GIAY (`%Y%m%d_%H%M%S`). Khi chay NHIEU NGAY SONG SONG, hai tien
+#: trinh khoi dong trong cung mot giay sinh ra ma ban ghi GIONG HET nhau cho
+#: cung mot co so, nen cung ghi vao `simulation_results/recording_<ts>_<co so>/`
+#: roi de len nhau; ham san pham doc cai con lai va TRA VE KET QUA CUA NGAY KIA.
+#:
+#: Hau qua do duoc truoc khi sua: chay 30 ngay voi 4 tien trinh song song thi
+#: ngay 02/03/05 trung mot dau thoi gian va ngay 14/15 trung mot dau thoi gian
+#: khac — ACC Ha Noi ngay 02 va ngay 05 ra con so GIONG HET (mean 23,05 %, max
+#: 60,17 %), ngay 14 va 15 cung vay, con ACC Ha Noi phan khu 1 ngay 05 nhay len
+#: 81,71 % trong khi 14 ngay khac deu quanh 15 % voi cung luu luong. Khong co
+#: ma nao bao loi — ket qua van du cot, van ra so, chi la SO CUA NGAY KHAC.
+#:
+#: `RECORDING_ID_PATTERN` cho phep hau to la `[a-zA-Z0-9]+` nen nhet PID vao
+#: duoc ma khong pha mau.
+TOKEN_TIEN_TRINH = f"p{os.getpid()}"
+
+
 def ma_ban_ghi(khoa: str, dau_thoi_gian: str) -> str:
     """recording_<YYYYMMDD>_<HHMMSS>_<hau to alnum> — dung mau cua
-    recordings_api.RECORDING_ID_PATTERN."""
+    recordings_api.RECORDING_ID_PATTERN.
+
+    Hau to mang ca khoa co so lan PID: khoa tach cac co so trong CUNG mot lan
+    chay, PID tach cac LAN CHAY SONG SONG khoi nhau (xem TOKEN_TIEN_TRINH)."""
     hau = khoa.replace("-", "pk")
     hau = re.sub(r"[^A-Za-z0-9]", "", hau)
-    return f"recording_{dau_thoi_gian}_{hau}"
+    return f"recording_{dau_thoi_gian}_{hau}{TOKEN_TIEN_TRINH}"
 
 
 # ==========================================================================
@@ -819,10 +846,29 @@ def _khoa_don_vi(lat: float, lon: float, alt: float, bo_ctr: BoGanCTR, bo_sector
     Thu tu quyet dinh: `THU_TU_UU_TIEN` = CTR -> TMA -> ACC. `--uu-tien=acc`
     dua ACC len dau (CTR va TMA giu nguyen thu tu tuong doi).
 
-    Phep cat 8 NM duoc ap NGAY khi mau roi vao CTR cua mot san thuoc
-    `icao_cat`, TRUOC moi vung khac: theo quy dinh 24/12/2026 doan trong 8 NM
-    thuoc TWR, ma TWR khong nam trong pham vi tinh — nen mau do bi LOAI chu
-    KHONG duoc day sang TMA hay ACC.
+    Vong `cat_nm` la RANH GIOI GIUA APP VA TWR, khong phai mot phep loai bo.
+    Voi san thuoc `icao_cat` (trung tam tiep can tai san), diem chuyen giao
+    `cat_nm` chia khong gian lam DOI:
+
+        - TRONG `cat_nm`  -> TWR cua chinh san do (`<ICAO>-TWR`);
+        - NGOAI `cat_nm`  -> phan khu tiep can  (`<ICAO>-APP`).
+
+    Phep chia nay thay cho da giac CTR/TMA o cac san do — chinh diem chuyen
+    giao moi la ranh gioi truc, con da giac CTR cua Cat Bi / Van Don (~5,4 NM
+    ban kinh tuong duong, nho hon `cat_nm`) khong trung voi no.
+
+    LOI DA SUA (27/12/2026): truoc ban nay phep cat ap CUNG MOT CHIEU cho ca
+    hai nhanh — mau trong `cat_nm` bi LOAI o ca nhanh CTR lan nhanh TMA, con
+    phan ngoai `cat_nm` trong CTR lai duoc tra ve khoa `<ICAO>-TWR`. Tuc TWR
+    nhan dung phan dang le thuoc APP, va phan that su cua TWR thi bi vut di.
+    Hau qua do duoc: `VVCI-TWR` nhan 0 mau, bo tinh tu giai thich la "khong co
+    mau nao roi vao vanh khan 8-10 NM" — mot vanh khan chi ton tai vi phep cat
+    bi ap nguoc chieu.
+
+    San thuoc `icao_cat` ma KHONG duoc tach TWR/APP (khong co vi tri truc TWR
+    trong `atwi_positions.json`) thi phan trong `cat_nm` van bi LOAI — khong co
+    vi tri nao trong pham vi tinh de nhan no. Day la truong hop duy nhat con
+    lai cua ly do `cat_8nm`.
 
     `tam_cat` do `tam_cat_8nm()` dung san (them CHC da xac thuc, hoac ARP khi
     khong co them) — khong tra cuu/lui trong vong lap nong nay.
@@ -832,29 +878,49 @@ def _khoa_don_vi(lat: float, lon: float, alt: float, bo_ctr: BoGanCTR, bo_sector
     de khong ai vo tinh roi lai vao no.
     """
     icao_ctr = bo_ctr.tim(lat, lon, alt)
-
-    if icao_ctr and icao_ctr in icao_cat:
-        tam = tam_cat.get(icao_ctr)
-        if not tam:
-            return None, "phan_khu_tiep_can_thieu_moc_cat", ""
-        if min(khoang_cach_nm(lat, lon, a, b) for a, b in tam) <= cat_nm:
-            return None, "cat_8nm", ""
-        return _khoa_san_bay(icao_ctr, "ctr", icao_tach), "", "ctr"
-
     icao_tma = bo_tma.tim(lat, lon, alt) if bo_tma is not None else None
 
-    # Phep cat cung phai ap cho mau roi vao VUNG TIEP CAN cua mot san thuoc
-    # `icao_cat`. Khong co nhanh nay thi vanh trong 8 NM van bi tinh cho phan
-    # khu tiep can o nhung san co CTR NHO HON ban kinh cat: CTR Cat Bi va CTR
-    # Van Don chi ~5,4 NM ban kinh tuong duong, nen doan 5,4-8 NM nam ngoai CTR
-    # nhung TRONG vung tiep can — theo quy dinh 24/12/2026 doan do da chuyen
-    # giao cho TWR, ma TWR khong nam trong pham vi tinh.
-    if icao_tma and icao_tma in icao_cat:
-        tam = tam_cat.get(icao_tma)
+    # --- Trung tam tiep can tai san: ranh gioi APP/TWR la VONG `cat_nm` -----
+    # Xet CA hai nhanh (CTR truoc, roi TMA) vi o Cat Bi da giac CTR NHO HON ban
+    # kinh cat, nen phan trong `cat_nm` con den tu ca vung tiep can.
+    #
+    # `not icao_ctr` o nhanh TMA la BAT BUOC, giu dung THU_TU_UU_TIEN: mau nam
+    # trong CTR CUA MOT SAN KHAC van phai ve san do. Khong co dieu kien nay thi
+    # vung tiep can dung chung Cat Bi - Van Don nuot ca tai dai Van Don: da giac
+    # 'TMA CÁT BI' phu ca hai san va nay chi gan duoc cho VVCI (Van Don khong
+    # con vi tri APP tu 27/12/2026), nen mau trong CTR Van Don se bi do thanh
+    # VVCI-APP. Do duoc tren TOANQUOC-PEAK-20261129: 44 mau cua VVVD.
+    icao_pk = (icao_ctr if icao_ctr in icao_cat
+               else (icao_tma if (icao_tma in icao_cat and not icao_ctr)
+                     else None))
+    if icao_pk:
+        tam = tam_cat.get(icao_pk)
         if not tam:
             return None, "phan_khu_tiep_can_thieu_moc_cat", ""
         if min(khoang_cach_nm(lat, lon, a, b) for a, b in tam) <= cat_nm:
-            return None, "cat_8nm", ""
+            # Trong diem chuyen giao: tai cua DAI KIEM SOAT TAI SAN — nhung chi
+            # len toi TRAN CTR DA CONG BO. Tren tran do la tau bay bay QUA PHIA
+            # TREN dai, khong phai tau bay dai dieu hanh.
+            #
+            # Do duoc tren TOANQUOC-PEAK-20261129 tai Cat Bi (tran CTR 7 053,8 ft
+            # trong bo vung troi chinh thuc 21/12/2026): trong 8 NM co 688 mau
+            # duoi tran va 156 mau tren tran, trong do 6 tau bay CHI xuat hien o
+            # tren tran (CCA408, CEB744, CEB746, HVN642, HVN646, PAL595) — toan
+            # bo la bay qua. Khong chan tran thi 156 mau do thanh tai cua TWR.
+            #
+            # `tran_ft` doc tu chinh du lieu vung troi da cong bo, KHONG phai so
+            # tu dat ra. San dung VONG TRON THAY THE thi tran la tran thay the,
+            # da mang san `can_xac_nhan`.
+            v_ctr = bo_ctr.vung.get(icao_pk)
+            tran_ctr = v_ctr.tran_ft if v_ctr is not None else None
+            if tran_ctr is None or alt <= tran_ctr:
+                if icao_pk in icao_tach:
+                    return _khoa_san_bay(icao_pk, "ctr", icao_tach), "", "ctr"
+                return None, "cat_8nm", ""
+        # Ngoai diem chuyen giao, HOAC tren tran CTR: tai cua PHAN KHU TIEP CAN.
+        # Nhan vung ghi "tma" theo VAI TRUC (tiep can) chu khong theo da giac —
+        # mau trong CTR nhung ngoai `cat_nm` cung roi vao nhanh nay.
+        return _khoa_san_bay(icao_pk, "tma", icao_tach), "", "tma"
 
     pk = bo_sector.mot(lat, lon, alt) if bo_sector is not None else None
 
@@ -968,6 +1034,62 @@ def chuyen_giao_tu_chuoi(chuoi: dict[str, list[tuple[float, str | None]]],
                     ra[k].append(t)
                 truoc = k
     return dict(ra)      # dict thuong: tra cuu nham khong duoc lang le tao khoa
+
+
+def dich_som_hiep_dong(chuyen_giao: dict[str, list[float]], truoc_s: float,
+                       moc_t: float, het_t: float
+                       ) -> tuple[dict[str, list[float]], dict]:
+    """Dich MOI su kien hiep dong SOM di `truoc_s` giay so voi moc cat ranh gioi.
+
+    VI SAO: chuoi don vi cua tung tau bay chi cho biet thoi diem tau bay DOI
+    phan khu. KSVKL hiep dong (PLC) nhac may TRUOC do — "estimate" va thoa
+    thuan diem/muc chuyen giao di truoc viec bam chuyen tan so. Thoi diem thuc
+    KHONG co trong du lieu quy dao, nen day la THAM SO DO DO NHAY, khong phai
+    mot phep do. Mac dinh 0 = giu nguyen hanh vi cu.
+
+    PHAI CAT HAI DAU, khong duoc de su kien tran ra ngoai [moc_t, het_t]:
+    `analyze_recording_atwi` lay min/max t tu CA command_log de chia cua so
+    (atwi_analyzer.py:240-241). Mot su kien o t < moc_t se keo min_t xuong va
+    LECH TOAN BO luoi cua so — luc do ATWI doi vi doi luoi, khong phai vi tai
+    dich cho, tuc phep do do nhay tu bac bo chinh no. Su kien bi cat duoc DEM
+    va bao cao, khong am tham bo.
+
+    Tra ve (chuyen_giao_da_dich, thong_ke).
+    """
+    ra: dict[str, list[float]] = {}
+    roi_truoc = roi_sau = giu = 0
+    roi_theo_don_vi: dict[str, int] = {}
+    for k, ds in chuyen_giao.items():
+        moi: list[float] = []
+        rot_k = 0
+        for t in ds:
+            t2 = t - truoc_s
+            if t2 < moc_t:
+                roi_truoc += 1
+                rot_k += 1
+            elif t2 > het_t:
+                roi_sau += 1
+                rot_k += 1
+            else:
+                moi.append(round(t2, 2))
+                giu += 1
+        ra[k] = moi
+        if rot_k:
+            roi_theo_don_vi[k] = rot_k
+    tong = roi_truoc + roi_sau + giu
+    return ra, {
+        "hiep_dong_truoc_s": truoc_s,
+        "tong_su_kien_truoc_khi_dich": tong,
+        "so_su_kien_giu_lai": giu,
+        "so_su_kien_roi_ngoai_ban_ghi": roi_truoc + roi_sau,
+        "so_roi_truoc_moc_dau": roi_truoc,
+        "so_roi_sau_moc_cuoi": roi_sau,
+        "ty_le_roi_ngoai": round((roi_truoc + roi_sau) / tong, 6) if tong else 0.0,
+        "roi_theo_don_vi": dict(sorted(roi_theo_don_vi.items())),
+        "pham_vi_ban_ghi_giay": [round(moc_t, 2), round(het_t, 2)],
+        "ly_do_cat": ("su kien ngoai [moc_t, het_t] se keo min/max t cua "
+                      "analyze_recording_atwi va LECH TOAN BO luoi cua so"),
+    }
 
 
 def gop_don_vi_khong_phai_la(co_so_ds: list[CoSo],
@@ -1289,6 +1411,12 @@ def don_ban_ghi_cu(giu: str | None = None) -> list[str]:
     — ban ghi mo phong that cua nguoi dung KHONG mang truong nay nen khong bao
     gio bi dung toi. Khong co buoc nay thi moi lan chay lai lai de them ~44 MB
     ban ghi trung lap vao `FTS Server/simulation_results/`.
+
+    CHAY SONG SONG: ham nay xoa ban ghi cua MOI lan chay khac, ke ca lan chay
+    DANG DIEN RA o tien trinh khac (dau thoi gian khac nen khong lot qua `giu`).
+    Vi vay nhieu tien trinh chay cung luc BAT BUOC dung `--giu-ban-ghi-cu`.
+    Ngoai dau thoi gian, ban ghi cua CHINH tien trinh nay cung duoc giu lai
+    (hau to PID) de mot lan chay khong bao gio tu xoa ban ghi cua minh.
     """
     da_xoa = []
     goc = Path(THU_MUC_BAN_GHI)
@@ -1296,6 +1424,8 @@ def don_ban_ghi_cu(giu: str | None = None) -> list[str]:
         return da_xoa
     for tm in sorted(goc.iterdir()):
         if not tm.is_dir() or (giu and tm.name.startswith(f"recording_{giu}")):
+            continue
+        if tm.name.endswith(TOKEN_TIEN_TRINH):
             continue
         tep = tm / "run_metadata.json"
         if not tep.exists():
@@ -1328,6 +1458,11 @@ def _mot_co_so(c: CoSo, mau: list[dict], moc_t: float, het_t: float,
                 {"tepVetBay": args.track, "nguonCTR": args.nguon_ctr,
                  "lenhSuyDien": not args.khong_suy_dien_lenh,
                  "phatHienTiemCan": not args.khong_phat_hien_tiem_can,
+                 # Gia dinh thoi diem hiep dong da dung de sinh ban ghi NAY.
+                 # Thieu truong nay thi hai lan chay do nhay de ra hai bo ban
+                 # ghi khong phan biet duoc, va bang ty trong PLC co the lay
+                 # nham ban ghi cua gia dinh khac.
+                 "hiepDongTruocS": args.hiep_dong_truoc_s,
                  "hauTo": hau_to})
     kq = ham_phan_tich(ma, model["id"], window_duration_sec=args.cua_so)
     if "error" in kq:
@@ -1426,7 +1561,7 @@ def chay(args) -> dict:
         canh_bao.append(
             "--khong-phat-hien-tiem-can dang bat: conflict_log.jsonl rong nen "
             "CONFLICT_CHECK = STCA_RESPONSE = 0. ATWI se THAP HON thuc te mot "
-            "cach he thong vi day la hai tac vu nang nhat trong bang 14 tac vu.")
+            "cach he thong vi day la hai tac vu nang nhat trong bang tac vu.")
 
     vi_tri = read_positions()
     co_so_ds = danh_muc_co_so(vi_tri, bo_sector.phan_khu)
@@ -1508,33 +1643,28 @@ def chay(args) -> dict:
     tam_cat, nguon_tam_cat = tam_cat_8nm(icao_cat, nguong_chc, bo_ctr.arp)
     lui_ve_arp = sorted(k for k, v in nguon_tam_cat.items() if v.startswith("DIEM"))
     if lui_ve_arp:
-        # Vung con lai sau phep cat PHU THUOC vao vung nao thuc su duoc gan cho
-        # san do — khong duoc noi cung mot cau cho moi san. San co da giac CTR
-        # NHO HON ban kinh cat (Cat Bi, Van Don: CTR ~5,4 NM < 8 NM) thi toan bo
-        # CTR nam trong phan da chuyen giao cho TWR, va phan do duoc den tu VUNG
-        # TIEP CAN chu khong phai tu CTR.
+        # Diem chuyen giao chia doi khong gian, nen phai noi RO phan nao ve APP
+        # va phan nao ve TWR — khong duoc noi "vung con do duoc" nhu truoc
+        # (cach noi do la di san cua loi ap cat cung chieu, da sua 27/12/2026).
         chi_tiet = []
         for k in lui_ve_arp:
             co_tma = k in bo_tma.vung
-            if k in bo_ctr.vung and bo_ctr.vung[k].nguon.startswith("VONG TRON"):
+            ngoai = (f"vung tiep can '{bo_tma.vung[k].ten}'" if co_tma
+                     else f"phan CTR ngoai {args.cat_nm:g} NM")
+            if k in icao_tach:
                 chi_tiet.append(
-                    f"{k}: CTR la vong tron thay the "
-                    f"{args.ban_kinh_thay_the_nm:g} NM nen vung do duoc chi con "
-                    f"vanh khan {args.cat_nm:g}-{args.ban_kinh_thay_the_nm:g} NM"
-                    + (f" cong vung tiep can '{bo_tma.vung[k].ten}'" if co_tma else ""))
-            elif co_tma:
-                chi_tiet.append(
-                    f"{k}: vung do duoc = vung tiep can '{bo_tma.vung[k].ten}' "
-                    f"tru hinh tron {args.cat_nm:g} NM (da giac CTR that cua san "
-                    f"nay nho hon ban kinh cat nen KHONG dong gop mau nao)")
+                    f"{k}: ngoai {args.cat_nm:g} NM -> {k}-APP ({ngoai} tru hinh "
+                    f"tron {args.cat_nm:g} NM); trong {args.cat_nm:g} NM -> {k}-TWR")
             else:
                 chi_tiet.append(
-                    f"{k}: chi con phan CTR ngoai {args.cat_nm:g} NM")
+                    f"{k}: ngoai {args.cat_nm:g} NM -> {k} ({ngoai} tru hinh tron "
+                    f"{args.cat_nm:g} NM); trong {args.cat_nm:g} NM bi LOAI vi {k} "
+                    f"khong co vi tri truc TWR trong atwi_positions.json")
         canh_bao.append(
-            f"Phep cat {args.cat_nm:g} NM cua {', '.join(lui_ve_arp)} lay moc tu "
-            f"DIEM QUY CHIEU SAN BAY chu khong phai them duong CHC — khong co tep "
+            f"Diem chuyen giao {args.cat_nm:g} NM cua {', '.join(lui_ve_arp)} lay moc "
+            f"tu DIEM QUY CHIEU SAN BAY chu khong phai them duong CHC — khong co tep "
             f"{THU_MUC_CHC}/<ICAO>.json da xac thuc cho cac san nay. Sai lech toi "
-            f"da ~1 NM. Vung con do duoc sau phep cat: " + "; ".join(chi_tiet) + ".")
+            f"da ~1 NM. Phan chia hai ben diem chuyen giao: " + "; ".join(chi_tiet) + ".")
 
     # --- vet bay ---
     vet = nap_vet_bay(args.track)
@@ -1585,6 +1715,19 @@ def chay(args) -> dict:
     chuyen_giao_theo_don_vi.update(
         {k: v for k, v in chuyen_giao_tu_chuoi(chuoi, anh_xa_gop).items()
          if k in set(anh_xa_gop.values())})
+    #: So lan chuyen giao DO DUOC — giu truoc khi dich de bao cao duoc ca hai
+    #: con so (truoc/sau khi dich) trong atwi_chi_so_thanh_phan.json.
+    chuyen_giao_goc = {k: list(v) for k, v in chuyen_giao_theo_don_vi.items()}
+    chuyen_giao_theo_don_vi, tk_hiep_dong = dich_som_hiep_dong(
+        chuyen_giao_theo_don_vi, args.hiep_dong_truoc_s, moc_t, het_t)
+    if tk_hiep_dong["so_su_kien_roi_ngoai_ban_ghi"]:
+        canh_bao.append(
+            f"--hiep-dong-truoc-s {args.hiep_dong_truoc_s:g}: "
+            f"{tk_hiep_dong['so_su_kien_roi_ngoai_ban_ghi']}/"
+            f"{tk_hiep_dong['tong_su_kien_truoc_khi_dich']} su kien hiep dong "
+            f"({tk_hiep_dong['ty_le_roi_ngoai'] * 100:.3f} %) bi DICH RA NGOAI "
+            f"pham vi ban ghi va da bi cat — xem muc do_nhay_hiep_dong trong "
+            f"atwi_chi_so_thanh_phan.json.")
 
     chuyen_giao_acc: dict[str, int] = defaultdict(int)
     for _acid, ds in chuoi.items():
@@ -1663,14 +1806,19 @@ def chay(args) -> dict:
                              f"THU_TU_UU_TIEN)")
             if c.loai in ("san_bay", "san_bay_twr") and c.icao_truc in icao_cat:
                 if c.icao_truc not in tam_cat:
-                    ly_do = (f"la phan khu tiep can nhung khong co ca them duong "
-                             f"CHC da xac thuc lan ARP de lay moc cat "
+                    ly_do = (f"la trung tam tiep can tai san nhung khong co ca them "
+                             f"duong CHC da xac thuc lan ARP de lay moc chuyen giao "
                              f"{args.cat_nm:g} NM")
-                elif c.icao_truc in bo_ctr.vung:
-                    ly_do = (f"la phan khu tiep can: khong co mau nao roi vao vanh "
-                             f"khan {args.cat_nm:g}-{args.ban_kinh_thay_the_nm:g} NM "
-                             f"(trong {args.cat_nm:g} NM da chuyen giao cho TWR, "
-                             f"ngoai vong tron thay the thi khong thuoc CTR)")
+                elif c.loai == "san_bay_twr":
+                    ly_do = (f"khong co mau nao roi vao TRONG {args.cat_nm:g} NM cach "
+                             f"moc chuyen giao — do la phan khong gian cua dai kiem "
+                             f"soat tai san; phan ngoai {args.cat_nm:g} NM thuoc "
+                             f"{c.icao_truc}-APP")
+                else:
+                    ly_do = (f"la trung tam tiep can tai san khong tach TWR/APP: phan "
+                             f"trong {args.cat_nm:g} NM bi loai (khong co vi tri truc "
+                             f"TWR trong atwi_positions.json) va khong co mau nao "
+                             f"ngoai {args.cat_nm:g} NM")
             khong_tinh_duoc.append({"don_vi": c.khoa, "loai": c.loai,
                                     "so_KSVKL": c.so_ksvkl, "ly_do": ly_do})
             continue
@@ -1706,6 +1854,9 @@ def chay(args) -> dict:
         cg2.update({k: v for k, v
                     in chuyen_giao_tu_chuoi(phu2["chuoi"], anh_xa_gop).items()
                     if k in set(anh_xa_gop.values())})
+        # Cung phep dich som — khong thi nhanh do nhay ban kinh se chay voi mot
+        # gia dinh hiep dong KHAC nhanh chinh va hai con so het so sanh duoc.
+        cg2, _ = dich_som_hiep_dong(cg2, args.hiep_dong_truoc_s, moc_t, het_t)
         # Ban kinh thay the la mot vong tron CTR, nen no chi doi tai cua cac don
         # vi NHAN MAU TU CTR: dong gop `<ICAO>` va nhanh `<ICAO>-TWR`. Nhanh
         # `<ICAO>-APP` lay mau tu TMA, khong lien quan den ban kinh nay.
@@ -1898,6 +2049,10 @@ def chay(args) -> dict:
             "ty_le_mau_dang_ha": round(ha / n, 4),
             "ty_le_mau_bay_bang": round(bang / n, 4),
             "so_lan_chuyen_giao_phan_khu_vao_co_so":
+                len(chuyen_giao_goc.get(khoa, [])),
+            # Sau khi dich som (--hiep-dong-truoc-s). Bang con so tren khi
+            # tham so = 0; thap hon neu co su kien bi dich ra ngoai ban ghi.
+            "so_su_kien_hiep_dong_dua_vao_tinh":
                 len(chuyen_giao_theo_don_vi.get(khoa, [])),
             "so_su_kien_tiem_can": len(g["tiem_can"]),
             "so_cap_tiem_can": len({tuple(x["aircraft"]) for x in g["tiem_can"]}),
@@ -2062,6 +2217,7 @@ def chay(args) -> dict:
             "nguong_doi_huong_deg": args.nguong_doi_huong_deg,
             "nguong_doi_cao_ft": args.nguong_doi_cao_ft,
             "nguong_doi_toc_kt": args.nguong_doi_toc_kt,
+            "hiep_dong_truoc_s": args.hiep_dong_truoc_s,
             "khong_suy_dien_lenh": args.khong_suy_dien_lenh,
             "khong_phat_hien_tiem_can": args.khong_phat_hien_tiem_can,
             "khong_gan_tma": args.khong_gan_tma,
@@ -2089,6 +2245,14 @@ def chay(args) -> dict:
             "san_ap_dung": sorted(icao_cat),
             "moc_cat": nguon_tam_cat,
             "lui_ve_arp": lui_ve_arp,
+            "y_nghia_vong_cat": (
+                f"Vong {args.cat_nm:g} NM la DIEM CHUYEN GIAO APP -> TWR, tuc ranh "
+                f"gioi CHIA DOI khong gian: NGOAI {args.cat_nm:g} NM ve <ICAO>-APP, "
+                f"TRONG {args.cat_nm:g} NM ve <ICAO>-TWR. Sua 27/12/2026 — truoc do "
+                f"phep cat ap cung mot chieu cho ca hai nhanh nen TWR nhan dung phan "
+                f"cua APP con phan that cua TWR bi vut di, lam VVCI-TWR ra 0 mau. "
+                f"San trong danh sach ma khong co vi tri truc TWR thi phan trong "
+                f"{args.cat_nm:g} NM van bi loai (dem o 'mau_bi_cat_8nm')."),
             "lech_voi_de_bai": (
                 "De bai xep Cam Ranh (VVCR) va Phu Quoc (VVPQ) vao nhom phan khu "
                 "tiep can, nhung atwi_positions.json xep hai san nay la dai du 5 "
@@ -2215,6 +2379,11 @@ def chay(args) -> dict:
         },
         "don_vi": thanh_phan,
         "acc": acc_thanh_phan,
+        # Phep dich som su kien hiep dong (--hiep-dong-truoc-s). Thoi diem
+        # KSVKL hiep dong THAT SU khong co trong du lieu quy dao; day la tham
+        # so do do nhay, khong phai phep do. `so_su_kien_roi_ngoai_ban_ghi`
+        # phai bang 0 thi hai lan chay moi so duoc so lan hiep dong voi nhau.
+        "do_nhay_hiep_dong": tk_hiep_dong,
         "khong_tinh_duoc": khong_tinh_duoc,
         "san_bay_khong_co_CTR": {
             "danh_sach": san_khong_ctr,
@@ -2342,9 +2511,11 @@ def tao_vet_bay_thu_nghiem(duong_dan: str, seed: int = 20261226) -> str:
 
     # Hai tau bay cho MOI san dung vong tron thay the, dat o hai khoang cach
     # khac nhau so voi ARP:
-    #   -  9 NM: trong VANH KHAN 8-10 NM — vung DUY NHAT con lai cua hai phan
-    #            khu tiep can Cat Bi / Van Don sau khi cat 8 NM. Khong co tau
-    #            bay o day thi khong chung minh duoc hai phan khu do tinh duoc.
+    #   -  9 NM: NGOAI diem chuyen giao 8 NM nhung TRONG vong tron thay the
+    #            10 NM — tuc phan thuoc PHAN KHU TIEP CAN (`<ICAO>-APP`).
+    #            Truoc ban sua 27/12/2026 day la "vanh khan 8-10 NM", vung duy
+    #            nhat con lai sau khi phep cat bi ap NGUOC CHIEU; nay phan trong
+    #            8 NM thuoc dai kiem soat tai san chu khong bi vut di nua.
     #   - 12 NM: NGOAI vong 10 NM nhung TRONG vong 16,2 NM — lam phep do do
     #            nhay ban kinh co so lieu doi chieu, thay vi lap luan suong.
     for icao in SAN_THAY_THE:
@@ -2406,11 +2577,13 @@ def bo_phan_tich() -> argparse.ArgumentParser:
                         "da giac 'Da Nang - CTL' (SFC-FL245, 103 NM, phu 5 san) "
                         "thay vi 'Da Nang - TMA' (8,1 NM) — dung de do do nhay.")
     p.add_argument("--cat-nm", dest="cat_nm", type=float, default=8.0,
-                   help="phan khu tiep can: cat tai N NM cach them CHC (mac dinh 8)")
+                   help="trung tam tiep can tai san: diem chuyen giao APP -> TWR o "
+                        "N NM cach them CHC (mac dinh 8). Ngoai vong nay ve "
+                        "<ICAO>-APP, trong vong nay ve <ICAO>-TWR")
     p.add_argument("--phan-khu-tiep-can", dest="phan_khu_tiep_can",
-                   help="danh sach ICAO ap dung phep cat 8 NM, phan cach bang dau "
-                        "phay. Mac dinh: cac co so co nhom='phan_khu_tiep_can' "
-                        "trong atwi_positions.json")
+                   help="danh sach ICAO ap dung diem chuyen giao 8 NM, phan cach "
+                        "bang dau phay. Mac dinh: cac co so co "
+                        "nhom='phan_khu_tiep_can' trong atwi_positions.json")
     p.add_argument("--ban-kinh-thay-the-nm", dest="ban_kinh_thay_the_nm",
                    type=float, default=BAN_KINH_CHOT_NM,
                    help=f"ban kinh vong tron thay the cho san KHONG co da giac "
@@ -2451,6 +2624,15 @@ def bo_phan_tich() -> argparse.ArgumentParser:
                    default=500.0, help="proxy ALTITUDE_CHANGE (mac dinh 500 ft)")
     p.add_argument("--nguong-doi-toc-kt", dest="nguong_doi_toc_kt", type=float,
                    default=15.0, help="proxy SPEED_CONTROL (mac dinh 15 kt)")
+    p.add_argument("--hiep-dong-truoc-s", dest="hiep_dong_truoc_s", type=float,
+                   default=0.0,
+                   help="dich MOI su kien hiep dong SOM di N giay so voi moc "
+                        "tau bay cat ranh gioi (mac dinh 0 = giu nguyen hanh vi "
+                        "hien tai). KSVKL hiep dong TRUOC khi ban giao, nhung "
+                        "thoi diem that khong co trong vet bay — day la THAM SO "
+                        "DO DO NHAY, khong phai phep do. Su kien bi dich ra "
+                        "ngoai pham vi ban ghi se bi CAT va dem lai (xem "
+                        "do_nhay_hiep_dong trong atwi_chi_so_thanh_phan.json).")
     p.add_argument("--khong-suy-dien-lenh", dest="khong_suy_dien_lenh",
                    action="store_true",
                    help="khong sinh command_log -> chi con tac vu giam sat va "
@@ -2503,6 +2685,12 @@ def main(argv=None) -> int:
           f"{'DAT' if bb['dat'] else 'TRUOT'}")
     print(f"     theo vung: CTR {bb['mau_vung_CTR']:,} | TMA "
           f"{bb['mau_vung_TMA']:,} | phan khu ACC {bb['mau_vung_phan_khu_ACC']:,}")
+    hd = tp["do_nhay_hiep_dong"]
+    print(f"Hiep dong    : dich som {hd['hiep_dong_truoc_s']:g} s | su kien "
+          f"{hd['tong_su_kien_truoc_khi_dich']:,} -> giu "
+          f"{hd['so_su_kien_giu_lai']:,} | roi ngoai ban ghi "
+          f"{hd['so_su_kien_roi_ngoai_ban_ghi']:,} "
+          f"({hd['ty_le_roi_ngoai'] * 100:.3f} %)")
     vt = tp["vung_tiep_can_TMA"]
     print(f"Vung tiep can: gan duoc {len(vt['da_gan'])} "
           f"({', '.join(sorted(vt['da_gan']))}) | bo qua {len(vt['bo_qua'])} | "

@@ -70,141 +70,31 @@ def read_positions() -> list:
 
 
 def _seed_positions() -> list:
-    """Real controller-position structure for VVPQ (from CONOPS APP Phu Quoc
-    muc 5.5 org chart) plus a generic EC/PLC/GCU/TWR template applied to the
-    4 airports with compliance rulesets (VVDN/VVCR/VVTS/VVNB). The VVPQ set
-    is a real, cited org chart; the VVDN/VVCR/VVTS/VVNB sets are an honestly
-    labeled generic template (each position's `description` says so) built
-    from two real, cited sources: the ICAO/EUROCONTROL 2-controller EC
-    (Executive, tactical) / PLC (Planning, coordination) sector-team model
-    (SkyBrary, "Executive and Planner Controller") and Vietnam's 4-facility
-    ATC taxonomy ACC/APP/TWR/GCU (accgroup.vn, skylead.vn) -- NOT a verified
-    real org chart for those 4 airports, since no such document has been
-    sourced yet. taskCodes reference WebATM/server/atwi_task_index.json's
-    `code` field -- an empty list (e.g. TWR PLC) means the current 14-task
-    seed model has no task that maps to this position yet, not that the
-    position has zero real work; evaluate-scenario/analyze-recording report
-    that honestly instead of inventing a number."""
+    """Vi tri truc du phong — NAP TU ANH CHUP `atwi_positions_seed.json`.
+
+    TRUOC 27/12/2026 ham nay la ~110 dong viet tay, chi phu 6 san bay va 30 vi
+    tri. Cau hinh that da len 84 vi tri / 23 co so, nen seed LECH HAN — thieu
+    `RUNWAY_VISUAL_SCAN`, thieu to chuc lai Cat Bi/Van Don, thieu cap EC/PLC o
+    15 co so, con khai Dien Bien 5 vi tri nhu cang quoc te.
+
+    Goc re: hai ban sao cua cung mot du lieu, sua mot ben khong ai nho sua ben
+    kia. Nay seed SINH TU chinh `atwi_positions.json` (bang
+    `FTS Server/tools/dong_bo_seed_vi_tri.py`) va co test khoa hai ben bang
+    nhau, nen khong lech duoc nua.
+
+    Anh chup BO hai truong `createdAt`/`updatedAt`: chung doi moi lan ghi tep ma
+    khong thuoc ve dinh nghia vi tri truc, de lai thi test se hong vo co.
+    """
     now = datetime.datetime.now().isoformat() + "Z"
-
-    def pos(pid, icao, name, name_en, desc, codes, atco=1):
-        return {
-            "id": pid, "icao": icao, "name": name, "nameEn": name_en,
-            "description": desc, "taskCodes": codes, "atcoCount": atco,
-            "source": "system_seed", "createdAt": now, "updatedAt": now,
-        }
-
-    positions = [
-        pos(
-            "pos-vvpq-gcu", "VVPQ", "Trực điều hành GCU", "GCU (Ground Control)",
-            "Phụ trách từ vị trí đỗ tàu bay đến các điểm chờ trước đường CHC 10R/28L "
-            "(CONOPS APP Phú Quốc, mục 3.1.2 -- di chuyển mặt đất). Kịch bản hiện tại "
-            "chưa mô phỏng giai đoạn lăn bánh nên workload đo được ở đây sẽ luôn gần 0 "
-            "cho tới khi engine sinh kịch bản có dữ liệu taxi/gate thật.",
-            ["AIRPORT_SURFACE_FEEDBACK"],
-        ),
-        pos(
-            "pos-vvpq-twr", "VVPQ", "Trực điều hành TWR", "TWR (Local/Runway Control)",
-            "Điều hành đường CHC 10R/28L (song song phụ thuộc) -- sắp xếp thứ tự "
-            "cất/hạ cánh. Chưa đếm huấn lệnh cất/hạ cánh, băng qua CHC theo từng "
-            "chuyến (mô hình 14-task hiện tại chưa có task này), nên số liệu ở đây "
-            "có thể thấp hơn workload TWR thực tế.",
-            ["RUNWAY_SEQUENCE"],
-        ),
-        pos(
-            "pos-vvpq-twr-gcu-coord", "VVPQ", "Trực hiệp đồng TWR/GCU", "TWR/GCU Coordination",
-            "Hiệp đồng giữa TWR và GCU (CONOPS APP Phú Quốc, mục 5.5.2). Chưa có "
-            "task nào trong mô hình 14-task hiện tại ánh xạ đúng vai trò này -- "
-            "workload báo cáo sẽ là 0/không xác định cho tới khi bổ sung task.",
-            [],
-        ),
-        pos(
-            "pos-vvpq-app-exec", "VVPQ", "Trực điều hành APP", "APP Executive (Tactical)",
-            "Điều hành chiến thuật tiếp cận Phú Quốc (CONOPS APP Phú Quốc, mục 5.5.1) "
-            "-- giám sát, huấn lệnh tốc độ/độ cao/hướng bay, phát hiện xung đột.",
-            [
-                "SURV_SCAN", "TRAFFIC_COUNT_MONITOR", "CONFLICT_CHECK", "STCA_RESPONSE",
-                "VECTOR_OR_DIRECT", "ALTITUDE_CHANGE", "SPEED_CONTROL",
-                "WEATHER_DEVIATION", "MILITARY_COORD", "SYSTEM_DEGRADED",
-            ],
-        ),
-        pos(
-            "pos-vvpq-app-coord", "VVPQ", "Trực hiệp đồng APP", "APP Coordination/Handoff",
-            "Phối hợp/chuyển giao của APP Phú Quốc (CONOPS APP Phú Quốc, mục 5.5.1) "
-            "-- chuyển giao với ACC HCM, ACC Phnom Penh, TWR và các phân khu lân cận.",
-            ["HANDOFF_COORD", "CROSS_SECTOR_COORD"],
-        ),
-    ]
-
-    template_note = (
-        "Đây là mẫu vị trí kiểm soát viên mang tính đại diện (generic template), xây dựng "
-        "theo mô hình 2 kiểm soát viên EC (Executive Controller -- điều hành chiến thuật) / "
-        "PLC (Planning Controller -- lập kế hoạch, hiệp đồng) theo tài liệu quốc tế "
-        "ICAO/EUROCONTROL (nguồn: SkyBrary, \"Executive and Planner Controller\") kết hợp "
-        "phân loại 4 loại cơ sở kiểm soát không lưu tại Việt Nam: ACC/APP/TWR/GCU (nguồn: "
-        "accgroup.vn, skylead.vn). CHƯA phải sơ đồ tổ chức đã được xác thực thực tế cho cơ "
-        "sở này -- cần chuyên gia vận hành xác nhận trước khi dùng cho mục đích chính thức."
-    )
-    app_ec_tasks = [
-        "SURV_SCAN", "TRAFFIC_COUNT_MONITOR", "CONFLICT_CHECK", "STCA_RESPONSE",
-        "VECTOR_OR_DIRECT", "ALTITUDE_CHANGE", "SPEED_CONTROL",
-        "WEATHER_DEVIATION", "MILITARY_COORD", "SYSTEM_DEGRADED",
-    ]
-    app_plc_tasks = ["HANDOFF_COORD", "CROSS_SECTOR_COORD"]
-    twr_ec_tasks = ["RUNWAY_SEQUENCE"]
-    gcu_tasks = ["AIRPORT_SURFACE_FEEDBACK"]
-    runway_label = {
-        "VVDN": "35L/35R (và 17L/17R) song song phụ thuộc",
-        "VVCR": "02L/02R và 20L/20R song song phụ thuộc",
-        "VVTS": "07L/25R và 07R/25L song song phụ thuộc",
-        "VVNB": "11L/11R và 29L/29R song song phụ thuộc (8 chế độ khai thác)",
-    }
-    airport_name = {
-        "VVDN": "Đà Nẵng", "VVCR": "Cam Ranh", "VVTS": "Tân Sơn Nhất", "VVNB": "Nội Bài",
-    }
-
-    for icao in ("VVDN", "VVCR", "VVTS", "VVNB"):
-        city = airport_name[icao]
-        rwy = runway_label[icao]
-        icao_l = icao.lower()
-        positions.append(pos(
-            f"pos-{icao_l}-gcu", icao, "Trực điều hành GCU", "GCU (Ground Control)",
-            f"Phụ trách di chuyển mặt đất tại {city} -- từ vị trí đỗ tàu bay đến điểm chờ "
-            f"trước đường CHC {rwy}. Kịch bản hiện tại chưa mô phỏng giai đoạn lăn bánh nên "
-            f"workload đo được ở đây sẽ luôn gần 0 cho tới khi engine sinh kịch bản có dữ "
-            f"liệu taxi/gate thật. {template_note}",
-            list(gcu_tasks),
-        ))
-        positions.append(pos(
-            f"pos-{icao_l}-twr-ec", icao, "Trực điều hành TWR (EC)", "TWR Executive Controller (EC)",
-            f"Điều hành chiến thuật đường CHC {rwy} tại {city} -- sắp xếp thứ tự cất/hạ "
-            f"cánh, huấn lệnh cất/hạ cánh trên CHC. Mô hình 14-task hiện tại chưa có task "
-            f"riêng cho huấn lệnh cất/hạ cánh theo từng chuyến nên số liệu ở đây có thể "
-            f"thấp hơn workload TWR thực tế. {template_note}",
-            list(twr_ec_tasks),
-        ))
-        positions.append(pos(
-            f"pos-{icao_l}-twr-plc", icao, "Trực hiệp đồng TWR (PLC)", "TWR Planning Controller (PLC)",
-            f"Lập kế hoạch/hiệp đồng của TWR {city} -- hiệp đồng với GCU và chuẩn bị chuyển "
-            f"giao cho APP. Chưa có task nào trong mô hình 14-task hiện tại ánh xạ đúng vai "
-            f"trò này -- workload báo cáo sẽ là 0/không xác định cho tới khi bổ sung task. "
-            f"{template_note}",
-            [],
-        ))
-        positions.append(pos(
-            f"pos-{icao_l}-app-ec", icao, "Trực điều hành APP (EC)", "APP Executive Controller (EC)",
-            f"Điều hành chiến thuật tiếp cận {city} -- giám sát, huấn lệnh tốc độ/độ "
-            f"cao/hướng bay, phát hiện và xử lý xung đột trong TMA. {template_note}",
-            list(app_ec_tasks),
-        ))
-        positions.append(pos(
-            f"pos-{icao_l}-app-plc", icao, "Trực hiệp đồng APP (PLC)", "APP Planning Controller (PLC)",
-            f"Lập kế hoạch/hiệp đồng của APP {city} -- chuyển giao với ACC, TWR và các phân "
-            f"khu lân cận. {template_note}",
-            list(app_plc_tasks),
-        ))
-
-    return positions
+    tep = Path(__file__).parent / "atwi_positions_seed.json"
+    if not tep.exists():
+        return []
+    try:
+        with open(tep, "r", encoding="utf-8") as f:
+            snap = json.load(f)
+    except Exception:
+        return []
+    return [{**p, "createdAt": now, "updatedAt": now} for p in snap]
 
 
 def clamp_number(value, min_val, max_val, fallback):

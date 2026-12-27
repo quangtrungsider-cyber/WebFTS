@@ -324,6 +324,27 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
 
         # C. Counts mapping
         # Let's derive task counts for this window
+        #
+        # HAI TAC VU GIAM SAT NHAN THEO SO TAU BAY — DAY LA DUNG, DUNG "SUA".
+        #
+        # Chuyen gia van hanh xac nhan nguyen van 27/12/2026: "chu ky quet man
+        # hinh nghia la doi voi moi tau bay thi ksvkl phai nhin man hinh (doi voi
+        # app, acc) con doi voi twr ngoai nhin man hinh giam sat phai nhin duong
+        # chc". Tuc voi MOI tau bay, KSVKL phai nhin man hinh — nen `SURV_SCAN`
+        # va `TRAFFIC_COUNT_MONITOR` nhan voi `aircraft_count` la DUNG BAN CHAT
+        # KHAI THAC, khong phai mot so hang bi thoi phong.
+        #
+        # Cac ban bao cao truoc 27/12/2026 tung ghi day la "khiem khuyet nghiem
+        # trong", lap luan rang quet man hinh la hoat dong SONG SONG nen khong
+        # duoc nhan voi so muc tieu hien thi, va de xuat ba phuong an hieu chinh.
+        # TOAN BO lap luan do da bi bac bo va da duoc go khoi tai lieu. Ai doc
+        # lai cac ban cu thi luu y day la cho da duoc dinh chinh.
+        #
+        # Hau qua DUNG theo chieu nguoc lai: dai kiem soat tai san (TWR) con phai
+        # NHIN DUONG CHC ngoai man hinh giam sat, ma bo ma tac vu chua tinh —
+        # xem `RUNWAY_VISUAL_SCAN` trong atwi_task_index.json. Ma do da khai bao
+        # nhung CHUA co don gia va CHUA co luat suy ra so lan o day, nen moi con
+        # so cua TWR hien van la CAN DUOI.
         window_counts = {
             "SURV_SCAN": aircraft_count,
             "TRAFFIC_COUNT_MONITOR": aircraft_count,

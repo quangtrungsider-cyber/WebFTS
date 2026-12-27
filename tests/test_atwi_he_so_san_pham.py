@@ -156,14 +156,24 @@ def test_moi_vi_tri_truc_deu_co_cap_ec_plc():
         nguoi[p["icao"]] += int(p.get("atcoCount", 1))
         hau_to[p["icao"]].add(p["id"].rsplit("-", 1)[-1])
 
-    # 13 san le + 2 phan khu tiep can: moi co so mot cap EC + PLC = 2 KSVKL
+    # 13 san le + Van Don: moi co so mot cap EC + PLC = 2 KSVKL.
+    #
+    # VVCI DA RA KHOI danh sach nay (nguoi dung xac nhan 27/12/2026): Cat Bi la
+    # Trung tam tiep can tai san, vung troi gom CA Cat Bi lan Van Don, bien che
+    # APP 2 + TWR 2 = 4 KSVKL. Van Don thi NGUOC LAI van la 2 — no chi co MOT vi
+    # tri truc TWR, khong co vi tri tiep can rieng.
     for icao in ("VVVH", "VVTX", "VVDH", "VVPB", "VVCA", "VVPC", "VVPK",
                  "VVDL", "VVBM", "VVRG", "VVCS", "VVCT", "VVTH",
-                 "VVCI", "VVVD"):
+                 "VVVD"):
         assert nguoi[icao] == 2, (
             f"{icao} phai co EC + PLC = 2 KSVKL, dang co {nguoi[icao]}")
         assert {"ec", "plc"} <= hau_to[icao], (
             f"{icao} thieu vi tri EC hoac PLC: {sorted(hau_to[icao])}")
+
+    # Cat Bi: APP 2 + TWR 2 = 4, va van du cap EC + PLC o ca hai nhom
+    assert nguoi["VVCI"] == 4, (
+        f"Cat Bi phai co APP 2 + TWR 2 = 4 KSVKL, dang co {nguoi['VVCI']}")
+    assert {"ec", "plc"} <= hau_to["VVCI"]
 
     # ACC: moi phan khu mot cap EC + PLC
     assert nguoi["VVHN"] == 8, "ACC Ha Noi: 4 phan khu x 2"

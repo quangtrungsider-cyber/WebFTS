@@ -152,5 +152,18 @@
     "evidenceLevel": "assumed",
     "source": "system_seed",
     "notes": "Initial seed value aligned with gate-to-gate future capability."
+  },
+  {
+    "id": "task-runway-visual-scan",
+    "code": "RUNWAY_VISUAL_SCAN",
+    "name": "Runway visual scan",
+    "category": "surveillance",
+    "baseEffortSec": 0.0,
+    "description": "Out-the-window visual observation of the runway and its final approach / initial climb path by an aerodrome control tower controller. This is workload ON TOP OF the surveillance display scan (SURV_SCAN), not a replacement for it.",
+    "evidenceLevel": "assumed",
+    "source": "expert_confirmation_20261227",
+    "canXacNhan": true,
+    "chuaDoDuoc": true,
+    "notes": "ADDED 2026-12-27 after an operational expert confirmed: 'chu ky quet man hinh nghia la doi voi moi tau bay thi ksvkl phai nhin man hinh (doi voi app, acc) con doi voi twr ngoai nhin man hinh giam sat phai nhin duong chc' -- i.e. an aerodrome tower controller carries BOTH the display scan AND the out-the-window runway scan, so the previous 14-code set UNDER-counted tower workload. No existing code covered this: AIRPORT_SURFACE_FEEDBACK is ground-movement/surface feedback (mapped only to GCU positions) and RUNWAY_SEQUENCE is a planning/sequencing decision, neither is visual observation. baseEffortSec IS DELIBERATELY 0.0 AND IS NOT AN ESTIMATE: there is no source for the real duration, so this code contributes NOTHING to any ATWI figure until the operating unit supplies a measured value -- see canXacNhan/chuaDoDuoc. Likewise there is NO derivation rule for it in atwi_analyzer.py yet, because the counting basis (how many aircraft are within runway visual range) cannot be determined from the current track data; candidates to be decided by the user are: aircraft inside the CTR, or number of take-off/landing movements. Assigned to TWR positions only -- NOT to APP/ACC, which have no runway to look at. Until both the duration and the counting basis are supplied, every tower figure in the reports remains a LOWER BOUND."
   }
 ]

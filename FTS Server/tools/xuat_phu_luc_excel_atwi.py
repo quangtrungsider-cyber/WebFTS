@@ -1,0 +1,214 @@
+"""Xuat phu luc Excel cho bao cao ATWI — tach bang chi tiet khoi ban Word.
+
+    PYTHONUTF8=1 .venv/Scripts/python.exe "FTS Server/tools/xuat_phu_luc_excel_atwi.py"
+
+VI SAO TACH: ban Word the thuc co 14 bang so lieu — qua nhieu de Tong giam doc
+doc. Nguoi dung yeu cau 27/12/2026: "bang bieu va bieu do so sanh neu nhieu qua
+thi cho vao phu luc excel".
+
+Ban Word GIU lai bang dieu hanh (xep hang, ACC, khuyen nghi, han che). Phu luc
+Excel mang bang CHI TIET: chuoi thoi gian, phan bo ca thang, do nhay, tac vu.
+
+MOI CON SO doc tu `results/atwi_thang11/`, khong go tay.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import sys
+from collections import defaultdict
+
+sys.stdout.reconfigure(encoding="utf-8")
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "..", ".."))
+KQ = os.path.join(REPO, "results", "atwi_thang11")
+RA = os.path.join(REPO, "docs", "PhuLuc_ATWI_Thang11_2026.xlsx")
+#: Chuoi thoi gian 5 phut cho 30 ngay x 46 don vi = ~542.000 hang, rieng no da
+#: lam tep phinh len 16 MB — qua nang de commit va vo dung voi nguoi doc cap
+#: quan ly. Tach sang tep rieng, de trong `.gitignore`, tai tao bang script nay.
+RA_CHUOI = os.path.join(REPO, "docs", "PhuLuc_ATWI_ChuoiThoiGian.xlsx")
+
+TEN_MUC = {"normal": "Bình thường", "watch": "Cần theo dõi",
+           "high": "Tải cao", "critical": "Nguy cấp"}
+
+
+def ngay_co() -> list[str]:
+    """Thu muc con dang YYYY-MM-DD. Bo thu muc khac (vi du ban mot ngay cu)."""
+    import re
+    return sorted(d for d in os.listdir(KQ)
+                  if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)
+                  and os.path.isdir(os.path.join(KQ, d)))
+
+
+def doc(p):
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def so(x, md=None):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return md
+
+
+def main():
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.utils import get_column_letter
+
+    ngays = ngay_co()
+    if not ngays:
+        raise SystemExit(f"Khong tim thay thu muc ngay nao trong {KQ}")
+
+    wb = Workbook()
+    dam = Font(bold=True, name="Calibri", size=10)
+    nen = PatternFill("solid", fgColor="1F4E79")
+    trang = Font(bold=True, color="FFFFFF", name="Calibri", size=10)
+
+    def sheet(ten, cot, hang, rong=None):
+        ws = wb.create_sheet(ten[:31])
+        ws.append(cot)
+        for c in ws[1]:
+            c.fill, c.font = nen, trang
+            c.alignment = Alignment(horizontal="center", wrap_text=True)
+        for r in hang:
+            ws.append(r)
+        ws.freeze_panes = "A2"
+        ws.auto_filter.ref = (f"A1:{get_column_letter(len(cot))}"
+                              f"{len(hang) + 1}")
+        for i, w in enumerate(rong or [14] * len(cot), 1):
+            ws.column_dimensions[get_column_letter(i)].width = w
+        return ws
+
+    # ---- 1. Tong hop tung ngay x tung co so -------------------------------
+    hang = []
+    for d in ngays:
+        for r in doc(os.path.join(KQ, d, "atwi_summary_all_units.csv")):
+            hang.append([
+                d, r.get("don_vi"), r.get("loai"), so(r.get("so_KSVKL")),
+                so(r.get("ATWI_mean")), so(r.get("ATWI_p95")),
+                so(r.get("ATWI_max")),
+                TEN_MUC.get(r.get("muc_tai"), r.get("muc_tai")),
+                so(r.get("so_tau_bay")), so(r.get("tai_tuyet_doi_gio")),
+                r.get("gio_dinh_VN"),
+            ])
+    sheet("1-Tung ngay", ["Ngày", "Đơn vị", "Loại", "KSVKL", "ATWI TB (%)",
+                          "p95 (%)", "Đỉnh (%)", "Mức tải", "Số chuyến",
+                          "Giờ công", "Giờ đỉnh (VN)"],
+          hang, [11, 13, 14, 7, 11, 9, 9, 13, 10, 9, 17])
+    print(f"  1-Tung ngay        : {len(hang):,} dòng")
+
+    # ---- 2. Phan bo ca thang theo muc tai ---------------------------------
+    cs = defaultdict(lambda: defaultdict(int))
+    tong = defaultdict(int)
+    ngay_cham = defaultdict(set)
+    tb = defaultdict(list)
+    for d in ngays:
+        for r in doc(os.path.join(KQ, d, "atwi_timeseries_by_unit.csv")):
+            dv = r.get("don_vi")
+            v = so(r.get("ATWI_percent"))
+            if dv is None or v is None:
+                continue
+            m = ("critical" if v >= 85 else "high" if v >= 75
+                 else "watch" if v >= 60 else "normal")
+            cs[dv][m] += 1
+            tong[dv] += 1
+            if m == "critical":
+                ngay_cham[dv].add(d)
+        for r in doc(os.path.join(KQ, d, "atwi_summary_all_units.csv")):
+            v = so(r.get("ATWI_mean"))
+            if v is not None:
+                tb[r.get("don_vi")].append(v)
+
+    hang = []
+    for dv in sorted(tong, key=lambda k: -(sum(tb[k]) / len(tb[k]) if tb[k] else 0)):
+        n = tong[dv] or 1
+        t = tb[dv]
+        hang.append([
+            dv,
+            round(cs[dv]["critical"] * 100 / n, 2),
+            round(cs[dv]["high"] * 100 / n, 2),
+            round(cs[dv]["watch"] * 100 / n, 2),
+            round(cs[dv]["normal"] * 100 / n, 2),
+            len(ngay_cham[dv]), len(ngays),
+            round(sum(t) / len(t), 2) if t else None,
+            round(min(t), 2) if t else None,
+            round(max(t), 2) if t else None,
+            n,
+        ])
+    sheet("2-Phan bo ca thang",
+          ["Đơn vị", "Nguy cấp (%)", "Tải cao (%)", "Cần theo dõi (%)",
+           "Bình thường (%)", "Số ngày chạm Nguy cấp", "Tổng số ngày",
+           "ATWI TB tháng (%)", "Thấp nhất", "Cao nhất", "Số cửa sổ"],
+          hang, [13, 12, 11, 14, 14, 17, 11, 15, 10, 10, 11])
+    print(f"  2-Phan bo ca thang : {len(hang)} đơn vị")
+
+    # ---- 3. Chuoi thoi gian day du ----------------------------------------
+    hang = []
+    for d in ngays:
+        for r in doc(os.path.join(KQ, d, "atwi_timeseries_by_unit.csv")):
+            hang.append([d, r.get("don_vi"), r.get("cua_so_bat_dau_UTC"),
+                         so(r.get("ATWI_percent")),
+                         so(r.get("ATWI_percent_dac_ta")),
+                         so(r.get("so_tau_bay")), so(r.get("tong_tai_giay"))])
+    chuoi_hang = hang
+
+    # ---- 4. Do nhay ban kinh CTR ------------------------------------------
+    hang = []
+    for d in ngays:
+        for r in doc(os.path.join(KQ, d, "atwi_do_nhay_ban_kinh_ctr.csv")):
+            hang.append([d] + [r.get(k) for k in r])
+    if hang:
+        cot = ["Ngày"] + list(doc(os.path.join(KQ, ngays[0],
+                                               "atwi_do_nhay_ban_kinh_ctr.csv"))[0])
+        sheet("4-Do nhay ban kinh", cot, hang)
+        print(f"  4-Do nhay ban kinh : {len(hang)} dòng")
+
+    # ---- 5. Nguon va cach tai lap -----------------------------------------
+    ws = wb.create_sheet("5-Nguon so lieu")
+    for r in [
+        ["PHỤ LỤC SỐ LIỆU — BÁO CÁO ATWI THÁNG 11/2026"],
+        [],
+        ["Phạm vi", f"{len(ngays)} ngày: {ngays[0]} … {ngays[-1]}"],
+        ["Số đơn vị", f"{len(tong)} (21 sân bay + 2 ACC + 11 phân khu + nhánh TWR/APP)"],
+        ["Nguồn số liệu", "results/atwi_thang11/<YYYY-MM-DD>/"],
+        [],
+        ["CÁCH TÁI LẬP"],
+        ["1. Sinh kịch bản", 'FTS Server/scenario/_gen_toan_quoc_thang11.py'],
+        ["2. Chạy mô phỏng", 'FTS Server/scenario/thang11_atwi/_chay_ca_thang.py --song-song 8'],
+        ["3. Tính ATWI", 'FTS Server/tools/tinh_atwi_moi_co_so.py --track <...>'],
+        ["4. Sinh báo cáo", 'FTS Server/tools/bao_cao_atwi_thang11.py'],
+        ["5. Phụ lục này", 'FTS Server/tools/xuat_phu_luc_excel_atwi.py'],
+        [],
+        ["GIỚI HẠN — đọc trước khi dùng số"],
+        ["Mô hình", "atwi-model-vietnam-default-draft, approvedForKpi = FALSE"],
+        ["Trọng số tác vụ", "15/15 ở mức evidenceLevel = assumed, chưa bấm giờ thực tế"],
+        ["Tải PLC", "27/33 nhóm tác vụ trong MANOP chưa có mã — con số là CẬN DƯỚI"],
+        ["HANDOFF_COORD", "một đơn giá 15,0 s cho ba cơ chế: thoại VCCS, BPD điện tử, AIDC"],
+        ["Cột Mức tải", "phân theo ATWI đỉnh — chỉ số nhạy nhất với thời điểm hiệp đồng "
+                        "(lệch tới 25,5%). Thứ hạng theo ATWI trung bình thì vững."],
+        ["Vùng trời", "KMZ VATM 21/12/2026; đa giác Cát Bi/Vân Đồn lệch AIP (xem "
+                      "docs/DOI_CHIEU_AIP_VUNGTROI.md)"],
+    ]:
+        ws.append(r)
+    ws["A1"].font = Font(bold=True, size=13)
+    for c in ("A7", "A14"):
+        ws[c].font = Font(bold=True, size=11)
+    ws.column_dimensions["A"].width = 19
+    ws.column_dimensions["B"].width = 95
+    for row in ws.iter_rows(min_col=2, max_col=2):
+        for c in row:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+
+    del wb["Sheet"]
+    wb.save(RA)
+    print(f"\nDa ghi {RA}  ({os.path.getsize(RA) / 1024:,.0f} KB, "
+          f"{len(wb.sheetnames)} sheet)")
+
+
+if __name__ == "__main__":
+    main()

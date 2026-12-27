@@ -14,6 +14,7 @@ ho ten nguoi ky — de trong cho nguoi dung dien.
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import re
 import struct
@@ -35,7 +36,8 @@ sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(GOC))
 
 from bao_cao_atwi_thang11 import (  # noqa: E402
-    NGUONG_DINH_DON_LE, TEN_MUC, doc_csv, gom_khung, tinh, vn, _utc,
+    NGUONG_DINH_DON_LE, TEN_MUC, TEP_DO_NHAY, TEP_PLC, doc_chuoi_thoi_gian,
+    gom_khung, tinh, vn, _utc,
 )
 
 KQ = GOC / "results" / "atwi_thang11"
@@ -74,6 +76,9 @@ HINH_FILE = [
     "03_dien_bien_trong_ngay.png",
     "04_so_sanh_acc_phan_khu.png",
     "05_phan_bo_muc_tai.png",
+    # Chi ton tai o bo cuc NHIEU NGAY — `ve_bieu_do_atwi_thang11.h6_...` tra ve
+    # {} khi chi co mot ngay nen khong sinh tep. `chen_hinh` tu bo qua tep thieu.
+    "06_dien_bien_nhieu_ngay.png",
 ]
 
 
@@ -87,9 +92,13 @@ def tinh_them(D: dict) -> dict:
     don_gia = {t["code"]: float(t["baseEffortSec"]) for t in D["tac_vu"]}
     gs_moi_tau = sum(don_gia[m] for m in MA_GIAM_SAT)
 
-    # chuoi thoi gian: lay cua so dinh cua tung don vi
+    # Chuoi thoi gian: lay cua so dinh cua tung don vi.
+    # `doc_chuoi_thoi_gian` TU NHAN DANG bo cuc — doc thang tep o bo cuc mot
+    # ngay, duyet 30 thu muc con o bo cuc nhieu ngay. Truoc 27/12/2026 cho nay
+    # doc thang `KQ / "atwi_timeseries_by_unit.csv"` nen bo cuc nhieu ngay lam
+    # ca tep Word hong voi FileNotFoundError.
     dinh = {}
-    for r in doc_csv(KQ / "atwi_timeseries_by_unit.csv"):
+    for r in doc_chuoi_thoi_gian(KQ):
         dv = r.get("don_vi")
         try:
             v = float(r["ATWI_percent_chua_kep"])
@@ -112,6 +121,13 @@ def tinh_them(D: dict) -> dict:
         ksv = d["ksvkl"]
         suc_chua = cua_so_s * ksv
         gs_s = gs_moi_tau * q["so_tau_bay"]
+        # GO 27/12/2026: ba truong `giam_sat_tren_tai`, `dinh_bo_giam_sat` va
+        # `nguong_tau_100` ton tai CHI de chung minh mot khang dinh sai (rang
+        # cach tinh giam sat theo tung tau bay lam phong chi so). Chuyen gia van
+        # hanh da xac nhan cach tinh do la DUNG, nen "ATWI neu loai bo so hang
+        # giam sat" khong con la mot phep do canh tranh — giu lai chi moi cho ai
+        # do dung lai no. `giam_sat_s`/`giam_sat_tren_suc_chua` duoc GIU vi van
+        # la phep mo ta trung tinh ve co cau tai.
         vuot_100.append({
             **d,
             "dinh_chua_kep": q["atwi"],
@@ -121,9 +137,6 @@ def tinh_them(D: dict) -> dict:
             "suc_chua_cua_so_s": suc_chua,
             "giam_sat_s": gs_s,
             "giam_sat_tren_suc_chua": gs_s / suc_chua * 100.0 if suc_chua else None,
-            "giam_sat_tren_tai": gs_s / q["tai_s"] * 100.0 if q["tai_s"] else None,
-            "dinh_bo_giam_sat": (q["tai_s"] - gs_s) / suc_chua * 100.0 if suc_chua else None,
-            "nguong_tau_100": suc_chua / gs_moi_tau if gs_moi_tau else None,
         })
     vuot_100.sort(key=lambda x: -x["dinh_chua_kep"])
 
@@ -550,11 +563,32 @@ def phan_I(doc, D, X):
 
     tieu_de_muc(doc, "2. Phạm vi và nguồn số liệu")
     n_kb = len(list((GOC / "FTS Server" / "data").glob("kich_ban_toan_quoc_2026*.json")))
-    vb(doc, f"a) **Phạm vi thời gian:** báo cáo đánh giá **01 (một) ngày cao "
-            f"điểm duy nhất là ngày {ngay.strftime('%d/%m/%Y') if ngay else '—'}**, "
-            f"không phải giá trị trung bình của tháng 11 năm 2026. Kịch bản của "
-            f"cả {n_kb} ngày trong tháng đã được sinh đầy đủ, nhưng mới chạy mô "
-            f"phỏng và tính chỉ số cho ngày nêu trên.")
+    ds_ngay = D.get("ds_ngay") or []
+    nhieu = D.get("bo_cuc") == "nhieu_ngay" and bool(ds_ngay)
+    if nhieu:
+        d0 = dt.datetime.strptime(ds_ngay[0], "%Y-%m-%d")
+        d1 = dt.datetime.strptime(ds_ngay[-1], "%Y-%m-%d")
+        vb(doc, f"a) **Phạm vi thời gian:** báo cáo đánh giá **đủ "
+                f"{len(ds_ngay)}/{len(ds_ngay)} ngày của tháng 11 năm 2026**, từ "
+                f"{d0.strftime('%d/%m/%Y')} đến {d1.strftime('%d/%m/%Y')}. Mỗi "
+                f"ngày là **một lần chạy mô phỏng độc lập** trên kế hoạch bay của "
+                f"chính ngày đó; chỉ số của từng cửa sổ "
+                f"{vn(X['cua_so_s'] / 60, 0)} phút do hàm sản phẩm tính, báo cáo "
+                f"này gộp các cửa sổ đó lại. Mỗi ngày đóng góp đúng **288 cửa sổ** "
+                f"(24 giờ chia {vn(X['cua_so_s'] / 60, 0)} phút); phần đuôi kịch "
+                f"bản vượt mốc 24 giờ bị cắt để ngày trước và ngày sau không đếm "
+                f"trùng cùng một khoảng thời gian lịch.")
+        vb(doc, f"Tệp vết bay tham chiếu dùng cho phần phân rã tải theo loại tác "
+                f"vụ tại mục III là của ngày {D.get('ngay_tham_chieu') or '—'} - "
+                f"đây là ngày duy nhất còn giữ bản ghi trung gian; các bảng chỉ số "
+                f"ở mục II và mục II khoản 5 đều tính trên cả {len(ds_ngay)} ngày.")
+    else:
+        vb(doc, f"a) **Phạm vi thời gian:** báo cáo đánh giá **01 (một) ngày cao "
+                f"điểm duy nhất là ngày "
+                f"{ngay.strftime('%d/%m/%Y') if ngay else '—'}**, không phải giá "
+                f"trị trung bình của tháng 11 năm 2026. Kịch bản của cả {n_kb} "
+                f"ngày trong tháng đã được sinh đầy đủ, nhưng mới chạy mô phỏng "
+                f"và tính chỉ số cho ngày nêu trên.")
     vb(doc, f"b) **Phạm vi cơ sở:** tổng cộng **{len(D['don_vi'])} cơ sở điều hành "
             f"bay**, gồm {len(D['san_bay'])} cảng hàng không, {len(D['acc'])} Trung "
             f"tâm Kiểm soát đường dài (mức toàn trung tâm) và {len(D['pk'])} phân "
@@ -563,13 +597,24 @@ def phan_I(doc, D, X):
             f"**ACC** là viết tắt của Trung tâm Kiểm soát đường dài (Area Control "
             f"Centre) và mã bốn ký tự trong ngoặc đơn là mã sân bay theo Tổ chức "
             f"Hàng không dân dụng quốc tế (ICAO).")
-    vb(doc, f"c) **Độ dài bản ghi:** {vn(dai_gio)} giờ "
-            f"(từ {dau.strftime('%d/%m/%Y %H:%M')} UTC đến "
-            f"{cuoi.strftime('%d/%m/%Y %H:%M')} UTC), tương ứng "
-            f"**{D['so_cua_so']} cửa sổ {vn(X['cua_so_s'] / 60, 0)} phút** cho mỗi "
-            f"cơ sở; trong đó **{D['duoi_24h']} cửa sổ nằm sau mốc 24 giờ** là phần "
-            f"đuôi kịch bản do các chuyến khởi tạo muộn, tải rất thấp, không dùng "
-            f"để kết luận.")
+    if nhieu:
+        vb(doc, f"c) **Khối lượng cửa sổ phân tích:** mẫu số lịch "
+                f"**{vn(288 * len(ds_ngay), 0)} cửa sổ "
+                f"{vn(X['cua_so_s'] / 60, 0)} phút** cho mỗi cơ sở (288 cửa sổ "
+                f"trong 24 giờ nhân {len(ds_ngay)} ngày), trải từ "
+                f"{dau.strftime('%d/%m/%Y %H:%M')} UTC đến "
+                f"{cuoi.strftime('%d/%m/%Y %H:%M')} UTC. Số cửa sổ thực sự có "
+                f"trong bản ghi của cơ sở đầy nhất là {vn(D['so_cua_so'], 0)}; "
+                f"phần chênh là những cửa sổ mà bộ tính không sinh ra vì không có "
+                f"tàu bay nào, nên được tính vào mức Bình thường.")
+    else:
+        vb(doc, f"c) **Độ dài bản ghi:** {vn(dai_gio)} giờ "
+                f"(từ {dau.strftime('%d/%m/%Y %H:%M')} UTC đến "
+                f"{cuoi.strftime('%d/%m/%Y %H:%M')} UTC), tương ứng "
+                f"**{D['so_cua_so']} cửa sổ {vn(X['cua_so_s'] / 60, 0)} phút** cho "
+                f"mỗi cơ sở; trong đó **{D['duoi_24h']} cửa sổ nằm sau mốc 24 giờ** "
+                f"là phần đuôi kịch bản do các chuyến khởi tạo muộn, tải rất thấp, "
+                f"không dùng để kết luận.")
     vb(doc, f"d) **Khối lượng mẫu đã xử lý:** "
             f"{vn(bb.get('tong_mau_dau_vao'), 0)} mẫu vị trí đầu vào, trong đó "
             f"{vn(bb.get('tong_mau_da_gan_cho_don_vi_la'), 0)} mẫu được gán cho các "
@@ -597,9 +642,9 @@ def phan_I(doc, D, X):
         f"kiểm soát viên không lưu Việt Nam;")
     gach_dau_dong(
         doc,
-        "Mô hình tính tác vụ giám sát theo phương thức tuyến tính với số tàu bay, "
-        "dẫn tới chỉ số vượt quá 100 % ở một số phân khu - đây là khiếm khuyết "
-        "nghiêm trọng, trình bày tại **mục IV khoản 1** của báo cáo này.")
+        "Tải của **đài kiểm soát tại sân là cận dưới**: tác vụ quan sát trực "
+        "tiếp đường cất hạ cánh chưa có đơn giá, và kịch bản chưa mô phỏng giai "
+        "đoạn lăn bánh - trình bày tại **mục IV khoản 1** của báo cáo này.")
     vb(doc, "Vì vậy, số liệu trong báo cáo được dùng để **so sánh tương đối** giữa "
             "các cơ sở và giữa các khung giờ, **không dùng làm giá trị tuyệt đối** "
             "và **chưa đủ căn cứ để định biên**.")
@@ -645,9 +690,14 @@ def phan_II(doc, D, X, stt_bang: int, stt_hinh: int):
                f"chạm tới ngưỡng đầu tiên là {vn(ng['normalMax'], 0)} % "
                f"({', '.join(d['ten'] for d in sb_cham_ng)}), nhưng chỉ ở một "
                f"số ít cửa sổ đơn lẻ."))
+    # `pk_critical` giu thu tu XEP HANG (chi so trung binh), nen cau dan phai
+    # ghi dung co so sap thu tu — ghi "theo chi so dinh giam dan" thi danh sach
+    # in ra khong giam va nguoi doc thay ngay la sai.
     vb(doc, f"b) **{len(pk_critical)}/{len(pk)} phân khu kiểm soát đường dài chạm "
-            f"mức Nguy cấp** (từ {vn(ng['highMax'], 0)} % trở lên), gồm: "
-            + "; ".join(f"{d['ten']} {vn(d['max'])} %" for d in pk_critical) + ".")
+            f"mức Nguy cấp** (từ {vn(ng['highMax'], 0)} % trở lên), xếp theo chỉ "
+            f"số trung bình giảm dần: "
+            + "; ".join(f"{d['ten']} - trung bình {vn(d['mean'])} %, đỉnh "
+                        f"{vn(d['max'])} %" for d in pk_critical) + ".")
     vb(doc, f"c) **So sánh hai Trung tâm Kiểm soát đường dài.** "
             f"{hn['ten']} đạt ATWI đỉnh **{vn(hn['max'])} %** với **{hn['ksvkl']} "
             f"kiểm soát viên**, trong khi {hm['ten']} đạt **{vn(hm['max'])} %** với "
@@ -672,8 +722,9 @@ def phan_II(doc, D, X, stt_bang: int, stt_hinh: int):
         doc, HINH_FILE[0], stt_hinh,
         "Xếp hạng ATWI đỉnh theo cơ sở, tách nhóm Trung tâm Kiểm soát đường dài "
         "và nhóm cảng hàng không",
-        f"Nguồn: kết quả chạy mô phỏng ngày {ngay_str}; số liệu vẽ biểu đồ lưu "
-        f"tại docs/hinh/atwi_thang11/bieu_do_so_lieu.json.")
+        f"Nguồn: kết quả chạy mô phỏng {D.get('nhan_ky') or ('ngày ' + ngay_str)}; "
+        f"số liệu vẽ biểu đồ lưu tại "
+        f"docs/hinh/atwi_thang11/bieu_do_so_lieu.json.")
 
     # ---------------- Bang 1: cang hang khong ----------------
     # XEP THEO ATWI TRUNG BINH, KHONG theo dinh, va TACH BANG THEO BIEN CHE.
@@ -721,6 +772,35 @@ def phan_II(doc, D, X, stt_bang: int, stt_hinh: int):
             hang, [6, 24, 14, 10, 12, 12, 14, 10, 13, 18, 13, 15],
             ["giua", "trai", "phai", "phai", "phai", "phai", "phai", "phai",
              "phai", "giua", "phai", "giua"], co=9.0)
+    # ---- CANH BAO DO NHAY: dat NGAY DUOI Bang 1, khong giau xuong muc IV ---
+    #
+    # Nguoi dung chot 27/12/2026: cot "Mức tải" cua Bang 1 duoc phan tu
+    # `ATWI_max` — chinh la chi so NHAY NHAT voi gia thiet thoi diem hiep dong.
+    # De khoan nay o muc IV thi nguoi doc da dung xong cot ay roi moi biet gioi
+    # han cua no. Moi con so doc tu ho so phep do, khong go tay.
+    dnhd = D.get("do_nhay_hiep_dong") or {}
+    if dnhd.get("ATWI_max"):
+        vb(doc, f"**Lưu ý đọc kèm hai bảng trên - độ nhạy của cột Mức tải.** Thời "
+                f"điểm kiểm soát viên thực hiện hiệp đồng không có trong dữ liệu "
+                f"quỹ đạo; bộ tính đặt sự kiện hiệp đồng đúng vào lúc tàu bay cắt "
+                f"ranh giới. Đã đo riêng bằng cách dịch toàn bộ sự kiện hiệp đồng "
+                f"sớm 120, 180 và 300 giây trên cùng một vết bay. Kết quả: chỉ số "
+                f"**trung bình - cột dùng để xếp hạng** - lệch nhiều nhất "
+                f"**{vn(dnhd['ATWI_mean']['lech_max'], 2)} %** (trung vị "
+                f"{vn(dnhd['ATWI_mean']['trung_vi'], 2)} %), nhưng chỉ số "
+                f"**đỉnh - cột dùng để phân mức tải** - lệch tới "
+                f"**{vn(dnhd['ATWI_max']['lech_max'], 2)} %** (trung vị "
+                f"{vn(dnhd['ATWI_max']['trung_vi'], 2)} %), và "
+                f"**{dnhd.get('doi_muc_n', 0):02d}/"
+                f"{dnhd.get('tong_co_so', '-')} cơ sở đổi mức tải**, nặng nhất "
+                f"nhảy {dnhd.get('bac_lon_nhat', '-')} bậc.")
+        vb(doc, f"Do đó: **cột Mức tải của một cơ sở nằm sát ngưỡng phải được đọc "
+                f"như một nhãn có sai số một bậc**, không phải một kết luận chắc "
+                f"chắn; còn **thứ hạng theo chỉ số trung bình thì vững** - mười cơ "
+                f"sở đầu bảng giữ nguyên cả thứ tự lẫn thành phần ở cả bốn giả "
+                f"thiết đã thử. Phép đo đầy đủ và cách tái lập: tài liệu "
+                f"{TEP_DO_NHAY.name}.")
+
     # ---- Bang tach theo VI TRI TRUC (TWR / APP) ---------------------------
     # VI SAO PHAI CO (26/12/2026): hai bang tren tinh theo don vi GOP ca cang
     # hang khong. Nhung tai KHONG trai deu giua cac vi tri truc — dai san (TWR)
@@ -915,6 +995,114 @@ def phan_II(doc, D, X, stt_bang: int, stt_hinh: int):
         "So sánh hai Trung tâm Kiểm soát đường dài theo từng phân khu, kèm biên "
         "chế kiểm soát viên và cơ cấu luồng bay",
         "Nguồn: như Hình 1.")
+
+    if D.get("bo_cuc") == "nhieu_ngay":
+        stt_bang, stt_hinh = muc_phan_bo_thang(doc, D, X, stt_bang, stt_hinh)
+    return stt_bang, stt_hinh
+
+
+def muc_phan_bo_thang(doc, D, X, stt_bang: int, stt_hinh: int):
+    """Muc II.5 — PHAN BO CA THANG. Gia tri chinh cua ban bao cao 30 ngay.
+
+    Bang nay tra loi cau hoi BO TRI CA TRUC ma bao cao mot ngay khong tra loi
+    duoc: khong phai "ngay 29/11 dat 126,7 %" ma "co so X o muc Nguy cap bao
+    nhieu phan tram so khung gio, cham muc do bao nhieu ngay tren 30, tap trung
+    vao khung gio nao".
+    """
+    ng, ds_ngay = D["ng"], D["ds_ngay"]
+    moi = sorted(D["don_vi"].values(),
+                 key=lambda x: (-(x["mean"] or 0.0), -(x["p95"] or 0.0)))
+    co_nhanh = {d["ma"].rsplit("-", 1)[0] for d in D["vi_tri"]}
+    la = [d for d in moi if d["ma"] not in co_nhanh]
+
+    tieu_de_muc(doc, "5. Phân bố tải trong cả tháng")
+    vb(doc, f"Các bảng trên trình bày chỉ số gộp của cả {len(ds_ngay)} ngày. Mục "
+            f"này trình bày **phân bố**, tức tỷ lệ thời gian mà mỗi cơ sở ở từng "
+            f"mức tải, số ngày chạm mức Nguy cấp, và khung giờ thường xuyên vượt "
+            f"ngưỡng. Đây là nhóm chỉ tiêu dùng để **bố trí ca trực**: một cơ sở "
+            f"đạt đỉnh cao đúng một lần trong tháng và một cơ sở vượt ngưỡng lặp "
+            f"lại ở cùng một khung giờ suốt nhiều ngày là hai bài toán nhân lực "
+            f"khác hẳn nhau, mà cột chỉ số đỉnh không phân biệt được.")
+    lich = 288 * len(ds_ngay)
+    vb(doc, f"Mẫu số của mọi tỷ lệ trong mục này là **{vn(lich, 0)} cửa sổ "
+            f"{vn(X['cua_so_s'] / 60, 0)} phút** mỗi cơ sở, bằng 288 cửa sổ trong "
+            f"24 giờ nhân {len(ds_ngay)} ngày. Phần đuôi kịch bản vượt mốc 24 giờ "
+            f"của mỗi ngày đã bị cắt để ngày trước và ngày sau không đếm trùng "
+            f"cùng một khoảng thời gian lịch. Số cửa sổ thực sự có trong bản ghi "
+            f"của cơ sở đầy nhất là {vn(D['so_cua_so'], 0)}; phần chênh là những "
+            f"cửa sổ mà bộ tính không sinh ra vì không có tàu bay nào, nên được "
+            f"tính vào mức Bình thường.")
+
+    def _bang_pb(ds, ten_bang):
+        if not ds:
+            return
+        hang = []
+        for i, d in enumerate(ds, 1):
+            if d.get("muc") == "KHONG DO DUOC":
+                hang.append([str(i), d["ten"], f"{d['ksvkl']:02d}"]
+                            + ["-"] * 8)
+                continue
+            hang.append([
+                str(i), d["ten"], f"{d['ksvkl']:02d}", vn(d["mean"], 2),
+                f"{vn(d['mean_ngay_min'], 2)} - {vn(d['mean_ngay_max'], 2)}",
+                vn(d["ty_le_normal"], 1), vn(d["ty_le_watch"], 1),
+                vn(d["ty_le_high"], 1), vn(d["ty_le_critical"], 2),
+                f"{d.get('ngay_critical', 0):02d}/{len(ds_ngay)}",
+                d.get("gio_vuot_khung") or "-",
+            ])
+        return chen_bang(
+            doc, stt_bang, ten_bang,
+            ["TT", "Cơ sở", "KSVKL", "ATWI trung bình tháng (%)",
+             "Dải trung bình theo ngày (%)", "Bình thường (%)",
+             "Cần theo dõi (%)", "Tải cao (%)", "Nguy cấp (%)",
+             "Số ngày chạm Nguy cấp", "Khung giờ Việt Nam thường xuyên vượt ngưỡng"],
+            hang, [5, 24, 8, 13, 15, 10, 11, 9, 10, 12, 22],
+            ["giua", "trai", "giua", "phai", "giua", "phai", "phai", "phai",
+             "phai", "giua", "trai"], co=8.5,
+            ghi_chu=f"Cách đọc: bốn cột mức tải cộng lại bằng 100 % số cửa sổ. "
+                    f"Cột Khung giờ liệt kê các giờ mà cơ sở vượt ngưỡng "
+                    f"{vn(ng['normalMax'], 0)} % ở ít nhất 20 % số cửa sổ của "
+                    f"chính giờ đó trên cả tháng - tức tình trạng LẶP LẠI, khác "
+                    f"với cột Thời điểm đỉnh ở các bảng trên vốn chỉ là một cửa "
+                    f"sổ duy nhất.")
+
+    acc_pk = [d for d in la if d["loai"] in ("acc", "acc_phan_khu")]
+    vtr = [d for d in la if d["loai"] in ("san_bay_twr", "san_bay_app")]
+    sbk = [d for d in la if d["loai"] == "san_bay"]
+    stt_bang = _bang_pb(
+        acc_pk, f"Phân bố tải cả tháng của {len(acc_pk):02d} cơ sở kiểm soát "
+                f"đường dài, xếp theo chỉ số trung bình tháng giảm dần") or stt_bang
+    stt_bang = _bang_pb(
+        vtr, f"Phân bố tải cả tháng của {len(vtr):02d} vị trí trực tại cảng hàng "
+             f"không có tách đài kiểm soát tại sân và kiểm soát tiếp cận") or stt_bang
+    stt_bang = _bang_pb(
+        sbk, f"Phân bố tải cả tháng của {len(sbk):02d} cảng hàng không không "
+             f"tách vị trí trực") or stt_bang
+
+    cang = sorted([d for d in la if (d.get("ty_le_critical") or 0) > 0],
+                  key=lambda d: -(d["ty_le_critical"] or 0))
+    if cang:
+        vb(doc, f"**{len(cang):02d}/{len(la)} cơ sở có ít nhất một cửa sổ ở mức "
+                f"Nguy cấp trong tháng.** Các cơ sở căng nhất theo tỷ lệ thời "
+                f"gian ở mức Nguy cấp:")
+        for d in cang[:6]:
+            gach_dau_dong(
+                doc,
+                f"**{d['ten']}**: ở mức Nguy cấp **{vn(d['ty_le_critical'], 2)} %** "
+                f"số khung giờ, chạm mức đó **{d['ngay_critical']:02d}/"
+                f"{len(ds_ngay)} ngày**"
+                + (f", tập trung khung **{d['gio_vuot_khung']}** (giờ Việt Nam)"
+                   if d.get("gio_vuot_thuong_xuyen") else "")
+                + f"; chỉ số trung bình tháng {vn(d['mean'], 2)} %, dải theo ngày "
+                  f"{vn(d['mean_ngay_min'], 2)} - {vn(d['mean_ngay_max'], 2)} %.")
+
+    if (HINH / HINH_FILE[5]).exists():
+        stt_hinh = chen_hinh(
+            doc, HINH_FILE[5], stt_hinh,
+            f"Diễn biến chỉ số ATWI qua {len(ds_ngay)} ngày của các cơ sở bận "
+            f"nhất",
+            f"Nguồn: như Hình 1, gộp từ {len(ds_ngay)} lần chạy mô phỏng độc lập. "
+            f"Ba đường kẻ ngang là ba ngưỡng phân mức.")
     return stt_bang, stt_hinh
 
 
@@ -1033,7 +1221,6 @@ def phan_IV(doc, D, X, stt_bang: int):
     mh = tp["mo_hinh_ATWI"]
     acc_tp = tp.get("acc") or {}
     v100 = X["vuot_100"]
-    gs_moi_tau = X["gs_moi_tau"]
     cua_so_s = X["cua_so_s"]
     dn = D["do_nhay"]
     ten = D["ten"]
@@ -1061,9 +1248,24 @@ def phan_IV(doc, D, X, stt_bang: int):
     #     che cung cap duoc) — KHONG CO TRAN, va phan vuot 100 % chinh la
     #     THIEU HUT NHAN LUC DO DUOC.
     # Nghien cuu dinh bien can cach doc thu hai. Ep chi so xuong duoi 100 % la
-    # xoa mat dung thu can do. Cai thuc su co van de la DO LON cua con so bi
-    # thoi boi tac vu don va cach tinh giam sat tuyen tinh — hai loi do VAN
-    # CHUA SUA, giu nguyen trong danh sach duoi day.
+    # xoa mat dung thu can do.
+    #
+    # DINH CHINH 27/12/2026 — DUNG THEM LAI KHIEM KHUYET "GIAM SAT TUYEN TINH".
+    # Cac ban bao cao truoc liet ke HAI khiem khuyet lam phong do lon chi so:
+    # (1) tac vu RUNWAY_SEQUENCE gan mac dinh, (2) cach tinh giam sat tuyen tinh
+    # theo so tau bay. Khoan (2) la MOT KHANG DINH SAI do chinh ban bao cao dua
+    # ra, lap luan rang quet man hinh la hoat dong song song nen khong duoc nhan
+    # voi so muc tieu.
+    #
+    # Chuyen gia van hanh bac bo nguyen van 27/12/2026: "chu ky quet man hinh
+    # nghia la doi voi moi tau bay thi ksvkl phai nhin man hinh (doi voi app,
+    # acc) con doi voi twr ngoai nhin man hinh giam sat phai nhin duong chc".
+    # Tuc tinh THEO TUNG TAU BAY la DUNG BAN CHAT KHAI THAC, mo hinh KHONG bi
+    # thoi phong — va rieng TWR con dang bi tinh THIEU chu khong phai thua.
+    #
+    # Vi vay danh sach khiem khuyet o muc nay chi con MOT (tac vu don, da khac
+    # phuc), va cac diem con lai da duoc danh so lai lien tuc. KHONG duoc them
+    # mot han che moi nao de bu vao cho trong.
     tieu_de_muc(doc, "1. Độ lớn của chỉ số ở các đơn vị vượt 100 %")
     cao_nhat = v100[0] if v100 else None
     tieu_de_tieu_muc(doc, "a) Hiện tượng và cách đọc đúng")
@@ -1089,56 +1291,43 @@ def phan_IV(doc, D, X, stt_bang: int):
             "là giá trị thật. Phép kẹp cũ làm một đơn vị ở mức 151 % và một đơn "
             "vị ở mức 206 % hiện ra y hệt nhau, tức xoá mất chính mức độ nghiêm "
             "trọng cần đo.")
-    vb(doc, "Điều **thực sự** cần ghi nhận là **độ lớn** của con số còn bị thổi "
-            "lên bởi hai khiếm khuyết của mô hình, trình bày ở các điểm b và c "
-            "dưới đây. Trong hai khiếm khuyết đó, **một vẫn chưa được sửa** "
-            "(điểm b) và **một đã khắc phục** (điểm c). Chúng làm sai độ lớn, "
-            "**không** làm sai chiều của kết luận.")
+    vb(doc, "Điều **thực sự** cần ghi nhận là **độ lớn** của con số từng bị thổi "
+            "lên bởi một khiếm khuyết của mô hình, trình bày tại điểm b dưới đây. "
+            "Khiếm khuyết đó **đã được khắc phục**. Nó làm sai độ lớn, **không** "
+            "làm sai chiều của kết luận.")
 
-    tieu_de_tieu_muc(
-        doc, "b) Khiếm khuyết thứ nhất - công tác giám sát tính tuyến tính "
-             "theo số tàu bay (CHƯA SỬA)")
+    # ĐÍNH CHÍNH — phai in RO trong bao cao vi ban cu da duoc trinh len.
+    vb(doc, "**Đính chính so với các bản báo cáo trước ngày 27 tháng 12 năm "
+            "2026.** Các bản trước nêu thêm một khiếm khuyết thứ hai, cho rằng "
+            "việc mô hình tính công tác giám sát **theo từng tàu bay** là sai, "
+            "với lập luận rằng quan sát màn hình ra-đa là hoạt động song song "
+            "nên không được nhân thời gian quét với số lượng mục tiêu hiển thị. "
+            "**Khẳng định đó là sai và được rút lại tại bản này.**")
     ds_gs = "; ".join(
         f"{TEN_TAC_VU[m]} ({m}) {vn(X['don_gia'][m])} giây" for m in MA_GIAM_SAT)
-    ksv_mau = cao_nhat["ksvkl"] if cao_nhat else 0
-    suc_mau = cua_so_s * ksv_mau
-    nguong_tau = suc_mau / gs_moi_tau if gs_moi_tau else None
-    vb(doc, f"Mô hình tính hai tác vụ giám sát - {ds_gs} - **cho mỗi tàu bay, trong "
-            f"mỗi cửa sổ {vn(cua_so_s / 60, 0)} phút**, tức "
-            f"**{vn(gs_moi_tau)} giây công cho mỗi tàu bay trong mỗi cửa sổ**. Với "
-            f"**{ksv_mau:02d} kiểm soát viên** tại một phân khu, sức chứa của một cửa "
-            f"sổ là {vn(cua_so_s, 0)} giây × {ksv_mau} = **{vn(suc_mau, 0)} giây "
-            f"công**. Do đó **chỉ cần {vn(nguong_tau, 1)} tàu bay - trên thực tế là "
-            f"{int(nguong_tau) + 1 if nguong_tau else '—'} tàu bay - trong một cửa "
-            f"sổ là chỉ số đã đạt 100 % chỉ riêng công tác giám sát**, chưa tính bất "
-            f"kỳ huấn lệnh, hiệp đồng hay xử lý xung đột nào.")
-    if cao_nhat:
-        vb(doc, f"Kiểm chứng trên chính cửa sổ đỉnh của {cao_nhat['ten']}: cửa sổ "
-                f"bắt đầu lúc {str(cao_nhat['moc_dinh']).replace('Z', '')} UTC có "
-                f"**{cao_nhat['tau_cua_so_dinh']} tàu bay**, sinh ra "
-                f"**{vn(cao_nhat['giam_sat_s'], 0)} giây công giám sát**, tức "
-                f"**{vn(cao_nhat['giam_sat_tren_suc_chua'])} % sức chứa cửa sổ** và "
-                f"**{vn(cao_nhat['giam_sat_tren_tai'])} % tổng tải của cửa sổ đó**.")
-
-    vb(doc, "Quan sát màn hình ra-đa là hoạt động **song song và liên tục** của "
-            "kiểm soát viên, **không phải chuỗi tác vụ nối tiếp thực hiện lần lượt "
-            "cho từng tàu bay**. Kiểm soát viên quét toàn bộ màn hình trong một chu "
-            "kỳ, không nhân thời gian quét với số lượng mục tiêu hiển thị. Việc quy "
-            "đổi tuyến tính theo số tàu bay như mô hình hiện nay làm chỉ số **phình "
-            "lên ở các phân khu có mật độ hoạt động bay cao**, và phình càng mạnh "
-            "khi mật độ càng lớn.")
-    vb(doc, "**Khiếm khuyết này chưa được sửa.** Việc sửa đòi hỏi **chu kỳ quét "
-            "màn hình thực tế của kíp trực**, là số liệu phải do đơn vị khai "
-            "thác cung cấp; đề nghị tại mục V khoản 2. Trong khi chờ, số liệu "
-            "tại các bảng trên được giữ nguyên **kèm cảnh báo này**, không được "
-            "hiệu chỉnh bằng giá trị phỏng đoán.")
+    vb(doc, f"Chuyên gia vận hành đã xác nhận ngày 27 tháng 12 năm 2026 rằng chu "
+            f"kỳ quét màn hình có nghĩa là **với mỗi tàu bay, kiểm soát viên "
+            f"phải nhìn màn hình**; riêng tại đài kiểm soát tại sân thì ngoài "
+            f"màn hình giám sát còn **phải nhìn đường cất hạ cánh**. Do đó cách "
+            f"tính hiện nay - hai tác vụ giám sát ({ds_gs}) cho mỗi tàu bay "
+            f"trong mỗi cửa sổ {vn(cua_so_s / 60, 0)} phút - là **đúng bản chất "
+            f"khai thác**, và mô hình **không** bị thổi phồng ở khoản này.")
+    vb(doc, "Hệ quả ngược lại cũng được ghi nhận: vì đài kiểm soát tại sân còn "
+            "phải quan sát trực tiếp đường cất hạ cánh mà bộ mã tác vụ trước đây "
+            "không có mục nào phản ánh, **tải của các vị trí trực tại đài kiểm "
+            "soát tại sân đang bị tính THIẾU, không phải thừa**. Mã tác vụ "
+            "RUNWAY_VISUAL_SCAN đã được bổ sung ngày 27 tháng 12 năm 2026 để ghi "
+            "nhận công tác này, nhưng **chưa có đơn giá thời gian** - đề nghị tại "
+            "mục V khoản 2. Trong khi chờ, mã này **chưa đóng góp vào bất kỳ con "
+            "số nào** và mọi số liệu của đài kiểm soát tại sân vẫn là **cận "
+            "dưới**.")
 
     # ---- Tac vu don RUNWAY_SEQUENCE — DA SUA 26/12/2026 --------------------
     # KHONG ghi "chua sua": bo tinh da loc tac vu nay theo vi tri truc, va moi
     # con so trong bao cao nay DA phan anh ban da sua. Moi con so duoi day doc
     # tu ket qua chay that, khong go tay.
     tieu_de_tieu_muc(
-        doc, "c) Tác vụ sắp xếp đường cất hạ cánh gán cho cả phân khu đường "
+        doc, "b) Tác vụ sắp xếp đường cất hạ cánh gán cho cả phân khu đường "
              "dài (ĐÃ KHẮC PHỤC)")
     don_gia_rs = X["don_gia"].get("RUNWAY_SEQUENCE")
     vb(doc, f"Trước ngày 26 tháng 12 năm 2026, tác vụ "
@@ -1177,60 +1366,38 @@ def phan_IV(doc, D, X, stt_bang: int):
             "2026 có chứa số hạng độn này ở các phân khu kiểm soát đường dài, "
             "nên **không so sánh trực tiếp được** với báo cáo này.")
 
-    tieu_de_tieu_muc(doc, "d) Đánh giá chung")
-    vb(doc, "Trong hai khiếm khuyết nêu trên, **một đã được khắc phục** (tác vụ "
-            "độn, điểm c) và **một vẫn còn** (công tác giám sát tính tuyến tính "
-            "theo số tàu bay, điểm b). Khiếm khuyết còn lại làm **sai độ lớn** "
-            "của chỉ số theo hướng **thổi lên**, và thổi **mạnh hơn ở các đơn "
-            "vị có mật độ hoạt động bay cao**. Nó **không** làm sai chiều của "
-            "kết luận so sánh, nhưng **chưa cho phép dùng giá trị tuyệt đối làm "
-            "căn cứ định biên**. Xin nhắc lại: vấn đề nằm ở **độ lớn**, không "
-            "nằm ở việc chỉ số vượt quá 100 % - phần vượt 100 % là thiếu hụt "
-            "nhân lực đo được và là đại lượng cần giữ.")
+    tieu_de_tieu_muc(doc, "c) Đánh giá chung")
+    vb(doc, "Khiếm khuyết nêu tại điểm b **đã được khắc phục**, và toàn bộ số "
+            "liệu trong báo cáo này đã phản ánh bản đã sửa. Sau khi rút lại "
+            "khẳng định về công tác giám sát (xem đính chính tại điểm a), "
+            "**không còn khiếm khuyết nào của công thức làm thổi độ lớn chỉ "
+            "số**.")
+    vb(doc, f"Điều còn hạn chế là **bằng chứng của bộ trọng số**: "
+            f"{X['n_tro_ngai']}/{X['n_tac_vu']} đơn giá tác vụ vẫn ở mức giả "
+            f"định, chưa đo thực tế trên kiểm soát viên không lưu Việt Nam. Vì "
+            f"mọi cơ sở dùng chung một bộ trọng số nên **so sánh tương đối** "
+            f"giữa các cơ sở vẫn đứng vững, nhưng **giá trị tuyệt đối chưa đủ "
+            f"căn cứ để định biên**. Xin nhắc lại: việc chỉ số vượt quá 100 % "
+            f"**không** phải là lỗi - phần vượt 100 % là thiếu hụt nhân lực đo "
+            f"được và là đại lượng cần giữ.")
+    vb(doc, "Riêng với **đài kiểm soát tại sân**, số liệu là **cận dưới**: công "
+            "tác quan sát trực tiếp đường cất hạ cánh chưa có đơn giá, và kịch "
+            "bản chưa mô phỏng giai đoạn lăn bánh nên tải của vị trí kiểm soát "
+            "mặt đất đo được gần bằng không. **Không được kết luận đài kiểm soát "
+            "tại sân nhàn** từ các bảng trên.")
 
-    tieu_de_tieu_muc(doc, "đ) Ảnh hưởng tới kết luận của báo cáo")
-    hang = []
-    for d in v100:
-        hang.append([
-            d["ten"], d["ksvkl"], vn(d["dinh_chua_kep"]), d["tau_cua_so_dinh"],
-            vn(d["giam_sat_s"], 0), vn(d["giam_sat_tren_suc_chua"]),
-            vn(d["dinh_bo_giam_sat"]),
-        ])
-    stt_bang = chen_bang(
-        doc, stt_bang,
-        "Mức độ ảnh hưởng của số hạng giám sát tới các đơn vị có chỉ số vượt 100 %",
-        ["Đơn vị", "KSVKL", "ATWI đỉnh (%)",
-         "Số tàu bay trong cửa sổ đỉnh", "Công giám sát trong cửa sổ đỉnh (giây)",
-         "Tỷ lệ công giám sát trên sức chứa (%)",
-         "ATWI đỉnh nếu loại bỏ hoàn toàn số hạng giám sát (%)"],
-        hang, [26, 10, 16, 15, 16, 16, 19],
-        ["trai", "giua", "phai", "phai", "phai", "phai", "phai"], co=10.0,
-        ghi_chu="Cột ATWI đỉnh là giá trị THẬT, không bị kẹp trần (phép kẹp "
-                "150 % đã gỡ bỏ ngày 26/12/2026). Cột cuối là CẬN DƯỚI (loại bỏ "
-                "hoàn toàn công tác giám sát khỏi công thức), không phải giá trị "
-                "đúng. Giá trị đúng nằm giữa cột cuối và cột ATWI đỉnh, tuỳ "
-                "phương án hiệu chỉnh được lựa chọn.")
-    con_vuot = [d for d in v100
-                if (d["dinh_bo_giam_sat"] or 0) >= ng["highMax"]]
-    vb(doc, f"Vì số hạng giám sát tỷ lệ thuận với số tàu bay, **một phần chênh lệch "
-            f"giữa phân khu kiểm soát đường dài và đài kiểm soát tại sân là do "
-            f"phương pháp tính, không phải do chênh lệch tải thực tế**. Do đó:")
-    gach_dau_dong(
-        doc,
-        "**Các giá trị tuyệt đối trong các bảng kết quả tại mục II chưa được "
-        "dùng làm căn cứ định biên.**")
-    gach_dau_dong(
-        doc,
-        "Chỉ các **so sánh tương đối** giữa các cơ sở, các khung giờ và **cơ cấu "
-        "luồng bay** (tỷ trọng quá cảnh, tính từ đếm chuyến bay thực tế, không phụ "
-        "thuộc trọng số tác vụ) là có giá trị tham khảo.")
-    gach_dau_dong(
-        doc,
-        f"Kết luận định tính vẫn đứng vững: ngay cả khi **loại bỏ hoàn toàn** số "
-        f"hạng giám sát, vẫn còn **{len(con_vuot)}/{len(v100)} phân khu** có chỉ số "
-        f"đỉnh từ {vn(ng['highMax'], 0)} % trở lên"
-        + (f" ({'; '.join(d['ten'] + ' ' + vn(d['dinh_bo_giam_sat']) + ' %' for d in con_vuot)})"
-           if con_vuot else "") + ".")
+    # TIEU MUC "d) Anh huong toi ket luan cua bao cao" DA DUOC GO 27/12/2026.
+    #
+    # Toan bo tieu muc do dung tren khang dinh sai: no co mot bang voi cot "ATWI
+    # dinh neu LOAI BO HOAN TOAN so hang giam sat", va mot gach dau dong ket
+    # luan "ngay ca khi loai bo hoan toan so hang giam sat van con N phan khu
+    # vuot nguong". Chuyen gia van hanh da xac nhan cong tac giam sat tinh theo
+    # tung tau bay la DUNG, nen phep "loai bo so hang giam sat" khong con la mot
+    # phep do canh tranh — no chi la viec xoa bot tai co that.
+    #
+    # Phan noi dung VAN DUNG cua tieu muc nay (gia tri tuyet doi chua du can cu
+    # dinh bien, chi so sanh tuong doi moi dung duoc) da duoc chuyen len diem c.
+    # KHONG them han che moi nao vao cho trong nay.
 
     # ---------------- 2. Nguon du lieu vung troi ----------------
     # Muc NAY LA MOI (26/12/2026): nguoi dung cung cap bo KMZ chinh thuc
@@ -1304,6 +1471,16 @@ def phan_IV(doc, D, X, stt_bang: int):
     # cho ra 2 trong khi chi co 1 cang (Dien Bien) dung vong tron thay the.
     # Day dung la kieu nham da lam ban truoc ghi "7 san dung vong tron".
     n_vong_tron = len(san_vt)
+    # Ty trong HIEP DONG trong tai cua tung vi tri PLC, do tu `atwi_result.json`
+    # cua chinh lan chay nay (`bao_cao_atwi_thang11.tinh()` dung san o khoa
+    # `bang_chung[<ma>]["plc"]`). Dung cho khoan "tai PLC la can duoi" o duoi.
+    tt_plc = sorted(q["ty_trong_pct"] for v in D["bang_chung"].values()
+                    for q in (v.get("plc") or [])
+                    if q.get("ty_trong_pct") is not None)
+    # Hai ho so phep do, doc tu tai lieu nguon chu khong go tay con so nao —
+    # xem `doc_do_nhay_hiep_dong()` / `doc_ra_soat_plc()`.
+    dnhd = D.get("do_nhay_hiep_dong") or {}
+    plc = D.get("ra_soat_plc") or {}
     hang_hc = [
         [f"Mô hình {mh['id']} phiên bản {mh['version']}, trạng thái {mh['status']}, "
          f"approvedForKpi = {mh['approvedForKpi']}",
@@ -1382,7 +1559,100 @@ def phan_IV(doc, D, X, stt_bang: int):
          f"hiện được xếp vào EC nhưng **chưa được đơn vị xác nhận**",
          "Xếp nhầm một mã tác vụ giữa EC và PLC không đổi tổng tải của cơ sở, "
          "nhưng đổi cách chia tải giữa hai vị trí trực - tức đổi kết luận về vị "
-         "trí nào là điểm nghẽn trong cùng một kíp. Đề nghị đơn vị xác nhận."]
+         "trí nào là điểm nghẽn trong cùng một kíp. Đề nghị đơn vị xác nhận."],
+        # --- Hai khoan ve HIEP DONG, bo sung 27/12/2026 -------------------
+        #
+        # Chuyen gia van hanh hoi: "danh gia the nao khi khong biet thoi diem
+        # nao nguoi ta thuc hien hiep dong". Hai khoan duoi tra loi hai nua cua
+        # cau hoi do: (a) phan hiep dong KHONG suy duoc tu quy dao, (b) do nhay
+        # cua chi so truoc gia thiet THOI DIEM. Ca hai deu co so lieu do that.
+        #
+        # Ty trong o khoan (a) DO TU `atwi_result.json` cua chinh lan chay nay
+        # (`tt_plc` tinh ngay truoc bang), khong go tay.
+        [f"Tải của vị trí kiểm soát viên hiệp đồng (PLC) chỉ gồm phần hiệp "
+         f"đồng **gắn với sự kiện lưu lượng**, tức việc chuyển giao tàu bay. "
+         f"Hiệp đồng thời tiết, hiệp đồng mở đóng vùng trời quân sự, hiệp đồng "
+         f"kỹ thuật, quản lý luồng không lưu, và **cuộc gọi đến từ đơn vị "
+         f"khác** đều không để lại dấu vết nào trong vết bay nên đang được "
+         f"tính bằng 0"
+         + (f". Đo trên {len(tt_plc)} vị trí hiệp đồng của các phân khu kiểm "
+            f"soát đường dài: phần hiệp đồng chiếm trung vị "
+            f"{vn(tt_plc[len(tt_plc) // 2])} phần trăm tải của vị trí đó, thấp "
+            f"nhất {vn(tt_plc[0])} và cao nhất {vn(tt_plc[-1])} phần trăm"
+            if tt_plc else ""),
+         "**Mọi số liệu của vị trí hiệp đồng là cận dưới.** Không quy được "
+         "thiếu hụt này thành một hệ số, vì chưa có nguồn nào cho biết tỷ lệ "
+         "giữa hiệp đồng gắn lưu lượng và hiệp đồng không gắn lưu lượng tại "
+         "Việt Nam. Hệ thống ghi âm điện thoại trực thoại có lưu từng cuộc "
+         "hiệp đồng và các bản trích lục đã có dấu thời gian từng cuộc, nhưng "
+         "hiện chỉ được trích xuất theo từng vụ việc để điều tra sự cố, chưa "
+         "có bản tổng hợp theo ca trực. Đề nghị đơn vị cho trích xuất theo ca "
+         "trực để có số liệu thật."],
+        # MOI CON SO O KHOAN NAY DOC TU `doc_do_nhay_hiep_dong()`, khong go tay.
+        # Ban truoc go tay "1,21" / "20,85" / "8 trên 45" ngay trong chuoi — dung
+        # tai thoi diem do, nhung se lang le sai khi phep do duoc chay lai.
+        ["Thời điểm kiểm soát viên thực hiện hiệp đồng không có trong dữ liệu. "
+         "Bộ tính đặt sự kiện hiệp đồng đúng vào lúc tàu bay cắt ranh giới "
+         "phân khu, trong khi thực tế kiểm soát viên hiệp đồng trước đó",
+         (f"Đã đo độ nhạy bằng cách dịch toàn bộ sự kiện hiệp đồng sớm 120, 180 "
+          f"và 300 giây trên cùng vết bay. Chỉ số trung bình lệch nhiều nhất "
+          f"{vn(dnhd['ATWI_mean']['lech_max'], 2)} phần trăm (trung vị "
+          f"{vn(dnhd['ATWI_mean']['trung_vi'], 2)}), thứ hạng mười cơ sở đầu "
+          f"bảng giữ nguyên, nên **kết luận xếp hạng không bị lật**. Nhưng phân "
+          f"vị 95 lệch trung vị {vn(dnhd['ATWI_p95']['trung_vi'], 2)} phần trăm "
+          f"(lớn nhất {vn(dnhd['ATWI_p95']['lech_max'], 2)}) và giá trị đỉnh "
+          f"lệch trung vị {vn(dnhd['ATWI_max']['trung_vi'], 2)} phần trăm (lớn "
+          f"nhất {vn(dnhd['ATWI_max']['lech_max'], 2)}), và "
+          f"{dnhd.get('doi_muc_n', 0)} trên {dnhd.get('tong_co_so', '-')} cơ sở "
+          f"đổi mức tải - nặng nhất nhảy {dnhd.get('bac_lon_nhat', '-')} bậc. "
+          f"Cột mức tải được phân từ giá trị đỉnh nên nó thừa hưởng trọn độ "
+          f"nhạy của chỉ số đó: **không công bố mức tải của một cơ sở như một "
+          f"kết luận chắc chắn nếu giá trị đỉnh của nó nằm sát ngưỡng**. Chi "
+          f"tiết và cách tái lập trong tài liệu {TEP_DO_NHAY.name}."
+          if dnhd.get("ATWI_max") else
+          f"**Chưa đọc được hồ sơ phép đo độ nhạy** ({TEP_DO_NHAY.name}) nên "
+          f"không dẫn được con số nào ở khoản này.")],
+        # --- Hai khoan ve vi tri HIEP DONG, doc tu `doc_ra_soat_plc()` -------
+        [(f"Rà soát tài liệu hướng dẫn khai thác (MANOP) của bốn cơ sở cho thấy "
+          f"mô hình mới phủ được {plc.get('co_ma', '-')} trên "
+          f"{plc.get('tong_nhom', '-')} nhóm nhiệm vụ mà MANOP giao cho vị trí "
+          f"kiểm soát viên hiệp đồng; **{plc.get('thieu_ma', '-')} nhóm không "
+          f"có mã tác vụ tương ứng**. Nhóm thiếu lớn nhất là **công tác khai "
+          f"thác hệ thống sắp xếp thứ tự tàu bay đến và đi (AMAN/DMAN)** - "
+          f"MANOP của Nội Bài, Tân Sơn Nhất và cả hai trung tâm đường dài đều "
+          f"giao việc này cho vị trí hiệp đồng. Ngoài ra mã "
+          f"{plc.get('ma_dem_bang_0', '-')} đã khai báo đơn giá nhưng bộ tính "
+          f"chưa có luật đếm nên đóng góp đúng 0 giây"
+          if plc.get("thieu_ma") else
+          "Chưa đọc được hồ sơ rà soát nhiệm vụ của vị trí hiệp đồng"),
+         (f"**Tải của kiểm soát viên hiệp đồng trong báo cáo này là cận dưới** - "
+          f"thực tế cao hơn, không thấp hơn. Không quy được thiếu hụt thành một "
+          f"hệ số vì chưa có nguồn cho biết trọng số của "
+          f"{plc.get('thieu_ma', '-')} nhóm còn thiếu. Kiến nghị: bổ sung mã "
+          f"tác vụ cho nhóm khai thác AMAN/DMAN và đo đơn giá trước khi dùng số "
+          f"liệu của vị trí hiệp đồng vào bất kỳ quyết định định biên nào. Chi "
+          f"tiết tại tài liệu {TEP_PLC.name}."
+          if plc.get("thieu_ma") else
+          f"Không dẫn được con số; xem {TEP_PLC.name}.")],
+        [(f"Tác vụ hiệp đồng chuyển giao kiểm soát (HANDOFF_COORD) đang dùng "
+          f"**một đơn giá duy nhất {vn(plc.get('don_gia_s'), 1)} giây mỗi lần "
+          f"cho {plc.get('co_che', '-')} cơ chế chuyển giao khác hẳn nhau**: "
+          f"hiệp đồng thoại qua hệ thống chuyển mạch thoại; hiệp đồng bằng băng "
+          f"phi diễn điện tử, hiệu lực từ {plc.get('bpd_tu', '-')}; và điện văn "
+          f"trao đổi dữ liệu giữa các cơ sở kiểm soát (AIDC) giữa hai trung tâm "
+          f"đường dài Hà Nội và Hồ Chí Minh, áp dụng từ {plc.get('aidc_tu', '-')}"
+          if plc.get("co_che") else
+          "Chưa đọc được hồ sơ rà soát ba cơ chế chuyển giao"),
+         (f"Chi phí thao tác của ba cơ chế xếp theo mô tả MANOP là thoại cao "
+          f"nhất, rồi băng phi diễn điện tử, rồi AIDC; nhưng **không tài liệu "
+          f"nào cho thời lượng từng cơ chế**. Khoản này chiếm khoảng "
+          f"{vn(plc.get('ty_trong_hiep_dong_pct'), 1)} phần trăm tải của nhóm "
+          f"vị trí hiệp đồng thuần, nên sai số ở đây tác động lớn. Kiến nghị: "
+          f"**tách thành ba mã với ba đơn giá riêng, gán theo cặp cơ sở**. Lưu "
+          f"ý cụm Tân Sơn Nhất hiện vẫn hoàn toàn hiệp đồng bằng thoại, nên hạ "
+          f"đơn giá chung sẽ làm chỉ số của Tân Sơn Nhất thấp giả."
+          if plc.get("co_che") else
+          f"Không dẫn được con số; xem {TEP_PLC.name}.")],
     ] + ([
         [f"Khu vực kiểm soát tiếp cận dùng chung "
          f"({' - '.join(ten.get(k, k) for k in pkc_tv)}): một phân khu trực phụ "
@@ -1394,12 +1664,22 @@ def phan_IV(doc, D, X, stt_bang: int):
          f"đi tương ứng. Tải trong đa giác dùng chung được quy về cảng có điểm "
          f"quy chiếu gần nhất; đó là quy ước báo cáo để quy tải về từng cảng, "
          f"không phải sự thật khai thác. Đề nghị đơn vị xác nhận biên chế."],
-    ] if pkc_tv else []) + [
+    ] if pkc_tv else []) + ([
+        # Bo cuc nhieu ngay thi khoan "chi 01 ngay" KHONG con dung — thay bang
+        # han che con lai that cua bo 30 ngay: moi ngay la mot lan chay doc lap
+        # tren ke hoach bay, khong phai ban ghi giam sat that.
+        ["Số liệu là kết quả mô phỏng fast-time dựng từ kế hoạch bay, không phải "
+         "bản ghi giám sát thực tế của hệ thống ATM",
+         "Lưu lượng và quỹ đạo bám theo kế hoạch bay nên không có chậm chuyến "
+         "đột xuất, không có bay vòng chờ do thời tiết, không có hoạt động bay "
+         "quân sự xen kẽ. Phân bố cả tháng vì vậy phản ánh cơ cấu lưu lượng "
+         "theo kế hoạch, chưa phản ánh biến động khai thác ngoài kế hoạch."],
+    ] if (D.get("bo_cuc") == "nhieu_ngay") else [
         [f"Phạm vi chỉ gồm 01 ngày ({_gio_ngan(tp.get('thoi_diem_goc_UTC'))} giờ "
          f"quốc tế), không phải cả tháng 11 năm 2026",
          "Một ngày cao điểm cho biết giá trị đỉnh, không cho biết tần suất lặp lại "
          "của đỉnh - trong khi định biên phải căn cứ vào tần suất."],
-    ]
+    ])
     stt_bang = chen_bang(
         doc, stt_bang, "Tổng hợp các hạn chế của số liệu và ảnh hưởng tới quyết định",
         ["TT", "Điều chưa chắc chắn", "Ảnh hưởng tới quyết định"],
@@ -1498,36 +1778,18 @@ def phan_IV(doc, D, X, stt_bang: int):
             "Khiếm khuyết nằm ở **chỉ số dùng để xếp hạng**, không nằm ở dữ "
             "liệu đầu vào.")
 
-    # ---------------- 6. Kien nghi ra soat mo hinh ----------------
-    tieu_de_muc(doc, "6. Kiến nghị rà soát mô hình")
-    vb(doc, "Để khắc phục hai khiếm khuyết nêu tại khoản 1 (công tác giám sát "
-            "tính tuyến tính theo số tàu bay, và tác vụ sắp xếp đường cất hạ "
-            "cánh gán cho cả phân khu đường dài), kính đề nghị xem xét ba "
-            "phương án hiệu chỉnh sau:")
-    tieu_de_tieu_muc(doc, "a) Phương án 1 - chi phí giám sát cố định theo cửa sổ")
-    vb(doc, f"Gán cho công tác giám sát một chi phí **cố định cho mỗi cửa sổ "
-            f"{vn(cua_so_s / 60, 0)} phút**, không nhân với số tàu bay. Phương án "
-            f"này phản ánh đúng bản chất quét toàn màn hình theo chu kỳ, dễ thực "
-            f"hiện nhất, nhưng xoá hoàn toàn ảnh hưởng của mật độ hoạt động bay.")
-    tieu_de_tieu_muc(doc, "b) Phương án 2 - chi phí cố định cộng gia số nhỏ theo "
-                          "số tàu bay")
-    vb(doc, f"Giữ một chi phí nền cố định cho mỗi cửa sổ, cộng thêm một gia số nhỏ "
-            f"cho mỗi tàu bay vượt quá một ngưỡng mật độ nhất định. Phương án này "
-            f"vừa giữ được quan hệ giữa mật độ và tải, vừa không để chỉ số tăng "
-            f"tuyến tính không giới hạn như hiện nay (đang là {vn(gs_moi_tau)} giây "
-            f"cho mỗi tàu bay trong mỗi cửa sổ).")
-    tieu_de_tieu_muc(doc, "c) Phương án 3 - tách riêng tải thao tác và tải nhận thức")
-    vb(doc, "Tính thành hai chỉ số độc lập: **tải thao tác** (huấn lệnh, hiệp đồng, "
-            "xử lý xung đột - đo được bằng thời gian) và **tải nhận thức** (giám "
-            "sát, theo dõi, dự báo - đánh giá theo thang mật độ và độ phức tạp của "
-            "luồng bay, không quy đổi ra giây). Đây là phương án đúng về phương pháp "
-            "luận nhất nhưng đòi hỏi sửa cả đặc tả mô hình.")
-    vb(doc, "**Kính đề nghị Tổng công ty chỉ đạo cung cấp số liệu thực tế về chu kỳ "
-            "quét màn hình của kíp trực** (thời gian một chu kỳ quét, số lần quét "
-            "trong một đơn vị thời gian, cách kíp trực phân chia nhiệm vụ giám sát "
-            "giữa các vị trí) để hiệu chỉnh tham số cho một trong ba phương án nêu "
-            "trên. Không có số liệu này thì mọi phương án hiệu chỉnh đều vẫn là "
-            "giả định.")
+    # KHOAN 6 "Kien nghi ra soat mo hinh" DA DUOC GO 27/12/2026.
+    #
+    # Toan bo khoan do la BA PHUONG AN HIEU CHINH cho mot khiem khuyet KHONG CO
+    # THAT: (1) chi phi giam sat co dinh theo cua so, (2) chi phi co dinh cong
+    # gia so nho, (3) tach tai thao tac / tai nhan thuc. Ca ba deu nham "sua"
+    # viec tinh giam sat theo tung tau bay — ma chuyen gia van hanh da xac nhan
+    # cach tinh do la DUNG. Giu lai thi bao cao se de nghi Tong cong ty bo cong
+    # suc hieu chinh mot cong thuc dang dung.
+    #
+    # Muc IV nay con DUNG NAM khoan, danh so lien tuc 1..5. KHONG them khoan moi
+    # nao de bu vao cho trong. De nghi THAT SU con lai — do don gia tac vu va
+    # don gia cong tac nhin duong CHC — nam o muc V khoan 2.
     return stt_bang
 
 
@@ -1548,12 +1810,31 @@ def phan_V(doc, D, X):
             f"định biên, do mô hình đang ở trạng thái {mh['status']} với cờ "
             f"approvedForKpi = {mh['approvedForKpi']}.")
 
-    tieu_de_muc(doc, "2. Về hiệu chỉnh trọng số tác vụ và chu kỳ quét màn hình")
+    tieu_de_muc(doc, "2. Về hiệu chỉnh trọng số tác vụ")
     vb(doc, f"Chỉ đạo đơn vị chuyên môn **đo và cung cấp số liệu thực tế** về thời "
-            f"gian thao tác của {X['n_tac_vu']} tác vụ kiểm soát (hiện "
-            f"{X['n_tro_ngai']}/{X['n_tac_vu']} trọng số đều ở mức giả định) và về "
-            f"**chu kỳ quét màn hình của kíp trực**, làm cơ sở hiệu chỉnh mô hình "
-            f"theo một trong ba phương án nêu tại mục IV khoản 4.")
+            f"gian thao tác của {X['n_tac_vu']} tác vụ kiểm soát - hiện "
+            f"{X['n_tro_ngai']}/{X['n_tac_vu']} trọng số đều ở mức giả định, nguồn "
+            f"system_seed, chưa đo trên kiểm soát viên không lưu Việt Nam. Đây là "
+            f"hạn chế duy nhất còn lại ngăn việc dùng **giá trị tuyệt đối** của "
+            f"chỉ số làm căn cứ định biên.")
+    vb(doc, "Trong đó, **cần nhất** là đơn giá của tác vụ **quan sát trực tiếp "
+            "đường cất hạ cánh (RUNWAY_VISUAL_SCAN)** - tác vụ mới bổ sung ngày "
+            "27 tháng 12 năm 2026 sau khi chuyên gia vận hành xác nhận kiểm soát "
+            "viên tại đài kiểm soát tại sân, ngoài việc nhìn màn hình giám sát, "
+            "còn phải nhìn đường cất hạ cánh. Tác vụ này **hiện chưa có đơn giá "
+            "và chưa đóng góp vào bất kỳ con số nào**, nên mọi số liệu của đài "
+            "kiểm soát tại sân trong báo cáo đều là **cận dưới**. Để tính được, "
+            "cần hai số liệu:")
+    gach_dau_dong(
+        doc,
+        "**Thời lượng** một lần quan sát đường cất hạ cánh cho mỗi tàu bay "
+        "(giây);")
+    gach_dau_dong(
+        doc,
+        "**Phạm vi đếm** - số tàu bay nằm trong tầm quan sát đường cất hạ cánh. "
+        "Dữ liệu vết bay hiện có không xác định được phạm vi này; đề nghị cho ý "
+        "kiến chọn một trong hai cách: đếm theo số tàu bay trong khu vực kiểm "
+        "soát tại sân, hoặc đếm theo số lần cất cánh và hạ cánh.")
 
     tieu_de_muc(doc, "3. Về bổ sung dữ liệu còn thiếu")
     # Dem CANG HANG KHONG (`san_ap_dung`), KHONG dem DON VI (`dn`): mot cang
@@ -1585,11 +1866,23 @@ def phan_V(doc, D, X):
 
     tieu_de_muc(doc, "4. Về mở rộng phạm vi đánh giá")
     n_kb = len(list((GOC / "FTS Server" / "data").glob("kich_ban_toan_quoc_2026*.json")))
-    vb(doc, f"Cho phép **mở rộng đánh giá đủ {n_kb} ngày của tháng 11 năm 2026** "
-            f"(kịch bản đã được sinh đầy đủ cho cả {n_kb} ngày, mới chạy mô phỏng "
-            f"và tính chỉ số cho 01 ngày cao điểm). Một ngày cao điểm chỉ cho biết "
-            f"giá trị đỉnh, trong khi công tác định biên phải căn cứ vào **tần suất "
-            f"lặp lại của đỉnh** trong cả tháng.")
+    ds_ngay_v = D.get("ds_ngay") or []
+    if D.get("bo_cuc") == "nhieu_ngay" and ds_ngay_v:
+        vb(doc, f"Phạm vi **{len(ds_ngay_v)} ngày của tháng 11 năm 2026 đã chạy "
+                f"xong**, nên kiến nghị mở rộng không còn đặt ra với tháng này. "
+                f"Kiến nghị tiếp theo là **đối chiếu phân bố cả tháng tại mục II "
+                f"khoản 5 với số liệu khai thác thực tế** (bản ghi giám sát, nhật "
+                f"ký kíp trực, bảng phân ca hiện hành) để kiểm chứng xem các khung "
+                f"giờ mà mô hình chỉ ra có trùng với khung giờ mà kíp trực đang "
+                f"thực sự thấy căng hay không. Đây là phép đối chứng rẻ nhất và "
+                f"cũng là phép đối chứng duy nhất có thể làm **trước khi** đo đơn "
+                f"giá tác vụ.")
+    else:
+        vb(doc, f"Cho phép **mở rộng đánh giá đủ {n_kb} ngày của tháng 11 năm "
+                f"2026** (kịch bản đã được sinh đầy đủ cho cả {n_kb} ngày, mới "
+                f"chạy mô phỏng và tính chỉ số cho 01 ngày cao điểm). Một ngày cao "
+                f"điểm chỉ cho biết giá trị đỉnh, trong khi công tác định biên "
+                f"phải căn cứ vào **tần suất lặp lại của đỉnh** trong cả tháng.")
 
     doan(doc, "", sau=6.0)
     vb(doc, "Trên đây là báo cáo kết quả đánh giá tải công việc kiểm soát viên "
@@ -1657,10 +1950,22 @@ def main(argv=None):
 
     # ---- Phan the thuc dau van ban ----
     khoi_dau_van_ban(doc, nam_ky)
+    # Trich yeu phai noi dung PHAM VI THAT. Bo cuc nhieu ngay ma van de "ngay
+    # cao diem <ngay>" thi nguoi doc hieu bao cao chi do mot ngay, trong khi moi
+    # con so trong do la cua ca thang — va `ngay` o day lai la ngay THAM CHIEU
+    # cua phan ra tac vu, khong phai ngay cao diem.
+    ds_ngay_tr = D.get("ds_ngay") or []
+    if D.get("bo_cuc") == "nhieu_ngay" and ds_ngay_tr:
+        d0 = dt.datetime.strptime(ds_ngay_tr[0], "%Y-%m-%d")
+        d1 = dt.datetime.strptime(ds_ngay_tr[-1], "%Y-%m-%d")
+        pham_vi = (f"trên hệ thống mô phỏng fast-time - {len(ds_ngay_tr)} ngày, "
+                   f"từ {d0.strftime('%d/%m/%Y')} đến {d1.strftime('%d/%m/%Y')}")
+    else:
+        pham_vi = ("trên hệ thống mô phỏng fast-time - ngày cao điểm "
+                   + (ngay.strftime("%d/%m/%Y") if ngay else "—"))
     khoi_ten_loai(doc, [
         "Kết quả đánh giá tải công việc kiểm soát viên không lưu (ATWI)",
-        "trên hệ thống mô phỏng fast-time - ngày cao điểm "
-        + (ngay.strftime("%d/%m/%Y") if ngay else "—"),
+        pham_vi,
     ])
     doan(doc, "Kính gửi: Tổng giám đốc Tổng công ty Quản lý bay Việt Nam.",
          co=CO_ND, thut=1.0, sau=12.0)

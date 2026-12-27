@@ -156,28 +156,37 @@ def test_a_ctr_uu_tien_hon_phan_khu_acc(tach):
             assert not any(m["callsign"].startswith("CTR") for m in mau[khoa])
 
 
-def test_a_8nm_cat_bot_mau(goc, vet_bay, bo_tma, icao_tach):
-    """Khi mot san bay duoc xep la phan khu tiep can, doan trong 8 NM cach
-    them CHC phai bi loai — va KHONG duoc day sang TMA hay ACC."""
+def test_a_8nm_chia_lai_mau_chu_khong_vut_mau(goc, vet_bay, bo_tma, icao_tach):
+    """Xep mot san bay DA TACH TWR/APP vao nhom trung tam tiep can thi diem
+    chuyen giao 8 NM chi CHIA LAI mau giua hai nhanh, KHONG lam mat mau nao.
+
+    Truoc 27/12/2026 test nay khoa dung hanh vi sai: no doi `mau_cat_8nm > 0`
+    va `mau_da_gan` GIAM di — tuc coi phep cat la phep VUT BO. Thuc te 8 NM la
+    diem chuyen giao APP -> TWR nen tong so mau phai GIU NGUYEN."""
     bo_ctr = T.BoGanCTR("chinh")
     from gan_sector import BoGanSector
 
     bo_sector = BoGanSector()
     nguong = T.nap_nguong_chc()
     assert "VVTS" in nguong, "thieu runway_geometry/VVTS.json da xac thuc"
+    assert "VVTS" in icao_tach, "VVTS phai duoc tach TWR/APP"
     tam0, _ = T.tam_cat_8nm(set(), nguong, T.nap_arp())
     tam1, ng1 = T.tam_cat_8nm({"VVTS"}, nguong, T.nap_arp())
     assert "them duong CHC da xac thuc" in ng1["VVTS"]
-    _m0, p0 = T.gan_co_so(vet_bay, bo_ctr, bo_sector, tam0, 8.0, set(), "ctr",
-                          bo_tma=bo_tma, icao_tach=icao_tach)
+    m0, p0 = T.gan_co_so(vet_bay, bo_ctr, bo_sector, tam0, 8.0, set(), "ctr",
+                         bo_tma=bo_tma, icao_tach=icao_tach)
     m1, p1 = T.gan_co_so(vet_bay, bo_ctr, bo_sector, tam1, 8.0, {"VVTS"}, "ctr",
                          bo_tma=bo_tma, icao_tach=icao_tach)
-    assert p1["tk"]["mau_cat_8nm"] > 0
-    assert p1["tk"]["mau_da_gan"] < p0["tk"]["mau_da_gan"]
-    assert not m1.get("VVTS-TWR")
-    for khoa in m1:
-        assert not any(m["callsign"].startswith("CTR") for m in m1[khoa]), (
-            "mau bi cat 8 NM da bi day sang mot co so khac thay vi bi loai")
+    assert p1["tk"]["mau_cat_8nm"] == 0, (
+        "VVTS co vi tri truc TWR nen khong mau nao duoc phep bi vut di")
+    assert p1["tk"]["mau_da_gan"] == p0["tk"]["mau_da_gan"], (
+        "tong so mau da gan phai GIU NGUYEN — diem chuyen giao chia lai, "
+        "khong vut bo")
+    # Ba tau bay CTR0..2 o 1 000 ft ngay tren ARP: trong 8 NM nen van phai thuoc
+    # dai kiem soat tai san o CA hai cach gan.
+    for m in (m0, m1):
+        ctr = {x["callsign"] for x in m.get("VVTS-TWR", [])}
+        assert {"CTR0", "CTR1", "CTR2"} <= ctr, sorted(ctr)
 
 
 # ==========================================================================
@@ -316,8 +325,13 @@ def test_d_tach_twr_app_dung_so_ksvkl(goc):
     # quoc te (5 vi tri) — Dien Bien 2 chuyen/ngay co bien che ngang Da Nang,
     # va dong `VVDB-APP` luon la "khong do duoc" vi Dien Bien khong co da giac
     # vung tiep can nao.
+    # VVCI DA VAO nhom nay (nguoi dung xac nhan 27/12/2026): Cat Bi la Trung tam
+    # tiep can tai san voi vung troi gom CA Cat Bi lan Van Don, bien che APP 2 +
+    # TWR 2 = 4 KSVKL. Co ca hai nhom vi tri nen duoc tach `VVCI-TWR`/`VVCI-APP`
+    # — va chinh phep tach do moi lam phep cat 8 NM co y nghia (trong 8 NM ve
+    # TWR, ngoai 8 NM ve APP).
     assert {c.icao_truc for c in ds if c.loai == "san_bay_app"} == {
-        "VVTS", "VVNB", "VVDN", "VVCR", "VVPQ"}
+        "VVTS", "VVNB", "VVDN", "VVCR", "VVPQ", "VVCI"}
     assert theo_khoa["VVDB"].la_don_vi_la and theo_khoa["VVDB"].so_ksvkl == 2
     assert "VVDB-TWR" not in theo_khoa and "VVDB-APP" not in theo_khoa
 
@@ -327,7 +341,11 @@ def test_d_tach_twr_app_dung_so_ksvkl(goc):
     # chia 03 phan khu: Arrival Tan Son Nhat (ARR TSN), Terminal (TMC TSN),
     # Approach Phu Quoc (APP PQ)" — hai vi tri APP PQ thuoc VVPQ) va MANOP
     # APP/TWR Noi Bai PB04 muc 2.2.1 tr.12.
-    SO_APP = {"VVTS": 4, "VVNB": 4, "VVDN": 2, "VVCR": 2, "VVPQ": 2}
+    #
+    # VVNB = 3 chu khong phai 4 (nguoi dung xac nhan 27/12/2026): Noi Bai co 2
+    # vi tri DIEU HANH (ARR + TMC) nhung chi 1 vi tri HIEP DONG DUNG CHUNG cho
+    # ca hai, trong khi Tan Son Nhat co du 2 cap EC+PLC rieng.
+    SO_APP = {"VVTS": 4, "VVNB": 3, "VVDN": 2, "VVCR": 2, "VVPQ": 2}
     for icao in ("VVTS", "VVNB", "VVDN", "VVCR", "VVPQ"):
         gop, twr, app = (theo_khoa[icao], theo_khoa[f"{icao}-TWR"],
                          theo_khoa[f"{icao}-APP"])
@@ -352,8 +370,21 @@ def test_d_tach_twr_app_dung_so_ksvkl(goc):
         assert not any("-app" in v for v in twr.vi_tri), twr.vi_tri
         assert set(app.vi_tri) & set(twr.vi_tri) == set()
 
-    # San chi co MOT nhom vi tri thi KHONG tach — giu nguyen mot dong
-    for icao in ("VVCI", "VVVD", "VVBM", "VVPB"):
+    # Cat Bi: tach TWR/APP nhung KHONG co vi tri GCU, nen kiem rieng.
+    ci_gop, ci_twr, ci_app = (theo_khoa["VVCI"], theo_khoa["VVCI-TWR"],
+                              theo_khoa["VVCI-APP"])
+    assert ci_gop.la_don_vi_la is False
+    assert ci_twr.la_don_vi_la and ci_app.la_don_vi_la
+    assert (ci_twr.so_ksvkl, ci_app.so_ksvkl) == (2, 2), (
+        "nguoi dung xac nhan 27/12/2026: VVCI = APP 2 + TWR 2 = 4 KSVKL")
+    assert ci_gop.so_ksvkl == 4
+    assert not any(v.endswith("-gcu") for v in ci_twr.vi_tri), (
+        "Cat Bi chua tung khai bao vi tri GCU — neu them thi phai sua ca mau so")
+
+    # San chi co MOT nhom vi tri thi KHONG tach — giu nguyen mot dong.
+    # VVVD o day: Van Don CHI co mot vi tri truc la TWR (nguoi dung xac nhan
+    # 27/12/2026), vung tiep can cua no thuoc Trung tam tiep can Cat Bi.
+    for icao in ("VVVD", "VVBM", "VVPB"):
         assert theo_khoa[icao].loai == "san_bay"
         assert theo_khoa[icao].la_don_vi_la is True
         assert f"{icao}-APP" not in theo_khoa and f"{icao}-TWR" not in theo_khoa
@@ -420,6 +451,108 @@ def test_d_don_vi_gop_dem_chuyen_giao_o_muc_gop(goc, tach):
         "chuyen giao TWR -> APP noi bo bi dem thanh chuyen giao VAO san bay")
 
 
+def test_hiep_dong_mac_dinh_0_khong_doi_gi():
+    """`--hiep-dong-truoc-s 0` (mac dinh) phai tra ve DUNG danh sach dau vao.
+
+    Day la dieu khoan bao ve so lieu da cong bo: ai them tham so do nhay cung
+    khong duoc lam doi ket qua cua moi lan chay khong truyen tham so.
+    """
+    cg = {"VVHN-1": [100.0, 250.5, 900.0], "VVTS": [10.0]}
+    ra, tk = T.dich_som_hiep_dong(cg, 0.0, 0.0, 1000.0)
+    assert ra == cg
+    assert tk["so_su_kien_roi_ngoai_ban_ghi"] == 0
+    assert tk["so_su_kien_giu_lai"] == 4
+    assert tk["tong_su_kien_truoc_khi_dich"] == 4
+
+
+def test_hiep_dong_dich_som_dung_n_giay():
+    """Moi moc phai lui DUNG N giay — khong lam tron, khong bo sot don vi."""
+    cg = {"A": [600.0, 900.0], "B": [1200.0]}
+    ra, tk = T.dich_som_hiep_dong(cg, 180.0, 0.0, 2000.0)
+    assert ra == {"A": [420.0, 720.0], "B": [1020.0]}
+    assert tk["hiep_dong_truoc_s"] == 180.0
+    assert tk["so_su_kien_roi_ngoai_ban_ghi"] == 0
+
+
+def test_hiep_dong_su_kien_roi_ngoai_ban_ghi_bi_cat_va_duoc_dem():
+    """Tau bay chuyen giao o phut thu 1 ma dich som 5 phut thi moc thanh AM.
+
+    Hai dieu khoan: (a) su kien do PHAI bi cat — de no lai se keo min_t cua
+    `analyze_recording_atwi` xuong va LECH TOAN BO luoi cua so, luc do ATWI doi
+    vi doi luoi chu khong vi tai dich cho; (b) so luong bi cat phai duoc DEM va
+    quy duoc ve tung don vi, khong am tham bo.
+    """
+    cg = {"SOM": [60.0, 120.0], "GIUA": [1000.0], "MUON": [3595.0]}
+    ra, tk = T.dich_som_hiep_dong(cg, 300.0, 0.0, 3600.0)
+    assert ra["SOM"] == [], "su kien am phai bi cat"
+    assert ra["GIUA"] == [700.0]
+    assert ra["MUON"] == [3295.0]
+    assert tk["so_roi_truoc_moc_dau"] == 2
+    assert tk["so_roi_sau_moc_cuoi"] == 0
+    assert tk["so_su_kien_roi_ngoai_ban_ghi"] == 2
+    assert tk["roi_theo_don_vi"] == {"SOM": 2}
+    assert tk["so_su_kien_giu_lai"] == 2
+    # Bat bien: giu + cat = tong, khong mat mat nao khong duoc ke
+    assert (tk["so_su_kien_giu_lai"] + tk["so_su_kien_roi_ngoai_ban_ghi"]
+            == tk["tong_su_kien_truoc_khi_dich"] == 4)
+
+
+def test_hiep_dong_moc_dau_ban_ghi_khong_phai_luon_bang_0():
+    """Nguong cat phai la `moc_t` CUA BAN GHI, khong phai hang so 0.
+
+    Vet bay cua du an bat dau o t cua rieng no; lay 0 lam nguong se de lot su
+    kien nam giua 0 va moc_t, va dung mot su kien nhu vay la du keo lech luoi.
+    """
+    cg = {"A": [10_000.0]}
+    ra, tk = T.dich_som_hiep_dong(cg, 300.0, 9_900.0, 20_000.0)
+    assert ra["A"] == [] and tk["so_roi_truoc_moc_dau"] == 1
+    assert tk["pham_vi_ban_ghi_giay"] == [9900.0, 20000.0]
+
+
+def test_hiep_dong_so_lan_khong_doi_khi_chay_that(goc, tmp_path):
+    """Chay THAT `main()` hai lan (0 s va 180 s) tren cung vet bay: so lan hiep
+    dong dua vao tinh phai BANG NHAU.
+
+    Day la dieu kien can de phep do do nhay co nghia: neu so lan doi thi hai
+    lan chay khac nhau o CA so luong lan CA thoi diem, va khong the quy chenh
+    lech ATWI cho rieng thoi diem duoc nua.
+    """
+    la, lo = T.nap_arp()["VVCI"]
+    bo_ctr = T.BoGanCTR(tep=T.TEP_CTR_20261221, nguon="chinh",
+                        ban_kinh_thay_the_nm=T.BAN_KINH_CHOT_NM)
+    tran = bo_ctr.vung["VVCI"].tran_ft
+    alt = (tran - 100.0) if tran else 2000.0
+    # Tau bay di tu 9 NM (ngoai diem chuyen giao 8 NM -> VVCI-APP) vao 5 NM
+    # (trong -> VVCI-TWR), duoi tran CTR. Lan cat ranh gioi roi vao GIUA ban
+    # ghi nen khong su kien nao bi dich ra ngoai o N = 180 s.
+    tep = tmp_path / "thu_20261129_0000.track.json"
+    tep.write_text(json.dumps({
+        "CATBI1": [[float(s), la + (9.0 - s / 3600.0 * 4.0) / 60.0, lo,
+                    alt, 200.0, 180.0] for s in range(0, 3600, 10)]}),
+        encoding="utf-8")
+    sl = {}
+    for n in (0.0, 180.0):
+        ra = tmp_path / f"kq{int(n)}"
+        assert T.main([
+            "--track", str(tep), "--thoi-diem-goc", "2026-11-29T00:00:00Z",
+            "--bo-vung-troi", "20261221", "--thu-muc-ket-qua", str(ra),
+            "--chi", "VVCI,VVCI-APP,VVCI-TWR", "--giu-ban-ghi-cu",
+            "--xoa-ban-ghi", "--khong-phat-hien-tiem-can",
+            "--hiep-dong-truoc-s", str(n)]) == 0
+        tp = json.loads((ra / "atwi_chi_so_thanh_phan.json")
+                        .read_text(encoding="utf-8"))
+        sl[n] = tp["do_nhay_hiep_dong"]
+        assert tp["tham_so"]["hiep_dong_truoc_s"] == n
+
+    assert sl[0.0]["tong_su_kien_truoc_khi_dich"] > 0, (
+        "vet bay thu khong sinh duoc lan chuyen giao nao — bai test rong")
+    assert (sl[0.0]["tong_su_kien_truoc_khi_dich"]
+            == sl[180.0]["tong_su_kien_truoc_khi_dich"]), (
+        "dich som lam DOI so lan chuyen giao — dang them/bot su kien chu khong "
+        "chi doi thoi diem")
+    assert sl[180.0]["so_su_kien_roi_ngoai_ban_ghi"] == 0
+
+
 def test_a_moc_cat_lui_ve_arp_khi_khong_co_them_chc(goc):
     """VVCI/VVVD khong co runway_geometry nao. Khong lui ve ARP thi toan bo
     mau cua hai san bi loai va hai phan khu tiep can Cat Bi - Van Don khong
@@ -436,27 +569,102 @@ def test_a_moc_cat_lui_ve_arp_khi_khong_co_them_chc(goc):
         "VVTS co them that ma lai lui ve ARP")
 
 
-def test_a_cat_bi_van_don_tinh_duoc_voi_vanh_khan(goc, bo_tma, icao_tach):
-    """Ket hop vong tron thay the 10 NM + cat 8 NM: vung tinh duoc cua
-    VVCI/VVVD la VANH KHAN 8-10 NM quanh ARP. Kiem bang ba moc khoang cach."""
+def test_a_diem_chuyen_giao_8nm_chia_doi_app_va_twr(goc, bo_tma, icao_tach):
+    """DIEU KHOAN CHONG TAI PHAT — phep cat 8 NM tung ap CUNG MOT CHIEU cho ca
+    APP lan TWR, nen `VVCI-TWR` ra 0 mau (sua 27/12/2026).
+
+    Vong 8 NM la DIEM CHUYEN GIAO, tuc ranh gioi CHIA DOI:
+        - TRONG 8 NM -> `VVCI-TWR` (dai kiem soat tai san);
+        - NGOAI 8 NM -> `VVCI-APP` (phan khu tiep can).
+    Khong duoc cat cung chieu, va KHONG duoc vut phan trong 8 NM di.
+    """
     from gan_sector import BoGanSector
 
     bo_ctr = T.BoGanCTR("chinh", ban_kinh_thay_the_nm=T.BAN_KINH_CHOT_NM)
     tam, _ = T.tam_cat_8nm({"VVCI"}, T.nap_nguong_chc(), bo_ctr.arp)
     la, lo = T.nap_arp()["VVCI"]
     alt = bo_ctr.tran_thay_the_ft - 100
+    assert "VVCI" in icao_tach, (
+        "VVCI phai duoc tach TWR/APP thi phep chia hai ben moi co nghia")
+    # Ca hai moc deu nam TRONG vong tron CTR thay the 10 NM, nen phep chia o day
+    # thuan tuy la chia hai ben diem chuyen giao, khong lan sang chuyen vung.
     vet = {}
-    for nhan, d_nm in (("TRONG8", 5.0), ("VANHKHAN", 9.0), ("NGOAI10", 14.0)):
+    for nhan, d_nm in (("TRONG8", 5.0), ("NGOAI8", 9.0)):
         vet[nhan] = [[float(s), la + d_nm / 60.0, lo, alt, 200.0, 180.0]
                      for s in range(0, 120, 10)]
     mau, phu = T.gan_co_so(vet, bo_ctr, BoGanSector(), tam, 8.0, {"VVCI"}, "ctr",
                            bo_tma=bo_tma, icao_tach=icao_tach)
-    duoc = {m["callsign"] for ds in mau.values() for m in ds}
-    assert "VANHKHAN" in duoc, "mau trong vanh khan 8-10 NM bi loai oan"
-    assert mau.get("VVCI") and all(m["callsign"] == "VANHKHAN"
-                                   for m in mau["VVCI"])
-    assert "TRONG8" not in duoc, "mau trong 8 NM (da chuyen giao TWR) van duoc tinh"
-    assert phu["tk"]["mau_cat_8nm"] == 12
+    thuoc = {m["callsign"]: khoa for khoa, ds in mau.items() for m in ds}
+
+    assert thuoc.get("TRONG8") == "VVCI-TWR", (
+        f"mau trong 8 NM phai ve dai kiem soat tai san, dang ve "
+        f"{thuoc.get('TRONG8')!r} — day chinh la loi da lam VVCI-TWR ra 0 mau")
+    assert thuoc.get("NGOAI8") == "VVCI-APP", (
+        f"mau ngoai 8 NM phai ve phan khu tiep can, dang ve "
+        f"{thuoc.get('NGOAI8')!r}")
+    assert phu["tk"]["mau_cat_8nm"] == 0, (
+        "VVCI co vi tri truc TWR nen khong mau nao duoc phep bi loai")
+    # Hai ben phai nhan DU so mau, khong ben nao bi hut
+    assert len(mau["VVCI-TWR"]) == 12 and len(mau["VVCI-APP"]) == 12
+
+
+def test_a_trong_8nm_nhung_tren_tran_ctr_ve_app_chu_khong_ve_twr(goc, bo_tma,
+                                                                 icao_tach):
+    """Vong 8 NM la ranh gioi NGANG; tran CTR da cong bo la ranh gioi DUNG.
+    Tau bay bay QUA PHIA TREN dai (trong 8 NM nhung tren tran CTR) la tai cua
+    tiep can, khong phai tai cua dai kiem soat tai san.
+
+    Khong co dieu khoan nay thi 156 mau / 6 tau bay bay qua trong
+    TOANQUOC-PEAK-20261129 bi do thanh tai cua TWR Cat Bi."""
+    from gan_sector import BoGanSector
+
+    bo_ctr = T.BoGanCTR(tep=T.TEP_CTR_20261221, nguon="chinh",
+                        ban_kinh_thay_the_nm=T.BAN_KINH_CHOT_NM)
+    tran = bo_ctr.vung["VVCI"].tran_ft
+    assert tran is not None, "CTR Cat Bi phai co tran do cao de chan theo chieu dung"
+    tam, _ = T.tam_cat_8nm({"VVCI"}, T.nap_nguong_chc(), bo_ctr.arp)
+    la, lo = bo_ctr.arp["VVCI"]
+    bo_tma20 = _bo_tma_20261221()
+    vet = {
+        "DUOI_TRAN": [[float(s), la + 5.0 / 60.0, lo, tran - 100.0, 200.0, 180.0]
+                      for s in range(0, 60, 10)],
+        "TREN_TRAN": [[float(s), la + 5.0 / 60.0, lo, tran + 1500.0, 250.0, 180.0]
+                      for s in range(0, 60, 10)],
+    }
+    mau, _phu = T.gan_co_so(vet, bo_ctr, BoGanSector(), tam, 8.0, {"VVCI"},
+                            "ctr", bo_tma=bo_tma20, icao_tach=icao_tach)
+    thuoc = {m["callsign"]: khoa for khoa, ds in mau.items() for m in ds}
+    assert thuoc.get("DUOI_TRAN") == "VVCI-TWR", thuoc.get("DUOI_TRAN")
+    assert thuoc.get("TREN_TRAN") == "VVCI-APP", (
+        f"tau bay bay qua phia tren dai lai thanh tai cua TWR: "
+        f"{thuoc.get('TREN_TRAN')!r}")
+
+
+def test_a_ctr_san_khac_thang_vung_tiep_can_dung_chung(goc, icao_tach):
+    """THU_TU_UU_TIEN phai duoc giu NGUYEN khi ap diem chuyen giao: mau nam
+    trong CTR Van Don phai ve VVVD, du da giac 'TMA CÁT BI' dung chung cung phu
+    len no va nay chi gan duoc cho VVCI.
+
+    Thieu dieu kien nay thi tai dai Van Don bi do het sang VVCI-APP (do duoc
+    tren TOANQUOC-PEAK-20261129: 44 mau)."""
+    from gan_sector import BoGanSector
+
+    bo_ctr = T.BoGanCTR(tep=T.TEP_CTR_20261221, nguon="chinh",
+                        ban_kinh_thay_the_nm=T.BAN_KINH_CHOT_NM)
+    bo_tma20 = _bo_tma_20261221()
+    assert "VVVD" not in bo_tma20.vung, (
+        "Van Don khong con vi tri APP nen khong duoc gan vung tiep can rieng")
+    tam, _ = T.tam_cat_8nm({"VVCI"}, T.nap_nguong_chc(), bo_ctr.arp)
+    la, lo = bo_ctr.arp["VVVD"]
+    alt = (bo_ctr.vung["VVVD"].tran_ft or 7000.0) - 100.0
+    vet = {"TAI_VAN_DON": [[float(s), la, lo, alt, 180.0, 90.0]
+                           for s in range(0, 60, 10)]}
+    mau, _phu = T.gan_co_so(vet, bo_ctr, BoGanSector(), tam, 8.0, {"VVCI"},
+                            "ctr", bo_tma=bo_tma20, icao_tach=icao_tach)
+    thuoc = {m["callsign"]: khoa for khoa, ds in mau.items() for m in ds}
+    assert thuoc.get("TAI_VAN_DON") == "VVVD", (
+        f"mau trong CTR Van Don lai ve {thuoc.get('TAI_VAN_DON')!r} — vung tiep "
+        f"can dung chung da nuot tai cua dai Van Don")
 
 
 # ==========================================================================
@@ -618,6 +826,42 @@ def test_ma_ban_ghi_dung_mau_cua_recordings_api():
     # ma thi nhanh sau de len ban ghi cua nhanh truoc.
     assert (T.ma_ban_ghi("VVTS-TWR", "20261226_120000")
             != T.ma_ban_ghi("VVTS-APP", "20261226_120000"))
+
+
+def test_ma_ban_ghi_khac_nhau_giua_hai_TIEN_TRINH():
+    """Hai tien trinh chay SONG SONG khong duoc tro ve cung mot ma ban ghi.
+
+    LOI DA XAY RA 27/12/2026: `dau_thoi_gian` chi co do phan giai MOT GIAY, nen
+    khi chay 30 ngay voi 4 tien trinh song song, cac tien trinh khoi dong trong
+    cung mot giay sinh ra ma ban ghi GIONG HET nhau cho cung mot co so, cung
+    ghi vao MOT thu muc trong `simulation_results/` roi de len nhau; ham san
+    pham doc cai con lai va tra ve KET QUA CUA NGAY KIA.
+
+    Hau qua do duoc: ngay 02/03/05 trung mot dau thoi gian, ngay 14-15 va 18-19
+    moi cap trung mot dau thoi gian khac. ACC Ha Noi ngay 02 va ngay 05 ra con
+    so GIONG HET nhau (mean 23,05 %, max 60,17 %); ACC Ha Noi phan khu 1 ngay 05
+    nhay len 81,71 % trong khi 14 ngay khac deu quanh 15 % voi cung luu luong.
+    KHONG mot dong ma nao bao loi — ket qua van du cot, van ra so.
+
+    Phep kiem goi ham tu mot TIEN TRINH KHAC (PID khac) voi CUNG tham so dau
+    vao, roi doi hai ma phai khac nhau.
+    """
+    import subprocess
+
+    ma_cha = T.ma_ban_ghi("VVHN-1", "20261226_120000")
+    ma_con = subprocess.run(
+        [sys.executable, "-c",
+         f"import sys; sys.path.insert(0, {str(REPO / 'FTS Server' / 'tools')!r});"
+         f"import tinh_atwi_moi_co_so as T;"
+         f"print(T.ma_ban_ghi('VVHN-1', '20261226_120000'))"],
+        capture_output=True, text=True, check=True, cwd=str(REPO)).stdout.strip()
+
+    from WebATM.server.recordings_api import RECORDING_ID_PATTERN
+    assert RECORDING_ID_PATTERN.match(ma_con), f"{ma_con} sai mau"
+    assert ma_cha != ma_con, (
+        f"Hai tien trinh tro ve CUNG mot ma ban ghi ({ma_cha}) cho cung mot co "
+        f"so va cung dau thoi gian — chay song song se ghi de len nhau. Xem "
+        f"TOKEN_TIEN_TRINH trong tinh_atwi_moi_co_so.py.")
 
 
 def test_ctr_gan_dung_mot_icao(goc):
@@ -786,7 +1030,10 @@ def test_vvcr_vvpq_khong_bi_cat_8nm(goc):
     vi_tri = read_positions()
     icao_cat = {p["icao"].upper() for p in vi_tri
                 if p.get("nhom") == "phan_khu_tiep_can"}
-    assert icao_cat == {"VVCI", "VVVD"}, (
+    # Chi con VVCI: nguoi dung xac nhan 27/12/2026 Cat Bi la Trung tam tiep can
+    # tai san phu trach vung troi CA Cat Bi lan Van Don, con Van Don chi co mot
+    # vi tri truc TWR nen khong phai mot phan khu tiep can rieng.
+    assert icao_cat == {"VVCI"}, (
         f"danh sach phan khu tiep can da doi: {sorted(icao_cat)}")
     for icao in ("VVCR", "VVPQ"):
         assert icao not in icao_cat
@@ -865,12 +1112,19 @@ def test_phan_vi_khop_numpy():
 #   VVCI, VVVD — HAI loi chong nhau trong phep phan giai ten -> ICAO:
 #       (1) `icao_co_app` truoc day duoc suy tu `loai == "san_bay_app"`, ma
 #           loai do CHI sinh ra khi san bay co CA vi tri APP lan vi tri khac
-#           (TWR/GCU). Cat Bi va Van Don CHI co vi tri APP nen khong bao gio
-#           duoc tach, do do khong bao gio nam trong `icao_co_app`, do do vung
-#           tiep can cua chung khong bao gio gan duoc.
+#           (TWR/GCU). Khi do Cat Bi va Van Don CHI co vi tri APP nen khong bao
+#           gio duoc tach, do do khong bao gio nam trong `icao_co_app`, do do
+#           vung tiep can cua chung khong bao gio gan duoc.
 #       (2) Rang buoc 1-1 loai bo moi da giac phu NHIEU san bay, trong khi
 #           `TMA CAT BI` phu dung hai san — va nguoi dung da xac nhan Cat Bi
 #           cung Van Don la MOT phan khu tiep can phu trach CA HAI san.
+#
+# CAU HINH DA DOI 27/12/2026 (nguoi dung xac nhan): Cat Bi la Trung tam tiep can
+# tai san, vung troi gom CA Cat Bi lan Van Don, bien che APP 2 + TWR 2 = 4 KSVKL;
+# Van Don CHI co mot vi tri truc TWR (2 KSVKL), khong co vi tri tiep can rieng.
+# Vi the `phanKhuChung` khong con can thiet — da giac 'TMA CÁT BI' nay chi gan
+# cho DUY NHAT VVCI, va tai tiep can cua Van Don tinh vao `VVCI-APP`. Rieng mau
+# nam trong CTR Van Don van phai ve `VVVD` theo THU_TU_UU_TIEN.
 #   VVRG — KHONG phai loi phan giai. Da giac `CTR RACH GIA` nap binh thuong
 #       (thuoc tinh `icao` ghi san 'VVRG'). Nguyen nhan la TRAN THAT 1 200 m
 #       (3 937 ft) cong voi viec kich ban ngay 29/11/2026 KHONG co chuyen bay
@@ -913,8 +1167,13 @@ def test_pham_vi_khoa_21_san_bay_2_acc_11_phan_khu(goc):
 
 def test_icao_co_app_doc_tu_vi_tri_truc_chu_khong_tu_loai_don_vi(goc):
     """Loi (1): `icao_co_app` phai la "san bay CO vi tri APP", khong phai "san
-    bay DUOC TACH TWR/APP". Cat Bi va Van Don chi co vi tri APP nen hai tap nay
-    KHAC nhau — va chinh cho khac nhau do tung lam mat VVCI/VVVD."""
+    bay DUOC TACH TWR/APP".
+
+    Tu 27/12/2026 Cat Bi co CA hai nhom vi tri nen no nam trong CA hai tap —
+    nhung hai tap VAN phai duoc tinh bang hai phep KHAC NHAU, vi do moi la cho
+    tung lam mat VVCI/VVVD. Test giu nguyen y nghia do bang cach kiem rang `Van
+    Don khong co vi tri APP` khong keo theo `Van Don khong co vung tiep can`:
+    tai tiep can cua Van Don chuyen sang `VVCI-APP` chu khong bien mat."""
     from gan_sector import BoGanSector
 
     vi_tri = _vi_tri_moi_co_so()
@@ -922,65 +1181,69 @@ def test_icao_co_app_doc_tu_vi_tri_truc_chu_khong_tu_loai_don_vi(goc):
     tach = {c.icao_truc for c in ds if c.loai == "san_bay_app"}
     co_app = {p["icao"].upper() for p in vi_tri
               if p.get("icao") and T.la_vi_tri_app(p)}
-    assert {"VVCI", "VVVD"} <= co_app, (
-        "Cat Bi / Van Don khong duoc nhan la co vi tri APP — kiem `la_vi_tri_app`")
-    assert not ({"VVCI", "VVVD"} & tach), (
-        "Cat Bi / Van Don bong duoc tach TWR/APP — gia dinh cua test nay sai")
-    assert co_app - tach == {"VVCI", "VVVD"}, (
-        f"hai tap chenh nhau o cho khac mong doi: {co_app - tach}")
+    assert "VVCI" in co_app, (
+        "Cat Bi khong duoc nhan la co vi tri APP — kiem `la_vi_tri_app`")
+    assert "VVVD" not in co_app, (
+        "Van Don khong con vi tri APP tu 27/12/2026 — vung tiep can cua no "
+        "thuoc Trung tam tiep can Cat Bi")
+    assert co_app == tach, (
+        f"hai tap chenh nhau: co_app-tach={co_app - tach}, tach-co_app="
+        f"{tach - co_app}")
+    # Van Don VAN phai con trong danh muc co so (dai kiem soat tai san)
+    assert "VVVD" in {c.icao_truc for c in ds if c.la_san_bay}
 
 
-def test_vung_tiep_can_dung_chung_cat_bi_van_don(goc):
-    """Loi (2): da giac phu NHIEU san van phai gan duoc khi tat ca thanh vien
-    cung mot `phanKhuChung`. Khong duoc bo qua nhu truoc."""
-    pkc = {p["icao"].upper(): p["phanKhuChung"] for p in _vi_tri_moi_co_so()
-           if p.get("icao") and p.get("phanKhuChung")}
-    assert pkc.get("VVCI") == pkc.get("VVVD") == "CATBI_VANDON", (
-        "atwi_positions.json khong con khai bao phanKhuChung cho Cat Bi/Van Don "
-        "— phep gan vung dung chung mat can cu du lieu")
+def test_vung_tiep_can_cat_bi_phu_ca_van_don(goc):
+    """Loi (2): da giac phu NHIEU san bay khong duoc bo qua.
 
+    Tu 27/12/2026 da giac 'TMA CÁT BI' phu ca hai san nhung CHI gan cho VVCI —
+    Van Don khong con vi tri APP, nen khong con canh tranh 1-1 va `phanKhuChung`
+    khong con can thiet. Dieu phai khoa la: da giac do VAN duoc gan (khong bi
+    rang buoc 1-1 loai bo lan nua), va gan cho DUNG mot co so."""
     bo = _bo_tma_20261221()
-    for icao in ("VVCI", "VVVD"):
-        assert icao in bo.vung, (
-            f"{icao} khong duoc gan vung tiep can — da giac phu nhieu san lai "
-            f"bi bo qua lan nua")
-        v = bo.vung[icao]
-        assert v.phan_khu_chung == "CATBI_VANDON"
-        assert set(v.thanh_vien) == {"VVCI", "VVVD"}
-        assert v.can_xac_nhan is True, (
-            "vung tiep can dung chung phai mang can_xac_nhan: bien che khai bao "
-            "rieng tung san trong khi day la MOT phan khu truc")
-    assert bo.vung["VVCI"].ten == bo.vung["VVVD"].ten, (
-        "hai thanh vien phai tro toi CUNG mot da giac")
-    assert "CATBI_VANDON" in bo.vung_dung_chung
-    assert set(bo.vung_dung_chung["CATBI_VANDON"]) == {"VVCI", "VVVD"}
+    assert "VVCI" in bo.vung, (
+        "VVCI khong duoc gan vung tiep can — da giac phu nhieu san lai bi bo "
+        f"qua lan nua: {bo.bo_qua}")
+    assert "VVVD" not in bo.vung, (
+        "Van Don khong con vi tri APP nen khong duoc gan vung tiep can rieng")
     assert not any("CI" in x["ten"].upper() and "T BI" in x["ten"].upper()
                    for x in bo.bo_qua), f"TMA CAT BI van bi bo qua: {bo.bo_qua}"
+    # `phanKhuChung` da duoc go khoi cau hinh — neu ai them lai thi phai sua ca
+    # phep gan, nen khoa luon.
+    pkc = {p["icao"].upper(): p["phanKhuChung"] for p in _vi_tri_moi_co_so()
+           if p.get("icao") and p.get("phanKhuChung")}
+    assert not pkc, (
+        f"atwi_positions.json lai khai bao phanKhuChung: {pkc} — cau hinh "
+        f"27/12/2026 khong con can truong nay")
 
 
-def test_vung_dung_chung_chia_mau_theo_arp_gan_nhat(goc):
-    """Mot mau trong vung dung chung chi duoc thuoc MOT thanh vien. Phep chia
-    la ARP GAN NHAT — kiem bang diem ngay tren tung ARP."""
+def test_vung_tiep_can_cat_bi_om_ca_khong_gian_tren_van_don(goc):
+    """Diem ngay tren ARP Van Don, o do cao trong dai vung tiep can va TREN tran
+    CTR Van Don, phai ve VVCI — do la vung troi cua Trung tam tiep can Cat Bi."""
     bo = _bo_tma_20261221()
     arp = T.nap_arp()
     tran = bo.vung["VVCI"].tran_ft
     alt = (tran - 100.0) if tran else 10000.0
     for icao in ("VVCI", "VVVD"):
         la, lo = arp[icao]
-        assert bo.tim(la, lo, alt) == icao, (
-            f"diem ngay tren ARP {icao} lai duoc gan cho co so khac — phep chia "
-            f"theo ARP gan nhat khong hoat dong")
-    # Diem CHINH GIUA hai ARP: phai ve mot trong hai, va chi mot
+        assert bo.tim(la, lo, alt) == "VVCI", (
+            f"diem tren ARP {icao} khong ve Trung tam tiep can Cat Bi")
+    # Diem CHINH GIUA hai ARP cung phai nam trong cung da giac do
     gl = ((arp["VVCI"][0] + arp["VVVD"][0]) / 2,
           (arp["VVCI"][1] + arp["VVVD"][1]) / 2)
-    assert bo.tim(gl[0], gl[1], alt) in ("VVCI", "VVVD", None)
+    assert bo.tim(gl[0], gl[1], alt) in ("VVCI", None)
 
 
-def test_cat_8nm_ap_ca_cho_vung_tiep_can(goc):
-    """CTR Cat Bi chi ~5,4 NM ban kinh tuong duong, NHO HON ban kinh cat 8 NM.
-    Neu phep cat chi ap cho CTR thi doan 5,4-8 NM (nam ngoai CTR nhung trong
-    vung tiep can) van bi tinh cho phan khu tiep can — trong khi quy dinh
-    24/12/2026 da chuyen giao doan do cho TWR."""
+def test_diem_chuyen_giao_ap_ca_cho_vung_tiep_can(goc):
+    """CTR Cat Bi chi ~5,4 NM ban kinh tuong duong, NHO HON 8 NM. Neu diem
+    chuyen giao chi ap cho CTR thi doan 5,4-8 NM (ngoai CTR nhung trong vung
+    tiep can) van bi tinh cho phan khu tiep can, trong khi quy dinh 24/12/2026
+    da chuyen giao doan do cho TWR.
+
+    San KHONG duoc tach TWR/APP (`icao_tach=set()`, tuc khong co vi tri truc
+    TWR trong pham vi tinh) thi phan trong 8 NM bi LOAI — day la truong hop duy
+    nhat con lai cua ly do `cat_8nm` sau ban sua 27/12/2026. Mau o day lay DUOI
+    tran CTR, vi tren tran la tau bay bay qua va thuoc ve tiep can."""
     from gan_sector import BoGanSector
 
     bo_tma20 = _bo_tma_20261221()
@@ -991,7 +1254,7 @@ def test_cat_8nm_ap_ca_cho_vung_tiep_can(goc):
         f"{bo_ctr.vung['VVCI'].nguon}")
     tam, _ = T.tam_cat_8nm({"VVCI"}, T.nap_nguong_chc(), bo_ctr.arp)
     la, lo = bo_ctr.arp["VVCI"]
-    alt = 9000.0                       # tren tran CTR, trong dai vung tiep can
+    alt = bo_ctr.vung["VVCI"].tran_ft - 100.0
     vet = {nhan: [[float(s), la + d / 60.0, lo, alt, 220.0, 180.0]
                   for s in range(0, 60, 10)]
            for nhan, d in (("TRONG8", 6.5), ("NGOAI8", 12.0))}
@@ -1000,7 +1263,8 @@ def test_cat_8nm_ap_ca_cho_vung_tiep_can(goc):
     duoc = {m["callsign"] for ds in mau.values() for m in ds}
     assert "NGOAI8" in duoc, "mau ngoai 8 NM trong vung tiep can bi loai oan"
     assert "TRONG8" not in duoc, (
-        "mau trong 8 NM van duoc tinh — phep cat chua ap cho vung tiep can")
+        "mau trong 8 NM van duoc tinh — diem chuyen giao chua ap cho vung "
+        "tiep can")
     assert phu["tk"]["mau_cat_8nm"] == 6
 
 

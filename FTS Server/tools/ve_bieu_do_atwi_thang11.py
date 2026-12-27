@@ -262,10 +262,24 @@ def dung_ten_co_so(goc: Path, ma: list[str]) -> dict:
             if m:
                 ten[ic] = m.group(1).strip()
 
+    # Nhan tieng Viet cua hai NHANH VI TRI TRUC trong san bay. KHONG phai doan
+    # ten: hai hau to nay do chinh `tinh_atwi_moi_co_so.py` sinh ra va y nghia
+    # da duoc khai o do — `<ICAO>-TWR` nhan tai trong vung CTR (dai kiem soat
+    # tai san), `<ICAO>-APP` nhan tai trong vung TMA (kiem soat tiep can).
+    #
+    # Thieu nhan nay thi 12 don vi hien ra bang MA ICAO THO giua mot bao cao
+    # tieng Viet ('VVNB-TWR' nam canh 'ACC Hà Nội — Phân khu 4'), va nguoi doc
+    # khong co cach nao biet VVNB-TWR khac VVNB-APP o cho nao.
+    NHANH = {"TWR": "Đài kiểm soát tại sân", "APP": "Kiểm soát tiếp cận"}
+
     ra = {}
     for m in ma:
         if m in ten:
             ra[m] = f"{ten[m]} ({m})"
+        elif "-" in m and m.split("-", 1)[1] in NHANH:    # VVNB-TWR -> nhanh
+            goc_ma, nh = m.split("-", 1)
+            ra[m] = (f"{ten[goc_ma]} — {NHANH[nh]} ({m})" if goc_ma in ten
+                     else f"{goc_ma} — {NHANH[nh]}")
         elif "-" in m:                                   # VVHN-4 -> phan khu
             goc_ma, pk = m.split("-", 1)
             nh = {"VVHN": "ACC Hà Nội", "VVHM": "ACC Hồ Chí Minh"}.get(goc_ma)

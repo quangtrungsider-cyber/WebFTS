@@ -110,7 +110,7 @@ Mặc định trong code thì đúng đặc tả, nhưng **tệp model ghi đè 
 
 **(c) Model chưa được duyệt dùng cho KPI.** Cùng tệp: `status` và `approvedForKpi` đều **chưa đặt** (`None`), ghi chú nguồn là `ai_generated` / `reviewStatus: not_reviewed`.
 
-**(d) Bảng trọng số tác vụ là giả định.** `FTS Server/data/atwi_task_index.json` — 14 tác vụ, **cả 14 đều mang `evidenceLevel: "assumed"`, `source: "system_seed"`**. Không dòng nào `measured` hay `validated`.
+**(d) Bảng trọng số tác vụ là giả định.** `FTS Server/data/atwi_task_index.json` — 15 tác vụ, **cả 15 đều mang `evidenceLevel: "assumed"`**. Không dòng nào `measured` hay `validated`. 14 mã đầu có `source: "system_seed"`; mã thứ 15 `RUNWAY_VISUAL_SCAN` (bổ sung 27/12/2026, nguồn `expert_confirmation_20261227`) **chưa có đơn giá** — `baseEffortSec` đang là 0,0 và đó **không** phải một ước lượng mà là "chưa đo được nên chưa đóng góp vào con số nào".
 
 > Em **không tự sửa** công thức theo đặc tả, vì anh đã dặn *"tuyệt đối không tự bịa công thức hoặc giả định ngưỡng"* — mà ở đây hai nguồn (code và đặc tả) mâu thuẫn nhau, nên phải anh chọn.
 
