@@ -14,6 +14,7 @@ import time
 from flask import current_app, jsonify, request
 
 from ..logger import get_logger
+from .auth_manager import require_auth, require_permission
 
 logger = get_logger()
 
@@ -194,11 +195,18 @@ def register_server_status_routes(app):
     """
 
     @app.route("/api/server/status", methods=["GET", "POST"])
+    @require_auth
     def get_server_status():
         """
         Get current server status with improved reliability.
         Accepts optional hostname parameter via query string (GET) or JSON body (POST).
         If no hostname provided, uses the currently configured server.
+
+        CHI CAN DANG NHAP, khong doi quyen cu the: day la nguon cua den bao
+        trang thai ket noi tren thanh dieu huong, moi vai deu phai thay duoc.
+        Nhung khong duoc de NGO: tham so `hostname` nhan dia chi tuy y roi may
+        chu di do cong 11000/11001 toi do, tuc la mot cong cu quet mang noi bo
+        dung ten may chu nay. Them `require_auth` 26/12.
         """
         try:
             # Get hostname from request (supports both GET query param and POST JSON body)
@@ -248,6 +256,7 @@ def register_server_status_routes(app):
             return jsonify({"status": "error", "message": str(e)}), 500
 
     @app.route("/api/server/reconnect", methods=["POST"])
+    @require_permission("settings.manage_platform")
     def reconnect_engine():
         """Lightweight self-service repair: rebuild just the WebATM<->engine
         client/proxy and reconnect, WITHOUT touching the engine process
@@ -269,6 +278,7 @@ def register_server_status_routes(app):
             return jsonify({"success": False, "error": str(e)}), 500
 
     @app.route("/api/server/restart-engine", methods=["POST"])
+    @require_permission("settings.manage_platform")
     def restart_engine():
         """Stronger self-service repair: kill and relaunch the Vatm-Engine
         (BlueSky) process itself, then reconnect. DESTROYS any scenario

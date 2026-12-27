@@ -1,0 +1,1170 @@
+{
+ "mo_ta": "Tập huấn lệnh THẬT trích từ các bản chép ghi âm thoại vô tuyến trong hồ sơ điều tra sự cố. Chỉ gồm mẫu câu thoại tiếng Anh và thống kê tần suất; mọi dòng tiếng Việt (hiệp đồng nội bộ, lời dẫn báo cáo) đã bị loại bỏ cùng với tên người. Không chứa kết luận điều tra.",
+ "sinh_boi": "tools/trich_huan_lenh_thuc_te.py",
+ "khao_sat": {
+  "so_tep_doc_duoc": 115,
+  "so_tep_co_luot_thoai": 101,
+  "so_tep_chua_doc_duoc": 16,
+  "tep_chua_doc_duoc": [
+   "2021/Bản chép ghi âm HVN1954_28.02.2021.doc",
+   "2021/Bản chép ghi âm MEDIC77_05.03.2021.doc",
+   "2021/Chep ghi am TWR TUH 118.9MHZ ngay 25-26.03.2021.doc",
+   "2022/BAN CHÉP GHI ÂM ĐN TWR, ĐN GCU, 121.5Mhz ngày 27.6.2022.doc",
+   "2022/Chép Ghi âm Tần số 121.9 GCU1 .doc",
+   "2023/04.07.23 Chep ghi am ĐN TWR_HKE558_3.7.2023.doc",
+   "2023/22.08.23 BAN CHÉP GHI ÂM GCU HVN172 tai DN 21.8.3.23.doc",
+   "2023/CHÉP GHI ÂM 118.2 CR 18.11.23.doc",
+   "2023/CHÉP GHI ÂM BỘ ĐÀM TUY HÒA 31.3.2023.doc",
+   "2023/CHÉP GHI ÂM GCU 13.4.23.doc",
+   "2023/Chep ghi am bộ đàm CR_JNA093_22.11.23.doc",
+   "2024/KL/7.3.3024 Trích lục ghi âm.doc",
+   "2024/KL/BẢN CHÉP GHI ÂM VFC8059 & 8074 ngày 15.6.2024.doc",
+   "2024/KL/BẢN CHÉP GHI ÂM ctac hiệp đồng PK4.doc",
+   "2024/KL/CHÉP GHI ÂM BỘ ĐÀM.doc",
+   "2025 Sự cố/20. sự cố CR nhiễu tần số 12.5/Ghi âm sự cố VHF127.9Mhz tại APP CR 12.5.2025_2.doc"
+  ],
+  "canh_bao": [
+   "2024/KL/báo cáo và trịch lục ghi âm HVN1590 NGÀY 07-12-2024 Tại TWR ĐOH.pdf: PDF không có bảng nhận dạng được",
+   "2024/KT/16_BC-QLBMB.hc không có tín hiệu ghi âm ra tại bàn đk VHF IP tăng cường tại P.đin và ĐB Đông.pdf: PDF không có bảng nhận dạng được",
+   "2024/KT/2785-BC-QLBMT máy ghi âm số 2 tại CR không hđ.pdf: PDF không có bảng nhận dạng được",
+   "2025 Sự cố/49.VJC268 ngày 16.10.2025/trích lục ghi âm VJC268 ngày 16-10-2025.pdf: PDF không có bảng nhận dạng được",
+   "2025 Sự cố/58.TGW300 VVNB ngày 21112025/Trích lục ghi âm.pdf: PDF không có bảng nhận dạng được"
+  ],
+  "so_luot_tho": 5673,
+  "so_luot_giu": 4102,
+  "loai_bo": {
+   "tieng_viet": 1393,
+   "ky_tu_ngoai_bang_thoai": 177
+  }
+ },
+ "phan_bo": {
+  "theo_vai_tro": {
+   "to_bay": 2041,
+   "kiem_soat": 1799,
+   "khong_ro": 262
+  },
+  "theo_loai": {
+   "huan_lenh": 1799,
+   "doc_lai": 1193,
+   "bao_cao": 848,
+   "khong_ro": 262
+  },
+  "theo_vi_tri_kiem_soat": {
+   "TWR": 696,
+   "ACC": 358,
+   "APP": 334,
+   "ATC": 285,
+   "GCU": 126
+  },
+  "theo_san_bay": {
+   "VVDN": 1434,
+   "VVNB": 452,
+   "VVPC": 181,
+   "VVCL": 180,
+   "VVPK": 125,
+   "VVCR": 82,
+   "VVDH": 81,
+   "VVTS": 73,
+   "VVVH": 38,
+   "ACC HCM": 37
+  },
+  "theo_nam": {
+   "2021": 237,
+   "2022": 486,
+   "2023": 457,
+   "2024": 1504,
+   "2025": 685,
+   "2026": 733
+  }
+ },
+ "ho_huan_lenh": [
+  {
+   "ma": "ALT",
+   "ten": "Mực bay / độ cao",
+   "so_lan": 406,
+   "ty_le_tren_huan_lenh": 22.57,
+   "da_co_trong_nlu": true,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 AFTER DEPARTURE FOLLOW SID CLIMB TO FL140",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "NOW CLIMB TO 5000FT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM CLIMB TO 5000FT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "HVN116 DAN APP IDENTIFIED FOLLOW NOCKA1B ARRIVAL ILSW 35R DESCEND TO FL160",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 DESCEND TO 8000FT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN163 DESCEND AND MAINTAIN 4300FT UNTIL TAMLA",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    }
+   ]
+  },
+  {
+   "ma": "ACKNOWLEDGE",
+   "ten": "Tiếp thu / xác nhận ngắn",
+   "so_lan": 207,
+   "ty_le_tren_huan_lenh": 11.51,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "COPIED COPIED SIR",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM HVN128 GO AROUND WE HAVE TRAFFIC ON RWY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM CLIMB TO 5000FT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "BAV155 AFFIRM CLIMB TO FL140 CANCEL ALTITIDE RESTRICTION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1946 AFFIRM HEADING 340",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM YOU TURN RIGHT TO JOIN E TAXI TO CAT I HOLDING POINT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    }
+   ]
+  },
+  {
+   "ma": "HDG",
+   "ten": "Hướng bay",
+   "so_lan": 152,
+   "ty_le_tren_huan_lenh": 8.45,
+   "da_co_trong_nlu": true,
+   "mau_cau": [
+    {
+     "nguyen_van": "BAV140 SAY AGAIN YOUR HEADING",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV140 HEADING 024 APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1946 AFFIRM HEADING 340",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1946 NOW TURN LEFT HEADING 300",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 TAXI TURN RIGHT FOLLOW B D3 INITIALLY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 CONTINUE TAXI TURN LEFT TO JOIN E TAXI TO CAT I HOLDING POINT 35R",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    }
+   ]
+  },
+  {
+   "ma": "WEATHER",
+   "ten": "Thông báo khí tượng / QNH",
+   "so_lan": 134,
+   "ty_le_tren_huan_lenh": 7.45,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 WIND 360 DEGREE 14 KT RWY35R CLEAR FOR TAKE OFF",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "HVN116 DESCEND TO 8000FT QNH1016",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN116 CORRECTION QNH1019",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1946 DESCEND TO 5000FT QNH 1019",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN164 WIND 010 11KT MAXIMUM 16KT QNH1018 TEMP 20 DEW 19 VIS 3500 WITH -RA AND BR RWY IN USE 35R",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VFC8057 EXPECT NDB APPROACH RWY11 SURFACE WIND VARIABLE 7 KTS VIS TEN KMS FEW017 TEMP 30 DEW 24 Q1009",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    }
+   ]
+  },
+  {
+   "ma": "STANDBY",
+   "ten": "Chờ / nhắc lại / kiểm tra liên lạc",
+   "so_lan": 130,
+   "ty_le_tren_huan_lenh": 7.23,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "BAV140 SAY AGAIN YOUR HEADING",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "STAND BY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "STATION CALLING SAY AGAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 SAY AGAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    }
+   ]
+  },
+  {
+   "ma": "COM",
+   "ten": "Chuyển tần số / liên lạc",
+   "so_lan": 127,
+   "ty_le_tren_huan_lenh": 7.06,
+   "da_co_trong_nlu": true,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN128 NOW CONTACT APPROACH 120.45",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "HVN163 CONTIUNE APPROACH RWY35R CONTACT DAN TWR 118.35",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV140 CONTACT DAN CTL 125.3",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 CONTACT DAN TWR 118.35",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN116 CONTACT DAN TWR 118.35 BYE BYE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 NOW YOU CONTACT TWR 118.35 GOOD DAY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    }
+   ]
+  },
+  {
+   "ma": "REPORT",
+   "ten": "Yêu cầu báo cáo",
+   "so_lan": 121,
+   "ty_le_tren_huan_lenh": 6.73,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN163 WHEN OVER TAMLA CONTINUE DESCEND VIA STAR CLEAR FOR ILSW APPROACH RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV140 REPORT CLEAR OF WEATHER",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 MAINTAIN 5000FT WHEN OVER MONRY CLEAR FOR ILSW APP RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 WHEN OVER MONRY DESCEND VIA STAR CLEAR FOR ILSW APP RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN116 MAINTAIN 5000FT WHEN OVER MONRY CONTINUE DESCEND VIA STAR CLEAR FOR ILSW APP RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VFC8066 REPORT PASSING ALTITUDE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    }
+   ]
+  },
+  {
+   "ma": "CONFIRM",
+   "ten": "Yêu cầu xác nhận",
+   "so_lan": 117,
+   "ty_le_tren_huan_lenh": 6.5,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 CONFIRM FULLY READY FOR DEPARTURE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "HVN163 CONFIRM ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 CONFIRM YOU REQUEST MONRY TO DESCEND",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 JUST CONFIRM YOU FULLY READY FOR DEPARTURE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC374 I OBSERVE YOU ON THE RADIAL 136 CONFIRM",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC417 CONFIRM OVER TAMKY",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CLA TWR VJC417 ngay 24.6.docx"
+    }
+   ]
+  },
+  {
+   "ma": "HOLD_SHORT",
+   "ten": "Chờ tại vị trí / chờ ngoài đường CHC",
+   "so_lan": 107,
+   "ty_le_tren_huan_lenh": 5.95,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 CONTINUE TAXI VIA E TO HOLDING POINT CAT I",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 CONTINUE TAXI TURN LEFT TO JOIN E TAXI TO CAT I HOLDING POINT 35R",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 HOLD POSSITION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM YOU TURN RIGHT TO JOIN E TAXI TO CAT I HOLDING POINT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 HOLD POSSITION I SAY AGAIN HOLD POSSITION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "EVA391 GCU CONTINUE TAXI V HOLD SHORT Z1",
+     "nguon": "2022/BẢN CHÉP GHI ÂM EVA391.docx"
+    }
+   ]
+  },
+  {
+   "ma": "DCT",
+   "ten": "Bay thẳng tới điểm",
+   "so_lan": 104,
+   "ty_le_tren_huan_lenh": 5.78,
+   "da_co_trong_nlu": true,
+   "mau_cau": [
+    {
+     "nguyen_van": "BAV140 DIRECT TO LAIKA APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 DIRECT TO TAMLA",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 DIRECT TO MONRY DESCEND TO 5000FT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN116 IF ABLE DIRECT TO MONRY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "PIC6243 DONG HOI TWR IDENTIFIED CANCEL SID DIRECT TO KIGIA RECLEARED CLIMB TO FL120",
+     "nguon": "2021/THOẠI ĐIỀU HÀNH.docx"
+    },
+    {
+     "nguyen_van": "PIC6243 RECLEARED RIGHT TO DIRECT KIGIA",
+     "nguon": "2021/THOẠI ĐIỀU HÀNH.docx"
+    }
+   ]
+  },
+  {
+   "ma": "TAXI",
+   "ten": "Lăn",
+   "so_lan": 95,
+   "ty_le_tren_huan_lenh": 5.28,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 CONTINUE TAXI AND VACATE VIA E4",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VJC651 CONTINUE TAXI VIA E TO HOLDING POINT CAT I",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 SO EXPEDITE TAXI FOR DEPARTURE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 TAXI TURN RIGHT FOLLOW B D3 INITIALLY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 CONTINUE TAXI TURN LEFT TO JOIN E TAXI TO CAT I HOLDING POINT 35R",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM YOU TURN RIGHT TO JOIN E TAXI TO CAT I HOLDING POINT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    }
+   ]
+  },
+  {
+   "ma": "VACATE",
+   "ten": "Thoát ly đường CHC",
+   "so_lan": 90,
+   "ty_le_tren_huan_lenh": 5.0,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VJC651 CONTINUE TAXI AND VACATE VIA E4",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VJC417 CONTINUE TAXI AND VACATE RWY VIA E6 AT THE END",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CLA TWR VJC417 ngay 24.6.docx"
+    },
+    {
+     "nguyen_van": "PIC6052 WIND CALM RWY35R CLEAR TO LAND AFTER LANDING VACATE RWY VIA E4 IF POSSIBLE",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    },
+    {
+     "nguyen_van": "PIC6052 VACATE RWY VIA E4",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    },
+    {
+     "nguyen_van": "PIC6052 VACATE RWY VIA E4 THEN TURN LEFT E",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    }
+   ]
+  },
+  {
+   "ma": "TRAFFIC_INFO",
+   "ten": "Thông báo hoạt động bay",
+   "so_lan": 89,
+   "ty_le_tren_huan_lenh": 4.95,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "AFFIRM HVN128 GO AROUND WE HAVE TRAFFIC ON RWY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "BAV140 DAN APP IDENTIFIED CLIMB TO FL140 FOLLOW SID SIR DUE TO TERRAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 JUST TRAFFIC LANDING ABOUT 15NM TO LAND",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VFC8066 UNABLE APPROVED DUE TO TRAFFIC FOLLOW NIXUP 1A DEP",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "EVA392 MAINTAIN FL330 DUE TRAFFIC",
+     "nguon": "2022/Bản chép ghi âm EVA392 tại PK1,6.docx"
+    },
+    {
+     "nguyen_van": "VJC215 NOW TRAFFIC CLEAR CONTINUE DESCEND TO FL280",
+     "nguon": "2022/Bản chép ghi âm EVA392 tại PK1,6.docx"
+    }
+   ]
+  },
+  {
+   "ma": "SID_STAR",
+   "ten": "Bám phương thức SID/STAR",
+   "so_lan": 73,
+   "ty_le_tren_huan_lenh": 4.06,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 AFTER DEPARTURE FOLLOW SID CLIMB TO FL140",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "HVN116 DAN APP IDENTIFIED FOLLOW NOCKA1B ARRIVAL ILSW 35R DESCEND TO FL160",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN163 WHEN OVER TAMLA CONTINUE DESCEND VIA STAR CLEAR FOR ILSW APPROACH RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN163 WHEN OVER TAMLA CONTINUE DESCEND VIA STAR",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV140 DAN APP IDENTIFIED CLIMB TO FL140 FOLLOW SID SIR DUE TO TERRAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV141 CONTINUE FOLLOW SID",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    }
+   ]
+  },
+  {
+   "ma": "EXPECT",
+   "ten": "Thông báo dự kiến",
+   "so_lan": 71,
+   "ty_le_tren_huan_lenh": 3.95,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VFC8057 EXPECT NDB APPROACH RWY11 SURFACE WIND VARIABLE 7 KTS VIS TEN KMS FEW017 TEMP 30 DEW 24 Q1009",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "VJC374 ROGER CLEAR DIRECT TO CLA DESCEND TO 8000FT INITIALLY EXPECT ILS APPROACH RWY32 NO DELAY EXPECTED",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC374 CLEAR DIRECT TO CLA EXPECT ILS APPROACH RWY32 DESCEND TO 8000FT INITIALLY",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "NEGATIVE VJC374 REPORT CLA AND EXPECT ILS APPROACH RWY32 YOU NEED TO DO THE FULL PROCEDURE",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC417 FOLLOW TAMKY1A DESCEND TO 6000FT EXPECT VOR APPROACH RWY14 QNH 1004",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CLA TWR VJC417 ngay 24.6.docx"
+    }
+   ]
+  },
+  {
+   "ma": "APPROVED",
+   "ten": "Chấp thuận đề nghị",
+   "so_lan": 67,
+   "ty_le_tren_huan_lenh": 3.72,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "BAV140 HEADING 024 APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV140 DIRECT TO LAIKA APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 START UP APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 STAND 29 START UP APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VFC8066 UNABLE APPROVED DUE TO TRAFFIC FOLLOW NIXUP 1A DEP",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    }
+   ]
+  },
+  {
+   "ma": "CLEARED_LAND",
+   "ten": "Huấn lệnh hạ cánh",
+   "so_lan": 60,
+   "ty_le_tren_huan_lenh": 3.34,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC374 ROGER WIND 190 DEGREE 9 KT RWY32 CLEAR TO LAND",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC417 WIND 090 13 KT RWY14 CLEAR TO LAND",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CLA TWR VJC417 ngay 24.6.docx"
+    },
+    {
+     "nguyen_van": "PIC6052 WIND CALM RWY35R CLEAR TO LAND AFTER LANDING VACATE RWY VIA E4 IF POSSIBLE",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    },
+    {
+     "nguyen_van": "HVN151 WIND 160/02KTS RWY35R CLEAR TO LAND",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    },
+    {
+     "nguyen_van": "VFC8204 35004 RUNWAY 34 CLEAR TO LAND",
+     "nguon": "2022/Trích lục ghi âm.docx"
+    },
+    {
+     "nguyen_van": "VJC417 WIND 090DEGREE 13KTS RUNWAY 14 CLEARED TO LAND",
+     "nguon": "2022/bảng chép ghi âm ngày 24.06 .docx"
+    }
+   ]
+  },
+  {
+   "ma": "CONTINUE_APPROACH",
+   "ten": "Tiếp tục tiếp cận",
+   "so_lan": 55,
+   "ty_le_tren_huan_lenh": 3.06,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN128 DAN TWR CONTINUE APPROACH RWY35R E4 E6 AVAILABLE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VJC650 CONTINUE APPROACH RWY35R",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN151 CONTINUE APP RWY35R",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    },
+    {
+     "nguyen_van": "HKE558 CONTINUE APPROACH RWY35R AND CONTACT DN TWR 118.35 QNH1006",
+     "nguon": "2023/04.07.23 BẢN CHÉP GHI ÂM HKE558 Mhz tại DN CTL APP.docx"
+    },
+    {
+     "nguyen_van": "KAL461 DN TWR CONTINUE APPROACH RWY35R AFTER LANDING VACATE RWY VIA E6",
+     "nguon": "2023/BẢN CHÉP GHI ÂM KAL461 DN TWR 13.4.23.docx"
+    },
+    {
+     "nguyen_van": "AAR755 DN TWR CONTINUE APPROACH RWY35R",
+     "nguon": "2023/BẢN CHÉP GHI ÂM KAL461 DN TWR 13.4.23.docx"
+    }
+   ]
+  },
+  {
+   "ma": "VS",
+   "ten": "Tốc độ lên/xuống",
+   "so_lan": 44,
+   "ty_le_tren_huan_lenh": 2.45,
+   "da_co_trong_nlu": true,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 LINE UP RWY35R VIA E EXPEDITE ACTION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VJC650 INCREASE RATE OF DESCEND FOR SHORTCUT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 SO EXPEDITE TAXI FOR DEPARTURE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN172 EXPEDITE CLIMB TO 4000FT",
+     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
+    },
+    {
+     "nguyen_van": "HVN172 DN APP TERRAIN ON YOUR RIGHT EXPEDITE CLIMB PASS 5000FT",
+     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
+    },
+    {
+     "nguyen_van": "NEGATIVE HVN172 FOLLOW SID EXPEDITE PASS 5000FT",
+     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
+    }
+   ]
+  },
+  {
+   "ma": "STAND_ASSIGN",
+   "ten": "Chỉ định vị trí đỗ",
+   "so_lan": 35,
+   "ty_le_tren_huan_lenh": 1.95,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN1441 STAND 29 START UP APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC417 TURN LEFT TAXI VIA E1 D5 AND STAND 5",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CLA TWR VJC417 ngay 24.6.docx"
+    },
+    {
+     "nguyen_van": "EVA391 CONTINUE TAXI V Z1 TO STAND 34",
+     "nguon": "2022/BẢN CHÉP GHI ÂM EVA391.docx"
+    },
+    {
+     "nguyen_van": "PIC6052 YOUR STAND NUMBER 32",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    },
+    {
+     "nguyen_van": "PIC6052 TURN LEFT E TAXI TO STAND 32",
+     "nguon": "2022/Bản-chép-ghi-âm-PIC6052-tại-DN-TWR-GCU-ngày-23-8-2022.docx"
+    },
+    {
+     "nguyen_van": "CBA30 VACATE VIA E2 E5 AND TAXI TO STAND 3",
+     "nguon": "2023/BẢN CHÉP GHI ÂM 118.9 TH TWR ngay 31.3.2023.docx"
+    }
+   ]
+  },
+  {
+   "ma": "START_UP",
+   "ten": "Nổ máy / đẩy lùi",
+   "so_lan": 33,
+   "ty_le_tren_huan_lenh": 1.83,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 START UP APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 STAND 29 START UP APPROVED",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC371 START UP APPROVED QNH 1011",
+     "nguon": "2023/BAN CHEP GHI AM VJC371 tai CL TWR ngày 8.10.2023.docx"
+    },
+    {
+     "nguyen_van": "JNA093 YOU NEED TO PUSHBACK TO RWY02R AND TAXI TO STAND",
+     "nguon": "2023/BAN CHEP GHI JNA093.docx"
+    },
+    {
+     "nguyen_van": "JNA093 PUSH BACK APPROVED FACING NORTH",
+     "nguon": "2023/BAN CHEP GHI JNA093.docx"
+    }
+   ]
+  },
+  {
+   "ma": "CLEARED_TAKEOFF",
+   "ten": "Huấn lệnh cất cánh",
+   "so_lan": 32,
+   "ty_le_tren_huan_lenh": 1.78,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 WIND 360 DEGREE 14 KT RWY35R CLEAR FOR TAKE OFF",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VFC8066 NIXUP 1A DEP SURFACE WIND VARIABLE 3 KTS RWY11 CLEARED FOR TAKE OFF",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "PIC6243 WIND 340 DEGREE 12KTS RW29 CLEARED FOR TAKE OFF",
+     "nguon": "2021/THOẠI ĐIỀU HÀNH.docx"
+    },
+    {
+     "nguyen_van": "BAV1691 NOW 350-03 KT RWY 16 CLEAR FOR TAKEOFF- BAV1691 RWY16 CLEAR FOR TAKEOFF",
+     "nguon": "2022/Trích lục ghi âm.docx"
+    },
+    {
+     "nguyen_van": "HVN172 COPIED YOUR REQUEST WIND 350 2 KT RWY35R CLEAR FOR TAKE-OFF",
+     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
+    },
+    {
+     "nguyen_van": "VJC 371 CORRECT WIND VARIABLE 2 KNOTS RWY14 CLEAR FOR TAKE OFF",
+     "nguon": "2023/BAN CHEP GHI AM VJC371 tai CL TWR ngày 8.10.2023.docx"
+    }
+   ]
+  },
+  {
+   "ma": "LINE_UP",
+   "ten": "Vào vị trí chờ trên đường CHC",
+   "so_lan": 31,
+   "ty_le_tren_huan_lenh": 1.72,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 LINE UP RWY35R VIA E EXPEDITE ACTION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VFC8066 TAXI AND LINE UP RWY11",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "HVN172 WE HAVE CB ON TH NORTH OF AIRFIELD AFTER LINE UP CHECK YOUR RADAR WEATHER AND CONFIRM CAN YOU FOLLOW SID",
+     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
+    },
+    {
+     "nguyen_van": "HVN172 VIA E LINE UP AND WAIT RWY35R",
+     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
+    },
+    {
+     "nguyen_van": "VJC 371 LINE UP RWY 14",
+     "nguon": "2023/BAN CHEP GHI AM VJC371 tai CL TWR ngày 8.10.2023.docx"
+    },
+    {
+     "nguyen_van": "HVN135 LINE UP AND WAIT RWY35R VIA E",
+     "nguon": "2023/BẢN CHÉP GHI ÂM KAL461 DN TWR 13.4.23.docx"
+    }
+   ]
+  },
+  {
+   "ma": "GO_AROUND",
+   "ten": "Bay lại",
+   "so_lan": 28,
+   "ty_le_tren_huan_lenh": 1.56,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN128 NOW GO AROUND SIR HVN128 NOW GO AROUND",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM HVN128 GO AROUND WE HAVE TRAFFIC ON RWY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "AAR755 GO AROUND CLIMB TO 5000FT",
+     "nguon": "2023/BẢN CHÉP GHI ÂM KAL461 DN TWR 13.4.23.docx"
+    },
+    {
+     "nguyen_van": "NEGATIVE GOING AROUND CLIMB TO 5000FT",
+     "nguon": "2023/BẢN CHÉP GHI ÂM KAL461 DN TWR 13.4.23.docx"
+    },
+    {
+     "nguyen_van": "VJC435 MAINTAIN 8000FT IN HOLDING PATTERN GIVE WAY TRAFFIC NUMBER 1 SECOND TIME GOING AROUND",
+     "nguon": "2024 file word/BAN CHEP GHI AM VJC380 tai VVPC 01.8.24.docx"
+    },
+    {
+     "nguyen_van": "HVN114 GO AROUND NOW",
+     "nguon": "2024 file word/Ghi am HVN114 15.12.23.docx"
+    }
+   ]
+  },
+  {
+   "ma": "HOLDING_PATTERN",
+   "ten": "Vòng chờ",
+   "so_lan": 25,
+   "ty_le_tren_huan_lenh": 1.39,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC374 CLIMB TO 6000FT AND JOIN THE HOLDING PATTERN RWY32 YOU NOT ON THE RIGHT TRACK",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC374 NEGATIVE CLIMB TO 6000FT AND JOIN HOLDING PATTERN RWY32 RIGHT NOW",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC374 NEGATIVE CLIMB TO 6000FT AND JOIN THE HOLDING PATTERN OVER CLA",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "NO NO YOU NEED TO FOLLOW THE ATC INSTRUCTION CLIMB TO 6000FT AND JOIN HOLDING PATTERN RWY32",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC374 YOU NEED TO JOIN THE HOLDING PARTTERN BEFORE MAKING OUTBOUND ON RADIAL 113 OTHERWISE YOU VIOLATE THE MSA",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "I DON T THINK YOU IN HOLDING PATTERN BECAUSE THE HOLDING PATTERN IS LEFT HAND PARTERN",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    }
+   ]
+  },
+  {
+   "ma": "CROSS_RWY",
+   "ten": "Cắt qua đường CHC",
+   "so_lan": 22,
+   "ty_le_tren_huan_lenh": 1.22,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "JNA093 VACATE G5 CROSS RWY02L TO W5",
+     "nguon": "2023/BAN CHEP GHI JNA093.docx"
+    },
+    {
+     "nguyen_van": "CROSS RWY02L TO W5",
+     "nguon": "2023/BAN CHEP GHI JNA093.docx"
+    },
+    {
+     "nguyen_van": "AFTER LANDING SHE SAID VACATE G5 AND CROSS RWY02L TO W5",
+     "nguon": "2023/BAN CHEP GHI JNA093.docx"
+    },
+    {
+     "nguyen_van": "N2T VACATE RWY VIA G6 CROSS RWY35R TO E6 EXPEDITE VACATE RWY",
+     "nguon": "2024 file word/BAN CHEP N2T tai DN GCU 23.12.24.docx"
+    },
+    {
+     "nguyen_van": "PIC6150 CROSS RWY20R TO W3",
+     "nguon": "2024 file word/BẢN CHÉP GHI ÂM PIC6150 tại CR GCU 10.8.24.docx"
+    },
+    {
+     "nguyen_van": "HVN790 CROSS RWY 25L",
+     "nguon": "2024/KL/BẢN CHÉP GHI ÂM.docx"
+    }
+   ]
+  },
+  {
+   "ma": "SPD",
+   "ten": "Tốc độ",
+   "so_lan": 20,
+   "ty_le_tren_huan_lenh": 1.11,
+   "da_co_trong_nlu": true,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN116 YOU ARE NUMBER 3 IN SEQUENCE IF ABLE SPEED 210 KT OR LESS",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV1320 MINIMUM SPEED FOR SEQUENCING",
+     "nguon": "2022/Chép ghi âm ACC EC 6 - VJC729 .docx"
+    },
+    {
+     "nguyen_van": "EVA383 RESUME NORMAL SPEED",
+     "nguon": "2023/BAN CHEP GHI AM EVA383 tai DN APP 03.10.23.docx"
+    },
+    {
+     "nguyen_van": "EVA383 SPEED 180KT OR LESS",
+     "nguon": "2023/BAN CHEP GHI AM EVA383 tai DN APP 03.10.23.docx"
+    },
+    {
+     "nguyen_van": "EVA383 FOLLOW SPEED RESTRICTION",
+     "nguon": "2023/BAN CHEP GHI AM EVA383 tai DN APP 03.10.23.docx"
+    },
+    {
+     "nguyen_van": "HVN116 SPEED 250 KT OR LESS",
+     "nguon": "2023/BẢN CHÉP GHI ÂM 125.3 DN CTL HVN7116 va HVN116 9.7.23.docx"
+    }
+   ]
+  },
+  {
+   "ma": "ATC_CLEARANCE",
+   "ten": "Huấn lệnh đường dài (ATC clearance)",
+   "so_lan": 15,
+   "ty_le_tren_huan_lenh": 0.83,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VFC8066 ATC CLEARANCE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "ATC CLEARED VFC8066 TO TSN AIRPORT VIA W9 FL 110 SQUAWK 6011",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "ROGER VJC 317 COPY ATC CLEARANCE ATC CLEARED VJC371 TO TSN AIRPORT VIA BANSU 1D Q1 FL240 SQUAWK 4606",
+     "nguon": "2023/BAN CHEP GHI AM VJC371 tai CL TWR ngày 8.10.2023.docx"
+    },
+    {
+     "nguyen_van": "HZMSA COPY ATC CLEARANCE FIRST",
+     "nguon": "2024 file word/15.07.24 BAN CHEP HZMSA tai DN TWR 15.7.24.docx"
+    },
+    {
+     "nguyen_van": "HZMSA CLEAR TO RCKH VIA BUNTA2G A1 FLP ROUTES FL230 SQUAWK 5512 AFTER AIRBORN CLIMB TO 8000FT INITIALLY",
+     "nguon": "2024 file word/15.07.24 BAN CHEP HZMSA tai DN TWR 15.7.24.docx"
+    },
+    {
+     "nguyen_van": "VJC120 WHEN READY FOR DEP AGAIN PLEASE CONTACT DELIVERY 121.8 FOR ATC CLEARANCE",
+     "nguon": "2025 Sự cố/48. VJC120 A321 VVTS-VVNB 04.9.2025/BẢN CHÉP GHI ÂM VJC120 04.10.2025.docx"
+    }
+   ]
+  },
+  {
+   "ma": "CLEARED_APPROACH",
+   "ten": "Huấn lệnh tiếp cận",
+   "so_lan": 14,
+   "ty_le_tren_huan_lenh": 0.78,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN163 WHEN OVER TAMLA CONTINUE DESCEND VIA STAR CLEAR FOR ILSW APPROACH RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 MAINTAIN 5000FT WHEN OVER MONRY CLEAR FOR ILSW APP RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 WHEN OVER MONRY DESCEND VIA STAR CLEAR FOR ILSW APP RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN116 MAINTAIN 5000FT WHEN OVER MONRY CONTINUE DESCEND VIA STAR CLEAR FOR ILSW APP RWY35R REPORT ESTABLISH",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC374 WHEN OVER CLA CLEAR FOR ILS APPROACH RWY32 REPORT OUTBOUND QNH0998",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC374 ROGER CLEAR FOR ILS APPROACH RWY32 REPORT OUTBOUND ON RADIAL 113",
+     "nguon": "2022/BẢN CHÉP GHI ÂM 118.25 CL TWR VJC374 ngày 30.6.2022.docx"
+    }
+   ]
+  },
+  {
+   "ma": "SQUAWK",
+   "ten": "Mã máy phát đáp",
+   "so_lan": 12,
+   "ty_le_tren_huan_lenh": 0.67,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "ATC CLEARED VFC8066 TO TSN AIRPORT VIA W9 FL 110 SQUAWK 6011",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "ROGER VJC 317 COPY ATC CLEARANCE ATC CLEARED VJC371 TO TSN AIRPORT VIA BANSU 1D Q1 FL240 SQUAWK 4606",
+     "nguon": "2023/BAN CHEP GHI AM VJC371 tai CL TWR ngày 8.10.2023.docx"
+    },
+    {
+     "nguyen_van": "HZMSA CLEAR TO RCKH VIA BUNTA2G A1 FLP ROUTES FL230 SQUAWK 5512 AFTER AIRBORN CLIMB TO 8000FT INITIALLY",
+     "nguon": "2024 file word/15.07.24 BAN CHEP HZMSA tai DN TWR 15.7.24.docx"
+    },
+    {
+     "nguyen_van": "VJC221 IS CLEAR TO TANSONNHAT VIA HABAN 1E DEPARURE KAMSU 1E TRANSITION FLIGHT PLAN ROUTE EXPECT FL320 SQUAWK 4646",
+     "nguon": "2025 Sự cố/08.Vụ việc VJC211 tại Vinh/Trích lục ghi âm Chuyến bay VJC221 ngày 01.02.2025.docx"
+    },
+    {
+     "nguyen_van": "HN CONTROL CLEARED VJC267 TO TSN VIA KONCO1N FOR DEP FLIGHTPLANROUTE INITIAL CLIMB 9000 FEETS EXPECT FL 320 SQUAWK 4656",
+     "nguon": "2025 Sự cố/19. VJC267 VVDH ngày 2542025/trích lục ghi âm VJC267 ngày 25-4-2025.docx"
+    },
+    {
+     "nguyen_van": "VJC267 SQUAWK CODE 4656",
+     "nguon": "2025 Sự cố/19. VJC267 VVDH ngày 2542025/trích lục ghi âm VJC267 ngày 25-4-2025.docx"
+    }
+   ]
+  },
+  {
+   "ma": "BACKTRACK",
+   "ten": "Chạy ngược đường CHC",
+   "so_lan": 11,
+   "ty_le_tren_huan_lenh": 0.61,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC425 BACKTRACK AT THE END RWY",
+     "nguon": "2024/KL/BAN CHEP GHI AM VJC425 tai PK 19.10.24.docx"
+    },
+    {
+     "nguyen_van": "VJC221 TAXI VIA W2 CLEAR ENTER AND BACKTRACK RWY 17",
+     "nguon": "2025 Sự cố/08.Vụ việc VJC211 tại Vinh/Trích lục ghi âm Chuyến bay VJC221 ngày 01.02.2025.docx"
+    },
+    {
+     "nguyen_van": "VJC267 CONTINUTE TAXI ENTER AND BACKTRACK RWY29",
+     "nguon": "2025 Sự cố/19. VJC267 VVDH ngày 2542025/trích lục ghi âm VJC267 ngày 25-4-2025.docx"
+    },
+    {
+     "nguyen_van": "VKC269 AFTER TRAFFIC LANDING YOU CAN ENTER AND BACKTRACK R11",
+     "nguon": "2025 Sự cố/22.HVN269 22.5 VVDH/trích lục ghi âm VJC269 ngày 22-5-2025.docx"
+    },
+    {
+     "nguyen_van": "VJC269 CLEARED TO ENTER BACKTRACK R11",
+     "nguon": "2025 Sự cố/22.HVN269 22.5 VVDH/trích lục ghi âm VJC269 ngày 22-5-2025.docx"
+    },
+    {
+     "nguyen_van": "VJC423 BACKTRACK AT THE END",
+     "nguon": "2026 Sự cố/02.HVN1423 VVPK 22.1/BAN CHEP GHI AM PLK_22.01.26_v2.docx"
+    }
+   ]
+  },
+  {
+   "ma": "CANCEL_TAKEOFF",
+   "ten": "Huỷ huấn lệnh cất cánh",
+   "so_lan": 3,
+   "ty_le_tren_huan_lenh": 0.17,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN7560 CANCEL TAKE-OFF CLEARANCE FEMALE VOICE",
+     "nguon": "2025 Sự cố/35.Sự cố Tại cam Ranh HVN7560/BẢN CHÉP GHI ÂM HVN7560 tại CR TWR 28.7.25.docx"
+    },
+    {
+     "nguyen_van": "VAG628 CANCEL TAKE-OFF",
+     "nguon": "2025 Sự cố/43.VAG628 28.8/BAN CHEP VAG628 tai DN TWR 28.8.25.docx"
+    }
+   ]
+  },
+  {
+   "ma": "SEQUENCE",
+   "ten": "Thứ tự tiếp cận / tiếp theo",
+   "so_lan": 2,
+   "ty_le_tren_huan_lenh": 0.11,
+   "da_co_trong_nlu": false,
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN116 YOU ARE NUMBER 3 IN SEQUENCE IF ABLE SPEED 210 KT OR LESS",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV1320 AFFIRM YOU RE NUMBER 2",
+     "nguon": "2022/Chép ghi âm ACC EC 6 - VJC729 .docx"
+    }
+   ]
+  }
+ ],
+ "chua_phu": {
+  "so_luot": 190,
+  "ty_le_tren_huan_lenh": 10.56,
+  "cum_mo_dau_hay_gap": {
+   "GOOD DAY": 5,
+   "MESSAGE FROM": 4,
+   "OVER TAMLA": 4,
+   "ATC READBACK": 4,
+   "HZMSA SID": 3,
+   "DAN APP": 2,
+   "AFTER TAMLA": 2,
+   "MAKE ORBIT": 2,
+   "NUMBER 7": 2,
+   "HOLD OVER": 2,
+   "DO YOU": 2,
+   "MESSAGE FOR": 2,
+   "VIA E3": 2,
+   "APPROACH IN": 2,
+   "PC NGHE": 2,
+   "N2T CAUTION": 2,
+   "N2T YOU": 2,
+   "IDENTIFIED DALAP": 2,
+   "THIS IS": 2,
+   "E5 E6": 2,
+   "FOLLOW FM": 2,
+   "VECTORING FOR": 2,
+   "SAY YOUR": 2,
+   "DN APP": 2,
+   "POSSITION NOW": 2
+  }
+ }
+}

@@ -11,7 +11,15 @@ phức tạp mà không dùng tới. Thông báo lỗi trả về cho kiểm so�
 tiếng Việt — đó là văn bản giải thích, không phải thoại.
 
 Bộ phân tích chạy trên văn bản đã chuẩn hoá bởi `lexicon.normalize()` nên một
-bộ mẫu phục vụ được cả số đọc rời ("two three four") lẫn số viết thẳng.
+bộ mẫu phục vụ được cả số đọc rời ("two three four") lẫn số viết thẳng. Bảng mẫu
+nằm riêng ở `patterns.py`; tệp này chỉ lo phần lắp ráp:
+
+* dò số hiệu tàu bay trên phần văn bản CÒN LẠI sau khi che các đoạn đã khớp,
+* gộp nhiều mệnh đề của cùng một tàu bay thành nhiều ý định,
+* gộp "mực bay + tốc độ lên/xuống" thành MỘT lệnh ALT,
+* gắn mệnh đề điều kiện "sau khi qua X" vào đúng những mệnh đề đứng SAU nó,
+* chặn hai cách nói triệt tiêu lẫn nhau trong cùng một câu,
+* nhận ra huấn lệnh engine KHÔNG hỗ trợ (vòng chờ) để từ chối kèm lý do.
 """
 
 from __future__ import annotations
@@ -21,6 +29,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .lexicon import ICAO_ALPHABET, normalize, spell_letters
+from .patterns import BARE_KEYWORDS, CONDITION_RE, HOLDING_RE, PATTERNS
 from .schema import Intent, Issue, Source, Verb, error
 
 # ---------------------------------------------------------------------------
@@ -35,7 +44,12 @@ _NOT_AIRLINE_PREFIX: frozenset[str] = frozenset(
     {
         "FL", "FT", "KT", "KTS", "NM", "KM", "UTC", "FPM",
         "TO", "AT", "ON", "IN", "BY", "OF", "AND", "THE",
-        "HDG", "ALT", "SPD", "DCT", "VS",
+        "HDG", "ALT", "SPD", "DCT", "VS", "COM",
+        # Nhóm huấn lệnh tại sân sinh ra những cụm trông y hệt số hiệu tàu bay:
+        # "RWY35R" tách ra là tiền tố RWY + "35R", "CAT I" thành CAT + số. Hàng
+        # rào chính vẫn là việc mẫu động từ được che trước khi dò số hiệu; đây là
+        # hàng rào thứ hai cho những câu mà mẫu không khớp trọn vẹn.
+        "RWY", "RUNWAY", "CAT", "TWY", "TAXIWAY", "QNH", "SQ", "DME",
     }
 )
 
@@ -93,134 +107,6 @@ def extract_callsigns(text: str) -> list[tuple[str, _Span]]:
 
 
 # ---------------------------------------------------------------------------
-# Mẫu động từ
-# ---------------------------------------------------------------------------
-
-_TURN = {"LEFT": "left", "RIGHT": "right"}
-_VERTICAL = {
-    "DESCEND": "descend",
-    "DESCENT": "descend",
-    "CLIMB": "climb",
-    "MAINTAIN": "maintain",
-}
-_ADJUST = {
-    "REDUCE": "reduce",
-    "INCREASE": "increase",
-    "MAINTAIN": "maintain",
-    "ADJUST": "maintain",
-}
-
-
-def _norm_key(value: str | None) -> str | None:
-    return re.sub(r"\s+", " ", value).strip() if value else None
-
-
-def _hdg_params(m: re.Match[str]) -> dict[str, Any]:
-    return {
-        "heading_deg": int(m.group("val")),
-        "turn": _TURN.get(_norm_key(m.groupdict().get("turn")) or ""),
-    }
-
-
-def _alt_fl_params(m: re.Match[str]) -> dict[str, Any]:
-    return {
-        "flight_level": int(m.group("fl")),
-        "altitude_ft": None,
-        "vertical": _VERTICAL.get(_norm_key(m.groupdict().get("vert")) or ""),
-    }
-
-
-def _alt_ft_params(m: re.Match[str]) -> dict[str, Any]:
-    return {
-        "flight_level": None,
-        "altitude_ft": int(m.group("ft")),
-        "vertical": _VERTICAL.get(_norm_key(m.groupdict().get("vert")) or ""),
-    }
-
-
-def _spd_params(m: re.Match[str]) -> dict[str, Any]:
-    return {
-        "speed_kt": int(m.group("val")),
-        "adjust": _ADJUST.get(_norm_key(m.groupdict().get("adj")) or ""),
-    }
-
-
-def _dct_params(m: re.Match[str]) -> dict[str, Any]:
-    return {"fix": m.group("fix")}
-
-
-#: (verb, mẫu, hàm dựng tham số). Thứ tự có ý nghĩa: mẫu đặc trưng hơn đứng
-#: trước để không bị mẫu tổng quát nuốt mất.
-_PATTERNS: tuple[tuple[Verb, re.Pattern[str], Any], ...] = (
-    # --- HDG -------------------------------------------------------------
-    (
-        Verb.HDG,
-        re.compile(
-            r"\b(?:TURN\s+)?(?:(?P<turn>LEFT|RIGHT)\s+)?(?:TURN\s+)?(?:FLY\s+)?"
-            r"(?:HEADING|HDG)\s+(?P<val>\d{1,3})\b"
-        ),
-        _hdg_params,
-    ),
-    # --- ALT --------------------------------------------------------------
-    (
-        Verb.ALT,
-        re.compile(
-            r"\b(?:(?P<vert>DESCEND|DESCENT|CLIMB|MAINTAIN)\s+)?"
-            r"(?:AND\s+MAINTAIN\s+)?(?:TO\s+)?"
-            r"(?:FLIGHT\s+LEVEL|FLIGHTLEVEL|FL)\s*(?P<fl>\d{2,3})\b"
-        ),
-        _alt_fl_params,
-    ),
-    (
-        Verb.ALT,
-        re.compile(
-            r"\b(?P<vert>DESCEND|DESCENT|CLIMB|MAINTAIN)\s+(?:AND\s+MAINTAIN\s+)?"
-            r"(?:TO\s+)?(?P<ft>\d{3,5})\s*(?:FEET|FT)\b"
-        ),
-        _alt_ft_params,
-    ),
-    # --- SPD --------------------------------------------------------------
-    (
-        Verb.SPD,
-        re.compile(
-            r"\b(?:(?P<adj>REDUCE|INCREASE|MAINTAIN|ADJUST)\s+)?SPEED\s+(?:TO\s+)?"
-            r"(?P<val>\d{2,3})\s*(?:KNOTS|KNOT|KTS|KT)?\b"
-        ),
-        _spd_params,
-    ),
-    (
-        Verb.SPD,
-        re.compile(
-            r"\b(?P<adj>REDUCE|INCREASE)\s+(?:SPEED\s+)?(?:TO\s+)?"
-            r"(?P<val>\d{2,3})\s*(?:KNOTS|KNOT|KTS|KT)\b"
-        ),
-        _spd_params,
-    ),
-    # --- DCT --------------------------------------------------------------
-    (
-        Verb.DCT,
-        re.compile(
-            r"\b(?:PROCEED\s+|CLEARED\s+|ROUTE\s+)?DIRECT(?:\s+TO)?\s+"
-            r"(?P<fix>[A-Z][A-Z0-9]{1,5})\b"
-        ),
-        _dct_params,
-    ),
-)
-
-#: Từ khoá "trần" — có mặt nghĩa là người dùng ĐỊNH ra lệnh đó nhưng thiếu trị
-#: số. Dùng để trả về "mơ hồ / thiếu giá trị" thay vì đẩy sang LLM đoán mò.
-_BARE_KEYWORDS: tuple[tuple[Verb, re.Pattern[str]], ...] = (
-    (Verb.HDG, re.compile(r"\b(?:HEADING|HDG)\b")),
-    (
-        Verb.ALT,
-        re.compile(r"\b(?:FLIGHT\s+LEVEL|FL|DESCEND|DESCENT|CLIMB)\b"),
-    ),
-    (Verb.SPD, re.compile(r"\b(?:SPEED)\b")),
-    (Verb.DCT, re.compile(r"\b(?:DIRECT)\b")),
-)
-
-
-# ---------------------------------------------------------------------------
 # Kết quả
 # ---------------------------------------------------------------------------
 
@@ -229,18 +115,23 @@ _BARE_KEYWORDS: tuple[tuple[Verb, re.Pattern[str]], ...] = (
 class GrammarResult:
     """Kết quả tầng 1.
 
-    - `intents` rỗng và `issues` rỗng  → không khớp gì, chuyển sang tầng 2.
-    - `intents` rỗng và có `issues`    → hiểu một phần nhưng mơ hồ, KHÔNG
-      chuyển sang tầng 2 (đẩy sang LLM lúc này chỉ tạo cơ hội đoán sai).
+    - `intents` rỗng và `issues`/`unsupported` rỗng → không khớp gì, chuyển sang
+      tầng 2.
+    - `intents` rỗng và có `issues` → hiểu một phần nhưng mơ hồ, KHÔNG chuyển
+      sang tầng 2 (đẩy sang LLM lúc này chỉ tạo cơ hội đoán sai).
+    - `unsupported` khác rỗng → hiểu RÕ nhưng engine không làm được. Khác hẳn
+      "mơ hồ": người dùng nói đúng chuẩn, nhắc lại cũng không giúp gì, nên phải
+      trả về trạng thái "bị từ chối" kèm lý do chứ không phải "nói lại đi".
     """
 
     intents: list[Intent] = field(default_factory=list)
     issues: list[Issue] = field(default_factory=list)
+    unsupported: list[Issue] = field(default_factory=list)
     normalized: str = ""
 
     @property
     def matched(self) -> bool:
-        return bool(self.intents) or bool(self.issues)
+        return bool(self.intents) or bool(self.issues) or bool(self.unsupported)
 
 
 def _mask(text: str, spans: list[_Span]) -> str:
@@ -256,7 +147,7 @@ def _mask(text: str, spans: list[_Span]) -> str:
 def _collect_matches(text: str) -> list[tuple[Verb, _Span, dict[str, Any]]]:
     """Mọi khớp động từ, đã loại các khớp chồng lấn (giữ khớp dài hơn)."""
     raw: list[tuple[Verb, _Span, dict[str, Any]]] = []
-    for verb, pattern, build in _PATTERNS:
+    for verb, pattern, build in PATTERNS:
         for m in pattern.finditer(text):
             try:
                 params = build(m)
@@ -275,6 +166,160 @@ def _collect_matches(text: str) -> list[tuple[Verb, _Span, dict[str, Any]]]:
     return kept
 
 
+# ---------------------------------------------------------------------------
+# Vòng chờ — engine không hỗ trợ
+# ---------------------------------------------------------------------------
+
+#: Lý do từ chối vòng chờ, kèm SỐ ĐO (xem `tests/test_nlu_headless.py`).
+HOLDING_REJECTION = (
+    "Engine Vatm-Engine KHÔNG có huấn lệnh vòng chờ. Lệnh `HOLD` của engine là"
+    " lệnh TẠM DỪNG MÔ PHỎNG, không phải vòng chờ: đo headless cho thấy `HOLD`"
+    " trần đưa mô phỏng từ trạng thái OP sang HOLD và thời gian mô phỏng đứng"
+    " yên ở 12,45 s suốt 200 bước — phát nhầm là cả buồng tập đóng băng. Còn"
+    " `HOLD <tàu bay> <điểm> LEFT` thì bị từ chối vì thừa tham số: mô phỏng vẫn"
+    " chạy nhưng tàu bay KHÔNG vào vòng chờ nào cả. Vòng chờ racetrack phải dựng"
+    " bằng chuỗi HDG/DIRECT theo thời gian (xem"
+    " `FTS Server/bluesky/plugins/webfts_atc/holding_pattern.py`), tức là một bộ"
+    " điều khiển vòng kín chạy liên tục — không thể là một huấn lệnh đơn lẻ mà"
+    " kiểm soát viên xác nhận một lần."
+)
+
+
+def _reject_holding(match: re.Match[str], result: GrammarResult) -> None:
+    fix = match.groupdict().get("fix")
+    where = f" tại {fix}" if fix else ""
+    result.unsupported.append(
+        error(
+            "holding_not_supported",
+            f"Nhận ra huấn lệnh vào vòng chờ{where}. {HOLDING_REJECTION}",
+            field="holding",
+        )
+    )
+
+
+# ---------------------------------------------------------------------------
+# Gộp mệnh đề
+# ---------------------------------------------------------------------------
+
+
+def _merge_rate_into_altitude(
+    matches: list[tuple[Verb, _Span, dict[str, Any]]],
+) -> list[tuple[Verb, _Span, dict[str, Any]]]:
+    """"descend FL200 rate of descent 1500" → MỘT lệnh `ALT cs FL200 1500`.
+
+    Vì sao phải gộp chứ không phát hai lệnh ALT rồi VS: engine nhận tốc độ
+    lên/xuống như tham số thứ ba của chính lệnh `ALT` (`ALT acid alt [vspd]`,
+    xem `autopilot.py::selaltcmd`). Gộp lại thì chỉ có một lệnh phải xác nhận,
+    và quan trọng hơn là không còn phụ thuộc vào THỨ TỰ gửi: `VS` phát trước
+    `ALT` sẽ bị chính `ALT` xoá mất (nhánh `oppositevs`).
+    """
+    alts = [m for m in matches if m[0] is Verb.ALT]
+    rates = [m for m in matches if m[0] is Verb.VS]
+    if len(alts) != 1 or len(rates) != 1:
+        return matches
+    alt_verb, alt_span, alt_params = alts[0]
+    rate_params = rates[0][2]
+    direction = rate_params.get("direction")
+    vertical = alt_params.get("vertical")
+    # "climb FL350 rate of descent 1500" là câu tự mâu thuẫn — để nguyên hai
+    # mệnh đề, lớp kiểm chứng sẽ từ chối với lý do rõ ràng.
+    if direction and vertical and direction != vertical:
+        return matches
+    merged = dict(alt_params)
+    merged["vertical_speed_fpm"] = rate_params["vertical_speed_fpm"]
+    return [
+        (alt_verb, alt_span, merged) if item[0] is Verb.ALT else item
+        for item in matches
+        if item[0] is not Verb.VS
+    ]
+
+
+def _attach_condition(
+    matches: list[tuple[Verb, _Span, dict[str, Any]]],
+    conditions: list[re.Match[str]],
+) -> Issue | None:
+    """Gắn `at_fix` cho những mệnh đề đứng SAU mệnh đề điều kiện.
+
+    So vị trí chứ không gắn cho tất cả: "descend FL200 after passing DOVIN speed
+    250" chỉ trì hoãn phần tốc độ, còn độ cao có hiệu lực ngay. Gắn bừa cho cả
+    câu là đổi nghĩa huấn lệnh.
+    """
+    if not conditions:
+        return None
+    if len(conditions) > 1:
+        return error(
+            "multiple_conditions",
+            "Câu có nhiều mệnh đề điều kiện ("
+            + ", ".join(m.group("fix") for m in conditions)
+            + "); nguyên mẫu chỉ nhận một điều kiện mỗi lần.",
+            field="at_fix",
+        )
+    cond = conditions[0]
+    governed = [m for m in matches if m[1].start >= cond.end()]
+    if not governed:
+        return error(
+            "condition_without_clause",
+            f"Có mệnh đề điều kiện 'sau khi qua {cond.group('fix')}' nhưng không"
+            f" có huấn lệnh nào đứng sau nó để trì hoãn.",
+            field="at_fix",
+        )
+    for _verb, _span, params in governed:
+        params["at_fix"] = cond.group("fix")
+    return None
+
+
+#: Hai cách nói triệt tiêu lẫn nhau trong cùng một câu. Cơ sở là SỐ ĐO chứ không
+#: phải suy luận: `HDG` đặt `swlnav = False` còn `DIRECT` đặt `swlnav = True`
+#: (`route.py` dòng 1134), nên lệnh nào gửi sau sẽ xoá hiệu lực lệnh kia —
+#: thứ tự gửi quyết định kết quả, mà thứ tự ấy không phải điều kiểm soát viên
+#: đọc lại. Thà từ chối còn hơn để may rủi.
+_CONTRADICTORY_PAIRS: tuple[tuple[Verb, Verb, str], ...] = (
+    (
+        Verb.HDG,
+        Verb.DCT,
+        "Lệnh dẫn hướng (HDG) tắt dẫn đường ngang còn lệnh bay thẳng tới điểm"
+        " (DIRECT) bật lại; hai lệnh này trong cùng một câu sẽ triệt tiêu nhau"
+        " tuỳ thứ tự gửi. Xin tách thành hai huấn lệnh.",
+    ),
+    (
+        Verb.ALT,
+        Verb.VS,
+        "Mực bay và tốc độ lên/xuống phải nằm trong CÙNG một lệnh ALT; ở đây hai"
+        " mệnh đề mâu thuẫn chiều lên/xuống nên không gộp được.",
+    ),
+)
+
+
+def _check_contradictions(verbs: set[Verb], result: GrammarResult) -> None:
+    for first, second, message in _CONTRADICTORY_PAIRS:
+        if first in verbs and second in verbs:
+            result.issues.append(
+                error("contradictory_clauses", message, field=first.value)
+            )
+
+
+def _check_conflicting_values(
+    matches: list[tuple[Verb, _Span, dict[str, Any]]], result: GrammarResult
+) -> None:
+    """Cùng một động từ mà hai trị số khác nhau -> mơ hồ, không tự chọn hộ."""
+    by_verb: dict[Verb, list[dict[str, Any]]] = {}
+    for verb, _span, params in matches:
+        by_verb.setdefault(verb, []).append(params)
+    for verb, param_list in by_verb.items():
+        distinct = {
+            tuple(sorted((k, repr(v)) for k, v in p.items())) for p in param_list
+        }
+        if len(distinct) > 1:
+            result.issues.append(
+                error(
+                    "conflicting_values",
+                    f"Lệnh {verb.value} xuất hiện nhiều lần với trị số khác nhau"
+                    f" trong cùng một câu.",
+                    field=verb.value,
+                )
+            )
+
+
 def parse(text: str) -> GrammarResult:
     """Phân tích tất định một câu huấn lệnh.
 
@@ -291,18 +336,38 @@ def parse(text: str) -> GrammarResult:
     # "<2-3 chữ cái> <số>" bất kỳ trông y hệt một số hiệu tàu bay.
     matches = _collect_matches(normalized)
     body = _mask(normalized, [span for _, span, _ in matches])
-    callsigns = extract_callsigns(body)
-    remainder = _mask(body, [span for _, span in callsigns])
+
+    # Vòng chờ và mệnh đề điều kiện cũng MANG TÊN ĐIỂM, mà tên điểm thật của dự
+    # án có dạng chữ-rồi-số (LT754, TS912, RW23R) — y hệt một số hiệu tàu bay.
+    # Phải che chúng trước khi dò số hiệu, nếu không "after passing LT754" bị
+    # đọc thành "tàu bay LT754" rồi cả câu hỏng.
+    holding = HOLDING_RE.search(body)
+    conditions = list(CONDITION_RE.finditer(body))
+    masked_body = _mask(
+        body,
+        [
+            _Span(m.start(), m.end())
+            for m in ([holding] if holding else []) + conditions
+        ],
+    )
+    callsigns = extract_callsigns(masked_body)
+    remainder = _mask(masked_body, [span for _, span in callsigns])
+
+    # Vòng chờ chặn TRƯỚC mọi thứ khác: câu "hold at DOVIN and descend FL200"
+    # mà chỉ thực hiện vế độ cao thì còn nguy hiểm hơn là không làm gì.
+    if holding:
+        _reject_holding(holding, result)
+        return result
 
     # Thiếu trị số: có từ khoá nhưng không có mẫu đầy đủ nào cho động từ đó.
     matched_verbs = {verb for verb, _, _ in matches}
-    for verb, pattern in _BARE_KEYWORDS:
+    for verb, pattern in BARE_KEYWORDS:
         if verb not in matched_verbs and pattern.search(remainder):
             result.issues.append(
                 error(
                     "missing_value",
                     f"Nhận ra ý định lệnh {verb.value} nhưng thiếu trị số"
-                    f" (hướng/mực bay/tốc độ/điểm). Xin nhắc lại đầy đủ.",
+                    f" (hướng/mực bay/tốc độ/điểm/tần số). Xin nhắc lại đầy đủ.",
                     field=verb.value,
                 )
             )
@@ -336,26 +401,19 @@ def parse(text: str) -> GrammarResult:
 
     callsign = unique_callsigns[0]
 
-    # Cùng một động từ mà hai trị số khác nhau -> mơ hồ, không tự chọn hộ.
-    by_verb: dict[Verb, list[dict[str, Any]]] = {}
-    for verb, _, params in matches:
-        by_verb.setdefault(verb, []).append(params)
-    for verb, param_list in by_verb.items():
-        distinct = {tuple(sorted(p.items(), key=lambda kv: kv[0])) for p in param_list}
-        if len(distinct) > 1:
-            result.issues.append(
-                error(
-                    "conflicting_values",
-                    f"Lệnh {verb.value} xuất hiện nhiều lần với trị số khác nhau"
-                    f" trong cùng một câu.",
-                    field=verb.value,
-                )
-            )
+    matches = _merge_rate_into_altitude(matches)
+    condition_issue = _attach_condition(matches, conditions)
+    if condition_issue is not None:
+        result.issues.append(condition_issue)
+        return result
+
+    _check_conflicting_values(matches, result)
+    _check_contradictions({verb for verb, _, _ in matches}, result)
     if result.issues:
         return result
 
     seen: set[Verb] = set()
-    for verb, _, params in matches:
+    for verb, _span, params in matches:
         if verb in seen:
             continue
         seen.add(verb)

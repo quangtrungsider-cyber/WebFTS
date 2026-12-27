@@ -46,11 +46,28 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     initAuth();
   }, []);
 
+  /**
+   * Token hết hạn hoặc không hợp lệ: chỉ xoá phiên, KHÔNG tự điều hướng.
+   *
+   * Bỏ `window.location.href = '/login?redirect=...'` (sửa 26/12) vì ba lý do,
+   * cả ba đều kiểm được chứ không phải sở thích:
+   *
+   * 1. Ứng dụng dùng `HashRouter`, nên mọi đường dẫn thật đều nằm sau dấu
+   *    thăng (`/#/login`). Gán một đường dẫn KHÔNG có dấu thăng thì trình duyệt
+   *    xin `/login` từ Flask, Flask trả `index.html` qua nhánh SPA, app khởi
+   *    động lại với hash RỖNG rồi nhảy về `/#/dashboard` — người dùng không bao
+   *    giờ tới được trang đăng nhập bằng đường này.
+   * 2. `window.location.pathname` với HashRouter luôn là đường dẫn Flask đã
+   *    phục vụ, không bao giờ bằng `'/login'`, nên phép kiểm "đã ở trang đăng
+   *    nhập rồi thì thôi" không bao giờ đúng.
+   * 3. Nó là TẢI LẠI TOÀN TRANG, xoá sạch phiên radar đang mở.
+   *
+   * Không mất tính năng nào: `ProtectedRoute` đã chuyển hướng bằng
+   * `<Navigate to="/login" state={{ from: location }} />`, và `LoginPage` đọc
+   * đường quay lại từ `location.state.from` — nó CHƯA BAO GIỜ đọc `?redirect=`.
+   */
   const handleUnauthorized = () => {
     logout();
-    if (window.location.pathname !== '/login' && window.location.pathname !== '/unauthorized') {
-      window.location.href = `/login?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
-    }
   };
 
   const login = (token: string, user: User, rememberMe: boolean) => {
@@ -143,20 +160,26 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   }
   
   const response = await originalFetch(input, init);
-  
-  if (isApi && (response.status === 401 || response.status === 403)) {
-    // Note: for 403 we might want a different handling, but let's clear for now 
-    // or just trigger unauthorized
-    if (response.status === 401 && onUnauthorizedCb) {
-      onUnauthorizedCb();
-    } else if (response.status === 403) {
-       // Just throw or let the application handle 403 Forbidden.
-       // E.g. we might redirect to /unauthorized for 403.
-       if (window.location.pathname !== '/unauthorized') {
-          window.location.href = '/unauthorized';
-       }
-    }
+
+  // 401 và 403 là HAI chuyện khác nhau, và máy chủ cố ý phân biệt rõ:
+  // `auth_manager.require_permission` trả 401 khi KHÔNG có/sai token, và chỉ
+  // trả 403 khi token HỢP LỆ nhưng vai không đủ quyền.
+  //
+  //   401 -> phiên hỏng  -> xoá phiên, `ProtectedRoute` tự đưa về /#/login.
+  //   403 -> phiên vẫn tốt -> KHÔNG đụng gì, trả nguyên phản hồi cho nơi gọi.
+  //
+  // Trước 26/12, nhánh 403 gán `window.location.href = '/unauthorized'`. Hai
+  // cái sai: (a) app dùng HashRouter nên đường dẫn không có dấu thăng chẳng bao
+  // giờ tới được `/#/unauthorized` — nó rơi vào nhánh SPA của Flask rồi nhảy về
+  // dashboard; (b) đó là TẢI LẠI TOÀN TRANG, nên chỉ cần một lượt dò nền bị 403
+  // là mất sạch phiên radar đang mở. Vòng dò `/api/server/status` chạy 10 giây
+  // một lần, nên "chỉ một lượt" không phải giả thiết xa vời.
+  //
+  // Phân quyền theo TRANG vẫn do `ProtectedRoute` lo, không phải việc của bộ
+  // chặn fetch — gộp hai thứ vào đây là lý do nhánh 403 thành ra phá hoại.
+  if (isApi && response.status === 401 && onUnauthorizedCb) {
+    onUnauthorizedCb();
   }
-  
+
   return response;
 };

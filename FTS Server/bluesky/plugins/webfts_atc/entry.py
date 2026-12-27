@@ -464,19 +464,29 @@ class WebftsAtc(core.Entity):
         return True, "\n".join(dong)
 
     @stack.command(name="VATC_SWING_RWY")
-    def vatc_swing_rwy(self, cfgcode: "txt" = ""):  # noqa: F821
-        """VATC_SWING_RWY cfg — đổi hướng/cấu hình đường CHC (CHƯA hiện thực)."""
-        return False, (
-            "[webfts_atc] VATC_SWING_RWY chưa hiện thực (thuộc runway_swing, "
-            "Milestone 1 phần sau). Lớp nền chỉ đăng ký sẵn tên lệnh."
-        )
+    def vatc_swing_rwy(self, cfgcode: "txt" = "", emergency: int = 0):  # noqa: F821
+        """VATC_SWING_RWY target_cfg,[emergency] — đổi hướng đường CHC giữa chừng.
+
+        target_cfg : C1 (hạ 05L / cất 05R) | C2 (hạ 23R / cất 23L)
+        emergency  : 0 = giữ Last ARR cho đầu cũ (mặc định); 1 = ép tiếp cận hụt
+        """
+        if not self.enabled or self.controller is None:
+            return False, "[webfts_atc] Chưa bật (VATC_ON) nên không đổi đầu CHC được."
+        t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        try:
+            anh = tv.chup(getattr(bs, "traf", None))
+            return self.controller.swing.yeu_cau(cfgcode, bool(emergency), t_sim, anh)
+        except Exception as e:  # noqa: BLE001 - lệnh stack không được làm sập engine
+            self.so_loi += 1
+            self.loi_cuoi = f"VATC_SWING_RWY: {e}"
+            return False, f"[webfts_atc] Lỗi khi đổi đầu CHC: {e}"
 
     @stack.command(name="VATC_ASK")
     def vatc_ask(self, cauhoi: "string" = ""):  # noqa: F821
         """VATC_ASK <câu hỏi> — hỏi KSVKL ảo bằng ngôn ngữ tự nhiên (CHƯA hiện thực)."""
         return False, (
             "[webfts_atc] VATC_ASK chưa hiện thực (cần chế độ HYBRID_AI và lớp "
-            "đối thoại ở phần sau). Lớp nền chỉ đăng ký sẵn tên lệnh."
+            "đối thoại). Lớp nền chỉ đăng ký sẵn tên lệnh."
         )
 
 

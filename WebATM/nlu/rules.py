@@ -15,7 +15,16 @@ import re
 from typing import Any
 
 from .context import NavigationData
-from .schema import FORBIDDEN_COMMANDS, Intent, Issue, Verb, error, warning
+from .rules_advanced import check_altitude_rate
+from .schema import (
+    ADVISORY_VERBS,
+    FORBIDDEN_COMMANDS,
+    Intent,
+    Issue,
+    Verb,
+    error,
+    warning,
+)
 
 _FIX_RE = re.compile(r"^[A-Z][A-Z0-9]{1,5}$")
 
@@ -38,10 +47,23 @@ GENERIC_SPEED_RANGE_KT = (100, 350)
 # ---------------------------------------------------------------------------
 
 
-def render_engine_command(intent: Intent) -> str:
-    """Dựng chuỗi lệnh engine từ một ý định ĐÃ qua kiểm tra tham số."""
+def _render_base(intent: Intent) -> str | None:
+    """Chuỗi lệnh engine cho riêng phần hành động, CHƯA bọc điều kiện.
+
+    Trả về None cho MỌI lệnh chỉ GHI NHẬN (`ADVISORY_VERBS`): `COM` vì engine
+    không có khái niệm tần số, và cả nhóm tại sân/mặt đất vì engine không có lệnh
+    nào nhận được nội dung của chúng. Xem `rules_advanced.COM_ADVISORY` và
+    `ground.GROUND_ADVISORY`.
+
+    Kiểm theo TẬP `ADVISORY_VERBS` chứ không liệt từng lệnh: thêm một lệnh ghi
+    nhận mới mà quên sửa chỗ này thì nó rơi xuống nhánh cuối và bị dựng thành
+    `DCT <tàu bay> None` — chuỗi lệnh sai nhưng vẫn lọt hàng rào tiền tố, vì
+    `DCT` nằm trong danh sách trắng.
+    """
     cs = intent.callsign
     p = intent.params
+    if intent.verb.value in ADVISORY_VERBS:
+        return None
     if intent.verb is Verb.HDG:
         return f"HDG {cs} {int(p['heading_deg'])}"
     if intent.verb is Verb.ALT:
@@ -50,11 +72,41 @@ def render_engine_command(intent: Intent) -> str:
             # nên "FL5" bị từ chối thẳng (đo headless: selalt không đổi) trong
             # khi "FL05"/"FL005" đều ra 500 ft. Đệm 3 chữ số vừa tránh được lỗi
             # đó, vừa đúng quy ước đọc mực bay của ICAO.
-            return f"ALT {cs} FL{int(p['flight_level']):03d}"
-        return f"ALT {cs} {int(p['altitude_ft'])}"
+            target = f"FL{int(p['flight_level']):03d}"
+        else:
+            target = str(int(p["altitude_ft"]))
+        rate = p.get("vertical_speed_fpm")
+        if rate is not None:
+            # Tham số thứ ba của `ALT acid alt [vspd]`. Dấu đã được
+            # `rules_advanced.check_altitude_rate` đặt theo chiều lên/xuống.
+            return f"ALT {cs} {target} {int(rate)}"
+        return f"ALT {cs} {target}"
     if intent.verb is Verb.SPD:
         return f"SPD {cs} {int(p['speed_kt'])}"
+    if intent.verb is Verb.VS:
+        # Phát trị số CÓ DẤU theo chiều đã đọc lại: engine bỏ qua dấu khi tính
+        # tốc độ lên/xuống, nhưng `selaltcmd` dùng dấu của `selvs` để quyết định
+        # có xoá tốc độ cũ khi nhận mực bay mới hay không (nhánh `oppositevs`).
+        # Phát đúng dấu vì vậy vẫn là cách an toàn nhất, và chuỗi lệnh trong nhật
+        # ký kiểm toán đọc đúng nghĩa.
+        rate = abs(int(p["vertical_speed_fpm"]))
+        return f"VS {cs} {-rate if p.get('direction') == 'descend' else rate}"
     return f"DCT {cs} {p['fix']}"
+
+
+def render_engine_command(intent: Intent) -> str | None:
+    """Dựng chuỗi lệnh engine từ một ý định ĐÃ qua kiểm tra tham số.
+
+    Huấn lệnh điều kiện được bọc ở đây chứ không phải ở từng nhánh: lệnh lồng vì
+    thế luôn là MỘT chuỗi đã nằm trong danh sách trắng và luôn mang số hiệu tàu
+    bay — điều kiện bắt buộc để `runactwpstack` chạy được (xem
+    `rules_advanced.check_conditional`, bẫy số 2).
+    """
+    base = _render_base(intent)
+    at_fix = intent.params.get("at_fix")
+    if base is None or not at_fix:
+        return base
+    return f"AT {intent.callsign} {at_fix} DO {base}"
 
 
 # ---------------------------------------------------------------------------
@@ -213,6 +265,7 @@ def _check_altitude(
             "altitude",
         )
     )
+    check_altitude_rate(params, issues)
 
 
 def _check_speed(

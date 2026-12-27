@@ -1,0 +1,117 @@
+{
+ "ten_kich_ban": "MANG-21122026",
+ "mo_ta": "Kich ban cho TAT CA san bay co chuyen trong ke hoach bay ngay 21/12/2026, moi san mot tep .scn rieng, giu GIO KHAI THAC THAT (ATD/ATA). Dung de chay danh gia tai cong viec ATWI va so sanh giua cac san.",
+ "ngay": "2026-12-21",
+ "ngay_hieu_luc_ptb": "2026-12-21",
+ "seed": 20261221,
+
+ "nguon": {
+  "ke_hoach_bay": {
+   "tep": "D:/OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH/Coding/Code gốc/Dự án FTS/FPL/21122026.xlsx",
+   "cot": {"A": "ARR/DEP", "D": "CallSign", "E": "FROM", "F": "TO", "G": "ETD", "I": "ETA", "J": "ATD", "K": "ATA", "O": "CRAFT_P"},
+   "gio_dung": "THUC TE (ATD cot J cho chuyen di, ATA cot K cho chuyen den). Dong thieu gio thuc te thi lui ve gio ke hoach (ETD/ETA) va danh dau `gio_ke_hoach: true`.",
+   "doc_bang": "zipfile + xml.etree (venv khong co openpyxl)"
+  },
+  "phuong_thuc_bay": {
+   "tep": "FTS Server/data/ptb/base/AIRAC-2026-10-29/<ICAO>.json",
+   "truy_cap": "WebATM/server/ptb_resolver.tap_hieu_luc + WebATM/server/ptb_targets.diem_cua_ptb/ap_dung_chinh_sach",
+   "ghi_chu": "607 PTB RNP co bang ma hoa AIP (do cao + toc do + toa do). PTB truyen thong (ILS/VOR/NDB, ~450 cai) CHUA nhap tay — san bay nao chi co PTB truyen thong thi khong sinh duoc pha tuong ung."
+  },
+  "toa_do_lo_diem_phu": [
+   "FTS Server/data/ptb/lo_diem_tu_aip.json (AIP AD 2, muc 'Cac lo diem RNP SID/STAR/IAP/Transition')",
+   "WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_<ICAO>.geojson (hinh hoc hien thi, nguon phu — danh dau can_xac_nhan)"
+  ],
+  "nguong_duong_chc": [
+   "FTS Server/data/runway_geometry/<ICAO>.json — geometryStatus=verified, do tu runways.geojson cua bo so do mat dat (VVCR, VVDN, VVNB, VVPQ, VVTS)",
+   "FTS Server/data/runway_geometry/nguong_chc_tu_aip.json — AIP AD 2.12, tu kiem chung bang chieu dai + phuong vi cong bo (20 san)"
+  ],
+  "hieu_nang_tau_bay": "FTS Server/bluesky/resources/performance/BADA/<LOAI>.OPF (Vstall KCAS theo cau hinh) + SYNONYM.NEW",
+  "toa_do_san_bay_doi_tac": "FTS Server/bluesky/resources/navdata/airports.dat (chon PTB theo huong tu/toi san doi tac)"
+ },
+
+ "quy_tac_bat_buoc": {
+  "khong_bia_so_lieu": "Thieu toa do / do cao / toc do -> bo diem do khoi chuoi va ghi vao `bo_qua`, hoac danh dau `can_xac_nhan` kem ly do. Khong bao gio dien mot tri so khong co trong nguon.",
+  "doi_chieu_nguong_hai_nguon": "Khi mot san co ca runway_geometry lan nguong AIP, tinh do lech; > 150 m -> DUNG va bao loi (bai hoc VVDB: sai nguong ba lan).",
+  "moi_waypoint_du_alt_va_spd": "Bay 4.3 cua HUONG_DAN_TAO_KICH_BAN.md: `ADDWPT acid lat,lon 170` bi engine doc 170 la DO CAO. Moi ADDWPT phai co DU ca alt lan spd.",
+  "do_cao_don_dieu": "Chuoi DEN phai khong tang; chuoi DI phai khong giam. Vi pham = dau hieu ghep nham nhanh phuong thuc -> BAO LOI, khong kep lang le.",
+  "diem_roi_dat_trong_duong_chc": "SID bat dau ngoai duong CHC thi tau truot tren mat dat ra khoi san. Chen diem roi dat tren tim duong CHC truoc chang dau cua SID.",
+  "diem_chay_xa_sau_nguong": "Waypoint cuoi phai xa hon su kien cuoi can do. Chuoi DEN noi them mot diem chay xa sau nguong, ghim 0 ft, de tau tiep dat that va dung han (tranh ca bay 'xoa tai waypoint cuoi' lan bay 'xoa chiec cuoi cung lam step() vang ngoai le')."
+ },
+
+ "thoi_gian": {
+  "goc": "t = 0 ung voi 00:00:00 UTC ngay 21/12/2026 cho MOI san bay",
+  "ly_do": "Moc thoi gian chung giup so sanh tai theo tung gio giua cac san ma khong phai quy doi. Cua so ATWI thu i ung voi dung mot khung gio dong ho.",
+  "khong_don_lich": "Giu nguyen gio khai thac that. Nguoi dung da ket luan 21/12: don lich chi rut thoi gian chay (do duoc 7 gio -> 1 gio 39) trong khi so tau dong thoi KHONG doi, ma lai pha mat phan bo theo gio — tuc khong con danh gia duoc tai cong viec.",
+  "chuyen_qua_ngay": "ATD/ATA ghi ngay 22 (dd=22) duoc cong 86400 s. Kich ban vi vay co the dai hon 24 gio.",
+  "dtmult": 1
+ },
+
+ "duong_chc_su_dung": {
+  "quy_tac": "1) San co `runwayModes` trong runway_geometry/<ICAO>.json -> lay che do DAU TIEN (cap ARR/DEP tach bach). 2) Con lai -> chon huong co NHIEU IAP dung duoc nhat; hoa thi lay so hieu nho hon. Ca hai duong deu dung cho ca den lan di.",
+  "can_xac_nhan": true,
+  "ly_do": "Du an KHONG co du lieu gio (METAR/TAF) ngay 21/12/2026, nen khong suy duoc duong CHC thuc te dang khai thac. Day la GIA DINH co chu y, khong phai so lieu."
+ },
+
+ "chon_phuong_thuc_cho_tung_chuyen": {
+  "quy_tac": "Chon PTB co huong khop nhat voi san bay doi tac: tinh phuong vi tu nguong duong CHC toi diem DAU cua chuoi den (hoac diem CUOI cua chuoi di), so voi phuong vi tu san bay toi san doi tac; lay do lech goc nho nhat.",
+  "khi_khong_biet_toa_do_doi_tac": "Phan bo vong tron theo thu tu callsign voi seed co dinh, danh dau `chon_vong_tron: true`.",
+  "can_xac_nhan": true,
+  "ly_do": "Ke hoach bay khong ghi PTB thuc te duoc cap. Day la quy tac CHON dua tren hinh hoc, khong phai du lieu cong bo."
+ },
+
+ "do_cao_toc_do_xuat_hien": {
+  "den": {
+   "cao_do_ft": 12000,
+   "ha_neu_qua_doc_ft_per_nm": 400,
+   "toc_do_kt": 280,
+   "ly_do": "Tau vao TMA; neu bien tren AIP cua fix dau tien doi doc hon 400 ft/NM thi ha cao do xuat hien (cung cach _gen_vvdn_ptb_rnp_cuaso.py)."
+  },
+  "di": {
+   "cu_ly_roi_dat_m": {"MEDIUM": 2000, "HEAVY": 2600, "LIGHT": 1200},
+   "cao_do_roi_dat_ft": 35,
+   "toc_do_cat_canh": "1,2 x Vstall(TO) + 5 kt, lay tu .OPF cua dung loai tau",
+   "phat_lai_vnav_sau_s": 20,
+   "ly_do": "Bay 'SPD khoa quyen VNAV': tau 0 kt bat buoc can SPD moi lan duoc, nhung SPD dat swvnavspd=False nen phai phat lai VNAV ON sau khi tau da lan."
+  }
+ },
+
+ "toc_do_tiep_can_du_phong": {
+  "nguon": "1,3 x Vstall(LD) + 5 kt tu .OPF; neu khong co file .OPF thi lay bang MEDIUM/HEAVY_APPROACH_SPEEDS trong _gen_kb5_1hour.py",
+  "ap_theo_cu_ly": "Diem nao sau khi chay `ap_dung_chinh_sach` van khong co toc do thi noi suy theo cu ly toi nguong giua cac moc 25 NM / 10 NM / 5 NM / cham banh."
+ },
+
+ "anh_xa_loai_tau_bay": {
+  "ly_do": "70/2336 luot trong ke hoach bay ghi ma loai KHONG phai ma ICAO hop le hoac khong co trong BADA. Anh xa duoi day la QUY DOI theo ho tau bay, moi dong deu `can_xac_nhan`.",
+  "thu_tu_giai": ["ma nguyen ven co .OPF", "BADA SYNONYM.NEW", "bang duoi day", "mac dinh theo nhom"],
+  "bang": {
+   "A350": {"thanh": "A359", "ly_do": "A350 la ma HO, ke hoach bay cung ngay dung A359 cho 83 luot khac"},
+   "A32N": {"thanh": "A20N", "ly_do": "go nham: A320neo la A20N"},
+   "737":  {"thanh": "B738", "ly_do": "thieu tien to B; loai 737 pho bien nhat trong ke hoach bay nay la B738"},
+   "B737": {"thanh": "B738", "ly_do": "B737 la ma HO; B738 la bien the pho bien nhat trong ke hoach bay nay"},
+   "B73W": {"thanh": "B737", "ly_do": "737-700 Winglets; BADA co B737"},
+   "B747": {"thanh": "B744", "ly_do": "B747 la ma HO; B744 la bien the duy nhat con khai thac trong ke hoach bay nay"},
+   "B767": {"thanh": "B763", "ly_do": "B767 la ma HO; ke hoach bay cung ngay dung B763 cho 14 luot khac"},
+   "B777": {"thanh": "B77W", "ly_do": "B777 la ma HO; B77W la bien the pho bien nhat trong ke hoach bay nay"},
+   "B77X": {"thanh": "B77W", "ly_do": "go nham B77W"},
+   "B77F": {"thanh": "B77L", "ly_do": "777 Freighter = 777-200LR Freighter, ma ICAO B77L"},
+   "B75F": {"thanh": "B752", "ly_do": "757 Freighter dung khung 757-200"},
+   "ATEC": {"thanh": null, "ly_do": "KHONG xac dinh duoc: 'ATEC' khong phai ma loai ICAO. Bo chuyen, ghi vao muc GIOI HAN DU LIEU."},
+   "EC":   {"thanh": null, "ly_do": "KHONG xac dinh duoc: ma cut, co the la truc thang Airbus EC-xxx. Bo chuyen."}
+  },
+  "mac_dinh_theo_nhom": null
+ },
+
+ "lenh_engine": {
+  "den": ["CRE <acid>,<loai>,<lat>,<lon>,<hdg>,<alt>,<spd>", "<acid> ADDWPT <lat>,<lon>,<alt>,<spd> (moi diem)", "<acid> LNAV ON", "<acid> VNAV ON"],
+  "di": ["CRE <acid>,<loai>,<lat_roi_dat>,<lon_roi_dat>,<hdg_chc>,0,0", "<acid> SPD <v_cat_canh>", "<acid> ADDWPT ... (moi diem)", "<acid> LNAV ON", "<acid> VNAV ON (phat lai sau 20 s)"],
+  "khong_dung_DEL": "Khong phat DEL. Diem chay xa sau nguong ghim 0 ft lam tau dung han va KHONG bao gio toi waypoint cuoi — vua tranh bay 'xoa tai waypoint cuoi' vua tranh bay 'xoa chiec tau cuoi cung lam bs.sim.step() vang ValueError'.",
+  "IC": "Ten tuong doi, khong co tien to scenario/ (settings.cfg da co scenario_path)."
+ },
+
+ "gioi_han_da_biet": {
+  "khong_co_pha_lan": "Chi 6 san co so do mat dat (VVBM/VVDN/VVLT/VVNB/VVTS + VVDB tu OpenStreetMap). Kich ban nay KHONG dung pha lan cho san nao — tai AIRPORT_SURFACE_FEEDBACK se bang 0 o MOI san, nen muc do nay khong duoc dung de so sanh.",
+  "khong_co_du_lieu_gio": "Duong CHC su dung la gia dinh (xem `duong_chc_su_dung`).",
+  "khong_co_thoi_tiet_quan_su": "ATWI chay voi Weather = Military = Degraded = 0. So sanh giua cac san vi vay chi phan anh TAI GIAO THONG, khong phan anh boi canh khai thac.",
+  "ptb_truyen_thong_chua_co": "San chi co IAP truyen thong (vi du VVVD chi co ILS U 03, chua nhap bang mo ta) thi KHONG sinh duoc pha den."
+ }
+}

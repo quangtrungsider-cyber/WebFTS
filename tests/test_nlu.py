@@ -323,7 +323,19 @@ def test_every_generated_command_starts_with_an_allowed_verb(pipeline):
 
 
 def test_forbidden_and_allowed_sets_do_not_overlap():
-    assert not (ALLOWED_VERBS & FORBIDDEN_COMMANDS)
+    """Bất biến: không một lệnh SINH CHUỖI LỆNH nào được trùng tên với một lệnh
+    engine bị cấm.
+
+    Phải trừ `ADVISORY_VERBS` ra, và không phải để nới cho dễ: `Verb.TAXI` CỐ Ý
+    trùng tên với công tắc toàn cục `TAXI ON/OFF` của engine, và chính vì trùng
+    nên `TAXI` mới được đưa vào `FORBIDDEN_COMMANDS` làm hàng rào thứ hai (xem
+    `WebATM/nlu/ground.py`). Lệnh chỉ ghi nhận không dựng chuỗi lệnh nào nên
+    không có đường nào chạm tới công tắc ấy; `ALLOWED_ENGINE_HEADS` kiểm riêng.
+    """
+    from WebATM.nlu import ADVISORY_VERBS
+
+    assert not ((ALLOWED_VERBS - ADVISORY_VERBS) & FORBIDDEN_COMMANDS)
+    assert "TAXI" in (ALLOWED_VERBS & FORBIDDEN_COMMANDS)
     for dangerous in ("MOVE", "DELRTE", "DEL", "IC", "RESET"):
         assert dangerous in FORBIDDEN_COMMANDS
 
@@ -600,20 +612,25 @@ def test_cam_huan_lenh_dieu_kien_cho_cat_ha_canh():
     """TLKT Đài KSKL Cà Mau PB04 (18/12/2026), mục 1.3: "Không sử dụng huấn
     lệnh có điều kiện đối với huấn lệnh cất cánh và hạ cánh."
 
-    Tập lệnh hiện CHƯA có cất/hạ cánh nên luật chưa chặn được gì — test này
-    khoá nó lại để khi ai đó thêm `Verb.TAKEOFF`/`Verb.LANDING` thì tên phải
-    nằm trong `VERB_CAM_DIEU_KIEN`, không thể quên.
+    Từ 25/12 luật này chặn được thật: `CLEARED_TAKEOFF`, `CLEARED_LAND` và
+    `CANCEL_TAKEOFF` đã có trong tập lệnh (xem `WebATM/nlu/ground.py`). Hai tên
+    `TAKEOFF`/`LANDING` giữ lại làm dự phòng cho trường hợp sau này tách lệnh
+    cất/hạ cánh ra tên khác — luật phải chặn sẵn, không chờ ai đó nhớ ra.
     """
     from WebATM.nlu.rules_advanced import VERB_CAM_DIEU_KIEN, check_conditional
     from WebATM.nlu.schema import Verb
 
-    # Luật phải phủ cả bốn cách đặt tên có thể dùng khi thêm lệnh sau này.
-    for ten in ("TAKEOFF", "LANDING", "CLEARED_TAKEOFF", "CLEARED_LAND"):
+    for ten in (
+        "TAKEOFF", "LANDING", "CLEARED_TAKEOFF", "CLEARED_LAND", "CANCEL_TAKEOFF",
+    ):
         assert ten in VERB_CAM_DIEU_KIEN
 
-    # Mọi lệnh hiện có đều KHÔNG nằm trong danh sách cấm — điều kiện vẫn dùng
-    # được cho HDG/ALT/SPD/DCT/VS/COM như trước.
-    for v in Verb:
+    # Ba lệnh cất/hạ cánh THẬT trong tập lệnh phải bị luật phủ tới.
+    for v in (Verb.CLEARED_TAKEOFF, Verb.CLEARED_LAND, Verb.CANCEL_TAKEOFF):
+        assert v.value in VERB_CAM_DIEU_KIEN
+
+    # Sáu lệnh đường dài vẫn dùng được mệnh đề điều kiện như trước.
+    for v in (Verb.HDG, Verb.ALT, Verb.SPD, Verb.DCT, Verb.VS, Verb.COM):
         assert v.value not in VERB_CAM_DIEU_KIEN
 
     # Khi một lệnh thuộc danh sách cấm đi kèm điều kiện thì phải bị TỪ CHỐI.

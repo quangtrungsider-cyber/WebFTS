@@ -28,16 +28,30 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from .llm_schema import LLM_INTENT_SCHEMA, SYSTEM_PROMPT
 from .schema import (
-    ALLOWED_VERBS,
     FORBIDDEN_COMMANDS,
-    LLM_INTENT_SCHEMA,
+    LLM_VERBS,
     Intent,
     Issue,
     Source,
     Verb,
     error,
 )
+
+__all__ = [
+    "LLM_INTENT_SCHEMA",
+    "SYSTEM_PROMPT",
+    "AnthropicProvider",
+    "LLMProvider",
+    "LLMResult",
+    "LLMUnavailable",
+    "LocalHTTPProvider",
+    "NullProvider",
+    "get_provider",
+    "parse",
+    "set_provider",
+]
 
 #: Độ tin cậy gán cho ý định do LLM trích. Luôn < 1.0 để phân biệt với tầng 1
 #: trên giao diện — nhưng dù là 1.0 hay 0.6 thì vẫn phải người xác nhận.
@@ -48,36 +62,6 @@ MAX_COMMANDS = 4
 
 _CALLSIGN_RE = re.compile(r"^[A-Z]{2,3}\d{1,4}[A-Z]?$")
 _FIX_RE = re.compile(r"^[A-Z][A-Z0-9]{1,5}$")
-
-SYSTEM_PROMPT = """\
-Bạn là bộ trích xuất ý định huấn lệnh không lưu (ATC) cho hệ mô phỏng WebFTS.
-
-NHIỆM VỤ: đọc một câu huấn lệnh TIẾNG ANH (thoại vô tuyến ICAO) và trả về ý
-định dưới dạng JSON đúng lược đồ đã cho. KHÔNG trả lời gì khác ngoài JSON.
-
-CHỈ ĐƯỢC dùng bốn loại lệnh sau:
-  HDG - đổi hướng bay (heading, độ)
-  ALT - đổi độ cao / mực bay (flight level hoặc feet)
-  SPD - đổi tốc độ (knot)
-  DCT - bay thẳng tới một điểm trọng yếu (direct to fix)
-
-QUY TẮC BẮT BUỘC:
-- TUYỆT ĐỐI không sinh chuỗi lệnh engine (ví dụ "HDG VJC890 234"). Chỉ điền
-  các trường ý định trong lược đồ.
-- Nếu câu nói yêu cầu bất cứ điều gì ngoài bốn lệnh trên (tạo/xoá tàu bay,
-  dịch chuyển tàu bay, nạp lại kịch bản, đổi tốc độ mô phỏng, đặt điểm mới,
-  huỷ đường bay...), đặt understood=false và nêu lý do.
-- Nếu câu nói thiếu số hiệu tàu bay, thiếu trị số, hoặc có thể hiểu theo nhiều
-  cách, đặt understood=false và nêu rõ chỗ mơ hồ. KHÔNG được đoán.
-- Không tự quy đổi đơn vị. Mực bay điền vào flight_level, độ cao theo bộ điền
-  vào altitude_ft; chỉ điền MỘT trong hai.
-- Trường không dùng phải để null.
-- Số hiệu tàu bay viết hoa, liền, không dấu cách (VJC890).
-
-Danh sách tàu bay đang có trong phiên mô phỏng được cung cấp để bạn khớp đúng
-số hiệu; nếu câu nói nhắc tới một tàu bay không có trong danh sách, cứ điền số
-hiệu nghe được — lớp kiểm chứng phía sau sẽ xử lý.
-"""
 
 
 class LLMUnavailable(RuntimeError):
@@ -307,12 +291,33 @@ def _as_int(value: Any) -> int | None:
     return None
 
 
+def _as_float(value: Any) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int | float):
+        return float(value)
+    return None
+
+
+def _fix_name(value: Any, label: str) -> str:
+    name = str(value or "").upper().strip()
+    if not _FIX_RE.match(name):
+        raise ValueError(f"{label} '{name}' không đúng dạng tên điểm.")
+    if name in FORBIDDEN_COMMANDS:
+        raise ValueError(f"{label} '{name}' trùng tên một lệnh bị cấm.")
+    return name
+
+
 def _command_from_payload(item: Any, text: str) -> Intent:
     """Dựng Intent từ một phần tử `commands`; ném ValueError nếu sai lược đồ."""
     if not isinstance(item, dict):
         raise ValueError("Phần tử trong 'commands' không phải đối tượng JSON.")
     verb_raw = str(item.get("verb", "")).upper()
-    if verb_raw not in ALLOWED_VERBS:
+    # Kiểm theo `LLM_VERBS` chứ KHÔNG theo `ALLOWED_VERBS`: nhóm huấn lệnh tại
+    # sân/mặt đất cố ý vắng mặt trong lược đồ của mô hình (ngữ pháp khuôn mẫu
+    # nên tầng 1 phủ hết), nên nếu mô hình vẫn tự ý xuất một lệnh nhóm đó thì
+    # đó là dấu hiệu nó đang đoán — phải từ chối, không nhận bừa.
+    if verb_raw not in LLM_VERBS:
         raise ValueError(f"Lệnh '{verb_raw}' không nằm trong danh sách cho phép.")
     verb = Verb(verb_raw)
 
@@ -321,7 +326,22 @@ def _command_from_payload(item: Any, text: str) -> Intent:
         raise ValueError(f"Số hiệu tàu bay '{callsign}' không đúng dạng.")
 
     params: dict[str, Any]
-    if verb is Verb.HDG:
+    if verb is Verb.VS:
+        rate = _as_int(item.get("vertical_speed_fpm"))
+        if rate is None:
+            raise ValueError("Lệnh VS thiếu vertical_speed_fpm.")
+        direction = item.get("direction")
+        params = {
+            "vertical_speed_fpm": abs(rate),
+            "direction": direction if direction in ("climb", "descend") else None,
+        }
+    elif verb is Verb.COM:
+        freq = _as_float(item.get("frequency_mhz"))
+        facility = str(item.get("facility") or "").upper().strip() or None
+        if freq is None and facility is None:
+            raise ValueError("Lệnh COM phải có tần số hoặc tên cơ sở liên lạc.")
+        params = {"frequency_mhz": freq, "facility": facility}
+    elif verb is Verb.HDG:
         heading = _as_int(item.get("heading_deg"))
         if heading is None:
             raise ValueError("Lệnh HDG thiếu heading_deg.")
@@ -338,12 +358,14 @@ def _command_from_payload(item: Any, text: str) -> Intent:
                 "Lệnh ALT phải có đúng một trong hai: flight_level hoặc altitude_ft."
             )
         vertical = item.get("vertical")
+        rate = _as_int(item.get("vertical_speed_fpm"))
         params = {
             "flight_level": fl,
             "altitude_ft": ft,
             "vertical": vertical
             if vertical in ("climb", "descend", "maintain")
             else None,
+            "vertical_speed_fpm": abs(rate) if rate is not None else None,
         }
     elif verb is Verb.SPD:
         speed = _as_int(item.get("speed_kt"))
@@ -357,12 +379,14 @@ def _command_from_payload(item: Any, text: str) -> Intent:
             else None,
         }
     else:  # Verb.DCT
-        fix = str(item.get("fix") or "").upper().strip()
-        if not _FIX_RE.match(fix):
-            raise ValueError(f"Tên điểm '{fix}' không đúng dạng.")
-        if fix in FORBIDDEN_COMMANDS:
-            raise ValueError(f"Tên điểm '{fix}' trùng tên một lệnh bị cấm.")
-        params = {"fix": fix}
+        params = {"fix": _fix_name(item.get("fix"), "Tên điểm")}
+
+    # Huấn lệnh điều kiện: chỉ bốn lệnh có tác dụng lên tàu bay mới trì hoãn
+    # được. `COM` không có lệnh engine nên không có gì để trì hoãn, còn `VS`
+    # bị chặn vì không thể biết trước trạng thái lên/xuống ở thời điểm qua điểm
+    # (xem `rules_advanced._check_conditional`).
+    if item.get("at_fix") is not None:
+        params["at_fix"] = _fix_name(item.get("at_fix"), "Điểm điều kiện")
 
     return Intent(
         verb=verb,

@@ -1,0 +1,196 @@
+{
+ "_mo_ta": "Quy tắc dựng kịch bản VVVH (Vinh) ngày 21/12/2026 — cấu hình đường CHC 17, phục vụ đánh giá tải ATWI cho 01 KSVKL toàn CTR. Bước 1 của quy trình 7 bước trong FTS Server/scenario/HUONG_DAN_TAO_KICH_BAN.md.",
+ "_phien_ban": "1.0",
+ "_ngay_lap": "2026-12-25",
+
+ "_nguon": {
+  "phuong_thuc_bay": {
+   "tep": "FTS Server/data/ptb/base/AIRAC-2026-10-29/VVVH.json",
+   "goc": "eAIP Viet Nam AIRAC 2026-10-29 (bảng mã hoá phương thức, AD 2.24)",
+   "ghi_chu": "Có sẵn khống chế độ cao (AT / AT_OR_ABOVE / AT_OR_BELOW) và tốc độ, tách theo segment. Lấy điểm + khống chế bằng tools/airways/ptb/xuat_khong_che_kich_ban.py VVVH --nguong RW17=18.748339,105.669267 (áp chính sách biên có dự trữ ptb_targets, Phase 7)."
+  },
+  "nguong_duong_chc": {
+   "tep": "FTS Server/data/runway_geometry/nguong_chc_tu_aip.json",
+   "goc": "AIP Viet Nam AD 2-VVVH, mục VVVH AD 2.12 RUNWAY PHYSICAL CHARACTERISTICS (trang 10-11)",
+   "cong_cu": "FTS Server/tools/nguong_chc_tu_aip.py",
+   "ghi_chu": "KHÔNG dùng WebATM/static/data/vatm_kmz/vatm_runways.geojson — đó là hình học dựng tổng hợp (mọi phương vị = số hiệu × 10; đường CHC VVDB lệch ~700 m so với giá trị đã chốt)."
+  },
+  "lo_diem": {
+   "tep": "FTS Server/data/ptb/lo_diem_tu_aip.json",
+   "goc": "AIP Viet Nam AD 2-VVVH, mục 'Các lộ điểm RNP SID/STAR/IAP/Transition' (trang 20-21)",
+   "cong_cu": "FTS Server/tools/lo_diem_tu_aip.py",
+   "doi_chieu": "81/81 điểm của 12 phương thức được chọn khớp hình học hiển thị trong 50 m; 112/112 chặng khớp cự ly + hướng CÔNG BỐ."
+  },
+  "vung_troi": {
+   "goc": "AIP Viet Nam AD 2-VVVH, mục VVVH AD 2.17 ATS AIRSPACE (trang 12)",
+   "nguyen_van": "VINH CTR: A circle, radius 30 KM centred at ARP. Vertical limits: SFC up to FL 100 inclusive. Airspace classification: D."
+  },
+  "ke_hoach_bay": {
+   "tep": "D:/OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH/Coding/Code gốc/Dự án FTS/FPL/21122026.xlsx",
+   "ghi_chu": "Lọc FROM = VVVH (chuyến đi) hoặc TO = VVVH (chuyến đến), dùng giờ THỰC TẾ (cột ATD/ATA) chứ không dùng giờ dự kiến (ETD/ETA)."
+  },
+  "phan_cach": {
+   "goc": "ICAO Doc 4444, mục 8.7.3.4 (phân cách giám sát ATS)",
+   "ghi_chu": "Dự án KHÔNG có MANOP/TLKT của Đài Vinh và KHÔNG có compliance_rulesets/VVVH.json — xem can_xac_nhan."
+  }
+ },
+
+ "san_bay": {
+  "icao": "VVVH",
+  "ten": "Vinh",
+  "arp": {
+   "lat": 18.73,
+   "lon": 105.671667,
+   "nguyen_van": "184348N - 1054018E",
+   "vi_tri": "Giao điểm của tim đường CHC 17/35 và trục đường lăn W2",
+   "nguon": "AIP AD 2.2"
+  },
+  "cao_do_san_bay_m": 6,
+  "nhiet_do_tham_chieu_c": 38.5,
+  "mag_var_deg": -1.0,
+  "mag_var_nguyen_van": "1°W/NIL",
+  "ctr": {
+   "hinh": "tron",
+   "tam": "arp",
+   "ban_kinh_km": 30,
+   "ban_kinh_nm": 16.2,
+   "gioi_han_duoi": "SFC",
+   "gioi_han_tren": "FL100 (bao gồm)",
+   "phan_loai_vung_troi": "D",
+   "nguon": "AIP AD 2.17"
+  },
+  "duong_chc": {
+   "17": {
+    "thr_lat": 18.748339,
+    "thr_lon": 105.669267,
+    "true_brg_deg": 172.58,
+    "thr_elev_m": 5.1,
+    "dai_m": 2400,
+    "rong_m": 45,
+    "kiem_chung": "cự ly đo giữa hai ngưỡng 2.411 m vs công bố 2.400 m (lệch 11 m); lệch hướng 0,052°"
+   },
+   "35": {
+    "thr_lat": 18.726836,
+    "thr_lon": 105.672203,
+    "true_brg_deg": 352.58,
+    "thr_elev_m": 6.0,
+    "nguong_dich_chuyen": {
+     "lat": 18.729525,
+     "lon": 105.671839,
+     "cach_nguong_m": 301.4,
+     "ghi_chu": "AIP khai riêng 'THR 35 (dịch chuyển)/(displaced)'. Tàu bay HẠ CÁNH đường 35 dùng điểm này. Kịch bản này dùng CHC 17 nên không chạm tới."
+    }
+   }
+  }
+ },
+
+ "cau_hinh_khai_thac": {
+  "duong_chc_su_dung": "17",
+  "ly_do_chon": "Người dùng chỉ định 25/12/2026. AIP Vinh KHÔNG công bố đường CHC ưu tiên — mục 1.6.6 chỉ nêu 'KSVKL sẽ ấn định thời gian thực hiện đổi đường CHC sử dụng', tức cấu hình là quyết định khai thác.",
+  "doi_dau_giua_ca": false,
+  "phuong_thuc_den": {
+   "star": ["BUXEN 1H", "BUXEN 1J", "GUKAL 1H", "TEBIR 1H", "TEBIR 1J"],
+   "iap": ["ILS W 17", "ILS X 17", "RNP Y 17", "RNP Z 17"],
+   "noi_star_iap": {
+    "VAMLU": ["ILS X 17", "RNP Z 17"],
+    "BAXIK": ["ILS X 17", "RNP Z 17"],
+    "DOXAT": ["ILS X 17", "RNP Z 17"],
+    "BUXEN": ["ILS W 17", "RNP Y 17"]
+   },
+   "ghi_chu": "STAR của VVVH không ghi runways trong bảng mã hoá; quan hệ trên suy từ ĐIỂM CUỐI của STAR trùng ĐIỂM ĐẦU của IAP. 7 STAR còn lại (CAURO 1K, DOMPU 1K/1L, GUKAL 1K/1L, KAMSU 1K/1L) kết thúc ở MONVA/XODIS/NUBTO — chỉ nối được IAP đường 35, nên không dùng trong cấu hình này."
+  },
+  "phuong_thuc_di": {
+   "sid": ["CAURO 2E", "HABAN 2E", "MIBOS 2E"],
+   "ghi_chu": "Cả 3 SID đều khai runways = ['17']."
+  }
+ },
+
+ "phan_cach_toi_thieu": {
+  "giam_sat_ats_nm": 3.0,
+  "ap_dung": "Toàn bộ lưu lượng ngày 21/12/2026 tại VVVH là A320/A321, đều hạng nhiễu động MEDIUM. ICAO Doc 4444 8.7.3.4: MEDIUM sau MEDIUM không cần tăng phân cách nhiễu động, giữ phân cách giám sát 3 NM.",
+  "nhieu_dong_sau_heavy_nm": null,
+  "ghi_chu": "Không có chuyến HEAVY nào trong ngày nên không cần ma trận nhiễu động."
+ },
+
+ "mo_hinh_tai_atwi": {
+  "so_ksvkl": 1,
+  "pham_vi": "toàn bộ CTR Vinh",
+  "quy_tac": "Người dùng nêu 24/12/2026 và xác nhận 25/12/2026: tải tính cho 01 người trong toàn bộ CTR, tính CẢ chuyến đến lẫn chuyến đi.",
+  "cua_so_do": {
+   "chuyen_den": {
+    "bat_dau": "thời điểm tàu bay cắt vào ranh giới CTR (vòng tròn r = 30 km tâm ARP)",
+    "ket_thuc": "thời điểm chạm bánh"
+   },
+   "chuyen_di": {
+    "bat_dau": "thời điểm bắt đầu chạy đà",
+    "ket_thuc": "thời điểm tàu bay cắt ra khỏi ranh giới CTR"
+   }
+  },
+  "khong_tinh": "Pha lăn (trước chạy đà và sau chạm bánh) nằm NGOÀI cửa sổ đo — xem gioi_han_co_y.",
+  "vi_tri_ksvkl": "Phải sửa lại FTS Server/data/atwi_positions.json: 5 vị trí kiểu VVDB (GCU + TWR EC/PLC + APP EC/PLC) SAI mô hình này; nhóm A chỉ cần 01 vị trí cho toàn CTR."
+ },
+
+ "chuyen_bay": {
+  "ngay": "2026-12-21",
+  "loc": "FROM = VVVH hoặc TO = VVVH",
+  "dung_gio": "THỰC TẾ (ATD cho chuyến đi, ATA cho chuyến đến)",
+  "loai_bo": [
+   {
+    "callsign": "HVN1280",
+    "ly_do": "có ETD/ETA nhưng KHÔNG có ATD/ATA — hôm đó không khai thác. Giữ lại sẽ bịa một chuyến không có thật."
+   }
+  ],
+  "so_chuyen_mong_doi": {"den": 13, "di": 13, "tong": 26},
+  "hang_nhieu_dong": "toàn bộ MEDIUM (A320/A321)"
+ },
+
+ "gioi_han_co_y": [
+  {
+   "muc": "Không mô phỏng pha lăn",
+   "ly_do": "Dự án không có sơ đồ mặt đất cho VVVH (chỉ 6 sân có: VVBM, VVDB, VVDN, VVLT, VVNB, VVTS). Mô hình tải đã chốt kết thúc ở chạm bánh (chuyến đến) và bắt đầu ở chạy đà (chuyến đi) nên pha lăn nằm ngoài cửa sổ đo — thiếu sơ đồ KHÔNG làm sai số liệu tải.",
+   "anh_huong": "Không đo được tải hiệp đồng mặt đất; báo cáo phải nói rõ."
+  },
+  {
+   "muc": "Không mô phỏng tiếp cận hụt",
+   "ly_do": "Kịch bản cho mọi chuyến hạ cánh thành công. Đoạn hụt tiếp cận bắt đầu bằng fix vai trò MAPT — không phải lộ điểm có toạ độ công bố."
+  }
+ ],
+
+ "can_xac_nhan": [
+  {
+   "muc": "Phân cách tối thiểu chưa đối chiếu MANOP Đài Vinh",
+   "gia_tri_dung": "3 NM (ICAO Doc 4444 8.7.3.4)",
+   "ly_do": "Dự án không có MANOP/TLKT của Đài Vinh, cũng không có compliance_rulesets/VVVH.json. Nếu Đài Vinh áp giãn cách hạ cánh liên tiếp lớn hơn (như dự thảo MANOP Đà Nẵng có mức 'có thể là 8 NM'), số liệu tải sẽ khác.",
+   "muc_do_anh_huong": "trung bình"
+  },
+  {
+   "muc": "Toạ độ VH913 lấy từ KMZ, không lấy từ bảng lộ điểm AIP",
+   "gia_tri_dung": "19.0211944, 105.9232222 (105°55'23.6\"E)",
+   "gia_tri_aip": "19.0211944, 105.8732222 (105°52'23.6\"E)",
+   "ly_do": "Bảng lộ điểm AIP VVVH ghi sai 3 phút kinh độ (lệch 5.256 m). Chứng minh: với giá trị AIP, hai chặng VH914→VH913 và VH913→VH912 lệch 1,33 NM/30,4° và 1,18 NM/26,6° so với chính số CÔNG BỐ trong bảng mã hoá phương thức; với giá trị KMZ, cả hai lệch ≤ 0,02 NM/1,4°. Chặng →VH911 (không đi qua VH913) khớp ở cả hai, xác nhận phép đo đúng. Ảnh hưởng STAR TEBIR 1J và BUXEN 1J.",
+   "muc_do_anh_huong": "cao nếu dùng STAR TEBIR 1J / BUXEN 1J",
+   "de_nghi": "Báo đơn vị thiết kế phương thức đính chính bảng lộ điểm AIP."
+  },
+  {
+   "muc": "Phân bổ STAR/IAP cho từng chuyến đến",
+   "ly_do": "Kế hoạch bay không ghi STAR/IAP thực tế được cấp. Bộ sinh sẽ phân bổ theo HƯỚNG BAY ĐẾN (sân khởi hành) để chọn STAR hợp lý, không bốc ngẫu nhiên — nhưng đây vẫn là suy diễn, không phải số liệu.",
+   "muc_do_anh_huong": "trung bình"
+  },
+  {
+   "muc": "ARP chỉ công bố tới giây nguyên",
+   "gia_tri_dung": "184348N - 1054018E",
+   "ly_do": "1 giây ≈ 31 m. Tâm CTR vì vậy có sai số ~31 m, tương ứng ~0,02% bán kính 30 km — không đáng kể với mốc 'vào CTR'.",
+   "muc_do_anh_huong": "thấp"
+  }
+ ],
+
+ "bay_engine_phai_tranh": [
+  "ADDWPT phải có ĐỦ cả alt lẫn spd — `ADDWPT acid lat,lon 170` bị hiểu 170 là ĐỘ CAO.",
+  "Chỉ phát SPD cho tàu đang ĐỨNG YÊN trên mặt đất; phát cho tàu đang bay sẽ khoá quyền điều khiển tốc độ của VNAV.",
+  "Với tàu đi: phát lại `VNAV <acid> ON` khoảng 20 s sau SPD, nếu không tàu bám vmin của BADA chứ không bám khống chế SID.",
+  "Waypoint cuối phải nằm XA HƠN sự kiện cuối cùng cần đo, nếu không tàu bị xoá trước khi tiếp đất.",
+  "Ghim 0 ft cho các điểm sau chạm bánh để tàu dừng hẳn và không bao giờ tới waypoint cuối.",
+  "`IC` tự thêm tiền tố `scenario/` — viết `IC VVVH-21122026`, không viết `IC scenario/...`.",
+  "`DTMULT` đặt ở 00:00:00.000."
+ ]
+}

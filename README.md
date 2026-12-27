@@ -185,9 +185,14 @@ Một số biến môi trường thường dùng:
 
 | Biến môi trường | Ý nghĩa | Giá trị mặc định |
 |---|---|---|
-| WEB_HOST | Địa chỉ chạy web server | localhost |
+| WEB_HOST | Địa chỉ web server lắng nghe | `0.0.0.0` |
 | WEB_PORT | Cổng chạy web server | 8082 |
 | BLUESKY_SERVER_HOST | Địa chỉ simulation server | localhost |
+
+> **Lưu ý về `WEB_HOST`.** Mặc định `0.0.0.0` nghĩa là web server lắng nghe trên
+> *mọi* giao diện mạng, nên giao diện mở cho cả mạng chứ không riêng máy đang
+> chạy. Muốn giới hạn trong một máy thì đặt `WEB_HOST=localhost`. (Trước đây
+> bảng này ghi mặc định là `localhost` — sai so với `WebATM/main.py`.)
 
 Hệ thống kết nối với simulation server thông qua các cổng mặc định của Vatm-Engine/VATM.
 

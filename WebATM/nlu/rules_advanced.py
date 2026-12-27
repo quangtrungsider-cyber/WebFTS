@@ -305,11 +305,16 @@ def check_communication(params: dict[str, Any], issues: list[Issue]) -> None:
 
 #: Các loại huấn lệnh TUYỆT ĐỐI không được mang mệnh đề điều kiện.
 #: Nguồn: TLKT Đài KSKL Cà Mau PB04 (18/12/2026), Chương trình an toàn đường
-#: cất hạ cánh, mục 1.3. Dùng TÊN CHUỖI chứ không phải `Verb` vì hai lệnh này
-#: CHƯA có trong tập lệnh — cài trước để khi ai đó thêm thì luật đã sẵn, không
-#: phải nhớ ra. Thêm `Verb.TAKEOFF`/`Verb.LANDING` thì tên phải khớp ở đây.
+#: cất hạ cánh, mục 1.3. Vẫn dùng TÊN CHUỖI chứ không phải `Verb`: từ 25/12
+#: `CLEARED_TAKEOFF`/`CLEARED_LAND`/`CANCEL_TAKEOFF` đã có thật trong tập lệnh
+#: (xem `ground.py`), nhưng hai tên `TAKEOFF`/`LANDING` giữ lại làm dự phòng cho
+#: trường hợp sau này tách lệnh cất/hạ cánh ra tên khác — luật phải chặn sẵn,
+#: không chờ ai đó nhớ ra.
 VERB_CAM_DIEU_KIEN: frozenset[str] = frozenset({
     "TAKEOFF", "LANDING", "CLEARED_TAKEOFF", "CLEARED_LAND",
+    #: Huỷ huấn lệnh cất cánh là lệnh KHẨN — càng không được treo lại chờ điều
+    #: kiện. Cùng nhóm với `ground.reject_conditional`, giữ cả hai đường chặn.
+    "CANCEL_TAKEOFF",
 })
 
 

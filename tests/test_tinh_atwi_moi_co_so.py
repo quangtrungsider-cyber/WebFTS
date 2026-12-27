@@ -1150,19 +1150,27 @@ def _bo_tma_20261221():
 
 
 def test_pham_vi_khoa_21_san_bay_2_acc_11_phan_khu(goc):
-    """Danh muc co so phai phu dung pham vi nguoi dung chot 26/12/2026:
-    21 cang hang khong + 2 ACC + 11 phan khu ACC."""
+    """Danh muc co so phai phu dung pham vi nguoi dung chot 26-27/12/2026:
+    23 cang hang khong + 2 ACC + 11 phan khu ACC.
+
+    DOI SO 21 -> 23 ngay 27/12/2026: them VVLT (Long Thanh) va VVCM (Ca Mau).
+    VVPR (Phan Rang) va VVKP (Kep) KHONG duoc tinh -- san bay quan su, nguoi
+    dung loai khoi pham vi giong VVVT/VVGL. VVGB (Gia Binh) cung khong, vi
+    nguoi dung chua quyet.
+    """
     from gan_sector import BoGanSector
 
     ds = T.danh_muc_co_so(_vi_tri_moi_co_so(), BoGanSector().phan_khu)
     san = {c.icao_truc for c in ds if c.la_san_bay}
     acc = {c.khoa for c in ds if c.loai == "acc"}
     pk = {c.khoa for c in ds if c.loai == "acc_phan_khu"}
-    assert len(san) == 21, f"phai co dung 21 san bay, dang co {len(san)}: {sorted(san)}"
+    assert len(san) == 23, f"phai co dung 23 san bay, dang co {len(san)}: {sorted(san)}"
     assert acc == {"VVHN", "VVHM"}, acc
     assert len(pk) == 11, f"phai co dung 11 phan khu ACC, dang co {len(pk)}: {sorted(pk)}"
-    for icao in ("VVCI", "VVRG", "VVVD"):
+    for icao in ("VVCI", "VVRG", "VVVD", "VVLT", "VVCM"):
         assert icao in san, f"{icao} roi khoi danh muc co so"
+    for icao in ("VVPR", "VVKP", "VVGB"):
+        assert icao not in san, f"{icao} khong duoc co trong danh muc co so"
 
 
 def test_icao_co_app_doc_tu_vi_tri_truc_chu_khong_tu_loai_don_vi(goc):

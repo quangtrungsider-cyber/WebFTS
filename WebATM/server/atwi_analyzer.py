@@ -125,6 +125,7 @@ def load_recording_dataset(recording_id: str) -> dict:
         "warnings": warnings
     }
 
+
 #: Khoa mac dinh cho muc do boi canh — TAT CA BANG 0.
 #: Dac ta v2.1 ghi ro cac yeu to nay la MUC DO 0-3 do CHUYEN GIA danh gia tinh
 #: huong, KHONG suy ra duoc tu vet bay. Kich ban sinh tu ke hoach bay khong
@@ -200,6 +201,14 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
     except (ImportError, ModuleNotFoundError):
         from .compliance_airport_detector import detect_airport
 
+    # KHONG nap `he_so_dia_phuong_hoa` tu `atwi_scenario`: ham cung ten o do co
+    # THU TU THAM SO NGUOC LAI — `(muc, coefficients, ...)` thay vi
+    # `(coefficients, levels, ...)` — va dung bo khoa muc do khac
+    # (`airportSurface` thay vi `airport`). Nap vao day se che mat ham o dau tep
+    # va lam moi loi goi ben duoi truyen nham dict he so vao cho dict muc do:
+    # khong bao loi, chi am tham tra ve `1 + 0,12 x do_phuc_tap` va BO SACH muc
+    # do boi canh. Duong "ban ghi" dung ham o dau tep nay; duong "tep kich ban"
+    # dung ham trong `atwi_scenario`.
 
     models = read_models()
     model = next((m for m in models if m["id"] == model_id), None)
@@ -217,10 +226,16 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
     # ghi, cuoi cung la model. Khong co o dau thi TAT CA BANG 0 — xem ghi chu
     # cua `MUC_DO_BOI_CANH_0`, day la danh gia cua chuyen gia chu khong suy ra
     # duoc tu vet bay.
-    context_levels = muc_do_boi_canh(
+    _nguon_muc_boi_canh = (
         context_levels
         or (dataset.get("metadata") or {}).get("contextLevels")
         or model.get("contextLevels"))
+    context_levels = muc_do_boi_canh(_nguon_muc_boi_canh)
+    #: Bao cao trung thuc nguon cua muc do, de nguoi doc biet con so boi canh la
+    #: do CHUYEN GIA nhap hay chi la mac dinh 0. KHONG suy muc do tu so dem su
+    #: kien: "co mot su kien thoi tiet" khong noi len do nang nhe cua no.
+    context_level_source = ("nguoi_dung_nhap" if _nguon_muc_boi_canh
+                            else "mac_dinh_0_khong_co_du_lieu")
 
     track_samples = dataset["trackSamples"]
     events = dataset["events"]
@@ -610,8 +625,17 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
         "capacityScalingMethod": "window_duration",
         "scenarioIcao": scenario_icao,
         "airportDetectionMethod": airport_detection_method,
-        "positions": position_summaries
+        "positions": position_summaries,
+        "contextLevelSource": context_level_source,
+        "contextLevels": dict(context_levels),
     }
+    if context_level_source != "nguoi_dung_nhap":
+        warnings.append(
+            "Muc do boi canh (thoi tiet / quan su / mat dat / suy giam he thong) "
+            "KHONG duoc cung cap nen tat ca bang 0, tuc he so dia phuong hoa "
+            "bang dung 1,0. Vet bay khong chua thong tin de suy ra muc do, va "
+            "muc do la danh gia cua chuyen gia. Truyen `contextLevels` neu can "
+            "danh gia dung dac ta v2.1.")
 
     # Write output files to simulation results folder
     target_dir = safe_resolve_recording_path(recording_id)

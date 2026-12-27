@@ -120,8 +120,13 @@ def test_tep_model_dung_he_so_dac_ta():
         assert m["thresholds"]["highMax"] == 85, m["id"]
 
 
-def test_cau_hinh_vi_tri_du_21_san_bay_va_2_acc():
-    """Khoa ket qua P1b: thieu mot co so la khong ra duoc ATWI cua co so do."""
+def test_cau_hinh_vi_tri_du_23_san_bay_va_2_acc():
+    """Khoa ket qua P1b: thieu mot co so la khong ra duoc ATWI cua co so do.
+
+    DOI SO 21 -> 23 ngay 27/12/2026: nguoi dung chot bien che cho hai co so con
+    thieu -- VVLT (Long Thanh) va VVCM (Ca Mau). Dong thoi VVPR (Phan Rang) va
+    VVKP (Kep) bi loai vi la san bay QUAN SU, xu ly giong VVVT/VVGL.
+    """
     import collections
     ps = json.load(open(VI_TRI, encoding="utf-8"))
     nguoi = collections.Counter()
@@ -131,9 +136,13 @@ def test_cau_hinh_vi_tri_du_21_san_bay_va_2_acc():
     assert nguoi["VVHN"] == 8, "ACC Ha Noi: 4 phan khu x 2 = 8 KSVKL"
     assert nguoi["VVHM"] == 14, "ACC Ho Chi Minh: 7 phan khu x 2 = 14 KSVKL"
     # San bay quan su — nguoi dung xac nhan khong danh gia
-    assert "VVVT" not in nguoi and "VVGL" not in nguoi
+    for quan_su in ("VVVT", "VVGL", "VVPR", "VVKP"):
+        assert quan_su not in nguoi, f"{quan_su} la san bay quan su, phai loai tru"
+    # Hai co so bo sung 27/12/2026
+    assert nguoi["VVLT"] == 2, "Long Thanh: TWR EC + PLC (TLKT.QLBMN-LT 2.8.2.1)"
+    assert nguoi["VVCM"] == 2, "Ca Mau: CTR EC + PLC (TLKT Ca Mau PB04 2.8.2.1)"
     san_bay = {k for k in nguoi if k not in ("VVHN", "VVHM")}
-    assert len(san_bay) == 21, f"phai du 21 san bay, dang co {len(san_bay)}"
+    assert len(san_bay) == 23, f"phai du 23 san bay, dang co {len(san_bay)}"
 
 
 def test_moi_vi_tri_truc_deu_co_cap_ec_plc():

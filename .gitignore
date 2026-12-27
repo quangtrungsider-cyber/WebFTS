@@ -339,6 +339,14 @@ PDF AIP/
 # Khong can tep mau: auth_manager._init_seed_users() tu sinh khi chua co.
 FTS Server/data/users.json
 
+# Khoa API THAT cua nha cung cap AI — KHONG bao gio dua len Git (go khoi theo
+# doi 25/12). Tep nay bi theo doi tu lan commit dau; ban trong lich su co
+# claudeApiKey rong, nhung ban o may production da duoc dien khoa Anthropic
+# that. Chi mot lan `git add -A` o cay do la khoa vao lich su roi len GitHub.
+# Khong can tep mau: platform_settings_api._load() tra ve _DEFAULTS khi tep
+# vang mat, va giao dien Cai dat ghi lai tep nay khi nguoi dung dan khoa vao.
+FTS Server/data/platform_settings.json
+
 # Trong so mo hinh nhan dang giong noi (faster-whisper). ~500 MB/mo hinh,
 # tai lai bang: python script/tai_mo_hinh_whisper.py
 models/whisper/

@@ -42,6 +42,14 @@ T_PHAT_SWING_S = 300.0
 NGUONG_LAST_ARR_NM = 15.0
 SO_CHUYEN = 8
 
+# `VATC_SWING_RWY` ĐÃ hiện thực (`webfts_atc/runway_swing.py` + `swing_route.py`,
+# thêm ở commit 8c08adb; trước đó `entry.py` chỉ đăng ký tên lệnh rồi trả về "chưa
+# hiện thực"). Hai phép kiểm khẳng định hành vi đổi đầu từng mang
+# `xfail(strict=True)` chính vì lẽ đó, kèm ghi chú "khi `runway_swing` được hiện
+# thực, chúng sẽ XPASS và làm bộ kiểm HỎNG, buộc phải bỏ dấu này — không âm thầm
+# trôi qua". Dấu đã được bỏ ngày 25/12/2026 sau khi đo lại: cả hai ĐẠT thật, tàu
+# chia đúng hai nhóm theo quy tắc Last ARR (trong 15 NM lúc phát lệnh thì giữ 23R,
+# ngoài ra chuyển 05L), không phải đạt do ngẫu nhiên.
 CHAM_BANH_FT = 60.0          # xem bẫy 2 trong docstring
 LOS_NGANG_NM = 3.0
 LOS_DOC_FT = 1000.0

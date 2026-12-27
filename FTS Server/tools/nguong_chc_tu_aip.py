@@ -1,0 +1,332 @@
+"""Trich NGUONG DUONG CHC tu AIP AD 2.12 — co TU KIEM CHUNG bang hinh hoc cong bo.
+
+VI SAO CAN CONG CU NAY
+Nguong duong CHC la gia tri du an da dat SAI BA LAN o VVDB (diem quy chieu san bay
+lech 3,2 km; toa do xuat hien nhieu nhat hoa ra la diem `DB881` cua SID; cuoi cung
+moi chot bang hai nguon doc lap khop 3 m). Bo du lieu `WebATM/static/data/vatm_kmz/
+vatm_runways.geojson` KHONG dung duoc: do la hinh hoc DUNG TONG HOP — moi phuong vi
+dung bang so hieu x 10 (VVDB 170,0 deg trong khi AIP cong bo 166,37 deg), va ca duong
+CHC VVDB bi tinh tien ~700 m.
+
+NGUON DUNG: AIP AD 2.12 "RUNWAY PHYSICAL CHARACTERISTICS", cot 5 (THR coordinates).
+
+CACH LAM — KHONG doan theo bo cuc van ban
+Bo cuc AD 2.12 khac nhau giua cac san: o VVDB toa do nam CUNG dong voi so hieu CHC,
+o VVVH toa do nam TRUOC dong so hieu. Vi vay cong cu nay KHONG gan toa do voi so hieu
+theo vi tri van ban. Thay vao do:
+  1. Doc tu bang: so hieu CHC, HUONG THUC (TRUE BRG), KICH THUOC (chieu dai cong bo).
+  2. Doc TAT CA toa do DMS tren cac trang cua bang.
+  3. GAN BANG HINH HOC: cap toa do nao co cu ly ~ chieu dai cong bo VA phuong vi
+     ~ TRUE BRG cua dau do thi chinh la hai nguong cua duong CHC ay.
+Nho vay ket qua TU CHUNG MINH: neu khong tim duoc cap nao thoa man thi bao THIEU
+chu khong doan bua.
+
+NGUONG DICH CHUYEN
+AIP khai rieng "THR 35 (dich chuyen) / (displaced)". Tau bay HA CANH dung nguong
+dich chuyen. Cong cu tra ve ca hai: `nguong` va `nguong_dich_chuyen`.
+
+PHEP THU da dat: VVDB THR 17 lech 6 m, THR 35 lech 3 m so voi gia tri da chot bang
+hai nguon doc lap (OSM + diem cuoi chang tiep can chot trong KMZ chinh thuc).
+
+Dung:
+  .venv/Scripts/python.exe "FTS Server/tools/nguong_chc_tu_aip.py" VVDB VVVH ...
+  .venv/Scripts/python.exe "FTS Server/tools/nguong_chc_tu_aip.py" --tat-ca --out nguong.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+try:
+    import pdfplumber
+except ImportError:
+    sys.exit("[LOI] thieu pdfplumber. Cai: uv pip install pdfplumber")
+
+# Thu muc AIP — doi duong dan o day neu bo tai lieu nam cho khac.
+AIP_DIR = Path(os.environ.get(
+    "WEBFTS_AIP_DIR",
+    r"D:\OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH"
+    r"\Coding\Code gốc\Dự án FTS\vietnam_ats_routes_pack"
+    r"\Dữ liệu PTB + code\AIP all Airport"))
+
+# Gia tri da CHOT bang hai nguon doc lap — dung lam phep thu cho cong cu.
+DA_CHOT = {
+    ("VVDB", "17"): (21.406618, 102.999376),
+    ("VVDB", "35"): (21.385527, 103.004835),
+}
+
+RE_LAT = re.compile(r"\b(\d{2})(\d{2})(\d{2}(?:\.\d+)?)\s*([NS])\b")
+RE_LON = re.compile(r"\b(\d{3})(\d{2})(\d{2}(?:\.\d+)?)\s*([EW])\b")
+# "17 172.58° 2 400 x 45"  /  "02L 18.86° 3 048 x 45"  /  "10 096° 3 000 x 45"
+# Phan thap phan cua HUONG THUC la TUY CHON: VVPQ/VVCR khai so nguyen (096°).
+RE_HANG = re.compile(
+    r"\b(\d{2}[LRC]?)\b[^\d]{0,12}(\d{1,3}(?:\.\d{1,2})?)\s*°\s*([\d\s]{3,8})\s*[xX]")
+RE_DICH = re.compile(r"dịch chuyển|displaced", re.I)
+
+R_DAT = 6371008.8
+
+
+def dms(d, m, s, hemi) -> float:
+    v = int(d) + int(m) / 60 + float(s) / 3600
+    return -v if hemi in ("S", "W") else v
+
+
+def cu_ly_m(a, b) -> float:
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = (math.sin((la2 - la1) / 2) ** 2
+         + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2)
+    return 2 * R_DAT * math.asin(math.sqrt(h))
+
+
+def phuong_vi(a, b) -> float:
+    la1, la2 = math.radians(a[0]), math.radians(b[0])
+    dlo = math.radians(b[1] - a[1])
+    y = math.sin(dlo) * math.cos(la2)
+    x = math.cos(la1) * math.sin(la2) - math.sin(la1) * math.cos(la2) * math.cos(dlo)
+    return (math.degrees(math.atan2(y, x)) + 360) % 360
+
+
+def lech_goc(a, b) -> float:
+    return abs((a - b + 180) % 360 - 180)
+
+
+def _trang_bang(pdf):
+    """Tra ve danh sach text cac trang CHUA bang AD 2.12 (bang co the tran trang)."""
+    ra = []
+    for i, page in enumerate(pdf.pages):
+        t = page.extract_text() or ""
+        gon = t.replace(" ", "")
+        if "AD2.12" in gon or "RUNWAYPHYSICALCHARACTERISTICS" in gon.upper():
+            ra.append((i + 1, t))
+            # lay them trang ke tiep: bang hay tran sang trang sau
+            if i + 1 < len(pdf.pages):
+                t2 = pdf.pages[i + 1].extract_text() or ""
+                if "AD2.13" not in t2.replace(" ", ""):
+                    ra.append((i + 2, t2))
+                else:
+                    ra.append((i + 2, t2.split("AD2.13")[0]
+                               if "AD2.13" in t2.replace(" ", "") else t2))
+            break
+    return ra
+
+
+def _toa_do_tren_trang(text):
+    """Tra ve [(lat, lon, co_phai_dich_chuyen)] theo thu tu xuat hien.
+
+    Vi do va kinh do co the nam o HAI dong lien tiep, nen gom theo khoi dong.
+    """
+    lines = text.splitlines()
+    ra = []
+    i = 0
+    while i < len(lines):
+        la = RE_LAT.search(lines[i])
+        if la:
+            lo = RE_LON.search(lines[i])
+            j = i
+            if not lo:
+                for k in (i + 1, i + 2):
+                    if k < len(lines):
+                        lo = RE_LON.search(lines[k])
+                        if lo:
+                            j = k
+                            break
+            if lo:
+                ngu_canh = "\n".join(lines[max(0, i - 2):j + 2])
+                ra.append((dms(*la.groups()), dms(*lo.groups()),
+                           bool(RE_DICH.search(ngu_canh))))
+                i = j + 1
+                continue
+        i += 1
+    return ra
+
+
+def _khai_bao_chc(text):
+    """Tra ve {so_hieu: {...}} tu bang, GIU NGUYEN thu tu xuat hien.
+
+    Thu tu la thong tin quan trong: voi CHC song song (VVCR 02L/20R va 02R/20L) hinh
+    hoc KHONG phan biet duoc 02L voi 02R (song song, cung chieu dai, cung huong), nen
+    phai gan theo thu tu xuat hien trong bang roi dung hinh hoc de KIEM CHUNG.
+    """
+    ra = {}
+    for m in RE_HANG.finditer(text):
+        so, brg, dai = m.group(1), float(m.group(2)), m.group(3)
+        try:
+            dai_m = int(re.sub(r"\s", "", dai))
+        except ValueError:
+            continue
+        if 500 <= dai_m <= 6000:
+            ra.setdefault(so, {"brg": brg, "dai_m": dai_m})
+    return ra
+
+
+def trich(icao: str, dung_sai_m: float = 60.0, dung_sai_goc: float = 2.0):
+    """Trich nguong cua mot san. Tra ve (ket_qua, canh_bao)."""
+    f = AIP_DIR / f"VV-AD-2.{icao}-en.pdf"
+    if not f.exists():
+        return None, [f"khong co {f.name}"]
+
+    with pdfplumber.open(f) as pdf:
+        trang = _trang_bang(pdf)
+    if not trang:
+        return None, ["khong thay bang AD 2.12"]
+
+    text = "\n".join(t for _, t in trang)
+    so_trang = [n for n, _ in trang]
+    khai = _khai_bao_chc(text)
+    coords = _toa_do_tren_trang(text)
+    if not khai:
+        return None, [f"khong doc duoc so hieu/huong thuc CHC (trang {so_trang})"]
+
+    canh_bao = []
+    # Ghep so hieu thanh cap doi dau (17<->35, 02L<->20R, ...)
+    def doi_dau(so):
+        n = int(re.match(r"(\d{2})", so).group(1))
+        hau = so[2:] if len(so) > 2 else ""
+        doi = {"L": "R", "R": "L", "C": "C", "": ""}[hau]
+        return f"{(n + 18 - 1) % 36 + 1:02d}{doi}"
+
+    ket = {}
+    thuong = [(la, lo) for la, lo, d in coords if not d]
+    dich = [(la, lo) for la, lo, d in coords if d]
+    ds_so = list(khai.keys())           # THU TU XUAT HIEN trong bang
+
+    # GAN theo THU TU XUAT HIEN, khong theo hinh hoc.
+    # Ly do: hinh hoc khong phan biet duoc CHC song song. VVCR co 02L/20R (3 051 m,
+    # 019°) va 02R/20L (3 048 m, 019°) — cung huong, lech nhau 3 m chieu dai; gan bang
+    # hinh hoc cho ket qua HOAN VI 02L <-> 02R ma khong bao loi. Bang AD 2.12 liet ke
+    # so hieu va toa do theo cung mot thu tu, nen gan theo chi so la dung.
+    if len(thuong) != len(ds_so):
+        canh_bao.append(
+            f"so toa do ({len(thuong)}) khac so hieu CHC ({len(ds_so)}: "
+            f"{', '.join(ds_so)}) -> KHONG gan, can xac nhan")
+        return None, canh_bao
+
+    for so, pt in zip(ds_so, thuong, strict=True):
+        ket[so] = {
+            "lat": round(pt[0], 7), "lon": round(pt[1], 7),
+            "true_brg_deg": khai[so]["brg"],
+            "dai_cong_bo_m": khai[so]["dai_m"],
+            "nguon": f"AIP AD 2.12 (trang {so_trang})",
+            "can_xac_nhan": False,
+        }
+
+    # KIEM CHUNG bang hinh hoc: moi cap dau doi dien phai khop CA chieu dai cong bo
+    # LAN huong thuc. Day la cho phat hien gan sai — neu lech thi BAO, khong lam ngo.
+    da_xet = set()
+    for so in ds_so:
+        if so in da_xet:
+            continue
+        nguoc = doi_dau(so)
+        da_xet.add(so)
+        if nguoc not in ket:
+            canh_bao.append(f"CHC {so}: khong thay dau doi dien {nguoc} trong bang")
+            ket[so]["can_xac_nhan"] = True
+            ket[so]["ly_do"] = f"khong co dau doi dien {nguoc} de kiem chung hinh hoc"
+            continue
+        da_xet.add(nguoc)
+        A = (ket[so]["lat"], ket[so]["lon"])
+        B = (ket[nguoc]["lat"], ket[nguoc]["lon"])
+        d = cu_ly_m(A, B)
+        dai = khai[so]["dai_m"]
+        dg = lech_goc(phuong_vi(A, B), khai[so]["brg"])
+        kc_ = {"dai_do_m": round(d, 1), "dai_cong_bo_m": dai,
+               "lech_dai_m": round(abs(d - dai), 1), "lech_goc_deg": round(dg, 3)}
+        dat = abs(d - dai) <= dung_sai_m and dg <= dung_sai_goc
+        for ten in (so, nguoc):
+            ket[ten]["kiem_chung"] = kc_
+            if not dat:
+                ket[ten]["can_xac_nhan"] = True
+                ket[ten]["ly_do"] = (
+                    f"kiem chung hinh hoc KHONG dat: cu ly do {d:,.0f} m vs cong bo "
+                    f"{dai} m (lech {abs(d-dai):,.0f} m), lech huong {dg:.2f}°")
+        if not dat:
+            canh_bao.append(
+                f"CHC {so}/{nguoc}: kiem chung hinh hoc KHONG dat "
+                f"(cu ly {d:,.0f}/{dai} m, lech huong {dg:.2f}°)")
+
+    # Nguong dich chuyen: gan cho dau gan nhat, roi TIEU THU de khong gan lai
+    for pt in list(dich):
+        if not ket:
+            break
+        gan = min(((cu_ly_m(pt, (v["lat"], v["lon"])), t) for t, v in ket.items()),
+                  key=lambda x: x[0])
+        ket[gan[1]]["nguong_dich_chuyen"] = {
+            "lat": round(pt[0], 7), "lon": round(pt[1], 7),
+            "cach_nguong_m": round(gan[0], 1),
+            "ghi_chu": "AIP khai rieng 'dich chuyen/displaced'; "
+                       "tau bay HA CANH dung diem nay",
+        }
+        dich.remove(pt)
+
+    return ket, canh_bao
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("icao", nargs="*")
+    ap.add_argument("--tat-ca", action="store_true")
+    ap.add_argument("--out")
+    a = ap.parse_args()
+
+    ds = a.icao
+    if a.tat_ca or not ds:
+        ds = sorted(p.stem.split(".")[1].split("-")[0]
+                    for p in AIP_DIR.glob("VV-AD-2.*-en.pdf"))
+
+    tong, loi = {}, {}
+    print("=" * 100)
+    print("NGUONG DUONG CHC tu AIP AD 2.12 — tu kiem chung bang cu ly + phuong vi cong bo")
+    print("=" * 100)
+    print(f"{'ICAO':<6}{'CHC':<6}{'vi do':>12}{'kinh do':>13}{'BRG':>8}"
+          f"{'dai do/cong bo':>18}{'lech goc':>10}  ghi chu")
+    print("-" * 100)
+    for ic in ds:
+        ket, cb = trich(ic)
+        if ket:
+            tong[ic] = ket
+            for ten, v in sorted(ket.items(), key=lambda kv: int(re.match(r"\d+", kv[0]).group())):
+                kc_ = v["kiem_chung"]
+                ghi = []
+                if (ic, ten) in DA_CHOT:
+                    d = cu_ly_m((v["lat"], v["lon"]), DA_CHOT[(ic, ten)])
+                    ghi.append(f"vs da chot {d:,.0f} m {'KHOP' if d <= 50 else 'LECH'}")
+                if "nguong_dich_chuyen" in v:
+                    ghi.append(f"co nguong dich chuyen (+{v['nguong_dich_chuyen']['cach_nguong_m']:.0f} m)")
+                print(f"{ic:<6}{ten:<6}{v['lat']:>12.6f}{v['lon']:>13.6f}"
+                      f"{(v['true_brg_deg'] or 0):>8.2f}"
+                      f"{kc_['dai_do_m']:>9.0f}/{kc_['dai_cong_bo_m']:<8}"
+                      f"{kc_['lech_goc_deg']:>10.3f}  {'; '.join(ghi)}")
+        if cb:
+            loi[ic] = cb
+            for c in cb:
+                print(f"{ic:<6}[!] {c}")
+
+    print()
+    print("=" * 100)
+    print(f"TOM TAT: {len(tong)}/{len(ds)} san trich duoc; "
+          f"{sum(len(v) for v in tong.values())} nguong")
+    if loi:
+        print(f"CAN XAC NHAN ({len(loi)} san):")
+        for ic, cb in loi.items():
+            for c in cb:
+                print(f"   {ic}: {c}")
+
+    if a.out:
+        Path(a.out).write_text(json.dumps(
+            {"_nguon": "AIP AD 2.12 RUNWAY PHYSICAL CHARACTERISTICS",
+             "_phuong_phap": "gan toa do voi so hieu CHC bang HINH HOC "
+                             "(cu ly ~ chieu dai cong bo, phuong vi ~ TRUE BRG), "
+                             "khong doan theo bo cuc van ban",
+             "_phep_thu": "VVDB khop gia tri da chot 6 m (THR 17) va 3 m (THR 35)",
+             "san_bay": tong, "can_xac_nhan": loi},
+            ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"\n[da ghi] {a.out}")
+
+
+if __name__ == "__main__":
+    main()

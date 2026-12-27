@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 from flask import jsonify, request
-from .auth_manager import require_permission
+from .auth_manager import require_auth, require_permission
 
 _SETTINGS_FILE = Path(__file__).parent.parent.parent / "FTS Server" / "data" / "platform_settings.json"
 
@@ -48,6 +48,7 @@ def get_raw_ai_config() -> dict:
 
 def register_platform_settings_routes(app):
     @app.route("/api/settings/platform", methods=["GET"])
+    @require_auth
     def get_platform_settings():
         settings = _load()
         # Mask keys before sending to frontend
@@ -84,6 +85,7 @@ def register_platform_settings_routes(app):
         return jsonify({"success": True})
 
     @app.route("/api/settings/platform/ai-status", methods=["GET"])
+    @require_auth
     def get_ai_status():
         """Return which providers are configured (for UI indicator).
 
@@ -98,6 +100,7 @@ def register_platform_settings_routes(app):
         })
 
     @app.route("/api/settings/platform/ai-test", methods=["POST"])
+    @require_permission("settings.manage_platform")
     def test_ai_key():
         """Goi THAT mot lan de kiem khoa API con hoat dong khong.
 
@@ -107,6 +110,22 @@ def register_platform_settings_routes(app):
         cho toi khi sinh kich ban that va that bai.
 
         Dung `max_tokens` nho nhat nen mot luot kiem chi ton vai chuc token.
+
+        DOI QUYEN `settings.manage_platform`, cung muc voi route GHI cau hinh
+        (them 25/12). Hai ly do, ca hai deu la hau qua that chu khong phai
+        nguyen tac chung:
+
+        1. **Ton tien.** Moi luot goi la mot yeu cau TINH PHI toi nha cung cap,
+           bang chinh khoa dang luu tren may chu. De ngo thi bat ky ai cham
+           duoc toi cong 8082 cung bam duoc bao nhieu lan tuy thich.
+        2. **May do khoa.** Than yeu cau nhan `apiKey` tuy y, nen route tra loi
+           ho cau hoi "khoa nay con song khong". Ke lay trom duoc mot khoa bat
+           ky chi can gui vao day la biet no con dung duoc hay khong, ma khong
+           de lai dau vet nao ben phia nha cung cap mang ten minh.
+
+        Khong dat muc quyen thap hon (vi du chi can dang nhap): nguoi duy nhat
+        can bam nut nay la nguoi dang cau hinh khoa, ma nguoi do von da phai co
+        `settings.manage_platform` moi luu duoc khoa.
         """
         body = request.get_json(silent=True) or {}
         ai = _load().get("aiGeneration", {})
