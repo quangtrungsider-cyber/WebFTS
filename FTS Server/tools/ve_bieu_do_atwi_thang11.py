@@ -115,7 +115,28 @@ def nap(thu_muc: Path) -> dict:
     p = thu_muc / "atwi_timeseries_by_unit.csv"
     if p.exists():
         with open(p, encoding="utf-8-sig", newline="") as f:
-            ra["chuoi"] = list(csv.DictReader(f))
+            # CAT O MOC 24 GIO — dung chung hang voi bo sinh bao cao.
+            #
+            # VI SAO (27/12/2026): ban ghi moi ngay dai ~30,4 gio (365 cua so)
+            # chu khong phai 24 gio, vi kich ban chay tiep cho den khi chuyen
+            # bay cuoi cung ha canh. Khong cat thi phan duoi cua ngay D TRUNG
+            # voi phan dau ngay D+1 — dem hai lan cung mot khoang thoi gian
+            # lich, bang luu luong THUA cua ngay truoc.
+            #
+            # Hau qua da do: tep nay truoc day KHONG cat nen mau so la 12.022
+            # cua so thay vi 8.640, keo `ATWI_mean` cua Phan khu 4 ACC Ha Noi
+            # xuong 30,19 % trong khi BANG (ca ban Word lan giao dien) ghi
+            # 40,37 % — lech 1,34 lan. Tuc sau bieu do PNG trong CUNG MOT van
+            # ban noi con so khac voi bang ngay ben canh.
+            #
+            # Nhap `GIAY_TRONG_NGAY` chu khong go lai 86400: hai cho dung
+            # chung mot hang thi khong lech duoc nua.
+            from bao_cao_atwi_thang11 import GIAY_TRONG_NGAY
+            ra["chuoi"] = [
+                r for r in csv.DictReader(f)
+                if so(r.get("cua_so_bat_dau_giay"), GIAY_TRONG_NGAY)
+                < GIAY_TRONG_NGAY
+            ]
     p = thu_muc / "atwi_chi_so_thanh_phan.json"
     if p.exists():
         ra["thanh_phan"] = json.loads(p.read_text(encoding="utf-8"))
@@ -351,7 +372,14 @@ def nhom_don_vi(ngay: dict) -> tuple[list, list]:
 
 
 def gom_tom_tat(ngay: dict, cot: str) -> dict:
-    """{don_vi: [gia tri tung ngay]} tu mot cot cua bang tom tat."""
+    """{don_vi: [gia tri tung ngay]} tu mot cot cua bang tom tat.
+
+    CHU Y: cot `ATWI_mean` cua bang tom tat duoc bo tinh sinh ra tren TOAN BO
+    ban ghi (~365 cua so, 30,4 gio), KHONG cat o moc 24 gio. Dung ham nay cho
+    `ATWI_mean` se ra con so LECH BANG — xem `gom_tb_da_cat()` ngay duoi.
+    Cot `ATWI_max` thi dung duoc: da do tren ngay 01/11, 0/46 co so co dinh
+    nam trong phan duoi, nen phep cat khong lam mat dinh cua co so nao.
+    """
     g = defaultdict(list)
     for d in ngay.values():
         for dv, r in d["tom_tat"].items():
@@ -361,12 +389,39 @@ def gom_tom_tat(ngay: dict, cot: str) -> dict:
     return g
 
 
+def gom_tb_da_cat(ngay: dict) -> dict:
+    """{don_vi: [ATWI trung binh tung ngay]} tinh TU CHUOI DA CAT 24 GIO.
+
+    VI SAO KHONG DUNG `gom_tom_tat(ngay, "ATWI_mean")` (27/12/2026): cot do
+    tinh tren toan ban ghi 30,4 gio nen mau so phinh 39 %. Hau qua da do:
+    Phan khu 4 ACC Ha Noi ra 30,19 % trong khi BANG — ca ban Word lan giao
+    dien — ghi 40,37 %. Lech 1,34 lan, tuc sau bieu do PNG noi con so khac
+    voi bang ngay ben canh trong CUNG MOT van ban.
+
+    Cat chuoi thoi gian thoi thi CHUA DU: phep cat chi sua `so_cua_so`, con
+    `ATWI_mean` van lay tu bang tom tat. Phai tinh lai trung binh tu chinh
+    cac cua so con lai sau khi cat.
+    """
+    g = defaultdict(list)
+    for d in ngay.values():
+        tong, dem = defaultdict(float), defaultdict(int)
+        for r in d.get("chuoi") or []:
+            dv, v = r.get("don_vi"), so(r.get("ATWI_percent"))
+            if dv and v is not None:
+                tong[dv] += v
+                dem[dv] += 1
+        for dv, n in dem.items():
+            if n:
+                g[dv].append(tong[dv] / n)
+    return g
+
+
 # ===========================================================================
 # Hinh 1 — Xep hang ATWI, tach hai nhom (ACC / san bay)
 # ===========================================================================
 def h1_xep_hang(ngay: dict, ng: dict, ten_map: dict, nhan_ky: str) -> dict:
     mx = gom_tom_tat(ngay, "ATWI_max")
-    tb = gom_tom_tat(ngay, "ATWI_mean")
+    tb = gom_tb_da_cat(ngay)
     if not mx:
         return {}
     acc, sb = nhom_don_vi(ngay)
@@ -684,7 +739,7 @@ def h3_trong_ngay(ngay: dict, ng: dict, ten_map: dict, nhan_ky: str,
 # ===========================================================================
 def h4_acc(ngay: dict, ng: dict, ten_map: dict, nhan_ky: str) -> dict:
     mx = gom_tom_tat(ngay, "ATWI_max")
-    tb = gom_tom_tat(ngay, "ATWI_mean")
+    tb = gom_tb_da_cat(ngay)
     ks = gom_tom_tat(ngay, "so_KSVKL")
     loai = {}
     for d in ngay.values():
