@@ -713,6 +713,78 @@
     }
    }
   },
+  "VVTS": {
+   "07L": {
+    "lat": 10.8150194,
+    "lon": 106.637125,
+    "true_brg_deg": 69.1,
+    "dai_cong_bo_m": 3050,
+    "nguon": "AIP AD 2.12 (trang [19, 20])",
+    "can_xac_nhan": false,
+    "cao_do_m": 6.2,
+    "cao_do_ft": 20.3,
+    "kiem_chung": {
+     "dai_do_m": 3048.1,
+     "dai_cong_bo_m": 3050,
+     "lech_dai_m": 1.9,
+     "lech_goc_deg": 0.13
+    },
+    "nguong_dich_chuyen": {
+     "lat": 10.81385,
+     "lon": 106.6433944,
+     "cach_nguong_m": 697.0,
+     "ghi_chu": "AIP khai rieng 'dich chuyen/displaced'; tau bay HA CANH dung diem nay"
+    }
+   },
+   "25R": {
+    "lat": 10.8248556,
+    "lon": 106.663175,
+    "true_brg_deg": 249.1,
+    "dai_cong_bo_m": 3050,
+    "nguon": "AIP AD 2.12 (trang [19, 20])",
+    "can_xac_nhan": false,
+    "cao_do_m": 10.0,
+    "cao_do_ft": 32.8,
+    "kiem_chung": {
+     "dai_do_m": 3048.1,
+     "dai_cong_bo_m": 3050,
+     "lech_dai_m": 1.9,
+     "lech_goc_deg": 0.13
+    }
+   },
+   "07R": {
+    "lat": 10.8113694,
+    "lon": 106.6368278,
+    "true_brg_deg": 69.1,
+    "dai_cong_bo_m": 3828,
+    "nguon": "AIP AD 2.12 (trang [19, 20])",
+    "can_xac_nhan": false,
+    "cao_do_m": 5.4,
+    "cao_do_ft": 17.7,
+    "kiem_chung": {
+     "dai_do_m": 3826.4,
+     "dai_cong_bo_m": 3828,
+     "lech_dai_m": 1.6,
+     "lech_goc_deg": 0.125
+    }
+   },
+   "25L": {
+    "lat": 10.8237139,
+    "lon": 106.6695306,
+    "true_brg_deg": 249.1,
+    "dai_cong_bo_m": 3828,
+    "nguon": "AIP AD 2.12 (trang [19, 20])",
+    "can_xac_nhan": false,
+    "cao_do_m": 9.8,
+    "cao_do_ft": 32.2,
+    "kiem_chung": {
+     "dai_do_m": 3826.4,
+     "dai_cong_bo_m": 3828,
+     "lech_dai_m": 1.6,
+     "lech_goc_deg": 0.125
+    }
+   }
+  },
   "VVTX": {
    "13": {
     "lat": 19.9116194,
@@ -822,9 +894,5 @@
    }
   }
  },
- "can_xac_nhan": {
-  "VVTS": [
-   "so toa do (3) khac so hieu CHC (4: 07L, 25R, 07R, 25L) -> KHONG gan, can xac nhan"
-  ]
- }
+ "can_xac_nhan": {}
 }

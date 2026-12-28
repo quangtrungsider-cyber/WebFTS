@@ -143,7 +143,18 @@ def _toa_do_tren_trang(text):
                             j = k
                             break
             if lo:
-                ngu_canh = "\n".join(lines[max(0, i - 2):j + 2])
+                # Co "dich chuyen" khong — CHI xet dong vi do va dong kinh do
+                # cua CHINH khoi nay.
+                #
+                # Truoc day cua so la lines[i-2 : j+2]. Do duoc o VVTS
+                # (28/12/2026): nguong BINH THUONG cua 25L (dong 35/36) bi danh
+                # dau dich chuyen vi cua so cham toi dong 33 — "07R (displaced)"
+                # cua KHOI LIEN TRUOC. Hau qua: con 3 nguong thuong thay vi 4,
+                # so toa do khong khop so hieu, va CA SAN VVTS bi loai khoi bo
+                # du lieu. Hai ca dich chuyen that trong bo AIP (VVTS 07R,
+                # VVVH 35) deu co chu "dich chuyen" NGAY TREN dong kinh do, nen
+                # thu hep lai khong bo sot ca nao.
+                ngu_canh = lines[i] + "\n" + lines[j]
                 ra.append((dms(*la.groups()), dms(*lo.groups()),
                            bool(RE_DICH.search(ngu_canh)), i, j))
                 i = j + 1
