@@ -44,6 +44,25 @@ import tinh_atwi_moi_co_so as T  # noqa: E402
 CUA_SO = 300.0
 MODEL_ID = "atwi-model-vietnam-default-draft"
 
+#: Bo vung troi 21/12/2026 sinh tu KMZ tren OneDrive — 15 MB, CO CHU DICH khong
+#: nam trong git (xem `.gitignore`). Bay bai duoi day do hinh hoc CTR/TMA that
+#: nen bat buoc phai co no; 46 bai con lai khong dung toi.
+#:
+#: Truoc 28/12 thieu tep nay thi bay bai do BAO TRUOT, nghe nhu logic sai — da
+#: do: chep du lieu vao thi 58/58 dat, khong chep thi 51 dat / 7 truot. Nay doi
+#: thanh BO QUA kem huong dan, vi "thieu du lieu dau vao" va "tinh sai" la hai
+#: viec khac nhau va phai bao khac nhau.
+TEP_VUNG_TROI = REPO / T.TEP_CTR_20261221
+CAN_VUNG_TROI = pytest.mark.skipif(
+    not TEP_VUNG_TROI.exists(),
+    reason=(
+        f"Thieu {T.TEP_CTR_20261221}. Sinh lai: python "
+        f'"FTS Server/tools/nap_kmz_vungtroi_20261221.py" roi python '
+        f'"FTS Server/tools/gop_vungtroi_20261221.py" (can tep KMZ 21/12/2026 '
+        f"tren OneDrive)."
+    ),
+)
+
 
 # --------------------------------------------------------------------------
 # Vet bay tong hop: toa do THAT (ARP trong vatm_aerodromes.geojson) nen phep
@@ -509,6 +528,7 @@ def test_hiep_dong_moc_dau_ban_ghi_khong_phai_luon_bang_0():
     assert tk["pham_vi_ban_ghi_giay"] == [9900.0, 20000.0]
 
 
+@CAN_VUNG_TROI
 def test_hiep_dong_so_lan_khong_doi_khi_chay_that(goc, tmp_path):
     """Chay THAT `main()` hai lan (0 s va 180 s) tren cung vet bay: so lan hiep
     dong dua vao tinh phai BANG NHAU.
@@ -608,6 +628,7 @@ def test_a_diem_chuyen_giao_8nm_chia_doi_app_va_twr(goc, bo_tma, icao_tach):
     assert len(mau["VVCI-TWR"]) == 12 and len(mau["VVCI-APP"]) == 12
 
 
+@CAN_VUNG_TROI
 def test_a_trong_8nm_nhung_tren_tran_ctr_ve_app_chu_khong_ve_twr(goc, bo_tma,
                                                                  icao_tach):
     """Vong 8 NM la ranh gioi NGANG; tran CTR da cong bo la ranh gioi DUNG.
@@ -640,6 +661,7 @@ def test_a_trong_8nm_nhung_tren_tran_ctr_ve_app_chu_khong_ve_twr(goc, bo_tma,
         f"{thuoc.get('TREN_TRAN')!r}")
 
 
+@CAN_VUNG_TROI
 def test_a_ctr_san_khac_thang_vung_tiep_can_dung_chung(goc, icao_tach):
     """THU_TU_UU_TIEN phai duoc giu NGUYEN khi ap diem chuyen giao: mau nam
     trong CTR Van Don phai ve VVVD, du da giac 'TMA CÁT BI' dung chung cung phu
@@ -1201,6 +1223,7 @@ def test_icao_co_app_doc_tu_vi_tri_truc_chu_khong_tu_loai_don_vi(goc):
     assert "VVVD" in {c.icao_truc for c in ds if c.la_san_bay}
 
 
+@CAN_VUNG_TROI
 def test_vung_tiep_can_cat_bi_phu_ca_van_don(goc):
     """Loi (2): da giac phu NHIEU san bay khong duoc bo qua.
 
@@ -1225,6 +1248,7 @@ def test_vung_tiep_can_cat_bi_phu_ca_van_don(goc):
         f"27/12/2026 khong con can truong nay")
 
 
+@CAN_VUNG_TROI
 def test_vung_tiep_can_cat_bi_om_ca_khong_gian_tren_van_don(goc):
     """Diem ngay tren ARP Van Don, o do cao trong dai vung tiep can va TREN tran
     CTR Van Don, phai ve VVCI — do la vung troi cua Trung tam tiep can Cat Bi."""
@@ -1242,6 +1266,7 @@ def test_vung_tiep_can_cat_bi_om_ca_khong_gian_tren_van_don(goc):
     assert bo.tim(gl[0], gl[1], alt) in ("VVCI", None)
 
 
+@CAN_VUNG_TROI
 def test_diem_chuyen_giao_ap_ca_cho_vung_tiep_can(goc):
     """CTR Cat Bi chi ~5,4 NM ban kinh tuong duong, NHO HON 8 NM. Neu diem
     chuyen giao chi ap cho CTR thi doan 5,4-8 NM (ngoai CTR nhung trong vung
@@ -1276,6 +1301,7 @@ def test_diem_chuyen_giao_ap_ca_cho_vung_tiep_can(goc):
     assert phu["tk"]["mau_cat_8nm"] == 6
 
 
+@CAN_VUNG_TROI
 def test_co_so_khong_do_duoc_van_phai_co_dong_trong_csv(goc, tmp_path):
     """Dieu khoan chong-bien-mat: co so KHONG do duoc van phai co MOT dong
     trong atwi_summary_all_units.csv, voi cac cot so DE TRONG (khong phai 0 —

@@ -355,6 +355,23 @@ models/whisper/
 # `FTS Server/tools/hop_nhat_fpl_thang11.py` tu nguon OneDrive. Khong commit.
 FTS Server/data/fpl_thang11_hop_nhat.json
 
+# Vung troi 21/12/2026 sinh tu KMZ — 15 MB, 10 tep geojson. Truoc 28/12 thu muc
+# nay KHONG nam trong git ma CUNG KHONG bi ignore: cay production co san nen o do
+# moi thu chay binh thuong, con moi ban sao kho ma moi deu truot 7 bai
+# `tests/test_tinh_atwi_moi_co_so.py` — da do: chep du lieu vao thi 58/58 dat,
+# khong chep thi 51 dat / 7 truot. Nay ignore tuong minh de trang thai do khong
+# con la chuyen ngau nhien.
+#
+# Sinh lai (hai buoc, dung thu tu):
+#   python "FTS Server/tools/nap_kmz_vungtroi_20261221.py"   # KMZ -> geojson tach loai
+#   python "FTS Server/tools/gop_vungtroi_20261221.py"       # -> ctr_tma_chuan.geojson
+#
+# CAN NGUON: buoc mot doc tep KMZ 27,6 MB tren OneDrive
+# (`Ban ATCLAN/Danh gia SDVT/2026.12.21 DU LIEU VUNG TROI, PHUONG THUC BAY.kmz`).
+# May nao khong co thu muc OneDrive do thi KHONG sinh lai duoc — khi do 7 bai
+# kiem tren se tu BO QUA kem thong bao chi ro cach lay, thay vi bao truot.
+FTS Server/data/vungtroi_20261221/
+
 # Ket qua tinh ATWI toan quoc (`FTS Server/tools/tinh_atwi_moi_co_so.py`) —
 # sinh ra tu mot lenh, khong phai nguon. Ban ghi tach theo tung co so cua cong
 # cu do (~44 MB moi lan chay, rieng ACC Ho Chi Minh 12 MB) thi da nam trong
