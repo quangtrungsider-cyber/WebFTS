@@ -1661,16 +1661,11 @@
   "taskCodes": [
    "ALTITUDE_CHANGE",
    "CONFLICT_CHECK",
-   "CROSS_SECTOR_COORD",
-   "HANDOFF_COORD",
-   "MILITARY_COORD",
    "RUNWAY_SEQUENCE",
    "RUNWAY_VISUAL_SCAN",
    "SPEED_CONTROL",
    "STCA_RESPONSE",
    "SURV_SCAN",
-   "SYSTEM_DEGRADED",
-   "TRAFFIC_COUNT_MONITOR",
    "VECTOR_OR_DIRECT",
    "WEATHER_DEVIATION"
   ],
@@ -1686,20 +1681,11 @@
   "nameEn": "Ca Mau CTR controller (single position) (PLC)",
   "description": "Mot kiem soat vien phu trach toan bo CTR Ca Mau, dieu hanh tau bay tu khi vao CTR den khi ha canh -- theo quyet dinh cua nguoi dung 27/12/2026 (\"CM giong nhu Can tho\") va quy dinh 24/12/2026 cho cac san bay le. Mot nguoi lam ca phan TWR lan APP nen mang day du bo ma tac vu. Khong gan AIRPORT_SURFACE_FEEDBACK vi pham vi quy dinh dung o luc ha canh, khong gom di chuyen mat dat; San Ca Mau cung chua co du lieu so do mat dat nen pha lan khong mo phong duoc. Theo quy dinh 24/12/2026, o cac dai KSKL nho cong viec cua EC va PLC NHU NHAU nen hai vi tri mang cung bo ma tac vu. Tai lieu khai thac Ca Mau PB 04 (da ky, hieu luc 18/12/2026) DOC LAP XAC NHAN con so nay: muc 2.8.2.1 bo tri dung 02 vi tri -- 01 dieu hanh (kiem quan ly kip truc) + 01 hiep dong.",
   "taskCodes": [
-   "ALTITUDE_CHANGE",
-   "CONFLICT_CHECK",
    "CROSS_SECTOR_COORD",
    "HANDOFF_COORD",
    "MILITARY_COORD",
-   "RUNWAY_SEQUENCE",
-   "RUNWAY_VISUAL_SCAN",
-   "SPEED_CONTROL",
-   "STCA_RESPONSE",
-   "SURV_SCAN",
    "SYSTEM_DEGRADED",
-   "TRAFFIC_COUNT_MONITOR",
-   "VECTOR_OR_DIRECT",
-   "WEATHER_DEVIATION"
+   "TRAFFIC_COUNT_MONITOR"
   ],
   "atcoCount": 1,
   "source": "user_2026_12_27_ca_mau",
