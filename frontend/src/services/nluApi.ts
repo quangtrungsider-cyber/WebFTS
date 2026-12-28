@@ -37,8 +37,16 @@ export interface NluIntent {
 
 export interface NluCommand {
     intent: NluIntent;
+    /**
+     * Chuỗi lệnh engine sẽ phát. `null` có HAI nghĩa khác hẳn nhau, phân biệt
+     * bằng `ok`/`advisory`: lệnh bị lớp kiểm chứng chặn (`ok = false`), hoặc
+     * huấn lệnh hợp lệ nhưng cố ý không gửi gì (`advisory = true`, hiện chỉ có
+     * chuyển tần số — engine không có khái niệm tần số).
+     */
     engine_command: string | null;
     ok: boolean;
+    /** Huấn lệnh chỉ GHI NHẬN, không có tác dụng nào lên tàu bay. */
+    advisory?: boolean;
     issues: NluIssue[];
 }
 
@@ -85,7 +93,13 @@ export interface SttStatus {
 
 export interface NluConfirmResult {
     sent: boolean;
-    results: Array<{ command: string; success: boolean }>;
+    results: Array<{
+        /** `null` với huấn lệnh chỉ ghi nhận — không có chuỗi lệnh nào được gửi. */
+        command: string | null;
+        success: boolean;
+        advisory?: boolean;
+        verb?: string;
+    }>;
     readback: NluReadback | null;
     error?: string;
     issues?: NluIssue[];

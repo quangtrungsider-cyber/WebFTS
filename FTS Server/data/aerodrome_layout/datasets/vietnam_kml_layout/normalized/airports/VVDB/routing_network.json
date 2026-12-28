@@ -1,0 +1,966 @@
+{
+ "san_bay": "VVDB",
+ "nguon": "Dung tu taxiway_centerlines.geojson (OpenStreetMap, ODbL) bang dung_mang_lan_vvdb.py — DU LIEU CONG DONG, khong phai so lieu cong bo AIP.",
+ "can_xac_nhan": true,
+ "tham_so": {
+  "nguong_gop_m": 12.0,
+  "nguong_diem_cho_m": 90.0,
+  "toc_do_kt": {
+   "thang": 20.0,
+   "re": 15.0,
+   "san_do": 10.0
+  },
+  "ghi_chu": "Ba tham so tren la SUY DIEN, can don vi khai thac xac nhan."
+ },
+ "thieu": [
+  "KHONG co ben do: OSM cua VVDB khong co aeroway=parking_position nao, chi co da giac san do va nha ga. Chua mo phong duoc pha day lui / vao ben; tai vi tri GCU van se gan 0.",
+  "KHONG co ten duong lan (A, B, C...): OSM khong gan ref cho duong lan nao, nut duoc danh so tu dong."
+ ],
+ "nguong": {
+  "THR 17": {
+   "lat": 21.4066182,
+   "lon": 102.9993765,
+   "huong_do": 170
+  },
+  "THR 35": {
+   "lat": 21.3855268,
+   "lon": 103.004835,
+   "huong_do": 350
+  }
+ },
+ "nodes": {
+  "N_VVDB_000": {
+   "id": "N_VVDB_000",
+   "lat": 21.402713,
+   "lon": 103.003073,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 270.6,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_001": {
+   "id": "N_VVDB_001",
+   "lat": 21.4025532,
+   "lon": 103.0023099,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 189.5,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_002": {
+   "id": "N_VVDB_002",
+   "lat": 21.4025357,
+   "lon": 103.0021316,
+   "so_lan_dung": 4,
+   "cach_tim_chc_m": 171.1,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_003": {
+   "id": "N_VVDB_003",
+   "lat": 21.402519,
+   "lon": 103.0019516,
+   "so_lan_dung": 4,
+   "cach_tim_chc_m": 152.6,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_004": {
+   "id": "N_VVDB_004",
+   "lat": 21.402282,
+   "lon": 103.0009138,
+   "so_lan_dung": 5,
+   "cach_tim_chc_m": 41.8,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_005": {
+   "id": "N_VVDB_005",
+   "lat": 21.4023055,
+   "lon": 103.0007328,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 24.2,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_006": {
+   "id": "N_VVDB_006",
+   "lat": 21.4024269,
+   "lon": 103.0005354,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 7.5,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_007": {
+   "id": "N_VVDB_007",
+   "lat": 21.4025878,
+   "lon": 103.0004196,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 0.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_008": {
+   "id": "N_VVDB_008",
+   "lat": 21.401786,
+   "lon": 103.0006271,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 0.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_009": {
+   "id": "N_VVDB_009",
+   "lat": 21.4019381,
+   "lon": 103.0006283,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 4.1,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_010": {
+   "id": "N_VVDB_010",
+   "lat": 21.4021106,
+   "lon": 103.0007034,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 16.2,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_011": {
+   "id": "N_VVDB_011",
+   "lat": 21.4023674,
+   "lon": 103.0022173,
+   "so_lan_dung": 3,
+   "cach_tim_chc_m": 175.4,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_012": {
+   "id": "N_VVDB_012",
+   "lat": 21.4027499,
+   "lon": 103.002119,
+   "so_lan_dung": 4,
+   "cach_tim_chc_m": 175.4,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_013": {
+   "id": "N_VVDB_013",
+   "lat": 21.4022235,
+   "lon": 103.0022791,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 177.8,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_014": {
+   "id": "N_VVDB_014",
+   "lat": 21.4021661,
+   "lon": 103.0025044,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 199.0,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_015": {
+   "id": "N_VVDB_015",
+   "lat": 21.4023109,
+   "lon": 103.0031696,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 269.8,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_016": {
+   "id": "N_VVDB_016",
+   "lat": 21.4029227,
+   "lon": 103.0022067,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 188.8,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_017": {
+   "id": "N_VVDB_017",
+   "lat": 21.4029752,
+   "lon": 103.0023354,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 203.1,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_018": {
+   "id": "N_VVDB_018",
+   "lat": 21.4030676,
+   "lon": 103.0027968,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 252.0,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_019": {
+   "id": "N_VVDB_019",
+   "lat": 21.4032424,
+   "lon": 103.0029255,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 269.5,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_020": {
+   "id": "N_VVDB_020",
+   "lat": 21.4034322,
+   "lon": 103.0028839,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 270.3,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_021": {
+   "id": "N_VVDB_021",
+   "lat": 21.4035408,
+   "lon": 103.0027337,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 258.0,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_022": {
+   "id": "N_VVDB_022",
+   "lat": 21.4034297,
+   "lon": 103.0021477,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 196.1,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_023": {
+   "id": "N_VVDB_023",
+   "lat": 21.4032936,
+   "lon": 103.0020149,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 179.1,
+   "la_diem_cho": false,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_024": {
+   "id": "N_VVDB_024",
+   "lat": 21.4023825,
+   "lon": 103.001354,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 88.8,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_025": {
+   "id": "N_VVDB_025",
+   "lat": 21.4057288,
+   "lon": 102.9996067,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 0.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_026": {
+   "id": "N_VVDB_026",
+   "lat": 21.4058969,
+   "lon": 102.9996532,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 9.1,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_027": {
+   "id": "N_VVDB_027",
+   "lat": 21.406264,
+   "lon": 102.9998142,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 34.9,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_028": {
+   "id": "N_VVDB_028",
+   "lat": 21.4064588,
+   "lon": 102.9997927,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 37.8,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_029": {
+   "id": "N_VVDB_029",
+   "lat": 21.4065312,
+   "lon": 102.9997042,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 30.8,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_030": {
+   "id": "N_VVDB_030",
+   "lat": 21.4065612,
+   "lon": 102.9995915,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 20.2,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_031": {
+   "id": "N_VVDB_031",
+   "lat": 21.4064912,
+   "lon": 102.9994093,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 0.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_032": {
+   "id": "N_VVDB_032",
+   "lat": 21.4064014,
+   "lon": 102.9993421,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 9.1,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_033": {
+   "id": "N_VVDB_033",
+   "lat": 21.406289,
+   "lon": 102.9993367,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 12.6,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_034": {
+   "id": "N_VVDB_034",
+   "lat": 21.4061192,
+   "lon": 102.9994574,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 4.9,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_035": {
+   "id": "N_VVDB_035",
+   "lat": 21.3863722,
+   "lon": 103.0046162,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 0.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_036": {
+   "id": "N_VVDB_036",
+   "lat": 21.3862153,
+   "lon": 103.0047655,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 11.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_037": {
+   "id": "N_VVDB_037",
+   "lat": 21.3860355,
+   "lon": 103.0050015,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 30.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_038": {
+   "id": "N_VVDB_038",
+   "lat": 21.3859281,
+   "lon": 103.0051088,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 38.1,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_039": {
+   "id": "N_VVDB_039",
+   "lat": 21.3858132,
+   "lon": 103.005133,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 37.5,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_040": {
+   "id": "N_VVDB_040",
+   "lat": 21.3857008,
+   "lon": 103.0051115,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 32.4,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_041": {
+   "id": "N_VVDB_041",
+   "lat": 21.3856159,
+   "lon": 103.0050176,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 20.7,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_042": {
+   "id": "N_VVDB_042",
+   "lat": 21.3855784,
+   "lon": 103.0048835,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 6.2,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_043": {
+   "id": "N_VVDB_043",
+   "lat": 21.3856683,
+   "lon": 103.0047065,
+   "so_lan_dung": 1,
+   "cach_tim_chc_m": 9.3,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_044": {
+   "id": "N_VVDB_044",
+   "lat": 21.3857882,
+   "lon": 103.0046475,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 12.1,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  },
+  "N_VVDB_045": {
+   "id": "N_VVDB_045",
+   "lat": 21.385993,
+   "lon": 103.004685,
+   "so_lan_dung": 2,
+   "cach_tim_chc_m": 3.0,
+   "la_diem_cho": true,
+   "can_xac_nhan": true
+  }
+ },
+ "edges": [
+  {
+   "id": "E_VVDB_000",
+   "tu": "N_VVDB_000",
+   "den": "N_VVDB_001",
+   "dai_m": 81.1,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941356,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_001",
+   "tu": "N_VVDB_001",
+   "den": "N_VVDB_002",
+   "dai_m": 18.6,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941356,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_002",
+   "tu": "N_VVDB_002",
+   "den": "N_VVDB_003",
+   "dai_m": 18.7,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941356,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_003",
+   "tu": "N_VVDB_004",
+   "den": "N_VVDB_005",
+   "dai_m": 10.0,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941357,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_004",
+   "tu": "N_VVDB_005",
+   "den": "N_VVDB_006",
+   "dai_m": 13.6,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941357,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_005",
+   "tu": "N_VVDB_006",
+   "den": "N_VVDB_007",
+   "dai_m": 21.5,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941357,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_006",
+   "tu": "N_VVDB_008",
+   "den": "N_VVDB_009",
+   "dai_m": 16.9,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941358,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_007",
+   "tu": "N_VVDB_009",
+   "den": "N_VVDB_010",
+   "dai_m": 11.4,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941358,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_008",
+   "tu": "N_VVDB_010",
+   "den": "N_VVDB_004",
+   "dai_m": 9.0,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1227941358,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_009",
+   "tu": "N_VVDB_003",
+   "den": "N_VVDB_002",
+   "dai_m": 12.9,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785155,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_010",
+   "tu": "N_VVDB_002",
+   "den": "N_VVDB_011",
+   "dai_m": 11.1,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785155,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_011",
+   "tu": "N_VVDB_012",
+   "den": "N_VVDB_011",
+   "dai_m": 43.7,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785156,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_012",
+   "tu": "N_VVDB_011",
+   "den": "N_VVDB_013",
+   "dai_m": 7.9,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785156,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_013",
+   "tu": "N_VVDB_013",
+   "den": "N_VVDB_014",
+   "dai_m": 14.2,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785156,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_014",
+   "tu": "N_VVDB_014",
+   "den": "N_VVDB_015",
+   "dai_m": 70.8,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785156,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_015",
+   "tu": "N_VVDB_003",
+   "den": "N_VVDB_002",
+   "dai_m": 18.9,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_016",
+   "tu": "N_VVDB_002",
+   "den": "N_VVDB_012",
+   "dai_m": 13.6,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_017",
+   "tu": "N_VVDB_012",
+   "den": "N_VVDB_016",
+   "dai_m": 19.2,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_018",
+   "tu": "N_VVDB_016",
+   "den": "N_VVDB_017",
+   "dai_m": 14.6,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_019",
+   "tu": "N_VVDB_017",
+   "den": "N_VVDB_018",
+   "dai_m": 48.9,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_020",
+   "tu": "N_VVDB_018",
+   "den": "N_VVDB_019",
+   "dai_m": 12.8,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_021",
+   "tu": "N_VVDB_019",
+   "den": "N_VVDB_020",
+   "dai_m": 13.3,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_022",
+   "tu": "N_VVDB_020",
+   "den": "N_VVDB_021",
+   "dai_m": 10.0,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_023",
+   "tu": "N_VVDB_021",
+   "den": "N_VVDB_022",
+   "dai_m": 53.2,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_024",
+   "tu": "N_VVDB_022",
+   "den": "N_VVDB_023",
+   "dai_m": 12.6,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_025",
+   "tu": "N_VVDB_023",
+   "den": "N_VVDB_012",
+   "dai_m": 52.0,
+   "huong": "TWO_WAY",
+   "loai": "taxilane",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785157,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_026",
+   "tu": "N_VVDB_003",
+   "den": "N_VVDB_024",
+   "dai_m": 63.8,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785158,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_027",
+   "tu": "N_VVDB_024",
+   "den": "N_VVDB_004",
+   "dai_m": 47.0,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785158,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_028",
+   "tu": "N_VVDB_025",
+   "den": "N_VVDB_026",
+   "dai_m": 19.3,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_029",
+   "tu": "N_VVDB_026",
+   "den": "N_VVDB_027",
+   "dai_m": 44.1,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_030",
+   "tu": "N_VVDB_027",
+   "den": "N_VVDB_028",
+   "dai_m": 11.2,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_031",
+   "tu": "N_VVDB_028",
+   "den": "N_VVDB_029",
+   "dai_m": 12.2,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_032",
+   "tu": "N_VVDB_029",
+   "den": "N_VVDB_030",
+   "dai_m": 12.1,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_033",
+   "tu": "N_VVDB_030",
+   "den": "N_VVDB_031",
+   "dai_m": 9.7,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_034",
+   "tu": "N_VVDB_031",
+   "den": "N_VVDB_032",
+   "dai_m": 12.2,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_035",
+   "tu": "N_VVDB_032",
+   "den": "N_VVDB_033",
+   "dai_m": 12.5,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_036",
+   "tu": "N_VVDB_033",
+   "den": "N_VVDB_034",
+   "dai_m": 12.6,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785169,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_037",
+   "tu": "N_VVDB_035",
+   "den": "N_VVDB_036",
+   "dai_m": 23.3,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_038",
+   "tu": "N_VVDB_036",
+   "den": "N_VVDB_037",
+   "dai_m": 31.6,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_039",
+   "tu": "N_VVDB_037",
+   "den": "N_VVDB_038",
+   "dai_m": 16.3,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_040",
+   "tu": "N_VVDB_038",
+   "den": "N_VVDB_039",
+   "dai_m": 13.0,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_041",
+   "tu": "N_VVDB_039",
+   "den": "N_VVDB_040",
+   "dai_m": 12.7,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_042",
+   "tu": "N_VVDB_040",
+   "den": "N_VVDB_041",
+   "dai_m": 13.6,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_043",
+   "tu": "N_VVDB_041",
+   "den": "N_VVDB_042",
+   "dai_m": 14.5,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_044",
+   "tu": "N_VVDB_042",
+   "den": "N_VVDB_043",
+   "dai_m": 14.7,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_045",
+   "tu": "N_VVDB_043",
+   "den": "N_VVDB_044",
+   "dai_m": 14.7,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  },
+  {
+   "id": "E_VVDB_046",
+   "tu": "N_VVDB_044",
+   "den": "N_VVDB_045",
+   "dai_m": 12.3,
+   "huong": "TWO_WAY",
+   "loai": "taxiway",
+   "gioi_han_kt": 20.0,
+   "osm_id": 1553785170,
+   "can_xac_nhan": true
+  }
+ ]
+}

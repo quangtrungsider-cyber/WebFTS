@@ -1,0 +1,1260 @@
+{
+ "ten": "TSNLT-25-23-48X2",
+ "mo_ta": "48 chuyen VVTS (24 ha 25R / 24 cat 25L, phuong thuc V4.1 series-9) CHAY SONG SONG voi 48 chuyen VVLT (24 ha 23R / 24 cat 23L) trong CUNG MOT tep .scn. Cau hinh C2 cua CONOPS V4.1.",
+ "seed": 20261227,
+ "ngay_tao": "2026-12-27",
+ "nguon": {
+  "thuyet_minh": "2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx",
+  "conops": "2026.12.23 CONOPS TSN_Long Thanh_V4.1.docx",
+  "duong_dan_goc": "D:/OneDrive - Tong cong ty Quan ly bay Viet Nam - Cong ty TNHH/Coding/Code goc/Du an FTS/Tao kich ban/Kich ban TSN-LT/V4.1/",
+  "hinh_hoc_ptb": "WebATM/static/data/vatm_kmz/procedures_by_airport/vatm_procedures_VVTS.geojson (lop PTB-CONCEPT-V4, KMZ 22/12/2026) va .../vatm_procedures_VVLT.geojson",
+  "danh_sach_chuyen_TSN": "vvts_48f_rules.json (goc: Bang_SID_STAR.docx 21/12/2026)",
+  "nhanh_VVLT": "vvlt_48chuyen_rules.json (da kiem chung 18/18 muc, giu NGUYEN)",
+  "nguong_chc_TSN": "FTS Server/data/ptb/base/AIRAC-2026-10-29/VVTS.json (RW25R 10,824856 / 106,663176 -- nguon AIP AD 2 VVTS; khop runway_centerlines.geojson trong 3 m)"
+ },
+ "cau_hinh": {
+  "ma": "C2",
+  "trich_dan_conops": "Bang cap cau hinh: C2 | Ha 25R cat 25L (TSN) | Ha 23R cat 23L (LT) | 'Tai lap ma tran theo huong nay'",
+  "trich_dan_thuyet_minh": "muc 8.7.1: 'C2 - TSN 25L/R, LT 23L/R (PL1). Cau hinh danh dinh chinh (~75%)'",
+  "vvts": {
+   "ha_canh": "25R",
+   "cat_canh": "25L",
+   "iap": "RNP Z RWY25R",
+   "if": "TS754",
+   "fap": "TS752"
+  },
+  "vvlt": {
+   "ha_canh": "23R",
+   "cat_canh": "23L",
+   "iap": "RNP Z RWY23R",
+   "if": "LT754",
+   "fap": "LT752"
+  },
+  "giai_doan_LT": "LT-2 (02 duong CHC phia Bac) -- theo nhanh VVLT da co",
+  "trang_thai_quan_su": {
+   "VVR19": "KHONG hoat dong",
+   "trich_dan": "Thuyet minh P358: 'Phuong an VVR19 khong hoat dong duoc chot truoc, sau do xay dung phuong an VVR19 hoat dong tren cung cau truc'",
+   "he_qua": [
+    "TS-GA01 = VAVLA (khu cho 7000 ft - FL120); KHONG dung MEPUS/PIDOG",
+    "SID phia Bac TSN dung nhanh 'VVR19 Off' qua DONXO: PATMA 9D, BIXEX 9D",
+    "Mach VAVLA -> IF thang dung duoc (Bang 42a)"
+   ]
+  }
+ },
+ "chia_tai_luong": {
+  "ghi_chu": "Day la bang CHIA TAI theo luong cua Thuyet minh -- yeu cau 'chia tai cua TSN 48 lan chuyen theo dung luong thuyet minh'.",
+  "den": {
+   "nguon": "Bang 31 'Phan bo luong den theo cua vao' (luot STAR/nam)",
+   "bang_goc": {
+    "TS-GA01": {
+     "khu_cho": "VAVLA / MEPUS",
+     "luot_nam": 63703,
+     "ty_le_tm": "80,8%",
+     "duong_hk": "Q1 55.757; W15 5.854; W1 2.066; W2, W12, Q2"
+    },
+    "TS-GA02": {
+     "khu_cho": "GUTAX",
+     "luot_nam": 10838,
+     "ty_le_tm": "13,7%",
+     "duong_hk": "W16 5.856; W9 4.629; W17 232; W8 108; khac"
+    },
+    "TS-GA03": {
+     "khu_cho": "MOXEB",
+     "luot_nam": 4293,
+     "ty_le_tm": "5,4%",
+     "duong_hk": "R468 4.293"
+    }
+   },
+   "phuong_phap": "phan du lon nhat tren so luot/nam, tong 24 chuyen",
+   "ket_qua_theo_cua": {
+    "TS-GA01": 20,
+    "TS-GA02": 3,
+    "TS-GA03": 1
+   },
+   "ket_qua_theo_star": {
+    "BMT 9F": 18,
+    "BIXEX 9F": 2,
+    "TRN 9F": 2,
+    "VEPKI 9F": 1,
+    "SAPEN 9F": 1
+   },
+   "trong_so_trong_cua": {
+    "BMT 9F": 57823,
+    "BIXEX 9F": 5854,
+    "TRN 9F": 6196,
+    "VEPKI 9F": 4642,
+    "SAPEN 9F": 4293
+   },
+   "ty_le_dat_duoc": {
+    "TS-GA01": "83.3%",
+    "TS-GA02": "12.5%",
+    "TS-GA03": "4.2%"
+   }
+  },
+  "di": {
+   "nguon": "Bang 12 'Phan chia luong den/di theo huong' cot 'Con tai TSN' + Bang 40 'Cua ra va khong che do cao'",
+   "bang_goc": {
+    "Bac/Dong Bac": 57546,
+    "Dong/Dong Nam": 5775,
+    "Nam/Tay Nam": 10877,
+    "Tay/Tay Bac": 4353
+   },
+   "cua_ra": {
+    "TS-GD01": {
+     "diem": "PATMA",
+     "khong_che": "+FL290",
+     "huong": "Bac - Q2 (di BMT)"
+    },
+    "TS-GD02": {
+     "diem": "BIXEX",
+     "khong_che": "+FL110",
+     "huong": "Dong Bac - W15"
+    },
+    "TS-GD03": {
+     "diem": "XOBAV",
+     "khong_che": "-4000",
+     "huong": "Nam - W9"
+    },
+    "TS-GD04": {
+     "diem": "SARIP",
+     "khong_che": "-5000",
+     "huong": "Tay Nam - R468/L637/W8..."
+    }
+   },
+   "phuong_phap": "phan du lon nhat tren 3 huong CO cua ra TSN (da loai Dong/Dong Nam -- xem can_xac_nhan), tong 24 chuyen",
+   "ket_qua_theo_huong": {
+    "Bac/Dong Bac": 19,
+    "Nam/Tay Nam": 4,
+    "Tay/Tay Bac": 1
+   },
+   "ket_qua_theo_cua_ra": {
+    "TS-GD01": 17,
+    "TS-GD02": 2,
+    "TS-GD03": 2,
+    "TS-GD04": 3
+   },
+   "ket_qua_theo_sid": {
+    "PATMA 9D": 17,
+    "BIXEX 9D": 2,
+    "NIXIV 9C": 2,
+    "DADEM 9C": 1,
+    "POTIX 9C": 1,
+    "TRN 9C": 1
+   },
+   "trong_so_trong_huong": {
+    "TS-GD01": 15,
+    "TS-GD02": 2,
+    "TS-GD03": 2,
+    "TS-GD04": 2
+   }
+  }
+ },
+ "gian_cach_s": {
+  "tai_TS754_s": 150.0,
+  "tai_LT754_s": 150.0,
+  "nguon": "Giu dung nhip cua hai kich ban 48 chuyen da kiem chung (VVTS-48F-TS426, VVLT-48CHUYEN-LT754-23R23L)"
+ },
+ "phuong_thuc": {
+  "lop": "PTB-CONCEPT-V4 (series 9) -- V4.1 ngay 23/12/2026",
+  "star": {
+   "BMT 9F": {
+    "cua": "TS-GA01",
+    "iaf": "VAVLA",
+    "diem_vao": "BMT",
+    "duong_hk": "Bac - Q2 (tu BMT, qua SUBRY)"
+   },
+   "BIXEX 9F": {
+    "cua": "TS-GA01",
+    "iaf": "VAVLA",
+    "diem_vao": "BIXEX",
+    "duong_hk": "Dong Bac - W15 (qua SUBRY)"
+   },
+   "TRN 9F": {
+    "cua": "TS-GA02",
+    "iaf": "GUTAX",
+    "diem_vao": "TRN",
+    "duong_hk": "Tay Nam - W8, W16, W17 (qua ANBOV)"
+   },
+   "VEPKI 9F": {
+    "cua": "TS-GA02",
+    "iaf": "GUTAX",
+    "diem_vao": "VEPKI",
+    "duong_hk": "Tay Nam - L637 (qua ANHOA, ANBOV)"
+   },
+   "SAPEN 9F": {
+    "cua": "TS-GA03",
+    "iaf": "MOXEB",
+    "diem_vao": "SAPEN",
+    "duong_hk": "Tay - R468"
+   }
+  },
+  "sid": {
+   "PATMA 9D": {
+    "cua": "TS-GD01",
+    "huong": "Bac/Dong Bac",
+    "lo_trinh": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)"
+   },
+   "BIXEX 9D": {
+    "cua": "TS-GD02",
+    "huong": "Bac/Dong Bac",
+    "lo_trinh": "CA +3000 - TS910 - DONXO (@6000) - BIXEX (+FL110)"
+   },
+   "NIXIV 9C": {
+    "cua": "TS-GD03",
+    "huong": "Nam/Tay Nam",
+    "lo_trinh": "TS900 - XOBAV (-4000) - NIXIV (+7000)"
+   },
+   "DADEM 9C": {
+    "cua": "TS-GD04",
+    "huong": "Nam/Tay Nam",
+    "lo_trinh": "TS900 - SARIP (-5000/+4000) - MUKUG (+8000) - DADEM"
+   },
+   "TRN 9C": {
+    "cua": "TS-GD04",
+    "huong": "Nam/Tay Nam",
+    "lo_trinh": "TS900 - SARIP (-5000/+4000) - TRN"
+   },
+   "POTIX 9C": {
+    "cua": "TS-GD04",
+    "huong": "Tay/Tay Bac",
+    "lo_trinh": "TS900 - SARIP (-5000/+4000) - POTIX"
+   }
+  },
+  "mach_iaf_if": {
+   "VAVLA": {
+    "segment": "Transition VAVLA",
+    "cu_ly_tm_nm": 11.9,
+    "dieu_kien": "VVR19 khong hoat dong"
+   },
+   "GUTAX": {
+    "segment": "Transition GUTAX",
+    "cu_ly_tm_nm": 35.9,
+    "dieu_kien": "Luon su dung duoc"
+   },
+   "MOXEB": {
+    "segment": "Transition MOXEB qua TS760",
+    "cu_ly_tm_nm": 41.8,
+    "dieu_kien": "Luon su dung duoc (mach qua TS755 bi chan boi SID 9D)"
+   }
+  },
+  "khoa_lien_dong_tu_thuyet_minh": [
+   {
+    "ma": "LD1",
+    "noi_dung": "Mach IAP 'MOXEB -> TS755 -> IF' KHONG duoc dung: Bang 42a ghi dieu kien 'No DEP: khong co tau bay cat canh TSN 25L/R theo SID phia Bac re phai (PATMA, BIXEX 9C, 9D, 9E)'. Kich ban co 19 chuyen di 9D -> bat buoc dung mach MOXEB -> TS760 (+7000) -> TS756 (+4000, -210 kt) -> IF.",
+    "da_ap_dung": true
+   },
+   {
+    "ma": "LD2",
+    "noi_dung": "SID PATMA 9D / BIXEX 9D chi dung khi 'VVR19, KV82 - KV83 khong hoat dong' (Bang 40b) -- khop trang thai nen cua kich ban.",
+    "da_ap_dung": true
+   },
+   {
+    "ma": "LD3",
+    "noi_dung": "Mach VAVLA -> IF 'cat nhanh SID TS911 - TS912 (chi dung khi VVR19 hoat dong) nen khong dong thoi; cach SID 9D (TS910 - DONXO @6000) 8,7 NM, tach ngang' (Bang 42a). Kich ban khong dung nhanh 9E -> khong co giao cat.",
+    "da_ap_dung": true
+   },
+   {
+    "ma": "LD4",
+    "noi_dung": "Cua ra XOBAV va SARIP DUNG CHUNG giua TSN va LT (Bang 40, Bang 43, TC-14). TSN: XOBAV -4000, SARIP -5000; LT: @6000. Chenh cao thiet ke >= 1000 ft giua SID va luong den. Verifier PHAI do giãn cach thuc tai hai cua ra nay.",
+    "da_ap_dung": "kiem_trong_verifier"
+   }
+  ]
+ },
+ "chuyen_bay_vvts": [
+  {
+   "stt": 1,
+   "callsign": "HVN307T",
+   "callsign_goc": "HVN307",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "TRN 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "TRN",
+   "mach_iaf_if": "Transition GUTAX",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 0.0,
+   "toc_do_tiep_can": {
+    "g10": 172,
+    "g6": 159,
+    "g5": 151,
+    "thr": 134
+   },
+   "star_series5_cu": "PTH 5D"
+  },
+  {
+   "stt": 2,
+   "callsign": "HVN650T",
+   "callsign_goc": "HVN650",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 150.0,
+   "toc_do_tiep_can": {
+    "g10": 166,
+    "g6": 160,
+    "g5": 151,
+    "thr": 138
+   },
+   "star_series5_cu": "NIXIV 5B"
+  },
+  {
+   "stt": 3,
+   "callsign": "HVN1345T",
+   "callsign_goc": "HVN1345",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 300.0,
+   "toc_do_tiep_can": {
+    "g10": 170,
+    "g6": 161,
+    "g5": 151,
+    "thr": 138
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 4,
+   "callsign": "HVN1177T",
+   "callsign_goc": "HVN1177",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A359",
+   "star": "BIXEX 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BIXEX",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 450.0,
+   "toc_do_tiep_can": {
+    "g10": 173,
+    "g6": 165,
+    "g5": 155,
+    "thr": 140
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 5,
+   "callsign": "HVN1265T",
+   "callsign_goc": "HVN1265",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 600.0,
+   "toc_do_tiep_can": {
+    "g10": 164,
+    "g6": 159,
+    "g5": 151,
+    "thr": 134
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 6,
+   "callsign": "QDA6189T",
+   "callsign_goc": "QDA6189",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 750.0,
+   "toc_do_tiep_can": {
+    "g10": 167,
+    "g6": 163,
+    "g5": 152,
+    "thr": 135
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 7,
+   "callsign": "HVN1371T",
+   "callsign_goc": "HVN1371",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 900.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 158,
+    "g5": 150,
+    "thr": 134
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 8,
+   "callsign": "HVN213T",
+   "callsign_goc": "HVN213",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A359",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 1050.0,
+   "toc_do_tiep_can": {
+    "g10": 177,
+    "g6": 164,
+    "g5": 156,
+    "thr": 142
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 9,
+   "callsign": "BAV1123T",
+   "callsign_goc": "BAV1123",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 1200.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 162,
+    "g5": 152,
+    "thr": 135
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 10,
+   "callsign": "VJC135T",
+   "callsign_goc": "VJC135",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 1350.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 163,
+    "g5": 153,
+    "thr": 137
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 11,
+   "callsign": "HVN123T",
+   "callsign_goc": "HVN123",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 1500.0,
+   "toc_do_tiep_can": {
+    "g10": 172,
+    "g6": 161,
+    "g5": 153,
+    "thr": 138
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 12,
+   "callsign": "PIC6221T",
+   "callsign_goc": "PIC6221",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "star": "SAPEN 9F",
+   "cua_vao": "TS-GA03",
+   "iaf": "MOXEB",
+   "diem_vao_star": "SAPEN",
+   "mach_iaf_if": "Transition MOXEB qua TS760",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 1650.0,
+   "toc_do_tiep_can": {
+    "g10": 166,
+    "g6": 162,
+    "g5": 151,
+    "thr": 137
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 13,
+   "callsign": "VJC804T",
+   "callsign_goc": "VJC804",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 1800.0,
+   "toc_do_tiep_can": {
+    "g10": 170,
+    "g6": 161,
+    "g5": 154,
+    "thr": 134
+   },
+   "star_series5_cu": "SAPEN 5B"
+  },
+  {
+   "stt": 14,
+   "callsign": "HVN409T",
+   "callsign_goc": "HVN409",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A359",
+   "star": "BIXEX 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BIXEX",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 1950.0,
+   "toc_do_tiep_can": {
+    "g10": 170,
+    "g6": 161,
+    "g5": 157,
+    "thr": 142
+   },
+   "star_series5_cu": "PTH 5D"
+  },
+  {
+   "stt": 15,
+   "callsign": "VJC307T",
+   "callsign_goc": "VJC307",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 2100.0,
+   "toc_do_tiep_can": {
+    "g10": 165,
+    "g6": 163,
+    "g5": 154,
+    "thr": 138
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 16,
+   "callsign": "VJC812T",
+   "callsign_goc": "VJC812",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 2250.0,
+   "toc_do_tiep_can": {
+    "g10": 165,
+    "g6": 161,
+    "g5": 154,
+    "thr": 137
+   },
+   "star_series5_cu": "NIXIV 5B"
+  },
+  {
+   "stt": 17,
+   "callsign": "VJC826T",
+   "callsign_goc": "VJC826",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 2400.0,
+   "toc_do_tiep_can": {
+    "g10": 167,
+    "g6": 162,
+    "g5": 153,
+    "thr": 135
+   },
+   "star_series5_cu": "ANBOV 5A"
+  },
+  {
+   "stt": 18,
+   "callsign": "HVN1858T",
+   "callsign_goc": "HVN1858",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 2550.0,
+   "toc_do_tiep_can": {
+    "g10": 166,
+    "g6": 162,
+    "g5": 150,
+    "thr": 136
+   },
+   "star_series5_cu": "NIXIV 5B"
+  },
+  {
+   "stt": 19,
+   "callsign": "SIA184T",
+   "callsign_goc": "SIA184",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A359",
+   "star": "VEPKI 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "VEPKI",
+   "mach_iaf_if": "Transition GUTAX",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 2700.0,
+   "toc_do_tiep_can": {
+    "g10": 171,
+    "g6": 166,
+    "g5": 155,
+    "thr": 140
+   },
+   "star_series5_cu": "NIXIV 5B"
+  },
+  {
+   "stt": 20,
+   "callsign": "TGW306T",
+   "callsign_goc": "TGW306",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 2850.0,
+   "toc_do_tiep_can": {
+    "g10": 171,
+    "g6": 158,
+    "g5": 152,
+    "thr": 136
+   },
+   "star_series5_cu": "NIXIV 5B"
+  },
+  {
+   "stt": 21,
+   "callsign": "VJC217T",
+   "callsign_goc": "VJC217",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 3000.0,
+   "toc_do_tiep_can": {
+    "g10": 168,
+    "g6": 157,
+    "g5": 154,
+    "thr": 135
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 22,
+   "callsign": "HVN921T",
+   "callsign_goc": "HVN921",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 3150.0,
+   "toc_do_tiep_can": {
+    "g10": 164,
+    "g6": 162,
+    "g5": 154,
+    "thr": 138
+   },
+   "star_series5_cu": "SAPEN 5B"
+  },
+  {
+   "stt": 23,
+   "callsign": "CSN373T",
+   "callsign_goc": "CSN373",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A333",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 3300.0,
+   "toc_do_tiep_can": {
+    "g10": 172,
+    "g6": 161,
+    "g5": 156,
+    "thr": 144
+   },
+   "star_series5_cu": "DOVIN 5D"
+  },
+  {
+   "stt": 24,
+   "callsign": "VJC863T",
+   "callsign_goc": "VJC863",
+   "loai": "ARR",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "star": "TRN 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "TRN",
+   "mach_iaf_if": "Transition GUTAX",
+   "iap": "RNP Z RWY25R",
+   "fix_hoi_tu": "TS754",
+   "t_target_TS754_s": 3450.0,
+   "toc_do_tiep_can": {
+    "g10": 165,
+    "g6": 162,
+    "g5": 151,
+    "thr": 135
+   },
+   "star_series5_cu": "PTH 5D"
+  },
+  {
+   "stt": 1,
+   "callsign": "VJC890T",
+   "callsign_goc": "VJC890",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "POTIX 9C",
+   "cua_ra": "TS-GD04",
+   "huong_bay": "Tay/Tay Bac",
+   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - POTIX",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 0.0,
+   "sid_series5_cu": "BIXEX 5C"
+  },
+  {
+   "stt": 2,
+   "callsign": "KAL470T",
+   "callsign_goc": "KAL470",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A333",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 150.0,
+   "sid_series5_cu": "PTH 5C"
+  },
+  {
+   "stt": 3,
+   "callsign": "QTR970T",
+   "callsign_goc": "QTR970",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "B77W",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 300.0,
+   "sid_series5_cu": "SAPEN 5K"
+  },
+  {
+   "stt": 4,
+   "callsign": "VJC354T",
+   "callsign_goc": "VJC354",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 450.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 5,
+   "callsign": "VJC1378T",
+   "callsign_goc": "VJC1378",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "BIXEX 9D",
+   "cua_ra": "TS-GD02",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - BIXEX (+FL110)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 600.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 6,
+   "callsign": "VJC1282T",
+   "callsign_goc": "VJC1282",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 750.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 7,
+   "callsign": "HVN1346T",
+   "callsign_goc": "HVN1346",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 900.0,
+   "sid_series5_cu": "BIXEX 5C"
+  },
+  {
+   "stt": 8,
+   "callsign": "VFC8093T",
+   "callsign_goc": "VFC8093",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 1050.0,
+   "sid_series5_cu": "NIXIV 5A"
+  },
+  {
+   "stt": 9,
+   "callsign": "HVN1885T",
+   "callsign_goc": "HVN1885",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "sid": "NIXIV 9C",
+   "cua_ra": "TS-GD03",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - XOBAV (-4000) - NIXIV (+7000)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 1200.0,
+   "sid_series5_cu": "NIXIV 5A"
+  },
+  {
+   "stt": 10,
+   "callsign": "BAV170T",
+   "callsign_goc": "BAV170",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 1350.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 11,
+   "callsign": "VJC1630T",
+   "callsign_goc": "VJC1630",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "sid": "BIXEX 9D",
+   "cua_ra": "TS-GD02",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - BIXEX (+FL110)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 1500.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 12,
+   "callsign": "VJC134T",
+   "callsign_goc": "VJC134",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 1650.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 13,
+   "callsign": "HVN214T",
+   "callsign_goc": "HVN214",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 1800.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 14,
+   "callsign": "HVN250T",
+   "callsign_goc": "HVN250",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A359",
+   "sid": "TRN 9C",
+   "cua_ra": "TS-GD04",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - TRN",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 1950.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 15,
+   "callsign": "VJC1144T",
+   "callsign_goc": "VJC1144",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 2100.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 16,
+   "callsign": "BAV254T",
+   "callsign_goc": "BAV254",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "NIXIV 9C",
+   "cua_ra": "TS-GD03",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - XOBAV (-4000) - NIXIV (+7000)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 2250.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 17,
+   "callsign": "HVN1394T",
+   "callsign_goc": "HVN1394",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 2400.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 18,
+   "callsign": "HVN1829T",
+   "callsign_goc": "HVN1829",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A321",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 2550.0,
+   "sid_series5_cu": "BACHU 5A"
+  },
+  {
+   "stt": 19,
+   "callsign": "VJC248T",
+   "callsign_goc": "VJC248",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "DADEM 9C",
+   "cua_ra": "TS-GD04",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - MUKUG (+8000) - DADEM",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 2700.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 20,
+   "callsign": "HVN1266T",
+   "callsign_goc": "HVN1266",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A21N",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 2850.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 21,
+   "callsign": "VJC226T",
+   "callsign_goc": "VJC226",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A320",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 3000.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 22,
+   "callsign": "RBA382T",
+   "callsign_goc": "RBA382",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "B789",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 3150.0,
+   "sid_series5_cu": "ELSAS 5A"
+  },
+  {
+   "stt": 23,
+   "callsign": "CSN8466T",
+   "callsign_goc": "CSN8466",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "A333",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 3300.0,
+   "sid_series5_cu": "PATMA 5P"
+  },
+  {
+   "stt": 24,
+   "callsign": "RLH5052T",
+   "callsign_goc": "RLH5052",
+   "loai": "DEP",
+   "san_bay": "VVTS",
+   "aircraft_type": "B738",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "duong_chc": "25L",
+   "t_cat_canh_du_kien_s": 3450.0,
+   "sid_series5_cu": "SAPEN 5K"
+  }
+ ],
+ "chuyen_bay_vvlt": {
+  "nguon": "vvlt_48chuyen_rules.json > chuyen_bay (48 chuyen)",
+  "so_chuyen": 48,
+  "giu_nguyen": true,
+  "ly_do": "Nhanh VVLT da duoc hieu chuan va kiem chung day du (18/18 muc, xem docs/LT_TSN_V4_1_CHANGELOG_FOR_WEBFTS.md muc 1.2b) tren dung bo V4.1 23/12. Sinh lai se lam mat tinh truy vet ma khong them gia tri -- kich ban gop NHAP NGUYEN khoi lenh cua nhanh nay."
+ },
+ "can_xac_nhan_tong_hop": [
+  {
+   "muc": "callsign_nhanh_TSN",
+   "can_xac_nhan": true,
+   "ly_do": "CA 48 callsign cua vvts_48f_rules.json TRUNG HOAN TOAN voi 48 callsign cua vvlt_48chuyen_rules.json -- hai kich ban cu deu lay tu cung mot Bang_SID_STAR.docx roi gan cho hai san bay khac nhau (loai tau bay khac nhau, vd HVN307 = A321 o TSN va B789 o LT). Chay SONG SONG thi engine khong the co hai ACID trung. Da them hau to 'T' cho nhanh TSN (HVN307 -> HVN307T); callsign goc giu o truong `callsign_goc`. Day la DINH DANH ky thuat, khong phai so lieu khai thac -- can nguoi dung cho danh sach 96 chuyen that neu muon so lieu dung thuc te."
+  },
+  {
+   "muc": "luong_di_huong_Dong/Dong_Nam",
+   "can_xac_nhan": true,
+   "ly_do": "Bang 12 ghi 5.775 luot di/nam con tai TSN theo huong Dong/Dong Nam (7,3%), nhung Bang 40 KHONG co cua ra TSN nao cho huong do (PATMA Bac, BIXEX Dong Bac, XOBAV Nam, SARIP Tay Nam). Bang 14a xep cac diem ra con lai vao 'Ket noi qua cua vao/ra (GA, GD) va duong HK'. Da LOAI huong nay khoi phep chia va chuan hoa lai tren 3 huong con lai. Can nhom thiet ke xac nhan cua ra nao phuc vu huong Dong/Dong Nam cua TSN."
+  },
+  {
+   "muc": "chia_trong_tung_cua_vao / cua_ra",
+   "can_xac_nhan": true,
+   "ly_do": "Thuyet minh chia tai den MUC CUA VAO (Bang 31) va MUC HUONG (Bang 12), KHONG co bang chia theo tung STAR/SID. Khi mot cua co nhieu phuong thuc V4.1, da ap quy tac: moi phuong thuc it nhat 1 chuyen, phan con lai don cho phuong thuc co duong HK luu luong lon nhat theo Bang 31. Muc CUA VAO/HUONG thi khop dung Thuyet minh."
+  },
+  {
+   "muc": "khong_co_bang_chia_luong_di_theo_cua_ra",
+   "can_xac_nhan": true,
+   "ly_do": "Thuyet minh CO Bang 31 chia luong DEN theo cua vao nhung KHONG co bang tuong duong cho luong DI theo cua ra. Da kiem toan bo 65 bang. Vi vay luong di phai suy tu Bang 12 (theo huong) + Bang 40 (huong cua tung cua ra)."
+  },
+  {
+   "muc": "gan_lai_phuong_thuc_cho_tung_chuyen",
+   "can_xac_nhan": true,
+   "ly_do": "48 chuyen giu nguyen callsign + loai tau bay tu Bang_SID_STAR.docx nhung PHUONG THUC duoc GAN LAI theo bang chia tai (truong `star_series5_cu` / `sid_series5_cu` giu phuong thuc cu de truy vet). Diem den that cua tung chuyen co the khong khop cua ra moi -- kich ban nay mo phong PHAN BO TAI theo luong, khong phai lich bay that."
+  },
+  {
+   "muc": "doan_ha_cuoi_25R",
+   "can_xac_nhan": true,
+   "ly_do": "IAP RNP Z RWY25R ket thuc tai RW25R voi khong che '@280' ft (z KMZ 85,3 m). TSN co cao do san bay ~33 ft nen 280 ft KHONG phai cao do vuot nguong ma nhieu kha nang la DA/OCA cua ban du thao (dung bay cua nhanh VVLT: '@670 ft tai RW23R'). Dung nguyen van thi tau KHONG tiep dat. Da dung lai doan ha cuoi tren goc 3,0 do / TCH 50 ft (tri tieu chuan ICAO cho RNP APCH, KHONG phai so lieu cong bo cua VVTS) tren moc nguong 0 ft -- giu dung quy uoc cua hai kich ban TSN da kiem chung (TSN-2CAP-25LR, VVTS-48F)."
+  },
+  {
+   "muc": "cao_do_vao_STAR_cua_TSN_kep_ve_FL110",
+   "can_xac_nhan": true,
+   "ly_do": "Bang 39 danh dau BIXEX va ANHOA la 'Dung chung - TACH THEO DO CAO' giua luong den TSN va LT, nhung V4.1 da BO khong che +FL130 tren chang dau STAR (chuyen thanh thuoc tinh KHU CHO) va do cao chuyen giao ACC -> TMC tai SUBRY/UNVOR/ANBOV/XOBAV/BIXEX nam trong VBHD -- KHONG co trong bo ho so. Hau qua: cao do chang dau roi ve z cua NET VE trong KMZ = 13.000 ft cho CA HAI san bay, va hai luong bay ngang nhau. DA DO DUOC trong mo phong: HVN1177T (TSN) x HVN123 (LT) cach ngang 2,63 NM voi chenh cao 0 ft luc t = 830 s -- cap MAT PHAN CACH KHAC SAN duy nhat. Da sua bang cach KEP cac diem KHONG CO khong che tren STAR cua TSN ve FL110, giu FL130 cho luong LT, theo dung quy uoc Bang 38 ('MOXEB: 7000 ft - FL120 uu tien tau ve TSN; tu FL130 tro len uu tien tau ve LT') va P67 ('phan cach toi thieu 1000 ft'). FL110 nam TRONG dai cong bo 7000 ft - FL120 cua cua vao TSN. Chon FL110 chu khong phai FL120 vi o FL120 chenh cao DUNG 1.000,0 ft -- du tru bang khong, va bo phat hien xung dot cua chinh engine van ghi la LOS (phep so sanh chay tren met, nam dung tren bien). Sau khi sua: 0 cap mat phan cach khac san. CAN nhom thiet ke cho do cao chuyen giao THAT trong VBHD de thay tri suy dien nay."
+  },
+  {
+   "muc": "giao_cat_tai_ANHOA_chua_tach_duoc_bang_do_cao",
+   "can_xac_nhan": true,
+   "ly_do": "Bang 39 cung danh dau ANHOA la 'Dung chung - tach theo do cao', nhung ANHOA co khong che CONG BO '+FL135' tren CA STAR VEPKI 9F (TSN) lan luong den LT qua XOBAV. Khong duoc ghi de khong che cong bo, nen khong kep duoc nhu truong hop BIXEX. Do duoc: SIA184T (TSN) x VJC826 (LT) cach ngang 4,11 NM voi chenh cao 0 ft tai 13.500 ft luc t = 3174 s -- DAT tieu chuan 3 NM ngang nhung KHONG co phan cach dung. Day la cap gan nhat trong so cac cap chua du phan cach dung. Kich ban chi co 1 chuyen dung VEPKI 9F nen rui ro thap, nhung o luu luong cao hon thi day la diem phai xu ly. CAN nhom thiet ke xac nhan cach tach luong tai ANHOA (do cao chuyen giao trong VBHD, hoac tach bang thu tu/dan dat cua KSVKL)."
+  },
+  {
+   "muc": "cao_do_mat_dat_ghim_0_ft",
+   "can_xac_nhan": false,
+   "ly_do": "RANG BUOC ENGINE, khong phai lua chon: bluesky/traffic/performance/legacy/performance.py::phases() chi vao pha GND khi alt <= 1 ft. O cao do khac, tau dung yen bi xep vao pha AP/LD va engine TU TANG TOC. Giong het nhanh VVLT."
+  },
+  {
+   "muc": "toc_do_tren_STAR_series9",
+   "can_xac_nhan": true,
+   "ly_do": "Cac chang STAR *9F phan lon KHONG co `speed_raw` (chi BMT 9G/BIXEX 9G co -210 kt tren cung PMS). Phai tu dat bac thang toc do theo cu ly con lai (quy dinh 3.10.2 + tran 250 kt duoi FL100 cua ICAO Doc 4444 -- SUY DIEN). Thieu toc do thi engine tang toi VMO (bay muc 4.3 cua huong dan)."
+  },
+  {
+   "muc": "cao_do_TS900_khac_nhau_theo_SID",
+   "can_xac_nhan": true,
+   "ly_do": "Chang 'Initial climb -> TS900' KHONG co `alt_raw` o bat ky SID nao, nen cao do roi ve z cua duong 3D -- va z do KHAC NHAU theo SID (DADEM 9C 277,8 m; NIXIV 9C 144,1 m; TRN 9C 277,8 m). Cung mot lo diem, nhieu cao do. Day la z cua net ve, KHONG phai khong che. Trung voi phat hien 'LT800 co ba cao do' da bao o muc 3.3 cua docs/LT_TSN_V4_1_CHANGELOG_FOR_WEBFTS.md."
+  }
+ ],
+ "quy_tac_engine_phai_tuan_thu": [
+  "IC KHONG kem tien to 'scenario/' (settings.cfg da co scenario_path)",
+  "DTMULT dat o dung 00:00:00.00",
+  "Moi ADDWPT phai co CA cao do VA toc do (bay VMO, muc 4.3)",
+  "KHONG phat SPD cho tau DANG BAY (SPD dat swvnavspd=False); chi phat cho tau 0 kt",
+  "Sau SPD cho tau di, phat LAI VNAV ON ~20 s de tra quyen toc do cho VNAV",
+  "CRE nhan MA ICAO, khong nhan ten tep BADA (A21N chu khong phai A21N__)",
+  "Moi lo trinh phai co it nhat HAI ADDWPT (lo trinh 1 diem -> tau khong bao gio bi xoa)",
+  "Waypoint cuoi phai nam XA HON su kien cuoi can do (them diem chay xa sau cham banh)",
+  "Thu hoi tau da hoan tat bang DEL; giu it nhat mot tau de ntraf khong ve 0",
+  "Khong dung ATDIST/DELAY ghep chuoi; moi lenh dat theo thoi gian tuyet doi"
+ ],
+ "san_pham_du_kien": {
+  "scn": "Kich_ban_TSN-LT_NEW/TSNLT-25-23-48X2.scn",
+  "plan": "TSNLT-25-23-48X2.plan.json",
+  "chains": "tsnlt_48x2_chains.json",
+  "probe": "TSNLT-25-23-48X2.probe.json",
+  "kiemchung": "TSNLT-25-23-48X2.kiemchung.json",
+  "bao_cao": "BaoCao_TSNLT_25_23_48x2.md"
+ }
+}

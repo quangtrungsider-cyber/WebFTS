@@ -1,0 +1,38 @@
+[
+  {
+    "id": "atwi-model-vietnam-default-draft",
+    "name": "Vietnam ATWI Default Draft Model",
+    "description": "Default draft workload model for WebFTS ATWI foundation. Values are assumed and require expert review/calibration before official KPI use.",
+    "atcoOnPosition": 1,
+    "availableSecondsPerAtcoPerHour": 3600,
+    "coefficients": {
+      "airportCoeff": 0.1,
+      "complexityCoeff": 0.15,
+      "coordinationCoeff": 0.12,
+      "degradedCoeff": 0.2,
+      "militaryCoeff": 0.1,
+      "weatherCoeff": 0.1
+    },
+    "thresholds": {
+      "highMax": 90,
+      "normalMax": 60,
+      "watchMax": 75
+    },
+    "taskDefinitions": [],
+    "metadata": {
+      "version": "0.1-draft",
+      "status": "draft",
+      "source": "ai_generated",
+      "reviewStatus": "not_reviewed",
+      "approvedForKpi": false,
+      "createdBy": "VATM FTS Team",
+      "reviewedBy": null,
+      "approvedBy": null,
+      "createdAt": "2026-05-28T00:00:00.000Z",
+      "updatedAt": "2026-10-27T20:10:12.028386Z",
+      "reviewedAt": null,
+      "approvedAt": null,
+      "notes": "Initial AI-generated/draft ATWI model. Not approved for official KPI reporting."
+    }
+  }
+]

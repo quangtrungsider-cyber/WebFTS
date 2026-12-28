@@ -15,7 +15,14 @@
  * Mọi văn bản từ máy chủ đều đặt qua `textContent`, không bao giờ `innerHTML`.
  */
 
-import type { NluCommand, NluIssue, NluOutcome, NluTranscript } from '../../services/nluApi';
+import { advisoryLabel, describeParams, isAdvisory } from '../../services/clearanceDisplay';
+import type {
+    NluCommand,
+    NluConfirmResult,
+    NluIssue,
+    NluOutcome,
+    NluTranscript,
+} from '../../services/nluApi';
 
 /** Nhãn tiếng Việt cho trạng thái tổng của một lượt phân tích. */
 const STATUS_LABEL: Record<string, string> = {
@@ -76,14 +83,20 @@ export class VoiceClearanceView {
     }
 
     /** Hiện kết quả sau khi đã bấm xác nhận. */
-    public renderSent(results: Array<{ command: string; success: boolean }>): void {
+    public renderSent(results: NluConfirmResult['results']): void {
         this.el.commands.replaceChildren();
         for (const item of results) {
             const row = document.createElement('div');
             row.className = `voice-command voice-command--${item.success ? 'sent' : 'failed'}`;
-            const code = document.createElement('code');
-            code.textContent = item.command;
-            row.append(code, text('span', item.success ? ' đã gửi' : ' GỬI THẤT BẠI'));
+            if (item.command === null) {
+                // Huấn lệnh chỉ GHI NHẬN: không có chuỗi lệnh nào được gửi, nên
+                // không được hiện "đã gửi" — đó sẽ là báo cáo sai sự thật.
+                row.append(text('span', `${item.verb || 'COM'} — ${advisoryLabel()}`, 'voice-advisory'));
+            } else {
+                const code = document.createElement('code');
+                code.textContent = item.command;
+                row.append(code, text('span', item.success ? ' đã gửi' : ' GỬI THẤT BẠI'));
+            }
             this.el.commands.append(row);
         }
         this.el.confirmButton.disabled = true;
@@ -125,6 +138,10 @@ export class VoiceClearanceView {
                 code.className = 'voice-engine-command';
                 code.textContent = command.engine_command;
                 row.append(code);
+            } else if (isAdvisory(command)) {
+                // Hợp lệ nhưng cố ý không có lệnh engine (chuyển tần số). Không
+                // nói ra thì ô trống trông y hệt lệnh bị nuốt mất.
+                row.append(text('span', advisoryLabel(), 'voice-advisory'));
             }
             this.el.commands.append(row);
         }
@@ -181,19 +198,6 @@ function collectIssues(outcome: NluOutcome): NluIssue[] {
         command.issues.filter((i) => i.severity === 'error').forEach(push)
     );
     return result;
-}
-
-/** Mô tả tham số của một ý định theo cách kiểm soát viên đọc được. */
-function describeParams(params: Record<string, unknown>): string {
-    const parts: string[] = [];
-    const turn = params.turn as string | undefined;
-    if (turn) parts.push(turn === 'left' ? 'quay trái' : 'quay phải');
-    if (params.heading_deg != null) parts.push(`hướng ${params.heading_deg}°`);
-    if (params.flight_level != null) parts.push(`FL${params.flight_level}`);
-    if (params.altitude_ft != null) parts.push(`${params.altitude_ft} ft`);
-    if (params.speed_kt != null) parts.push(`${params.speed_kt} kt`);
-    if (params.fix) parts.push(`tới ${params.fix}`);
-    return parts.join(', ');
 }
 
 function describeTranscript(transcript: NluTranscript): string {

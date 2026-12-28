@@ -1,0 +1,940 @@
+{
+ "ho_so": "tsnlt_chia48_rules",
+ "trang_thai": "CHUA_HOAN_CHINH",
+ "ly_do_chua_hoan_chinh": "Thieu san bay di/den (O/D) cua 9/48 chuyen -> khong phan loai duoc theo quy tac. KHONG tu suy dien.",
+ "ngay": "2026-12-27",
+ "muc_tieu": "Chia 48 lan chuyen hien huu cua Tan Son Nhat thanh hai san bay (TSN / Long Thanh) sau khi VVLT khai thac. Tong van la 48.",
+ "1_quy_tac_phan_chia": {
+  "PDF_co_neu_tieu_chi_khong": false,
+  "giai_thich": "PDF 'Luong di den TMA (HH & Phan chia QT LT).pdf' la 11 trang BAN DO, khong co lop van ban (0 ky tu text tren ca 11 trang; moi trang 600-900 anh). No cho KET QUA phan chia theo tung DUONG HANG KHONG, khong neu TIEU CHI phan chia.",
+  "tieu_chi_nam_o_dau": [
+   {
+    "nguon": "Thuyet minh PTB VT cum LT-TSN_V4.1.docx, muc 5.6.2, doan P159",
+    "trich_nguyen_van": "Kich ban phan chia duoc su dung cho concept: noi dia giu tai TSN; quoc te do hang nuoc ngoai khai thac chuyen sang LT; quoc te do hang Viet Nam khai thac chuyen sang LT, tru cac chang co cu ly vong lon tu TSN duoi 1.000 km (Bang Coc, Campuchia, Lao, Phuket, Sanya, Langkawi...) tiep tuc o TSN. Ket qua: TSN con 158.059 luot (60,6%), LT nhan 102.749 luot (39,4%)."
+   },
+   {
+    "nguon": "Thuyet minh V4.1, doan P40",
+    "trich_nguyen_van": "Phuong an phan chia khai thac giua hai san bay (noi dia tai TSN; quoc te tai LT, tru chang cua hang Viet Nam duoi 1.000 km) duoc su dung lam du lieu dau vao lap ke hoach theo Conops Metroplex (muc 4.6 Conops), KHONG PHAI lich bay khai thac da phe duyet."
+   },
+   {
+    "nguon": "CONOPS TSN_Long Thanh_V4.1.docx, doan P132",
+    "trich_nguyen_van": "Bang tinh [S08] su dung ky thang 03/2025 den thang 02/2026, chi xet luot co VVTS la san bay di hoac den. Gia dinh nghien cuu la noi dia giu tai TSN; quoc te cua hang nuoc ngoai chuyen sang LT; quoc te cua hang Viet Nam chi giu tai TSN neu cu ly lon vong duoi 1 000 km. DAY LA QUY TAC PHAN LOAI CUA MO HINH, KHONG PHAI QUYET DINH PHAN CHIA KHAI THAC DA DUOC BAN HANH."
+   },
+   {
+    "nguon": "TSN_LT_kich_ban_quoc_te_sang_Long_Thanh_2025_2026.xlsx, sheet Nguon_Phuong_phap",
+    "trich_nguyen_van": "Noi dia giu TSN. Quoc te do hang nuoc ngoai khai thac chuyen Long Thanh. Quoc te do hang Viet Nam khai thac chi giu TSN neu cu ly lon vong tu TSN < 1.000 km; con lai chuyen Long Thanh.",
+    "ma_hang_VN": "HVN, VJC/VJT, BAV, PIC, VFC, VAG, VSA",
+    "cach_tinh_cu_ly": "Haversine tu TSH DVOR/DME 10d49'06\"N 106d39'02\"E toi san bay doi ung (cu ly lon vong)."
+   }
+  ],
+  "xac_minh_ten_tep_tu_NOI_DUNG": {
+   "ghi_chu": "Khong suy tu ten tep. Thuyet minh V4.1 goi dich danh phu luc nay:",
+   "P37": "...kem theo: tai lieu Conops Metroplex; so do luong di/den TMA (hien huu va phan chia quoc te sang LT, ban 27/7/2026); bao cao tong hop phan bo luong giao thong theo gio.",
+   "P175": "Hinh 7. Luong tau bay di/den TMA cua hai san bay sau khi phan chia (Nguon: Luong di den TMA - PL4 (kem BC 1115/BC-KL))",
+   "ket_luan": "'HH' = hien huu; 'Phan chia QT LT' = phan chia quoc te sang Long Thanh. PDF chinh la phu luc PL0-PL9 kem Bao cao 1115/BC-KL ngay 31/7/2026."
+  },
+  "ty_le_tong": {
+   "TSN": {
+    "luot_nam": 158059,
+    "pct": 60.6
+   },
+   "LT": {
+    "luot_nam": 102749,
+    "pct": 39.4
+   },
+   "tong": 260808,
+   "nguon": "Thuyet minh Bang 11; xlsx sheet Dashboard (pct_LT = 0.3939641422042269)"
+  },
+  "Bang_11_theo_nhom_chuyen_bay": [
+   {
+    "nhom": "Noi dia",
+    "san_bay": "TSN",
+    "luot_nam": 148984,
+    "pct": 57.1
+   },
+   {
+    "nhom": "Quoc te hang VN, cu ly < 1.000 km",
+    "san_bay": "TSN",
+    "luot_nam": 9075,
+    "pct": 3.5
+   },
+   {
+    "nhom": "Quoc te hang VN, cu ly >= 1.000 km",
+    "san_bay": "LT",
+    "luot_nam": 38609,
+    "pct": 14.8
+   },
+   {
+    "nhom": "Quoc te hang nuoc ngoai",
+    "san_bay": "LT",
+    "luot_nam": 64140,
+    "pct": 24.6
+   }
+  ],
+  "Bang_12_theo_huong": {
+   "den": [
+    {
+     "huong": "Bac/Dong Bac",
+     "baseline": 63368,
+     "TSN": 57863,
+     "LT": 5505,
+     "pct_LT": 8.7
+    },
+    {
+     "huong": "Dong/Dong Nam",
+     "baseline": 26818,
+     "TSN": 5854,
+     "LT": 20964,
+     "pct_LT": 78.2
+    },
+    {
+     "huong": "Nam/Tay Nam",
+     "baseline": 24165,
+     "TSN": 10840,
+     "LT": 13325,
+     "pct_LT": 55.1
+    },
+    {
+     "huong": "Tay/Tay Bac",
+     "baseline": 15209,
+     "TSN": 4293,
+     "LT": 10916,
+     "pct_LT": 71.8
+    },
+    {
+     "huong": "Tong",
+     "baseline": 130329,
+     "TSN": 79170,
+     "LT": 51159,
+     "pct_LT": 39.3
+    }
+   ],
+   "di": [
+    {
+     "huong": "Bac/Dong Bac",
+     "baseline": 77645,
+     "TSN": 57546,
+     "LT": 20099,
+     "pct_LT": 25.9
+    },
+    {
+     "huong": "Dong/Dong Nam",
+     "baseline": 12782,
+     "TSN": 5775,
+     "LT": 7007,
+     "pct_LT": 54.8
+    },
+    {
+     "huong": "Nam/Tay Nam",
+     "baseline": 24057,
+     "TSN": 10877,
+     "LT": 13180,
+     "pct_LT": 54.8
+    },
+    {
+     "huong": "Tay/Tay Bac",
+     "baseline": 15218,
+     "TSN": 4353,
+     "LT": 10865,
+     "pct_LT": 71.4
+    },
+    {
+     "huong": "Tong",
+     "baseline": 130479,
+     "TSN": 78889,
+     "LT": 51590,
+     "pct_LT": 39.5
+    }
+   ]
+  }
+ },
+ "2_bang_phan_chia_theo_duong_HK_doc_tu_PDF": {
+  "nguon_tep": "D:\\OneDrive - ...\\Tao kich ban\\Kich ban TSN-LT\\Luong di den TMA (HH & Phan chia QT LT).pdf",
+  "cach_doc": "PDF khong co lop van ban -> ket xuat trang bang PyMuPDF roi doc bang thi giac; nhan so doc lai o 400 dpi tren PL5 (tr.6) va PL8 (tr.9).",
+  "muc_luc_11_trang": {
+   "tr1_PL0": "Cac khong vuc hoat quan su va duong hang khong ra/vao vung troi san bay Long Thanh/Tan Son Nhat",
+   "tr2_PL1": "Thong ke luong tau bay di/den tai TMA Tan Son Nhat HIEN HUU",
+   "tr3_PL2": "Thong ke luong tau bay DEN tai TMA TSN hien huu",
+   "tr4_PL3": "Thong ke luong tau bay DI tai TMA TSN hien huu",
+   "tr5_PL4": "Thong ke luong tau bay tai san bay Long Thanh, Tan Son Nhat di/den TMA TSN SAU KHI PHAN CHIA",
+   "tr6_PL5": "Thong ke luong tau bay di/den san bay Tan Son Nhat sau khi phan chia",
+   "tr7_PL6": "Thong ke luong tau bay DEN san bay Tan Son Nhat sau khi phan chia",
+   "tr8_PL7": "Thong ke luong tau bay DI san bay Tan Son Nhat sau khi phan chia",
+   "tr9_PL8": "Thong ke luong tau bay di/den san bay Long Thanh sau khi phan chia",
+   "tr10_PL9": "Thong ke luong tau bay DEN san bay Long Thanh sau khi phan chia",
+   "tr11": "Luong tau bay DI san bay Long Thanh sau khi phan chia (o tieu de de trong tren ban in)"
+  },
+  "den_vao_TMA": {
+   "theo_duong_HK": {
+    "Q1": {
+     "hien_huu_tong": 59970,
+     "con_tai_TSN": 55757,
+     "chuyen_LT": 4213,
+     "pct_LT_trong_duong_HK": 7.0
+    },
+    "W15": {
+     "hien_huu_tong": 24130,
+     "con_tai_TSN": 5854,
+     "chuyen_LT": 18276,
+     "pct_LT_trong_duong_HK": 75.7
+    },
+    "R468": {
+     "hien_huu_tong": 15209,
+     "con_tai_TSN": 4293,
+     "chuyen_LT": 10916,
+     "pct_LT_trong_duong_HK": 71.8
+    },
+    "L637": {
+     "hien_huu_tong": 6876,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 6876,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "W16": {
+     "hien_huu_tong": 5856,
+     "con_tai_TSN": 5856,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    },
+    "W9": {
+     "hien_huu_tong": 4629,
+     "con_tai_TSN": 4629,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    },
+    "M768": {
+     "hien_huu_tong": 3642,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 3642,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "W1": {
+     "hien_huu_tong": 3325,
+     "con_tai_TSN": 2066,
+     "chuyen_LT": 1259,
+     "pct_LT_trong_duong_HK": 37.9
+    },
+    "L463_L643": {
+     "hien_huu_tong": 2800,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 2800,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "N500": {
+     "hien_huu_tong": 2681,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 2681,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "W17": {
+     "hien_huu_tong": 232,
+     "con_tai_TSN": 232,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    },
+    "W8": {
+     "hien_huu_tong": 108,
+     "con_tai_TSN": 108,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    }
+   },
+   "tong": {
+    "hien_huu": 129458,
+    "con_tai_TSN": 78795,
+    "chuyen_LT": 50663,
+    "pct_LT": 39.1
+   }
+  },
+  "di_ra_TMA": {
+   "theo_duong_HK": {
+    "Q2": {
+     "hien_huu_tong": 75917,
+     "con_tai_TSN": 57096,
+     "chuyen_LT": 18821,
+     "pct_LT_trong_duong_HK": 24.8
+    },
+    "R468": {
+     "hien_huu_tong": 15217,
+     "con_tai_TSN": 4353,
+     "chuyen_LT": 10864,
+     "pct_LT_trong_duong_HK": 71.4
+    },
+    "W15": {
+     "hien_huu_tong": 9564,
+     "con_tai_TSN": 5773,
+     "chuyen_LT": 3791,
+     "pct_LT_trong_duong_HK": 39.6
+    },
+    "L643": {
+     "hien_huu_tong": 7720,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 7720,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "W17": {
+     "hien_huu_tong": 5900,
+     "con_tai_TSN": 5900,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    },
+    "W9": {
+     "hien_huu_tong": 4653,
+     "con_tai_TSN": 4653,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    },
+    "L637": {
+     "hien_huu_tong": 3871,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 3871,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "N500": {
+     "hien_huu_tong": 3208,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 3208,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "M768": {
+     "hien_huu_tong": 1562,
+     "con_tai_TSN": 0,
+     "chuyen_LT": 1562,
+     "pct_LT_trong_duong_HK": 100.0
+    },
+    "W1": {
+     "hien_huu_tong": 1234,
+     "con_tai_TSN": 202,
+     "chuyen_LT": 1032,
+     "pct_LT_trong_duong_HK": 83.6
+    },
+    "W12": {
+     "hien_huu_tong": 318,
+     "con_tai_TSN": 177,
+     "chuyen_LT": 141,
+     "pct_LT_trong_duong_HK": 44.3
+    },
+    "W16": {
+     "hien_huu_tong": 184,
+     "con_tai_TSN": 184,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    },
+    "W8": {
+     "hien_huu_tong": 122,
+     "con_tai_TSN": 122,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    },
+    "W2": {
+     "hien_huu_tong": 47,
+     "con_tai_TSN": 47,
+     "chuyen_LT": 0,
+     "pct_LT_trong_duong_HK": 0.0
+    }
+   },
+   "tong": {
+    "hien_huu": 129517,
+    "con_tai_TSN": 78507,
+    "chuyen_LT": 51010,
+    "pct_LT": 39.4
+   }
+  },
+  "kiem_chung_cheo": [
+   "Tung duong HK: TSN + LT = so lieu hien huu doc duoc tren PL1/PL2/PL3 (Q1 55.757+4.213=59.970; W15 5.854+18.276=24.130; R468 4.293+10.916=15.209; Q2 57.096+18.821=75.917; R468 di 4.353+10.864=15.217; W15 di 5.773+3.791=9.564). Phep cong khop tuyet doi -> PDF chia dung bo luu luong hien huu, khong them luu luong moi.",
+   "Nhom cua vao TSN cua PL5 khop Bang 31 thuyet minh: Q1 55.757 + W15 5.854 + W1 2.066 = 63.677 (Bang 31 TS-GA01 = 63.703, chenh 26 luot do W2/W12/Q2 nho le); W16 5.856 + W9 4.629 + W17 232 + W8 108 = 10.825 (Bang 31 TS-GA02 = 10.838, chenh 13 'khac'); R468 4.293 = TS-GA03 4.293 khop tuyet doi.",
+   "Tong den LT 50.663 so voi Bang 31 'Long Thanh - 50.687 luot STAR/nam': chenh 24 luot (0,05%)."
+  ]
+ },
+ "3_phan_chia_48_chuyen": {
+  "danh_sach_goc": "Bang_SID_STAR.docx -> tsn48_nguon_docx.json (48 dong: STT, Callsign, Loai, SID/STAR). KHONG co san bay di/den, KHONG co duong bay, KHONG co cu ly.",
+  "cach_lay_O_D": "Doi chieu callsign sang du lieu ke hoach bay THAT. 6 nguon doc lap; chi nhan ban ghi co VVTS dung chieu (ARR -> ades=VVTS; DEP -> adep=VVTS).",
+  "nguon_O_D": [
+   "FTS Server/data/fpl_thang11_hop_nhat.json (T11/2026, 88.482 ban ghi)",
+   "Tai lieu/FPL_VVTS_VVLT_deduplicated.xlsx (22/02/2026, 1.131 ban ghi)",
+   "FPL/21122026.xlsx, FPL/22122026.xls, FPL/KHB NGAY 241226.xlsx (21-24/12/2026)",
+   "FPL/LICH BAY MUA HE  2026 ld1.xlsx (lich mua he 2026)"
+  ],
+  "bang_tra_san_bay": "TSN_LT_kich_ban_quoc_te_sang_Long_Thanh_2025_2026.xlsx > sheet Quoc_te_theo_san_bay (245 san bay x nhom hang; co san cot 'Cu ly lon vong tu TSN (km)' va cot 'San bay sau dieu chinh') -> KHONG tu tinh cu ly, dung thang tri cua nguon.",
+  "da_xac_dinh": {
+   "so_chuyen": 39,
+   "tong_hop": {
+    "chuyen_LT": 13,
+    "con_TSN": 26,
+    "ARR_LT": 8,
+    "ARR_TSN": 12,
+    "DEP_LT": 5,
+    "DEP_TSN": 14
+   },
+   "chuyen": [
+    {
+     "callsign": "HVN307",
+     "loai": "ARR",
+     "ptb_hien_hanh": "PTH 5D",
+     "san_bay_doi_ung": "RJAA",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 4383.5,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng VN >=1000 km chuyển LT"
+    },
+    {
+     "callsign": "KAL470",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PTH 5C",
+     "san_bay_doi_ung": "RKSI",
+     "ma_hang": "KAL",
+     "hang_VN": false,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 3561.5,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng nước ngoài chuyển LT"
+    },
+    {
+     "callsign": "HVN409",
+     "loai": "ARR",
+     "ptb_hien_hanh": "PTH 5D",
+     "san_bay_doi_ung": "RKSI",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 3561.5,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng VN >=1000 km chuyển LT"
+    },
+    {
+     "callsign": "VJC863",
+     "loai": "ARR",
+     "ptb_hien_hanh": "PTH 5D",
+     "san_bay_doi_ung": "RKSI",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 3561.5,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng VN >=1000 km chuyển LT"
+    },
+    {
+     "callsign": "QTR970",
+     "loai": "DEP",
+     "ptb_hien_hanh": "SAPEN 5K",
+     "san_bay_doi_ung": "VDTI",
+     "ma_hang": "QTR",
+     "hang_VN": false,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 193.6,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng nước ngoài chuyển LT"
+    },
+    {
+     "callsign": "HVN921",
+     "loai": "ARR",
+     "ptb_hien_hanh": "SAPEN 5B",
+     "san_bay_doi_ung": "VDTI",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 193.6,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Quốc tế hãng VN <1000 km giữ TSN"
+    },
+    {
+     "callsign": "VJC804",
+     "loai": "ARR",
+     "ptb_hien_hanh": "SAPEN 5B",
+     "san_bay_doi_ung": "VTBS",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 716.2,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Quốc tế hãng VN <1000 km giữ TSN"
+    },
+    {
+     "callsign": "VJC1378",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVCA",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1177",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVCI",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC1282",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVCI",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1346",
+     "loai": "DEP",
+     "ptb_hien_hanh": "BIXEX 5C",
+     "san_bay_doi_ung": "VVCR",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1345",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVCR",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VFC8093",
+     "loai": "DEP",
+     "ptb_hien_hanh": "NIXIV 5A",
+     "san_bay_doi_ung": "VVCS",
+     "ma_hang": "VFC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1858",
+     "loai": "ARR",
+     "ptb_hien_hanh": "NIXIV 5B",
+     "san_bay_doi_ung": "VVCS",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1885",
+     "loai": "DEP",
+     "ptb_hien_hanh": "NIXIV 5A",
+     "san_bay_doi_ung": "VVCS",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC1630",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVDN",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN123",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVDN",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC134",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVNB",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN214",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVNB",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN250",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVNB",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC135",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVNB",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN213",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVNB",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC307",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVPB",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1371",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVPB",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1394",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVPC",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1829",
+     "loai": "DEP",
+     "ptb_hien_hanh": "BACHU 5A",
+     "san_bay_doi_ung": "VVPQ",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC248",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVTX",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1266",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVVH",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC217",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVVH",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "VJC226",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "VVVH",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "HVN1265",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "VVVH",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Nội địa",
+     "cu_ly_lon_vong_km": null,
+     "san_bay_sau_phan_chia": "Còn tại TSN",
+     "nhom_kich_ban": "Nội địa giữ TSN"
+    },
+    {
+     "callsign": "RBA382",
+     "loai": "DEP",
+     "ptb_hien_hanh": "ELSAS 5A",
+     "san_bay_doi_ung": "WBSB",
+     "ma_hang": "RBA",
+     "hang_VN": false,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1121.2,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng nước ngoài chuyển LT"
+    },
+    {
+     "callsign": "VJC826",
+     "loai": "ARR",
+     "ptb_hien_hanh": "ANBOV 5A",
+     "san_bay_doi_ung": "WMKK",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1050.2,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng VN >=1000 km chuyển LT"
+    },
+    {
+     "callsign": "VJC812",
+     "loai": "ARR",
+     "ptb_hien_hanh": "NIXIV 5B",
+     "san_bay_doi_ung": "WSSS",
+     "ma_hang": "VJC",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1091.5,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng VN >=1000 km chuyển LT"
+    },
+    {
+     "callsign": "HVN650",
+     "loai": "ARR",
+     "ptb_hien_hanh": "NIXIV 5B",
+     "san_bay_doi_ung": "WSSS",
+     "ma_hang": "HVN",
+     "hang_VN": true,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1091.5,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng VN >=1000 km chuyển LT"
+    },
+    {
+     "callsign": "SIA184",
+     "loai": "ARR",
+     "ptb_hien_hanh": "NIXIV 5B",
+     "san_bay_doi_ung": "WSSS",
+     "ma_hang": "SIA",
+     "hang_VN": false,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1091.5,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng nước ngoài chuyển LT"
+    },
+    {
+     "callsign": "CSN373",
+     "loai": "ARR",
+     "ptb_hien_hanh": "DOVIN 5D",
+     "san_bay_doi_ung": "ZGGG",
+     "ma_hang": "CSN",
+     "hang_VN": false,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1565.7,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng nước ngoài chuyển LT"
+    },
+    {
+     "callsign": "CSN8466",
+     "loai": "DEP",
+     "ptb_hien_hanh": "PATMA 5P",
+     "san_bay_doi_ung": "ZGSZ",
+     "ma_hang": "CSN",
+     "hang_VN": false,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1518.7,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng nước ngoài chuyển LT"
+    },
+    {
+     "callsign": "RLH5052",
+     "loai": "DEP",
+     "ptb_hien_hanh": "SAPEN 5K",
+     "san_bay_doi_ung": "ZPLJ",
+     "ma_hang": "RLH",
+     "hang_VN": false,
+     "pham_vi": "Quốc tế",
+     "cu_ly_lon_vong_km": 1887.2,
+     "san_bay_sau_phan_chia": "Chuyển sang Long Thành",
+     "nhom_kich_ban": "Quốc tế hãng nước ngoài chuyển LT"
+    }
+   ]
+  },
+  "chua_xac_dinh": {
+   "so_chuyen": 9,
+   "can_gi": "San bay di/den (O/D) cua tung chuyen. Khong co O/D thi khong biet noi dia hay quoc te, va neu quoc te thi cu ly bao nhieu -> khong ap duoc quy tac.",
+   "chuyen": [
+    {
+     "callsign": "VJC890",
+     "loai": "DEP",
+     "ptb": "BIXEX 5C"
+    },
+    {
+     "callsign": "VJC354",
+     "loai": "DEP",
+     "ptb": "PATMA 5P"
+    },
+    {
+     "callsign": "PIC6221",
+     "loai": "ARR",
+     "ptb": "DOVIN 5D"
+    },
+    {
+     "callsign": "BAV170",
+     "loai": "DEP",
+     "ptb": "PATMA 5P"
+    },
+    {
+     "callsign": "VJC1144",
+     "loai": "DEP",
+     "ptb": "PATMA 5P"
+    },
+    {
+     "callsign": "BAV254",
+     "loai": "DEP",
+     "ptb": "PATMA 5P"
+    },
+    {
+     "callsign": "BAV1123",
+     "loai": "ARR",
+     "ptb": "DOVIN 5D"
+    },
+    {
+     "callsign": "TGW306",
+     "loai": "ARR",
+     "ptb": "NIXIV 5B"
+    },
+    {
+     "callsign": "QDA6189",
+     "loai": "ARR",
+     "ptb": "DOVIN 5D"
+    }
+   ]
+  }
+ },
+ "can_xac_nhan_tong_hop": [
+  {
+   "ma": "CX1",
+   "can_xac_nhan": true,
+   "noi_dung": "9/48 chuyen khong tim duoc O/D trong bat ky bo ke hoach bay nao tren may. KHONG phan chia duoc. Can nguoi dung cung cap O/D (hoac lich bay goc cua bang 48 chuyen)."
+  },
+  {
+   "ma": "CX2",
+   "can_xac_nhan": true,
+   "noi_dung": "O/D cua 39 chuyen lay tu NGAY KHAC voi ngay sinh ra Bang_SID_STAR.docx. Gia dinh: callsign chuyen bay thuong le giu nguyen chang bay. 30/39 chuyen duoc 4-6 nguon doc lap xac nhan cung mot chang (vd HVN650 WSSS->VVTS, 37 ban ghi); 9 chuyen chi co 1-3 ban ghi."
+  },
+  {
+   "ma": "CX3",
+   "can_xac_nhan": false,
+   "noi_dung": "Quy tac phan chia duoc CHINH NGUON danh dau la gia dinh nghien cuu, KHONG phai quyet dinh khai thac da ban hanh (Thuyet minh P40; CONOPS P132). Kich ban chi dung cho decision-support."
+  },
+  {
+   "ma": "CX4",
+   "can_xac_nhan": true,
+   "noi_dung": "Hai chuyen hang nuoc ngoai TGW306 (Scoot) va QDA6189 (Qingdao) nam trong nhom chua co O/D. Bang Quoc_te_theo_san_bay co ca dong 'Noi dia + Hang nuoc ngoai/khac -> Con tai TSN' nen KHONG duoc mac dinh hang nuoc ngoai la quoc te. Van can O/D."
+  },
+  {
+   "ma": "CX5",
+   "can_xac_nhan": false,
+   "noi_dung": "Sau phan chia, chuyen ve LT se DOI DUONG BAY/CUA VAO. Vi du VJC812/HVN650 (WSSS->VVTS) hien bay M771/L644/W9 vao cua GUTAX cua TSN; theo quy tac ho thuoc nhom chuyen LT, va PL8 cho thay luong den LT tu phia Nam di qua L637/L643 vao LT-GA03 AKVUK chu khong qua W9. Khong duoc giu nguyen SID/STAR hien hanh cho nhanh LT."
+  },
+  {
+   "ma": "CX6",
+   "can_xac_nhan": false,
+   "noi_dung": "Mau 48 chuyen KHONG dai dien cho co cau ca nam: 39 chuyen xac dinh duoc cho 33,3% ve LT, trong khi ty le nam la 39,4%. Rieng chieu DI lech manh (5/19 = 26,3% so voi 39,5%). Phu hop voi Bang 14a (gio cao diem 07:00-07:59 ngay 24/02/2026: cua ra KADUM chiem 85,2% luong di) -> mau gio cao diem nang ve noi dia huong Bac."
+  }
+ ],
+ "doi_chieu_cheo_quy_tac_vs_PDF": [
+  "L637 den: PDF = 100% LT. Quy tac cho SIA184 (WSSS->VVTS, duong bay L642/M753/L637) -> LT. KHOP.",
+  "M768 di: PDF = 100% LT. Quy tac cho RBA382 (VVTS->WBSB, duong bay M768) -> LT. KHOP.",
+  "W17 di: PDF = 100% TSN. Quy tac cho HVN1829 (VVTS->VVPQ, duong bay W17) -> TSN. KHOP.",
+  "W15 den: PDF = 75,7% LT. Ca 3 chuyen vao bang W15 (HVN307 RJAA, HVN409 RKSI, VJC863 RKSI) deu -> LT. KHOP.",
+  "R468 den: PDF = 71,8% LT. Hai chuyen vao bang R468 (HVN921 VDTI 193,6 km; VJC804 VTBS 716,2 km) deu la hang VN duoi 1.000 km -> TSN (dung nhom 28,2% con lai). KHOP.",
+  "Q1 den: PDF = 7,0% LT. Ca 8 chuyen vao bang Q1 deu noi dia -> TSN. KHOP.",
+  "W9 den: PDF = 100% TSN, nhung VJC812/HVN650 hien bay W9 lai thuoc nhom chuyen LT. KHONG phai mau thuan: so lieu 'sau phan chia' cua PDF da phan anh viec doi tuyen (xem CX5)."
+ ],
+ "san_pham_du_kien_khi_du_du_lieu": {
+  "ten": "TSNLT-25-23-CHIA48",
+  "tong_lan_chuyen": 48,
+  "cau_hinh": "C2 - TSN ha 25R cat 25L; Long Thanh ha 23R cat 23L",
+  "phuong_thuc": "lop PTB-CONCEPT-V4 series-9 (V4.1 23/12/2026)",
+  "giu_nguyen": "TSNLT-25-23-48X2 (96 chuyen) khong xoa"
+ }
+}
