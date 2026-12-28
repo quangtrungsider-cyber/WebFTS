@@ -1,0 +1,169 @@
+/* src/styles/pages/training-fullscreen.css — chế độ toàn màn hình của buồng tập.
+ *
+ * Tách thành tệp riêng thay vì nối vào `training.css` (đã 356 dòng) hay
+ * `training-strips.css`: cùng lý do mà `training-strips.css` đã nêu — ranh giới
+ * chia theo ĐỢT phát triển, và cả khối dưới đây sinh ra cùng lúc, cùng một mục
+ * đích, nhiều khả năng cùng được sửa với nhau. Nhập từ `pages/TrainingAtcPage.tsx`
+ * cạnh hai tệp kia.
+ *
+ * Bố cục ba cột ở `training.css` là bố cục ĐẶT BÀI. Khối này là bố cục LÀM BÀI:
+ * buồng ra-đa chiếm trọn màn hình, cột trái và bảng strip biến mất, ô nhập huấn
+ * lệnh nổi chồng ở đáy. Băng cảnh báo xung đột vẫn nằm TRONG DÒNG trên đầu bản
+ * đồ, không phủ lên canvas — giữ đúng quyết định đã ghi trong
+ * `modules/training/ConflictBanner.tsx`: thứ phải đọc ngay lập tức thì tuyệt đối
+ * không được nằm chồng lên cái khác, kể cả khi chỗ đang chật.
+ *
+ * Màu ở đây đặt cứng chứ không lấy token chủ đề, cùng lý do với `pages/radar.css`:
+ * màn hình ra-đa luôn nền tối, và `#060b10` phải khớp
+ * `DEFAULT_RADAR_PALETTE.background` trong `ui/radar/RadarTheme.ts`.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Khung bố cục                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Dùng cho CẢ hai đường: toàn màn hình thật (Fullscreen API) và đường dự phòng
+   trong trang. Hai đường chỉ khác nhau ở chỗ ai lo việc phủ kín — xem `.is-inpage`
+   bên dưới. */
+.training-layout.is-fullscreen {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-2);
+  background-color: #060b10;
+  /* Khai TƯỜNG MINH chứ không dựa vào biểu kiểu mặc định của trình duyệt cho
+     `:fullscreen`. Tổ tiên `.fts-page` đang chặn ở `--content-max` (1440 px);
+     ở chế độ toàn màn hình thật thì phần tử được nâng lên lớp trên cùng nên
+     khoản chặn đó hết hiệu lực, nhưng để nó phụ thuộc vào một quy tắc của trình
+     duyệt là tự chuốc một lỗi chỉ hiện trên máy khác. */
+  width: 100%;
+  max-width: none;
+}
+
+/* Đường dự phòng: trình duyệt từ chối toàn màn hình, nên trang tự phủ kín khung
+   nhìn. `z-index` cố ý nằm DƯỚI hộp thoại (900) và thông báo nổi (1000) — chế độ
+   này không được phép nuốt một hộp thoại đang chờ người dùng trả lời. */
+.training-layout.is-fullscreen.is-inpage {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  padding: var(--space-2);
+}
+
+/* Hai cột kia biến mất hẳn chứ không chỉ thu hẹp: ở chế độ này mọi điểm ảnh đều
+   là vùng trời. Thông tin của chúng vẫn tới được người dùng — băng cảnh báo lo
+   phần xung đột, khối số liệu góc bản đồ lo phần đếm vệt và đồng hồ phiên. */
+.training-layout.is-fullscreen .training-side,
+.training-layout.is-fullscreen .training-strips {
+  display: none;
+}
+
+/* `position: relative` là cái neo cho ô nhập huấn lệnh nổi chồng bên dưới. */
+.training-layout.is-fullscreen .training-main {
+  position: relative;
+  gap: var(--space-2);
+}
+
+/* Bỏ bo góc: ở toàn màn hình, góc bo để lộ nền trang thành bốn chấm sáng ngay
+   rìa tầm nhìn. */
+.training-layout.is-fullscreen .radar-scope {
+  border-radius: 0;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+/* ------------------------------------------------------------------ */
+/* Ô nhập huấn lệnh nổi chồng ở đáy                                     */
+/* ------------------------------------------------------------------ */
+
+/* Ở bố cục thường khối bọc này KHÔNG làm gì: nó chỉ là một ô xếp chồng dọc như
+   chính ô nhập trước đây. Mọi thứ dưới đây chỉ sống trong `.is-fullscreen`. */
+.training-dock {
+  min-width: 0;
+}
+
+.training-layout.is-fullscreen .training-dock {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-3);
+  transform: translateX(-50%);
+  /* Trên thanh bật/tắt lớp (5) và khối số liệu (5), dưới nhãn "không dùng khai
+     thác" (6) — nhãn đó không bao giờ được bị che. */
+  z-index: 7;
+  width: min(900px, calc(100% - var(--space-6)));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+/* Mờ chứ không đục: kiểm soát viên vẫn phải thấy vệt đi phía sau ô nhập.
+ *
+ * Nền lấy TOKEN CHỦ ĐỀ chứ không đặt cứng màu tối, khác hẳn phần còn lại của
+ * tệp này. Lý do đã đo được chứ không phải phỏng đoán: đặt cứng
+ * `rgba(6,11,16,0.92)` thì ở chủ đề sáng chữ trong ô nhập vẫn là `#1f2429` —
+ * gần đen trên gần đen, tỉ lệ tương phản ~1.05:1, không đọc được một chữ nào.
+ * Canvas ra-đa luôn tối nên nó ĐƯỢC đặt cứng; ô nhập huấn lệnh thì không, vì
+ * chữ bên trong nó đi theo chủ đề.
+ *
+ * `color-mix` chỉ để lấy phần trong suốt; khai `background-color` thường trước
+ * làm đường lùi cho trình duyệt không hiểu — lúc đó mất phần mờ, không mất chữ. */
+.training-layout.is-fullscreen .training-dock .training-composer {
+  max-height: 45vh;
+  overflow-y: auto;
+  background-color: var(--surface);
+  background-color: color-mix(in srgb, var(--surface) 93%, transparent);
+  border-color: var(--border-strong);
+  backdrop-filter: blur(6px);
+}
+
+/* Gập lại — trả sạch nền ra-đa. Huấn lệnh dài kèm readback và lý do bị chặn có
+   thể cao tới nửa màn hình, và lúc đang giải quyết xung đột thì nửa màn hình ấy
+   quan trọng hơn. */
+.training-layout.is-fullscreen.is-dock-closed .training-dock .training-composer {
+  display: none;
+}
+
+/* Nút gập thì NGƯỢC LẠI: nó nổi thẳng trên canvas ra-đa, mà canvas luôn tối ở cả
+   hai chủ đề. Nên nó đặt cứng màu tối, đúng như `.radar-chip` trong
+   `pages/radar.css` — cùng một nền thì cùng một bảng màu. */
+.training-dock__handle {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background-color: rgba(6, 11, 16, 0.86);
+  color: rgba(203, 213, 225, 0.85);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: border-color var(--transition), color var(--transition);
+}
+.training-dock__handle:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #e2e8f0;
+}
+.training-dock__handle:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Màn hình hẹp                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Dưới 1100px thì ô nhập nổi chồng và khối số liệu góc trái-dưới bắt đầu giẫm
+   lên nhau. Cho ô nhập chiếm hết bề ngang và đẩy khối số liệu lên trên nó, thay
+   vì để hai thứ chồng lên nhau rồi không đọc được cái nào. */
+@media (max-width: 1100px) {
+  .training-layout.is-fullscreen .training-dock {
+    width: calc(100% - var(--space-4));
+  }
+  .training-layout.is-fullscreen .radar-scope__readout {
+    bottom: auto;
+    top: 50%;
+  }
+}

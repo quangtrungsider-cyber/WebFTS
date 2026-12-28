@@ -3854,3 +3854,295 @@ body.fullscreen-map-active .panel-edge-tab {
     margin-top: 0;
     margin-bottom: 12px;
 }
+
+/* =====================================================================
+   Panel "Huấn lệnh giọng nói" (bấm-để-nói)
+   ---------------------------------------------------------------------
+   Giữ đúng ngôn ngữ thị giác của panel trái: nền kính mờ var(--bg-card),
+   viền mảnh var(--border-color), chữ var(--panel-font-size). Nút nói tái
+   dùng .nav-btn, chỉ thêm biến thể cho trạng thái đang thu.
+   Hành vi: frontend/src/ui/panels/left/VoiceClearancePanel.ts
+   ===================================================================== */
+
+.voice-status {
+    font-size: var(--panel-font-size);
+    line-height: 1.45;
+    margin-bottom: 8px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    border-left: 2px solid var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+}
+
+.voice-status--ok {
+    border-left-color: var(--accent-green);
+    color: var(--text-secondary);
+}
+
+.voice-status--busy {
+    border-left-color: var(--accent-cyan);
+    color: #7dd3fc;
+}
+
+.voice-status--warn {
+    border-left-color: #fbbf24;
+    color: #fcd34d;
+}
+
+/* Chưa cài thư viện / chưa tải mô hình cũng rơi vào đây. Cố ý KHÔNG dùng đỏ
+   gắt: đó là bản cài chưa chuẩn bị xong, không phải sự cố khai thác. */
+.voice-status--error {
+    border-left-color: #f87171;
+    color: #fca5a5;
+}
+
+/* Nút bấm-để-nói: cao hơn .nav-btn thường vì đây là thao tác chính của panel
+   và người dùng phải bấm-giữ chính xác, không phải bấm lướt. */
+.voice-ptt-btn {
+    width: 100%;
+    min-height: 38px;
+    font-size: calc(var(--panel-font-size) + 1px);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-color: rgba(52, 211, 153, 0.35);
+    background: rgba(52, 211, 153, 0.08);
+    user-select: none;
+}
+
+.voice-ptt-btn:hover:not(:disabled) {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--accent-green);
+}
+
+.voice-ptt-btn--recording,
+.voice-ptt-btn--recording:hover {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #ef4444;
+    color: #fecaca;
+    animation: voice-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes voice-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+    50%      { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+}
+
+.voice-hint {
+    font-size: calc(var(--panel-font-size) - 1px);
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.voice-hint strong {
+    color: var(--text-secondary);
+}
+
+.voice-result {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.voice-status-badge {
+    align-self: flex-start;
+    font-size: calc(var(--panel-font-size) - 1px);
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.voice-status-badge--ok {
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.1);
+    color: var(--accent-green);
+}
+
+.voice-status-badge--ambiguous,
+.voice-status-badge--unparsed {
+    border-color: rgba(251, 191, 36, 0.4);
+    background: rgba(251, 191, 36, 0.1);
+    color: #fcd34d;
+}
+
+.voice-status-badge--rejected {
+    border-color: rgba(248, 113, 113, 0.4);
+    background: rgba(248, 113, 113, 0.1);
+    color: #fca5a5;
+}
+
+.voice-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 7px 9px;
+}
+
+.voice-block-title {
+    font-size: calc(var(--panel-font-size) - 1px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+/* Bản phiên âm: chữ to hơn phần còn lại vì đây là thứ đầu tiên người dùng phải
+   soi để bắt lỗi nghe nhầm số hiệu tàu bay. */
+.voice-transcript {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: calc(var(--panel-font-size) + 1px);
+    line-height: 1.5;
+    color: var(--text-primary);
+    word-break: break-word;
+}
+
+.voice-meta {
+    margin-top: 4px;
+    font-size: calc(var(--panel-font-size) - 1px);
+    color: var(--text-muted);
+}
+
+.voice-meta--low {
+    color: #fcd34d;
+}
+
+.voice-command {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.voice-command:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.voice-command-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.voice-verb {
+    font-weight: 700;
+    color: var(--accent-cyan);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.voice-callsign {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.voice-params {
+    font-size: calc(var(--panel-font-size) - 1px);
+    color: var(--text-secondary);
+}
+
+.voice-engine-command {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: calc(var(--panel-font-size) - 1px);
+    color: var(--accent-green);
+    background: rgba(52, 211, 153, 0.07);
+    border-radius: 4px;
+    padding: 2px 6px;
+    align-self: flex-start;
+}
+
+/* Huan lenh chi GHI NHAN (chuyen tan so): hop le nhung khong co chuoi lenh
+   engine nao. Tong trung tinh, co y KHAC tong loi -- no khong phai loi. */
+.voice-advisory {
+    font-size: calc(var(--panel-font-size) - 1px);
+    font-style: italic;
+    color: var(--text-secondary);
+    align-self: flex-start;
+}
+
+.voice-command--bad .voice-engine-command,
+.voice-command--failed .voice-engine-command {
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.08);
+}
+
+.voice-command--sent code {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-green);
+}
+
+.voice-command--failed code {
+    font-family: 'JetBrains Mono', monospace;
+    color: #fca5a5;
+}
+
+.voice-empty {
+    font-size: calc(var(--panel-font-size) - 1px);
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Readback là câu ĐỌC LÊN TẦN SỐ (tiếng Anh) nên để nổi nhất khối. */
+.voice-readback {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: calc(var(--panel-font-size) + 1px);
+    line-height: 1.55;
+    color: var(--accent-green);
+    word-break: break-word;
+}
+
+/* Cảnh báo là giải thích HẬU QUẢ bằng tiếng Việt — để đọc hiểu, không phải để
+   phát lên tần số. Khác vai nên khác màu, khác cỡ chữ. */
+.voice-warnings,
+.voice-issues {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.voice-warnings li,
+.voice-issues li {
+    position: relative;
+    padding-left: 12px;
+    font-size: calc(var(--panel-font-size) - 1px);
+    line-height: 1.5;
+    color: #fcd34d;
+}
+
+.voice-warnings li::before,
+.voice-issues li::before {
+    content: '•';
+    position: absolute;
+    left: 2px;
+}
+
+.voice-issues li.voice-issue--error {
+    color: #fca5a5;
+}
+
+.voice-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.voice-confirm-btn {
+    flex: 2;
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(52, 211, 153, 0.12);
+    font-weight: 600;
+}
+
+.voice-confirm-btn:hover:not(:disabled) {
+    background: rgba(52, 211, 153, 0.22);
+    border-color: var(--accent-green);
+}

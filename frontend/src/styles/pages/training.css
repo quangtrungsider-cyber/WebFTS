@@ -312,3 +312,44 @@
 .training-issues li {
   color: var(--danger);
 }
+
+/* Gợi ý mẫu câu: gập lại mặc định để không chiếm chỗ của bản đồ ra-đa, nhưng
+   phải có mặt — không có nó thì người dùng chỉ đoán được hệ thống nói được gì. */
+.training-composer__examples {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+}
+.training-composer__examples summary {
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.training-composer__example-list {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.training-composer__example-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.training-composer__example-list .ui-btn {
+  font-family: var(--font-mono);
+}
+.training-composer__example-note {
+  color: var(--text-muted);
+}
+
+/* Huấn lệnh chỉ GHI NHẬN (chuyển tần số): hợp lệ nhưng không có chuỗi lệnh
+   engine. Tông trung tính, cố ý KHÁC tông lỗi — nó không phải lỗi. */
+.training-cmd__advisory {
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--text-muted);
+}

@@ -4,10 +4,19 @@
 
     văn bản
       -> tầng 1  grammar.py    bộ phân tích TẤT ĐỊNH (regex/văn phạm, không LLM)
+                             + patterns.py  bảng mẫu thoại
       -> tầng 2  llm.py        LLM chỉ cho phần dư, nhà cung cấp cắm thay được
+                             + llm_schema.py  câu nhắc + lược đồ JSON
       -> tầng 3  validator.py  danh sách trắng + kiểm tham số + chặn bẫy engine
+                             + rules.py / rules_advanced.py  luật từng lệnh
       -> tầng 4  readback.py   câu đọc lại chờ NGƯỜI xác nhận
       -> (chỉ sau khi xác nhận) mới gửi lệnh qua proxy
+
+Tập huấn lệnh: `HDG`, `ALT` (kèm tốc độ lên/xuống), `SPD`, `DCT`, `VS`, và `COM`
+(chuyển tần số — chỉ GHI NHẬN, engine không có khái niệm tần số). Bốn lệnh có
+tác dụng lên tàu bay còn nhận thêm mệnh đề ĐIỀU KIỆN "sau khi qua <điểm> thì …".
+Vòng chờ bị TỪ CHỐI kèm lý do: engine không có lệnh vòng chờ, `HOLD` của nó là
+lệnh tạm dừng mô phỏng.
 
 `NluPipeline` là mặt tiền ghép bốn tầng lại; route Flask ở
 `WebATM/server/nlu_api.py` chỉ gọi mặt tiền này chứ không tự ghép tầng.
@@ -34,6 +43,8 @@ from .llm import (
     set_provider,
 )
 from .schema import (
+    ADVISORY_VERBS,
+    ALLOWED_ENGINE_HEADS,
     ALLOWED_VERBS,
     FORBIDDEN_COMMANDS,
     Intent,
@@ -49,6 +60,8 @@ from .schema import (
 from .validator import render_engine_command
 
 __all__ = [
+    "ADVISORY_VERBS",
+    "ALLOWED_ENGINE_HEADS",
     "ALLOWED_VERBS",
     "FORBIDDEN_COMMANDS",
     "AirwayNavigationData",
@@ -128,6 +141,18 @@ class NluPipeline:
     def parse(self, text: str) -> ParseOutcome:
         """Phân tích một câu. KHÔNG gửi lệnh nào đi."""
         tier1 = grammar.parse(text)
+        if tier1.unsupported:
+            # Hiểu RÕ nhưng engine không làm được (vòng chờ). Không đẩy sang tầng
+            # 2: mô hình ngôn ngữ cũng không làm engine mọc thêm lệnh, mà lại có
+            # cơ hội diễn giải thành một lệnh khác "gần giống" — đúng kiểu sai
+            # nguy hiểm nhất. Trả về REJECTED chứ không AMBIGUOUS: người dùng nói
+            # đúng chuẩn rồi, bảo họ "nhắc lại" là sai thông điệp.
+            return ParseOutcome(
+                status=Status.REJECTED,
+                text=text,
+                issues=tier1.unsupported,
+                source=Source.GRAMMAR,
+            )
         if tier1.intents:
             return self._finish(text, tier1.intents, Source.GRAMMAR)
         if tier1.issues:

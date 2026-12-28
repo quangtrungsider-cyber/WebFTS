@@ -3,10 +3,18 @@
 Mọi tầng (grammar → llm → validator → readback) chỉ trao đổi với nhau qua các
 kiểu khai báo ở đây, nên có thể thay từng tầng mà không đụng tới tầng khác.
 
-Ghi chú về danh sách trắng: `ALLOWED_VERBS` là tập lệnh DUY NHẤT nguyên mẫu này
-được phép sinh ra. `FORBIDDEN_COMMANDS` không phải để "lọc thêm cho chắc" mà là
-hàng rào thứ hai: nếu một thay đổi tương lai vô tình nới `ALLOWED_VERBS`, lớp
-kiểm chứng vẫn chặn được các lệnh đã biết là nguy hiểm/có bẫy trong dự án này.
+Ghi chú về danh sách trắng: `ALLOWED_VERBS` là tập **ý định** DUY NHẤT nguyên
+mẫu này được phép sinh ra, còn `ALLOWED_ENGINE_HEADS` là tập **từ đầu tiên** hợp
+lệ của chuỗi lệnh engine. Hai tập cố ý khác nhau ở hai điểm:
+
+* `COM` (chuyển tần số) là ý định hợp lệ nhưng KHÔNG sinh chuỗi lệnh nào —
+  engine không có khái niệm tần số (đã rà cả 206 lệnh của engine).
+* `AT` không phải ý định: nó là lớp vỏ của huấn lệnh ĐIỀU KIỆN, bọc quanh một
+  chuỗi lệnh đã được kiểm chứng (`AT <acid> <điểm> DO <lệnh gốc>`).
+
+`FORBIDDEN_COMMANDS` không phải để "lọc thêm cho chắc" mà là hàng rào thứ hai:
+nếu một thay đổi tương lai vô tình nới `ALLOWED_VERBS`, lớp kiểm chứng vẫn chặn
+được các lệnh đã biết là nguy hiểm/có bẫy trong dự án này.
 """
 
 from __future__ import annotations
@@ -21,15 +29,26 @@ from typing import Any
 
 
 class Verb(StrEnum):
-    """Bốn lệnh engine duy nhất nguyên mẫu được phép sinh."""
+    """Các loại ý định huấn lệnh nguyên mẫu được phép sinh."""
 
     HDG = "HDG"
     ALT = "ALT"
     SPD = "SPD"
     DCT = "DCT"
+    #: Tốc độ lên/xuống — engine `VS acid <ft/phút>`.
+    VS = "VS"
+    #: Chuyển tần số / liên lạc — KHÔNG có lệnh engine tương ứng, chỉ GHI NHẬN.
+    COM = "COM"
 
 
 ALLOWED_VERBS: frozenset[str] = frozenset(v.value for v in Verb)
+
+#: Ý định không sinh chuỗi lệnh engine nào (lệnh "ghi nhận").
+ADVISORY_VERBS: frozenset[str] = frozenset({Verb.COM.value})
+
+#: Tiền tố hợp lệ của chuỗi lệnh engine. `AT` có mặt vì huấn lệnh điều kiện bọc
+#: lệnh gốc lại; `COM` vắng mặt vì nó không sinh chuỗi lệnh nào.
+ALLOWED_ENGINE_HEADS: frozenset[str] = (ALLOWED_VERBS - ADVISORY_VERBS) | {"AT"}
 
 #: Lệnh engine bị cấm tuyệt đối — hoặc nguy hiểm (xoá tàu, nạp lại kịch bản),
 #: hoặc đã có bẫy được ghi nhận trong HUONG_DAN_TAO_KICH_BAN.md.
@@ -127,9 +146,16 @@ class Intent:
     Tham số theo từng `verb`:
       HDG: heading_deg:int, turn:"left"|"right"|None
       ALT: flight_level:int|None, altitude_ft:int|None,
-           vertical:"climb"|"descend"|"maintain"|None
+           vertical:"climb"|"descend"|"maintain"|None,
+           vertical_speed_fpm:int|None (tốc độ lên/xuống kèm theo mực bay)
       SPD: speed_kt:int, adjust:"reduce"|"increase"|"maintain"|None
       DCT: fix:str
+      VS:  vertical_speed_fpm:int, direction:"climb"|"descend"|None
+      COM: facility:str|None, frequency_mhz:float|None  (chỉ GHI NHẬN)
+
+    Tham số dùng chung cho HDG/ALT/SPD/DCT:
+      at_fix:str|None — huấn lệnh ĐIỀU KIỆN "sau khi qua <điểm> thì …", dựng
+      thành `AT <acid> <điểm> DO <lệnh gốc>`.
     """
 
     verb: Verb
@@ -187,11 +213,19 @@ class Intent:
 
 @dataclass
 class ValidatedCommand:
-    """Ý định sau khi đi qua lớp kiểm chứng."""
+    """Ý định sau khi đi qua lớp kiểm chứng.
+
+    `advisory = True` nghĩa là huấn lệnh hợp lệ nhưng **cố ý không có chuỗi lệnh
+    engine** — hiện chỉ dùng cho `COM` (chuyển tần số), thứ engine không có khái
+    niệm. Phải tách khỏi `engine_command = None` vì lý do từ chối: một đằng là
+    "đã kiểm chứng xong, không có gì để gửi", một đằng là "bị chặn". Lẫn hai thứ
+    này thì bước `confirm` sẽ gửi chuỗi rỗng xuống engine.
+    """
 
     intent: Intent
     engine_command: str | None
     issues: list[Issue] = field(default_factory=list)
+    advisory: bool = False
 
     @property
     def errors(self) -> list[Issue]:
@@ -203,13 +237,16 @@ class ValidatedCommand:
 
     @property
     def ok(self) -> bool:
-        return self.engine_command is not None and not self.errors
+        if self.errors:
+            return False
+        return self.engine_command is not None or self.advisory
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "intent": self.intent.to_dict(),
             "engine_command": self.engine_command,
             "ok": self.ok,
+            "advisory": self.advisory,
             "issues": [i.to_dict() for i in self.issues],
         }
 
@@ -256,100 +293,3 @@ class ParseOutcome:
             "readback": self.readback.to_dict() if self.readback else None,
             "issues": [i.to_dict() for i in self.issues],
         }
-
-
-# ---------------------------------------------------------------------------
-# Lược đồ JSON mà tầng 2 (LLM) BẮT BUỘC phải tuân theo
-# ---------------------------------------------------------------------------
-
-#: Lược đồ nghiêm ngặt cho đầu ra của LLM. Cố ý "phẳng" (mọi tham số nằm cùng
-#: một mức, giá trị không dùng thì để null) vì lược đồ hợp lệ cho structured
-#: output không hỗ trợ ràng buộc theo nhánh (if/then) — ràng buộc theo verb
-#: được kiểm bằng mã ở `llm.py`, không giao cho mô hình tự giữ.
-#: LLM chỉ được xuất ý định; TUYỆT ĐỐI không xuất chuỗi lệnh engine.
-LLM_INTENT_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "properties": {
-        "understood": {
-            "type": "boolean",
-            "description": "true nếu câu nói là một huấn lệnh thuộc 4 lệnh cho phép.",
-        },
-        "reason": {
-            "type": "string",
-            "description": "Nếu understood=false: lý do ngắn gọn, tiếng Việt.",
-        },
-        "commands": {
-            "type": "array",
-            "description": "Danh sách ý định trích được; rỗng nếu understood=false.",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "verb": {"type": "string", "enum": ["HDG", "ALT", "SPD", "DCT"]},
-                    "callsign": {
-                        "type": "string",
-                        "description": "Số hiệu tàu bay viết hoa, ví dụ VJC890.",
-                    },
-                    "heading_deg": {
-                        "anyOf": [{"type": "integer"}, {"type": "null"}],
-                        "description": "Chỉ cho HDG.",
-                    },
-                    "turn": {
-                        "anyOf": [
-                            {"type": "string", "enum": ["left", "right"]},
-                            {"type": "null"},
-                        ]
-                    },
-                    "flight_level": {
-                        "anyOf": [{"type": "integer"}, {"type": "null"}],
-                        "description": "Chỉ cho ALT, đơn vị mực bay (FL).",
-                    },
-                    "altitude_ft": {
-                        "anyOf": [{"type": "integer"}, {"type": "null"}],
-                        "description": "Chỉ cho ALT, đơn vị bộ (ft).",
-                    },
-                    "vertical": {
-                        "anyOf": [
-                            {
-                                "type": "string",
-                                "enum": ["climb", "descend", "maintain"],
-                            },
-                            {"type": "null"},
-                        ]
-                    },
-                    "speed_kt": {
-                        "anyOf": [{"type": "integer"}, {"type": "null"}],
-                        "description": "Chỉ cho SPD, đơn vị knot.",
-                    },
-                    "adjust": {
-                        "anyOf": [
-                            {
-                                "type": "string",
-                                "enum": ["reduce", "increase", "maintain"],
-                            },
-                            {"type": "null"},
-                        ]
-                    },
-                    "fix": {
-                        "anyOf": [{"type": "string"}, {"type": "null"}],
-                        "description": "Chỉ cho DCT: tên điểm trọng yếu.",
-                    },
-                },
-                "required": [
-                    "verb",
-                    "callsign",
-                    "heading_deg",
-                    "turn",
-                    "flight_level",
-                    "altitude_ft",
-                    "vertical",
-                    "speed_kt",
-                    "adjust",
-                    "fix",
-                ],
-                "additionalProperties": False,
-            },
-        },
-    },
-    "required": ["understood", "reason", "commands"],
-    "additionalProperties": False,
-}

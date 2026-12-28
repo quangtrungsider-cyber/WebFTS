@@ -333,12 +333,27 @@ class TrainingSession:
 
         results = []
         for command in commands:
+            # Lệnh chỉ GHI NHẬN (chuyển tần số) không có chuỗi lệnh engine — xem
+            # `WebATM/nlu/rules_advanced.COM_ADVISORY`. Gửi chuỗi rỗng xuống node
+            # huấn luyện thì vừa vô nghĩa vừa báo cáo sai là "đã phát lệnh".
+            if command.advisory:
+                results.append(
+                    {
+                        "command": None,
+                        "success": True,
+                        "advisory": True,
+                        "verb": command.intent.verb.value,
+                        "source": command.intent.source.value,
+                    }
+                )
+                continue
             engine_command = command.engine_command or ""
             success = bool(self.client.send_command(engine_command))
             results.append(
                 {
                     "command": engine_command,
                     "success": success,
+                    "advisory": False,
                     "source": command.intent.source.value,
                 }
             )

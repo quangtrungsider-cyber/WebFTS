@@ -48,6 +48,12 @@ interface Props {
     onRecentre: () => void;
     /** Nền hải đồ đã có dữ liệu chưa — chưa có thì khoá nhóm nút tương ứng. */
     navChartReady: boolean;
+    /**
+     * Bật/tắt toàn màn hình. Bỏ trống thì KHÔNG hiện nút — trang nào không dựng
+     * được bố cục toàn màn hình thì đừng mời người dùng bấm.
+     */
+    onToggleFullscreen?: () => void;
+    fullscreenActive?: boolean;
 }
 
 const VECTOR_MINUTE_OPTIONS = [1, 2, 3, 5];
@@ -58,6 +64,8 @@ export const RadarToolbar: React.FC<Props> = ({
     onSpeedVectorMinutes,
     onRecentre,
     navChartReady,
+    onToggleFullscreen,
+    fullscreenActive = false,
 }) => {
     const { t } = useI18n();
 
@@ -110,6 +118,30 @@ export const RadarToolbar: React.FC<Props> = ({
                 <button type="button" className="radar-chip" onClick={onRecentre}>
                     {t('radar.recentre')}
                 </button>
+
+                {/* Nút toàn màn hình đứng cuối nhóm nền hải đồ vì nó cũng là
+                    thứ đặt một lần rồi ít đụng. Kèm biểu tượng để nhận ra ngay
+                    trong lúc đang làm việc, và kèm phím tắt trong chú thích —
+                    người dùng thành thạo sẽ không bấm nút nữa. */}
+                {onToggleFullscreen && (
+                    <button
+                        type="button"
+                        className={`radar-chip radar-chip--icon${fullscreenActive ? ' is-on' : ''}`}
+                        onClick={onToggleFullscreen}
+                        aria-pressed={fullscreenActive}
+                        title={t(
+                            fullscreenActive
+                                ? 'radar.fullscreen.exitHint'
+                                : 'radar.fullscreen.enterHint'
+                        )}
+                    >
+                        <i
+                            className={`fa-solid ${fullscreenActive ? 'fa-compress' : 'fa-expand'}`}
+                            aria-hidden="true"
+                        />
+                        {t(fullscreenActive ? 'radar.fullscreen.exit' : 'radar.fullscreen.enter')}
+                    </button>
+                )}
             </div>
         </div>
     );

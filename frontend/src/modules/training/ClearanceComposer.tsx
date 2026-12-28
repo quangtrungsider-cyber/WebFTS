@@ -2,6 +2,11 @@ import React, { useState } from 'react';
 import { Alert, Button, Panel, StatusBadge } from '../../components/ui';
 import { useI18n } from '../../i18n';
 import {
+    CLEARANCE_EXAMPLES,
+    describeParams,
+    isAdvisory,
+} from '../../services/clearanceDisplay';
+import {
     NluCommand,
     NluIssue,
     NluOutcome,
@@ -45,7 +50,11 @@ export const ClearanceComposer: React.FC<Props> = ({ connected, callsigns, onSen
     const [text, setText] = useState('');
     const [phase, setPhase] = useState<Phase>('idle');
     const [outcome, setOutcome] = useState<NluOutcome | null>(null);
-    const [sentResults, setSentResults] = useState<Array<{ command: string; success: boolean }>>([]);
+    // `command` có thể là null: huấn lệnh chỉ GHI NHẬN (chuyển tần số) không
+    // sinh chuỗi lệnh engine nào.
+    const [sentResults, setSentResults] = useState<
+        Array<{ command: string | null; success: boolean; advisory?: boolean; verb?: string }>
+    >([]);
     const [error, setError] = useState<string | null>(null);
 
     const reset = () => {
@@ -171,6 +180,35 @@ export const ClearanceComposer: React.FC<Props> = ({ connected, callsigns, onSen
                 </div>
             )}
 
+            {/* Gợi ý mẫu câu, mỗi nhóm huấn lệnh một câu. Không có danh sách này
+                thì người dùng không có cách nào biết hệ thống nói được những gì —
+                đặc biệt với các nhóm mới (tốc độ lên/xuống, điều kiện, tần số). */}
+            <details className="training-composer__examples">
+                <summary>{t('training.clearance.examples')}</summary>
+                <ul className="training-composer__example-list">
+                    {CLEARANCE_EXAMPLES.map(example => (
+                        <li key={example.key}>
+                            <button
+                                type="button"
+                                className="ui-btn ui-btn--sm ui-btn--ghost"
+                                disabled={!connected}
+                                title={t('training.clearance.examplesHint')}
+                                onClick={() => {
+                                    const prefix = text.trim() || callsigns[0] || '';
+                                    setText(`${prefix} ${example.phrase}`.trim());
+                                    if (phase !== 'idle') reset();
+                                }}
+                            >
+                                {example.phrase}
+                            </button>
+                            <span className="training-composer__example-note">
+                                {t(example.key)}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </details>
+
             {error && (
                 <Alert tone="danger" title={t('training.clearance.error')} onClose={() => setError(null)}>
                     {error}
@@ -184,9 +222,12 @@ export const ClearanceComposer: React.FC<Props> = ({ connected, callsigns, onSen
                     <Alert tone="success" title={t('training.clearance.sentTitle')}>
                         {t('training.clearance.sentHint')}
                     </Alert>
-                    {sentResults.map(item => (
-                        <code key={item.command} className="training-cmd__engine">
-                            {item.command}
+                    {sentResults.map((item, index) => (
+                        <code
+                            key={`${item.command ?? item.verb ?? 'ack'}-${index}`}
+                            className="training-cmd__engine"
+                        >
+                            {item.command ?? t('training.params.advisory')}
                             {item.success ? '' : ` — ${t('training.clearance.sendFailed')}`}
                         </code>
                     ))}
@@ -288,16 +329,28 @@ const OutcomeReview: React.FC<{ outcome: NluOutcome }> = ({ outcome }) => {
     );
 };
 
-const CommandRow: React.FC<{ command: NluCommand }> = ({ command }) => (
-    <div className={`training-cmd ${command.ok ? 'training-cmd--ok' : 'training-cmd--bad'}`}>
-        <div className="training-cmd__head">
-            <span className="training-cmd__verb">{command.intent.verb}</span>
-            <span className="training-cmd__callsign">{command.intent.callsign}</span>
-            <span className="training-cmd__params">{describeParams(command.intent.params)}</span>
+const CommandRow: React.FC<{ command: NluCommand }> = ({ command }) => {
+    const { t } = useI18n();
+    return (
+        <div className={`training-cmd ${command.ok ? 'training-cmd--ok' : 'training-cmd--bad'}`}>
+            <div className="training-cmd__head">
+                <span className="training-cmd__verb">{command.intent.verb}</span>
+                <span className="training-cmd__callsign">{command.intent.callsign}</span>
+                <span className="training-cmd__params">
+                    {describeParams(command.intent.params, t)}
+                </span>
+            </div>
+            {command.engine_command && (
+                <code className="training-cmd__engine">{command.engine_command}</code>
+            )}
+            {/* Hợp lệ mà không có lệnh engine = huấn lệnh chỉ GHI NHẬN (chuyển
+                tần số). Phải nói ra, nếu không ô trống trông như lệnh bị nuốt. */}
+            {isAdvisory(command) && (
+                <span className="training-cmd__advisory">{t('training.params.advisory')}</span>
+            )}
         </div>
-        {command.engine_command && <code className="training-cmd__engine">{command.engine_command}</code>}
-    </div>
-);
+    );
+};
 
 /**
  * Gộp lý do bị chặn. Cảnh báo (`warning`) đã hiện ở khối readback nên ở đây chỉ
@@ -317,19 +370,6 @@ function collectIssues(outcome: NluOutcome): NluIssue[] {
         command.issues.filter(i => i.severity === 'error').forEach(push)
     );
     return result;
-}
-
-/** Mô tả tham số theo cách kiểm soát viên đọc được. */
-function describeParams(params: Record<string, unknown>): string {
-    const parts: string[] = [];
-    const turn = params.turn as string | undefined;
-    if (turn) parts.push(turn === 'left' ? 'quay trái' : 'quay phải');
-    if (params.heading_deg != null) parts.push(`hướng ${params.heading_deg}°`);
-    if (params.flight_level != null) parts.push(`FL${params.flight_level}`);
-    if (params.altitude_ft != null) parts.push(`${params.altitude_ft} ft`);
-    if (params.speed_kt != null) parts.push(`${params.speed_kt} kt`);
-    if (params.fix) parts.push(`tới ${params.fix}`);
-    return parts.join(', ');
 }
 
 export default ClearanceComposer;

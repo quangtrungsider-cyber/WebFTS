@@ -94,6 +94,15 @@ _PUNCT_RE = re.compile(r"[,.;:!?\"'()\[\]]+")
 _SLASH_RE = re.compile(r"[/\\]+")
 _WS_RE = re.compile(r"\s+")
 
+#: Ký tự giữ chỗ cho dấu thập phân, dùng để dấu chấm sống sót qua bước bỏ dấu
+#: câu. Chỉ tần số liên lạc cần tới nó ("125.5"); mọi trị số huấn lệnh khác đều
+#: là số nguyên.
+_DECIMAL_MARK = "\x00"
+_DIGIT_DOT_RE = re.compile(r"(?<=\d)\.(?=\d)")
+#: "one two five decimal five" -> "125.5". Chỉ đổi khi có chữ số ở CẢ HAI phía,
+#: nếu không thì "point" trong một câu bình thường sẽ thành dấu chấm lạc lõng.
+_SPOKEN_DOT_RE = re.compile(r"(?<=\d)\s+(?:DECIMAL|POINT)\s+(?=\d)")
+
 
 def collapse_spoken_digits(tokens: list[str]) -> list[str]:
     """Gộp dãy từ-số đọc rời thành một chuỗi chữ số.
@@ -127,14 +136,17 @@ def collapse_spoken_digits(tokens: list[str]) -> list[str]:
 def normalize(text: str) -> str:
     """Chuẩn hoá câu huấn lệnh.
 
-    Các bước: viết hoa → bỏ dấu câu → tách từ → gộp số đọc rời.
+    Các bước: viết hoa → giữ dấu thập phân → bỏ dấu câu → tách từ → gộp số đọc
+    rời → khôi phục dấu thập phân.
     """
     folded = (text or "").upper()
     folded = _SLASH_RE.sub(" ", folded)
+    folded = _DIGIT_DOT_RE.sub(_DECIMAL_MARK, folded)
     folded = _PUNCT_RE.sub(" ", folded)
     folded = folded.replace("-", " ")
     tokens = [t for t in _WS_RE.split(folded) if t]
-    return " ".join(collapse_spoken_digits(tokens))
+    joined = " ".join(collapse_spoken_digits(tokens))
+    return _SPOKEN_DOT_RE.sub(".", joined).replace(_DECIMAL_MARK, ".")
 
 
 def spell_letters(tokens: list[str]) -> str | None:

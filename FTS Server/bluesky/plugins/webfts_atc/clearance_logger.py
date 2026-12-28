@@ -70,6 +70,10 @@ class BanGhi:
     pha: str = ""
     ly_do: str = ""
     ghi_chu: dict[str, Any] | None = None
+    #: Nhãn phân loại quyết định: SEQUENCING, ORBIT, HOLD, FUA_AVOID, CB_AVOID,
+    #: RWY_SWING, AI_SUPERVISOR. Bản ghi CÓ nhãn mới được đẩy lên giao diện —
+    #: xem `dat_bo_phat()`. Không nhãn thì chỉ nằm trong tệp JSONL như cũ.
+    nhan: str = ""
 
     def thanh_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -81,6 +85,8 @@ class BanGhi:
             "che_do": self.che_do,
             "da_phat": self.da_phat,
         }
+        if self.nhan:
+            d["nhan"] = self.nhan
         if self.pha:
             d["pha"] = self.pha
         if self.ly_do:
@@ -117,6 +123,14 @@ class ClearanceLogger:
         self._ban_ghi: list[BanGhi] = []
         self.so_loi_ghi = 0
         self._da_bao_loi = False
+        # Kênh đẩy bản ghi có nhãn lên giao diện — xem `dat_bo_phat()`.
+        self._bo_phat = None
+        self._phat_toi_da = 6
+        self._phat_giay = -1
+        self._phat_dem = 0
+        self.so_phat_bo_qua = 0
+        self.so_loi_phat = 0
+        self._da_bao_loi_phat = False
 
     # -- vòng đời ----------------------------------------------------------
 
@@ -155,6 +169,9 @@ class ClearanceLogger:
         self.dong()
         self._ban_ghi.clear()
         self.duong_dan = None
+        # Đặt lại van tốc độ — thời gian sim quay về 0 nên cửa sổ đếm cũ vô
+        # nghĩa. GIỮ `_bo_phat`: giao diện vẫn đang nghe, chỉ mô phỏng nạp lại.
+        self._phat_giay, self._phat_dem = -1, 0
 
     # -- ghi ---------------------------------------------------------------
 
@@ -169,9 +186,11 @@ class ClearanceLogger:
         pha: str = "",
         ly_do: str = "",
         ghi_chu: dict[str, Any] | None = None,
+        nhan: str = "",
     ) -> BanGhi:
         """Ghi một huấn lệnh. Luôn trả về bản ghi, kể cả khi ghi đĩa thất bại."""
         bg = BanGhi(
+            nhan=(nhan or "").upper(),
             t_sim=float(t_sim),
             t_thuc=datetime.now(UTC).isoformat(timespec="milliseconds"),
             callsign=(callsign or "").upper(),
@@ -194,7 +213,49 @@ class ClearanceLogger:
                 # sập mô phỏng. Một đối tượng lạ trong `ghi_chu` có thể ném bất
                 # kỳ ngoại lệ nào khi serialise, không chỉ OSError/TypeError.
                 self._bao_loi(f"không ghi được bản ghi: {type(e).__name__}: {e}")
+        self._phat(bg)
         return bg
+
+    # -- đẩy lên giao diện -------------------------------------------------
+
+    def dat_bo_phat(self, bo_phat, moi_giay_toi_da: int = 6) -> None:
+        """Đăng ký hàm đẩy bản ghi CÓ NHÃN ra ngoài (lên giao diện).
+
+        VÌ SAO CHỈ BẢN GHI CÓ NHÃN: bộ điều khiển phát tới 8 lệnh mỗi giây, phần
+        lớn là chỉnh tốc độ vụn. Đẩy hết lên giao diện thì vừa ngập màn hình vừa
+        nghẽn kênh — mà kênh này đi chung đường ``ECHO`` với mọi thứ khác của
+        engine. Nhãn (`SEQUENCING`, `ORBIT`, `HOLD`, `FUA_AVOID`, `CB_AVOID`,
+        `RWY_SWING`, `AI_SUPERVISOR`) đánh dấu đúng các quyết định cấp chiến
+        thuật — thứ người trực cần thấy và cần giải trình được.
+
+        `moi_giay_toi_da` là van an toàn thứ hai, tính theo thời gian SIM: một
+        sự kiện phức hợp (bật `VVD` lúc đang có mây) có thể sinh hàng chục bản
+        ghi có nhãn trong cùng một tick. Phần vượt KHÔNG mất — vẫn nằm đủ trong
+        tệp JSONL — chỉ là không đẩy lên giao diện.
+
+        Hàm `bo_phat` không bao giờ được làm sập mô phỏng: mọi ngoại lệ bị nuốt
+        và đếm vào `so_loi_phat`, đúng lời hứa của mô-đun này.
+        """
+        self._bo_phat = bo_phat
+        self._phat_toi_da = max(0, int(moi_giay_toi_da))
+
+    def _phat(self, bg: BanGhi) -> None:
+        if self._bo_phat is None or not bg.nhan:
+            return
+        giay = int(bg.t_sim)
+        if giay != self._phat_giay:
+            self._phat_giay, self._phat_dem = giay, 0
+        if self._phat_dem >= self._phat_toi_da:
+            self.so_phat_bo_qua += 1
+            return
+        self._phat_dem += 1
+        try:
+            self._bo_phat(bg.thanh_dict())
+        except Exception as e:  # noqa: BLE001
+            self.so_loi_phat += 1
+            if not self._da_bao_loi_phat:
+                self._da_bao_loi_phat = True
+                self._bao_loi(f"không đẩy được bản ghi: {type(e).__name__}: {e}")
 
     def _bao_loi(self, thong_diep: str) -> None:
         self.so_loi_ghi += 1

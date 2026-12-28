@@ -84,6 +84,12 @@ class WebftsAtc(core.Entity):
         self.model: AirportModel | None = None
         self.flights = FlightStateStore()
         self.logger = ClearanceLogger(THU_MUC_NHAT_KY)
+        # Đẩy quyết định CÓ NHÃN lên giao diện. Đi nhờ đường `ECHO` sẵn có của
+        # engine (engine -> cổng 11001 -> BlueSkyProxy -> Socket.IO 'echo' ->
+        # trình duyệt) nên KHÔNG phải sửa lõi BlueSky và cũng không cần mở thêm
+        # cổng nào. Tiền tố `VATC_LOG ` để phía giao diện lọc ra khỏi dòng
+        # ECHO thường mà không phải đoán.
+        self.logger.dat_bo_phat(self._day_len_giao_dien)
 
         self.trang_thai_fua: dict[str, str] = {}
 
@@ -200,7 +206,8 @@ class WebftsAtc(core.Entity):
     # ------------------------------------------------------------------
 
     def phat_huan_lenh(
-        self, callsign: str, lenh: str, tham_so: str = "", ly_do: str = ""
+        self, callsign: str, lenh: str, tham_so: str = "", ly_do: str = "",
+        nhan: str = ""
     ) -> bool:
         """Cổng DUY NHẤT để phát huấn lệnh. Trả về True nếu đã thực sự phát.
 
@@ -228,6 +235,7 @@ class WebftsAtc(core.Entity):
                 tham_so=tham_so,
                 che_do=self.che_do,
                 da_phat=False,
+                nhan=nhan,
                 pha=st.pha.value if st else "",
                 ly_do=f"{ly_do} | từ chối: {vi_sao}" if ly_do else f"từ chối: {vi_sao}",
             )
@@ -267,10 +275,48 @@ class WebftsAtc(core.Entity):
             da_phat=True,
             pha=st.pha.value if st else "",
             ly_do=ly_do,
+            nhan=nhan,
         )
         if st is not None:
             st.ghi_huan_lenh(t_sim, lenh, tham_so, da_phat=True, ghi_chu=ly_do)
         return True
+
+    # ------------------------------------------------------------------
+    # đẩy quyết định lên giao diện
+    # ------------------------------------------------------------------
+
+    #: Tiền tố để phía giao diện lọc dòng nhật ký ra khỏi ECHO thường.
+    TIEN_TO_NHAT_KY = "VATC_LOG "
+
+    def _day_len_giao_dien(self, ban_ghi: dict) -> None:
+        """Đẩy MỘT bản ghi có nhãn lên giao diện qua đường ``ECHO`` của engine.
+
+        VÌ SAO ĐI NHỜ ``ECHO`` CHỨ KHÔNG MỞ KÊNH RIÊNG: plugin chạy trong tiến
+        trình engine, còn giao diện nối vào WebATM — hai tiến trình khác nhau,
+        nối với nhau qua cổng 11000/11001. Đường ``ECHO`` đã đi trọn tuyến đó
+        (engine → 11001 → ``BlueSkyProxy`` → Socket.IO ``echo`` → trình duyệt)
+        và giao diện đã có sẵn bộ xử lý. Mở kênh mới nghĩa là sửa lõi BlueSky —
+        đúng điều đề bài cấm.
+
+        GIỚI HẠN ĐÃ BIẾT: ``ECHO`` là kênh văn bản dùng chung, không bảo đảm
+        thứ tự so với các dòng ECHO khác và có thể bị cắt nếu quá dài. Vì vậy
+        chỉ đẩy các trường cần cho việc hiển thị; **tệp JSONL vẫn là bản gốc
+        đầy đủ**, không được coi dòng ECHO là nguồn giải trình.
+
+        CỐ Ý KHÔNG BẮT NGOẠI LỆ Ở ĐÂY: `ClearanceLogger._phat` đã bọc lời gọi
+        này trong try/except, đếm vào `so_loi_phat` và báo đúng một lần. Bắt
+        thêm ở đây nghĩa là hai nơi cùng nuốt lỗi, và nơi nào nuốt trước thì
+        nơi kia không bao giờ đếm được — kiểu hỏng chỉ lộ ra khi đã mất số liệu.
+        """
+        import json as _json
+
+        gon = {k: ban_ghi[k] for k in
+               ("t_sim", "callsign", "lenh", "tham_so", "nhan", "da_phat")
+               if k in ban_ghi}
+        if ban_ghi.get("ly_do"):
+            gon["ly_do"] = str(ban_ghi["ly_do"])[:160]
+        chuoi = _json.dumps(gon, ensure_ascii=False, separators=(",", ":"))
+        bs.stack.stack(f"ECHO {self.TIEN_TO_NHAT_KY}{chuoi}")
 
     # ------------------------------------------------------------------
     # lệnh stack
@@ -464,19 +510,29 @@ class WebftsAtc(core.Entity):
         return True, "\n".join(dong)
 
     @stack.command(name="VATC_SWING_RWY")
-    def vatc_swing_rwy(self, cfgcode: "txt" = ""):  # noqa: F821
-        """VATC_SWING_RWY cfg — đổi hướng/cấu hình đường CHC (CHƯA hiện thực)."""
-        return False, (
-            "[webfts_atc] VATC_SWING_RWY chưa hiện thực (thuộc runway_swing, "
-            "Milestone 1 phần sau). Lớp nền chỉ đăng ký sẵn tên lệnh."
-        )
+    def vatc_swing_rwy(self, cfgcode: "txt" = "", emergency: int = 0):  # noqa: F821
+        """VATC_SWING_RWY target_cfg,[emergency] — đổi hướng đường CHC giữa chừng.
+
+        target_cfg : C1 (hạ 05L / cất 05R) | C2 (hạ 23R / cất 23L)
+        emergency  : 0 = giữ Last ARR cho đầu cũ (mặc định); 1 = ép tiếp cận hụt
+        """
+        if not self.enabled or self.controller is None:
+            return False, "[webfts_atc] Chưa bật (VATC_ON) nên không đổi đầu CHC được."
+        t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        try:
+            anh = tv.chup(getattr(bs, "traf", None))
+            return self.controller.swing.yeu_cau(cfgcode, bool(emergency), t_sim, anh)
+        except Exception as e:  # noqa: BLE001 - lệnh stack không được làm sập engine
+            self.so_loi += 1
+            self.loi_cuoi = f"VATC_SWING_RWY: {e}"
+            return False, f"[webfts_atc] Lỗi khi đổi đầu CHC: {e}"
 
     @stack.command(name="VATC_ASK")
     def vatc_ask(self, cauhoi: "string" = ""):  # noqa: F821
         """VATC_ASK <câu hỏi> — hỏi KSVKL ảo bằng ngôn ngữ tự nhiên (CHƯA hiện thực)."""
         return False, (
             "[webfts_atc] VATC_ASK chưa hiện thực (cần chế độ HYBRID_AI và lớp "
-            "đối thoại ở phần sau). Lớp nền chỉ đăng ký sẵn tên lệnh."
+            "đối thoại). Lớp nền chỉ đăng ký sẵn tên lệnh."
         )
 
 
