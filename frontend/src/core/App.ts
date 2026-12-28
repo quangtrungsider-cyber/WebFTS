@@ -380,9 +380,6 @@ export class App {
         this.mapControlsPanel.setApp(this);
         logger.debug('App', 'MapControlsPanel initialized');
 
-        // Initialize Airspace Data Panel
-        logger.debug('App', 'AirspaceDataPanel initialized');
-
         // Initialize Display Options Panel
         this.displayOptionsPanel.init();
         this.displayOptionsPanel.setStateManager(this.stateManager);

@@ -474,17 +474,16 @@ export function setProcedureIds(map: maplibregl.Map, ids: string[]): void {
     applyActiveFilters(map);
 }
 
-export function setAerodromeIds(map: maplibregl.Map, ids: string[]): void {
-    globalActiveAerodromeIds = new Set(ids);
-    applyActiveFilters(map);
-}
-
-
-
-export function updateActiveAirspaceFilters(map: maplibregl.Map, activeIds: string[]): void {
-    // Legacy support for AirspaceDataPanel which passes boundary IDs here
-    setAirspaceBoundaryIds(map, activeIds);
-}
+// Gỡ 26/12 cùng `AirspaceDataPanel`: `setAerodromeIds` chỉ có `AerodromesModal`
+// gọi, mà modal đó chỉ panel kia mở — cả chuỗi không ai nạp. Còn
+// `updateActiveAirspaceFilters` thì chính chú thích của nó ghi "Legacy support
+// for AirspaceDataPanel", và không nơi nào gọi tới.
+//
+// `globalActiveAerodromeIds` thì GIỮ NGUYÊN, không phải bỏ sót: nó vẫn được khôi
+// phục từ `localStorage['webfts_checked_aerodromes']` mỗi lần nạp kiểu bản đồ
+// (xem cuối tệp) và vẫn tham gia `applyActiveFilters`. Người dùng nào từng lưu
+// một lựa chọn thì lựa chọn đó vẫn được áp; chỉ là không còn giao diện để đổi —
+// và trước khi gỡ cũng đã không còn, vì panel mở modal ấy vốn đã không nạp được.
 
 function applyActiveFilters(map: maplibregl.Map): void {
   const allActiveIds = [...Array.from(globalActiveAirspaceIds), ...Array.from(globalActiveProcedureIds), ...Array.from(globalActiveAerodromeIds)];
