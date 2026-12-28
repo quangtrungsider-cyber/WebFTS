@@ -63,14 +63,30 @@ class TrangThai:
     cach_nguong_nm: float | None = None
     lech_truc_nm: float | None = None
     lech_huong_deg: float | None = None
-    #: Dang nam trong hop duong CHC nao (vd "25L"), None neu khong.
-    trong_hop_chc: str | None = None
+    #: Dang nam trong hop duong CHC nao. CHAP NHAN ca chuoi ("25L") lan tap
+    #: ({"25L", "07R"}) — xem `cung_duong_chc`.
+    trong_hop_chc: object | None = None
 
 
 #: Pha bay coi la O MAT DAT. Lay tu `flight_state.Pha` — ten tieng Viet khong
 #: dau la quy uoc cua plugin nay. CHO_CAT_CANH = dang cho tai diem cho.
 PHA_MAT_DAT = frozenset({"CHO_CAT_CANH", "PARKED", "PUSHBACK", "TAXI",
                          "LINEUP", "ROLLOUT", "ON_GROUND"})
+
+
+def cung_duong_chc(rwy: str | None, hop: object | None) -> bool:
+    """`rwy` co nam trong `hop` khong — `hop` la chuoi hoac tap so hieu.
+
+    PHAI dung ham nay thay vi so bang `==`: mot tau bay da qua nguong 25L nam
+    trong hop cua 07R, vi 25L va 07R la HAI DAU CUA CUNG MOT DUONG. So bang
+    `==` thi phep kiem xam nhap duong CHC truot va bo sot canh bao — da do
+    duoc bang toa do that cua VVTS, 28/12/2026.
+    """
+    if rwy is None or hop is None:
+        return False
+    if isinstance(hop, str):
+        return rwy == hop
+    return rwy in hop
 
 
 def o_mat_dat(t: TrangThai, cfg: CauHinhSafetyNet = MAC_DINH) -> bool:
@@ -136,7 +152,7 @@ def phan_loai(a: TrangThai, b: TrangThai,
     # trong hop duong CHC cua DUNG duong do.
     if cfg.enable_runway_incursion_net:
         for x, y in ((a, b), (b, a)):
-            if (x.rwy is not None and y.trong_hop_chc == x.rwy
+            if (x.rwy is not None and cung_duong_chc(x.rwy, y.trong_hop_chc)
                     and x.cach_nguong_nm is not None
                     and (x.cach_nguong_nm <= cfg.runway_incursion_dist_nm
                          or (x.alt_agl_ft is not None
@@ -199,6 +215,7 @@ def _dang_ky():
             #: Xung dot duong CHC cua nhip hien tai — KHONG cong vao bo dem.
             self.runway_conflicts: list[tuple[str, str]] = []
             self._tra_cao_do = None
+            self._hinh_hoc = None
 
         def detect(self, ownship, intruder, rpz, hpz, dtlookahead):
             cap, los, inconf, tcpamax, qdr, dist, dcpa, tcpa, tinconf = \
@@ -243,16 +260,30 @@ def _dang_ky():
             """Dung trang thai tung tau bay tu `bs.traf`."""
             if self._tra_cao_do is None:
                 from airport_elev import SoTraCaoDo
+                from runway_geom import HinhHocCHC
                 self._tra_cao_do = SoTraCaoDo()
+                self._hinh_hoc = HinhHocCHC()
             ra = {}
             for i, ma in enumerate(ownship.id):
                 lat, lon = float(ownship.lat[i]), float(ownship.lon[i])
                 msl_ft = float(ownship.alt[i]) * M_SANG_FT
-                ra[ma] = TrangThai(
+                huong = float(ownship.trk[i]) if hasattr(ownship, "trk") else 0.0
+                t = TrangThai(
                     ma=ma, lat=lat, lon=lon,
                     alt_agl_ft=self._tra_cao_do.agl_ft(lat, lon, msl_ft),
                     gs_kt=float(ownship.gs[i]) * MS_SANG_KT,
                 )
+                # Hinh hoc duong CHC — day la phan bat §3.2/§3.3/§3.4. Thieu no
+                # thi ba muc do chi nam tren giay: cac truong deu None nen moi
+                # nhanh deu khong vao.
+                g = self._hinh_hoc.gan_truc_tiep_can(lat, lon, huong)
+                if g is not None:
+                    t.rwy, t.cach_nguong_nm, t.lech_truc_nm, t.lech_huong_deg = g
+                hop = self._hinh_hoc.trong_hop(
+                    lat, lon, self.cfg.runway_box_half_width_m,
+                    self.cfg.runway_box_length_m)
+                t.trong_hop_chc = hop or None
+                ra[ma] = t
             return ra
 
     WebftsCD.select()

@@ -201,3 +201,65 @@ def test_tat_ngoai_le_thi_quay_ve_hanh_vi_cu():
                      cach_nguong_nm=6.2, lech_truc_nm=-0.1, lech_huong_deg=3.0)
     assert phan_loai(trai, phai, MAC_DINH) == BO_SONG_SONG
     assert phan_loai(trai, phai, tat) != BO_SONG_SONG
+
+
+# --------------------------------------------------------------------------
+# Hai dau cua CUNG MOT duong CHC — loi do duoc bang toa do that cua VVTS
+# --------------------------------------------------------------------------
+def test_hop_chc_nhan_ca_hai_dau_cua_cung_mot_duong():
+    """25L va 07R la HAI DAU cua cung mot duong.
+
+    Diem da qua nguong 25L nam trong hop do `trong_hop()` tra ve duoi ten
+    "07R". So bang `==` thi phep kiem xam nhap truot va BO SOT canh bao — do
+    chinh la loi phat hien khi thu voi toa do that, 28/12/2026.
+    """
+    from safety_net_cd import cung_duong_chc
+    assert cung_duong_chc("25L", frozenset({"25L", "07R"}))
+    assert cung_duong_chc("07R", frozenset({"25L", "07R"}))
+    assert not cung_duong_chc("25R", frozenset({"25L", "07R"}))
+    assert cung_duong_chc("25L", "25L")          # van nhan chuoi
+    assert not cung_duong_chc(None, "25L")
+    assert not cung_duong_chc("25L", None)
+
+
+def test_5c_xam_nhap_khi_hop_mang_ten_dau_doi_dien():
+    """Lap lai kich ban 5 nhung hop CHC mang ten dau KIA — van phai bat."""
+    chot = TrangThai("HVN1265", alt_agl_ft=320.0, gs_kt=140.0, rwy="25L",
+                     cach_nguong_nm=1.0, lech_truc_nm=0.02, lech_huong_deg=1.0)
+    tren = TrangThai("VJC1282", alt_agl_ft=6.0, gs_kt=0.0, pha="CHO_CAT_CANH",
+                     trong_hop_chc=frozenset({"25L", "07R"}))
+    assert phan_loai(chot, tren) == RUNWAY
+
+
+# --------------------------------------------------------------------------
+# Hinh hoc: chieu len truc tiep can bang TOA DO THAT cua VVTS
+# --------------------------------------------------------------------------
+def test_hinh_hoc_chieu_dung_va_phan_biet_duoc_hai_duong_song_song():
+    import math
+    from runway_geom import HinhHocCHC, NM_SANG_M
+
+    h = HinhHocCHC()
+    n = next(x for x in h.nguong if x.icao == "VVTS" and x.so_hieu == "25L")
+
+    def tren_truc(nm, lech_nm=0.0):
+        a = math.radians(n.brg_ha_canh)
+        ux, uy = math.sin(a), math.cos(a)
+        dx = -ux * nm * NM_SANG_M + uy * lech_nm * NM_SANG_M
+        dy = -uy * nm * NM_SANG_M - ux * lech_nm * NM_SANG_M
+        return (n.lat + math.degrees(dy / 6371000.0),
+                n.lon + math.degrees(dx / (6371000.0 * math.cos(math.radians(n.lat)))))
+
+    # Dat dung tren truc, cach 6 NM -> phai tra ve dung 25L va dung cu ly.
+    g = h.gan_truc_tiep_can(*tren_truc(6.0), n.brg_ha_canh)
+    assert g is not None
+    assert g[0] == "25L"
+    assert g[1] == pytest.approx(6.0, abs=0.02)
+    assert abs(g[2]) < 0.01
+    assert g[3] == pytest.approx(0.0, abs=0.5)
+
+    # Da qua nguong -> KHONG phai dang tiep can nua.
+    assert h.gan_truc_tiep_can(*tren_truc(-1.0), n.brg_ha_canh) is None
+
+    # Qua nguong thi nam trong hop duong CHC, va hop phai gom ca hai dau.
+    hop = h.trong_hop(*tren_truc(-0.5), 75.0, 4000.0)
+    assert "07R" in hop or "25L" in hop
