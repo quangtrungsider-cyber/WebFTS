@@ -284,7 +284,8 @@ def trich(icao: str, dung_sai_m: float = 60.0, dung_sai_goc: float = 2.0):
     ket = {}
     thuong = [(la, lo, _cao_do_cua_khoi(text, dl, dn))
               for la, lo, d, dl, dn in coords if not d]
-    dich = [(la, lo) for la, lo, d, _, _ in coords if d]
+    dich = [(la, lo, dl, dn) for la, lo, d, dl, dn in coords if d]
+    dong_bang = text.splitlines()
     ds_so = list(khai.keys())           # THU TU XUAT HIEN trong bang
 
     # GAN theo THU TU XUAT HIEN, khong theo hinh hoc.
@@ -369,14 +370,43 @@ def trich(icao: str, dung_sai_m: float = 60.0, dung_sai_goc: float = 2.0):
                 f"CHC {so}/{nguoc}: kiem chung hinh hoc KHONG dat "
                 f"(cu ly {d:,.0f}/{dai} m, lech huong {dg:.2f}°)")
 
-    # Nguong dich chuyen: gan cho dau gan nhat, roi TIEU THU de khong gan lai
+    # Nguong dich chuyen — gan theo SO HIEU GHI TREN DONG, khong theo cu ly.
+    #
+    # VI SAO (do duoc o VVTS, 28/12/2026): AIP ghi ro "07R (dich chuyen)" ngay
+    # tren dong kinh do, nhung cach cu chon NGUONG GAN NHAT lai tra ve 07L —
+    # diem dich chuyen cach 07L ~707 m, cach 07R ~779 m. So hieu nam san tren
+    # dong ma khong duoc dung, nen diem cham banh cua tau bay ha canh 07R lech
+    # gan 700 m sang duong khac.
+    #
+    # Chi tim trong cac so hieu DA KHAI cua chinh bang nay, khong quet so bua:
+    # dong con chua "790/R/B/X/U", "1063836.22E", "THR 7.2 M" — rat de bat nham.
     for pt in list(dich):
         if not ket:
             break
-        gan = min(((cu_ly_m(pt, (v["lat"], v["lon"])), t) for t, v in ket.items()),
-                  key=lambda x: x[0])
+        la, lo, dl, dn = pt
+        ghi = None
+        for k in {dl, dn}:
+            if 0 <= k < len(dong_bang):
+                for so_ in ket:
+                    if re.search(rf"(?<![0-9A-Z]){re.escape(so_)}(?![0-9A-Z])",
+                                 dong_bang[k]):
+                        ghi = so_
+                        break
+            if ghi:
+                break
+        if ghi is not None:
+            dau = ghi
+        else:
+            dau = min(((cu_ly_m((la, lo), (v["lat"], v["lon"])), t)
+                       for t, v in ket.items()), key=lambda x: x[0])[1]
+            canh_bao.append(
+                f"nguong dich chuyen ({la:.5f},{lo:.5f}): KHONG thay so hieu tren "
+                f"dong, phai gan theo cu ly gan nhat -> {dau}, can xac nhan")
+            ket[dau]["can_xac_nhan"] = True
+        gan = (cu_ly_m((la, lo), (ket[dau]["lat"], ket[dau]["lon"])), dau)
         ket[gan[1]]["nguong_dich_chuyen"] = {
-            "lat": round(pt[0], 7), "lon": round(pt[1], 7),
+            "gan_theo": "so hieu ghi tren dong" if ghi else "cu ly gan nhat",
+            "lat": round(la, 7), "lon": round(lo, 7),
             "cach_nguong_m": round(gan[0], 1),
             "ghi_chu": "AIP khai rieng 'dich chuyen/displaced'; "
                        "tau bay HA CANH dung diem nay",
