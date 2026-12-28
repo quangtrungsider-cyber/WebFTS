@@ -455,6 +455,18 @@ export const atwi = {
       'Chỉ có chữ khi cơ sở không đo được. Cơ sở không đo được VẪN giữ dòng trong bảng với ô số để trống kèm lý do — biến mất im lặng là kiểu hỏng khó phát hiện nhất.',
 
     'atwi.as.windowsShort': 'cửa sổ 5 phút',
+
+    // Biểu đồ ATWI TB theo 03 nhóm — CHỈ một cột, xem đầu AtwiThreeGroups.tsx.
+    'atwi.as.g3.title': 'ATWI trung bình theo 03 nhóm cơ sở',
+    'atwi.as.g3.subtitle': 'Chỉ một chỉ số: ATWI trung bình cả kỳ.',
+    'atwi.as.g3.nhomA': 'NHÓM A — Các sân bay địa phương',
+    'atwi.as.g3.nhomB': 'NHÓM B — Kiểm soát tiếp cận (APP)',
+    'atwi.as.g3.nhomC': 'NHÓM C — Các phân khu ACC',
+    'atwi.as.g3.scale': 'thang đo 0–{max} %',
+    'atwi.as.g3.scopeNote':
+      'Phạm vi: {a} sân bay địa phương, {b} cơ sở kiểm soát tiếp cận, {c} phân khu ACC. Không gồm dòng gộp của các sân bay có tách TWR/APP (đã để ở nhóm B theo nhánh tiếp cận, tránh cộng trùng), các nhánh đài kiểm soát tại sân và hai dòng tổng của hai ACC.',
+    'atwi.as.g3.scaleNote':
+      'Mỗi nhóm có thang đo riêng để thanh của nhóm A đọc được — dải của nhóm A nhỏ hơn nhóm C hơn 16 lần. Vì vậy KHÔNG so sánh chiều dài thanh giữa các nhóm; con số in trên từng thanh mới là căn cứ.',
     'atwi.as.chartScopeNote': 'Ba biểu đồ dưới đây chỉ gồm {shown} sân bay không tách vị trí trực. {hidden} sân có tách ({list}) nằm ở phạm vi "Vị trí trực TWR/APP": dòng gộp của chúng không phải đơn vị lá, để lại đây sẽ cộng trùng với chính hai nhánh của nó — và gộp cả sân thì điểm nghẽn bị trung bình hoá.',
     'atwi.as.aggregate': 'gộp',
     'atwi.as.aggregateHint': 'Dòng gộp của cả sân bay. Không phải đơn vị lá — không cộng dòng này với hai nhánh TWR/APP của chính nó.',
@@ -918,6 +930,18 @@ export const atwi = {
       'Only filled in when the facility could not be measured. Such facilities KEEP their row with blank number cells and a stated reason — vanishing silently is the hardest failure mode to notice.',
 
     'atwi.as.windowsShort': 'five-minute windows',
+
+    // Mean-ATWI chart in three groups — one metric only.
+    'atwi.as.g3.title': 'Mean ATWI by three facility groups',
+    'atwi.as.g3.subtitle': 'A single metric: mean ATWI over the period.',
+    'atwi.as.g3.nhomA': 'GROUP A — Regional airports',
+    'atwi.as.g3.nhomB': 'GROUP B — Approach control (APP)',
+    'atwi.as.g3.nhomC': 'GROUP C — ACC sectors',
+    'atwi.as.g3.scale': 'scale 0–{max} %',
+    'atwi.as.g3.scopeNote':
+      'Scope: {a} regional airports, {b} approach units, {c} ACC sectors. Excludes the aggregate rows of airports split into TWR/APP (represented in group B by their approach branch, to avoid double counting), the tower branches, and the two whole-ACC rows.',
+    'atwi.as.g3.scaleNote':
+      'Each group has its own scale so group A stays readable — its range is more than 16x smaller than group C. Therefore do NOT compare bar lengths across groups; the printed number on each bar is the figure that counts.',
     'atwi.as.chartScopeNote': 'The three charts below cover only the {shown} airports without split positions. The {hidden} split airports ({list}) appear under the "TWR/APP positions" scope: their aggregate row is not a leaf unit, so keeping it here would double-count its own two branches — and merging the whole airport averages the bottleneck away.',
     'atwi.as.aggregate': 'aggregate',
     'atwi.as.aggregateHint': 'Airport-wide aggregate row. Not a leaf unit \u2014 do not add this row to its own TWR/APP branches.',

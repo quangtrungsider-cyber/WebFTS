@@ -19,6 +19,7 @@ import {
   coNguyCap, nhanhCua, nhomAcc, nhomNhanh, nhomSanBayTheoBienChe, soNguyenVn, soVn,
   type AtwiUnitGroup,
 } from './atwiAssessment';
+import AtwiThreeGroups from './AtwiThreeGroups';
 import AtwiRankingTable from './AtwiRankingTable';
 import AtwiHeatmap from './AtwiHeatmap';
 import AtwiDistribution from './AtwiDistribution';
@@ -202,6 +203,8 @@ export const AtwiAssessmentPanel: React.FC = () => {
           </Button>
         </Toolbar.Group>
       </Toolbar>
+
+      <AtwiThreeGroups data={data} />
 
       <AtwiRankingTable
         data={data}

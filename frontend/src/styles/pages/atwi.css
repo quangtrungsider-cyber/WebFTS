@@ -290,6 +290,74 @@ html[data-theme='light'],
   gap: var(--space-4);
 }
 
+/* ---- Biểu đồ ATWI TB theo 03 nhóm ----
+ * Bố cục lưới 3 cột: tên — thanh — số. Dùng grid chứ không flex để tên và số
+ * thẳng hàng giữa các nhóm dù độ dài tên khác nhau. */
+.atwi-3n {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6, 24px);
+  padding: var(--space-3, 12px) 0;
+}
+.atwi-3n__tieude {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 var(--space-3, 12px);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2, 8px);
+  flex-wrap: wrap;
+}
+/* Thang đo đi liền tiêu đề, KHÔNG được bỏ: mỗi nhóm một thang nên thanh
+ * 2,12 % của nhóm A dài bằng thanh 40,37 % của nhóm C. */
+.atwi-3n__thang {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+.atwi-3n__tieude--a { color: #1F6FB4; }
+.atwi-3n__tieude--b { color: #C77700; }
+.atwi-3n__tieude--c { color: #1E7A4C; }
+
+.atwi-3n__ds { list-style: none; margin: 0; padding: 0; }
+.atwi-3n__hang {
+  display: grid;
+  grid-template-columns: minmax(120px, 15.5rem) 1fr 3.4rem;
+  align-items: center;
+  gap: var(--space-3, 12px);
+  padding: 2px 0;
+}
+.atwi-3n__ten {
+  font-size: 12.5px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.atwi-3n__ray { display: block; min-width: 0; }
+.atwi-3n__thanh {
+  display: block;
+  height: 15px;
+  border-radius: 2px;
+}
+.atwi-3n__thanh--a { background: #1F6FB4; }
+.atwi-3n__thanh--b { background: #C77700; }
+.atwi-3n__thanh--c { background: #1E7A4C; }
+.atwi-3n__so {
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.atwi-3n__so--a { color: #1F6FB4; }
+.atwi-3n__so--b { color: #C77700; }
+.atwi-3n__so--c { color: #1E7A4C; }
+
+@media (max-width: 720px) {
+  .atwi-3n__hang { grid-template-columns: minmax(96px, 9rem) 1fr 3rem; }
+  .atwi-3n__ten { font-size: 11.5px; }
+}
+
 /* ---- Bảng xếp hạng ---- */
 
 /* Tiêu đề cột có chú giải. Gạch chân chấm là quy ước lâu đời cho "di chuột

@@ -99,6 +99,36 @@ export const soNguyenVn = (v: number | null | undefined): string => {
   return Math.round(v).toLocaleString('vi-VN');
 };
 
+/** Tên tiếng Việt có dấu cho ba sân mà nguồn dữ liệu chỉ có bản ASCII
+ *  (AIXM ghi "VVDB - DIEN BIEN/DIEN BIEN"). KHÔNG tự gõ ra: lấy từ tài liệu
+ *  trong repo — `docs/ATWI_READINESS_CHECK.md` và
+ *  `docs/DO_NHAY_THOI_DIEM_HIEP_DONG.md` đã dùng các tên này.
+ *  Bản Python đối ứng: `TEN_CO_DAU` trong
+ *  `FTS Server/tools/ve_bieu_do_atwi_3nhom.py` — sửa một bên thì sửa cả hai. */
+const TEN_CO_DAU: Record<string, string> = {
+  VVCI: 'Cát Bi',
+  VVDB: 'Điện Biên',
+  VVVD: 'Vân Đồn',
+};
+
+/** Tên gọn để in lên nhãn biểu đồ, TUỲ theo loại đơn vị.
+ *
+ *  VÌ SAO PHẢI TUỲ LOẠI (đo được 28/12/2026 trên bản Python): cắt ở dấu "—"
+ *  cho mọi đơn vị thì đúng với sân bay ("Đà Nẵng — Kiểm soát tiếp cận" →
+ *  "Đà Nẵng") nhưng nuốt mất số phân khu của "ACC Hà Nội — Phân khu 4" —
+ *  cả 11 phân khu hiện ra y hệt nhau. Chỉ nhìn ảnh mới phát hiện.
+ *
+ *  Tên trong cấu hình còn có đuôi " — PLC" (dòng gộp sân bay lẻ lấy tên từ
+ *  vị trí trực), cũng không hợp để in. */
+export const tenHienThi = (u: AtwiAssessmentUnit): string => {
+  const maGoc = u.ma.split('-')[0];
+  let t = (u.ten ?? u.ma).split(' (')[0].trim();
+  for (const bo of [' — PLC', ' — EC', ' - PLC', ' - EC']) t = t.split(bo).join('');
+  if (u.loai === 'acc_phan_khu') return t;   // GIỮ "ACC Hà Nội — Phân khu 4"
+  if (t.includes('—')) t = t.split('—')[0].trim();
+  return `${(TEN_CO_DAU[maGoc] ?? t).trim()} (${maGoc})`;
+};
+
 /** Giờ UTC tương ứng với một giờ Việt Nam (mảng 24 phần tử đánh theo giờ VN). */
 export const gioUtcCua = (gioVn: number, lech = 7): number => ((gioVn - lech) % 24 + 24) % 24;
 
