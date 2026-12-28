@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from flask import jsonify, request
 from .auth_manager import require_auth, require_permission
+from .rate_limit import GIOI_HAN_AI_TEST, rate_limit
 
 _SETTINGS_FILE = Path(__file__).parent.parent.parent / "FTS Server" / "data" / "platform_settings.json"
 
@@ -101,6 +102,7 @@ def register_platform_settings_routes(app):
 
     @app.route("/api/settings/platform/ai-test", methods=["POST"])
     @require_permission("settings.manage_platform")
+    @rate_limit("ai-test", GIOI_HAN_AI_TEST)
     def test_ai_key():
         """Goi THAT mot lan de kiem khoa API con hoat dong khong.
 

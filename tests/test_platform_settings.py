@@ -37,6 +37,17 @@ from WebATM.server.platform_settings_api import (
 _KHOA_GIA = "sk-ant-api03-" + "x" * 80 + "ABCD"
 
 
+@pytest.fixture(autouse=True)
+def so_tan_suat_sach():
+    """`ai-test` nay có giới hạn tần suất (10 giây giữa hai lượt). Xoá sổ theo
+    dõi quanh mỗi bài để kết quả không phụ thuộc vào bài nào chạy trước."""
+    from WebATM.server.rate_limit import xoa_lich_su
+
+    xoa_lich_su()
+    yield
+    xoa_lich_su()
+
+
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     """Ứng dụng Flask trỏ cấu hình vào thư mục tạm — không đụng tệp thật."""

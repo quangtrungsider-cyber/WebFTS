@@ -9,6 +9,7 @@ from .scn_generator import generate_scn_content, sanitize_scenario_filename
 from .auth_manager import require_permission
 from .platform_settings_api import get_raw_ai_config
 from .ai_scenario_generator import generate_scenario_config
+from .rate_limit import GIOI_HAN_SINH_KICH_BAN, rate_limit
 from .capacity_scenario_engine import PROCEDURE_REGISTRY, get_procedures
 from . import airways_data
 
@@ -1378,6 +1379,7 @@ def register_scenarios_routes(app):
 
     @app.route("/api/scenarios/ai-generate", methods=["POST"])
     @require_permission("scenarios.create")
+    @rate_limit("ai-generate", GIOI_HAN_SINH_KICH_BAN)
     def ai_generate_scenario():
         data = request.json or {}
 

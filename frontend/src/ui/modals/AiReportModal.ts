@@ -150,7 +150,7 @@ export class AiReportModal {
             if (result.success && result.data) {
                 this.renderResult(result.data);
             } else {
-                this.contentContainer.innerHTML = `<div style="color: #ef4444;">Error: ${result.error || 'Failed to analyze'}</div>`;
+                this.contentContainer.innerHTML = `<div style="color: #ef4444;">Error: ${result.ly_do || result.error || 'Failed to analyze'}</div>`;
             }
         } catch (e) {
             logger.error('AiReportModal', 'Analysis failed', e);

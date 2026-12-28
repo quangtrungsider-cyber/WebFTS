@@ -31,8 +31,12 @@ export const aiScenarioApi = {
       body: JSON.stringify(payload),
     });
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error((err as { error?: string }).error || 'AI generation failed');
+      const err = await res.json().catch(() => ({})) as {
+        error?: string; ly_do?: string;
+      };
+      // `ly_do` trước `error`: khi bị chặn tần suất (429) thì `error` chỉ là
+      // "Too Many Requests", còn `ly_do` mới nói rõ phải chờ bao lâu và vì sao.
+      throw new Error(err.ly_do || err.error || 'AI generation failed');
     }
     return res.json();
   },

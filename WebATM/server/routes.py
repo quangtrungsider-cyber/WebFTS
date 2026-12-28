@@ -16,6 +16,7 @@ from werkzeug.utils import secure_filename
 
 from ..logger import get_logger
 from .auth_manager import require_auth, require_permission
+from .rate_limit import GIOI_HAN_PHAN_TICH, rate_limit
 
 logger = get_logger()
 
@@ -715,6 +716,7 @@ def register_basic_routes(app, session_manager):
 
     @app.route("/api/bluesky/analyze-report", methods=["POST"])
     @require_permission("scenarios.read")
+    @rate_limit("analyze-report", GIOI_HAN_PHAN_TICH)
     def analyze_report():
         """Upload and analyze a Word document using AI."""
         try:
