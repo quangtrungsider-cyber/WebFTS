@@ -7,8 +7,15 @@
 > và Gia Lâm (VVGL) từ trước. **Gia Bình (VVGB)** cũng được gỡ vì không nằm trong quyết định đó và
 > **đang chờ người dùng quyết**. Tên tệp (`*28CoSo*`) giữ nguyên để không kéo theo một loạt đổi đường dẫn.
 >
-> **Các con số ATWI dưới đây được tính TRƯỚC khi sửa biên chế (26–27/12/2026), tức theo mẫu số cũ, và CHƯA
-> được tính lại.** Phải chạy lại chuỗi `_atwi_mang_21122026.py` → `_atwi_tonghop_28coso.py` trước khi trích dẫn.
+> **Các con số ATWI dưới đây ĐÃ được tính lại ngày 28/12/2026** theo bộ mã tác vụ sau khi sửa biên chế
+> (26–27/12/2026) — đã chạy đủ chuỗi `_atwi_mang_21122026.py` → `_atwi_tonghop_28coso.py`, nên **trích dẫn
+> được**. Riêng Long Thành còn chạy lại cả mô phỏng headless 48 chuyến (xem
+> `BaoCao_ATWI_TSN_LongThanh_48chuyen.md`). Lần tính này đổi khá nhiều con số: khi ba mã
+> `MILITARY_COORD`, `SYSTEM_DEGRADED`, `TRAFFIC_COUNT_MONITOR` chuyển từ vị trí **điều hành** sang vị trí
+> **hiệp đồng**, vị trí nặng nhất của Tân Sơn Nhất / Nội Bài / Đà Nẵng / Cam Ranh đổi từ vị trí điều hành
+> sang `Trực hiệp đồng TWR (PLC)`, còn Phú Quốc sang `Trực hiệp đồng APP`. Đây là **cùng một quy luật** đã
+> ghi ở mục 3 cho ACC Hà Nội: tải của vị trí hiệp đồng đến từ dữ liệu đo thật (số lần tàu bay vào phân khu),
+> nên khi bộ mã hiệp đồng được gom đúng chỗ thì vị trí hiệp đồng trở thành nơi tải cao nhất.
 
 25 cơ sở = 23 sân bay + 2 cơ sở kiểm soát đường dài (ACC Hà Nội, ACC Hồ Chí Minh).
 Tổng **88 vị trí trực**, trong đó **87 vị trí chịu tải** (vị trí còn lại là trực hiệp đồng TWR/GCU Phú Quốc —
@@ -43,29 +50,29 @@ không gõ tay, nên không lệch với số liệu gốc. Chạy lại bộ t�
 <!-- BANG-TU-SINH:BAT-DAU -->
 | ICAO | Cơ sở | Đỉnh | Toàn kỳ | Vị trí | Cửa sổ | Vị trí nặng nhất |
 |---|---|---:|---:|---:|---:|---|
-| VVTS | Tân Sơn Nhất | **180,99 %** | **128,32 %** | 7 | 60 ph | Trực điều hành ARR Tân Sơn Nhất |
-| VVNB | Nội Bài | **153,91 %** | **105,16 %** | 6 | 60 ph | Trực điều hành TMC Nội Bài |
-| VVLT | Long Thành | **153,00 %** | — | 2 | **5 ph** | Trực điều hành Long Thành (EC) |
-| VVDN | Đà Nẵng | **94,29 %** | 48,15 % | 5 | 60 ph | Trực điều hành APP Đà Nẵng (EC) |
+| VVTS | Tân Sơn Nhất | **192,97 %** | **136,67 %** | 7 | 60 ph | Trực hiệp đồng TWR (PLC) |
+| VVNB | Nội Bài | **164,09 %** | **111,88 %** | 6 | 60 ph | Trực hiệp đồng TWR (PLC) |
+| VVLT | Long Thành | **126,00 %** | — | 2 | **5 ph** | Trực điều hành TWR Long Thành |
+| VVDN | Đà Nẵng | **100,53 %** | 50,63 % | 5 | 60 ph | Trực hiệp đồng TWR (PLC) |
 | VVHN | ACC Hà Nội | 73,25 % | — | 8 | 60 ph | Trực điều hành Phân khu 1 ACC Hà Nội |
-| VVPQ | Phú Quốc | 35,66 % | 16,25 % | 5 | 60 ph | Trực điều hành TWR Phú Quốc |
-| VVCR | Cam Ranh | 20,85 % | 9,90 % | 5 | 60 ph | Trực điều hành Cam Ranh (toàn CTR + tiếp cận) |
-| VVDL | Liên Khương | 11,05 % | 4,01 % | 2 | 60 ph | Trực điều hành TWR Liên Khương (toàn CTR) |
-| VVPB | Phú Bài | 10,92 % | 2,51 % | 2 | 60 ph | Trực điều hành TWR Phú Bài (toàn CTR) |
-| VVCI | Cát Bi | 8,19 % | 3,85 % | 4 | 60 ph | Trực hiệp đồng APP Cát Bi |
-| VVVH | Vinh | 7,28 % | 2,67 % | 2 | 60 ph | Trực điều hành TWR Vinh (toàn CTR) |
-| VVCS | Côn Đảo | 7,28 % | 2,30 % | 2 | 60 ph | Trực điều hành TWR Côn Đảo (toàn CTR) |
-| VVTX | Thọ Xuân | 6,94 % | 1,40 % | 2 | 60 ph | Trực điều hành TWR Thọ Xuân (toàn CTR) |
-| VVPK | Pleiku | 6,94 % | 2,21 % | 2 | 60 ph | Trực điều hành TWR Pleiku (toàn CTR) |
-| VVCT | Cần Thơ | 6,70 % | 2,07 % | 2 | 60 ph | Trực điều hành TWR Cần Thơ (toàn CTR) |
-| VVPC | Phù Cát | 6,42 % | 1,42 % | 2 | 60 ph | Trực điều hành TWR Phù Cát (toàn CTR) |
-| VVDH | Đồng Hới | 5,76 % | 3,77 % | 2 | 60 ph | Trực điều hành TWR Đồng Hới (toàn CTR) |
-| VVBM | Buôn Ma Thuột | 4,98 % | 2,78 % | 2 | 60 ph | Trực điều hành TWR Buôn Ma Thuột (toàn CTR) |
-| VVTH | Tuy Hoà | 4,98 % | 3,46 % | 2 | 60 ph | Trực điều hành TWR Tuy Hoà (toàn CTR) |
-| VVCA | Chu Lai | 3,73 % | 1,12 % | 2 | 60 ph | Trực điều hành TWR Chu Lai (toàn CTR) |
-| VVRG | Rạch Giá | 3,73 % | 0,69 % | 2 | 60 ph | Trực điều hành TWR Rạch Giá (toàn CTR) |
-| VVDB | Điện Biên | 2,96 % | 1,68 % | 2 | 60 ph | Trực điều hành TWR Điện Biên (toàn CTR) |
-| VVVD | Vân Đồn | 2,25 % | 1,97 % | 2 | 60 ph | Trực điều hành TWR Vân Đồn (toàn CTR) |
+| VVPQ | Phú Quốc | 37,10 % | 16,74 % | 5 | 60 ph | Trực hiệp đồng APP |
+| VVCR | Cam Ranh | 21,46 % | 10,10 % | 5 | 60 ph | Trực hiệp đồng TWR (PLC) |
+| VVDL | Liên Khương | 11,23 % | 4,05 % | 2 | 60 ph | KSVKL điều hành CTR Liên Khương — EC |
+| VVPB | Phú Bài | 11,08 % | 2,53 % | 2 | 60 ph | KSVKL điều hành CTR Phú Bài — EC |
+| VVCI | Cát Bi | 8,33 % | 3,89 % | 4 | 60 ph | KSVKL phân khu tiếp cận Cát Bi – Vân Đồn (Cát Bi) — PLC |
+| VVVH | Vinh | 7,36 % | 2,69 % | 2 | 60 ph | KSVKL điều hành CTR Vinh — EC |
+| VVCS | Côn Đảo | 7,36 % | 2,31 % | 2 | 60 ph | KSVKL điều hành CTR Côn Sơn — EC |
+| VVTX | Thọ Xuân | 7,00 % | 1,41 % | 2 | 60 ph | KSVKL điều hành CTR Thọ Xuân — EC |
+| VVPK | Pleiku | 7,00 % | 2,22 % | 2 | 60 ph | KSVKL điều hành CTR Pleiku — EC |
+| VVCT | Cần Thơ | 6,77 % | 2,08 % | 2 | 60 ph | KSVKL điều hành CTR Cần Thơ — EC |
+| VVPC | Phù Cát | 6,51 % | 1,43 % | 2 | 60 ph | KSVKL điều hành CTR Phù Cát — EC |
+| VVDH | Đồng Hới | 5,81 % | 3,80 % | 2 | 60 ph | KSVKL điều hành CTR Đồng Hới — EC |
+| VVBM | Buôn Ma Thuột | 5,02 % | 2,79 % | 2 | 60 ph | KSVKL điều hành CTR Buôn Ma Thuột — EC |
+| VVTH | Tuy Hoà | 5,02 % | 3,49 % | 2 | 60 ph | KSVKL điều hành CTR Tuy Hoà — EC |
+| VVCA | Chu Lai | 3,75 % | 1,12 % | 2 | 60 ph | KSVKL điều hành CTR Chu Lai — EC |
+| VVRG | Rạch Giá | 3,75 % | 0,70 % | 2 | 60 ph | KSVKL điều hành CTR Rạch Giá — EC |
+| VVDB | Điện Biên | 2,98 % | 1,69 % | 2 | 60 ph | KSVKL điều hành CTR Điện Biên — EC |
+| VVVD | Vân Đồn | 2,26 % | 1,97 % | 2 | 60 ph | Trực hiệp đồng TWR Vân Đồn |
 | VVHM | ACC Hồ Chí Minh | — | — | 14 | — | **không đánh giá được** |
 | VVCM | Cà Mau | — | — | 2 | — | **không đánh giá được** |
 
@@ -117,7 +124,7 @@ có số liệu, và nó phục vụ FIR có mật độ cao nhất nước.
 
 ## 5. Mười ba vị trí không chịu tải — và vì sao
 
-Mô hình 14 tác vụ không có tác vụ nào ứng với vai trò quản lý/giám sát kíp trực, nên các vị trí này
+Mô hình 15 tác vụ không có tác vụ nào ứng với vai trò quản lý/giám sát kíp trực, nên các vị trí này
 không đo được tải. Đây **không phải lỗi dữ liệu** — khác hẳn lỗi cũ (5 vị trí *hiệp đồng* bị bỏ trống
 `taskCodes`, nay đã vá; vị trí hiệp đồng là vị trí chịu tải thật).
 
