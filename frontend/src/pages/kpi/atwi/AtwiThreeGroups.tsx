@@ -78,6 +78,10 @@ export const AtwiThreeGroups: React.FC<Props> = ({ data }) => {
               <span className="atwi-3n__ten" title={u.ten ?? u.ma}>
                 {tenHienThi(u)}
               </span>
+              {/* Con so nam NGAY SAU thanh, khong phai o cot phai co dinh.
+                  Nguoi dung yeu cau 28/12/2026 — va cach nay giong ban PNG/Word.
+                  Thanh chiem dung ti le cua no trong `__ray`, con so la phan tu
+                  ke tiep nen tu truot theo do dai thanh. */}
               <span className="atwi-3n__ray">
                 <span
                   className={`atwi-3n__thanh atwi-3n__thanh--${k.toLowerCase()}`}
@@ -85,9 +89,9 @@ export const AtwiThreeGroups: React.FC<Props> = ({ data }) => {
                   role="img"
                   aria-label={`${tenHienThi(u)}: ${soVn(u.mean, 2)}%`}
                 />
-              </span>
-              <span className={`atwi-3n__so atwi-3n__so--${k.toLowerCase()}`}>
-                {soVn(u.mean, 2)}
+                <span className={`atwi-3n__so atwi-3n__so--${k.toLowerCase()}`}>
+                  {soVn(u.mean, 2)}
+                </span>
               </span>
             </li>
           ))}

@@ -291,8 +291,9 @@ html[data-theme='light'],
 }
 
 /* ---- Biểu đồ ATWI TB theo 03 nhóm ----
- * Bố cục lưới 3 cột: tên — thanh — số. Dùng grid chứ không flex để tên và số
- * thẳng hàng giữa các nhóm dù độ dài tên khác nhau. */
+ * Lưới 2 cột: tên | (thanh + số). Cột tên dùng grid để thẳng hàng giữa các
+ * nhóm dù độ dài tên khác nhau; trong cột thứ hai thì thanh và số đi liền
+ * nhau bằng flex, nên con số luôn nằm sát đầu thanh. */
 .atwi-3n {
   display: flex;
   flex-direction: column;
@@ -323,7 +324,11 @@ html[data-theme='light'],
 .atwi-3n__ds { list-style: none; margin: 0; padding: 0; }
 .atwi-3n__hang {
   display: grid;
-  grid-template-columns: minmax(120px, 15.5rem) 1fr 3.4rem;
+  /* HAI cột: tên | (thanh + số). Con số nằm NGAY SAU thanh chứ không phải ở
+   * một cột phải cố định — với thanh ngắn như Vân Đồn 0,08 % thì cột cố định
+   * đẩy con số ra xa cả màn hình, mắt phải rà ngang mới nối được. Đây cũng
+   * là cách bản PNG/Word trình bày. */
+  grid-template-columns: minmax(120px, 15.5rem) 1fr;
   align-items: center;
   gap: var(--space-3, 12px);
   padding: 2px 0;
@@ -335,11 +340,17 @@ html[data-theme='light'],
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.atwi-3n__ray { display: block; min-width: 0; }
+.atwi-3n__ray {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
 .atwi-3n__thanh {
   display: block;
   height: 15px;
   border-radius: 2px;
+  flex: 0 0 auto;     /* giữ đúng % đã đặt, không bị số bên cạnh bóp lại */
 }
 .atwi-3n__thanh--a { background: #1F6FB4; }
 .atwi-3n__thanh--b { background: #C77700; }
@@ -348,13 +359,15 @@ html[data-theme='light'],
   font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .atwi-3n__so--a { color: #1F6FB4; }
 .atwi-3n__so--b { color: #C77700; }
 .atwi-3n__so--c { color: #1E7A4C; }
 
 @media (max-width: 720px) {
-  .atwi-3n__hang { grid-template-columns: minmax(96px, 9rem) 1fr 3rem; }
+  .atwi-3n__hang { grid-template-columns: minmax(96px, 9rem) 1fr; }
   .atwi-3n__ten { font-size: 11.5px; }
 }
 
