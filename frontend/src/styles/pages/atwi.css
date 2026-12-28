@@ -244,3 +244,365 @@
     border-bottom: 1px solid var(--border);
   }
 }
+
+/* =====================================================================
+ * ĐÁNH GIÁ ATWI NHIỀU NGÀY — 46 cơ sở (tab "Đánh giá 30 ngày")
+ * Tiền tố: .atwi-as-*, .atwi-rank__*, .atwi-hm__*, .atwi-dist__*, .atwi-trend__*
+ *
+ * Màu mức tải dùng lại --success/--warning/--danger như phần trên của tệp này
+ * (cùng ngữ nghĩa trạng thái). Bảng màu nhiều đường (--atwi-series-*) đặt riêng
+ * vì index.css chưa có token cho chuỗi số liệu.
+ * ===================================================================== */
+
+:root,
+html[data-theme='dark'],
+[data-theme='dark'] {
+  --atwi-series-1: #7fb0f7;
+  --atwi-series-2: #e0b03b;
+  --atwi-series-3: #5fc86f;
+  --atwi-series-4: #f27b72;
+  --atwi-series-5: #b08ae8;
+  --atwi-series-6: #4ec3c9;
+  --atwi-series-7: #e58f54;
+  --atwi-series-8: #c4cad2;
+}
+html[data-theme='light'],
+[data-theme='light'] {
+  --atwi-series-1: #1f5fc0;
+  --atwi-series-2: #8a5a00;
+  --atwi-series-3: #176f32;
+  --atwi-series-4: #c7322a;
+  --atwi-series-5: #6b35b5;
+  --atwi-series-6: #0f6e72;
+  --atwi-series-7: #a04e12;
+  --atwi-series-8: #4a5260;
+}
+
+.atwi-as__notes p {
+  margin: 0 0 var(--space-1);
+}
+.atwi-as__notes p:last-child {
+  margin-bottom: 0;
+}
+.atwi-as__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---- Bảng xếp hạng ---- */
+
+/* Tiêu đề cột có chú giải. Gạch chân chấm là quy ước lâu đời cho "di chuột
+ * vào đây có giải thích" — không có dấu hiệu nào thì người đọc không biết
+ * là có chú giải, và chú giải không ai thấy thì coi như không tồn tại.
+ * Dùng `underline dotted` thay vì border-bottom để không làm cao thêm ô
+ * tiêu đề, vốn đã chật ở bảng 13 cột này. */
+.atwi-rank__th {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong, currentColor);
+  text-decoration-thickness: 1px;
+}
+.atwi-rank__th:focus-visible {
+  outline: 2px solid var(--focus-ring, Highlight);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.atwi-rank__unit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.atwi-rank__branch {
+  flex: 0 0 auto;
+  font-size: 10px;
+}
+.atwi-rank__toggle {
+  margin-right: var(--space-1);
+}
+
+/* Thanh ATWI trung bình kèm vạch ngưỡng 60 / 75 / 85.
+ * Vạch ngưỡng vẽ bằng gradient cứng (hard stop) để không bị mờ viền. */
+.atwi-rank__gauge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+.atwi-rank__num {
+  font-variant-numeric: tabular-nums;
+  min-width: 46px;
+  text-align: right;
+}
+.atwi-rank__track {
+  position: relative;
+  width: 96px;
+  height: 10px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background-color: var(--bg);
+  overflow: hidden;
+}
+.atwi-rank__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-color: currentColor;
+  opacity: 0.85;
+}
+.atwi-rank__tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--border-strong);
+}
+.atwi-rank__tick--over {
+  background-color: var(--danger);
+}
+
+/* ---- Nhiệt đồ cơ sở × 24 giờ ---- */
+.atwi-hm__scroll {
+  overflow-x: auto;
+}
+.atwi-hm__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 1px;
+  font-size: var(--fs-sm);
+}
+.atwi-hm__corner,
+.atwi-hm__hrow {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: var(--bg-surface);
+  text-align: left;
+  font-weight: var(--fw-semibold);
+  padding: var(--space-1) var(--space-2);
+  white-space: nowrap;
+}
+.atwi-hm__hrow {
+  position: static;
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+.atwi-hm__hour {
+  min-width: 34px;
+  padding: 2px;
+  font-weight: var(--fw-regular);
+  line-height: 1.15;
+}
+.atwi-hm__hvn,
+.atwi-hm__hutc {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.atwi-hm__hvn {
+  color: var(--text);
+}
+.atwi-hm__hutc {
+  color: var(--text-faint);
+  font-size: 10px;
+}
+.atwi-hm__unit {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--bg-surface);
+  text-align: left;
+  font-weight: var(--fw-regular);
+  padding: 2px var(--space-2) 2px 0;
+  max-width: 260px;
+}
+.atwi-hm__uname {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.atwi-hm__uksv {
+  display: block;
+  color: var(--text-faint);
+  font-size: 10px;
+}
+.atwi-hm__cell {
+  text-align: center;
+  padding: 3px 2px;
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.atwi-hm__num {
+  font-size: 10px;
+}
+/* Phân mức theo ngưỡng ATWI (đại lượng "đỉnh trong giờ") */
+.atwi-hm__cell--low { background-color: var(--success-subtle); }
+.atwi-hm__cell--mid { background-color: var(--warning-subtle); }
+.atwi-hm__cell--high { background-color: var(--danger-subtle); }
+.atwi-hm__cell--over { background-color: var(--danger); color: var(--on-accent); }
+.atwi-hm__cell--none { background-color: var(--surface-2, var(--bg)); color: var(--text-faint); }
+/* Phân mức theo tần suất vượt ngưỡng — thang riêng, đơn vị là % THỜI GIAN */
+.atwi-hm__cell--f-zero { background-color: var(--surface-2, var(--bg)); color: var(--text-faint); }
+.atwi-hm__cell--f-low { background-color: var(--success-subtle); }
+.atwi-hm__cell--f-mid { background-color: var(--warning-subtle); }
+.atwi-hm__cell--f-high { background-color: var(--danger-subtle); }
+.atwi-hm__cell--f-over { background-color: var(--danger); color: var(--on-accent); }
+.atwi-hm__cell--f-none { background-color: var(--surface-2, var(--bg)); color: var(--text-faint); }
+
+.atwi-hm__foot {
+  padding: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+.atwi-hm__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.atwi-hm__key {
+  padding: 1px var(--space-2);
+  border-radius: 2px;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+.atwi-hm__note {
+  margin: var(--space-2) 0 0;
+}
+
+/* ---- Phân bố mức tải ---- */
+.atwi-dist__bar {
+  display: flex;
+  width: 100%;
+  min-width: 120px;
+  height: 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.atwi-dist__seg--low { background-color: var(--success); }
+.atwi-dist__seg--mid { background-color: var(--warning); }
+.atwi-dist__seg--high { background-color: var(--danger-subtle); }
+.atwi-dist__seg--over { background-color: var(--danger); }
+
+/* ---- Diễn biến nhiều ngày ---- */
+.atwi-trend {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.atwi-trend__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.atwi-trend__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.atwi-trend__dot {
+  fill: currentColor;
+}
+.atwi-trend__thr {
+  stroke-dasharray: 6 4;
+  stroke-width: 1;
+  stroke: var(--warning);
+}
+.atwi-trend__thr--high { stroke: var(--danger); opacity: 0.7; }
+.atwi-trend__thr--over { stroke: var(--danger); }
+.atwi-trend__thrlbl {
+  fill: var(--text-faint);
+  font-size: 10px;
+  font-family: var(--font-sans);
+}
+.atwi-trend__picker {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  min-width: 0;
+}
+.atwi-trend__pickerhead {
+  padding: 0 var(--space-1) var(--space-2);
+}
+.atwi-trend__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.atwi-trend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-1);
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  min-width: 0;
+}
+.atwi-trend__item:hover {
+  background-color: var(--surface-2, var(--card-hover));
+}
+.atwi-trend__swatch {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  background-color: currentColor;
+  opacity: 0.35;
+}
+.atwi-trend__item.is-on .atwi-trend__swatch {
+  opacity: 1;
+}
+.atwi-trend__iname {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .atwi-trend {
+    grid-template-columns: 1fr;
+  }
+}
+
+.atwi-rank__warn {
+  margin-left: 4px;
+}
+.atwi-rank__unit--branch {
+  padding-left: var(--space-4);
+}
+
+/* Bảng xếp hạng có 14 cột: để bảng tự co thì cột tên cơ sở bị bóp còn 4 dòng
+ * ("ACC Hà Nội — Phân khu 4" xuống bốn dòng). Cho bảng rộng tối thiểu rồi cuộn
+ * ngang trong .ui-table-wrap thay vì ép mọi cột vào bề ngang màn hình. */
+.atwi-rank {
+  min-width: 1180px;
+}
+.atwi-rank .atwi-rank__unit {
+  min-width: 210px;
+}
+.atwi-rank__unit > span:first-of-type {
+  white-space: normal;
+}
+
+/* Bảng phân bố cũng 14 cột — cùng lý do với .atwi-rank. */
+.atwi-dist {
+  min-width: 1180px;
+}
+.atwi-dist .atwi-rank__unit {
+  min-width: 210px;
+}

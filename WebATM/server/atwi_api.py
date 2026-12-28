@@ -125,6 +125,16 @@ def get_atwi_band(atwi_percent, thresholds) -> str:
 def register_atwi_routes(app):
     """Register all ATWI routes in the Flask application."""
 
+    # Danh gia ATWI nhieu ngay (46 co so x 30 ngay) nam o module rieng vi no
+    # KHONG tinh gi ca — chi doc lai ket qua cua `bao_cao_atwi_thang11.tinh()`,
+    # tuc dung ham da sinh ra ban bao cao Word. Tach ra de khong ai nham tuong
+    # day la mot phep tinh ATWI thu hai.
+    try:
+        from .atwi_assessment_api import register_atwi_assessment_routes
+    except (ImportError, ModuleNotFoundError):
+        from server.atwi_assessment_api import register_atwi_assessment_routes
+    register_atwi_assessment_routes(app)
+
     @app.route("/api/atwi/task-index", methods=["GET"])
     @require_permission("atwi.read")
     def get_task_index():
