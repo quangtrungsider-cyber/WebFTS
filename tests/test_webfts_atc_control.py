@@ -160,6 +160,12 @@ bs.stack.stack("IC " + os.environ["SCN"])
 bs.sim.op()
 da_ghi_de = False
 mau, nl, loi = {}, 0.0, ""
+# Theo doi trang thai lo trinh cua MOT tau bay. Tat mac dinh: bat bang bien moi
+# truong DOI_WP=<callsign>. Dat trong CHINH vong lay mau nay thay vi dung mot
+# vong lap do rieng — bon lan truoc da chung minh vong lap rieng cho ket qua
+# khac, roi ca bon lan deu do oan cho thu dang duoc do.
+DOI_WP = os.environ.get("DOI_WP", "").upper()
+wp_vet, wp_cuoi = [], None
 while bs.sim.simt < T_END:
     try:
         bs.sim.step()
@@ -188,6 +194,30 @@ while bs.sim.simt < T_END:
                 round(float(bs.traf.cas[i]) / 0.514444, 2),
                 round(float(bs.traf.hdg[i]), 1),
             ))
+        if DOI_WP:
+            if DOI_WP in bs.traf.id:
+                from bluesky.traffic.route import Route
+                _r = Route._routes.get(DOI_WP)
+                if _r is not None:
+                    _j = _r.iactwp
+                    _ten = _r.wpname[_j] if 0 <= _j < len(_r.wpname) else "?"
+                    _k = bs.traf.id.index(DOI_WP)
+                    wp_cuoi = {
+                        "t": round(t, 2), "iactwp": int(_j),
+                        "so_wp": len(_r.wpname), "ten_wp": _ten,
+                        "alt_ft": round(float(bs.traf.alt[_k]) * 3.280839895, 1),
+                        "gs_kt": round(float(bs.traf.gs[_k]) / 0.514444, 1),
+                        "lnav": bool(bs.traf.swlnav[_k]),
+                        "vnav": bool(bs.traf.swvnav[_k]),
+                        "con_lai": _r.wpname[_j + 1:_j + 4],
+                    }
+                    wp_vet.append(wp_cuoi)
+            elif wp_cuoi is not None and not wp_cuoi.get("da_xoa"):
+                # Tau bay vua bien mat: ghi lai mau CUOI CUNG truoc do. Day la
+                # thong tin quyet dinh — no cho biet lo trinh con bao nhieu diem
+                # vao luc engine xoa.
+                wp_cuoi["da_xoa"] = True
+                wp_cuoi["t_xoa"] = round(t, 2)
 
 import bluesky.plugins.webfts_atc as pkg
 e = pkg.WebftsAtc.instance()
@@ -200,6 +230,8 @@ json.dump({
     "enabled": bool(e.enabled),
     "loi_cuoi": e.loi_cuoi,
     "ban_ghi": [b.thanh_dict() for b in e.logger.ban_ghi],
+    "wp_vet": wp_vet[-40:],
+    "wp_cuoi": wp_cuoi,
 }, open(os.environ["OUT"], "w", encoding="utf-8"), ensure_ascii=False)
 """
 
@@ -211,6 +243,7 @@ def _chay(
     dtmult: str = "",
     scn: str = TEN_KICH_BAN,
     t_end: float = T_KET_THUC_S,
+    doi_wp: str = "",
 ) -> dict:
     out = os.path.join(tmp, f"vet_{ten}.json")
     env = {
@@ -221,6 +254,8 @@ def _chay(
         "T_END": str(t_end),
         "MODE": mode,
         "DTM": dtmult,
+        # Theo doi lo trinh mot tau bay. Rong = tat, khong doi hanh vi gi.
+        "DOI_WP": doi_wp,
         "PYTHONUTF8": "1",
         "PYTHONIOENCODING": "utf-8",
     }
