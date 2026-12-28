@@ -37,18 +37,68 @@ MAU_MUC = {"normal": RGBColor(0x1B, 0x7F, 0x3B), "watch": RGBColor(0xB8, 0x86, 0
            "high": RGBColor(0xC0, 0x50, 0x00), "critical": RGBColor(0xA3, 0x12, 0x12)}
 
 
+#: Chu viet tat KHONG phai ten san — dung de loai ket qua rac khi tach nhan.
+_VIET_TAT = {"GCU", "TWR", "APP", "ARR", "DEP", "TMC", "TSN", "EC", "PLC",
+             "CTR", "TWR/GCU", "ACC"}
+
+
 def ten_san() -> dict[str, str]:
-    """Ten tieng Viet lay tu `atwi_positions.json` (nguon MANOP, co dau)."""
-    ds = json.loads((REPO / "FTS Server/data/atwi_positions.json")
-                    .read_text(encoding="utf-8"))
+    """Ten san bay cho cot "San bay" cua bang so sanh.
+
+    NGUON CHINH la bang `TEN` trong `_atwi_tonghop_28coso.py` — ten tieng Viet
+    DU DAU, phu ca 21 san. DUNG LAI chu khong chep sang day: hai ban sao cua
+    cung mot du lieu roi sua mot ben chinh la goc re cua loi seed vi tri truc
+    (xem docstring `_seed_positions` trong WebATM/server/atwi_api.py).
+
+    Du phong: bo du lieu so do san (`aerodrome_layout/.../dataset.json`, nhap tu
+    KML chinh thuc, ten khong dau) roi den nhan vi tri truc trong
+    `atwi_positions.json` — chi khi nhan co chua ten dia danh.
+
+    Ban truoc tach ten bang regex tren NHAN VI TRI TRUC roi lay chuoi NGAN
+    NHAT. Cach do hong ngay 28/12/2026 khi nhanh khac doi nhan: "Trực điều hành
+    GCU" khien regex bat duoc "GCU" (3 ky tu, ngan nhat nen thang) va bang in
+    "GCU" lam ten cho Tan Son Nhat, Noi Bai, Da Nang, Phu Quoc, Cam Ranh; con 13
+    dai le doi sang "KSVKL điều hành CTR ..." thi khong khop mau nao nen o ten
+    BO TRONG. Goc re: ten san khong phai thu suy ra duoc tu ten vi tri truc —
+    co 5 san ma nhan vi tri khong he chua ten san.
+    """
     ra: dict[str, str] = {}
-    for p in ds:
-        m = re.search(r"(?:TWR|APP|ARR|DEP|GCU|Trực điều hành|Trực hiệp đồng)\s+"
-                      r"(?:TWR\s+|APP\s+)?(.+?)(?:\s*\(|$)", p.get("name", ""))
-        if m and p.get("icao"):
-            t = m.group(1).strip()
-            if t and (p["icao"] not in ra or len(t) < len(ra[p["icao"]])):
-                ra[p["icao"]] = t
+    try:
+        import importlib.util
+        _s = importlib.util.spec_from_file_location(
+            "_tonghop28", HERE / "_atwi_tonghop_28coso.py")
+        _m = importlib.util.module_from_spec(_s)
+        _s.loader.exec_module(_m)
+        ra.update({k: v for k, v in _m.TEN.items() if not v.startswith("ACC ")})
+    except Exception:
+        pass
+    try:
+        ds = json.loads((REPO / "FTS Server/data/aerodrome_layout/datasets"
+                         / "vietnam_kml_layout/dataset.json")
+                        .read_text(encoding="utf-8"))
+        for ic, a in (ds.get("airports") or {}).items():
+            t = (a or {}).get("name") if isinstance(a, dict) else None
+            if ic and t and not ra.get(ic):
+                ra[ic] = str(t).strip()
+    except (OSError, ValueError):
+        pass
+
+    vt = json.loads((REPO / "FTS Server/data/atwi_positions.json")
+                    .read_text(encoding="utf-8"))
+    for p in vt:
+        ic = p.get("icao")
+        if not ic or ic in ra:
+            continue
+        m = re.search(
+            r"(?:KSVKL|Trực|Truc)\s+(?:điều hành|dieu hanh|hiệp đồng|hiep dong)\s+"
+            r"(?:CTR|phân khu tiếp cận|phan khu tiep can|TWR|APP)\s+(.+)$",
+            p.get("name", ""))
+        if not m:
+            continue
+        # Bo duoi "— EC"/"— PLC" va phan trong ngoac.
+        t = re.split(r"\s+[—–-]\s+(?:EC|PLC)\b|\s*\(", m.group(1))[0].strip()
+        if t and t.upper() not in _VIET_TAT:
+            ra[ic] = t
     return ra
 
 
@@ -74,6 +124,12 @@ def main() -> None:
     T = json.loads((RA_DIR / "ATWI-TONGHOP.json").read_text(encoding="utf-8"))
     san = T["san_bay"]
     ten = ten_san()
+    # Canh bao NGAY neu bang ten thieu san nao: cot "San bay" da tung am tham in
+    # "GCU" cho nam san lon va bo trong 13 dai le vi nguon ten bi doi nhan.
+    thieu_ten = [x["icao"] for x in san if not ten.get(x["icao"])]
+    if thieu_ten:
+        print(f"CANH BAO: thieu ten san cho {len(thieu_ten)} san: "
+              f"{', '.join(thieu_ten)} — cot 'San bay' se in ma ICAO.")
     kc = kiem_chung()
     plans = {p.stem.split("-")[1]: json.loads(p.read_text(encoding="utf-8"))
              for p in RA_DIR.glob("MANG-*-21122026.plan.json")}
@@ -88,11 +144,52 @@ def main() -> None:
     # trong khi so lieu trong bang van dung.
     n_vt_theo_san: dict[str, int] = {}
     n_ksvkl_theo_san: dict[str, int] = {}
+    nhom_theo_san: dict[str, set] = {}
     for p in vt_all:
         ic = p.get("icao")
         if ic:
             n_vt_theo_san[ic] = n_vt_theo_san.get(ic, 0) + 1
             n_ksvkl_theo_san[ic] = n_ksvkl_theo_san.get(ic, 0) + (p.get("atcoCount") or 0)
+            nhom_theo_san.setdefault(ic, set()).add(p.get("nhom"))
+    # Cap EC/PLC: dem xem bao nhieu co so khai dung mot cap, va trong so do bao
+    # nhieu cap mang Y HET bo ma tac vu. Phai DO chu khong duoc viet cung: ban
+    # truoc cua muc gioi han so 13 khang dinh "vi tri thuc te co hai nguoi truc
+    # (EC + PLC) se cho ATWI thap hon mot nua" — sai ca hai ve sau khi nhanh
+    # khac khai EC/PLC thanh HAI vi tri rieng ngay 26/12/2026.
+    _cap: dict[str, dict[str, list]] = {}
+    for p in vt_all:
+        ic = p.get("icao")
+        if not ic:
+            continue
+        ten_vt = p.get("name") or ""
+        vai = "plc" if "PLC" in ten_vt else ("ec" if "EC" in ten_vt else None)
+        if vai:
+            _cap.setdefault(ic, {"ec": [], "plc": []})[vai].append(p)
+    cap_ecplc = [ic for ic, v in _cap.items()
+                 if len(v["ec"]) == 1 and len(v["plc"]) == 1]
+    cap_cung_ma = [ic for ic in cap_ecplc
+                   if set(_cap[ic]["ec"][0].get("taskCodes") or ())
+                   == set(_cap[ic]["plc"][0].get("taskCodes") or ())]
+    # Mau so cua chi so GOP lay tu MO HINH (`atcoOnPosition`), khong lay tu bien
+    # che trong atwi_positions.json — doc thang tu nguon de khong phai doan.
+    _mh = [m for m in json.loads((REPO / "FTS Server/data/atwi_models.json")
+                                .read_text(encoding="utf-8"))
+           if m.get("id") == T.get("mo_hinh")]
+    atco_mo_hinh = int((_mh[0].get("atcoOnPosition") if _mh else 1) or 1)
+
+    # Ma tac vu CO trong bang nhung don gia = 0 thi KHONG dong gop gi vao ATWI,
+    # nen moi con so cua vi tri mang ma do chi la CAN DUOI. Phai doc tu bang chu
+    # khong viet cung: RUNWAY_VISUAL_SCAN moi them 27/12/2026 va se co don gia
+    # that khi don vi khai thac cung cap.
+    _bang_tv = json.loads((REPO / "FTS Server/data/atwi_task_index.json")
+                          .read_text(encoding="utf-8"))
+    ma_don_gia_0 = sorted(t["code"] for t in _bang_tv if not t.get("baseEffortSec"))
+    vt_dinh_gia_thieu = sorted(
+        {p["icao"] for p in vt_all if p.get("icao")
+         and set(p.get("taskCodes") or ()) & set(ma_don_gia_0)})
+    n_vt_dinh_gia_thieu = sum(
+        1 for p in vt_all if set(p.get("taskCodes") or ()) & set(ma_don_gia_0))
+
     co_lan = sorted(ic for ic, pl in plans.items()
                     if any(c.get("pha_lan") for c in pl["chuyen"]))
 
@@ -422,9 +519,35 @@ def main() -> None:
          f"Mô hình có thêm complexityCoeff = {T['he_so'].get('complexityCoeff')} nhân với "
          "mật độ giao thông. Mười ba dòng mẫu của đặc tả gốc khớp chính xác với bốn số "
          "hạng bối cảnh mà không cần số hạng này; đây là phần mở rộng của dự án."),
-        ("Số KSVKL trên mỗi vị trí đều bằng 1",
-         "atwi_positions.json đặt atcoCount = 1 cho mọi vị trí. Vị trí thực tế có hai "
-         "người trực (EC + PLC) sẽ cho ATWI thấp hơn một nửa."),
+        *([("Mọi con số của vị trí đài chỉ huy là CẬN DƯỚI",
+            f"Bảng tác vụ có {len(ma_don_gia_0)} mã đơn giá = 0 giây "
+            f"({', '.join(ma_don_gia_0)}), tức mã đó KHÔNG đóng góp gì vào ATWI. "
+            f"Mã này được gán cho {n_vt_dinh_gia_thieu}/{n_vt} vị trí trực, trải "
+            f"{len(vt_dinh_gia_thieu)} cơ sở. RUNWAY_VISUAL_SCAN (nhìn đường CHC "
+            "bằng mắt, bổ sung 27/12/2026 theo xác nhận của chuyên gia vận hành) "
+            "chưa có nguồn nào cho thời lượng thật và cũng chưa có luật suy ra số "
+            "lần từ dữ liệu vết bay, nên đơn giá 0 là CHỖ TRỐNG chứ không phải ước "
+            "lượng. Hệ quả cho bảng so sánh: sân nào tải nghiêng về phần đài chỉ "
+            "huy bị tính thiếu nhiều hơn sân nào tải nghiêng về tiếp cận và hiệp "
+            "đồng, nên thứ hạng giữa hai nhóm đó chưa kết luận được.")]
+          if ma_don_gia_0 else []),
+        ("Chỉ số ATWI gộp KHÔNG phải mức dùng hết biên chế",
+         f"Mẫu số của cột ATWI gộp là atcoOnPosition = {atco_mo_hinh} KSVKL × "
+         f"{T['cua_so_s'] / 3600:.0f} giờ, lấy từ mô hình chứ không lấy từ số người "
+         "trực thực tế. Vì vậy phải đọc là \"khối lượng công việc quy ra bao nhiêu "
+         "KSVKL-giờ\": ATWI gộp 120 % nghĩa là việc đo được cần 1,2 người làm liên "
+         "tục, KHÔNG phải biên chế đã dùng hết 120 %. Hệ quả tốt: thay đổi biên chế "
+         "không làm xê dịch thứ hạng giữa các sân. Muốn biết mức dùng hết biên chế "
+         "thì xem bảng tải theo từng vị trí — ở đó mẫu số là atcoCount của chính vị "
+         "trí đó."),
+        ("Mỗi vị trí trực khai 01 KSVKL; EC và PLC là hai vị trí riêng",
+         f"atwi_positions.json đặt atcoCount = 1 cho tất cả {n_vt} vị trí. Từ "
+         f"26/12/2026 EC và PLC được khai thành HAI vị trí riêng chứ không phải hai "
+         f"người trên một vị trí: {len(cap_ecplc)} cơ sở có đúng một cặp EC/PLC, và "
+         f"{len(cap_cung_ma)}/{len(cap_ecplc)} cặp mang Y HỆT bộ mã tác vụ. Chỗ hai "
+         "mã trùng nhau thì ATWI của EC và của PLC BẰNG NHAU — tải không chia đôi, vì "
+         "mô hình coi cả hai người cùng làm trọn bộ việc. Phân công chi tiết theo "
+         "MANOP riêng của từng đài chưa được đối chiếu."),
         ("Chia vị trí trực chưa đồng nhất giữa các phân khu tiếp cận",
          "Theo quy tắc của chủ dự án, ba phân khu tiếp cận (Cát Bi–Vân Đồn, Cam Ranh, "
          "Phú Quốc) mỗi nơi 01 KSVKL đảm nhiệm tới điểm chuyển giao TWR ở 8 NM. Số "
@@ -433,12 +556,16 @@ def main() -> None:
                      f"{n_ksvkl_theo_san.get(ic, 0)} KSVKL"
                      for ic in ("VVCI", "VVVD", "VVCR", "VVPQ")
                      if ic in n_vt_theo_san)
-         + ". Nguồn khác nhau nên cách chia khác nhau: Cát Bi lấy từ MANOP thật, "
-         "Phú Quốc từ CONOPS APP Phú Quốc mục 5.5, Cam Ranh và Vân Đồn là một vị "
-         "trí gộp toàn CTR. Hai hệ quả: (a) bảng tải theo vị trí của bốn sân này "
+         + ". Nguồn khai báo của từng nơi cũng khác nhau: "
+         + "; ".join(
+             f"{ic} ({', '.join(sorted({(p.get('source') or '?') for p in vt_all if p.get('icao') == ic}))})"
+             for ic in ("VVCI", "VVVD", "VVCR", "VVPQ") if ic in n_vt_theo_san)
+         + ". Hai hệ quả: (a) bảng tải theo vị trí của bốn sân này "
          "không so sánh trực tiếp được với nhau; (b) giả định về số người trực lệch "
-         f"nhau tới {max(n_ksvkl_theo_san.get(ic, 1) for ic in ('VVCI', 'VVVD', 'VVCR', 'VVPQ') if ic in n_ksvkl_theo_san)} "
-         f"lần, nên sân chia nhiều vị trí trông nhẹ tải hơn ở bảng mục 5 dù tổng "
+         # TI LE max/min, khong phai max. Ban cu in thang max nen chi dung khi
+         # con mot noi khai 01 KSVKL; tu 26/12/2026 min = 2 thi "5 lan" thanh sai.
+         f"nhau tới {max(_kv := [n_ksvkl_theo_san[ic] for ic in ('VVCI', 'VVVD', 'VVCR', 'VVPQ') if n_ksvkl_theo_san.get(ic)]) / min(_kv):.1f}".replace(".", ",") + " "
+         f"lần ({min(_kv)}–{max(_kv)} KSVKL), nên sân chia nhiều vị trí trông nhẹ tải hơn ở bảng mục 5 dù tổng "
          "khối lượng công việc như nhau. Cột ATWI gộp ở bảng chính KHÔNG bị ảnh "
          "hưởng vì nó tính theo giả định 01 KSVKL làm tất cả. Cách chia nào đúng là "
          "quyết định của chủ dự án."),
@@ -470,17 +597,29 @@ def main() -> None:
         f"{dinh_nhat['icao']} với ATWI gộp {dinh_nhat['atwi_gop_dinh']:.1f} % "
         f"({dinh_nhat['tau_dong_thoi_dinh']} tàu bay đồng thời ở giờ đông nhất).",
         style="List Bullet")
-    le = [x for x in san if x["so_vi_tri_ksvkl"] == 1]
-    d.add_paragraph(
-        "Chênh lệch giữa các sân rất lớn: từ "
-        f"{min(x['atwi_gop_toan_ky'] for x in san):.1f} % đến "
-        f"{max(x['atwi_gop_toan_ky'] for x in san):.1f} % toàn kỳ. "
-        f"{len(le)} sân có 01 KSVKL phụ trách toàn bộ CTR, tải toàn kỳ từ "
-        f"{min(x['atwi_gop_toan_ky'] for x in le):.1f} % đến "
-        f"{max(x['atwi_gop_toan_ky'] for x in le):.1f} % và đều ở mức Bình thường, "
-        f"nhưng giờ cao điểm cao nhất trong nhóm đã lên "
-        f"{max(x['atwi_gop_dinh'] for x in le):.1f} % "
-        f"({max(le, key=lambda x: x['atwi_gop_dinh'])['icao']}).", style="List Bullet")
+    # Nhom "san le" lay tu truong `nhom` cua chinh atwi_positions.json. Ban cu
+    # loc `so_vi_tri_ksvkl == 1`; tu 26/12/2026 moi dai deu khai 02 vi tri
+    # (EC + PLC) nen bo loc do tra ve RONG va min() nem ValueError.
+    le = [x for x in san if nhom_theo_san.get(x["icao"]) == {"san_le"}]
+    cau = ("Chênh lệch giữa các sân rất lớn: từ "
+           f"{min(x['atwi_gop_toan_ky'] for x in san):.1f} % đến "
+           f"{max(x['atwi_gop_toan_ky'] for x in san):.1f} % toàn kỳ. ")
+    if le:
+        muc_le = sorted({x["atwi_gop_muc"] for x in le})
+        cau += (
+            f"{len(le)} sân thuộc nhóm đài lẻ (mỗi nơi 02 KSVKL — EC và PLC — "
+            f"phụ trách toàn bộ CTR), tải toàn kỳ từ "
+            f"{min(x['atwi_gop_toan_ky'] for x in le):.1f} % đến "
+            f"{max(x['atwi_gop_toan_ky'] for x in le):.1f} %"
+            + (" và đều ở mức Bình thường" if muc_le == ["normal"]
+               else f" (mức: {', '.join(muc_le)})")
+            + ", nhưng giờ cao điểm cao nhất trong nhóm đã lên "
+            f"{max(x['atwi_gop_dinh'] for x in le):.1f} % "
+            f"({max(le, key=lambda x: x['atwi_gop_dinh'])['icao']}).")
+    else:
+        cau += ("Không sân nào trong kịch bản thuộc nhóm đài lẻ theo khai báo "
+                "atwi_positions.json.")
+    d.add_paragraph(cau, style="List Bullet")
     d.add_paragraph(
         "Khuyến nghị tiếp theo: bổ sung dữ liệu khí tượng và hoạt động quân sự để nâng "
         "mức bối cảnh khỏi 0; dựng pha lăn cho các sân đã có sơ đồ mặt đất để bảng so "

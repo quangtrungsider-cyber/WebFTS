@@ -6,13 +6,13 @@
  "approvedForKpi": false,
  "simulationDurationSec": 76220.99,
  "windowDurationSec": 3600.0,
- "overallAtwiPercent": 0.8,
- "overallAtwiPercentChuaKep": 0.8,
+ "overallAtwiPercent": 0.81,
+ "overallAtwiPercentChuaKep": 0.81,
  "overallBand": "normal",
- "peakAtwiPercent": 3.73,
- "peakAtwiPercentChuaKep": 3.73,
+ "peakAtwiPercent": 3.75,
+ "peakAtwiPercentChuaKep": 3.75,
  "peakTimeLabel": "07:00",
- "totalLocalizedLoadSec": 664.98,
+ "totalLocalizedLoadSec": 667.74,
  "availableCapacitySec": 82800.0,
  "aircraftCount": 6,
  "departuresCount": 3,
@@ -37,8 +37,8 @@
    "taskName": "Handoff coordination",
    "category": "coordination",
    "count": 12,
-   "totalSeconds": 183.24,
-   "workloadSharePercent": 27.55
+   "totalSeconds": 184.02,
+   "workloadSharePercent": 27.56
   },
   {
    "taskDefinitionId": "task-cross-sector-coord",
@@ -46,8 +46,8 @@
    "taskName": "Cross-sector coordination",
    "category": "coordination",
    "count": 8,
-   "totalSeconds": 146.18,
-   "workloadSharePercent": 21.98
+   "totalSeconds": 146.7,
+   "workloadSharePercent": 21.97
   },
   {
    "taskDefinitionId": "task-runway-sequence",
@@ -55,8 +55,8 @@
    "taskName": "Runway sequencing decision",
    "category": "planning",
    "count": 8,
-   "totalSeconds": 146.18,
-   "workloadSharePercent": 21.98
+   "totalSeconds": 146.7,
+   "workloadSharePercent": 21.97
   },
   {
    "taskDefinitionId": "task-vector-direct",
@@ -64,8 +64,8 @@
    "taskName": "Vector or direct routing instruction",
    "category": "communication",
    "count": 6,
-   "totalSeconds": 73.44,
-   "workloadSharePercent": 11.04
+   "totalSeconds": 73.8,
+   "workloadSharePercent": 11.05
   },
   {
    "taskDefinitionId": "task-traffic-count-monitor",
@@ -73,7 +73,7 @@
    "taskName": "Traffic count monitoring",
    "category": "surveillance",
    "count": 10,
-   "totalSeconds": 50.84,
+   "totalSeconds": 51.02,
    "workloadSharePercent": 7.64
   },
   {
@@ -82,7 +82,7 @@
    "taskName": "Surveillance scan",
    "category": "surveillance",
    "count": 10,
-   "totalSeconds": 40.68,
+   "totalSeconds": 40.84,
    "workloadSharePercent": 6.12
   },
   {
@@ -91,7 +91,7 @@
    "taskName": "Speed control instruction",
    "category": "communication",
    "count": 3,
-   "totalSeconds": 24.48,
+   "totalSeconds": 24.6,
    "workloadSharePercent": 3.68
   }
  ],
@@ -106,10 +106,10 @@
    "conflictCount": 0,
    "spawns": 1,
    "exits": 0,
-   "totalLocalizedLoadSec": 72.86,
+   "totalLocalizedLoadSec": 73.08,
    "availableCapacitySec": 3600.0,
-   "atwiPercent": 2.02,
-   "atwiPercentChuaKep": 2.02,
+   "atwiPercent": 2.03,
+   "atwiPercentChuaKep": 2.03,
    "band": "normal",
    "taskResults": [
     {
@@ -119,8 +119,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.05,
-     "totalSeconds": 4.05,
+     "localizedSingleTaskSec": 4.06,
+     "totalSeconds": 4.06,
      "workloadSharePercent": 5.56
     },
     {
@@ -130,8 +130,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.06,
-     "totalSeconds": 5.06,
+     "localizedSingleTaskSec": 5.07,
+     "totalSeconds": 5.07,
      "workloadSharePercent": 6.94
     },
     {
@@ -141,7 +141,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -152,7 +152,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
+     "localizedSingleTaskSec": 15.22,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -163,9 +163,9 @@
      "category": "communication",
      "count": 1,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.14,
-     "totalSeconds": 12.14,
-     "workloadSharePercent": 16.66
+     "localizedSingleTaskSec": 12.18,
+     "totalSeconds": 12.18,
+     "workloadSharePercent": 16.67
     },
     {
      "taskDefinitionId": "task-altitude-change",
@@ -174,7 +174,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.12,
+     "localizedSingleTaskSec": 10.15,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -185,7 +185,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -196,8 +196,8 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
-     "totalSeconds": 15.18,
+     "localizedSingleTaskSec": 15.22,
+     "totalSeconds": 15.22,
      "workloadSharePercent": 20.83
     },
     {
@@ -207,9 +207,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 25.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 25.0
     },
     {
      "taskDefinitionId": "task-runway-sequence",
@@ -218,9 +218,9 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 25.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 25.0
     },
     {
      "taskDefinitionId": "task-weather-deviation",
@@ -229,7 +229,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -240,7 +240,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -251,7 +251,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.3,
+     "localizedSingleTaskSec": 25.37,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -262,19 +262,29 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.19,
+     "localizedSingleTaskSec": 16.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 72.87,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 73.07,
      "availableCapacitySec": 3600.0,
-     "atwiPercent": 2.02,
-     "atwiPercentChuaKep": 2.02,
+     "atwiPercent": 2.03,
+     "atwiPercentChuaKep": 2.03,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 73.07,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 2.03,
+     "atwiPercentChuaKep": 2.03,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -290,7 +300,7 @@
    "conflictCount": 0,
    "spawns": 0,
    "exits": 1,
-   "totalLocalizedLoadSec": 60.72,
+   "totalLocalizedLoadSec": 60.9,
    "availableCapacitySec": 3600.0,
    "atwiPercent": 1.69,
    "atwiPercentChuaKep": 1.69,
@@ -303,8 +313,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.05,
-     "totalSeconds": 4.05,
+     "localizedSingleTaskSec": 4.06,
+     "totalSeconds": 4.06,
      "workloadSharePercent": 6.67
     },
     {
@@ -314,8 +324,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.06,
-     "totalSeconds": 5.06,
+     "localizedSingleTaskSec": 5.07,
+     "totalSeconds": 5.07,
      "workloadSharePercent": 8.33
     },
     {
@@ -325,7 +335,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -336,7 +346,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
+     "localizedSingleTaskSec": 15.22,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -347,7 +357,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.14,
+     "localizedSingleTaskSec": 12.18,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -358,7 +368,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.12,
+     "localizedSingleTaskSec": 10.15,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -369,7 +379,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -380,9 +390,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
-     "totalSeconds": 15.18,
-     "workloadSharePercent": 25.0
+     "localizedSingleTaskSec": 15.22,
+     "totalSeconds": 15.22,
+     "workloadSharePercent": 24.99
     },
     {
      "taskDefinitionId": "task-cross-sector-coord",
@@ -391,9 +401,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-runway-sequence",
@@ -402,9 +412,9 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-weather-deviation",
@@ -413,7 +423,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -424,7 +434,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -435,7 +445,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.3,
+     "localizedSingleTaskSec": 25.37,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -446,16 +456,26 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.19,
+     "localizedSingleTaskSec": 16.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 60.73,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 60.89,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.69,
+     "atwiPercentChuaKep": 1.69,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 60.89,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.69,
      "atwiPercentChuaKep": 1.69,
@@ -637,8 +657,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -821,8 +851,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -842,10 +882,10 @@
    "conflictCount": 0,
    "spawns": 2,
    "exits": 1,
-   "totalLocalizedLoadSec": 134.14,
+   "totalLocalizedLoadSec": 134.93,
    "availableCapacitySec": 3600.0,
-   "atwiPercent": 3.73,
-   "atwiPercentChuaKep": 3.73,
+   "atwiPercent": 3.75,
+   "atwiPercentChuaKep": 3.75,
    "band": "normal",
    "taskResults": [
     {
@@ -855,8 +895,8 @@
      "category": "surveillance",
      "count": 2,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.1,
-     "totalSeconds": 8.19,
+     "localizedSingleTaskSec": 4.12,
+     "totalSeconds": 8.24,
      "workloadSharePercent": 6.11
     },
     {
@@ -866,8 +906,8 @@
      "category": "surveillance",
      "count": 2,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.12,
-     "totalSeconds": 10.24,
+     "localizedSingleTaskSec": 5.15,
+     "totalSeconds": 10.3,
      "workloadSharePercent": 7.63
     },
     {
@@ -877,7 +917,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.19,
+     "localizedSingleTaskSec": 8.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -888,7 +928,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.36,
+     "localizedSingleTaskSec": 15.45,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -899,8 +939,8 @@
      "category": "communication",
      "count": 2,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.29,
-     "totalSeconds": 24.58,
+     "localizedSingleTaskSec": 12.36,
+     "totalSeconds": 24.72,
      "workloadSharePercent": 18.32
     },
     {
@@ -910,7 +950,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.24,
+     "localizedSingleTaskSec": 10.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -921,8 +961,8 @@
      "category": "communication",
      "count": 1,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.19,
-     "totalSeconds": 8.19,
+     "localizedSingleTaskSec": 8.24,
+     "totalSeconds": 8.24,
      "workloadSharePercent": 6.11
     },
     {
@@ -932,8 +972,8 @@
      "category": "coordination",
      "count": 3,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.36,
-     "totalSeconds": 46.08,
+     "localizedSingleTaskSec": 15.45,
+     "totalSeconds": 46.35,
      "workloadSharePercent": 34.35
     },
     {
@@ -943,8 +983,8 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.43,
-     "totalSeconds": 18.43,
+     "localizedSingleTaskSec": 18.54,
+     "totalSeconds": 18.54,
      "workloadSharePercent": 13.74
     },
     {
@@ -954,8 +994,8 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.43,
-     "totalSeconds": 18.43,
+     "localizedSingleTaskSec": 18.54,
+     "totalSeconds": 18.54,
      "workloadSharePercent": 13.74
     },
     {
@@ -965,7 +1005,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.48,
+     "localizedSingleTaskSec": 20.6,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -976,7 +1016,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.48,
+     "localizedSingleTaskSec": 20.6,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -987,7 +1027,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.6,
+     "localizedSingleTaskSec": 25.75,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -998,19 +1038,29 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.38,
+     "localizedSingleTaskSec": 16.48,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 134.14,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 134.93,
      "availableCapacitySec": 3600.0,
-     "atwiPercent": 3.73,
-     "atwiPercentChuaKep": 3.73,
+     "atwiPercent": 3.75,
+     "atwiPercentChuaKep": 3.75,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 134.93,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 3.75,
+     "atwiPercentChuaKep": 3.75,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -1026,7 +1076,7 @@
    "conflictCount": 0,
    "spawns": 0,
    "exits": 1,
-   "totalLocalizedLoadSec": 60.72,
+   "totalLocalizedLoadSec": 60.9,
    "availableCapacitySec": 3600.0,
    "atwiPercent": 1.69,
    "atwiPercentChuaKep": 1.69,
@@ -1039,8 +1089,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.05,
-     "totalSeconds": 4.05,
+     "localizedSingleTaskSec": 4.06,
+     "totalSeconds": 4.06,
      "workloadSharePercent": 6.67
     },
     {
@@ -1050,8 +1100,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.06,
-     "totalSeconds": 5.06,
+     "localizedSingleTaskSec": 5.07,
+     "totalSeconds": 5.07,
      "workloadSharePercent": 8.33
     },
     {
@@ -1061,7 +1111,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1072,7 +1122,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
+     "localizedSingleTaskSec": 15.22,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1083,7 +1133,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.14,
+     "localizedSingleTaskSec": 12.18,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1094,7 +1144,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.12,
+     "localizedSingleTaskSec": 10.15,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1105,7 +1155,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1116,9 +1166,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
-     "totalSeconds": 15.18,
-     "workloadSharePercent": 25.0
+     "localizedSingleTaskSec": 15.22,
+     "totalSeconds": 15.22,
+     "workloadSharePercent": 24.99
     },
     {
      "taskDefinitionId": "task-cross-sector-coord",
@@ -1127,9 +1177,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-runway-sequence",
@@ -1138,9 +1188,9 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-weather-deviation",
@@ -1149,7 +1199,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1160,7 +1210,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1171,7 +1221,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.3,
+     "localizedSingleTaskSec": 25.37,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1182,16 +1232,26 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.19,
+     "localizedSingleTaskSec": 16.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 60.73,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 60.89,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.69,
+     "atwiPercentChuaKep": 1.69,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 60.89,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.69,
      "atwiPercentChuaKep": 1.69,
@@ -1210,10 +1270,10 @@
    "conflictCount": 0,
    "spawns": 2,
    "exits": 1,
-   "totalLocalizedLoadSec": 134.14,
+   "totalLocalizedLoadSec": 134.93,
    "availableCapacitySec": 3600.0,
-   "atwiPercent": 3.73,
-   "atwiPercentChuaKep": 3.73,
+   "atwiPercent": 3.75,
+   "atwiPercentChuaKep": 3.75,
    "band": "normal",
    "taskResults": [
     {
@@ -1223,8 +1283,8 @@
      "category": "surveillance",
      "count": 2,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.1,
-     "totalSeconds": 8.19,
+     "localizedSingleTaskSec": 4.12,
+     "totalSeconds": 8.24,
      "workloadSharePercent": 6.11
     },
     {
@@ -1234,8 +1294,8 @@
      "category": "surveillance",
      "count": 2,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.12,
-     "totalSeconds": 10.24,
+     "localizedSingleTaskSec": 5.15,
+     "totalSeconds": 10.3,
      "workloadSharePercent": 7.63
     },
     {
@@ -1245,7 +1305,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.19,
+     "localizedSingleTaskSec": 8.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1256,7 +1316,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.36,
+     "localizedSingleTaskSec": 15.45,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1267,8 +1327,8 @@
      "category": "communication",
      "count": 2,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.29,
-     "totalSeconds": 24.58,
+     "localizedSingleTaskSec": 12.36,
+     "totalSeconds": 24.72,
      "workloadSharePercent": 18.32
     },
     {
@@ -1278,7 +1338,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.24,
+     "localizedSingleTaskSec": 10.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1289,8 +1349,8 @@
      "category": "communication",
      "count": 1,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.19,
-     "totalSeconds": 8.19,
+     "localizedSingleTaskSec": 8.24,
+     "totalSeconds": 8.24,
      "workloadSharePercent": 6.11
     },
     {
@@ -1300,8 +1360,8 @@
      "category": "coordination",
      "count": 3,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.36,
-     "totalSeconds": 46.08,
+     "localizedSingleTaskSec": 15.45,
+     "totalSeconds": 46.35,
      "workloadSharePercent": 34.35
     },
     {
@@ -1311,8 +1371,8 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.43,
-     "totalSeconds": 18.43,
+     "localizedSingleTaskSec": 18.54,
+     "totalSeconds": 18.54,
      "workloadSharePercent": 13.74
     },
     {
@@ -1322,8 +1382,8 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.43,
-     "totalSeconds": 18.43,
+     "localizedSingleTaskSec": 18.54,
+     "totalSeconds": 18.54,
      "workloadSharePercent": 13.74
     },
     {
@@ -1333,7 +1393,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.48,
+     "localizedSingleTaskSec": 20.6,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1344,7 +1404,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.48,
+     "localizedSingleTaskSec": 20.6,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1355,7 +1415,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.6,
+     "localizedSingleTaskSec": 25.75,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1366,19 +1426,29 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.38,
+     "localizedSingleTaskSec": 16.48,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 134.14,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 134.93,
      "availableCapacitySec": 3600.0,
-     "atwiPercent": 3.73,
-     "atwiPercentChuaKep": 3.73,
+     "atwiPercent": 3.75,
+     "atwiPercentChuaKep": 3.75,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 134.93,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 3.75,
+     "atwiPercentChuaKep": 3.75,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -1394,7 +1464,7 @@
    "conflictCount": 0,
    "spawns": 0,
    "exits": 1,
-   "totalLocalizedLoadSec": 60.72,
+   "totalLocalizedLoadSec": 60.9,
    "availableCapacitySec": 3600.0,
    "atwiPercent": 1.69,
    "atwiPercentChuaKep": 1.69,
@@ -1407,8 +1477,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.05,
-     "totalSeconds": 4.05,
+     "localizedSingleTaskSec": 4.06,
+     "totalSeconds": 4.06,
      "workloadSharePercent": 6.67
     },
     {
@@ -1418,8 +1488,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.06,
-     "totalSeconds": 5.06,
+     "localizedSingleTaskSec": 5.07,
+     "totalSeconds": 5.07,
      "workloadSharePercent": 8.33
     },
     {
@@ -1429,7 +1499,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1440,7 +1510,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
+     "localizedSingleTaskSec": 15.22,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1451,7 +1521,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.14,
+     "localizedSingleTaskSec": 12.18,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1462,7 +1532,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.12,
+     "localizedSingleTaskSec": 10.15,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1473,7 +1543,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1484,9 +1554,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
-     "totalSeconds": 15.18,
-     "workloadSharePercent": 25.0
+     "localizedSingleTaskSec": 15.22,
+     "totalSeconds": 15.22,
+     "workloadSharePercent": 24.99
     },
     {
      "taskDefinitionId": "task-cross-sector-coord",
@@ -1495,9 +1565,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-runway-sequence",
@@ -1506,9 +1576,9 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-weather-deviation",
@@ -1517,7 +1587,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1528,7 +1598,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1539,7 +1609,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.3,
+     "localizedSingleTaskSec": 25.37,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -1550,16 +1620,26 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.19,
+     "localizedSingleTaskSec": 16.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 60.73,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 60.89,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.69,
+     "atwiPercentChuaKep": 1.69,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 60.89,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.69,
      "atwiPercentChuaKep": 1.69,
@@ -1741,8 +1821,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -1925,8 +2015,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -2109,8 +2209,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -2293,8 +2403,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -2477,8 +2597,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -2661,8 +2791,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -2845,8 +2985,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -3029,8 +3179,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -3213,8 +3373,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -3397,8 +3567,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -3581,8 +3761,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -3765,8 +3955,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -3949,8 +4149,18 @@
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 0.0,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 0.0,
+     "atwiPercentChuaKep": 0.0,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
      "totalSeconds": 0.0,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 0.0,
@@ -3970,10 +4180,10 @@
    "conflictCount": 0,
    "spawns": 1,
    "exits": 0,
-   "totalLocalizedLoadSec": 80.96,
+   "totalLocalizedLoadSec": 81.2,
    "availableCapacitySec": 3600.0,
-   "atwiPercent": 2.25,
-   "atwiPercentChuaKep": 2.25,
+   "atwiPercent": 2.26,
+   "atwiPercentChuaKep": 2.26,
    "band": "normal",
    "taskResults": [
     {
@@ -3983,8 +4193,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.05,
-     "totalSeconds": 4.05,
+     "localizedSingleTaskSec": 4.06,
+     "totalSeconds": 4.06,
      "workloadSharePercent": 5.0
     },
     {
@@ -3994,9 +4204,9 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.06,
-     "totalSeconds": 5.06,
-     "workloadSharePercent": 6.25
+     "localizedSingleTaskSec": 5.07,
+     "totalSeconds": 5.07,
+     "workloadSharePercent": 6.24
     },
     {
      "taskDefinitionId": "task-conflict-check",
@@ -4005,7 +4215,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4016,7 +4226,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
+     "localizedSingleTaskSec": 15.22,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4027,8 +4237,8 @@
      "category": "communication",
      "count": 1,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.14,
-     "totalSeconds": 12.14,
+     "localizedSingleTaskSec": 12.18,
+     "totalSeconds": 12.18,
      "workloadSharePercent": 15.0
     },
     {
@@ -4038,7 +4248,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.12,
+     "localizedSingleTaskSec": 10.15,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4049,8 +4259,8 @@
      "category": "communication",
      "count": 1,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
-     "totalSeconds": 8.1,
+     "localizedSingleTaskSec": 8.12,
+     "totalSeconds": 8.12,
      "workloadSharePercent": 10.0
     },
     {
@@ -4060,9 +4270,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
-     "totalSeconds": 15.18,
-     "workloadSharePercent": 18.75
+     "localizedSingleTaskSec": 15.22,
+     "totalSeconds": 15.22,
+     "workloadSharePercent": 18.74
     },
     {
      "taskDefinitionId": "task-cross-sector-coord",
@@ -4071,8 +4281,8 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
      "workloadSharePercent": 22.5
     },
     {
@@ -4082,8 +4292,8 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
      "workloadSharePercent": 22.5
     },
     {
@@ -4093,7 +4303,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4104,7 +4314,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4115,7 +4325,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.3,
+     "localizedSingleTaskSec": 25.37,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4126,19 +4336,29 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.19,
+     "localizedSingleTaskSec": 16.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 80.97,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 81.19,
      "availableCapacitySec": 3600.0,
-     "atwiPercent": 2.25,
-     "atwiPercentChuaKep": 2.25,
+     "atwiPercent": 2.26,
+     "atwiPercentChuaKep": 2.26,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 81.19,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 2.26,
+     "atwiPercentChuaKep": 2.26,
      "band": "normal",
      "hasMappedTasks": true
     }
@@ -4154,7 +4374,7 @@
    "conflictCount": 0,
    "spawns": 0,
    "exits": 1,
-   "totalLocalizedLoadSec": 60.72,
+   "totalLocalizedLoadSec": 60.9,
    "availableCapacitySec": 3600.0,
    "atwiPercent": 1.69,
    "atwiPercentChuaKep": 1.69,
@@ -4167,8 +4387,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 4.0,
-     "localizedSingleTaskSec": 4.05,
-     "totalSeconds": 4.05,
+     "localizedSingleTaskSec": 4.06,
+     "totalSeconds": 4.06,
      "workloadSharePercent": 6.67
     },
     {
@@ -4178,8 +4398,8 @@
      "category": "surveillance",
      "count": 1,
      "baseEffortSec": 5.0,
-     "localizedSingleTaskSec": 5.06,
-     "totalSeconds": 5.06,
+     "localizedSingleTaskSec": 5.07,
+     "totalSeconds": 5.07,
      "workloadSharePercent": 8.33
     },
     {
@@ -4189,7 +4409,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4200,7 +4420,7 @@
      "category": "conflict_monitoring",
      "count": 0,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
+     "localizedSingleTaskSec": 15.22,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4211,7 +4431,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 12.0,
-     "localizedSingleTaskSec": 12.14,
+     "localizedSingleTaskSec": 12.18,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4222,7 +4442,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 10.0,
-     "localizedSingleTaskSec": 10.12,
+     "localizedSingleTaskSec": 10.15,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4233,7 +4453,7 @@
      "category": "communication",
      "count": 0,
      "baseEffortSec": 8.0,
-     "localizedSingleTaskSec": 8.1,
+     "localizedSingleTaskSec": 8.12,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4244,9 +4464,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 15.0,
-     "localizedSingleTaskSec": 15.18,
-     "totalSeconds": 15.18,
-     "workloadSharePercent": 25.0
+     "localizedSingleTaskSec": 15.22,
+     "totalSeconds": 15.22,
+     "workloadSharePercent": 24.99
     },
     {
      "taskDefinitionId": "task-cross-sector-coord",
@@ -4255,9 +4475,9 @@
      "category": "coordination",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-runway-sequence",
@@ -4266,9 +4486,9 @@
      "category": "planning",
      "count": 1,
      "baseEffortSec": 18.0,
-     "localizedSingleTaskSec": 18.22,
-     "totalSeconds": 18.22,
-     "workloadSharePercent": 30.01
+     "localizedSingleTaskSec": 18.27,
+     "totalSeconds": 18.27,
+     "workloadSharePercent": 30.0
     },
     {
      "taskDefinitionId": "task-weather-deviation",
@@ -4277,7 +4497,7 @@
      "category": "weather",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4288,7 +4508,7 @@
      "category": "military_sua",
      "count": 0,
      "baseEffortSec": 20.0,
-     "localizedSingleTaskSec": 20.24,
+     "localizedSingleTaskSec": 20.3,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4299,7 +4519,7 @@
      "category": "system",
      "count": 0,
      "baseEffortSec": 25.0,
-     "localizedSingleTaskSec": 25.3,
+     "localizedSingleTaskSec": 25.37,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     },
@@ -4310,16 +4530,26 @@
      "category": "airport_surface",
      "count": 0,
      "baseEffortSec": 16.0,
-     "localizedSingleTaskSec": 16.19,
+     "localizedSingleTaskSec": 16.24,
      "totalSeconds": 0.0,
      "workloadSharePercent": 0.0
     }
    ],
    "positionResults": [
     {
-     "positionId": "pos-vvrg-ctr",
-     "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-     "totalSeconds": 60.73,
+     "positionId": "pos-vvrg-ctr-ec",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+     "totalSeconds": 60.89,
+     "availableCapacitySec": 3600.0,
+     "atwiPercent": 1.69,
+     "atwiPercentChuaKep": 1.69,
+     "band": "normal",
+     "hasMappedTasks": true
+    },
+    {
+     "positionId": "pos-vvrg-ctr-plc",
+     "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+     "totalSeconds": 60.89,
      "availableCapacitySec": 3600.0,
      "atwiPercent": 1.69,
      "atwiPercentChuaKep": 1.69,
@@ -4331,39 +4561,71 @@
  ],
  "positions": [
   {
-   "positionId": "pos-vvrg-ctr",
-   "positionName": "Trực điều hành TWR Rạch Giá (toàn CTR)",
-   "positionNameEn": "Rach Gia TWR Controller (whole CTR)",
-   "description": "01 KSVKL dam nhiem TOAN BO khu vuc kiem soat tai san (CTR) Rach Gia, tu khi tau bay vao CTR den khi ha canh -- bao gom giam sat, phat hien xung dot, huan lenh dan dat/do cao/toc do, sap xep thu tu cat ha canh va hiep dong chuyen giao. San Rach Gia CHUA co du lieu so do mat dat nen pha lan khong mo phong duoc; phan tai AIRPORT_SURFACE_FEEDBACK se bang 0 cho toi khi co du lieu taxi/gate that.",
+   "positionId": "pos-vvrg-ctr-ec",
+   "positionName": "KSVKL điều hành CTR Rạch Giá — EC",
+   "positionNameEn": "Rạch Giá CTR controller (single position) (Executive Controller)",
+   "description": "Một kiểm soát viên phụ trách toàn bộ CTR Rạch Giá, điều hành tàu bay từ khi vào CTR đến khi hạ cánh — theo quy định người dùng xác nhận 24/12/2026 cho các sân bay lẻ (VVCT và VVTH được xếp vào nhóm này ngày 26/12/2026). Một người làm cả phần TWR lẫn APP nên mang bộ mã tác vụ PLC cộng thêm RUNWAY_SEQUENCE. Không gán AIRPORT_SURFACE_FEEDBACK vì phạm vi quy định dừng ở lúc hạ cánh, không gồm di chuyển mặt đất. Vi tri EC: nguoi dung xac nhan 26/12/2026 rang MOI vi tri truc deu co EC va PLC. Theo quy dinh 24/12/2026, o cac dai KSKL nho cong viec cua EC va PLC NHU NHAU nen hai vi tri mang cung bo ma tac vu — truoc do cau hinh chi co 01 vi tri va 01 KSVKL, do la doc nham cau 'cong viec cua EC va PLC nhu nhau' thanh 'mot nguoi lam ca hai'. Bo ma tac vu da chia lai 26/12/2026 theo dung dinh nghia nguoi dung: EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. Truoc do PLC mang bo ma = EC + HANDOFF_COORD + CROSS_SECTOR_COORD, tuc PLC van vector tau bay va cap huan lenh do cao — sai ban chat phan cong. Them 27/12/2026 theo xac nhan cua chuyen gia van hanh: KSVKL dai kiem soat tai san ngoai nhin man hinh giam sat con phai NHIN DUONG CHC. Don gia (baseEffortSec) dang la 0,0 va KHONG phai mot uoc luong — chua co nguon nao cho thoi luong thuc te, nen ma nay chua dong gop gi vao ATWI. Cung chua co luat suy ra so lan trong atwi_analyzer.py vi chua xac dinh duoc pham vi \"tau bay trong tam nhin duong CHC\" tu du lieu vet bay. Cho den khi co ca hai, moi con so cua vi tri nay van la CAN DUOI.",
    "atcoCount": 1,
    "taskCodes": [
-    "SURV_SCAN",
-    "TRAFFIC_COUNT_MONITOR",
-    "CONFLICT_CHECK",
-    "STCA_RESPONSE",
-    "VECTOR_OR_DIRECT",
     "ALTITUDE_CHANGE",
-    "SPEED_CONTROL",
-    "HANDOFF_COORD",
+    "CONFLICT_CHECK",
     "CROSS_SECTOR_COORD",
-    "RUNWAY_SEQUENCE",
-    "WEATHER_DEVIATION",
+    "HANDOFF_COORD",
     "MILITARY_COORD",
+    "RUNWAY_SEQUENCE",
+    "RUNWAY_VISUAL_SCAN",
+    "SPEED_CONTROL",
+    "STCA_RESPONSE",
+    "SURV_SCAN",
     "SYSTEM_DEGRADED",
-    "AIRPORT_SURFACE_FEEDBACK"
+    "TRAFFIC_COUNT_MONITOR",
+    "VECTOR_OR_DIRECT",
+    "WEATHER_DEVIATION"
    ],
    "hasMappedTasks": true,
-   "totalLocalizedLoadSec": 665.04,
+   "totalLocalizedLoadSec": 667.68,
    "availableCapacitySec": 82800.0,
-   "overallAtwiPercent": 0.8,
-   "overallAtwiPercentChuaKep": 0.8,
+   "overallAtwiPercent": 0.81,
+   "overallAtwiPercentChuaKep": 0.81,
    "overallBand": "normal",
-   "peakAtwiPercent": 3.73,
-   "peakAtwiPercentChuaKep": 3.73,
+   "peakAtwiPercent": 3.75,
+   "peakAtwiPercentChuaKep": 3.75,
+   "peakTimeLabel": "07:00"
+  },
+  {
+   "positionId": "pos-vvrg-ctr-plc",
+   "positionName": "KSVKL điều hành CTR Rạch Giá — PLC",
+   "positionNameEn": "Rạch Giá CTR controller (single position) (Planning Controller)",
+   "description": "Một kiểm soát viên phụ trách toàn bộ CTR Rạch Giá, điều hành tàu bay từ khi vào CTR đến khi hạ cánh — theo quy định người dùng xác nhận 24/12/2026 cho các sân bay lẻ (VVCT và VVTH được xếp vào nhóm này ngày 26/12/2026). Một người làm cả phần TWR lẫn APP nên mang bộ mã tác vụ PLC cộng thêm RUNWAY_SEQUENCE. Không gán AIRPORT_SURFACE_FEEDBACK vì phạm vi quy định dừng ở lúc hạ cánh, không gồm di chuyển mặt đất. Vi tri PLC: nguoi dung xac nhan 26/12/2026 rang MOI vi tri truc deu co EC va PLC. Theo quy dinh 24/12/2026, o cac dai KSKL nho cong viec cua EC va PLC NHU NHAU nen hai vi tri mang cung bo ma tac vu — truoc do cau hinh chi co 01 vi tri va 01 KSVKL, do la doc nham cau 'cong viec cua EC va PLC nhu nhau' thanh 'mot nguoi lam ca hai'. Bo ma tac vu da chia lai 26/12/2026 theo dung dinh nghia nguoi dung: EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. Truoc do PLC mang bo ma = EC + HANDOFF_COORD + CROSS_SECTOR_COORD, tuc PLC van vector tau bay va cap huan lenh do cao — sai ban chat phan cong. Them 27/12/2026 theo xac nhan cua chuyen gia van hanh: KSVKL dai kiem soat tai san ngoai nhin man hinh giam sat con phai NHIN DUONG CHC. Don gia (baseEffortSec) dang la 0,0 va KHONG phai mot uoc luong — chua co nguon nao cho thoi luong thuc te, nen ma nay chua dong gop gi vao ATWI. Cung chua co luat suy ra so lan trong atwi_analyzer.py vi chua xac dinh duoc pham vi \"tau bay trong tam nhin duong CHC\" tu du lieu vet bay. Cho den khi co ca hai, moi con so cua vi tri nay van la CAN DUOI.",
+   "atcoCount": 1,
+   "taskCodes": [
+    "ALTITUDE_CHANGE",
+    "CONFLICT_CHECK",
+    "CROSS_SECTOR_COORD",
+    "HANDOFF_COORD",
+    "MILITARY_COORD",
+    "RUNWAY_SEQUENCE",
+    "RUNWAY_VISUAL_SCAN",
+    "SPEED_CONTROL",
+    "STCA_RESPONSE",
+    "SURV_SCAN",
+    "SYSTEM_DEGRADED",
+    "TRAFFIC_COUNT_MONITOR",
+    "VECTOR_OR_DIRECT",
+    "WEATHER_DEVIATION"
+   ],
+   "hasMappedTasks": true,
+   "totalLocalizedLoadSec": 667.68,
+   "availableCapacitySec": 82800.0,
+   "overallAtwiPercent": 0.81,
+   "overallAtwiPercentChuaKep": 0.81,
+   "overallBand": "normal",
+   "peakAtwiPercent": 3.75,
+   "peakAtwiPercentChuaKep": 3.75,
    "peakTimeLabel": "07:00"
   }
  ],
  "scenarioIcao": "VVRG",
  "warnings": [],
- "generatedAt": "2026-12-26T09:20:53.980624Z"
+ "generatedAt": "2026-12-28T09:55:11.184642Z"
 }
