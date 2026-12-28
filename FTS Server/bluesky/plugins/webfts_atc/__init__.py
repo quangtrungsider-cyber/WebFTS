@@ -74,6 +74,26 @@ def init_plugin():
     """
     WebftsAtc()
 
+    # Bo phat hien xung dot co LOC BAO GIA (tau bay mat dat, pheu tiep can
+    # chot, CHC song song). Dang ky qua co che `replaceable` cua BlueSky nen
+    # KHONG dung vao mot tep loi nao — xem dau `safety_net_cd.py`.
+    #
+    # Boc try/except va KHONG de loi lan ra: mot truc trac o day khong duoc
+    # phep chan ca plugin, va cang khong duoc chan engine. Hong thi lui ve
+    # `StateBased` goc — bao gia tro lai nhung he thong van chay.
+    # `bs` nhap TRONG ham: tep nay chua nhap bluesky o pham vi module, va goi
+    # ten chua nhap trong khoi `except` thi chinh khoi do lai no ra NameError
+    # — loi se lan ra dung cho ma try/except dinh chan.
+    import bluesky as bs
+    try:
+        from .safety_net_cd import _dang_ky
+        lop = _dang_ky()
+        bs.stack.stack(f"ECHO [webfts_atc] Safety Net: dung {lop.__name__} "
+                       f"(loc bao gia tau bay mat dat).")
+    except Exception as e:                                   # noqa: BLE001
+        bs.stack.stack(f"ECHO [webfts_atc] KHONG bat duoc Safety Net ({e}); "
+                       f"giu bo phat hien xung dot goc.")
+
     config = {
         "plugin_name": "WEBFTS_ATC",
         "plugin_type": "sim",
