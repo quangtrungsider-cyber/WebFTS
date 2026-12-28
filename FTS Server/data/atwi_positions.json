@@ -48,23 +48,20 @@
     "icao": "VVPQ",
     "name": "Trực điều hành APP",
     "nameEn": "APP Executive (Tactical)",
-    "description": "Điều hành chiến thuật tiếp cận Phú Quốc (CONOPS APP Phú Quốc, mục 5.5.1) -- giám sát, huấn lệnh tốc độ/độ cao/hướng bay, phát hiện xung đột.",
+    "description": "Điều hành chiến thuật tiếp cận Phú Quốc (CONOPS APP Phú Quốc, mục 5.5.1) -- giám sát, huấn lệnh tốc độ/độ cao/hướng bay, phát hiện xung đột. Bo ma tac vu chia lai 28/12/2026 theo dung chot 26/12/2026: EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. Truoc do vi tri dieu hanh con mang ba ma hiep dong (MILITARY_COORD, SYSTEM_DEGRADED, TRAFFIC_COUNT_MONITOR) trong khi pos-vvpq-app-coord chi co hai ma -- phan cong lech khoi chot, nay da chuyen ba ma do sang vi tri hiep dong.",
     "taskCodes": [
-      "SURV_SCAN",
-      "TRAFFIC_COUNT_MONITOR",
-      "CONFLICT_CHECK",
-      "STCA_RESPONSE",
-      "VECTOR_OR_DIRECT",
       "ALTITUDE_CHANGE",
+      "CONFLICT_CHECK",
       "SPEED_CONTROL",
-      "WEATHER_DEVIATION",
-      "MILITARY_COORD",
-      "SYSTEM_DEGRADED"
+      "STCA_RESPONSE",
+      "SURV_SCAN",
+      "VECTOR_OR_DIRECT",
+      "WEATHER_DEVIATION"
     ],
     "atcoCount": 1,
     "source": "system_seed",
     "createdAt": "2026-08-03T17:42:32.627061Z",
-    "updatedAt": "2026-08-03T17:42:32.627061Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
     "nguon": "MANOP APP/TWR Tan Son Nhat -- DU THAO PB 06 (05/5/2026) bo sung phan khu kiem soat tiep can Phu Quoc, Chuong 2 muc \"Cac vi tri lam viec\": \"+ 01 vi tri dieu hanh APP PQ; + 01 vi tri hiep dong APP PQ\". Hai vi tri dat tai tang 4 toa nha ATCC Ho Chi Minh, thuoc kip truc APP Phu Quoc, KHONG cung nguoi voi TWR Phu Quoc. Co so phap ly vien dan: Quyet dinh 1699/CHK-QLHDB ngay 31/3/2026 (CONOPS vung troi trung tan APP Phu Quoc) va Quyet dinh 2878/QD-QLB ngay 20/4/2026 (De an thiet lap phan khu). CANH BAO TRANG THAI: so quyet dinh phe chuan PB 06 con de trong trong ban thao -- phan APP PQ CHUA duoc phe chuan."
   },
   {
@@ -72,15 +69,18 @@
     "icao": "VVPQ",
     "name": "Trực hiệp đồng APP",
     "nameEn": "APP Coordination/Handoff",
-    "description": "Phối hợp/chuyển giao của APP Phú Quốc (CONOPS APP Phú Quốc, mục 5.5.1) -- chuyển giao với ACC HCM, ACC Phnom Penh, TWR và các phân khu lân cận.",
+    "description": "Phối hợp/chuyển giao của APP Phú Quốc (CONOPS APP Phú Quốc, mục 5.5.1) -- chuyển giao với ACC HCM, ACC Phnom Penh, TWR và các phân khu lân cận. Bo ma tac vu chia lai 28/12/2026 theo dung chot 26/12/2026: EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. Nhan them MILITARY_COORD, SYSTEM_DEGRADED, TRAFFIC_COUNT_MONITOR tu pos-vvpq-app-exec cho du 05 ma hiep dong -- truoc do vi tri nay chi co hai ma.",
     "taskCodes": [
+      "CROSS_SECTOR_COORD",
       "HANDOFF_COORD",
-      "CROSS_SECTOR_COORD"
+      "MILITARY_COORD",
+      "SYSTEM_DEGRADED",
+      "TRAFFIC_COUNT_MONITOR"
     ],
     "atcoCount": 1,
     "source": "system_seed",
     "createdAt": "2026-08-03T17:42:32.627061Z",
-    "updatedAt": "2026-08-03T17:42:32.627061Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
     "nguon": "MANOP APP/TWR Tan Son Nhat -- DU THAO PB 06 (05/5/2026) bo sung phan khu kiem soat tiep can Phu Quoc, Chuong 2 muc \"Cac vi tri lam viec\": \"+ 01 vi tri dieu hanh APP PQ; + 01 vi tri hiep dong APP PQ\". Hai vi tri dat tai tang 4 toa nha ATCC Ho Chi Minh, thuoc kip truc APP Phu Quoc, KHONG cung nguoi voi TWR Phu Quoc. Co so phap ly vien dan: Quyet dinh 1699/CHK-QLHDB ngay 31/3/2026 (CONOPS vung troi trung tan APP Phu Quoc) va Quyet dinh 2878/QD-QLB ngay 20/4/2026 (De an thiet lap phan khu). CANH BAO TRANG THAI: so quyet dinh phe chuan PB 06 con de trong trong ban thao -- phan APP PQ CHUA duoc phe chuan."
   },
   {
@@ -337,7 +337,7 @@
   {
     "id": "pos-vvts-app-arr-ec",
     "icao": "VVTS",
-    "name": "Vi tri dieu hanh ARR TSN (EC)",
+    "name": "Vị trí điều hành ARR TSN (EC)",
     "nameEn": "ARR TSN Executive Controller (EC)",
     "description": "Phan khu ARR TSN (Kiem soat tau bay den Tan Son Nhat) cua co so kiem soat tiep can Tan Son Nhat. MANOP APP/TWR Tan Son Nhat, muc 2.6.2.1 \"Cac vi tri lam viec\" (nhan trang 2.6-1/2.6-2; ban PB05 hieu luc 15/12/2025, du thao PB6 T5.2026 bo sung TMC/Phu Quoc): \"APP TSN chia 03 phan khu: Arrival Tan Son Nhat (ARR TSN), Terminal (TMC TSN), Approach Phu Quoc (APP PQ) gom cac vi tri truc: + 01 vi tri truc Kip truong; + 01 vi tri dieu hanh ARR TSN; + 01 vi tri hiep dong ARR TSN; + 01 vi tri dieu hanh TMC TSN; + 01 vi tri hiep dong TMC TSN; ...\". Hai vi tri APP PQ thuoc Phu Quoc (VVPQ), khong thuoc vung troi TSN. Vung trach nhiem: phan khu kiem soat tau bay DEN — tang thap cua TMA. TSN (MANOP muc 4.1.2.1, PDF tr.90): \"Ranh gioi theo cau hinh dong phu thuoc vao huong duong CHC su dung\"; voi CHC 25L/R la tu 1 500 FT den va bao gom 5 500 FT. Noi Bai (MANOP muc 4.1.4, tr.50-51): \"Gioi han cao: tu 750m den 2300m. Gioi han ngang: la khu vuc duoc xac dinh boi duong noi cac diem: SONTA-SUDON-A1-A2\". Bo ma tac vu chia theo vai (chot 26/12/2026): EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. MANOP goi hai vai nay la \"KSVKL dieu hanh\" va \"KSVKL hiep dong\" — dung ban chat phan cong, khong dung chu EC/PLC. CHUA TACH DUOC VUNG TRONG BO TINH: nguon vung troi cua du an (`FTS Server/data/vungtroi_20261221/ctr_tma_chuan.geojson` va `WebATM/static/data/vietnam_tma_app_control_areas.geojson`) chi co MOT da giac TMA cho moi san, khong co da giac con ARR/TMC. Ranh gioi ARR theo MANOP la dong theo huong CHC su dung (TSN) hoac theo duong SONTA-SUDON-A1-A2 (Noi Bai) — chua co trong du lieu. Vi vay toan bo tai trong TMA van don chung cho cum `<ICAO>-APP` roi chia deu cho 4 KSVKL; KHONG tu bia ranh gioi.",
     "taskCodes": [
@@ -360,7 +360,7 @@
   {
     "id": "pos-vvts-app-arr-plc",
     "icao": "VVTS",
-    "name": "Vi tri hiep dong ARR TSN (PLC)",
+    "name": "Vị trí hiệp đồng ARR TSN (PLC)",
     "nameEn": "ARR TSN Planning Controller (PLC)",
     "description": "Phan khu ARR TSN (Kiem soat tau bay den Tan Son Nhat) cua co so kiem soat tiep can Tan Son Nhat. MANOP APP/TWR Tan Son Nhat, muc 2.6.2.1 \"Cac vi tri lam viec\" (nhan trang 2.6-1/2.6-2; ban PB05 hieu luc 15/12/2025, du thao PB6 T5.2026 bo sung TMC/Phu Quoc): \"APP TSN chia 03 phan khu: Arrival Tan Son Nhat (ARR TSN), Terminal (TMC TSN), Approach Phu Quoc (APP PQ) gom cac vi tri truc: + 01 vi tri truc Kip truong; + 01 vi tri dieu hanh ARR TSN; + 01 vi tri hiep dong ARR TSN; + 01 vi tri dieu hanh TMC TSN; + 01 vi tri hiep dong TMC TSN; ...\". Hai vi tri APP PQ thuoc Phu Quoc (VVPQ), khong thuoc vung troi TSN. Vung trach nhiem: phan khu kiem soat tau bay DEN — tang thap cua TMA. TSN (MANOP muc 4.1.2.1, PDF tr.90): \"Ranh gioi theo cau hinh dong phu thuoc vao huong duong CHC su dung\"; voi CHC 25L/R la tu 1 500 FT den va bao gom 5 500 FT. Noi Bai (MANOP muc 4.1.4, tr.50-51): \"Gioi han cao: tu 750m den 2300m. Gioi han ngang: la khu vuc duoc xac dinh boi duong noi cac diem: SONTA-SUDON-A1-A2\". Bo ma tac vu chia theo vai (chot 26/12/2026): EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. MANOP goi hai vai nay la \"KSVKL dieu hanh\" va \"KSVKL hiep dong\" — dung ban chat phan cong, khong dung chu EC/PLC. CHUA TACH DUOC VUNG TRONG BO TINH: nguon vung troi cua du an (`FTS Server/data/vungtroi_20261221/ctr_tma_chuan.geojson` va `WebATM/static/data/vietnam_tma_app_control_areas.geojson`) chi co MOT da giac TMA cho moi san, khong co da giac con ARR/TMC. Ranh gioi ARR theo MANOP la dong theo huong CHC su dung (TSN) hoac theo duong SONTA-SUDON-A1-A2 (Noi Bai) — chua co trong du lieu. Vi vay toan bo tai trong TMA van don chung cho cum `<ICAO>-APP` roi chia deu cho 4 KSVKL; KHONG tu bia ranh gioi.",
     "taskCodes": [
@@ -381,7 +381,7 @@
   {
     "id": "pos-vvts-app-tmc-ec",
     "icao": "VVTS",
-    "name": "Vi tri dieu hanh TMC TSN (EC)",
+    "name": "Vị trí điều hành TMC TSN (EC)",
     "nameEn": "TMC TSN Executive Controller (EC)",
     "description": "Phan khu TMC TSN (Kiem soat tiep can Tan Son Nhat) cua co so kiem soat tiep can Tan Son Nhat. MANOP APP/TWR Tan Son Nhat, muc 2.6.2.1 \"Cac vi tri lam viec\" (nhan trang 2.6-1/2.6-2; ban PB05 hieu luc 15/12/2025, du thao PB6 T5.2026 bo sung TMC/Phu Quoc): \"APP TSN chia 03 phan khu: Arrival Tan Son Nhat (ARR TSN), Terminal (TMC TSN), Approach Phu Quoc (APP PQ) gom cac vi tri truc: + 01 vi tri truc Kip truong; + 01 vi tri dieu hanh ARR TSN; + 01 vi tri hiep dong ARR TSN; + 01 vi tri dieu hanh TMC TSN; + 01 vi tri hiep dong TMC TSN; ...\". Hai vi tri APP PQ thuoc Phu Quoc (VVPQ), khong thuoc vung troi TSN. Vung trach nhiem: phan khu kiem soat trung tan — toan bo TMA TRU phan ARR. TSN (MANOP muc 4.1.2.3, PDF tr.98): cung tron ban kinh 75 KM (40NM) tam dai TSH DVOR/DME, \"Gioi han cao: Tu do cao 1 500FT den va bao gom FL165\". Noi Bai (MANOP muc 4.1.4, tr.50-51): \"Gioi han cao: tu 750m den FL155, tru khu vuc trach nhiem cua phan khu kiem soat den. Gioi han ngang: ... vong tron ban kinh 75 km (40NM), tam la dai DVOR/DME NOB\". Bo ma tac vu chia theo vai (chot 26/12/2026): EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. MANOP goi hai vai nay la \"KSVKL dieu hanh\" va \"KSVKL hiep dong\" — dung ban chat phan cong, khong dung chu EC/PLC. CHUA TACH DUOC VUNG TRONG BO TINH: nguon vung troi cua du an (`FTS Server/data/vungtroi_20261221/ctr_tma_chuan.geojson` va `WebATM/static/data/vietnam_tma_app_control_areas.geojson`) chi co MOT da giac TMA cho moi san, khong co da giac con ARR/TMC. Ranh gioi ARR theo MANOP la dong theo huong CHC su dung (TSN) hoac theo duong SONTA-SUDON-A1-A2 (Noi Bai) — chua co trong du lieu. Vi vay toan bo tai trong TMA van don chung cho cum `<ICAO>-APP` roi chia deu cho 4 KSVKL; KHONG tu bia ranh gioi.",
     "taskCodes": [
@@ -404,7 +404,7 @@
   {
     "id": "pos-vvts-app-tmc-plc",
     "icao": "VVTS",
-    "name": "Vi tri hiep dong TMC TSN (PLC)",
+    "name": "Vị trí hiệp đồng TMC TSN (PLC)",
     "nameEn": "TMC TSN Planning Controller (PLC)",
     "description": "Phan khu TMC TSN (Kiem soat tiep can Tan Son Nhat) cua co so kiem soat tiep can Tan Son Nhat. MANOP APP/TWR Tan Son Nhat, muc 2.6.2.1 \"Cac vi tri lam viec\" (nhan trang 2.6-1/2.6-2; ban PB05 hieu luc 15/12/2025, du thao PB6 T5.2026 bo sung TMC/Phu Quoc): \"APP TSN chia 03 phan khu: Arrival Tan Son Nhat (ARR TSN), Terminal (TMC TSN), Approach Phu Quoc (APP PQ) gom cac vi tri truc: + 01 vi tri truc Kip truong; + 01 vi tri dieu hanh ARR TSN; + 01 vi tri hiep dong ARR TSN; + 01 vi tri dieu hanh TMC TSN; + 01 vi tri hiep dong TMC TSN; ...\". Hai vi tri APP PQ thuoc Phu Quoc (VVPQ), khong thuoc vung troi TSN. Vung trach nhiem: phan khu kiem soat trung tan — toan bo TMA TRU phan ARR. TSN (MANOP muc 4.1.2.3, PDF tr.98): cung tron ban kinh 75 KM (40NM) tam dai TSH DVOR/DME, \"Gioi han cao: Tu do cao 1 500FT den va bao gom FL165\". Noi Bai (MANOP muc 4.1.4, tr.50-51): \"Gioi han cao: tu 750m den FL155, tru khu vuc trach nhiem cua phan khu kiem soat den. Gioi han ngang: ... vong tron ban kinh 75 km (40NM), tam la dai DVOR/DME NOB\". Bo ma tac vu chia theo vai (chot 26/12/2026): EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. MANOP goi hai vai nay la \"KSVKL dieu hanh\" va \"KSVKL hiep dong\" — dung ban chat phan cong, khong dung chu EC/PLC. CHUA TACH DUOC VUNG TRONG BO TINH: nguon vung troi cua du an (`FTS Server/data/vungtroi_20261221/ctr_tma_chuan.geojson` va `WebATM/static/data/vietnam_tma_app_control_areas.geojson`) chi co MOT da giac TMA cho moi san, khong co da giac con ARR/TMC. Ranh gioi ARR theo MANOP la dong theo huong CHC su dung (TSN) hoac theo duong SONTA-SUDON-A1-A2 (Noi Bai) — chua co trong du lieu. Vi vay toan bo tai trong TMA van don chung cho cum `<ICAO>-APP` roi chia deu cho 4 KSVKL; KHONG tu bia ranh gioi.",
     "taskCodes": [
@@ -482,7 +482,7 @@
   {
     "id": "pos-vvnb-app-arr-ec",
     "icao": "VVNB",
-    "name": "Vi tri dieu hanh ARR Noi Bai (EC)",
+    "name": "Vị trí điều hành ARR Nội Bài (EC)",
     "nameEn": "ARR Noi Bai Executive Controller (EC)",
     "description": "Phan khu ARR Noi Bai (Kiem soat den) cua co so kiem soat tiep can Noi Bai. MANOP APP/TWR Noi Bai PB04 (QD 934/QD-CHK ngay 23/4/2024), muc 2.2.1 \"Khi khong co hoat dong bay hon hop HKDD-Quan su\" (tr.12, nhan II-1): \"1) Kip truc APP Noi Bai: + 01 vi tri Truc Kip truong; + 01 vi tri KSVKL truc dieu hanh TMC; + 01 vi tri KSVKL truc dieu hanh ARR; + 01 vi tri KSVKL truc hiep dong; + 01 vi tri KSVKL khai thac AMAN/DMAN\". LECH CAN BIET: MANOP Noi Bai chi bo tri 01 vi tri hiep dong DUNG CHUNG cho ca TMC lan ARR (muc 2.6.4 \"KSVKL hiep dong\", tr.23, khong co hau to TMC/ARR), tuc 3 KSVKL chu khong phai 4. Cau hinh nay theo CHOT CUA NGUOI DUNG 26/12/2026 (moi phan khu mot cap EC+PLC), KHONG theo nguyen van MANOP — can xac nhan lai. Vung trach nhiem: phan khu kiem soat tau bay DEN — tang thap cua TMA. TSN (MANOP muc 4.1.2.1, PDF tr.90): \"Ranh gioi theo cau hinh dong phu thuoc vao huong duong CHC su dung\"; voi CHC 25L/R la tu 1 500 FT den va bao gom 5 500 FT. Noi Bai (MANOP muc 4.1.4, tr.50-51): \"Gioi han cao: tu 750m den 2300m. Gioi han ngang: la khu vuc duoc xac dinh boi duong noi cac diem: SONTA-SUDON-A1-A2\". Bo ma tac vu chia theo vai (chot 26/12/2026): EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. MANOP goi hai vai nay la \"KSVKL dieu hanh\" va \"KSVKL hiep dong\" — dung ban chat phan cong, khong dung chu EC/PLC. CHUA TACH DUOC VUNG TRONG BO TINH: nguon vung troi cua du an (`FTS Server/data/vungtroi_20261221/ctr_tma_chuan.geojson` va `WebATM/static/data/vietnam_tma_app_control_areas.geojson`) chi co MOT da giac TMA cho moi san, khong co da giac con ARR/TMC. Ranh gioi ARR theo MANOP la dong theo huong CHC su dung (TSN) hoac theo duong SONTA-SUDON-A1-A2 (Noi Bai) — chua co trong du lieu. Vi vay toan bo tai trong TMA van don chung cho cum `<ICAO>-APP` roi chia deu cho 4 KSVKL; KHONG tu bia ranh gioi.",
     "taskCodes": [
@@ -526,7 +526,7 @@
   {
     "id": "pos-vvnb-app-tmc-ec",
     "icao": "VVNB",
-    "name": "Vi tri dieu hanh TMC Noi Bai (EC)",
+    "name": "Vị trí điều hành TMC Nội Bài (EC)",
     "nameEn": "TMC Noi Bai Executive Controller (EC)",
     "description": "Phan khu TMC Noi Bai (Kiem soat trung tan) cua co so kiem soat tiep can Noi Bai. MANOP APP/TWR Noi Bai PB04 (QD 934/QD-CHK ngay 23/4/2024), muc 2.2.1 \"Khi khong co hoat dong bay hon hop HKDD-Quan su\" (tr.12, nhan II-1): \"1) Kip truc APP Noi Bai: + 01 vi tri Truc Kip truong; + 01 vi tri KSVKL truc dieu hanh TMC; + 01 vi tri KSVKL truc dieu hanh ARR; + 01 vi tri KSVKL truc hiep dong; + 01 vi tri KSVKL khai thac AMAN/DMAN\". LECH CAN BIET: MANOP Noi Bai chi bo tri 01 vi tri hiep dong DUNG CHUNG cho ca TMC lan ARR (muc 2.6.4 \"KSVKL hiep dong\", tr.23, khong co hau to TMC/ARR), tuc 3 KSVKL chu khong phai 4. Cau hinh nay theo CHOT CUA NGUOI DUNG 26/12/2026 (moi phan khu mot cap EC+PLC), KHONG theo nguyen van MANOP — can xac nhan lai. Vung trach nhiem: phan khu kiem soat trung tan — toan bo TMA TRU phan ARR. TSN (MANOP muc 4.1.2.3, PDF tr.98): cung tron ban kinh 75 KM (40NM) tam dai TSH DVOR/DME, \"Gioi han cao: Tu do cao 1 500FT den va bao gom FL165\". Noi Bai (MANOP muc 4.1.4, tr.50-51): \"Gioi han cao: tu 750m den FL155, tru khu vuc trach nhiem cua phan khu kiem soat den. Gioi han ngang: ... vong tron ban kinh 75 km (40NM), tam la dai DVOR/DME NOB\". Bo ma tac vu chia theo vai (chot 26/12/2026): EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. MANOP goi hai vai nay la \"KSVKL dieu hanh\" va \"KSVKL hiep dong\" — dung ban chat phan cong, khong dung chu EC/PLC. CHUA TACH DUOC VUNG TRONG BO TINH: nguon vung troi cua du an (`FTS Server/data/vungtroi_20261221/ctr_tma_chuan.geojson` va `WebATM/static/data/vietnam_tma_app_control_areas.geojson`) chi co MOT da giac TMA cho moi san, khong co da giac con ARR/TMC. Ranh gioi ARR theo MANOP la dong theo huong CHC su dung (TSN) hoac theo duong SONTA-SUDON-A1-A2 (Noi Bai) — chua co trong du lieu. Vi vay toan bo tai trong TMA van don chung cho cum `<ICAO>-APP` roi chia deu cho 4 KSVKL; KHONG tu bia ranh gioi.",
     "taskCodes": [
@@ -549,7 +549,7 @@
   {
     "id": "pos-vvdb-ctr-ec",
     "icao": "VVDB",
-    "name": "KSVKL dieu hanh CTR Dien Bien — EC",
+    "name": "KSVKL điều hành CTR Điện Biên — EC",
     "nameEn": "Dien Bien CTR controller (single position) (Executive Controller)",
     "description": "Mot vi tri truc phu trach toan bo CTR Dien Bien, dieu hanh tau bay tu khi vao CTR den khi ha canh — theo quy dinh nguoi dung xac nhan 24/12/2026 cho 13 san le. SUA 26/12/2026: truoc do VVDB bi khai y het cang quoc te (5 vi tri gcu/twr-ec/twr-plc/app-ec/app-plc), khien Dien Bien voi 2 chuyen bay/ngay co bien che ngang Da Nang; nguoi dung chi ra \"dien bien sao lai ngoi chung mam voi DN, CR, PQ vay\". Day la LOI khai bao, vi chinh quy dinh 24/12/2026 da xep VVDB vao nhom 13 san le. O cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don, Quyet dinh 853/QD-CHK) nen hai vi tri mang CUNG bo ma tac vu, gom ca RUNWAY_SEQUENCE vi mot nguoi lam ca phan TWR lan APP. Khong gan AIRPORT_SURFACE_FEEDBACK vi pham vi quy dinh dung o luc ha canh, khong gom di chuyen mat dat — dong thoi VVDB CHUA co du lieu so do mat dat. He qua: hai dong `VVDB-TWR` va `VVDB-APP` bien mat (VVDB khong con hai nhom vi tri); rieng `VVDB-APP` von la dong \"khong do duoc\" vi khong co da giac vung tiep can nao cho Dien Bien. Them 27/12/2026 theo xac nhan cua chuyen gia van hanh: KSVKL dai kiem soat tai san ngoai nhin man hinh giam sat con phai NHIN DUONG CHC. Don gia (baseEffortSec) dang la 0,0 va KHONG phai mot uoc luong — chua co nguon nao cho thoi luong thuc te, nen ma nay chua dong gop gi vao ATWI. Cung chua co luat suy ra so lan trong atwi_analyzer.py vi chua xac dinh duoc pham vi \"tau bay trong tam nhin duong CHC\" tu du lieu vet bay. Cho den khi co ca hai, moi con so cua vi tri nay van la CAN DUOI.",
     "taskCodes": [
@@ -578,7 +578,7 @@
   {
     "id": "pos-vvdb-ctr-plc",
     "icao": "VVDB",
-    "name": "KSVKL dieu hanh CTR Dien Bien — PLC",
+    "name": "KSVKL điều hành CTR Điện Biên — PLC",
     "nameEn": "Dien Bien CTR controller (single position) (Planning Controller)",
     "description": "Mot vi tri truc phu trach toan bo CTR Dien Bien, dieu hanh tau bay tu khi vao CTR den khi ha canh — theo quy dinh nguoi dung xac nhan 24/12/2026 cho 13 san le. SUA 26/12/2026: truoc do VVDB bi khai y het cang quoc te (5 vi tri gcu/twr-ec/twr-plc/app-ec/app-plc), khien Dien Bien voi 2 chuyen bay/ngay co bien che ngang Da Nang; nguoi dung chi ra \"dien bien sao lai ngoi chung mam voi DN, CR, PQ vay\". Day la LOI khai bao, vi chinh quy dinh 24/12/2026 da xep VVDB vao nhom 13 san le. O cac dai KSKL nho, cong viec cua EC va PLC NHU NHAU (dan chung: MANOP Van Don, Quyet dinh 853/QD-CHK) nen hai vi tri mang CUNG bo ma tac vu, gom ca RUNWAY_SEQUENCE vi mot nguoi lam ca phan TWR lan APP. Khong gan AIRPORT_SURFACE_FEEDBACK vi pham vi quy dinh dung o luc ha canh, khong gom di chuyen mat dat — dong thoi VVDB CHUA co du lieu so do mat dat. He qua: hai dong `VVDB-TWR` va `VVDB-APP` bien mat (VVDB khong con hai nhom vi tri); rieng `VVDB-APP` von la dong \"khong do duoc\" vi khong co da giac vung tiep can nao cho Dien Bien. Them 27/12/2026 theo xac nhan cua chuyen gia van hanh: KSVKL dai kiem soat tai san ngoai nhin man hinh giam sat con phai NHIN DUONG CHC. Don gia (baseEffortSec) dang la 0,0 va KHONG phai mot uoc luong — chua co nguon nao cho thoi luong thuc te, nen ma nay chua dong gop gi vao ATWI. Cung chua co luat suy ra so lan trong atwi_analyzer.py vi chua xac dinh duoc pham vi \"tau bay trong tam nhin duong CHC\" tu du lieu vet bay. Cho den khi co ca hai, moi con so cua vi tri nay van la CAN DUOI.",
     "taskCodes": [
@@ -1363,26 +1363,20 @@
     "icao": "VVCI",
     "name": "KSVKL phân khu tiếp cận Cát Bi – Vân Đồn (Cát Bi) — EC",
     "nameEn": "Cat Bi - Van Don APP sub-unit (Cát Bi) (Executive Controller)",
-    "description": "Trung tam tiep can tai san Cat Bi. VUNG TROI TIEP CAN BAO GOM CA hai san bay Cat Bi VA Van Don — nguoi dung xac nhan 27/12/2026. Vi vay toan bo tai vung tiep can cua CA HAI san deu thuoc ve APP Cat Bi, KHONG chia doi. Cat Bi co APP 2 KSVKL + TWR 2 KSVKL = 4. Van Don CHI co mot vi tri TWR (2 KSVKL), khong co vi tri tiep can rieng.",
+    "description": "Trung tam tiep can tai san Cat Bi. VUNG TROI TIEP CAN BAO GOM CA hai san bay Cat Bi VA Van Don — nguoi dung xac nhan 27/12/2026. Vi vay toan bo tai vung tiep can cua CA HAI san deu thuoc ve APP Cat Bi, KHONG chia doi. Cat Bi co APP 2 KSVKL + TWR 2 KSVKL = 4. Van Don CHI co mot vi tri TWR (2 KSVKL), khong co vi tri tiep can rieng. Bo ma tac vu chia lai 28/12/2026 theo dung chot 26/12/2026: EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. Truoc do cap APP Cat Bi mang bo ma Y HET NHAU (13 ma = EC + PLC + RUNWAY_SEQUENCE) nen moi tac vu bi dem o CA HAI vi tri. Bo luon RUNWAY_SEQUENCE: tai sap xep thu tu cat/ha canh da tinh o cap TWR Cat Bi, de o day nua la dem hai lan.",
     "taskCodes": [
       "ALTITUDE_CHANGE",
       "CONFLICT_CHECK",
-      "CROSS_SECTOR_COORD",
-      "HANDOFF_COORD",
-      "MILITARY_COORD",
-      "RUNWAY_SEQUENCE",
       "SPEED_CONTROL",
       "STCA_RESPONSE",
       "SURV_SCAN",
-      "SYSTEM_DEGRADED",
-      "TRAFFIC_COUNT_MONITOR",
       "VECTOR_OR_DIRECT",
       "WEATHER_DEVIATION"
     ],
     "atcoCount": 1,
     "source": "user_2026_12_26_ec_plc",
     "createdAt": "2026-12-26T00:00:00Z",
-    "updatedAt": "2026-12-27T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
     "nhom": "phan_khu_tiep_can",
     "nguon": "Tai lieu khai thac (Operations Manual) Co so kiem soat tiep can va Dai kiem soat tai san bay Cat Bi, ma TLKT.QLBMB-APP/TWR CBI, phien ban 01 sua doi 00, ngay hieu luc 16/4/2026, muc 2.8.2.1 \"Cac vi tri lam viec\" -- tach bach ca APP lan TWR, moi ben 01 vi tri truc dieu hanh + 01 vi tri truc hiep dong. Moc chuyen doi khai thac chinh thuc tu 00h00 UTC ngay 16/4/2026 theo cong van 1016/CHK-QLHDB ngay 02/03/2026. CANH BAO TRANG THAI: ban trong kho la DU THAO cua Phong Khong luu (TLHDKT-APP-TWR-Cat-bi---PKL-12-3-26.docx), o 'Ngay ban hanh' con de trong -- CHUA KY BAN HANH."
   },
@@ -1391,33 +1385,25 @@
     "icao": "VVCI",
     "name": "KSVKL phân khu tiếp cận Cát Bi – Vân Đồn (Cát Bi) — PLC",
     "nameEn": "Cat Bi - Van Don APP sub-unit (Cát Bi) (Planning Controller)",
-    "description": "Trung tam tiep can tai san Cat Bi. VUNG TROI TIEP CAN BAO GOM CA hai san bay Cat Bi VA Van Don — nguoi dung xac nhan 27/12/2026. Vi vay toan bo tai vung tiep can cua CA HAI san deu thuoc ve APP Cat Bi, KHONG chia doi. Cat Bi co APP 2 KSVKL + TWR 2 KSVKL = 4. Van Don CHI co mot vi tri TWR (2 KSVKL), khong co vi tri tiep can rieng.",
+    "description": "Trung tam tiep can tai san Cat Bi. VUNG TROI TIEP CAN BAO GOM CA hai san bay Cat Bi VA Van Don — nguoi dung xac nhan 27/12/2026. Vi vay toan bo tai vung tiep can cua CA HAI san deu thuoc ve APP Cat Bi, KHONG chia doi. Cat Bi co APP 2 KSVKL + TWR 2 KSVKL = 4. Van Don CHI co mot vi tri TWR (2 KSVKL), khong co vi tri tiep can rieng. Bo ma tac vu chia lai 28/12/2026 theo dung chot 26/12/2026: EC = DIEU HANH BAY, PLC = HIEP DONG VOI CAC DON VI LIEN QUAN. Truoc do cap APP Cat Bi mang bo ma Y HET NHAU (13 ma = EC + PLC + RUNWAY_SEQUENCE) nen moi tac vu bi dem o CA HAI vi tri. Bo luon RUNWAY_SEQUENCE: tai sap xep thu tu cat/ha canh da tinh o cap TWR Cat Bi, de o day nua la dem hai lan.",
     "taskCodes": [
-      "ALTITUDE_CHANGE",
-      "CONFLICT_CHECK",
       "CROSS_SECTOR_COORD",
       "HANDOFF_COORD",
       "MILITARY_COORD",
-      "RUNWAY_SEQUENCE",
-      "SPEED_CONTROL",
-      "STCA_RESPONSE",
-      "SURV_SCAN",
       "SYSTEM_DEGRADED",
-      "TRAFFIC_COUNT_MONITOR",
-      "VECTOR_OR_DIRECT",
-      "WEATHER_DEVIATION"
+      "TRAFFIC_COUNT_MONITOR"
     ],
     "atcoCount": 1,
     "source": "user_2026_12_26_ec_plc",
     "createdAt": "2026-12-26T00:00:00Z",
-    "updatedAt": "2026-12-27T00:00:00Z",
+    "updatedAt": "2026-12-28T00:00:00Z",
     "nhom": "phan_khu_tiep_can",
     "nguon": "Tai lieu khai thac (Operations Manual) Co so kiem soat tiep can va Dai kiem soat tai san bay Cat Bi, ma TLKT.QLBMB-APP/TWR CBI, phien ban 01 sua doi 00, ngay hieu luc 16/4/2026, muc 2.8.2.1 \"Cac vi tri lam viec\" -- tach bach ca APP lan TWR, moi ben 01 vi tri truc dieu hanh + 01 vi tri truc hiep dong. Moc chuyen doi khai thac chinh thuc tu 00h00 UTC ngay 16/4/2026 theo cong van 1016/CHK-QLHDB ngay 02/03/2026. CANH BAO TRANG THAI: ban trong kho la DU THAO cua Phong Khong luu (TLHDKT-APP-TWR-Cat-bi---PKL-12-3-26.docx), o 'Ngay ban hanh' con de trong -- CHUA KY BAN HANH."
   },
   {
     "id": "pos-vvvd-twr-ec",
     "icao": "VVVD",
-    "name": "Truc dieu hanh TWR Van Don",
+    "name": "Trực điều hành TWR Vân Đồn",
     "nameEn": "Van Don TWR Executive Controller",
     "description": "Dai kiem soat tai san Van Don. Van Don CHI co mot vi tri truc la TWR (EC + PLC = 2 KSVKL) — nguoi dung xac nhan 27/12/2026. Vung tiep can cua Van Don thuoc Trung tam tiep can tai san CAT BI, nen tai tiep can tinh vao VVCI-APP chu khong tinh o day. TRUOC DO cau hinh khai nham Van Don co vi tri tiep can rieng (pos-vvvd-app-phankhu-*). Them 27/12/2026 theo xac nhan cua chuyen gia van hanh: KSVKL dai kiem soat tai san ngoai nhin man hinh giam sat con phai NHIN DUONG CHC. Don gia (baseEffortSec) dang la 0,0 va KHONG phai mot uoc luong — chua co nguon nao cho thoi luong thuc te, nen ma nay chua dong gop gi vao ATWI. Cung chua co luat suy ra so lan trong atwi_analyzer.py vi chua xac dinh duoc pham vi \"tau bay trong tam nhin duong CHC\" tu du lieu vet bay. Cho den khi co ca hai, moi con so cua vi tri nay van la CAN DUOI.",
     "taskCodes": [
@@ -1441,7 +1427,7 @@
   {
     "id": "pos-vvvd-twr-plc",
     "icao": "VVVD",
-    "name": "Truc hiep dong TWR Van Don",
+    "name": "Trực hiệp đồng TWR Vân Đồn",
     "nameEn": "Van Don TWR Planning Controller",
     "description": "Dai kiem soat tai san Van Don. Van Don CHI co mot vi tri truc la TWR (EC + PLC = 2 KSVKL) — nguoi dung xac nhan 27/12/2026. Vung tiep can cua Van Don thuoc Trung tam tiep can tai san CAT BI, nen tai tiep can tinh vao VVCI-APP chu khong tinh o day. TRUOC DO cau hinh khai nham Van Don co vi tri tiep can rieng (pos-vvvd-app-phankhu-*).",
     "taskCodes": [
@@ -1945,7 +1931,7 @@
   {
     "id": "pos-vvci-twr-ec",
     "icao": "VVCI",
-    "name": "Truc dieu hanh TWR Cat Bi",
+    "name": "Trực điều hành TWR Cát Bi",
     "nameEn": "Cat Bi TWR Executive Controller",
     "description": "Trung tam tiep can tai san Cat Bi. VUNG TROI TIEP CAN BAO GOM CA hai san bay Cat Bi VA Van Don — nguoi dung xac nhan 27/12/2026. Vi vay toan bo tai vung tiep can cua CA HAI san deu thuoc ve APP Cat Bi, KHONG chia doi. Cat Bi co APP 2 KSVKL + TWR 2 KSVKL = 4. Van Don CHI co mot vi tri TWR (2 KSVKL), khong co vi tri tiep can rieng. Them 27/12/2026 theo xac nhan cua chuyen gia van hanh: KSVKL dai kiem soat tai san ngoai nhin man hinh giam sat con phai NHIN DUONG CHC. Don gia (baseEffortSec) dang la 0,0 va KHONG phai mot uoc luong — chua co nguon nao cho thoi luong thuc te, nen ma nay chua dong gop gi vao ATWI. Cung chua co luat suy ra so lan trong atwi_analyzer.py vi chua xac dinh duoc pham vi \"tau bay trong tam nhin duong CHC\" tu du lieu vet bay. Cho den khi co ca hai, moi con so cua vi tri nay van la CAN DUOI.",
     "taskCodes": [
@@ -1969,7 +1955,7 @@
   {
     "id": "pos-vvci-twr-plc",
     "icao": "VVCI",
-    "name": "Truc hiep dong TWR Cat Bi",
+    "name": "Trực hiệp đồng TWR Cát Bi",
     "nameEn": "Cat Bi TWR Planning Controller",
     "description": "Trung tam tiep can tai san Cat Bi. VUNG TROI TIEP CAN BAO GOM CA hai san bay Cat Bi VA Van Don — nguoi dung xac nhan 27/12/2026. Vi vay toan bo tai vung tiep can cua CA HAI san deu thuoc ve APP Cat Bi, KHONG chia doi. Cat Bi co APP 2 KSVKL + TWR 2 KSVKL = 4. Van Don CHI co mot vi tri TWR (2 KSVKL), khong co vi tri tiep can rieng.",
     "taskCodes": [
@@ -1989,7 +1975,7 @@
   {
     "id": "pos-vvlt-twr-ec",
     "icao": "VVLT",
-    "name": "Truc dieu hanh TWR Long Thanh",
+    "name": "Trực điều hành TWR Long Thành",
     "nameEn": "Long Thanh TWR Executive Controller",
     "description": "Dai kiem soat tai san (TWR) Long Thanh. Long Thanh CHI co vi tri truc TWR (EC + PLC = 2 KSVKL) -- Tai lieu khai thac TLKT.QLBMN-LT muc 2.8.2.1 bo tri kip truc dieu hanh bay toi thieu 03 vi tri gom 01 kip truong + 01 dieu hanh + 01 hiep dong. Long Thanh KHONG cung cap dich vu kiem soat tiep can: phan khu \"ARR Long Thanh\" thuoc APP Tan Son Nhat, nen tai vung tiep can tinh vao VVTS-APP chu KHONG tinh o day (giong het tien le Van Don - Cat Bi). Khu vuc trach nhiem: CTR Long Thanh -- da giac khep kin LT04 10d44'23\"N 106d54'23\"E, LT01 10d40'19\"N 106d57'22\"E, LT02 10d49'45\"N 107d10'32\"E, AS26 10d53'49\"N 107d07'33\"E; tu mat dat/nuoc den va bao gom 2500 FT; vung troi loai C. Chuyen giao voi ARR Long Thanh hoan tat khi TWR Long Thanh thuc hien \"ASSUME\" o cu ly 8NM-12NM tren truc canh nam (TLKT tr.165). Khai thac 01 duong CHC 05R/23L.",
     "taskCodes": [
@@ -2015,7 +2001,7 @@
   {
     "id": "pos-vvlt-twr-plc",
     "icao": "VVLT",
-    "name": "Truc hiep dong TWR Long Thanh",
+    "name": "Trực hiệp đồng TWR Long Thành",
     "nameEn": "Long Thanh TWR Planning Controller",
     "description": "Dai kiem soat tai san (TWR) Long Thanh. Long Thanh CHI co vi tri truc TWR (EC + PLC = 2 KSVKL) -- Tai lieu khai thac TLKT.QLBMN-LT muc 2.8.2.1 bo tri kip truc dieu hanh bay toi thieu 03 vi tri gom 01 kip truong + 01 dieu hanh + 01 hiep dong. Long Thanh KHONG cung cap dich vu kiem soat tiep can: phan khu \"ARR Long Thanh\" thuoc APP Tan Son Nhat, nen tai vung tiep can tinh vao VVTS-APP chu KHONG tinh o day (giong het tien le Van Don - Cat Bi). Khu vuc trach nhiem: CTR Long Thanh -- da giac khep kin LT04 10d44'23\"N 106d54'23\"E, LT01 10d40'19\"N 106d57'22\"E, LT02 10d49'45\"N 107d10'32\"E, AS26 10d53'49\"N 107d07'33\"E; tu mat dat/nuoc den va bao gom 2500 FT; vung troi loai C. Chuyen giao voi ARR Long Thanh hoan tat khi TWR Long Thanh thuc hien \"ASSUME\" o cu ly 8NM-12NM tren truc canh nam (TLKT tr.165). Khai thac 01 duong CHC 05R/23L.",
     "taskCodes": [
@@ -2037,7 +2023,7 @@
   {
     "id": "pos-vvcm-ctr-ec",
     "icao": "VVCM",
-    "name": "KSVKL dieu hanh CTR Ca Mau — EC",
+    "name": "KSVKL điều hành CTR Cà Mau — EC",
     "nameEn": "Ca Mau CTR controller (single position) (EC)",
     "description": "Mot kiem soat vien phu trach toan bo CTR Ca Mau, dieu hanh tau bay tu khi vao CTR den khi ha canh -- theo quyet dinh cua nguoi dung 27/12/2026 (\"CM giong nhu Can tho\") va quy dinh 24/12/2026 cho cac san bay le. Mot nguoi lam ca phan TWR lan APP nen mang day du bo ma tac vu. Khong gan AIRPORT_SURFACE_FEEDBACK vi pham vi quy dinh dung o luc ha canh, khong gom di chuyen mat dat; San Ca Mau cung chua co du lieu so do mat dat nen pha lan khong mo phong duoc. Theo quy dinh 24/12/2026, o cac dai KSKL nho cong viec cua EC va PLC NHU NHAU nen hai vi tri mang cung bo ma tac vu. Tai lieu khai thac Ca Mau PB 04 (da ky, hieu luc 18/12/2026) DOC LAP XAC NHAN con so nay: muc 2.8.2.1 bo tri dung 02 vi tri -- 01 dieu hanh (kiem quan ly kip truc) + 01 hiep dong.",
     "taskCodes": [
@@ -2066,7 +2052,7 @@
   {
     "id": "pos-vvcm-ctr-plc",
     "icao": "VVCM",
-    "name": "KSVKL dieu hanh CTR Ca Mau — PLC",
+    "name": "KSVKL điều hành CTR Cà Mau — PLC",
     "nameEn": "Ca Mau CTR controller (single position) (PLC)",
     "description": "Mot kiem soat vien phu trach toan bo CTR Ca Mau, dieu hanh tau bay tu khi vao CTR den khi ha canh -- theo quyet dinh cua nguoi dung 27/12/2026 (\"CM giong nhu Can tho\") va quy dinh 24/12/2026 cho cac san bay le. Mot nguoi lam ca phan TWR lan APP nen mang day du bo ma tac vu. Khong gan AIRPORT_SURFACE_FEEDBACK vi pham vi quy dinh dung o luc ha canh, khong gom di chuyen mat dat; San Ca Mau cung chua co du lieu so do mat dat nen pha lan khong mo phong duoc. Theo quy dinh 24/12/2026, o cac dai KSKL nho cong viec cua EC va PLC NHU NHAU nen hai vi tri mang cung bo ma tac vu. Tai lieu khai thac Ca Mau PB 04 (da ky, hieu luc 18/12/2026) DOC LAP XAC NHAN con so nay: muc 2.8.2.1 bo tri dung 02 vi tri -- 01 dieu hanh (kiem quan ly kip truc) + 01 hiep dong.",
     "taskCodes": [

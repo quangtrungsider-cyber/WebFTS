@@ -20,9 +20,13 @@ deu ghi ro nguon va do tin cay:
   ACC HCM     : atwi_acc/atwi_vvhm_acc_hcm.json -- KHONG danh gia duoc.
   01 san con lai (Ca Mau): khong co kich ban -> khong danh gia duoc.
 
-CANH BAO VE CON SO ATWI: cac gia tri dinh trong bang duoc tinh TRUOC khi nguoi
-dung sua bien che (26-27/12/2026), tuc mau so cu. Chung CHUA duoc tinh lai.
-Phai chay lai chuoi `_atwi_mang_21122026.py` -> tep nay truoc khi trich dan so.
+CON SO ATWI DA TINH LAI 28/12/2026. Truoc do cac gia tri dinh trong bang duoc
+tinh TRUOC khi nguoi dung sua bien che (26-27/12/2026), tuc con mau so cu. Dot
+28/12 da chay lai du chuoi `_atwi_mang_21122026.py` -> tep nay, nen bang hien
+tai phan anh dung bien che da chot VA ban sua bo ma theo vai cua APP Cat Bi /
+APP Phu Quoc (go no ky thuat `LECH_VAI_DA_BIET` trong
+tests/test_atwi_vi_tri_ksvkl.py). Moi lan sua atwi_positions.json deu phai chay
+lai dung chuoi do, neu khong bang se lech am tham voi du lieu goc.
 
 LUU Y KHI DOC: ba nguon dung CUA SO khac nhau (60 phut vs 5 phut) va DU LIEU
 VAO khac nhau (tep kich ban vs vet bay mo phong vs vet bay ADS-B that), nen
@@ -238,7 +242,7 @@ def main() -> None:
     dong.sort(key=lambda x: (not x["danh_gia_duoc"],
                              -(x.get("atwi_gop_dinh") or 0)))
     kq = {
-        "ngay_lap": "2026-12-26",
+        "ngay_lap": "2026-12-28",
         "tong_so_co_so": len(dong),
         "danh_gia_duoc": sum(1 for x in dong if x["danh_gia_duoc"]),
         "khong_danh_gia_duoc": sum(1 for x in dong if not x["danh_gia_duoc"]),

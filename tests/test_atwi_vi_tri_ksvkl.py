@@ -4,8 +4,19 @@ Doc thang file du lieu va tu tinh lai tu dau -- KHONG dung lai bat ky ham nao
 cua bo sinh du lieu. Muc dich: bat loi that, khong phai chung minh bo sinh tu
 nhat quan voi chinh no.
 
-LICH SU SUA TEP NAY (27/12/2026) -- doc truoc khi sua tiep
----------------------------------------------------------
+LICH SU SUA TEP NAY (27-28/12/2026) -- doc truoc khi sua tiep
+-------------------------------------------------------------
+28/12/2026 -- GO HET `LECH_VAI_DA_BIET`. Danh sach do GHIM ba vi tri chua ap bo
+ma theo vai (`pos-vvci-app-phankhu-ec`, `pos-vvci-app-phankhu-plc`,
+`pos-vvpq-app-exec`), duoc mien tru trong hai phep kiem ve bo ma theo vai. Ca ba
+DA DUOC SUA, va bao cao ATWI cua VVCI/VVPQ da sinh lai cung dot. Danh sach rong
+nen GO HAN ca hang so lan phep kiem ghim no, thay vi de `LECH_VAI_DA_BIET = {}`:
+`parametrize` tren danh sach rong sinh ra mot test BI SKIP, ma test bi skip la
+test chet (cung ly do da viet trong chinh phep kiem do). Bay gio hai phep kiem
+`test_ec_khong_mang_ma_hiep_dong_va_nguoc_lai` va
+`test_chi_dai_san_moi_nhin_duong_chc` chay tren MOI vi tri, khong con ngoai le --
+chat hon truoc. Them vi tri lech moi se do ngay o day.
+
 Ban dau tep nay khoa mo hinh "01 KSVKL lam ca hai vai o dai nho"
 (`atcoCount: 1`, moi co so le DUNG 01 vi tri). Nguoi dung DA BAC BO mo hinh do:
 cau "o cac dai KSKL nho cong viec cua EC va PLC NHU NHAU" (quy dinh 24/12/2026)
@@ -120,31 +131,6 @@ PLC_LOI = {
 }
 # Chi dai kiem soat tai san moi co hai ma nay
 CHI_DAI_SAN = {"RUNWAY_SEQUENCE", "RUNWAY_VISUAL_SCAN"}
-
-# NO KY THUAT DA BIET, ghi nhan 27/12/2026 -- KHONG phai ngoai le vinh vien.
-# Ba vi tri nay chua duoc ap bo ma theo vai khi nguoi dung chot 26/12/2026; cac
-# co so khac (VVCR, VVDN, VVTS, VVNB, ACC) thi da ap. Chung dang DEM TRUNG tai.
-# KHONG sua trong dot nay vi se lam lech so lieu ATWI cua VVCI/VVPQ so voi cac
-# bao cao da sinh (FTS Server/scenario/BaoCao_ATWI_28CoSo.md va cac tep
-# atwi_* khac) -- phai sinh lai bao cao cung luc, la mot viec rieng.
-# Phep kiem duoi day GHIM dung ba vi tri nay: them vi tri lech moi se do, ma
-# SUA xong mot trong ba cung se do (de buoc go khoi danh sach).
-LECH_VAI_DA_BIET = {
-    "pos-vvci-app-phankhu-ec": (
-        "Cap APP Cat Bi mang bo ma Y HET NHAU (13 ma) -- vai EC/PLC chua duoc "
-        "tach. Ngoai ra con mang RUNWAY_SEQUENCE trong khi VVCI DA co cap TWR "
-        "rieng cung mang ma do -> tai sap xep thu tu cat/ha canh bi dem 2 lan."
-    ),
-    "pos-vvci-app-phankhu-plc": (
-        "Nhu tren -- hai ban ghi giong het nhau nen tai cua ca hai vai bi dem "
-        "day du o CA HAI vi tri."
-    ),
-    "pos-vvpq-app-exec": (
-        "Vi tri dieu hanh APP Phu Quoc mang them 3 ma hiep dong "
-        "(MILITARY_COORD, SYSTEM_DEGRADED, TRAFFIC_COUNT_MONITOR) trong khi "
-        "pos-vvpq-app-coord chi co 2 ma -- phan cong lech khoi chot 26/12/2026."
-    ),
-}
 
 
 @pytest.fixture(scope="module")
@@ -667,11 +653,11 @@ def test_ec_khong_mang_ma_hiep_dong_va_nguoc_lai(vi_tri):
     CROSS_SECTOR_COORD, tuc PLC van vector tau bay va cap huan lenh do cao --
     sai ban chat phan cong, va lam tai bi dem hai lan.
     Dai le (nhom san_le) duoc MIEN: quy dinh 24/12/2026 noi ro o dai nho cong
-    viec cua EC va PLC NHU NHAU.
+    viec cua EC va PLC NHU NHAU. Ngoai mien tru do, phep kiem nay KHONG con
+    ngoai le nao ke tu 28/12/2026 -- xem `LICH SU SUA TEP NAY` dau tep.
     """
     for p in vi_tri:
-        if (p.get("nhom") == "san_le" or not p["taskCodes"]
-                or p["id"] in LECH_VAI_DA_BIET):
+        if p.get("nhom") == "san_le" or not p["taskCodes"]:
             continue
         tv = set(p["taskCodes"])
         if p["id"].endswith("-ec") or p["id"].endswith("-exec"):
@@ -693,37 +679,12 @@ def test_chi_dai_san_moi_nhin_duong_chc(vi_tri):
     tai bi dem hai lan.
     """
     for p in vi_tri:
-        if not (set(p["taskCodes"]) & CHI_DAI_SAN) or p["id"] in LECH_VAI_DA_BIET:
+        if not (set(p["taskCodes"]) & CHI_DAI_SAN):
             continue
         assert "-app" not in p["id"] and p["icao"] not in ACC, (
             f"{p['id']} mang ma dai san ({sorted(set(p['taskCodes']) & CHI_DAI_SAN)}) "
             f"nhung khong phai vi tri dai kiem soat tai san"
         )
-
-
-@pytest.mark.parametrize("pid", sorted(LECH_VAI_DA_BIET))
-def test_lech_vai_da_biet_van_dung_nhu_da_ghi(vi_tri, pid):
-    """GHIM no ky thuat: ba vi tri chua ap bo ma theo vai (chi tiet o
-    `LECH_VAI_DA_BIET`).
-
-    Phep kiem nay co chu dich DO khi no duoc sua xong -- luc do hay go muc do
-    khoi `LECH_VAI_DA_BIET` va sinh lai cac bao cao ATWI cua VVCI/VVPQ. Khong
-    dung `skip` vi test bi skip la test chet: no se khong bao gi khi ai do sua
-    hay lam hong them.
-    """
-    p = next((x for x in vi_tri if x["id"] == pid), None)
-    assert p is not None, (
-        f"{pid} khong con trong cau hinh -- neu da bo han thi go muc nay khoi "
-        f"LECH_VAI_DA_BIET"
-    )
-    tv = set(p["taskCodes"])
-    con_lech = bool(
-        (tv & PLC_LOI and tv & EC_LOI) or (tv & CHI_DAI_SAN and "-app" in pid)
-    )
-    assert con_lech, (
-        f"{pid} DA DUOC SUA (bo ma hien tai: {sorted(tv)}). Hay go no khoi "
-        f"LECH_VAI_DA_BIET va sinh lai bao cao ATWI cua co so nay."
-    )
 
 
 # ------------------------------------------------------------ pham vi
