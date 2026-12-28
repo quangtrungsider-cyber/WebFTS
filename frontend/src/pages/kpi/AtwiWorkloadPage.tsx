@@ -13,6 +13,7 @@ import {
   AtwiEvidenceLevel
 } from '../../types/atwi';
 import { atwiApi } from '../../services/atwiApi';
+import AtwiAssessmentPanel from './atwi/AtwiAssessmentPanel';
 import { recordingApi } from '../../services/recordingApi';
 import { scenarioFileApi } from '../../services/scenarioFileApi';
 import {
@@ -72,7 +73,10 @@ const AtwiWorkloadPage: React.FC = () => {
   const fmt = (iso?: string | null) => formatDateTime(iso, language);
 
   // Navigation & Tabs
-  const [activeTab, setActiveTab] = useState<string>('overview');
+  // Mo mac dinh o ket qua danh gia nhieu ngay: day la bang so cua ban bao cao
+  // da giao, cai nguoi dung can tra lai truoc tien. Cac tab quan tri mo hinh
+  // van giu nguyen.
+  const [activeTab, setActiveTab] = useState<string>('assessment');
 
   // Recording Analysis Tab States
   const [recordings, setRecordings] = useState<any[]>([]);
@@ -1235,6 +1239,10 @@ const AtwiWorkloadPage: React.FC = () => {
   ));
 
   const tabItems = [
+    // Dat TRUOC 'Tong quan': day la ket qua danh gia 46 co so x nhieu ngay,
+    // dung bang so cua ban bao cao da giao Tong giam doc. Truoc 27/12/2026
+    // giao dien khong co man hinh nao cho ket qua nay.
+    { id: 'assessment', label: t('atwi.tab.assessment') },
     { id: 'overview', label: t('atwi.tab.overview') },
     { id: 'evaluate', label: t('atwi.tab.evaluate') },
     { id: 'positions', label: t('atwi.tab.positions') },
@@ -1284,6 +1292,9 @@ const AtwiWorkloadPage: React.FC = () => {
       <Tabs items={tabItems} value={activeTab} onChange={setActiveTab} />
 
       {loading && <LoadingState />}
+
+      {/* TAB: ĐÁNH GIÁ NHIỀU NGÀY (46 cơ sở) */}
+      {activeTab === 'assessment' && <AtwiAssessmentPanel />}
 
       {/* TAB: TỔNG QUAN */}
       {!loading && activeTab === 'overview' && (

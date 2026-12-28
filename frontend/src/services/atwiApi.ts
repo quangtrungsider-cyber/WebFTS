@@ -4,7 +4,8 @@ import {
   AtwiCalculationInput,
   AtwiCalculationResult,
   AtwiModelStatus,
-  AtwiPosition
+  AtwiPosition,
+  AtwiAssessment
 } from '../types/atwi';
 
 const API_BASE = '/api/atwi';
@@ -240,6 +241,20 @@ export const atwiApi = {
       const data = await res.json().catch(() => ({}));
       throw new Error(data.error || 'Failed to delete controller position');
     }
+  },
+
+  /** Kết quả đánh giá ATWI nhiều ngày của 46 cơ sở.
+   *
+   *  Máy chủ đọc thẳng `bao_cao_atwi_thang11.tinh()` — ĐÚNG hàm đã sinh ra bản
+   *  báo cáo Word — nên mọi con số ở đây khớp bản in. Lần gọi đầu mất ~7 giây
+   *  (gộp 30 ngày × 16k dòng CSV), các lần sau lấy từ cache của máy chủ. */
+  getAtwiAssessment: async (): Promise<AtwiAssessment> => {
+    const res = await fetch(`${API_BASE}/assessment/thang11`);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.error || 'Failed to load ATWI multi-day assessment');
+    }
+    return res.json();
   }
 };
 

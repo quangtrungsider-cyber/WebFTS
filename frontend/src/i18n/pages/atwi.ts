@@ -26,15 +26,20 @@ export const atwi = {
     'atwi.warn.notApproved': 'Mô hình này đang được thẩm định hoặc đã ngừng sử dụng, chưa được phê duyệt cho báo cáo KPI chính thức.',
 
     // Mức tải
-    'atwi.band.normal': 'Thấp',
-    'atwi.band.watch': 'Trung bình',
-    'atwi.band.high': 'Cao',
-    'atwi.band.critical': 'Quá tải',
+    // Nhãn mức tải phải TRÙNG KHÍT với `TEN_MUC` trong
+    // `FTS Server/tools/bao_cao_atwi_thang11.py` — nguồn sinh bản báo cáo Word.
+    // Trước 27/12/2026 web ghi 'Thấp / Trung bình / Cao / Quá tải' còn bản in
+    // ghi 'Bình thường / Cần theo dõi / Tải cao / Nguy cấp': cùng một ngưỡng
+    // của cùng một mô hình mà hai tài liệu gọi tên khác nhau.
+    'atwi.band.normal': 'Bình thường',
+    'atwi.band.watch': 'Cần theo dõi',
+    'atwi.band.high': 'Tải cao',
+    'atwi.band.critical': 'Nguy cấp',
     'atwi.band.unknown': 'Chưa xác định',
     'atwi.bandDesc.normal': 'Tải trong ngưỡng theo dõi bình thường của mô hình.',
     'atwi.bandDesc.watch': 'Tải tăng cao. Xem lại độ phức tạp hoạt động bay và các tác vụ đóng góp.',
     'atwi.bandDesc.high': 'Tải cao. Xem lại giả định về nhu cầu, phân khu, sắp xếp thứ tự, hiệp đồng và phương thức.',
-    'atwi.bandDesc.critical': 'Quá tải. Cần phân tích chi tiết và biện pháp giảm tải.',
+    'atwi.bandDesc.critical': 'Nguy cấp. Cần phân tích chi tiết và biện pháp giảm tải.',
     'atwi.bandDesc.unknown': 'Chưa có mô tả.',
 
     // Trạng thái mô hình
@@ -348,6 +353,142 @@ export const atwi = {
     'atwi.err.statusTransition': 'Chuyển trạng thái thất bại.',
     'atwi.err.approve': 'Phê duyệt thất bại.',
     'atwi.err.retire': 'Ngừng sử dụng thất bại.',
+    // ==================================================================
+    // ĐÁNH GIÁ ATWI NHIỀU NGÀY — 46 cơ sở (tiền tố 'atwi.as.*')
+    // Khớp bản báo cáo docs/ATWI_ASSESSMENT_THANG11.md.
+    // ==================================================================
+    'atwi.tab.assessment': 'Đánh giá nhiều ngày',
+    'atwi.as.loading': 'Đang gộp kết quả nhiều ngày… lần đầu mất vài giây.',
+    'atwi.as.loadErrorTitle': 'Không đọc được kết quả đánh giá nhiều ngày',
+    'atwi.as.loadErrorHint': 'Kết quả nằm ở results/atwi_thang11/<ngày>/. Chạy "FTS Server/tools/tinh_atwi_moi_co_so.py" cho từng ngày rồi tải lại trang.',
+    'atwi.as.empty': 'Chưa có kết quả đánh giá ATWI nhiều ngày.',
+    'atwi.as.emptyHint': 'Mỗi ngày là một lần chạy mô phỏng riêng. Chạy bộ tính cho ít nhất một ngày trước khi xem màn hình này.',
+    'atwi.as.noValue': '—',
+    'atwi.as.noValueHint': 'Không đo được trên bản ghi này. Ô để trống, không quy về 0.',
+    'atwi.as.notMeasurable': 'Không đo được',
+    'atwi.as.notKpiTitle': 'Số liệu hỗ trợ quyết định, không phải số liệu KPI',
+    'atwi.as.notKpi': 'Mô hình {model} ({version}) đang ở trạng thái {status} và chưa được phê duyệt cho báo cáo KPI chính thức. Dùng để so sánh tương đối giữa các cơ sở và các khung giờ, không dùng làm con số tuyệt đối.',
+
+    // Phạm vi và độ tin cậy
+    'atwi.as.scopeTitle': 'Phạm vi và độ tin cậy — đọc trước khi dùng số',
+    'atwi.as.scopeSubtitle': '{label} · {units} cơ sở ({leaves} đơn vị lá)',
+    'atwi.as.stat.days': 'Số ngày',
+    'atwi.as.stat.units': 'Số cơ sở',
+    'atwi.as.stat.unitsHint': '{leaves} đơn vị lá (đã trừ dòng gộp của sân bay có tách nhánh)',
+    'atwi.as.stat.windows': 'Mẫu số cửa sổ 5 phút',
+    'atwi.as.stat.windowsHint': 'Mẫu số lịch {perDay} cửa sổ mỗi ngày; cơ sở đầy nhất có {actual} cửa sổ thật',
+    'atwi.as.stat.critical': 'Cơ sở chạm Nguy cấp',
+    'atwi.as.stat.criticalHint': 'trên {total} đơn vị lá, tính cả kỳ',
+    'atwi.as.stat.gap': 'Cơ sở thiếu vị trí trực',
+    'atwi.as.stat.gapHint': 'quy theo p95, so với biên chế hiện có',
+    'atwi.as.stat.notMeasured': 'Cơ sở không đo được',
+    'atwi.as.stat.notMeasuredHint': 'vẫn hiện dòng, ô số để trống kèm lý do',
+    'atwi.as.thresholds': 'Ngưỡng phân mức đọc từ mô hình: Bình thường < {n} % · Cần theo dõi < {w} % · Tải cao < {h} % · Nguy cấp ≥ {h} %.',
+    'atwi.as.singlePeakSummary': '{n}/{total} cơ sở có tỷ lệ đỉnh/trung bình vượt {threshold} lần: đỉnh là sự kiện đơn lẻ, không phản ánh tải thường xuyên. Các dòng đó được đánh dấu ở cột ATWI đỉnh.',
+    'atwi.as.singlePeakHint': 'Đỉnh/trung bình = {ratio}×, vượt ngưỡng {threshold}×. Đỉnh là sự kiện đơn lẻ, không phản ánh tải thường xuyên.',
+    'atwi.as.mergeWarnings': 'Cảnh báo khi gộp ({n})',
+    'atwi.as.source': 'Nguồn: {file} · bộ tính chạy lúc {at}. Giao diện đọc đúng hàm đã sinh ra bản báo cáo, không tính lại.',
+
+    // Bộ chọn phạm vi
+    'atwi.as.scope': 'Phạm vi',
+    'atwi.as.scopeAcc': 'ACC và phân khu ({n})',
+    'atwi.as.scopeAirports': 'Sân bay ({n})',
+    'atwi.as.scopeBranches': 'Vị trí trực TWR/APP ({n})',
+
+    // Bảng xếp hạng
+    'atwi.as.rank.title': 'Xếp hạng theo ATWI trung bình',
+    'atwi.as.rank.subtitle': 'Xếp theo ATWI trung bình (chính) và p95 (phụ). Cột đỉnh vẫn giữ vì là thông tin khai thác thật, nhưng không dùng để sắp thứ tự.',
+    'atwi.as.group.acc': 'ACC và phân khu ACC — {n} cơ sở, xếp theo ATWI trung bình giảm dần',
+    'atwi.as.group.accNote': 'Dòng "toàn ACC" là tải gộp của cả trung tâm; các phân khu bên dưới là đơn vị trực tiếp bố trí ca.',
+    'atwi.as.group.branches': 'Vị trí trực tách riêng trong sân bay — {n} vị trí, xếp theo ATWI trung bình giảm dần',
+    'atwi.as.group.branchesNote': 'TWR nhận tải trong vùng CTR (đài kiểm soát tại sân), APP nhận tải trong vùng TMA (kiểm soát tiếp cận). Gộp cả sân thì điểm nghẽn bị trung bình hoá.',
+    'atwi.as.group.staffing': 'Nhóm biên chế {ksvkl} KSVKL — {n} sân bay, xếp theo ATWI trung bình giảm dần',
+    'atwi.as.ksvklShort': 'KSVKL',
+    'atwi.as.col.unit': 'Cơ sở',
+    'atwi.as.col.mean': 'ATWI TB (%)',
+    'atwi.as.col.p95': 'p95 (%)',
+    'atwi.as.col.max': 'ATWI đỉnh (%)',
+    'atwi.as.col.peakRatio': 'đỉnh/TB',
+    'atwi.as.col.absLoad': 'Tải tuyệt đối (giờ công)',
+    'atwi.as.col.flights': 'Số chuyến',
+    'atwi.as.col.needed': 'KSVKL cần (p95)',
+    'atwi.as.col.gap': 'Thiếu hụt',
+    'atwi.as.col.peakAtVn': 'Giờ đỉnh VN',
+    'atwi.as.col.band': 'Mức tải',
+    'atwi.as.col.reason': 'Lý do không đo được',
+    'atwi.as.col.dailyRange': 'Dải TB theo ngày (%)',
+    'atwi.as.col.distribution': 'Phân bố mức tải',
+    'atwi.as.col.daysCritical': 'Số ngày chạm Nguy cấp',
+    'atwi.as.col.daysOver': 'Số ngày vượt ngưỡng',
+    'atwi.as.col.recurringHours': 'Khung giờ vượt thường xuyên',
+
+    // Chú giải tiêu đề cột — hiện khi di chuột. Người dùng hỏi 28/12/2026:
+    // "ko hiểu cột đỉnh/tb 4x là gì, các cột khác cũng ko hiểu". Mỗi chú giải
+    // nói RÕ CÔNG THỨC, vì bảng có bốn cột phần trăm nhìn na ná nhau mà ý nghĩa
+    // khác hẳn — và hai trong số đó từng bị dùng nhầm chỗ (xem đầu
+    // AtwiRankingTable.tsx: xếp hạng theo đỉnh đã làm hỏng một bản báo cáo).
+    'atwi.as.colHint.unit':
+      'Cơ sở điều hành bay. Huy hiệu “gộp” là dòng tổng của cả sân bay — không cộng dòng này với hai nhánh TWR/APP của chính nó. Bấm mũi tên để bung nhánh.',
+    'atwi.as.colHint.ksvkl':
+      'Số kiểm soát viên không lưu trực đồng thời, theo biên chế khai trong cấu hình vị trí trực. Đây là MẪU SỐ của mọi cột phần trăm, nên hai cơ sở khác biên chế thì phần trăm không so sánh thẳng được.',
+    'atwi.as.colHint.mean':
+      'Trung bình tỷ lệ nhu cầu/năng lực trên mọi cửa sổ 5 phút: Tải tuyệt đối ÷ (KSVKL × 24 giờ × số ngày). Mẫu số tính đủ 24 giờ kể cả ban đêm gần như trống, nên đây là CẬN DƯỚI, không dùng để định biên. Đây là cột dùng để xếp hạng.',
+    'atwi.as.colHint.p95':
+      'Mức mà 5 % số cửa sổ bận nhất vượt qua, tức khoảng 1,6 giờ mỗi ngày. Là trạng thái bận LẶP LẠI chứ không phải một lần duy nhất, nên đây mới là cơ sở định biên.',
+    'atwi.as.colHint.max':
+      'Cửa sổ 5 phút căng nhất trong cả kỳ — một sự kiện đơn lẻ. Giữ lại vì là thông tin khai thác thật, nhưng KHÔNG dùng để xếp hạng: ở cơ sở 2 KSVKL, một tàu bay duy nhất đã đẩy đỉnh lên hàng chục phần trăm.',
+    'atwi.as.colHint.peakRatio':
+      'Đỉnh cao gấp mấy lần ngày thường: ATWI đỉnh ÷ ATWI trung bình. Vượt {threshold}× thì đỉnh chỉ là sự kiện đơn lẻ, không phản ánh tải thường xuyên — những dòng đó được đánh dấu ở cột ATWI đỉnh.',
+    'atwi.as.colHint.absLoad':
+      'Tổng thời gian làm việc mà lưu lượng đòi hỏi, cộng dồn cả kỳ. Đây là đại lượng DUY NHẤT so sánh thẳng được giữa các cơ sở có biên chế khác nhau — các cột phần trăm thì không, vì mỗi nơi chia cho một mẫu số riêng.',
+    'atwi.as.colHint.flights':
+      'Tổng lần chuyến trong kỳ, đặt cạnh tải tuyệt đối để tự đối chiếu: tải × 3.600 ÷ số chuyến = số giây công mỗi lần chuyến.',
+    'atwi.as.colHint.needed':
+      'Số vị trí trực cần để đưa chỉ số về 100 % ở mức bận lặp lại: KSVKL × p95 ÷ 100. Quy đổi theo p95 chứ không theo đỉnh — theo đỉnh thì sẽ đề xuất thêm người cho sân chỉ có vài chuyến cả ngày.',
+    'atwi.as.colHint.gap':
+      'Phần thiếu so với biên chế hiện có: lớn hơn giữa 0 và (KSVKL cần − KSVKL hiện có). Gạch ngang nghĩa là không thiếu.',
+    'atwi.as.colHint.peakAtVn':
+      'Ngày và giờ của cửa sổ căng nhất, theo giờ Việt Nam (UTC+7).',
+    'atwi.as.colHint.band':
+      'Phân mức theo ATWI ĐỈNH, không theo trung bình. Đỉnh là chỉ số nhạy nhất với giả thiết về thời điểm hiệp đồng nên nhãn có thể xê dịch một bậc; thứ hạng theo trung bình thì vững.',
+    'atwi.as.colHint.reason':
+      'Chỉ có chữ khi cơ sở không đo được. Cơ sở không đo được VẪN giữ dòng trong bảng với ô số để trống kèm lý do — biến mất im lặng là kiểu hỏng khó phát hiện nhất.',
+
+    'atwi.as.windowsShort': 'cửa sổ 5 phút',
+    'atwi.as.chartScopeNote': 'Ba biểu đồ dưới đây chỉ gồm {shown} sân bay không tách vị trí trực. {hidden} sân có tách ({list}) nằm ở phạm vi "Vị trí trực TWR/APP": dòng gộp của chúng không phải đơn vị lá, để lại đây sẽ cộng trùng với chính hai nhánh của nó — và gộp cả sân thì điểm nghẽn bị trung bình hoá.',
+    'atwi.as.aggregate': 'gộp',
+    'atwi.as.aggregateHint': 'Dòng gộp của cả sân bay. Không phải đơn vị lá — không cộng dòng này với hai nhánh TWR/APP của chính nó.',
+    'atwi.as.expandBranches': 'Bung {n} vị trí trực TWR/APP',
+    'atwi.as.collapseBranches': 'Thu {n} vị trí trực TWR/APP',
+    'atwi.as.needsConfirm': 'Cơ sở có ít nhất một tham số cần xác nhận (giới hạn cao bỏ trống, sàn ghi là một khoảng, hoặc phải mượn của nguồn cũ).',
+    'atwi.as.gaugeHint': 'ATWI trung bình {value} %. Vạch trên thanh: {n} % (Cần theo dõi), {w} % (Tải cao), {h} % (Nguy cấp).',
+
+    // Nhiệt đồ cơ sở × 24 giờ
+    'atwi.as.hm.title': 'Nhiệt đồ cơ sở × 24 giờ',
+    'atwi.as.hm.subtitle': 'Cột ghi cả giờ Việt Nam (dòng trên) và giờ UTC (dòng dưới). Đây là bảng dùng để bố trí ca trực.',
+    'atwi.as.hm.metric': 'Đại lượng',
+    'atwi.as.hm.metricFreq': 'Tần suất vượt ngưỡng',
+    'atwi.as.hm.metricPeak': 'ATWI đỉnh trong giờ',
+    'atwi.as.hm.hourVn': 'Giờ Việt Nam (dòng trên) / giờ UTC (dòng dưới)',
+    'atwi.as.hm.legend': 'Chú giải:',
+    'atwi.as.hm.noData': 'không có dữ liệu',
+    'atwi.as.hm.notePeak': 'Mỗi ô là ATWI đỉnh của giờ đó trên cả kỳ — trả lời "giờ nào TỪNG căng nhất". Một giờ có đỉnh cao đúng một lần không đòi hỏi thêm người bằng một giờ vượt ngưỡng gần như mọi ngày: để xếp ca, đọc đại lượng Tần suất vượt ngưỡng.',
+    'atwi.as.hm.noteFreq': 'Mỗi ô là tỷ lệ phần trăm số cửa sổ 5 phút của chính giờ đó vượt ngưỡng, đếm trên cả kỳ — trả lời "giờ nào THƯỜNG XUYÊN vượt ngưỡng". Đây là đại lượng dùng để xếp ca.',
+
+    // Phân bố mức tải cả kỳ
+    'atwi.as.dist.title': 'Phân bố mức tải cả kỳ',
+    'atwi.as.dist.subtitle': 'Mỗi cơ sở ở mức nào bao nhiêu phần trăm thời gian — mẫu số {windows} cửa sổ × {days} ngày = {total} cửa sổ 5 phút.',
+    'atwi.as.dist.noteDenominator': 'Mẫu số của mọi tỷ lệ là mẫu số lịch, không phải số cửa sổ thực có: cửa sổ vắng mặt trong bản ghi đều là cửa sổ tải bằng không và được tính vào mức Bình thường. Lấy mẫu số thực thì một cơ sở vắng khách sẽ có tỷ lệ tính trên ít giờ hơn cơ sở khác, hai con số không còn so sánh được với nhau.',
+    'atwi.as.dist.noteRecurring': 'Cột Khung giờ vượt thường xuyên liệt kê các giờ (giờ Việt Nam) mà cơ sở vượt ngưỡng {normalMax} % ở ít nhất {pc} % số cửa sổ của chính giờ đó trên cả kỳ. Khác hẳn cột Giờ đỉnh: giờ đỉnh là một cửa sổ duy nhất, còn cột này đòi hỏi tình trạng lặp lại.',
+
+    // Diễn biến theo ngày
+    'atwi.as.trend.title': 'Diễn biến theo từng ngày',
+    'atwi.as.trend.subtitle': 'Một ngày cao điểm cho biết đỉnh, không cho biết tần suất lặp lại của đỉnh — mà biên chế phải căn theo tần suất.',
+    'atwi.as.trend.metricMean': 'ATWI trung bình ngày',
+    'atwi.as.trend.metricPeak': 'ATWI đỉnh ngày',
+    'atwi.as.trend.axisMean': 'ATWI trung bình ngày (%)',
+    'atwi.as.trend.axisPeak': 'ATWI đỉnh ngày (%)',
+    'atwi.as.trend.pick': 'Chọn cơ sở để vẽ (xếp theo ATWI trung bình)',
   },
   en: {
     'atwi.description': 'ATWI workload index models, workload evaluation from recordings or scenario files, and a manual calculator.',
@@ -371,10 +512,12 @@ export const atwi = {
     'atwi.warn.draftModel': 'Draft / imported ATWI models are for preview and calibration only and are not approved for official KPI reporting.',
     'atwi.warn.notApproved': 'This model is under review or retired and is not approved for official KPI reporting.',
 
-    'atwi.band.normal': 'Low',
-    'atwi.band.watch': 'Moderate',
+    // Band labels must match `TEN_MUC` in
+    // `FTS Server/tools/bao_cao_atwi_thang11.py`, the source of the Word report.
+    'atwi.band.normal': 'Normal',
+    'atwi.band.watch': 'Watch',
     'atwi.band.high': 'High',
-    'atwi.band.critical': 'Overload',
+    'atwi.band.critical': 'Critical',
     'atwi.band.unknown': 'Unknown',
     'atwi.bandDesc.normal': 'Workload is within the normal monitoring range of this model.',
     'atwi.bandDesc.watch': 'Workload is elevated. Review traffic complexity and task contributors.',
@@ -675,5 +818,139 @@ export const atwi = {
     'atwi.err.statusTransition': 'Status transition failed.',
     'atwi.err.approve': 'Approval failed.',
     'atwi.err.retire': 'Retire failed.',
+    // ==================================================================
+    // MULTI-DAY ATWI ASSESSMENT — 46 facilities (prefix 'atwi.as.*')
+    // Matches the report docs/ATWI_ASSESSMENT_THANG11.md.
+    // ==================================================================
+    'atwi.tab.assessment': 'Multi-day assessment',
+    'atwi.as.loading': 'Aggregating the multi-day results… the first load takes a few seconds.',
+    'atwi.as.loadErrorTitle': 'Could not read the multi-day assessment',
+    'atwi.as.loadErrorHint': 'Results live in results/atwi_thang11/<date>/. Run "FTS Server/tools/tinh_atwi_moi_co_so.py" for each day, then reload.',
+    'atwi.as.empty': 'No multi-day ATWI assessment available yet.',
+    'atwi.as.emptyHint': 'Each day is a separate simulation run. Run the calculator for at least one day before using this screen.',
+    'atwi.as.noValue': '—',
+    'atwi.as.noValueHint': 'Not measurable on this recording. The cell stays blank; it is not rounded down to 0.',
+    'atwi.as.notMeasurable': 'Not measurable',
+    'atwi.as.notKpiTitle': 'Decision-support figures, not KPI figures',
+    'atwi.as.notKpi': 'Model {model} ({version}) is in status {status} and is not approved for official KPI reporting. Use it to compare facilities and time bands relative to each other, not as absolute values.',
+
+    // Scope and confidence
+    'atwi.as.scopeTitle': 'Scope and confidence — read before using the numbers',
+    'atwi.as.scopeSubtitle': '{label} · {units} facilities ({leaves} leaf units)',
+    'atwi.as.stat.days': 'Days',
+    'atwi.as.stat.units': 'Facilities',
+    'atwi.as.stat.unitsHint': '{leaves} leaf units (aggregate rows of split airports excluded)',
+    'atwi.as.stat.windows': '5-minute window denominator',
+    'atwi.as.stat.windowsHint': 'Calendar denominator {perDay} windows per day; the fullest facility has {actual} real windows',
+    'atwi.as.stat.critical': 'Facilities reaching Critical',
+    'atwi.as.stat.criticalHint': 'out of {total} leaf units, over the whole period',
+    'atwi.as.stat.gap': 'Facilities short of positions',
+    'atwi.as.stat.gapHint': 'converted at p95, against current staffing',
+    'atwi.as.stat.notMeasured': 'Facilities not measurable',
+    'atwi.as.stat.notMeasuredHint': 'still listed, with blank cells and a reason',
+    'atwi.as.thresholds': 'Bands read from the model: Normal < {n}% · Watch < {w}% · High < {h}% · Critical \u2265 {h}%.',
+    'atwi.as.singlePeakSummary': '{n} of {total} facilities have a peak/mean ratio above {threshold}\u00d7: the peak is a single event and does not reflect sustained workload. Those rows are flagged in the peak column.',
+    'atwi.as.singlePeakHint': 'Peak/mean = {ratio}\u00d7, above the {threshold}\u00d7 threshold. The peak is a single event and does not reflect sustained workload.',
+    'atwi.as.mergeWarnings': 'Aggregation warnings ({n})',
+    'atwi.as.source': 'Source: {file} \u00b7 calculator run at {at}. The UI reads the very function that produced the report; it does not recompute.',
+
+    // Scope picker
+    'atwi.as.scope': 'Scope',
+    'atwi.as.scopeAcc': 'ACC and sectors ({n})',
+    'atwi.as.scopeAirports': 'Airports ({n})',
+    'atwi.as.scopeBranches': 'TWR/APP positions ({n})',
+
+    // Ranking table
+    'atwi.as.rank.title': 'Ranking by mean ATWI',
+    'atwi.as.rank.subtitle': 'Ranked by mean ATWI (primary) and p95 (secondary). The peak column is kept because it is real operational information, but it is not used to order the rows.',
+    'atwi.as.group.acc': 'ACC and ACC sectors \u2014 {n} facilities, by descending mean ATWI',
+    'atwi.as.group.accNote': 'The "whole ACC" row is the centre-wide aggregate; the sectors below it are the units rosters are actually built around.',
+    'atwi.as.group.branches': 'Split controller positions inside airports \u2014 {n} positions, by descending mean ATWI',
+    'atwi.as.group.branchesNote': 'TWR carries the load inside the CTR (aerodrome control tower), APP carries the load inside the TMA (approach control). Merging the whole airport averages the bottleneck away.',
+    'atwi.as.group.staffing': 'Staffing group {ksvkl} controllers \u2014 {n} airports, by descending mean ATWI',
+    'atwi.as.ksvklShort': 'ATCO',
+    'atwi.as.col.unit': 'Facility',
+    'atwi.as.col.mean': 'Mean ATWI (%)',
+    'atwi.as.col.p95': 'p95 (%)',
+    'atwi.as.col.max': 'Peak ATWI (%)',
+    'atwi.as.col.peakRatio': 'peak/mean',
+    'atwi.as.col.absLoad': 'Absolute load (work hours)',
+    'atwi.as.col.flights': 'Movements',
+    'atwi.as.col.needed': 'ATCO needed (p95)',
+    'atwi.as.col.gap': 'Shortfall',
+    'atwi.as.col.peakAtVn': 'Peak time (VN)',
+    'atwi.as.col.band': 'Load band',
+    'atwi.as.col.reason': 'Reason not measurable',
+    'atwi.as.col.dailyRange': 'Daily mean range (%)',
+    'atwi.as.col.distribution': 'Band distribution',
+    'atwi.as.col.daysCritical': 'Days reaching Critical',
+    'atwi.as.col.daysOver': 'Days above threshold',
+    'atwi.as.col.recurringHours': 'Recurring hours above threshold',
+
+    // Column header tooltips. Each one states the FORMULA: the table has four
+    // percentage columns that look alike but mean very different things, and
+    // two of them have been used in the wrong place before.
+    'atwi.as.colHint.unit':
+      'Air traffic control facility. The “aggregate” badge marks the airport-wide total row — do not add it to its own TWR/APP branches. Click the arrow to expand them.',
+    'atwi.as.colHint.ksvkl':
+      'Controllers on duty simultaneously, per the staffing declared in the position configuration. This is the DENOMINATOR of every percentage column, so two facilities with different staffing cannot be compared on percentages alone.',
+    'atwi.as.colHint.mean':
+      'Mean demand/capacity ratio across all five-minute windows: absolute load ÷ (ATCO × 24 h × days). The denominator covers a full 24 hours including near-empty nights, so this is a LOWER BOUND and is not used for staffing. This is the ranking column.',
+    'atwi.as.colHint.p95':
+      'The level exceeded by the busiest 5 % of windows — roughly 1.6 hours a day. It is a RECURRING busy state rather than a one-off, which is why staffing is sized on it.',
+    'atwi.as.colHint.max':
+      'The single busiest five-minute window in the period. Kept because it is real operational information, but NOT used for ranking: at a 2-ATCO facility one aircraft alone pushes the peak into the tens of percent.',
+    'atwi.as.colHint.peakRatio':
+      'How many times higher the peak is than a normal day: peak ATWI ÷ mean ATWI. Above {threshold}× the peak is a single event and does not reflect sustained workload — those rows are flagged in the peak ATWI column.',
+    'atwi.as.colHint.absLoad':
+      'Total working time the traffic demands, summed over the period. This is the ONLY quantity directly comparable across facilities with different staffing — the percentage columns are not, since each divides by its own denominator.',
+    'atwi.as.colHint.flights':
+      'Total movements in the period, placed next to absolute load so you can cross-check: load × 3,600 ÷ movements = work-seconds per movement.',
+    'atwi.as.colHint.needed':
+      'Positions required to bring the index back to 100 % at the recurring busy level: ATCO × p95 ÷ 100. Sized on p95 rather than the peak — sizing on the peak would propose extra staff for an airport with a handful of movements a day.',
+    'atwi.as.colHint.gap':
+      'Shortfall against current staffing: the greater of 0 and (ATCO needed − ATCO on duty). A dash means no shortfall.',
+    'atwi.as.colHint.peakAtVn':
+      'Date and time of the busiest window, Vietnam time (UTC+7).',
+    'atwi.as.colHint.band':
+      'Banded on PEAK ATWI, not the mean. The peak is the figure most sensitive to assumptions about when coordination happens, so the label may shift by one band; the ranking by mean is stable.',
+    'atwi.as.colHint.reason':
+      'Only filled in when the facility could not be measured. Such facilities KEEP their row with blank number cells and a stated reason — vanishing silently is the hardest failure mode to notice.',
+
+    'atwi.as.windowsShort': 'five-minute windows',
+    'atwi.as.chartScopeNote': 'The three charts below cover only the {shown} airports without split positions. The {hidden} split airports ({list}) appear under the "TWR/APP positions" scope: their aggregate row is not a leaf unit, so keeping it here would double-count its own two branches — and merging the whole airport averages the bottleneck away.',
+    'atwi.as.aggregate': 'aggregate',
+    'atwi.as.aggregateHint': 'Airport-wide aggregate row. Not a leaf unit \u2014 do not add this row to its own TWR/APP branches.',
+    'atwi.as.expandBranches': 'Expand {n} TWR/APP positions',
+    'atwi.as.collapseBranches': 'Collapse {n} TWR/APP positions',
+    'atwi.as.needsConfirm': 'This facility has at least one parameter awaiting confirmation (upper limit blank, floor given as a range, or borrowed from an older source).',
+    'atwi.as.gaugeHint': 'Mean ATWI {value}%. Ticks on the bar: {n}% (Watch), {w}% (High), {h}% (Critical).',
+
+    // Facility x 24-hour heatmap
+    'atwi.as.hm.title': 'Facility \u00d7 24-hour heatmap',
+    'atwi.as.hm.subtitle': 'Columns are labelled with both Vietnam time (top line) and UTC (bottom line). This is the table to build rosters from.',
+    'atwi.as.hm.metric': 'Metric',
+    'atwi.as.hm.metricFreq': 'Frequency above threshold',
+    'atwi.as.hm.metricPeak': 'Peak ATWI within the hour',
+    'atwi.as.hm.hourVn': 'Vietnam time (top) / UTC (bottom)',
+    'atwi.as.hm.legend': 'Legend:',
+    'atwi.as.hm.noData': 'no data',
+    'atwi.as.hm.notePeak': 'Each cell is the peak ATWI of that hour over the whole period \u2014 it answers "which hour was ever the busiest". An hour that peaked high exactly once does not demand extra staff the way an hour that exceeds the threshold almost every day does: for rostering, read the Frequency metric.',
+    'atwi.as.hm.noteFreq': 'Each cell is the percentage of that hour\u2019s own 5-minute windows that exceeded the threshold, counted over the whole period \u2014 it answers "which hour RECURRINGLY exceeds the threshold". This is the metric to roster from.',
+
+    // Band distribution over the period
+    'atwi.as.dist.title': 'Band distribution over the period',
+    'atwi.as.dist.subtitle': 'What share of time each facility spends in each band \u2014 denominator {windows} windows \u00d7 {days} days = {total} five-minute windows.',
+    'atwi.as.dist.noteDenominator': 'Every share uses the calendar denominator, not the number of windows actually recorded: windows missing from a recording all carry zero load and are counted as Normal. Using the real count would give a quiet facility a share measured over fewer hours than its neighbours, and the two numbers would no longer be comparable.',
+    'atwi.as.dist.noteRecurring': 'The Recurring hours column lists the hours (Vietnam time) in which the facility exceeds {normalMax}% in at least {pc}% of that hour\u2019s own windows across the period. This is quite different from the Peak time column: a peak is one single window, whereas this column requires the condition to repeat.',
+
+    // Day-by-day trend
+    'atwi.as.trend.title': 'Day-by-day trend',
+    'atwi.as.trend.subtitle': 'One busy day tells you the peak, not how often the peak repeats \u2014 and staffing has to be sized on how often.',
+    'atwi.as.trend.metricMean': 'Daily mean ATWI',
+    'atwi.as.trend.metricPeak': 'Daily peak ATWI',
+    'atwi.as.trend.axisMean': 'Daily mean ATWI (%)',
+    'atwi.as.trend.axisPeak': 'Daily peak ATWI (%)',
+    'atwi.as.trend.pick': 'Pick facilities to plot (ordered by mean ATWI)',
   },
 };

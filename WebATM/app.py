@@ -180,7 +180,11 @@ def create_app():
     # Register Recordings API routes
     register_recordings_routes(app)
 
-    # Register ATWI Workload API routes
+    # Register ATWI Workload API routes.
+    # Ham nay dang ky LUON ca route danh gia nhieu ngay
+    # (`register_atwi_assessment_routes`, xem atwi_api.py) — dung them o day
+    # nua se bao `AssertionError: View function mapping is overwriting an
+    # existing endpoint function: get_atwi_assessment_thang11`.
     register_atwi_routes(app)
 
     # Register KPI API routes
