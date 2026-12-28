@@ -1,0 +1,296 @@
+"""Kiểm sổ đăng ký vùng nguy hiểm `hazard_manager` — hình học và bật/tắt.
+
+    python -m pytest tests/test_webfts_atc_hazard.py -q
+
+Hai nhóm phép kiểm:
+ 1. Hình học thuần, trên đa giác/hình tròn dựng tay có đáp số tính được bằng tay.
+ 2. Nạp 74 vùng P/R/D THẬT và kiểm những tính chất không được phép sai.
+
+Bài quan trọng nhất là `test_khe_hep_giua_o_may_va_vung_prd`: người dùng dặn
+ngày 28/12/2026 phải kiểm đúng tình huống một ổ mây CB nằm sát một vùng `VVD`
+đang bật, xem thuật toán có tự coi hai vùng là một hành lang bị chặn hay lại cố
+lách vào khe giữa chúng.
+"""
+from __future__ import annotations
+
+import math
+import os
+import sys
+
+import pytest
+
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_FTS = os.path.join(_REPO, "FTS Server")
+if _FTS not in sys.path:
+    sys.path.insert(0, _FTS)
+
+from bluesky.plugins.webfts_atc.hazard_manager import (  # noqa: E402
+    BUFFER_CB_NM,
+    LOAI_CB,
+    LOAI_PRD,
+    SoVungNguyHiem,
+    VungNguyHiem,
+)
+from bluesky.plugins.webfts_atc.prd_limits import GioiHanCao  # noqa: E402
+
+#: Xem ghi chú trong `test_webfts_atc_prd_limits.py`: ưu tiên bản trong git.
+_TEP_GIT = os.path.join(_REPO, "WebATM", "static", "data", "vatm_kmz",
+                        "vatm_prd_airspace.geojson")
+_TEP_DAY_DU = os.path.join(_FTS, "data", "vungtroi_20261221", "khu_vuc_prd.geojson")
+_TEP_PRD = _TEP_GIT if os.path.exists(_TEP_GIT) else _TEP_DAY_DU
+
+#: Vùng chỉ có tên trong ma trận FUA, không có đa giác trong kho.
+CHI_CO_TEN = ("KV80", "KV81", "KV88", "KV466C", "DQ BV", "HL BV")
+
+
+def _moi_do_cao() -> GioiHanCao:
+    """Dải cao phủ mọi mực bay — để phép kiểm hình học không bị lọc theo độ cao."""
+    return GioiHanCao(0.0, math.inf, False, "", "test")
+
+
+def _o_vuong(ma: str, lat: float, lon: float, nua_do: float = 0.1,
+             buffer_nm: float = 0.0, bat: bool = True) -> VungNguyHiem:
+    """Ô vuông quanh (lat, lon). 0,1 độ vĩ = 6 NM, nên cạnh = 12 NM."""
+    return VungNguyHiem(
+        ma=ma, loai=LOAI_PRD, gioi_han=_moi_do_cao(), bat=bat, buffer_nm=buffer_nm,
+        dinh=((lat - nua_do, lon - nua_do), (lat - nua_do, lon + nua_do),
+              (lat + nua_do, lon + nua_do), (lat + nua_do, lon - nua_do)),
+    )
+
+
+# ---------------------------------------------------------------------------
+# 1. Hình học
+# ---------------------------------------------------------------------------
+def test_diem_trong_va_ngoai_da_giac():
+    v = _o_vuong("T1", 10.0, 106.0)
+    assert v.chua_diem(10.0, 106.0), "tâm phải nằm trong"
+    assert not v.chua_diem(10.5, 106.0), "cách 30 NM mà vẫn báo trong"
+
+
+def test_cu_ly_toi_bien_am_khi_o_trong():
+    """Dấu âm là quy ước: trong vùng thì cự ly tới biên âm."""
+    v = _o_vuong("T2", 10.0, 106.0)
+    assert v.cu_ly_toi_bien_nm(10.0, 106.0) < 0
+    assert v.cu_ly_toi_bien_nm(10.5, 106.0) > 0
+
+
+def test_bien_dem_mo_rong_vung():
+    """Điểm cách biên 4 NM: ngoài khi buffer 0, trong khi buffer 5."""
+    v = _o_vuong("T3", 10.0, 106.0, buffer_nm=0.0)
+    # 0,1 độ vĩ = 6 NM; đặt điểm ở 10,0 + 0,1 + 4/60 độ -> cách biên 4 NM.
+    lat = 10.0 + 0.1 + 4.0 / 60.0
+    assert not v.chua_diem(lat, 106.0)
+    from dataclasses import replace
+    assert replace(v, buffer_nm=5.0).chua_diem(lat, 106.0)
+
+
+def test_doan_di_sat_canh_ma_khong_cat_van_bi_bat():
+    """Khả năng (3) trong `cat_doan` — phép lấy mẫu dọc đoạn hay bỏ sót cái này."""
+    v = _o_vuong("T4", 10.0, 106.0, buffer_nm=5.0)
+    # Đoạn chạy song song, cách biên phải 3 NM, KHÔNG cắt đa giác.
+    lon = 106.0 + 0.1 + 3.0 / 60.0 / math.cos(math.radians(10.0))
+    assert not v.chua_diem(10.0, lon) is None     # chỉ để chắc toạ độ hợp lệ
+    assert v.cat_doan(9.8, lon, 10.2, lon), "đoạn đi sát trong biên đệm mà không bị bắt"
+
+
+def test_doan_tranh_xa_thi_khong_bi_bat():
+    v = _o_vuong("T5", 10.0, 106.0, buffer_nm=3.0)
+    assert not v.cat_doan(11.0, 106.0, 11.0, 107.0)
+
+
+def test_loc_theo_do_cao():
+    v = VungNguyHiem(
+        ma="T6", loai=LOAI_PRD, bat=True, buffer_nm=0.0,
+        gioi_han=GioiHanCao(5000.0, 15000.0, False, "", "test"),
+        dinh=_o_vuong("x", 10.0, 106.0).dinh,
+    )
+    assert v.chua_diem(10.0, 106.0, 10000.0), "trong dải cao mà không bắt"
+    assert not v.chua_diem(10.0, 106.0, 30000.0), "trên trần mà vẫn bắt"
+    assert not v.chua_diem(10.0, 106.0, 1000.0), "dưới sàn mà vẫn bắt"
+
+
+def test_tranh_ngang_chan_moi_muc_bay():
+    """Vùng mốc HGT: không lọc theo độ cao, chắn hết."""
+    v = VungNguyHiem(
+        ma="T7", loai=LOAI_PRD, bat=True, buffer_nm=0.0,
+        gioi_han=GioiHanCao(0.0, math.inf, True, "mốc HGT", "test"),
+        dinh=_o_vuong("x", 10.0, 106.0).dinh,
+    )
+    assert v.chua_diem(10.0, 106.0, 500.0) and v.chua_diem(10.0, 106.0, 41000.0)
+
+
+def test_hinh_tron():
+    v = VungNguyHiem(ma="CB1", loai=LOAI_CB, gioi_han=_moi_do_cao(), bat=True,
+                     tam=(10.0, 106.0), ban_kinh_nm=10.0, buffer_nm=0.0)
+    assert v.chua_diem(10.0, 106.0)
+    assert v.cu_ly_toi_bien_nm(10.0, 106.0) == pytest.approx(-10.0, abs=0.2)
+    assert not v.chua_diem(10.3, 106.0), "cách 18 NM mà bán kính 10 vẫn báo trong"
+
+
+def test_khong_cho_vua_da_giac_vua_hinh_tron():
+    with pytest.raises(ValueError):
+        VungNguyHiem(ma="X", loai=LOAI_PRD, gioi_han=_moi_do_cao(),
+                     dinh=((10.0, 106.0), (10.1, 106.0), (10.1, 106.1)),
+                     tam=(10.0, 106.0), ban_kinh_nm=5.0)
+
+
+# ---------------------------------------------------------------------------
+# 2. Sổ đăng ký
+# ---------------------------------------------------------------------------
+def test_vung_mac_dinh_tat():
+    so = SoVungNguyHiem()
+    so.dang_ky(_o_vuong("A", 10.0, 106.0, bat=False))
+    assert not so.dang_bat("A")
+    assert so.duong_thong(10.0, 105.5, 10.0, 106.5), "vùng đang TẮT mà vẫn chặn"
+    so.dat_trang_thai("A", True, t_sim=100.0)
+    assert not so.duong_thong(10.0, 105.5, 10.0, 106.5)
+    assert so.on_dinh_tu("A") == 100.0
+
+
+def test_vung_chi_co_ten_bat_tat_duoc_nhung_khong_chan_hinh_hoc():
+    """KV466C không có đa giác: tầng 1 dùng được, tầng 2 phải bỏ qua."""
+    so = SoVungNguyHiem()
+    so.dang_ky_khong_hinh_hoc("KV466C")
+    assert "KV466C" in so
+    assert so.dat_trang_thai("KV466C", True)
+    assert so.dang_bat("KV466C")
+    assert so.ten_bat_khong_hinh_hoc() == ["KV466C"]
+    assert so.vung_bat() == [], "vùng không hình học không được lọt vào phép tránh"
+
+
+def test_them_va_xoa_o_may():
+    so = SoVungNguyHiem()
+    so.dang_ky(_o_vuong("VVD99", 10.0, 106.0, bat=True))
+    so.them_cb("CB-01", 11.0, 107.0, 10.0, t_sim=5.0)
+    so.them_cb("CB-02", 12.0, 108.0, 8.0, t_sim=5.0)
+    assert len(so.vung_bat(LOAI_CB)) == 2
+    so.xoa("ALL")
+    assert so.vung_bat(LOAI_CB) == []
+    assert so.lay("VVD99") is not None, "`xoa ALL` chỉ được xoá mây, không đụng P/R/D"
+
+
+def test_o_may_bat_ngay_khi_tao():
+    so = SoVungNguyHiem()
+    v = so.them_cb("CB-01", 10.0, 106.0, 10.0)
+    assert v.bat and v.loai == LOAI_CB and v.buffer_nm == BUFFER_CB_NM
+
+
+def test_o_may_tran_san_dung_don_vi():
+    """`tran_fl=380` nghĩa là FL380 = 38.000 ft, không phải 380 ft."""
+    so = SoVungNguyHiem()
+    v = so.them_cb("CB-01", 10.0, 106.0, 10.0, tran_fl=380.0, san_ft=2000.0)
+    assert v.gioi_han.tran_ft == pytest.approx(38000.0)
+    assert v.gioi_han.chua_do_cao(20000.0)
+    assert not v.gioi_han.chua_do_cao(40000.0)
+
+
+def test_khe_hep_giua_o_may_va_vung_prd():
+    """Ổ mây sát một `VVD` đang bật: khe giữa chúng phải bị coi là BỊT.
+
+    Người dùng dặn 28/12/2026. Đây là lý do hai loại vùng ở chung một sổ: nếu
+    tách thành hai phép kiểm riêng thì mỗi phép đều trả "lọt" và tàu bay được
+    dẫn vào đúng khe hẹp ở giữa.
+
+    BỐ TRÍ PHẢI CHỌN CẨN THẬN. Bản đầu của bài này xanh vì lý do SAI: đường bay
+    đặt cách biên VVD 2 NM trong khi biên đệm VVD đã là 3 NM, nên một mình VVD
+    đã chặn — ổ mây không đóng vai trò gì và phép kiểm chẳng chứng minh điều nó
+    nói. Bố trí đúng phải thoả: **mỗi vùng riêng lẻ đều chừa lối, chỉ khi gộp
+    mới bịt kín.**
+
+    Khe hở thật 7 NM giữa biên phải VVD và mép trái ổ mây:
+      - đệm VVD  3 NM  phủ 0–3 NM  -> còn chừa 3–7
+      - đệm mây  5 NM  phủ 2–7 NM  -> còn chừa 0–2
+      - hợp lại        phủ 0–7 NM  -> không còn lối nào
+    """
+    do_tren_nm = 1.0 / 60.0 / math.cos(math.radians(10.0))   # 1 NM theo kinh độ
+    lon_bien_phai = 106.0 + 0.1
+    KHE_NM, R_MAY, DEM_VVD, DEM_MAY = 7.0, 6.0, 3.0, 5.0
+    lon_tam_may = lon_bien_phai + (KHE_NM + R_MAY) * do_tren_nm
+
+    def _so(co_vvd: bool, co_may: bool) -> SoVungNguyHiem:
+        s = SoVungNguyHiem()
+        if co_vvd:
+            s.dang_ky(_o_vuong("VVD-T", 10.0, 106.0, nua_do=0.1,
+                               buffer_nm=DEM_VVD, bat=True))
+        if co_may:
+            s.them_cb("CB-T", 10.0, lon_tam_may, ban_kinh_nm=R_MAY,
+                      buffer_nm=DEM_MAY)
+        return s
+
+    def _lot(s: SoVungNguyHiem, cach_bien_nm: float) -> bool:
+        lon = lon_bien_phai + cach_bien_nm * do_tren_nm
+        return s.duong_thong(9.7, lon, 10.3, lon, 10000.0)
+
+    # 1. Mỗi vùng RIÊNG LẺ đều còn chừa lối trong khe.
+    assert _lot(_so(True, False), 5.0), "chỉ VVD: lối ở 5 NM phải còn trống"
+    assert _lot(_so(False, True), 1.0), "chỉ ổ mây: lối ở 1 NM phải còn trống"
+
+    # 2. Gộp lại thì KHÔNG còn lối nào — quét hết chiều ngang khe.
+    s = _so(True, True)
+    con_lot = [d for d in [x * 0.25 for x in range(0, 29)] if _lot(s, d)]
+    assert not con_lot, (
+        f"khe {KHE_NM:.0f} NM đáng lẽ bịt kín, nhưng còn lọt ở các cự ly "
+        f"{con_lot} NM tính từ biên VVD"
+    )
+
+    # 3. Vòng ra ngoài hẳn thì phải lọt — nếu không thì phép kiểm chặn cả trời.
+    assert _lot(s, KHE_NM + 2 * R_MAY + DEM_MAY + 5.0), "vòng tránh rộng mà vẫn báo bịt"
+
+
+# ---------------------------------------------------------------------------
+# 3. Dữ liệu thật
+# ---------------------------------------------------------------------------
+can_du_lieu = pytest.mark.skipif(not os.path.exists(_TEP_PRD),
+                                 reason=f"Không có {_TEP_PRD}")
+
+
+@can_du_lieu
+def test_nap_du_74_vung_that():
+    so = SoVungNguyHiem()
+    tk = so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    assert tk.get("loi") is None
+    assert tk["so_vung"] == 74, f"nạp được {tk['so_vung']}/74: {tk}"
+    assert tk["so_bo_qua"] == 0
+    assert tk["so_tranh_ngang"] == 22, (
+        f"chờ 22 vùng tránh ngang (17 HGT + 4 trần chưa điền + 1 thiếu mốc), "
+        f"được {tk['so_tranh_ngang']}"
+    )
+    assert "VVD32" in so and "VVR19" in so
+    for m in CHI_CO_TEN:
+        assert m in so, f"{m} phải vào sổ chỉ-có-tên để tầng 1 dùng được"
+
+
+@can_du_lieu
+def test_vung_that_mac_dinh_tat_het():
+    """Nạp xong không được chặn gì — người dùng phải chủ động bật."""
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    assert so.vung_bat() == []
+    assert so.trang_thai()["dang_bat"] == []
+
+
+@can_du_lieu
+def test_toa_do_khong_bi_dao_lat_lon():
+    """GeoJSON là (lon, lat), nội bộ là (lat, lon). Đảo nhầm thì vùng bay sang Ấn Độ Dương.
+
+    Việt Nam: vĩ 8–24, kinh 102–118. Đảo thứ tự sẽ cho vĩ > 100 — vô lý ngay.
+    """
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    for ma in ("VVD32", "VVR19", "VVD41"):
+        v = so.lay(ma)
+        assert v is not None, ma
+        lat, lon = v.tam_xap_xi()
+        assert 7.0 <= lat <= 24.5, f"{ma}: vĩ độ {lat:.2f} ngoài lãnh thổ — đảo lat/lon?"
+        assert 101.0 <= lon <= 118.5, f"{ma}: kinh độ {lon:.2f} ngoài lãnh thổ"
+
+
+@can_du_lieu
+def test_bat_mot_vung_that_thi_tam_cua_no_bi_chan():
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    v = so.lay("VVD32")
+    lat, lon = v.tam_xap_xi()
+    assert so.duong_thong(lat, lon, lat, lon, 10000.0), "chưa bật mà đã chặn"
+    so.dat_trang_thai("VVD32", True, t_sim=0.0)
+    assert not so.duong_thong(lat, lon, lat, lon, 10000.0), "bật rồi mà tâm vẫn lọt"
