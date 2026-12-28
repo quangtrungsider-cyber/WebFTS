@@ -88,8 +88,13 @@ class CongPhatLenh:
         tham_so: str,
         ly_do: str,
         khan: bool = False,
+        nhan: str = "",
     ) -> bool:
-        """Phát một huấn lệnh. True = đã QUYẾT ĐỊNH phát (kể cả ở SHADOW)."""
+        """Phát một huấn lệnh. True = đã QUYẾT ĐỊNH phát (kể cả ở SHADOW).
+
+        `nhan` phân loại quyết định (ORBIT, HOLD, CB_AVOID...). Bản ghi CÓ nhãn
+        được đẩy lên giao diện; xem `clearance_logger.dat_bo_phat`.
+        """
         st = self.tt(cs)
         if not khan and (t_sim - st.t_lenh_cuoi_s) < COOLDOWN_S:
             return False
@@ -103,7 +108,8 @@ class CongPhatLenh:
         return not self._phat_duoc()
 
     def dat_spd(
-        self, t_sim: float, cs: str, kt: float, ly_do: str, khan: bool = False
+        self, t_sim: float, cs: str, kt: float, ly_do: str, khan: bool = False,
+        nhan: str = ""
     ) -> bool:
         st = self.tt(cs)
         # ATC nói tốc độ theo bậc 10 kt; lượng tử hoá ở đây cộng với
@@ -111,33 +117,60 @@ class CongPhatLenh:
         kt = round(kt / 10.0) * 10.0
         if st.spd_kt is not None and abs(kt - st.spd_kt) < HYSTERESIS_SPD_KT:
             return False
-        if self.phat(t_sim, cs, "SPD", f"{kt:.0f}", ly_do, khan):
+        if self.phat(t_sim, cs, "SPD", f"{kt:.0f}", ly_do, khan, nhan):
             st.spd_kt = kt
             return True
         return False
 
     def dat_hdg(
-        self, t_sim: float, cs: str, deg: float, ly_do: str, khan: bool = False
+        self, t_sim: float, cs: str, deg: float, ly_do: str, khan: bool = False,
+        nhan: str = ""
     ) -> bool:
         st = self.tt(cs)
         deg = round(deg) % 360.0
         if st.hdg_deg is not None and tv.lech_goc(deg, st.hdg_deg) < HYSTERESIS_HDG_DEG:
             return False
-        if self.phat(t_sim, cs, "HDG", f"{deg:.0f}", ly_do, khan):
+        if self.phat(t_sim, cs, "HDG", f"{deg:.0f}", ly_do, khan, nhan):
             st.hdg_deg = deg
             return True
         return False
 
     def dat_alt(
-        self, t_sim: float, cs: str, ft: float, ly_do: str, khan: bool = False
+        self, t_sim: float, cs: str, ft: float, ly_do: str, khan: bool = False,
+        nhan: str = ""
     ) -> bool:
         st = self.tt(cs)
         if st.alt_ft is not None and abs(ft - st.alt_ft) < HYSTERESIS_ALT_FT:
             return False
-        if self.phat(t_sim, cs, "ALT", f"{ft:.0f}", ly_do, khan):
+        if self.phat(t_sim, cs, "ALT", f"{ft:.0f}", ly_do, khan, nhan):
             st.alt_ft = ft
             return True
         return False
+
+    def gui_direct_lnav(self, t_sim: float, cs: str, ten_diem: str, ly_do: str,
+                        nhan: str = "") -> bool:
+        """`DIRECT <điểm>` rồi `LNAV ON`. Trả True nếu `DIRECT` đã đi ra.
+
+        PHẢI CÓ CẢ HAI. Chỉ `DIRECT` thì tàu bay tới điểm đó rồi giữ nguyên
+        hướng bay thẳng ra khỏi mạch, vì `LNAV` đã bị chính lệnh `HDG` trước đó
+        tắt đi — bẫy đã ghi trong `HUONG_DAN_TAO_KICH_BAN.md`.
+
+        `LNAV ON` đi với `khan=True`: nó phải ra NGAY sau `DIRECT` trong cùng
+        tick, không được chờ hết cooldown 12 s — khoảng trống giữa hai lệnh
+        chính là lúc tàu bay bay tự do ra khỏi mạch.
+
+        Xoá `st.hdg_deg` để lần sau cấp `HDG` không bị hysteresis chặn nhầm:
+        hướng cũ đã không còn hiệu lực sau khi LNAV bật lại.
+        """
+        if not self.phat(t_sim, cs, "DIRECT", ten_diem, ly_do, nhan=nhan):
+            return False
+        st = self.tt(cs)
+        st.hdg_deg = None
+        st.dang_vector = False
+        self.phat(t_sim, cs, "LNAV", "ON",
+                  f"Kèm DIRECT {ten_diem}: bật lại LNAV để tàu bay bám mạch",
+                  khan=True, nhan=nhan)
+        return True
 
     def huong_an_toan(self, truc: tv.TrucCHC, tb: tv.TauBay, hdg: float) -> bool:
         """Luật cứng TC-20: hướng này có giữ tàu bay ở phía NAM trục không?"""

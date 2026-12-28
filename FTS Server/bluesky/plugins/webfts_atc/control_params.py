@@ -80,10 +80,27 @@ M1_BIEN_CHENH_CAO_FT = 1300.0
 #: đã thực sự hạ độ cao rời đi, nên chuỗi "hạ độ cao theo đàn" mới tháo ra được.
 M1_GIAI_TOA_CHENH_CAO_FT = 2000.0
 
-# M3 — ba tầng điều hành theo độ trễ
+# M3 — BỐN tầng điều hành theo độ trễ `tre = STA - ETA_free`
+#
+#   tre <= 10 s         không làm gì (nằm trong sai số đo)
+#   10  < tre <=  75 s  tầng 1 — khống chế tốc độ `SPD`
+#   75  < tre <= 160 s  tầng 2 — vector kéo dài đường bay `HDG`
+#  160  < tre <= 260 s  tầng 3 — Orbit 360° tại chỗ
+#  260  < tre           tầng 4 — vòng chờ đa tầng
+#
+# LỊCH SỬ: trước 28/12/2026 chỉ có BA tầng (10 / 90 / 240) và không có Orbit —
+# tàu bay trễ 150 s phải vector rất dài, còn trễ 250 s là vào thẳng vòng chờ dù
+# chỉ cần một vòng tại chỗ là đủ. Mốc mới lấy theo đề bài Milestone 2.
+#
+# ĐÂY LÀ THAM SỐ KỸ THUẬT CỦA DỰ ÁN, không có trong hồ sơ V4.1 — xem phân nhóm
+# ở đầu tệp. Đổi được, nhưng phải đổi kèm lý do như trên.
 TRE_TANG1_S = 10.0
-TRE_TANG2_S = 90.0
-TRE_TANG3_S = 240.0
+TRE_TANG2_S = 75.0
+TRE_TANG3_S = 160.0
+#: Trên mốc này thì một vòng Orbit không còn hấp thụ đủ trễ → vòng chờ đa tầng.
+#: Một vòng 360° ở 180–210 kt mất khoảng 120 s, nên biên 260 s cho phép Orbit
+#: hấp thụ hết phần trễ của nó mà vẫn còn dư cho sai số nhập lại mạch.
+TRE_TANG4_S = 260.0
 VECTOR_GOC_MIN_DEG = 30.0
 VECTOR_GOC_MAX_DEG = 45.0
 GOC_CAT_TOI_DA_DEG = 30.0

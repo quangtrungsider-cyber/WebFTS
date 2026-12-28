@@ -21,6 +21,7 @@ from __future__ import annotations
 from typing import Any
 
 from . import traffic_view as tv
+from .orbit import TON_CUNG_NHANH_VAO_CHO
 from .airport_model import cu_ly_nm, phuong_vi_deg
 from .control_params import (
     DEM_BAM_DUOI_NM,
@@ -39,6 +40,7 @@ from .control_params import (
     TRE_TANG1_S,
     TRE_TANG2_S,
     TRE_TANG3_S,
+    TRE_TANG4_S,
     VAO_CHO_TRONG_NM,
     VECTOR_GOC_MAX_DEG,
     VECTOR_GOC_MIN_DEG,
@@ -140,7 +142,14 @@ class TangDieuHanh:
             # 759 ft. Chiếc bị khoá phải chờ M1 giải toả (chiếc dưới hạ đi trước)
             # rồi mới tới lượt — đúng trình tự "hạ độ cao theo đàn".
             thieu_nm = thieu.get(cs, 0.0)
-            phai_cho = tre > TRE_TANG3_S or thieu_nm > THIEU_PHAI_CHO_NM
+            phai_cho = tre > TRE_TANG4_S or thieu_nm > THIEU_PHAI_CHO_NM
+            if ctl.orbit.dang_vong(cs):
+                # Đang bay vòng: chỉ đẩy sang bước kế, KHÔNG để tầng nào khác
+                # chen lệnh vào giữa vòng. Một `SPD` hay `DIRECT` chen ngang sẽ
+                # làm vòng méo mà vẫn tính là đang vòng.
+                if ctl.orbit.tiep(t_sim, cs, tb, ten_if):
+                    da_xu_ly.add(cs)
+                    continue
             if ctl.cho.dang_cho(cs):
                 self._vong_cho(
                     t_sim, cs, tb, ten_if, tre, thieu_nm, da_xu_ly
@@ -148,6 +157,8 @@ class TangDieuHanh:
             elif phai_cho and gan_khu_cho and d_thr > KHONG_VECTOR_TRONG_NM:
                 if not self._vao_vong_cho(t_sim, cs, tb, khu, tre, da_xu_ly):
                     self._vector(t_sim, cs, tb, truc, ten_if, tre, da_xu_ly)
+            elif tre > TRE_TANG3_S and trong_vector:
+                self._orbit(t_sim, cs, tb, arr, truc, ten_if, tre, da_xu_ly)
             elif tre > TRE_TANG2_S and trong_vector:
                 self._vector(t_sim, cs, tb, truc, ten_if, tre, da_xu_ly)
             else:
@@ -243,6 +254,68 @@ class TangDieuHanh:
             da_xu_ly.add(cs)
 
     # -- tầng 2: vectoring tinh chỉnh ngắn ---------------------------------
+
+    # -- tầng 3: Orbit 360° -------------------------------------------------
+
+    def _orbit(
+        self,
+        t_sim: float,
+        cs: str,
+        tb: tv.TauBay,
+        arr: dict[str, tv.TauBay],
+        truc: tv.TrucCHC,
+        ten_if: str,
+        tre: float,
+        da_xu_ly: set[str],
+    ) -> None:
+        """Vào vòng Orbit, hoặc rơi xuống tầng 2 nếu không vòng được.
+
+        VÌ SAO RƠI XUỐNG TẦNG 2 CHỨ KHÔNG PHẢI LÊN TẦNG 4: không vòng được
+        thường là vì có tàu bay khác cùng tầng ở gần — mà đó CHÍNH LÀ lúc không
+        nên cho rời mạch xuống khu chờ. Vector tiếp tục hấp thụ trễ ở mức thấp
+        hơn và vẫn giữ tàu bay trên mạch; tầng 4 sẽ tự tới khi trễ vượt 260 s.
+        """
+        ctl = self.ctl
+        if tb.da_qua(ten_if):
+            # Đã qua IF thì không vòng: vòng ở đó là quay lại phía IF, đúng
+            # kiểu overshoot mà tầng 2 đã phải chống bằng hai lớp.
+            self._toc_do(t_sim, cs, tb, truc, ten_if, tre, 0.0, da_xu_ly)
+            return
+
+        # Nhiều chiếc cùng dồn trên một nhánh thì Orbit không còn phù hợp: mỗi
+        # chiếc vòng một chỗ sẽ xâm phạm khoảng trống của nhau. Đề bài
+        # Milestone 2 chốt mốc này là 2 chiếc.
+        if self._ton_cung_nhanh(cs, arr, truc) >= TON_CUNG_NHANH_VAO_CHO:
+            self._vector(t_sim, cs, tb, truc, ten_if, tre, da_xu_ly)
+            return
+
+        chieu, vi_sao = ctl.orbit.co_the_vong(tb, arr, truc)
+        if chieu == 0:
+            ctl.orbit.ly_do_tu_choi[cs] = vi_sao
+            self._vector(t_sim, cs, tb, truc, ten_if, tre, da_xu_ly)
+            return
+        ctl.orbit.ly_do_tu_choi.pop(cs, None)
+        if ctl.orbit.bat_dau(t_sim, cs, tb, chieu, tre):
+            da_xu_ly.add(cs)
+
+    def _ton_cung_nhanh(
+        self, cs: str, arr: dict[str, tv.TauBay], truc: tv.TrucCHC
+    ) -> int:
+        """Đếm tàu bay khác đang tồn trong cùng đoạn 15 NM dọc trục với `cs`.
+
+        Xấp xỉ "cùng nhánh" bằng cự ly dọc trục chứ không bằng tên nhánh STAR:
+        hai chiếc trên hai nhánh khác nhau nhưng đã hội tụ về cùng một đoạn thì
+        vẫn tranh chỗ của nhau, mà đó mới là điều Orbit cần tránh.
+        """
+        tb = arr.get(cs)
+        if tb is None:
+            return 0
+        d0 = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
+        return sum(
+            1 for k, o in arr.items()
+            if k != cs
+            and abs(truc.cu_ly_toi_nguong_nm(o.lat, o.lon) - d0) <= 15.0
+        )
 
     def _vector(
         self,
@@ -394,7 +467,7 @@ class TangDieuHanh:
         if c is None:
             return False  # hết cả tầng TMC lẫn tầng ACC → tầng 2 lo tiếp
         ly_do = (
-            f"M3-T3 trễ {tre:+.0f}s > {TRE_TANG3_S:.0f}s → vòng chờ {c.diem} "
+            f"M3-T4 trễ {tre:+.0f}s > {TRE_TANG4_S:.0f}s → vòng chờ {c.diem} "
             f"{c.muc_ft} ft ({'TRÁI' if c.vong_trai else 'PHẢI'}, {c.don_vi})"
         )
         if c.can_xac_nhan:

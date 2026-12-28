@@ -48,7 +48,9 @@ from .control_params import (
 from .delay_tiers import TangDieuHanh
 from .entry_deconfliction import TachTangVao
 from .flight_state import Loai, Pha
+from .hazard_manager import SoVungNguyHiem
 from .holding_stack import HoldingStack
+from .orbit import BoOrbit
 from .runway_swing import BoDoiChieuCHC
 from .safety_net import GiamSatChot, LuoiAnToan
 
@@ -75,6 +77,13 @@ class AppController(CongPhatLenh):
         self.m4 = GiamSatChot(self)
         self.m5 = LuoiAnToan(self)
         self.swing = BoDoiChieuCHC(self)
+        #: Sổ vùng nguy hiểm DÙNG CHUNG cho P/R/D và ổ mây CB. Dựng rỗng ở đây;
+        #: `entry` nạp dữ liệu P/R/D khi bật, và mọi vùng mặc định TẮT — bật
+        #: tắt là việc của người dùng qua `VATC_FUA` / bảng SUA-FUA.
+        self.vung_nguy_hiem = SoVungNguyHiem()
+        #: M3 tầng 3 — Orbit 360°. Đặt SAU `vung_nguy_hiem` vì nó hỏi sổ này
+        #: để biết đường tròn có chạm vùng cấm hay ổ mây nào không.
+        self.orbit = BoOrbit(self)
         self._tt: dict[str, TrangThaiDieuHanh] = {}
         #: Callsign đã chạm bánh — loại VĨNH VIỄN khỏi danh sách đến.
         self._da_ha_canh: set[str] = set()
