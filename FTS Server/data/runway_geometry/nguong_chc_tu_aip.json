@@ -375,6 +375,74 @@
     }
    }
   },
+  "VVDN": {
+   "17L": {
+    "lat": 16.0603722,
+    "lon": 108.198,
+    "true_brg_deg": 172.01,
+    "dai_cong_bo_m": 3500,
+    "nguon": "AIP AD 2.12 (trang [12, 13])",
+    "can_xac_nhan": false,
+    "cao_do_m": 7.0,
+    "cao_do_ft": 23.0,
+    "kiem_chung": {
+     "dai_do_m": 3516.9,
+     "dai_cong_bo_m": 3500,
+     "lech_dai_m": 16.9,
+     "lech_goc_deg": 0.047
+    }
+   },
+   "35R": {
+    "lat": 16.0290472,
+    "lon": 108.2025472,
+    "true_brg_deg": 352.01,
+    "dai_cong_bo_m": 3500,
+    "nguon": "AIP AD 2.12 (trang [12, 13])",
+    "can_xac_nhan": false,
+    "cao_do_m": 8.7,
+    "cao_do_ft": 28.5,
+    "kiem_chung": {
+     "dai_do_m": 3516.9,
+     "dai_cong_bo_m": 3500,
+     "lech_dai_m": 16.9,
+     "lech_goc_deg": 0.047
+    }
+   },
+   "17R": {
+    "lat": 16.0574167,
+    "lon": 108.1964111,
+    "true_brg_deg": 172.01,
+    "dai_cong_bo_m": 3049,
+    "nguon": "AIP AD 2.12 (trang [12, 13])",
+    "can_xac_nhan": false,
+    "cao_do_m": 7.0,
+    "cao_do_ft": 23.0,
+    "kiem_chung": {
+     "dai_do_m": 3063.2,
+     "dai_cong_bo_m": 3049,
+     "lech_dai_m": 14.2,
+     "lech_goc_deg": 0.046
+    }
+   },
+   "35L": {
+    "lat": 16.0301333,
+    "lon": 108.2003722,
+    "true_brg_deg": 352.01,
+    "dai_cong_bo_m": 3049,
+    "nguon": "AIP AD 2.12 (trang [12, 13])",
+    "can_xac_nhan": false,
+    "suy_tu_dau_doi_dien": "17R",
+    "ghi_chu_suy": "dong cua so hieu nay bi vo khi trich van ban nen mat huong thuc va kich thuoc; suy tu dau doi dien (huong +180, chieu dai bang nhau) roi KIEM CHUNG lai bang hinh hoc — xem `kiem_chung`",
+    "cao_do_m": 7.3,
+    "cao_do_ft": 24.0,
+    "kiem_chung": {
+     "dai_do_m": 3063.2,
+     "dai_cong_bo_m": 3049,
+     "lech_dai_m": 14.2,
+     "lech_goc_deg": 0.046
+    }
+   }
+  },
   "VVNB": {
    "11L": {
     "lat": 21.2252639,
@@ -755,9 +823,6 @@
   }
  },
  "can_xac_nhan": {
-  "VVDN": [
-   "so toa do (4) khac so hieu CHC (3: 17L, 35R, 17R) -> KHONG gan, can xac nhan"
-  ],
   "VVTS": [
    "so toa do (3) khac so hieu CHC (4: 07L, 25R, 07R, 25L) -> KHONG gan, can xac nhan"
   ]

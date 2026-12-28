@@ -211,6 +211,36 @@ def _khai_bao_chc(text):
             if len({round(x, 3) for x in cd}) == 1:
                 muc["cao_do_m"] = cd[0]
             ra.setdefault(so, muc)
+
+    # --- Vot so hieu bi VO DONG khi trich van ban -------------------------
+    # Do duoc o VVDN (28/12/2026): dong cua 35L bi tach lam doi nen mat ca
+    # huong thuc lan kich thuoc —
+    #     "460/F/B/X/U 160148.48N"
+    #     "35L Bê tông nhựa 1081201.34E THR 7.3 M"
+    # `RE_HANG` vi vay chi bat duoc 3/4 so hieu, va ca san VVDN bi bo.
+    #
+    # KHONG BIA SO: AIP da cong bo du o DAU DOI DIEN (17R: 172.01°, 3 049 m).
+    # Huong nguoc = huong + 180, chieu dai hai dau BANG NHAU — day la quan he
+    # hinh hoc cua chinh duong bang, khong phai gia dinh cua nguoi viet ma.
+    # Va gia tri suy ra VAN PHAI qua phep kiem chung hinh hoc o `trich()`:
+    # cu ly giua hai nguong phai khop chieu dai cong bo, phuong vi phai khop
+    # huong thuc. Sai thi bao, khong lam ngo.
+    def _doi_dau(s):
+        n = int(s[:2])
+        hau = {"L": "R", "R": "L", "C": "C", "": ""}.get(s[2:], None)
+        return None if hau is None else f"{(n + 18 - 1) % 36 + 1:02d}{hau}"
+
+    for m in re.finditer(r"(?m)^\s*(\d{2}[LRC]?)\b", text):
+        so = m.group(1)
+        if so in ra:
+            continue
+        doi = _doi_dau(so)
+        if doi and doi in ra and "brg" in ra[doi]:
+            ra[so] = {
+                "brg": (ra[doi]["brg"] + 180.0) % 360.0,
+                "dai_m": ra[doi]["dai_m"],
+                "suy_tu_dau_doi_dien": doi,
+            }
     return ra
 
 
@@ -265,6 +295,14 @@ def trich(icao: str, dung_sai_m: float = 60.0, dung_sai_goc: float = 2.0):
             "nguon": f"AIP AD 2.12 (trang {so_trang})",
             "can_xac_nhan": False,
         }
+        # Minh bach nguon goc: huong/chieu dai nao SUY TU dau doi dien thi noi
+        # ro, de nguoi doc biet con so nao doc thang va con so nao suy ra.
+        if "suy_tu_dau_doi_dien" in khai[so]:
+            ket[so]["suy_tu_dau_doi_dien"] = khai[so]["suy_tu_dau_doi_dien"]
+            ket[so]["ghi_chu_suy"] = (
+                "dong cua so hieu nay bi vo khi trich van ban nen mat huong thuc "
+                "va kich thuoc; suy tu dau doi dien (huong +180, chieu dai bang "
+                "nhau) roi KIEM CHUNG lai bang hinh hoc — xem `kiem_chung`")
         # Cao do nguong. Uu tien gia tri doc ngay tren DONG SO HIEU (chac nhat),
         # roi moi den gia tri doc quanh KHOI TOA DO. Hai nguon cung co ma LECH
         # nhau thi KHONG chon — bao can xac nhan.
