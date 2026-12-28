@@ -1,0 +1,63 @@
+{
+  "ten": "VVLT-ORBIT-SEQ",
+  "muc_dich": "Kịch bản nghiệm thu Test 1 của nhiệm vụ Virtual ATC: ép bộ điều hành dùng tới bậc 3 (Orbit 360°) của thang hấp thụ trễ, rồi kiểm 0 LOS và hạ cánh đủ.",
+  "ngay_tao": "2026-12-28",
+  "nguon_hinh_hoc": {
+    "lo_diem": "FTS Server/bluesky/plugins/webfts_atc/configs/lt_tsn_v41_waypoints.json",
+    "nguong_chc": "FTS Server/bluesky/plugins/webfts_atc/configs/lt_tsn_v41_rules.json — san_bay.VVLT.nguong_chc.23R",
+    "ghi_chu": "KHÔNG toạ độ nào gõ tay. Mọi điểm đọc từ hai tệp trên, giống hệt _gen_v41_stress_dovin.py."
+  },
+  "vi_sao_can_kich_ban_rieng": {
+    "van_de": "Kịch bản VVLT-V41-STRESS-DOVIN-CONGESTION không kích hoạt Orbit lần nào (đo 28/12/2026: 227 bản ghi, 0 lần Orbit).",
+    "co_che": "Thang M3 xét vòng chờ TRƯỚC Orbit. `phai_cho = tre > 260s HOẶC thieu_nm > 1.5`. Kịch bản cũ cho 5 chuyến xuất hiện đồng thời ngay trên DOVIN (cự ly dọc = 0) nên `thieu_nm` lớn từ giây đầu, và khi trễ bò tới dải 160–260 s thì tàu bay đã vào trong 30 NM quanh TEGAR (`gan_khu_cho` đúng) nên rơi vào vòng chờ.",
+    "khong_duoc_lam": "KHÔNG đảo thứ tự hai nhánh để test xanh. Hành vi hiện tại đúng nghiệp vụ: tàu bay tới cửa khu chờ với phân cách thiếu thì phải vào chờ."
+  },
+  "dieu_kien_chạm_orbit": {
+    "cong_thuc": "Cần ĐỒNG THỜI: (a) 160 < tre <= 260 s, (b) 12 NM < cự_ly_tới_ngưỡng <= cự_ly_IAF + 5 NM, (c) thieu_nm <= 1.5 NM (để `phai_cho` sai).",
+    "cang_thang": "thieu_nm = max(0, yeu_cau + 2 - cu_ly_hien_tai), mà cu_ly_hien_tai = tốc_độ_en_route × giãn_cách_thời_gian. Trễ chỉ tăng khi thời_gian_yêu_cầu_tại_ngưỡng > giãn_cách_thời_gian. Hai điều kiện kéo ngược nhau nên cửa sổ giãn cách hẹp — PHẢI hiệu chuẩn bằng mô phỏng thật, không suy từ công thức.",
+    "can_xac_nhan": true,
+    "ly_do_can_xac_nhan": "Giãn cách sinh tàu bay là THAM SỐ KỸ THUẬT của bài kiểm, không có trong hồ sơ V4.1. Trị số chốt lấy từ bước hiệu chuẩn, ghi vào `gian_cach_sinh_s` dưới đây."
+  },
+  "doan_tau_bay": {
+    "so_chuyen": 6,
+    "diem_xuat_hien": "DOVIN",
+    "ghi_chu_diem": "Một luồng duy nhất để giãn cách nối đuôi do CHÍNH giãn cách sinh quyết định — hai luồng hội tụ sẽ làm thieu_nm nhảy bậc không kiểm soát được tại điểm hợp luồng.",
+    "gian_cach_sinh_s": 75.0,
+    "ghi_chu_gian_cach": "Chốt 28/12/2026 bằng hiệu chuẩn mô phỏng thật. Quét 55/65/70/75/80/85/95 s: dưới 70 s dồn thẳng vào vòng chờ (0 Orbit), 80 s trở lên hết tắc (0 Orbit). Chỉ 75 s chạm được bậc 3: 9 bản ghi Orbit (chuyến HVN1906) + 34 bản ghi vòng chờ, tức phủ cả hai bậc.",
+    "hang_nhieu_dong": "Hỗn hợp Heavy/Medium để ma trận nhiễu động tạo chênh lệch giữa thời gian yêu cầu và giãn cách đến — nguồn sinh ra độ trễ.",
+    "muc_bay_xuat_hien_ft": [
+      13000,
+      17000
+    ],
+    "can_xac_nhan": true,
+    "ly_do": "Mực bay xuất hiện và tốc độ 250 kt trên FL100 không có trong hồ sơ V4.1 — kế thừa nguyên tham số của _gen_v41_stress_dovin.py để hai kịch bản so sánh được."
+  },
+  "duong_bay": {
+    "star": "DOVIN -> UNVOR -> TEGAR",
+    "tiep_can": "TEGAR (IAF) -> LT754 (IF, 3000 ft) -> LT752 (FAP, 2000 ft) -> ngưỡng 23R",
+    "diem_chay_xa_nm": [
+      0.15,
+      0.6
+    ],
+    "ghi_chu_chay_xa": "Bẫy 4.1 của HUONG_DAN_TAO_KICH_BAN.md: waypoint cuối phải nằm XA HƠN sự kiện cuối cùng cần đo, nếu không tàu bị engine xoá trước khi kịp tiếp đất. Các điểm sau ngưỡng ghim 0 ft để tàu dừng hẳn và không bao giờ tới waypoint cuối."
+  },
+  "chi_tieu_nghiem_thu": {
+    "co_orbit": "Ít nhất 1 chuyến nhận Orbit 360° (bản ghi có nhan == 'ORBIT')",
+    "orbit_du_vong": "Mỗi lần Orbit phải có đủ 4 bước HDG và kết thúc bằng DIRECT + LNAV ON",
+    "co_holding": "Ít nhất 1 chuyến vào Holding Stack (để bài kiểm phủ cả hai bậc 3 và 4)",
+    "ha_canh_du": "6/6 chuyến chạm bánh",
+    "khong_los": "0 cặp vi phạm: cự ly < 3 NM ĐỒNG THỜI chênh cao < 1000 ft, chỉ tính khi cả hai còn trên 400 ft",
+    "khong_giat_toa_do": "Không bước nhảy vị trí nào > 1 NM giữa hai mẫu 1 Hz liên tiếp (chứng minh tàu bay theo động lực học chứ không bị dời toạ độ)"
+  },
+  "quy_tac": {
+    "seed": "không dùng ngẫu nhiên — kịch bản tất định hoàn toàn",
+    "cre_dung_ma_icao": "Bẫy 4.1: CRE nhận MÃ ICAO, không nhận tên tệp BADA. Generator đối chiếu với SYNONYM.NEW trước khi ghi.",
+    "khong_phat_spd_cho_tau_dang_bay": "Bẫy 4.1: SPD cho tàu đang bay khoá quyền của VNAV. Tốc độ ban đầu đặt qua tham số của CRE."
+  },
+  "trang_thai_nghiem_thu": {
+    "co_orbit": "ĐẠT — 9 bản ghi, chuyến HVN1906",
+    "co_holding": "ĐẠT — 34 bản ghi",
+    "ha_canh_du": "KHÔNG ĐẠT — 5/6. HVN1903 tiếp cận hụt rồi bị xoá ở 3.008 ft lúc t=2598 s vì M4 để lại lộ trình cụt sau DIRECT LT754. Lỗi nằm ở mã sản phẩm (safety_net.py), không phải kịch bản.",
+    "con_lai": "Sửa nhánh tiếp cận lại của M4 rồi chạy lại; sau đó viết _verify_vvlt_orbit.py độc lập (bước 4)."
+  }
+}
