@@ -49,7 +49,6 @@ ROUTE_PHAI_CHAN: tuple[tuple[str, str], ...] = (
     ("post", "/api/settings/platform/ai-test"),  # gọi API tính phí
     # --- ghi dữ liệu ----------------------------------------------------
     ("post", "/api/bluesky/upload/scenario"),
-    ("post", "/api/bluesky/analyze-report"),
     ("post", "/api/aerodrome-layout/import-xplane"),
     ("post", "/api/aerodrome-layout/datasets/x/activate"),
     # --- đọc: lộ cấu trúc thư mục máy chủ / cấu hình --------------------

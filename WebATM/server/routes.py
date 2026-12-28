@@ -16,7 +16,6 @@ from werkzeug.utils import secure_filename
 
 from ..logger import get_logger
 from .auth_manager import require_auth, require_permission
-from .rate_limit import GIOI_HAN_PHAN_TICH, rate_limit
 
 logger = get_logger()
 
@@ -713,48 +712,6 @@ def register_basic_routes(app, session_manager):
             return jsonify(
                 {"success": False, "error": f"Failed to list files: {str(e)}"}
             ), 500
-
-    @app.route("/api/bluesky/analyze-report", methods=["POST"])
-    @require_permission("scenarios.read")
-    @rate_limit("analyze-report", GIOI_HAN_PHAN_TICH)
-    def analyze_report():
-        """Upload and analyze a Word document using AI."""
-        try:
-            if "file" not in request.files:
-                return jsonify({"success": False, "error": "No file provided"}), 400
-                
-            file = request.files["file"]
-            if file.filename == "":
-                return jsonify({"success": False, "error": "No file selected"}), 400
-                
-            if not file.filename.lower().endswith(".docx"):
-                return jsonify({"success": False, "error": "Only .docx files are supported"}), 400
-                
-            import tempfile
-            from .ai_service import analyze_docx
-            import os
-            
-            # Save temporarily
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".docx") as temp_file:
-                file.save(temp_file.name)
-                temp_path = temp_file.name
-                
-            # Analyze
-            result = analyze_docx(temp_path)
-            
-            # Clean up
-            try:
-                os.unlink(temp_path)
-            except:
-                pass
-                
-            return jsonify({
-                "success": True,
-                "data": result
-            })
-        except Exception as e:
-            logger.error(f"Error analyzing report: {e}")
-            return jsonify({"success": False, "error": str(e)}), 500
 
     @app.route("/api/bluesky/browse/<file_type>", methods=["GET"])
     @app.route("/api/bluesky/browse/<file_type>/<path:subpath>", methods=["GET"])

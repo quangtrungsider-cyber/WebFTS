@@ -5,7 +5,6 @@ gửi yêu cầu TÍNH PHÍ tới nhà cung cấp AI bằng khoá lưu trên má
 
     POST /api/settings/platform/ai-test   (trực tiếp)
     POST /api/scenarios/ai-generate       (qua ai_scenario_generator)
-    POST /api/bluesky/analyze-report       (qua ai_service.analyze_docx)
 
 Không bài nào ở đây gọi ra mạng thật: nhánh `rule_based` của `ai-test` xử lý
 hoàn toàn cục bộ, và hai route kia luôn bị chặn ở tầng giới hạn trước khi chạm
@@ -164,13 +163,13 @@ def test_nguoi_la_khong_tieu_han_muc_cua_nguoi_that(client, dong_ho):
 
 _GOC_KHO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-#: (tệp, tên hàm route). Danh sách này đến từ phép rà bằng ast: lần theo cả
-#: lời gọi gián tiếp qua `ai_service` và `ai_scenario_generator`, không chỉ
-#: lời gọi trực tiếp trong thân route.
+#: (tệp, tên hàm route). Danh sách này đến từ phép rà bằng ast, lần theo cả lời
+#: gọi GIÁN TIẾP — `ai_generate_scenario` không tự gọi nhà cung cấp mà đi qua
+#: `ai_scenario_generator`, nên phép rà chỉ dò thân route sẽ bỏ sót nó. (Từng có
+#: mục thứ ba, `analyze_report`, gỡ 26/12 cùng endpoint của nó.)
 _ROUTE_GOI_NGOAI = (
     ("WebATM/server/platform_settings_api.py", "test_ai_key"),
     ("WebATM/server/scenarios_api.py", "ai_generate_scenario"),
-    ("WebATM/server/routes.py", "analyze_report"),
 )
 
 

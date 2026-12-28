@@ -42,7 +42,6 @@ from flask import jsonify, request
 
 __all__ = [
     "GIOI_HAN_AI_TEST",
-    "GIOI_HAN_PHAN_TICH",
     "GIOI_HAN_SINH_KICH_BAN",
     "GioiHan",
     "rate_limit",
@@ -68,10 +67,6 @@ GIOI_HAN_AI_TEST = GioiHan(cach_nhau_giay=10.0, moi_gio=20)
 #: Sinh kịch bản bằng AI — việc chuyên môn, người dùng có thể lặp vài lượt liên
 #: tiếp để chỉnh đề bài. Trần rộng hơn, nhưng vẫn chặn vòng lặp.
 GIOI_HAN_SINH_KICH_BAN = GioiHan(cach_nhau_giay=10.0, moi_gio=60)
-
-#: Phân tích báo cáo Word bằng AI — mỗi lượt kèm một tệp tải lên.
-GIOI_HAN_PHAN_TICH = GioiHan(cach_nhau_giay=10.0, moi_gio=30)
-
 
 # ---------------------------------------------------------------------------
 # Sổ theo dõi
