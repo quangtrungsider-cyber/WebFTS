@@ -98,7 +98,7 @@ class CongPhatLenh:
         st = self.tt(cs)
         if not khan and (t_sim - st.t_lenh_cuoi_s) < COOLDOWN_S:
             return False
-        da_phat = self.atc.phat_huan_lenh(cs, lenh, tham_so, ly_do)
+        da_phat = self.atc.phat_huan_lenh(cs, lenh, tham_so, ly_do, nhan)
         st.t_lenh_cuoi_s = t_sim
         if da_phat:
             self.so_lenh_da_phat += 1
