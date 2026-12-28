@@ -55,6 +55,39 @@ def so(x, md=None):
         return md
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bao_cao_atwi_thang11 import GIAY_TRONG_NGAY, phan_vi  # noqa: E402
+
+
+def chuoi_cat(d: str) -> list[dict]:
+    """Chuoi thoi gian MOT ngay, da CAT o moc 24 gio.
+
+    VI SAO (27/12/2026): ban ghi moi ngay dai ~30,4 gio (365 cua so) chu khong
+    phai 24 gio — kich ban chay tiep cho den khi chuyen bay cuoi ha canh. Phan
+    duoi cua ngay D trung voi phan dau ngay D+1, nen khong cat thi dem hai lan
+    cung mot khoang thoi gian lich.
+
+    Hau qua da do o bo ve bieu do: `ATWI_mean` cua Phan khu 4 ACC Ha Noi ra
+    30,19 % trong khi bang ghi 40,37 % — lech 1,34 lan trong CUNG mot van ban.
+    Phu luc nay truoc do mac y het: cot "ATWI TB" lay tu bang tom tat (tinh
+    tren toan ban ghi), con phan tram phan bo muc tai dem tren ~365 cua so.
+    """
+    return [r for r in doc(os.path.join(KQ, d, "atwi_timeseries_by_unit.csv"))
+            if so(r.get("cua_so_bat_dau_giay"), GIAY_TRONG_NGAY)
+            < GIAY_TRONG_NGAY]
+
+
+def tb_cat(hang_chuoi: list[dict]) -> dict:
+    """{don_vi: ATWI trung binh} tinh TU CHUOI DA CAT, khong lay tu bang tom tat."""
+    t, n = defaultdict(float), defaultdict(int)
+    for r in hang_chuoi:
+        dv, v = r.get("don_vi"), so(r.get("ATWI_percent"))
+        if dv and v is not None:
+            t[dv] += v
+            n[dv] += 1
+    return {dv: t[dv] / n[dv] for dv in n if n[dv]}
+
+
 def main():
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -84,14 +117,27 @@ def main():
             ws.column_dimensions[get_column_letter(i)].width = w
         return ws
 
+    # Doc chuoi DA CAT mot lan, dung cho ca sheet 1, 2 va 3. Chuoi la nguon
+    # duy nhat cua mean/p95/max — giong het `tinh()` cua bo sinh bao cao
+    # (bao_cao_atwi_thang11.py dong 370-372), nen phu luc khong the lech
+    # ban Word duoc nua.
+    chuoi_ngay = {d: chuoi_cat(d) for d in ngays}
+
     # ---- 1. Tong hop tung ngay x tung co so -------------------------------
     hang = []
     for d in ngays:
+        gt = defaultdict(list)
+        for r in chuoi_ngay[d]:
+            v = so(r.get("ATWI_percent"))
+            if r.get("don_vi") and v is not None:
+                gt[r["don_vi"]].append(v)
         for r in doc(os.path.join(KQ, d, "atwi_summary_all_units.csv")):
+            v = gt.get(r.get("don_vi")) or []
             hang.append([
                 d, r.get("don_vi"), r.get("loai"), so(r.get("so_KSVKL")),
-                so(r.get("ATWI_mean")), so(r.get("ATWI_p95")),
-                so(r.get("ATWI_max")),
+                round(sum(v) / len(v), 2) if v else None,
+                phan_vi(v, 0.95) if v else None,
+                round(max(v), 2) if v else None,
                 TEN_MUC.get(r.get("muc_tai"), r.get("muc_tai")),
                 so(r.get("so_tau_bay")), so(r.get("tai_tuyet_doi_gio")),
                 r.get("gio_dinh_VN"),
@@ -108,7 +154,9 @@ def main():
     ngay_cham = defaultdict(set)
     tb = defaultdict(list)
     for d in ngays:
-        for r in doc(os.path.join(KQ, d, "atwi_timeseries_by_unit.csv")):
+        for dv, v in tb_cat(chuoi_ngay[d]).items():
+            tb[dv].append(v)
+        for r in chuoi_ngay[d]:
             dv = r.get("don_vi")
             v = so(r.get("ATWI_percent"))
             if dv is None or v is None:
@@ -119,10 +167,6 @@ def main():
             tong[dv] += 1
             if m == "critical":
                 ngay_cham[dv].add(d)
-        for r in doc(os.path.join(KQ, d, "atwi_summary_all_units.csv")):
-            v = so(r.get("ATWI_mean"))
-            if v is not None:
-                tb[r.get("don_vi")].append(v)
 
     hang = []
     for dv in sorted(tong, key=lambda k: -(sum(tb[k]) / len(tb[k]) if tb[k] else 0)):
@@ -150,7 +194,7 @@ def main():
     # ---- 3. Chuoi thoi gian day du ----------------------------------------
     hang = []
     for d in ngays:
-        for r in doc(os.path.join(KQ, d, "atwi_timeseries_by_unit.csv")):
+        for r in chuoi_ngay[d]:
             hang.append([d, r.get("don_vi"), r.get("cua_so_bat_dau_UTC"),
                          so(r.get("ATWI_percent")),
                          so(r.get("ATWI_percent_dac_ta")),
@@ -193,6 +237,12 @@ def main():
                         "(lệch tới 25,5%). Thứ hạng theo ATWI trung bình thì vững."],
         ["Vùng trời", "KMZ VATM 21/12/2026; đa giác Cát Bi/Vân Đồn lệch AIP (xem "
                       "docs/DOI_CHIEU_AIP_VUNGTROI.md)"],
+        ["Cắt 24 giờ", "Bản ghi mỗi ngày dài ~30,4 giờ (chạy tiếp tới khi chuyến cuối "
+                       "hạ cánh). Mọi con số chỉ tính trên 288 cửa sổ nằm trong 24 giờ "
+                       "lịch — không cắt thì phần đuôi ngày D trùng phần đầu ngày D+1."],
+        ["Ô trống ở sheet 1", "28/1.380 hàng (Rạch Giá, Vân Đồn, Tuy Hoà) trống cột ATWI: "
+                              "những ngày đó toàn bộ hoạt động của sân rơi vào phần đuôi "
+                              "sau mốc 24 giờ, tức thuộc ngày hôm sau. KHÔNG phải mất dữ liệu."],
     ]:
         ws.append(r)
     ws["A1"].font = Font(bold=True, size=13)
