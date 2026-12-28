@@ -168,9 +168,13 @@ def test_gcu_bang_0_vi_chua_mo_phong_pha_lan(kq):
 
     Day KHONG phai loi du lieu: can cu da ghi ro. Test nay chot lai de nguoi doc
     bao cao khong hieu nham la quen anh xa tac vu.
+
+    MA VI TRI DOI 28/12/2026: cau hinh chi mo hinh hoa MOT vi tri GCU
+    (`pos-vvts-gcu`), khong con tach `pos-vvts-gcu{1,2}-{ec,plc}`. Vi tri moi chi
+    mang dung mot ma tac vu -- AIRPORT_SURFACE_FEEDBACK -- nen bang 0 vi CA HAI
+    le: kich ban chua mo phong pha lan, va vi tri khong co tac vu nao khac.
     """
     if kq["_icao"] != "VVTS":
         pytest.skip("chi ap dung cho VVTS")
-    for pid in ("pos-vvts-gcu1-ec", "pos-vvts-gcu2-ec"):
-        assert kq["vi_tri"][pid]["atwi_dinh_phan_tram"] == 0.0
+    assert kq["vi_tri"]["pos-vvts-gcu"]["atwi_dinh_phan_tram"] == 0.0
     assert kq["can_cu_tac_vu"]["AIRPORT_SURFACE_FEEDBACK"].startswith("KHONG")

@@ -6,7 +6,7 @@ Hai kịch bản 48 chuyến:
 
 | Kịch bản | Tệp | Tàu bay | Thời lượng đo |
 |---|---|---|---|
-| Tân Sơn Nhất | `Kich_ban_TSN-LT_NEW/VVTS-48F-TS426.scn` | 48 (24 ARR / 24 DEP) | 5.187 s (18 cửa sổ) |
+| Tân Sơn Nhất | `Kich_ban_TSN-LT_NEW/VVTS-48F-TS426.scn` | 48 (24 ARR / 24 DEP) | 5.145 s (18 cửa sổ) |
 | Long Thành | `Kich_ban_TSN-LT_NEW/VVLT-48CHUYEN-LT754-23R23L.scn` | 48 | 6.200 s (21 cửa sổ) |
 
 Dữ liệu vào là **vệt bay thật đo từ mô phỏng headless** (1 mẫu/giây), không phải lịch dự kiến.
@@ -16,14 +16,25 @@ Bộ phân tích: `_atwi_tsn_lt_48chuyen.py`. Kiểm chứng độc lập: `test
 
 ## 1. Kết luận ngắn
 
-**Không kết luận được là quá tải.** Các vị trí **điều hành** (APP TSN, EC Long Thành) báo vượt ngưỡng tới hạn
-ở 12/18 và 12/21 cửa sổ, nhưng **toàn bộ phần vượt ngưỡng đến từ tác vụ suy ra (proxy), không từ dữ liệu đo thật**.
-Nếu chỉ tính tải đo được thật thì **không cửa sổ nào** của hai vị trí này vượt 85 %.
+**Không kết luận được là quá tải.** Các vị trí **điều hành** (APP TSN, TWR TSN, EC Long Thành) báo vượt ngưỡng tới hạn
+ở 11/18, 11/18 và 10/21 cửa sổ, nhưng **toàn bộ phần vượt ngưỡng đến từ tác vụ suy ra (proxy), không từ dữ liệu đo thật**.
+Nếu chỉ tính tải đo được thật thì **không cửa sổ nào** của ba vị trí này vượt 85 %.
 
 **Tín hiệu thật duy nhất nằm ở vị trí hiệp đồng, không phải vị trí điều hành.**
-`Trực hiệp đồng ARR/TMC Tân Sơn Nhất` đạt **110 %** — và con số này **100 % từ dữ liệu đo thật**
-(10 tàu bay vào vùng trách nhiệm trong 5 phút × (15 s chuyển giao + 18 s hiệp đồng liên phân khu) = 330 s > 300 s khả dụng).
+`Trực hiệp đồng ARR/TMC Tân Sơn Nhất` đạt **126,7 %** — và con số này **100 % từ dữ liệu đo thật**
+(10 tàu bay vào vùng trách nhiệm trong 5 phút × (15 s chuyển giao + 18 s hiệp đồng liên phân khu) = 330 s,
+cộng 10 tàu × 5 s đếm/theo dõi luồng = 50 s, tổng **380 s > 300 s** khả dụng).
 Đây là điểm đáng xem xét về định biên, không phải nhiễu đo.
+
+> **Số liệu đã tính lại ngày 28/12/2026** theo bộ mã tác vụ sau khi người dùng chốt biên chế 26–27/12/2026
+> (EC = điều hành bay, PLC = hiệp đồng). Ba mã `MILITARY_COORD`, `SYSTEM_DEGRADED`,
+> `TRAFFIC_COUNT_MONITOR` chuyển từ vị trí **điều hành** sang vị trí **hiệp đồng**, nên tải của các vị trí
+> hiệp đồng **tăng** (110 → 126,7 %) còn tải của APP **giảm** (198 → 165,3 %); ngược lại `Trực điều hành TWR`
+> đổi từ 04 mã lên 09 mã — nhận thêm sáu mã giám sát/huấn lệnh (`SURV_SCAN` giữ nguyên, thêm
+> `CONFLICT_CHECK`, `STCA_RESPONSE`, `VECTOR_OR_DIRECT`, `ALTITUDE_CHANGE`, `SPEED_CONTROL`,
+> `RUNWAY_VISUAL_SCAN`) và nhường `TRAFFIC_COUNT_MONITOR` cho vị trí hiệp đồng — nên **tăng từ 54 %
+> lên 99,3 %** và lần đầu vượt ngưỡng tới hạn.
+> Vệt bay dùng lại đúng hai kịch bản cũ (tệp `.scn` không đổi) — xem mục 8.
 
 ---
 
@@ -35,28 +46,31 @@ Ngưỡng mô hình: Bình thường ≤ 60 % · Theo dõi ≤ 75 % · Cao ≤ 8
 
 | Vị trí trực | Đỉnh | **Đỉnh (chỉ tải đo thật)** | Trung bình | Tàu bay lúc đỉnh | Số cửa sổ > 85 % | Mức |
 |---|---:|---:|---:|---:|---:|---|
-| Trực điều hành ARR TSN ¹ | 198,0 % | **59,7 %** | 106,7 % | 16 | 12/18 (thật: **0**) | Tới hạn |
-| Trực điều hành TMC TSN ¹ | 198,0 % | **59,7 %** | 106,7 % | 16 | 12/18 (thật: **0**) | Tới hạn |
-| Trực hiệp đồng ARR TSN ¹ | 110,0 % | **110,0 %** | 29,3 % | 10 | 1/18 (thật: **1**) | Tới hạn |
-| Trực hiệp đồng TMC TSN ¹ | 110,0 % | **110,0 %** | 29,3 % | 10 | 1/18 (thật: **1**) | Tới hạn |
-| Trực hiệp đồng TWR TSN | 55,0 % | 55,0 % | 29,3 % | 5 | 0/18 | Bình thường |
-| Trực cấp huấn lệnh (Delivery) | 55,0 % | 55,0 % | 29,3 % | 5 | 0/18 | Bình thường |
-| Trực hiệp đồng GCU 1 | 55,0 % | 55,0 % | 29,3 % | 5 | 0/18 | Bình thường |
-| Trực hiệp đồng GCU 2 | 55,0 % | 55,0 % | 29,3 % | 5 | 0/18 | Bình thường |
-| Trực điều hành TWR TSN | 54,0 % | 54,0 % | 35,8 % | 10 | 0/18 | Bình thường |
-| Trực điều hành GCU 1 | 0,0 % ² | 0,0 % | 0,0 % | 5 | 0/18 | — |
-| Trực điều hành GCU 2 | 0,0 % ² | 0,0 % | 0,0 % | 5 | 0/18 | — |
+| Trực điều hành ARR TSN ¹ | 165,3 % | **26,7 %** | 89,9 % | 16 | 11/18 (thật: **0**) | Tới hạn |
+| Trực điều hành TMC TSN ¹ | 165,3 % | **26,7 %** | 89,9 % | 16 | 11/18 (thật: **0**) | Tới hạn |
+| Trực hiệp đồng ARR TSN ¹ | 126,7 % | **126,7 %** | 45,8 % | 10 | 2/18 (thật: **2**) | Tới hạn |
+| Trực hiệp đồng TMC TSN ¹ | 126,7 % | **126,7 %** | 45,8 % | 10 | 2/18 (thật: **2**) | Tới hạn |
+| Trực điều hành TWR TSN | 99,3 % | **37,3 %** | 64,1 % | 10 | 11/18 (thật: **0**) | Tới hạn |
+| Trực hiệp đồng TWR TSN | 63,3 % | 63,3 % | 40,4 % | 5 | 0/18 | Theo dõi |
+| Trực điều hành GCU | 0,0 % ² | 0,0 % | 0,0 % | 5 | 0/18 | — |
 
 ¹ **Cận trên — không cộng dồn hai dòng.** MANOP tách ARR TSN và TMC TSN thành **hai** phân khu riêng,
 nhưng ranh giới ARR TSN là **cấu hình động theo hướng đường CHC đang dùng** (nhiều đa giác theo tầng độ cao)
 và dự án chưa số hoá được. Vì vậy cả hai vị trí đều đo trên **cùng** vùng TMC 40 NM. Con số là tải *nếu một vị trí gánh toàn bộ vùng*;
 tải thực tế sau khi chia hai phân khu sẽ **thấp hơn**.
 
-² Bằng 0 là **đúng bản chất**, không phải lỗi dữ liệu: vị trí GCU chỉ có tác vụ mặt đất, mà kịch bản
-chưa mô phỏng pha lăn/gate. Đã ghi rõ trong trường căn cứ (`AIRPORT_SURFACE_FEEDBACK: KHONG`).
+² Bằng 0 là **đúng bản chất**, không phải lỗi dữ liệu: vị trí GCU chỉ mang **đúng một** mã tác vụ
+(`AIRPORT_SURFACE_FEEDBACK`), mà kịch bản chưa mô phỏng pha lăn/gate. Đã ghi rõ trong trường căn cứ
+(`AIRPORT_SURFACE_FEEDBACK: KHONG`).
+
+> **Bảng này rút từ 11 dòng xuống 7 dòng ngày 28/12/2026.** Bản trước liệt kê `Trực cấp huấn lệnh
+> (Delivery)`, `Trực điều hành/hiệp đồng GCU 1` và `GCU 2` — cấu hình biên chế **không mô hình hoá**
+> những vị trí đó: Tân Sơn Nhất chỉ có **01** vị trí GCU (`pos-vvts-gcu`) và **không** có vị trí
+> Delivery (mô hình 15 tác vụ chưa có mã nào cho việc cấp huấn lệnh đường dài). Bốn dòng kia không
+> bị gộp hay chia lại — chúng đơn giản là **không tồn tại** trong `atwi_positions.json`.
 
 Bốn vị trí không xuất hiện trong bảng — `Trực Kíp trưởng APP`, `Trực Kíp trưởng TWR/GCU`,
-`Trực giám sát tăng cường TWR`, `Trực Kíp trưởng GCU` — là **vị trí giám sát**, mô hình 14 tác vụ
+`Trực giám sát tăng cường TWR`, `Trực Kíp trưởng GCU` — là **vị trí giám sát**, mô hình 15 tác vụ
 hiện tại không có tác vụ nào ứng với vai trò quản lý kíp trực nên không đo được tải. Đã gắn cờ
 `can_xac_nhan` kèm lý do trong `atwi_positions.json`.
 
@@ -64,8 +78,8 @@ hiện tại không có tác vụ nào ứng với vai trò quản lý kíp tr�
 
 | Vị trí trực | Đỉnh | **Đỉnh (chỉ tải đo thật)** | Trung bình | Tàu bay lúc đỉnh | Số cửa sổ > 85 % | Mức |
 |---|---:|---:|---:|---:|---:|---|
-| Trực điều hành Long Thành (EC) | 153,0 % | **69,0 %** | 78,9 % | 15 | 12/21 (thật: **0**) | Tới hạn |
-| Trực hiệp đồng Long Thành (PLC) | 66,0 % | 66,0 % | 25,1 % | 11 | 0/21 | Theo dõi |
+| Trực điều hành TWR Long Thành (EC) | 126,0 % | **50,0 %** | 65,2 % | 15 | 10/21 (thật: **0**) | Tới hạn |
+| Trực hiệp đồng TWR Long Thành (PLC) | 84,3 % | 84,3 % | 38,5 % | 11 | 0/21 | Cao |
 
 Long Thành **không có vị trí APP** — dịch vụ tiếp cận do phân khu ARR Long Thành thuộc APP Tân Sơn Nhất
 đảm nhiệm (TLKT mục 2.3.1). Cũng **không bố trí trực riêng GCU/Delivery**, dù hạ tầng có cấp tần số
@@ -75,7 +89,7 @@ GND 1/GND 2/Delivery.
 
 ## 3. Vì sao con số "đỉnh" cao hơn hẳn "đỉnh chỉ tải đo thật"
 
-Mô hình 14 tác vụ cần biết KSVKL **đã phát bao nhiêu huấn lệnh**. Hai kịch bản này thả tàu bay
+Mô hình 15 tác vụ cần biết KSVKL **đã phát bao nhiêu huấn lệnh**. Hai kịch bản này thả tàu bay
 **tự do theo hiệu năng BADA** sau điểm hội tụ, nên không có nhật ký huấn lệnh nào. Ba tác vụ
 truyền thông vì thế phải **suy ra từ chính biến đổi thật của vệt bay** giữa đầu và cuối mỗi cửa sổ:
 
@@ -187,16 +201,34 @@ sân bay nên sai số tâm < 1 NM trên bán kính 40 NM — không làm đổi
 
 | Tệp | Nội dung |
 |---|---|
+| `_chay_headless_tsn_lt_48chuyen.py` | Bộ chạy mô phỏng headless + ghi vệt bay (bước 1) |
 | `_atwi_tsn_lt_48chuyen.py` | Bộ phân tích (đọc track, đếm tác vụ, tính ATWI theo vị trí) |
 | `atwi_tsn_lt/atwi_vvts_48chuyen.json` | Kết quả Tân Sơn Nhất — từng cửa sổ, từng vị trí, số đếm từng tác vụ |
 | `atwi_tsn_lt/atwi_vvlt_48chuyen.json` | Kết quả Long Thành — như trên |
 | `tests/test_atwi_tsn_lt_48chuyen.py` | 14 bài kiểm chứng độc lập (tự tính lại tải từ bảng tác vụ gốc) |
 
-Tái lập: chạy headless `IC Kich_ban_TSN-LT_NEW/VVTS-48F-TS426` (và kịch bản Long Thành) tới 6.200 s,
-ghi vệt bay 1 mẫu/giây, rồi:
+Tái lập — hai bước, **không còn mô tả bằng lời**. Vệt bay (`*.track.json`, ~5 MB mỗi kịch bản) nằm
+trong `.gitignore` theo mục 3.3 của hướng dẫn, nên phải sinh lại trước:
 
 ```
-python "FTS Server/scenario/_atwi_tsn_lt_48chuyen.py" \
-    --track-vvts <track_vvts.json> --track-vvlt <track_vvlt.json> \
+PYTHONUTF8=1 .venv/Scripts/python.exe \
+    "FTS Server/scenario/_chay_headless_tsn_lt_48chuyen.py" --ra <thư_mục_track>
+
+PYTHONUTF8=1 .venv/Scripts/python.exe \
+    "FTS Server/scenario/_atwi_tsn_lt_48chuyen.py" \
+    --track-vvts <thư_mục_track>/VVTS-48F-TS426.track.json \
+    --track-vvlt <thư_mục_track>/VVLT-48CHUYEN-LT754-23R23L.track.json \
     --ra "FTS Server/scenario/atwi_tsn_lt"
 ```
+
+Mô phỏng **tất định**: chạy hai lần cho vệt bay trùng từng byte (đã kiểm MD5 ngày 28/12/2026), mỗi kịch
+bản khoảng 1,6 phút. Tân Sơn Nhất dừng ghi ở **5.145 s** vì chiếc cuối cùng bị engine xoá tại waypoint
+cuối, không phải vì mô phỏng lỗi — bộ chạy vẫn quay hết 6.200 s.
+
+> **Vệt bay 28/12/2026 không trùng tuyệt đối với vệt bay sinh ngày 27/12/2026** (bản 27/12 đo được
+> Tân Sơn Nhất tới 5.187 s, và lệch ±1 tàu ở một vài cửa sổ đuôi). Tệp `.scn`, `settings.cfg`, dữ liệu
+> dẫn đường và lõi engine **đều không đổi** kể từ đó, còn bộ chạy ngày 27/12 thì không được commit nên
+> không truy lại được nhịp lấy mẫu của nó. Phần lệch này **không** giải thích thay đổi số liệu: áp bộ mã
+> tác vụ **cũ** lên vệt bay **mới** cho lại đúng 54,00 / 55,00 / 110,00 / 66,00 % ở 4/6 vị trí và lệch
+> 2–6 điểm ở hai vị trí còn lại — toàn bộ phần thay đổi lớn là do **chia lại mã tác vụ** theo biên chế
+> 26–27/12/2026. Từ nay bộ chạy đã nằm trong repo nên lần tái lập sau sẽ khớp từng byte.
