@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from flask import jsonify, request
 from .auth_manager import require_permission
+from .atwi_he_so import HE_SO_MAC_DINH
 
 TASK_INDEX_FILE = Path("FTS Server/data/atwi_task_index.json")
 MODELS_FILE = Path("FTS Server/data/atwi_models.json")
@@ -256,14 +257,8 @@ def register_atwi_routes(app):
             timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
             model_id = f"atwi-model-{timestamp}"
 
-            default_coefficients = {
-                "complexityCoeff": 0.12,
-                "weatherCoeff": 0.18,
-                "militaryCoeff": 0.22,
-                "coordinationCoeff": 0.16,
-                "airportCoeff": 0.14,
-                "degradedCoeff": 0.30
-            }
+            # Lay tu nguon chuan chung (atwi_he_so.py), khong viet lai so o day.
+            default_coefficients = dict(HE_SO_MAC_DINH)
 
             default_thresholds = {
                 "normalMax": 60,
@@ -558,14 +553,8 @@ def register_atwi_routes(app):
                 "description": imported_model.get("description", "Imported via JSON interface."),
                 "atcoOnPosition": int(imported_model.get("atcoOnPosition", 1)),
                 "availableSecondsPerAtcoPerHour": int(imported_model.get("availableSecondsPerAtcoPerHour", 3600)),
-                "coefficients": imported_model.get("coefficients") or {
-                    "complexityCoeff": 0.12,
-                    "weatherCoeff": 0.18,
-                    "militaryCoeff": 0.22,
-                    "coordinationCoeff": 0.16,
-                    "airportCoeff": 0.14,
-                    "degradedCoeff": 0.30
-                },
+                "coefficients": (imported_model.get("coefficients")
+                                 or dict(HE_SO_MAC_DINH)),
                 "thresholds": imported_model.get("thresholds") or {
                     "normalMax": 60,
                     "watchMax": 75,
@@ -752,14 +741,20 @@ def register_atwi_routes(app):
                 # Gia tri du phong da sua 26/12/2026 ve dung dac ta v2.1
                 # (0,18 / 0,22 / 0,14 / 0,30). Truoc do la 0,10/0,10/0,10/0,20 —
                 # lech han dac ta, va se duoc dung neu model thieu he so.
+                # Tu 29/12/2026 lay tu nguon chuan chung `atwi_he_so.py`: cho nay
+                # tung khai complexity 0,15 nhung coordination 0,16, tuc KHONG
+                # khop hai cho con lai trong chinh tep nay (0,12 / 0,16).
+                def _hs(khoa: str) -> float:
+                    return float(coefficients.get(khoa, HE_SO_MAC_DINH[khoa]))
+
                 localized_single = base_effort * (
                     1.0
-                    + float(coefficients.get("complexityCoeff", 0.15)) * complexity
-                    + float(coefficients.get("weatherCoeff", 0.18)) * weather
-                    + float(coefficients.get("militaryCoeff", 0.22)) * military
-                    + float(coefficients.get("coordinationCoeff", 0.16)) * coordination
-                    + float(coefficients.get("airportCoeff", 0.14)) * airport
-                    + float(coefficients.get("degradedCoeff", 0.30)) * degraded
+                    + _hs("complexityCoeff") * complexity
+                    + _hs("weatherCoeff") * weather
+                    + _hs("militaryCoeff") * military
+                    + _hs("coordinationCoeff") * coordination
+                    + _hs("airportCoeff") * airport
+                    + _hs("degradedCoeff") * degraded
                 ) * evidence_factor
 
                 total_sec = localized_single * count
