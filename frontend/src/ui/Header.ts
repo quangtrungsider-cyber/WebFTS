@@ -15,6 +15,7 @@
 import { SocketManager } from '../core/SocketManager';
 import { StateManager } from '../core/StateManager';
 import { MapDisplay } from './map/MapDisplay';
+import { navPointsApi } from '../services/navPointsApi';
 import { VietnameseAirports } from './map/VietnameseAirports';
 import { SimInfo } from '../data/types';
 import { settingsModal } from './SettingsModal';
@@ -177,12 +178,19 @@ export class Header {
             });
         }
 
-        // Airport search input
+        // Ô tìm kiếm: sân bay, lộ điểm, điểm phương thức, đài dẫn đường
         if (this.airportSearchInput) {
             this.addEventListener(this.airportSearchInput, 'keydown', (e) => {
                 const keyEvent = e as KeyboardEvent;
                 if (keyEvent.key === 'Enter') {
-                    this.handleAirportSearch();
+                    // `handleAirportSearch` nay là async vì phải gọi máy chủ.
+                    // Bắt lỗi NGAY tại đây: promise bị bỏ rơi trong trình xử
+                    // lý sự kiện thành "unhandled rejection", người dùng bấm
+                    // Enter mà không thấy gì xảy ra và cũng không có báo lỗi.
+                    void this.handleAirportSearch().catch(err => {
+                        logger.error('Header', `Tìm kiếm lỗi: ${String(err)}`);
+                        this.showAirportSearchFeedback('Lỗi tra cứu', 'error');
+                    });
                 }
             });
         }
@@ -244,36 +252,83 @@ export class Header {
     // Event Handlers
     // ========================================
 
+    /** Nhãn hiển thị cho từng loại điểm. */
+    private static readonly NHAN_LOAI: Record<string, string> = {
+        san_bay: 'sân bay',
+        lo_diem: 'lộ điểm',
+        diem_phuong_thuc: 'điểm phương thức',
+        dai_dan_duong: 'đài dẫn đường',
+    };
+
     /**
-     * Handle Enter key in the airport search box: look up the ICAO/IATA
-     * code and fly the map to that airport.
+     * Tìm kiếm trên thanh tiêu đề: sân bay, lộ điểm đường bay, điểm phương
+     * thức bay và đài dẫn đường.
+     *
+     * TRƯỚC 28/12/2026 chỉ tìm được sân bay, bằng danh sách GÕ CỨNG trong
+     * `VietnameseAirports`. Nay gọi `/api/navpoints/search` — kho 23 sân bay
+     * + 1.162 điểm gộp từ AIXM, KMZ và dữ liệu phương thức SID/STAR, tức
+     * cùng nguồn mà các lớp bản đồ đang vẽ.
+     *
+     * Vẫn thử `VietnameseAirports` TRƯỚC: tra cục bộ không tốn vòng mạng, và
+     * nếu máy chủ hỏng thì ô tìm sân bay vẫn chạy như cũ thay vì chết hẳn.
      */
-    private handleAirportSearch(): void {
+    private async handleAirportSearch(): Promise<void> {
         if (!this.airportSearchInput) return;
 
-        const code = this.airportSearchInput.value.trim();
-        if (!code) return;
-
-        const airport = VietnameseAirports.findByCode(code);
-        if (!airport) {
-            this.showAirportSearchFeedback(`Không tìm thấy "${code}"`, 'error');
-            return;
-        }
+        const tu_khoa = this.airportSearchInput.value.trim();
+        if (!tu_khoa) return;
 
         if (!this.mapDisplay || !this.mapDisplay.isInitialized()) {
             this.showAirportSearchFeedback('Bản đồ chưa sẵn sàng', 'error');
             return;
         }
 
-        const map = this.mapDisplay.getMap();
-        if (map) {
-            map.flyTo({ center: [airport.lon, airport.lat], zoom: 11 });
-        } else {
-            this.mapDisplay.panTo(airport.lat, airport.lon);
+        const airport = VietnameseAirports.findByCode(tu_khoa);
+        if (airport) {
+            this.bayToi(airport.lat, airport.lon, 11);
+            this.showAirportSearchFeedback(`${airport.icao} - ${airport.name}`, 'success');
+            return;
         }
 
-        this.showAirportSearchFeedback(`${airport.icao} - ${airport.name}`, 'success');
-        logger.info('Header', `Airport search: jumped to ${airport.icao} (${airport.name})`);
+        try {
+            const diem = await navPointsApi.search(tu_khoa);
+            if (diem.length === 0) {
+                this.showAirportSearchFeedback(`Không tìm thấy "${tu_khoa}"`, 'error');
+                return;
+            }
+            const d = diem[0];
+            if (!d.co_toa_do || d.lat === null || d.lon === null) {
+                // Nói rõ "có điểm nhưng không biết ở đâu" — khác hẳn với
+                // "không tìm thấy", và người dùng cần phân biệt hai cái đó.
+                this.showAirportSearchFeedback(
+                    `${d.ten} — không có toạ độ, không nhảy đến được`, 'error');
+                return;
+            }
+            // Lộ điểm thì phóng gần hơn sân bay: một điểm đơn lẻ ở mức 11
+            // gần như không thấy gì quanh nó.
+            this.bayToi(d.lat, d.lon, d.loai.includes('san_bay') ? 11 : 9);
+
+            const loai = d.loai.map(x => Header.NHAN_LOAI[x] ?? x).join(', ');
+            const them = diem.length > 1 ? ` (+${diem.length - 1} kết quả khác)` : '';
+            this.showAirportSearchFeedback(
+                `${d.ten} — ${loai}${d.ten_day_du ? ' · ' + d.ten_day_du : ''}${them}`,
+                'success');
+            logger.info('Header', `Tìm điểm: nhảy đến ${d.ten} (${loai})`);
+        } catch (err) {
+            this.showAirportSearchFeedback(
+                `Lỗi tra cứu: ${err instanceof Error ? err.message : String(err)}`,
+                'error');
+        }
+    }
+
+    /** Bay tới một toạ độ, dùng `flyTo` nếu có bản đồ MapLibre. */
+    private bayToi(lat: number, lon: number, zoom: number): void {
+        const map = this.mapDisplay?.getMap();
+        if (map) {
+            map.flyTo({ center: [lon, lat], zoom });
+        } else {
+            this.mapDisplay?.panTo(lat, lon);
+        }
     }
 
     /**

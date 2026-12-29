@@ -33,6 +33,7 @@ from .server.kpi_api import register_kpi_routes
 from .server.monte_carlo_api import register_monte_carlo_routes
 from .server.compliance_api import register_compliance_routes
 from .server.aixm_api import register_aixm_routes
+from .server.navpoints_api import register_navpoints_routes
 from .server.auth_api import register_auth_routes
 from .server.users_api import register_users_routes
 from .server.platform_settings_api import register_platform_settings_routes
@@ -199,6 +200,9 @@ def create_app():
     # Register AIXM API routes
     register_aixm_routes(app)
     register_ptb_routes(app)
+
+    # Tim kiem diem dan duong toan cuc (san bay + lo diem + diem phuong thuc)
+    register_navpoints_routes(app)
 
     # Register Dashboard API routes
     from .server.dashboard_api import register_dashboard_routes
