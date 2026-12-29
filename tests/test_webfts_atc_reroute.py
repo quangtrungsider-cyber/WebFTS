@@ -43,6 +43,11 @@ from bluesky.plugins.webfts_atc.reroute_solver import (  # noqa: E402
     ly_do_sua,
 )
 
+
+#: Mạch bay giả: tên, lat, lon, alt, spd — đúng bộ 5 của `tv.TauBay.lo_diem`.
+def _wp(ten: str, lat: float, lon: float):
+    return (ten, lat, lon, -999.0, -999.0)
+
 _TEP_LUAT = os.path.join(_FTS, "bluesky", "plugins", "webfts_atc", "configs",
                          "lt_tsn_v41_rules.json")
 _TEP_PRD = os.path.join(_REPO, "WebATM", "static", "data", "vatm_kmz",
@@ -342,6 +347,66 @@ class TestTang2:
         g = BoGiaiDinhTuyen(_ctl(so))
         assert g.tranh_hinh_hoc(_tb(10.0, 105.0), 10.0, 107.0) is None
 
+    def test_dich_NAM_TRONG_vung_bao_rieng(self):
+        """Lộ điểm đích nằm trong vùng → None KÈM `dau_cuoi_trong_vung`.
+
+        Phải phân biệt với "không tìm ra vòng tránh": ở đây không đỉnh nào cứu
+        được vì chặng cuối luôn kết thúc bên trong vùng. Đã tự bẫy mình
+        29/12/2026 — đọc nhầm thông báo rồi đi sửa oan luật TC-20.
+        """
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0, nua_do=0.05, buffer_nm=3.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        # Đích đặt NGAY TRONG biên đệm của vùng.
+        assert g.tranh_hinh_hoc(_tb(10.0, 105.6), 10.0, 106.02) is None
+        assert g.dau_cuoi_trong_vung["cuoi"] == ["VVD32"]
+        assert g.dau_cuoi_trong_vung["dau"] == []
+
+    def test_vi_tri_hien_tai_trong_vung_bao_rieng(self):
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0, nua_do=0.05, buffer_nm=3.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        assert g.tranh_hinh_hoc(_tb(10.0, 106.0), 10.0, 106.6) is None
+        assert g.dau_cuoi_trong_vung["dau"] == ["VVD32"]
+
+    def test_dau_cuoi_trong_vung_duoc_XOA_khi_thanh_cong(self):
+        """Cờ phải sạch sau lần gọi thành công, nếu không bên gọi báo sai lý do."""
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0, nua_do=0.05, buffer_nm=3.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        assert g.tranh_hinh_hoc(_tb(10.0, 105.6), 10.0, 106.02) is None
+        assert g.dau_cuoi_trong_vung
+        assert g.tranh_hinh_hoc(_tb(10.0, 105.6), 10.0, 106.4) is not None
+        assert g.dau_cuoi_trong_vung == {}
+
+    def test_loc_huong_loai_duoc_phuong_an(self):
+        """`cho_phep_hdg` phải lọc TRƯỚC khi chấm điểm, không phải sau."""
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        tu_do = g.tranh_hinh_hoc(_tb(10.0, 105.8), 10.0, 106.2)
+        assert tu_do is not None
+        # Cấm đúng nửa mặt phẳng chứa phương án tự do -> phải ra phương án PHÍA
+        # KIA, chứ không phải None.
+        # Hai đỉnh đều nằm phía ĐÔNG nên hướng tới chúng đều < 180°: đỉnh Bắc
+        # ~62° (đông-bắc), đỉnh Nam ~118° (đông-nam). Mốc chia là 90°, không
+        # phải 180° — bản đầu của bài này chia nhầm ở 180° nên cấm sạch cả hai.
+        bac = tu_do.diem_tiep_tuyen[0] > 10.0
+        khac = g.tranh_hinh_hoc(
+            _tb(10.0, 105.8), 10.0, 106.2,
+            cho_phep_hdg=lambda h: (h > 90.0) if bac else (h < 90.0),
+        )
+        assert khac is not None
+        assert (khac.diem_tiep_tuyen[0] > 10.0) != bac
+        assert khac.thong_ke["loai_huong"] > 0
+
+    def test_loc_huong_cam_het_tra_None(self):
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        assert g.tranh_hinh_hoc(_tb(10.0, 105.8), 10.0, 106.2,
+                                cho_phep_hdg=lambda h: False) is None
+
     def test_khong_co_so_vung_tra_None(self):
         g = BoGiaiDinhTuyen(SimpleNamespace(atc=SimpleNamespace(cau_hinh={})))
         assert g.tranh_hinh_hoc(_tb(10.0, 105.8), 10.0, 106.2) is None
@@ -358,7 +423,96 @@ class TestTang2:
 
 
 # ===========================================================================
-# 4. TRÊN DỮ LIỆU P/R/D THẬT
+# 4. DÒ MẠCH BAY — `doan_bi_chan`
+# ===========================================================================
+class TestDoMach:
+    def _tb_mach(self, lat, lon, mach, iactwp=0, alt_ft=10000.0):
+        return SimpleNamespace(lat=lat, lon=lon, alt_ft=alt_ft,
+                               lo_diem=tuple(mach), iactwp=iactwp)
+
+    def test_mach_thong_tra_None(self):
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 12.0, 106.0))     # xa mạch
+        g = BoGiaiDinhTuyen(_ctl(so))
+        tb = self._tb_mach(10.0, 105.8, [_wp("W1", 10.0, 106.0),
+                                         _wp("W2", 10.0, 106.2)])
+        assert g.doan_bi_chan(tb) is None
+
+    def test_khong_vung_nao_bat_thi_khoi_do(self):
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0, bat=False))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        tb = self._tb_mach(10.0, 105.8, [_wp("W1", 10.0, 106.2)])
+        assert g.doan_bi_chan(tb) is None
+
+    def test_bat_duoc_chang_DAU(self):
+        """Vùng nằm giữa vị trí hiện tại và lộ điểm đang hoạt động."""
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        tb = self._tb_mach(10.0, 105.8, [_wp("W1", 10.0, 106.2)])
+        assert g.doan_bi_chan(tb) == (10.0, 106.2, "W1")
+
+    def test_bat_duoc_chang_GAP_KHUC_phia_truoc(self):
+        """Vùng KHÔNG nằm trên đường thẳng tới IF mà trên một chặng gấp khúc.
+
+        Đây là lý do phải dò theo mạch: đường thẳng từ vị trí hiện tại tới lộ
+        điểm cuối `W3` không hề chạm vùng, nhưng chặng `W1→W2` thì có.
+        """
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.6, 106.0, nua_do=0.05, buffer_nm=1.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        mach = [_wp("W1", 10.6, 105.8), _wp("W2", 10.6, 106.2),
+                _wp("W3", 10.0, 106.4)]
+        tb = self._tb_mach(10.0, 105.6, mach)
+        # Đường thẳng từ vị trí hiện tại tới W3 KHÔNG chạm vùng...
+        assert so.duong_thong(10.0, 105.6, 10.0, 106.4, 10000.0)
+        # ...nhưng mạch thật thì có, và phải bắt đúng chặng W1->W2.
+        assert g.doan_bi_chan(tb) == (10.6, 106.2, "W2")
+
+    def test_bo_qua_lo_diem_DA_BAY_QUA(self):
+        """`iactwp` trỏ chặng sau thì vùng ở chặng trước không còn là việc nữa."""
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 105.9, nua_do=0.03, buffer_nm=1.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        mach = [_wp("W1", 10.0, 105.95), _wp("W2", 10.3, 106.4)]
+        tb = self._tb_mach(10.3, 106.2, mach, iactwp=1)
+        assert g.doan_bi_chan(tb) is None
+
+    def test_ngoai_tam_nhin_thi_khong_bao(self):
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 108.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        mach = [_wp("W1", 10.0, 106.0), _wp("W2", 10.0, 108.2)]
+        tb = self._tb_mach(10.0, 105.9, mach)
+        assert g.doan_bi_chan(tb, tam_nhin_nm=20.0) is None
+        assert g.doan_bi_chan(tb, tam_nhin_nm=400.0) == (10.0, 108.2, "W2")
+
+    def test_khong_co_mach_thi_tra_None(self):
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        assert g.doan_bi_chan(self._tb_mach(10.0, 105.8, [])) is None
+
+    def test_loc_theo_do_cao(self):
+        """Vùng có trần thật: bay trên trần thì mạch coi như thông."""
+        so = SoVungNguyHiem()
+        so.dang_ky(VungNguyHiem(
+            ma="VVD41", loai=LOAI_PRD,
+            gioi_han=GioiHanCao(0.0, 6000.0, False, "", "test"),
+            dinh=((9.95, 105.95), (10.05, 105.95),
+                  (10.05, 106.05), (9.95, 106.05)),
+            buffer_nm=1.0, bat=True,
+        ))
+        g = BoGiaiDinhTuyen(_ctl(so))
+        mach = [_wp("W1", 10.0, 106.2)]
+        assert g.doan_bi_chan(self._tb_mach(10.0, 105.8, mach, alt_ft=3000.0))
+        assert g.doan_bi_chan(
+            self._tb_mach(10.0, 105.8, mach, alt_ft=20000.0)) is None
+
+
+# ===========================================================================
+# 5. TRÊN DỮ LIỆU P/R/D THẬT
 # ===========================================================================
 @pytest.mark.skipif(not os.path.exists(_TEP_PRD), reason="thiếu tệp P/R/D")
 class TestVungThat:

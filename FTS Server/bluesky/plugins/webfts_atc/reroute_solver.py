@@ -111,6 +111,15 @@ SO_BAC_NOI_RONG = 10
 #: Hệ số nhân phần lệch thêm sau mỗi bậc.
 HE_SO_NOI_RONG = 1.5
 
+#: Tầm nhìn trước khi dò mạch bay tìm đoạn bị chặn (NM).
+#:
+#: Vì sao phải có trần: vùng cấm cách 200 NM không phải việc của lúc này — tàu
+#: bay còn qua tay vài phân khu, trạng thái vùng còn đổi, và vector sớm thì chỉ
+#: tổ kéo dài đường bay. Chọn 80 NM vì cửa vào TMC xa nhất của cụm (`MEPUS`,
+#: 51,5 NM tới ARP VVTS) vẫn nằm trong tầm, nên phần mạch mà bộ điều hành tiếp
+#: cận thật sự chi phối đều được dò.
+TAM_NHIN_MACH_NM = 80.0
+
 #: Mẫu mã vùng quân sự xuất hiện trong trường `khi` của hồ sơ luật.
 #: `VVD32`, `VVR19`, `VVP4`, `KV88`, `KV466C`, `DQ BV`, `HL BV`.
 _RE_MA_VUNG = re.compile(r"\b(?:VV[A-Z]\d+|KV\d+[A-Z]?|[A-Z]{2} BV)\b")
@@ -234,6 +243,10 @@ class BoGiaiDinhTuyen:
 
     def __init__(self, ctl: Any) -> None:
         self.ctl = ctl
+        #: Lần gọi `tranh_hinh_hoc` gần nhất có đầu đoạn/đích NẰM TRONG vùng
+        #: không. Rỗng = không. Để bên gọi nói đúng lý do thay vì gộp mọi kiểu
+        #: thất bại thành "không dựng được vòng tránh".
+        self.dau_cuoi_trong_vung: dict[str, Any] = {}
 
     # -- tiện ích ---------------------------------------------------------
     @property
@@ -365,6 +378,59 @@ class BoGiaiDinhTuyen:
             ra.append(ds)
         return ra
 
+    def doan_bi_chan(self, tb: Any, tam_nhin_nm: float = TAM_NHIN_MACH_NM
+                     ) -> tuple[float, float, str] | None:
+        """Đoạn ĐẦU TIÊN trên mạch bay bị một vùng đang bật chặn.
+
+        Trả ``(lat_den, lon_den, ten_den)`` — đầu CUỐI của đoạn bị chặn — hoặc
+        None nếu cả phần mạch trong tầm nhìn đều thông.
+
+        DÒ THEO MẠCH BAY THẬT, KHÔNG PHẢI ĐƯỜNG THẲNG TỚI IF. Tàu bay bám `LNAV`
+        trên STAR nhiều chặng gấp khúc; hỏi "đường thẳng từ đây tới IF có cắt
+        vùng không" vừa báo động giả ở chặng tàu bay không hề bay qua, vừa bỏ
+        sót vùng nằm trên một chặng gấp khúc phía trước. Dò từ vị trí hiện tại
+        tới lộ điểm đang hoạt động rồi lần theo từng chặng kế tiếp.
+
+        Chặng ĐẦU (vị trí hiện tại → lộ điểm đang hoạt động) luôn được xét kể cả
+        khi `LNAV` đã tắt do vector: lúc đó nó chính là đoạn tàu bay sẽ bay nếu
+        nhập lại mạch, nên phải biết nó còn bị chặn hay không mới quyết được bao
+        giờ cho nhập lại.
+        """
+        so = self._so
+        if so is None or not so.vung_bat():
+            return None                      # không vùng nào bật -> khỏi dò
+        lo = getattr(tb, "lo_diem", ()) or ()
+        if not lo:
+            return None
+        i = max(0, int(getattr(tb, "iactwp", -1)))
+        if i >= len(lo):
+            return None
+        alt = float(tb.alt_ft)
+        a = (float(tb.lat), float(tb.lon))
+        con_lai = float(tam_nhin_nm)
+        for k in range(i, len(lo)):
+            if con_lai <= 0.0:
+                break
+            w = lo[k]
+            b = (float(w[1]), float(w[2]))
+            dai = cu_ly_nm(a[0], a[1], b[0], b[1])
+            # CẮT TẦM NHÌN BÊN TRONG CHẶNG, không chỉ ở mút chặng. Bản đầu cộng
+            # cự ly RỒI mới kiểm, nên một chặng dài 130 NM vẫn bị dò trọn vẹn
+            # dưới tầm nhìn 20 NM và báo một vùng cách 124 NM phía trước. Chặng
+            # STAR đường dài dài hơn tầm nhìn là chuyện thường, nên lỗi này
+            # không phải trường hợp biên.
+            if dai > con_lai:
+                t = con_lai / dai if dai > 0.0 else 0.0
+                b = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+                if so.vung_cat_doan(a[0], a[1], b[0], b[1], alt):
+                    return (float(w[1]), float(w[2]), str(w[0]))
+                break
+            if so.vung_cat_doan(a[0], a[1], b[0], b[1], alt):
+                return (b[0], b[1], str(w[0]))
+            con_lai -= dai
+            a = b
+        return None
+
     def tranh_hinh_hoc(
         self,
         tb: Any,
@@ -373,6 +439,7 @@ class BoGiaiDinhTuyen:
         truc: Any = None,
         giu_phia_nam: bool = True,
         ten_nhap_lai: str = "",
+        cho_phep_hdg: Any = None,
     ) -> TranhHinhHoc | None:
         """Vòng tránh cho đoạn bay từ vị trí hiện tại tới (den_lat, den_lon).
 
@@ -384,6 +451,28 @@ class BoGiaiDinhTuyen:
         Chỉ dựng vòng MỘT ĐIỂM (A → C → B). Vùng phức tạp cần hai điểm trở lên
         thì mô-đun này bó tay và nói thẳng — thà không có phương án còn hơn một
         phương án mà lớp chặn sẽ bác, cùng nguyên tắc với `candidate_solver`.
+
+        HAI PHÉP KIỂM TC-20, ĐỪNG LẪN:
+
+        * ``giu_phia_nam`` + ``truc`` — phép kiểm VỊ TRÍ tuyệt đối: đỉnh vòng
+          tránh phải nằm phía Nam trục. Chỉ đúng TRONG khu vực tiếp cận ARR LT.
+        * ``cho_phep_hdg`` — hàm lọc HƯỚNG, truyền thẳng
+          `AppController.huong_an_toan`. Đây mới là TC-20 thật của dự án, và nó
+          rộng hơn: "đã ở phía Nam" HOẶC "đang quay VỀ phía Nam".
+
+        Vì sao dùng cái thứ hai ở `delay_tiers._tranh_sua` — và một đính chính:
+        ban đầu tưởng phép kiểm vị trí là thủ phạm làm 7/7 chuyến của kịch bản
+        ứng suất DOVIN không vòng được. **Sai.** Đo lại 29/12/2026: thủ phạm là
+        lộ điểm đích nằm trong vùng (xem `dau_cuoi_trong_vung`); đặt vùng đúng
+        chỗ thì ``giu_phia_nam=True`` cũng tìm ra phương án (đỉnh lệch 9,3 NM về
+        phía NAM trục, dù tàu bay đang ở 18 NM phía BẮC).
+
+        Vẫn chọn lọc-theo-hướng vì hai lẽ, KHÔNG phải vì phép đo trên:
+        (1) `huong_an_toan` là nguồn DUY NHẤT của TC-20 trong dự án và `HDG` nào
+        cũng phải qua nó, nên lọc ngay trong lúc dò thì không bao giờ chọn phải
+        phương án sẽ bị bác; (2) phép kiểm vị trí tuyệt đối chặt hơn TC-20 thật
+        và sẽ chặn nhầm ở ngoài khu vực tiếp cận ARR LT, nơi chính mạch công bố
+        đã nằm phía Bắc trục.
         """
         so = self._so
         if so is None:
@@ -396,11 +485,31 @@ class BoGiaiDinhTuyen:
         if not chan:
             return None                      # đoạn đã thông, không cần tránh
 
+        # HAI ĐẦU ĐOẠN NẰM TRONG VÙNG — phân biệt cho bằng được, vì nó KHÔNG
+        # phải "không tìm ra vòng tránh". Nếu chính lộ điểm đích (hoặc vị trí
+        # hiện tại) đã nằm trong vùng + biên đệm thì MỌI đỉnh vòng tránh đều
+        # hỏng ở chặng cuối, và dò thêm chỉ tốn công. Về nghiệp vụ đây là xung
+        # đột giữa mạch bay và vùng trời — phải hiệp đồng hoặc sửa kịch bản, chứ
+        # vector chiến thuật không gỡ được.
+        #
+        # Tự bẫy mình 29/12/2026: đặt ổ mây thử cách UNVOR 11,2 NM trong khi
+        # bán kính + biên đệm là 13 NM, rồi đọc thông báo "không giữ được phía
+        # Nam trục" và đi sửa nhầm TC-20. Thông báo đúng phải nói rõ đầu nào kẹt.
+        trong_dau = [v.ma for v in chan if v.chua_diem(a[0], a[1], alt)]
+        trong_cuoi = [v.ma for v in chan if v.chua_diem(b[0], b[1], alt)]
+        if trong_dau or trong_cuoi:
+            self.dau_cuoi_trong_vung = {
+                "dau": sorted(trong_dau), "cuoi": sorted(trong_cuoi),
+                "den": ten_nhap_lai,
+            }
+            return None
+        self.dau_cuoi_trong_vung = {}
+
         thang_nm = cu_ly_nm(a[0], a[1], b[0], b[1])
         ma_chan = tuple(sorted(v.ma for v in chan))
         khung = _KhungDoan.tu_hai_dau(a, b)
-        dung = loai_bac = loai_vung = 0
-        tot: tuple[float, tuple[float, float]] | None = None
+        dung = loai_bac = loai_vung = loai_hdg = 0
+        tot: tuple[float, tuple[float, float], float] | None = None
 
         for v in chan:
             if not v.dinh and v.tam is None:
@@ -423,20 +532,28 @@ class BoGiaiDinhTuyen:
                             and so.duong_thong(c[0], c[1], b[0], b[1], alt)):
                         loai_vung += 1
                         continue
+                    hdg = phuong_vi_deg(a[0], a[1], c[0], c[1]) % 360.0
+                    # Lọc hướng TRƯỚC khi chấm điểm, không phải sau: chấm xong
+                    # mới lọc thì phía ngắn hơn bị TC-20 bác sẽ che mất phía kia
+                    # vốn hợp lệ, và kết quả là "không có phương án" oan.
+                    if cho_phep_hdg is not None and not cho_phep_hdg(hdg):
+                        loai_hdg += 1
+                        continue
                     them = (cu_ly_nm(a[0], a[1], c[0], c[1])
                             + cu_ly_nm(c[0], c[1], b[0], b[1]) - thang_nm)
                     if tot is None or them < tot[0]:
-                        tot = (them, c)
+                        tot = (them, c, hdg)
                     break                    # bậc đầu tiên thông = ngắn nhất phía này
 
         thong_ke = {"ung_vien": dung, "loai_bac_truc": loai_bac,
-                    "loai_cham_vung": loai_vung, "thang_nm": round(thang_nm, 2)}
+                    "loai_cham_vung": loai_vung, "loai_huong": loai_hdg,
+                    "thang_nm": round(thang_nm, 2)}
         if tot is None:
             return None
-        them, c = tot
+        them, c, hdg = tot
         return TranhHinhHoc(
             ma_vung_chan=ma_chan,
-            hdg_deg=phuong_vi_deg(a[0], a[1], c[0], c[1]) % 360.0,
+            hdg_deg=hdg,
             diem_tiep_tuyen=c,
             them_nm=them,
             ten_nhap_lai=ten_nhap_lai,
