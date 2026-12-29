@@ -223,7 +223,13 @@ class AppController(CongPhatLenh):
         M3/M4 chạy **theo nhóm** để Last ARR vẫn được dẫn về đầu cũ trong khi
         nhóm kia đã được dẫn theo đầu mới; còn M1/M5 và lưới dự phòng quét
         **toàn bộ** vì xung đột không phân biệt nhóm.
+
+        ĐẦU MỖI TICK: đồng bộ cờ `actwp.swlastwp` — vá quanh lỗi lõi BlueSky
+        làm tàu bay bị xoá giữa đường sau một lệnh `DIRECT` nhảy ngược chỉ số.
+        Phải chạy TRƯỚC M4/M3 vì chính hai khối đó phát `DIRECT`.
+        Xem `command_gate.dong_bo_co_waypoint_cuoi`.
         """
+        self.dong_bo_co_waypoint_cuoi()
         nhom = self.swing.phan_nhom(anh)
         if not nhom:
             return

@@ -147,6 +147,72 @@ class CongPhatLenh:
             return True
         return False
 
+    def dong_bo_co_waypoint_cuoi(self) -> int:
+        """Đồng bộ `actwp.swlastwp` với lộ trình thật. VÁ QUANH LỖI LÕI BLUESKY.
+
+        Gọi MỖI TICK, trả về số tàu bay đã phải sửa cờ.
+
+        LỖI GỐC (đo 29/12/2026): `Route.direct()` — `bluesky/traffic/route.py`
+        dòng 1040 — đặt `acrte.iactwp = wpidx` và cập nhật 12 trường của
+        `bs.traf.actwp`, nhưng **không** đặt lại `bs.traf.actwp.swlastwp`. Cờ
+        đó là bộ nhớ đệm, chỉ được `getnextwp()` ghi lại khi tàu bay đi qua một
+        waypoint.
+
+        Hậu quả: `autopilot.py` dòng 154 quyết định bằng
+        ``if not bs.traf.actwp.swlastwp[i]`` chứ không hỏi lại lộ trình. Tàu
+        bay nào đã từng chạm waypoint cuối (cờ bật) rồi nhận `DIRECT` nhảy
+        NGƯỢC chỉ số sẽ rơi vào nhánh "đã là waypoint cuối" ngay khi tới điểm
+        đó — tắt LNAV/VNAV rồi **bị xoá** vì còn trên 10 ft.
+
+        ĐÃ ĐO trên `VVLT-ORBIT-SEQ`, chuyến `HVN1903`::
+
+            t=2472  M4 DIRECT LT754 -> iactwp nhảy 16 -> 2
+            t=2598  iactwp=2/17  swlastwp=True  lnav=True  alt=3008 ft
+            t=2599  BỊ XOÁ
+
+        Lộ trình lành lặn, còn 14 điểm phía trước, cả LNAV lẫn VNAV đang bật.
+        Việc xoá do engine tự làm nên **không sinh bản ghi nào** trong nhật ký
+        huấn lệnh — đừng tìm nguyên nhân ở đó.
+
+        VÌ SAO ĐỒNG BỘ MỖI TICK, KHÔNG VÁ NGAY SAU KHI PHÁT `DIRECT`:
+        `bs.stack.stack()` chỉ **xếp hàng** lệnh; nó thi hành ở `bs.sim.step()`
+        kế tiếp. Bản vá đầu đặt cờ ngay trong `phat()` nên chạy TRƯỚC khi
+        `DIRECT` thực sự đổi `iactwp` — nó đọc chỉ số CŨ (đang là cuối) rồi ghi
+        lại đúng giá trị sai. Đã đo: vá kiểu đó không đổi gì, `swlastwp` vẫn
+        `True` ở t=2598 và tàu bay vẫn bị xoá.
+
+        Đồng bộ theo tick thì không phụ thuộc thời điểm lệnh thi hành, và tự
+        chữa mọi nguồn gây lệch khác chứ không riêng `DIRECT`.
+
+        VÌ SAO Ở ĐÂY: đề bài cấm sửa `bluesky/traffic/`. Đây là ghi vào mảng
+        trạng thái của engine từ phía plugin, không đụng tệp lõi nào.
+
+        ĐÂY LÀ VÁ QUANH, KHÔNG PHẢI SỬA GỐC. Khi nâng cấp BlueSky, kiểm xem
+        `Route.direct()` đã tự đặt `swlastwp` chưa; nếu rồi thì gỡ hàm này.
+        """
+        try:
+            import bluesky as bs
+            from bluesky.traffic.route import Route
+        except Exception:  # noqa: BLE001
+            return 0
+        sua = 0
+        try:
+            for idx, cs in enumerate(bs.traf.id):
+                rte = Route._routes.get(cs)
+                if rte is None or rte.nwp <= 0:
+                    continue
+                dung = bool(rte.iactwp == rte.nwp - 1)
+                if bool(bs.traf.actwp.swlastwp[idx]) != dung:
+                    bs.traf.actwp.swlastwp[idx] = dung
+                    sua += 1
+        except Exception as e:  # noqa: BLE001
+            # Bắt rộng có chủ ý: vá quanh này dựa vào NỘI TẠI của engine, nên
+            # một phiên bản BlueSky khác có thể đổi tên trường. Vá hỏng thì
+            # quay về hành vi cũ (tàu bay có thể bị xoá) — chấp nhận được, còn
+            # ném lỗi ở đây sẽ làm sập cả vòng điều hành.
+            self.atc.ghi_chu_loi_va = f"{type(e).__name__}: {e}"
+        return sua
+
     def gui_direct_lnav(self, t_sim: float, cs: str, ten_diem: str, ly_do: str,
                         nhan: str = "") -> bool:
         """`DIRECT <điểm>` rồi `LNAV ON`. Trả True nếu `DIRECT` đã đi ra.
