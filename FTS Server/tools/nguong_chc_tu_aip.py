@@ -115,10 +115,17 @@ def _trang_bang(pdf):
     return ra
 
 
+#: Cao do nguong trong AD 2.12 cot 6 — "THR elevation and highest elevation of
+#: TDZ of precision APP RWY". Dang gap: "THR 744 M", "THR 6.2 M".
+#: Gia tri TDZ (neu co) KHONG mang tien to "THR" nen khong lot vao day.
+RE_CAO_DO = re.compile(r"THR\s+(\d+(?:[.,]\d+)?)\s*M\b")
+
+
 def _toa_do_tren_trang(text):
-    """Tra ve [(lat, lon, co_phai_dich_chuyen)] theo thu tu xuat hien.
+    """Tra ve [(lat, lon, co_phai_dich_chuyen, dong_lat, dong_lon)] theo thu tu.
 
     Vi do va kinh do co the nam o HAI dong lien tiep, nen gom theo khoi dong.
+    Tra ve ca CHI SO DONG de con gan cao do nguong — xem `_cao_do_cua_khoi`.
     """
     lines = text.splitlines()
     ra = []
@@ -136,13 +143,57 @@ def _toa_do_tren_trang(text):
                             j = k
                             break
             if lo:
-                ngu_canh = "\n".join(lines[max(0, i - 2):j + 2])
+                # Co "dich chuyen" khong — CHI xet dong vi do va dong kinh do
+                # cua CHINH khoi nay.
+                #
+                # Truoc day cua so la lines[i-2 : j+2]. Do duoc o VVTS
+                # (28/12/2026): nguong BINH THUONG cua 25L (dong 35/36) bi danh
+                # dau dich chuyen vi cua so cham toi dong 33 — "07R (displaced)"
+                # cua KHOI LIEN TRUOC. Hau qua: con 3 nguong thuong thay vi 4,
+                # so toa do khong khop so hieu, va CA SAN VVTS bi loai khoi bo
+                # du lieu. Hai ca dich chuyen that trong bo AIP (VVTS 07R,
+                # VVVH 35) deu co chu "dich chuyen" NGAY TREN dong kinh do, nen
+                # thu hep lai khong bo sot ca nao.
+                ngu_canh = lines[i] + "\n" + lines[j]
                 ra.append((dms(*la.groups()), dms(*lo.groups()),
-                           bool(RE_DICH.search(ngu_canh))))
+                           bool(RE_DICH.search(ngu_canh)), i, j))
                 i = j + 1
                 continue
         i += 1
     return ra
+
+
+def _cao_do_cua_khoi(text, dong_lat, dong_lon):
+    """Cao do nguong (m) cua MOT khoi toa do, hoac None neu khong chac.
+
+    VI SAO KHONG MOT LUAT DUY NHAT (do tren ca 22 ban AIP, 28/12/2026): bo cuc
+    cot 6 khac nhau giua cac san — y het van de ma ghi chu dau tep da neu voi
+    toa do. Ba dang do duoc:
+
+      19/22 san   cao do nam NGAY TREN dong vi do hoac dong kinh do
+                  VVTS: "Bê tông xi măng 1063813.65E THR 6.2 M"
+      VVCR, VVTX  cao do nam tren DONG SO HIEU CHC — xu ly o `_khai_bao_chc`,
+                  cach do CON CHAC HON vi gan thang vao so hieu, khong qua toa do
+      VVPK        cao do nam dong NGAY TRUOC vi do:
+                  "470/F/B/W/U THR 744 M" / "Bê tông nhựa 140016.78N NIL"
+
+    Vi vay quet dung ba dong: ngay truoc vi do, dong vi do, dong kinh do. KHONG
+    noi rong hon — cac khoi toa do cua VVTS chi cach nhau 2-3 dong, noi rong la
+    an nham cao do cua khoi ben canh.
+
+    Thay NHIEU gia tri KHAC NHAU thi tra ve None de goi y gan `can_xac_nhan`,
+    chu khong chon bua mot cai.
+    """
+    lines = text.splitlines()
+    gap = []
+    for k in sorted({max(0, dong_lat - 1), dong_lat, dong_lon}):
+        if 0 <= k < len(lines):
+            gap += [float(x.replace(",", ".")) for x in RE_CAO_DO.findall(lines[k])]
+    if not gap:
+        return None
+    if len({round(x, 3) for x in gap}) > 1:
+        return None
+    return gap[0]
 
 
 def _khai_bao_chc(text):
@@ -160,7 +211,47 @@ def _khai_bao_chc(text):
         except ValueError:
             continue
         if 500 <= dai_m <= 6000:
-            ra.setdefault(so, {"brg": brg, "dai_m": dai_m})
+            # Cao do nguong NGAY TREN dong so hieu — gap o VVCR, VVTX:
+            #   "02L 019° 3 051 x 45 THR 6 M"
+            # Day la cach gan CHAC NHAT vi so hieu va cao do cung mot dong, khong
+            # phai di vong qua toa do. Uu tien hon `_cao_do_cua_khoi`.
+            dong = text[text.rfind("\n", 0, m.start()) + 1:
+                        (text.find("\n", m.end()) + 1 or len(text) + 1) - 1]
+            cd = [float(x.replace(",", ".")) for x in RE_CAO_DO.findall(dong)]
+            muc = {"brg": brg, "dai_m": dai_m}
+            if len({round(x, 3) for x in cd}) == 1:
+                muc["cao_do_m"] = cd[0]
+            ra.setdefault(so, muc)
+
+    # --- Vot so hieu bi VO DONG khi trich van ban -------------------------
+    # Do duoc o VVDN (28/12/2026): dong cua 35L bi tach lam doi nen mat ca
+    # huong thuc lan kich thuoc —
+    #     "460/F/B/X/U 160148.48N"
+    #     "35L Bê tông nhựa 1081201.34E THR 7.3 M"
+    # `RE_HANG` vi vay chi bat duoc 3/4 so hieu, va ca san VVDN bi bo.
+    #
+    # KHONG BIA SO: AIP da cong bo du o DAU DOI DIEN (17R: 172.01°, 3 049 m).
+    # Huong nguoc = huong + 180, chieu dai hai dau BANG NHAU — day la quan he
+    # hinh hoc cua chinh duong bang, khong phai gia dinh cua nguoi viet ma.
+    # Va gia tri suy ra VAN PHAI qua phep kiem chung hinh hoc o `trich()`:
+    # cu ly giua hai nguong phai khop chieu dai cong bo, phuong vi phai khop
+    # huong thuc. Sai thi bao, khong lam ngo.
+    def _doi_dau(s):
+        n = int(s[:2])
+        hau = {"L": "R", "R": "L", "C": "C", "": ""}.get(s[2:], None)
+        return None if hau is None else f"{(n + 18 - 1) % 36 + 1:02d}{hau}"
+
+    for m in re.finditer(r"(?m)^\s*(\d{2}[LRC]?)\b", text):
+        so = m.group(1)
+        if so in ra:
+            continue
+        doi = _doi_dau(so)
+        if doi and doi in ra and "brg" in ra[doi]:
+            ra[so] = {
+                "brg": (ra[doi]["brg"] + 180.0) % 360.0,
+                "dai_m": ra[doi]["dai_m"],
+                "suy_tu_dau_doi_dien": doi,
+            }
     return ra
 
 
@@ -191,8 +282,10 @@ def trich(icao: str, dung_sai_m: float = 60.0, dung_sai_goc: float = 2.0):
         return f"{(n + 18 - 1) % 36 + 1:02d}{doi}"
 
     ket = {}
-    thuong = [(la, lo) for la, lo, d in coords if not d]
-    dich = [(la, lo) for la, lo, d in coords if d]
+    thuong = [(la, lo, _cao_do_cua_khoi(text, dl, dn))
+              for la, lo, d, dl, dn in coords if not d]
+    dich = [(la, lo, dl, dn) for la, lo, d, dl, dn in coords if d]
+    dong_bang = text.splitlines()
     ds_so = list(khai.keys())           # THU TU XUAT HIEN trong bang
 
     # GAN theo THU TU XUAT HIEN, khong theo hinh hoc.
@@ -214,6 +307,34 @@ def trich(icao: str, dung_sai_m: float = 60.0, dung_sai_goc: float = 2.0):
             "nguon": f"AIP AD 2.12 (trang {so_trang})",
             "can_xac_nhan": False,
         }
+        # Minh bach nguon goc: huong/chieu dai nao SUY TU dau doi dien thi noi
+        # ro, de nguoi doc biet con so nao doc thang va con so nao suy ra.
+        if "suy_tu_dau_doi_dien" in khai[so]:
+            ket[so]["suy_tu_dau_doi_dien"] = khai[so]["suy_tu_dau_doi_dien"]
+            ket[so]["ghi_chu_suy"] = (
+                "dong cua so hieu nay bi vo khi trich van ban nen mat huong thuc "
+                "va kich thuoc; suy tu dau doi dien (huong +180, chieu dai bang "
+                "nhau) roi KIEM CHUNG lai bang hinh hoc — xem `kiem_chung`")
+        # Cao do nguong. Uu tien gia tri doc ngay tren DONG SO HIEU (chac nhat),
+        # roi moi den gia tri doc quanh KHOI TOA DO. Hai nguon cung co ma LECH
+        # nhau thi KHONG chon — bao can xac nhan.
+        cd_so, cd_khoi = khai[so].get("cao_do_m"), pt[2]
+        if cd_so is not None and cd_khoi is not None and \
+                abs(cd_so - cd_khoi) > 0.051:
+            canh_bao.append(
+                f"CHC {so}: cao do doc tu dong so hieu ({cd_so} m) lech voi cao do "
+                f"doc quanh toa do ({cd_khoi} m) -> KHONG chon, can xac nhan")
+            ket[so]["can_xac_nhan"] = True
+            ket[so]["ly_do_cao_do"] = (
+                f"hai cho trong AD 2.12 cho hai gia tri: {cd_so} m va {cd_khoi} m")
+        else:
+            cd = cd_so if cd_so is not None else cd_khoi
+            if cd is None:
+                canh_bao.append(f"CHC {so}: KHONG doc duoc cao do nguong trong AD 2.12")
+                ket[so]["ly_do_cao_do"] = "khong tim thay 'THR <so> M' trong AD 2.12"
+            else:
+                ket[so]["cao_do_m"] = cd
+                ket[so]["cao_do_ft"] = round(cd / 0.3048, 1)
 
     # KIEM CHUNG bang hinh hoc: moi cap dau doi dien phai khop CA chieu dai cong bo
     # LAN huong thuc. Day la cho phat hien gan sai — neu lech thi BAO, khong lam ngo.
@@ -249,14 +370,43 @@ def trich(icao: str, dung_sai_m: float = 60.0, dung_sai_goc: float = 2.0):
                 f"CHC {so}/{nguoc}: kiem chung hinh hoc KHONG dat "
                 f"(cu ly {d:,.0f}/{dai} m, lech huong {dg:.2f}°)")
 
-    # Nguong dich chuyen: gan cho dau gan nhat, roi TIEU THU de khong gan lai
+    # Nguong dich chuyen — gan theo SO HIEU GHI TREN DONG, khong theo cu ly.
+    #
+    # VI SAO (do duoc o VVTS, 28/12/2026): AIP ghi ro "07R (dich chuyen)" ngay
+    # tren dong kinh do, nhung cach cu chon NGUONG GAN NHAT lai tra ve 07L —
+    # diem dich chuyen cach 07L ~707 m, cach 07R ~779 m. So hieu nam san tren
+    # dong ma khong duoc dung, nen diem cham banh cua tau bay ha canh 07R lech
+    # gan 700 m sang duong khac.
+    #
+    # Chi tim trong cac so hieu DA KHAI cua chinh bang nay, khong quet so bua:
+    # dong con chua "790/R/B/X/U", "1063836.22E", "THR 7.2 M" — rat de bat nham.
     for pt in list(dich):
         if not ket:
             break
-        gan = min(((cu_ly_m(pt, (v["lat"], v["lon"])), t) for t, v in ket.items()),
-                  key=lambda x: x[0])
+        la, lo, dl, dn = pt
+        ghi = None
+        for k in {dl, dn}:
+            if 0 <= k < len(dong_bang):
+                for so_ in ket:
+                    if re.search(rf"(?<![0-9A-Z]){re.escape(so_)}(?![0-9A-Z])",
+                                 dong_bang[k]):
+                        ghi = so_
+                        break
+            if ghi:
+                break
+        if ghi is not None:
+            dau = ghi
+        else:
+            dau = min(((cu_ly_m((la, lo), (v["lat"], v["lon"])), t)
+                       for t, v in ket.items()), key=lambda x: x[0])[1]
+            canh_bao.append(
+                f"nguong dich chuyen ({la:.5f},{lo:.5f}): KHONG thay so hieu tren "
+                f"dong, phai gan theo cu ly gan nhat -> {dau}, can xac nhan")
+            ket[dau]["can_xac_nhan"] = True
+        gan = (cu_ly_m((la, lo), (ket[dau]["lat"], ket[dau]["lon"])), dau)
         ket[gan[1]]["nguong_dich_chuyen"] = {
-            "lat": round(pt[0], 7), "lon": round(pt[1], 7),
+            "gan_theo": "so hieu ghi tren dong" if ghi else "cu ly gan nhat",
+            "lat": round(la, 7), "lon": round(lo, 7),
             "cach_nguong_m": round(gan[0], 1),
             "ghi_chu": "AIP khai rieng 'dich chuyen/displaced'; "
                        "tau bay HA CANH dung diem nay",
