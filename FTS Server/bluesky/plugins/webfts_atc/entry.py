@@ -282,6 +282,46 @@ class WebftsAtc(core.Entity):
         return True
 
     # ------------------------------------------------------------------
+    # vùng nguy hiểm (P/R/D)
+    # ------------------------------------------------------------------
+
+    #: Tệp P/R/D dùng cho bộ điều hành. CỐ Ý lấy bản phục vụ giao diện chứ
+    #: không phải bản trong `FTS Server/data`: đây là tệp DUY NHẤT nằm trong
+    #: git, nên một bản sao sạch của kho cũng chạy được. Hai tệp có lược đồ
+    #: khác nhau (bản này dồn thuộc tính vào chuỗi `description` phẳng) —
+    #: `prd_limits._goc_cua()` đọc được cả hai.
+    TEP_PRD = ("WebATM", "static", "data", "vatm_kmz", "vatm_prd_airspace.geojson")
+
+    #: Vùng có tên trong ma trận FUA V4.1 nhưng KHÔNG có đa giác trong kho.
+    #: Đối chiếu 28/12/2026: cả bốn nhóm đều vắng mặt. Chúng vào sổ riêng để
+    #: TẦNG 1 (đổi phương thức theo tên vùng) dùng được, còn tầng 2 (tránh hình
+    #: học) thì biết mà bỏ qua thay vì im lặng không làm gì.
+    VUNG_CHI_CO_TEN = ("KV80", "KV81", "KV82", "KV83", "KV84", "KV85",
+                       "KV86", "KV87", "KV88", "KV466C", "DQ BV", "HL BV")
+
+    def _nap_vung_prd(self) -> dict:
+        """Nạp vùng P/R/D vào sổ của bộ điều hành. MỌI vùng vào ở trạng thái TẮT.
+
+        Gọi khi `VATC_ON` dựng lại `AppController`. Nạp ở đây chứ không ở
+        `AppController.__init__` vì đường dẫn tệp là việc của lớp nền (`entry`),
+        còn `app_controller` thì cố ý không biết gì về hệ tệp.
+
+        TẮT HẾT KHI NẠP là có chủ ý: bật một vùng cấm nghĩa là thay đổi luồng
+        bay thật, phải do người dùng quyết qua `VATC_FUA` hoặc bảng SUA/FUA,
+        không được tự bật vì "có trong dữ liệu".
+        """
+        try:
+            so = self.controller.vung_nguy_hiem
+            tk = so.nap_prd(cfg.GOC_KHO.joinpath(*self.TEP_PRD),
+                            self.VUNG_CHI_CO_TEN)
+        except Exception as e:  # noqa: BLE001
+            # Không có vùng cấm thì bộ điều hành vẫn phải chạy được — thiếu dữ
+            # liệu P/R/D làm MẤT khả năng tránh, nhưng không được làm sập cả
+            # lớp điều hành bay.
+            return {"loi": f"{type(e).__name__}: {e}"}
+        return tk
+
+    # ------------------------------------------------------------------
     # đẩy quyết định lên giao diện
     # ------------------------------------------------------------------
 
@@ -375,6 +415,7 @@ class WebftsAtc(core.Entity):
         # Lớp điều hành phải dựng LẠI: nó giữ tham chiếu tới mô hình sân bay và
         # tới ma trận phân cách đọc từ cấu hình, cả hai vừa đổi.
         self.controller = AppController(self)
+        self.thong_ke_prd = self._nap_vung_prd()
         if sep is not None and sep > 0:
             self.phan_cach_nm = float(sep)
         self.enabled = che_do != "OFF"
@@ -398,6 +439,18 @@ class WebftsAtc(core.Entity):
             dong.append("SHADOW: chỉ ghi nhật ký huấn lệnh dự kiến, KHÔNG phát lệnh.")
         if che_do == "HYBRID_AI":
             dong.append(cfg.tom_tat_env())
+        tk = getattr(self, "thong_ke_prd", None)
+        if tk:
+            if tk.get("loi"):
+                dong.append(f"Vùng P/R/D: KHÔNG nạp được — {tk['loi']}")
+            else:
+                bat = self.controller.vung_nguy_hiem.trang_thai()                     if self.controller else {}
+                dong.append(
+                    f"Vùng P/R/D: {tk['so_vung']} có hình học "
+                    f"({tk['so_tranh_ngang']} phải tránh ngang vì thiếu cao độ), "
+                    f"{tk['so_chi_co_ten']} chỉ có tên; "
+                    f"đang bật: {', '.join(bat.get('dang_bat') or ['(không)'])}"
+                )
         if self.logger.duong_dan is not None:
             dong.append(f"Nhật ký: {self.logger.duong_dan}")
         truc = self.controller.truc()
@@ -488,6 +541,41 @@ class WebftsAtc(core.Entity):
 
         self.trang_thai_fua[z] = s
         dong = [f"[webfts_atc] FUA {z} = {s}."]
+
+        # NỐI VÀO SỔ VÙNG NGUY HIỂM (P2). Trước đây lệnh này CHỈ ghi vào
+        # `trang_thai_fua` — một dict phẳng mà duy nhất phần thay thế khu chờ
+        # đọc tới. Hệ quả đã đo 29/12/2026: `VATC_FUA VVD32,ON` trả True trong
+        # khi sổ vùng vẫn rỗng, tức bật một vùng cấm mà không gì tránh nó cả.
+        #
+        # Giữ NGUYÊN `trang_thai_fua` thay vì thay thế: phần thay thế khu chờ
+        # (Bảng 30/32) vẫn đọc nó, và nó nhận cả tên vùng không có trong sổ.
+        if self.controller is not None:
+            so = self.controller.vung_nguy_hiem
+            if z in so:
+                so.dat_trang_thai(
+                    z, s == "ON",
+                    t_sim=float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0),
+                )
+                v = so.lay(z)
+                if v is None:
+                    dong.append(
+                        f"   Vùng {z} chỉ có TÊN trong ma trận FUA, không có đa "
+                        f"giác trong kho → chỉ đổi phương thức, KHÔNG tránh hình học."
+                    )
+                elif v.gioi_han.tranh_ngang:
+                    dong.append(
+                        f"   {z}: tránh NGANG bất kể độ cao — {v.gioi_han.ly_do}"
+                    )
+                else:
+                    dong.append(
+                        f"   {z}: {v.gioi_han.san_ft:.0f}–{v.gioi_han.tran_ft:.0f} ft, "
+                        f"biên đệm {v.buffer_nm:.1f} NM"
+                    )
+            else:
+                dong.append(
+                    f"   CẢNH BÁO: {z} không có trong sổ vùng nguy hiểm — "
+                    f"trạng thái được ghi nhận nhưng KHÔNG có phép tránh nào."
+                )
 
         # Khu chờ thay thế khi khu vực quân sự hoạt động (Bảng 30/32, TC-06).
         thay_the = {"KV466C": "TEGAR", "KV88": "AKVUK", "VVR19": "VAVLA"}
