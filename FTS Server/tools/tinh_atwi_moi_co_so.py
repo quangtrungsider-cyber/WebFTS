@@ -667,7 +667,8 @@ def la_vi_tri_app(p: dict) -> bool:
     return "-app" in str(p.get("id", "")).lower()
 
 
-def danh_muc_co_so(vi_tri: list[dict], phan_khu_acc: dict[str, set[str]]) -> list[CoSo]:
+def danh_muc_co_so(vi_tri: list[dict], phan_khu_acc: dict[str, set[str]],
+                   tach_phan_khu_app: bool = False) -> list[CoSo]:
     """Dung danh muc co so TU `atwi_positions.json` + danh sach phan khu that
     trong `acc_sectors_unified.geojson`. So KSVKL = TONG `atcoCount` cua cac
     vi tri truc thuoc co so do — khong go tay con so nao.
@@ -746,6 +747,29 @@ def danh_muc_co_so(vi_tri: list[dict], phan_khu_acc: dict[str, set[str]]) -> lis
             ra.append(CoSo(khoa=f"{icao}-APP", loai="san_bay_app", icao_truc=icao,
                            so_ksvkl=_so(app), vi_tri=[p["id"] for p in app],
                            nhom=nhom))
+            # Phan khu TMC/ARR — chi dung khi vi tri co the `phan_khu_atwi`
+            # (gan o buoc 2, xem app_tmc_arr_rules_vvts_vvnb.json). Khong co
+            # the thi khong sinh dong nao, moi san khac giu nguyen.
+            theo_pk_app: dict[str, list[dict]] = defaultdict(list)
+            for p in (app if tach_phan_khu_app else []):
+                if p.get("phan_khu_atwi"):
+                    theo_pk_app[str(p["phan_khu_atwi"])].append(p)
+            for pk in sorted(theo_pk_app):
+                ra.append(CoSo(khoa=pk, loai="app_phan_khu", icao_truc=icao,
+                               so_ksvkl=_so(theo_pk_app[pk]),
+                               vi_tri=[p["id"] for p in theo_pk_app[pk]],
+                               nhom=nhom))
+            # Don vi GOP theo khung gio (Noi Bai 17:00-22:00 UTC): mot EC duy
+            # nhat lam ca hai phan khu. Mau so 1 nguoi, KHONG phai tong hai EC.
+            gop = {str(p["gop_khung_gio"]["don_vi_gop"])
+                   for p in (app if tach_phan_khu_app else [])
+                   if p.get("gop_khung_gio")}
+            for g in sorted(gop):
+                ra.append(CoSo(khoa=g, loai="app_phan_khu", icao_truc=icao,
+                               so_ksvkl=1,
+                               vi_tri=[p["id"] for p in app
+                                       if p.get("gop_khung_gio")],
+                               nhom=nhom))
         else:
             ra.append(CoSo(khoa=icao, loai="san_bay", icao_truc=icao,
                            so_ksvkl=_so(ds), vi_tri=[p["id"] for p in ds],
@@ -993,9 +1017,16 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
                 uu_tien, bo_tma=bo_tma, icao_tach=icao_tach)
             # Tinh chinh cum APP thanh phan khu TMC/ARR. CHI dung vao hai
             # cum do; moi khoa khac giu nguyen tuyet doi.
+            #
+            # `khoa_them` la vi tri HIEP DONG DUNG CHUNG cua Noi Bai: nguoi do
+            # an theo CHINH mau nay, chi khac bo ma tac vu. Mot mau vao HAI
+            # don vi la dung — hai con nguoi khac nhau, hai mau so rieng.
+            khoa_them = None
             if khoa in ("VVNB-APP", "VVTS-APP") and nhan_pk:
                 x = (nhan_pk.get(acid) or [None] * len(ds))[_i]
                 if x:
+                    if khoa == "VVNB-APP":
+                        khoa_them = "VVNB_APP_PLC"
                     khoa = x
             chuoi.append((t, khoa))
             if khoa is None:
@@ -1008,12 +1039,15 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
                 continue
             tk["mau_da_gan"] += 1
             tk[f"mau_vung_{vung}"] += 1
-            mau_theo_don_vi[khoa].append({
+            _m = {
                 "t": round(t, 2), "callsign": acid, "lat": lat, "lon": lon,
                 "altitudeFt": alt, "speedKt": gs, "headingDeg": hdg,
                 "verticalSpeedFpm": round(vs, 1), "status": "active",
                 "conflictStatus": "normal",
-            })
+            }
+            mau_theo_don_vi[khoa].append(_m)
+            if khoa_them:
+                mau_theo_don_vi[khoa_them].append(dict(_m))
         chuoi_theo_acid[acid] = chuoi
 
     phu = {"tk": tk, "chuoi": chuoi_theo_acid}
@@ -1592,7 +1626,8 @@ def chay(args) -> dict:
             "cach he thong vi day la hai tac vu nang nhat trong bang tac vu.")
 
     vi_tri = read_positions()
-    co_so_ds = danh_muc_co_so(vi_tri, bo_sector.phan_khu)
+    co_so_ds = danh_muc_co_so(vi_tri, bo_sector.phan_khu,
+                             getattr(args, "tach_phan_khu_app", False))
     icao_tach = {c.icao_truc for c in co_so_ds if c.loai == "san_bay_app"}
 
     # --- vung tiep can (TMA) ---
