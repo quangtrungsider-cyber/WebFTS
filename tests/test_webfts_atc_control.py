@@ -215,7 +215,9 @@ while bs.sim.simt < T_END:
             _e = pkg0.WebftsAtc.instance()
             if _e is not None and _e.controller is not None:
                 _e.controller.vung_nguy_hiem.them_cb(
-                    "TEST01", _la, _lo, _r, tran_fl=400.0, san_ft=0.0, t_sim=t)
+                    "TEST01", _la, _lo, _r, tran_fl=400.0, san_ft=0.0, t_sim=t,
+                    loai="PRD",
+                )
     if t >= nl:
         nl += 1.0
         for i, a in enumerate(bs.traf.id):
