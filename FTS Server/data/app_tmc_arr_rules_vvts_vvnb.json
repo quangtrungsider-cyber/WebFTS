@@ -1,0 +1,902 @@
+{
+  "_doc": "Quy tac khai thac, phan dinh chuc nang va chia tai TMC-ARR cho APP Tan Son Nhat (VVTS) va APP Noi Bai (VVNB). DUONG CO SO HIEN HANH — KHONG tron voi phuong an tuong lai LT-TSN ConOps V4.1 (ARR TSN tran 7500 ft, TMC 3 phan khu tran FL185).",
+  "_ban": "1.2",
+  "_ngay_lap": "2026-12-28",
+  "_nguon_dac_ta": "Nguoi dung cung cap 28/12/2026 duoi dang KNOWLEDGE SPEC. Moi con so trong tep nay lay nguyen tu dac ta do; khong suy dien, khong lam tron lai.",
+  "_quy_tac_zero_assumption": "Muc nao tai lieu goc khong ghi ro thi gan `can_xac_nhan: true` kem `ly_do`. TUYET DOI khong dien so thay the.",
+  "_tai_lieu_kem": "docs/APP_TMC_ARR_RULES_VVTS_VVNB.md",
+  "VVTS": {
+    "ten": "APP Tan Son Nhat",
+    "nguon_phap_ly": {
+      "tai_lieu": "MANOPS Co so APP/TWR Tan Son Nhat",
+      "phien_ban": "04/2025",
+      "quyet_dinh": "157/QD-CHK ngay 23/01/2025",
+      "hieu_luc": "2025-02-01"
+    },
+    "phan_khu": [
+      "TMC",
+      "ARR"
+    ],
+    "bien_che": {
+      "moi_phan_khu": {
+        "EC": 1,
+        "PLC": 1
+      },
+      "kip_truong_dung_chung": 1,
+      "_ghi_chu": "Tong 4 KSVKL dieu hanh + hiep dong, chua tinh Kip truong."
+    },
+    "tan_so_MHz": {
+      "TMC": {
+        "chinh": 125.5,
+        "du_phong": 124.075,
+        "khan_nguy": 121.5
+      },
+      "ARR": {
+        "chinh": 126.35,
+        "du_phong": 127.725,
+        "khan_nguy": 121.5
+      }
+    },
+    "nang_luc_tau_bay_gio": {
+      "ARR": 20,
+      "TMC": 32,
+      "_nguon": "CV 1140/CHK-QLHDB ngay 08/3/2024"
+    },
+    "duong_chc": {
+      "cap_song_song_phu_thuoc": [
+        "07L/25R",
+        "07R/25L"
+      ],
+      "khoang_cach_tim_m": 365,
+      "huong_chinh": "25L/R",
+      "huong_tu_do": 249
+    },
+    "phan_cach": {
+      "giam_sat_toi_thieu_NM": 3,
+      "giam_sat_ngoai_TMA_uy_quyen_ACC_HCM_NM": 10,
+      "wake_hang": [
+        "H",
+        "M",
+        "L"
+      ],
+      "wake_NM": {
+        "H-H": 4,
+        "H-M": 5,
+        "H-L": 6,
+        "M-L": 5,
+        "_con_lai": 3
+      }
+    },
+    "hinh_hoc": {
+      "TMC": {
+        "tam": "TSH",
+        "ban_kinh_km": 75,
+        "ban_kinh_NM": 40,
+        "cao_tu_m": 600,
+        "cao_tu_ft": 2000,
+        "cao_den_m": 5050,
+        "cao_den_ft": 16500,
+        "tru": [
+          "ARR TSN",
+          "Bien Hoa",
+          "Vung Tau",
+          "VVP4",
+          "phan FIR Phnom Penh"
+        ]
+      },
+      "ARR": {
+        "_cau_hinh": "DONG theo huong duong CHC dang su dung",
+        "tru": [
+          "Bien Hoa",
+          "Vung Tau",
+          "CTR TSN (10 km, SFC-750 m)",
+          "VVP4",
+          "TMC TSN"
+        ],
+        "25L/R": [
+          {
+            "cao_ft": [
+              2000,
+              5000
+            ],
+            "dinh": [
+              "TSH",
+              "AS-01",
+              "AS-02",
+              "AS-09",
+              "TSH"
+            ]
+          },
+          {
+            "cao_ft": [
+              2000,
+              9000
+            ],
+            "dinh": [
+              "AS-01",
+              "AS-03",
+              "AS-04",
+              "AS-05",
+              "AS-10",
+              "AS-11",
+              "AS-06",
+              "AS-07",
+              "AS-08",
+              "AS-09",
+              "AS-02",
+              "AS-01"
+            ]
+          },
+          {
+            "cao_ft": [
+              2000,
+              11000
+            ],
+            "dinh": [
+              "AS-05",
+              "AS-06",
+              "AS-11",
+              "AS-10",
+              "AS-05"
+            ]
+          }
+        ],
+        "07L/R": [
+          {
+            "cao_ft": [
+              2000,
+              8000
+            ],
+            "dinh": [
+              "AS-13",
+              "AS-14",
+              "AS-18",
+              "AS-17",
+              "AS-13"
+            ]
+          },
+          {
+            "cao_ft": [
+              2000,
+              12000
+            ],
+            "dinh": [
+              "TSH",
+              "AS-16",
+              "AS-15",
+              "AS-12",
+              "AS-14",
+              "AS-13",
+              "TSH"
+            ]
+          }
+        ]
+      }
+    },
+    "diem": {
+      "_he_toa_do": "WGS-84, do thap phan, doi tu DMS trong dac ta",
+      "_trang_thai_repo": "19/19 diem duoi day KHONG co trong FTS Server/data/aixm/**/normalized/. Toa do lay tu dac ta nguoi dung, chua doi chieu duoc voi AIP.",
+      "TSH": {
+        "lat": 10.818333,
+        "lon": 106.650556,
+        "loai": "DVOR/DME",
+        "can_xac_nhan": true,
+        "ly_do": "navaids.json cua repo co ban ghi TSH nhung CHI co designator/id/name, KHONG co toa do. So nay lay tu dac ta."
+      },
+      "AS-01": {
+        "lat": 10.948611,
+        "lon": 106.846111
+      },
+      "AS-02": {
+        "lat": 10.889444,
+        "lon": 106.856667
+      },
+      "AS-03": {
+        "lat": 11.3125,
+        "lon": 106.786667
+      },
+      "AS-04": {
+        "lat": 11.417778,
+        "lon": 106.944167
+      },
+      "AS-05": {
+        "lat": 11.072778,
+        "lon": 107.271667
+      },
+      "AS-06": {
+        "lat": 10.895278,
+        "lon": 107.318333
+      },
+      "AS-07": {
+        "lat": 10.316667,
+        "lon": 107.096111
+      },
+      "AS-08": {
+        "lat": 10.515556,
+        "lon": 106.915278
+      },
+      "AS-09": {
+        "lat": 10.715556,
+        "lon": 106.843056
+      },
+      "AS-10": {
+        "lat": 11.005833,
+        "lon": 107.169167
+      },
+      "AS-11": {
+        "lat": 10.885833,
+        "lon": 107.203333
+      },
+      "AS-12": {
+        "lat": 10.179167,
+        "lon": 106.853333
+      },
+      "AS-13": {
+        "lat": 10.77,
+        "lon": 106.387222
+      },
+      "AS-14": {
+        "lat": 10.456389,
+        "lon": 106.074722
+      },
+      "AS-15": {
+        "lat": 10.448056,
+        "lon": 106.628611
+      },
+      "AS-16": {
+        "lat": 10.561111,
+        "lon": 106.690833
+      },
+      "AS-17": {
+        "lat": 10.774722,
+        "lon": 106.201944
+      },
+      "AS-18": {
+        "lat": 10.899722,
+        "lon": 105.976667
+      }
+    },
+    "khu_cho_rnav1": {
+      "_trang_thai_repo": "5/5 diem DA CO trong AIXM va KHOP voi dac ta (lech 0,0-0,4 m).",
+      "TUNBI": {
+        "lat": 10.528962,
+        "lon": 106.790627,
+        "huong_do": 1,
+        "chieu": "trai",
+        "cao_ft": [
+          3000,
+          3000
+        ],
+        "toc_do_toi_da_kt": 220
+      },
+      "BITIS": {
+        "lat": 10.266389,
+        "lon": 106.248333,
+        "huong_do": 29,
+        "chieu": "trai",
+        "cao_ft": [
+          8000,
+          20000
+        ],
+        "toc_do_toi_da_kt": 230,
+        "_cao_ghi_chu": "+8.000 - FL200"
+      },
+      "VICAL": {
+        "lat": 10.146361,
+        "lon": 106.750556,
+        "huong_do": 1,
+        "chieu": "trai",
+        "cao_ft": [
+          7000,
+          12000
+        ],
+        "toc_do_toi_da_kt": 230
+      },
+      "DALAP": {
+        "lat": 11.014154,
+        "lon": 107.389396,
+        "huong_do": 237,
+        "chieu": "trai",
+        "cao_ft": [
+          11000,
+          14000
+        ],
+        "toc_do_toi_da_kt": 220
+      },
+      "NOKUM": {
+        "lat": 10.582176,
+        "lon": 106.584507,
+        "huong_do": 113,
+        "chieu": "phai",
+        "cao_ft": [
+          12000,
+          14000
+        ],
+        "toc_do_toi_da_kt": 220
+      }
+    },
+    "chia_tai": {
+      "TMC": {
+        "luong_di_phan_tram": 100,
+        "nhiem_vu": [
+          "Cap climb-out instruction cho TWR; nhan chuyen song ngay sau cat canh",
+          "Bao Delivery sua SID khi can; hiep dong ACC truoc khi huy SID",
+          "Giu tuyen, chuyen giao ACC HCM khi cat 16.000 ft",
+          "Luong den vong ngoai va bay cho: quan ly tri hoan, bao ACC khi cho toi 30 phut, bao muc bay trong thap nhat, cap/sua EAT khi lech >= 5 phut",
+          "Chu tri hiep dong, dieu phoi toan khu vuc APP khi bat thuong (doi CHC, thoi tiet xau)"
+        ],
+        "chuyen_giao_acc_hcm": {
+          "cat_ft": 16000,
+          "120.1": {
+            "phan_khu": "PK2",
+            "sid": [
+              "T12",
+              "T1",
+              "T2",
+              "T3",
+              "Q2"
+            ]
+          },
+          "120.9": {
+            "phan_khu": "PK3",
+            "sid": [
+              "T4",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T11"
+            ]
+          }
+        },
+        "chuyen_giao_sang_ARR_truoc_ranh_gioi_NM": 7
+      },
+      "ARR": {
+        "luong": "den",
+        "nhan_tu": [
+          "TMC (~7 NM truoc ranh gioi)",
+          "ACC HCM truc tiep tren 126.35 MHz theo VBHD"
+        ],
+        "dan_dat_tiep_can_chot": {
+          "truoc_FAF_toi_thieu_NM": 2,
+          "goc_cat_toi_da_do": 30,
+          "LVP_vao_LLZ_toi_thieu_NM": 10,
+          "khong_chinh_toc_do_IFR_trong_NM_cuoi": 5
+        },
+        "cap_nhat_gio_cho_TWR_khi_lech_phut": 3,
+        "chuyen_giao_TWR": {
+          "tan_so_MHz": 118.7,
+          "vi_tri": "truc canh 5",
+          "cu_ly_NM": [
+            8,
+            12
+          ]
+        }
+      }
+    },
+    "nhap_phan_khu": {
+      "_mo_ta": "TMC + ARR -> 01 phan khu APP",
+      "dieu_kien_dong_thoi": [
+        "So tau bay cung thoi diem <= 8",
+        "Khong co chuyen co",
+        "Thoi tiet tot",
+        "Khong co bay huan luyen quan su trong khu vuc"
+      ],
+      "bat_buoc_khi": "Phuong an ung pho khong luu (chuyen sang TWR TSN)",
+      "khung_gio_co_dinh": null,
+      "can_xac_nhan": false,
+      "ly_do": "Dieu kien '<= 8 tau bay cung thoi diem' phu thuoc trang thai tuc thoi, khong phai khung gio co dinh nhu Noi Bai. Muon tai lap tu vet bay thi phai chot cach dem 'tau bay cung thoi diem' (trong toan khu vuc APP hay trong tung phan khu) — dac ta khong noi ro.",
+      "cach_xuat_ket_qua": {
+        "_nguyen_tac": "Minh bach 2 lop.",
+        "bang_chinh": {
+          "don_vi": [
+            "VVTS_TMC",
+            "VVTS_ARR"
+          ],
+          "_mo_ta": "Tinh tach rieng xuyen suot 24 h, moi phan khu co EC va PLC rieng theo MANOPS PB 04/2025.",
+          "_dung_de": "Danh gia nang luc va dinh tai."
+        },
+        "cot_tham_chieu": {
+          "don_vi": "VVTS_APP_MERGED_LOW",
+          "_mo_ta": "O cac cua so ma tong so tau bay dong thoi <= 8, tinh them chi so gop (TMC + ARR ve 1 EC + 1 PLC).",
+          "_chu_thich_bat_buoc": "Uoc luong che do gop theo nguong luu luong <= 8 chiec voi gia dinh khong co chuyen co, thoi tiet VMC va khong co huan luyen quan su (3 dieu kien nay khong co trong du lieu quy dao)."
+        }
+      },
+      "chieu_sai_so": {
+        "_dinh_chinh": "Nguoi dung dinh chinh 28/12/2026. Ban truoc cua Claude viet NGUOC.",
+        "_dung": "Neu coi 2 phan khu LUON tach roi trong gio thap tai thi tai duoc chia cho 2 nguoi, nen ATWI tung phan khu o cac gio do THAP HON tai thuc te cua 1 nguoi khi gop.",
+        "_sai_da_sua": "Khong phai \"cao hon thuc te\".",
+        "_he_qua": "ATWI_max va ATWI_p95 roi vao khung gio cao diem (so tau bay dong thoi >> 8, 100 % phai tach phan khu) nen GIA TRI DINH KHONG BI ANH HUONG. Chi phan trung binh cua gio thap tai bi uoc thap."
+      }
+    },
+    "suy_huong_duong_chc": {
+      "_phuong_phap": "Suy theo CUA SO THOI GIAN TRUOT, khong suy roi rac tung chuyen.",
+      "cua_so_phut": [
+        15,
+        30
+      ],
+      "can_cu": [
+        "Huong bay tren doan tiep can chot (< 10 NM toi nguong)",
+        "Huong roi dat sau cat canh"
+      ],
+      "nguong_huong": {
+        "25L/R": {
+          "tam_do": 249,
+          "dung_sai_do": 25
+        },
+        "07L/R": {
+          "tam_do": 69,
+          "dung_sai_do": 25
+        }
+      },
+      "chong_nhap_nhay": {
+        "so_chuyen_lien_tiep_de_doi": 3,
+        "_mo_ta": "Chi chuyen cau hinh 25 <-> 07 khi co tu 03 chuyen lien tiep theo huong moi."
+      },
+      "bat_buoc_xuat": "Bang moc thoi gian doi huong suy luan duoc, dua vao phu luc kiem chung.",
+      "mac_dinh_khi_khong_co_vet_bay": {
+        "cau_hinh": "25L/R",
+        "_ly_do": "Chiem ~75 % thoi gian khai thac thuc te tai TSN.",
+        "_bat_buoc": "Ghi ro trong bao cao day la GIA DINH cau hinh duong CHC, khong phai do duoc."
+      },
+      "quyet_dinh_cho_bo_du_lieu_thang11": {
+        "_chon": "Phuong an (a) — dung MAC DINH 25L/R cho ca 30 ngay",
+        "_nguoi_quyet": "Nguoi dung, 28/12/2026",
+        "_can_cu_do_duoc": {
+          "ngay_do": "2026-11-01",
+          "so_gio_do_duoc": 26,
+          "ty_le_ap_dao_trung_vi": 0.6139,
+          "ty_le_ap_dao_nho_nhat": 0.5143,
+          "nguong_coi_la_suy_duoc": 0.7,
+          "_ket_luan": "Moi gio deu tron gan deu hai huong. Bo du lieu sinh tu FPL, KHONG co mo hinh cau hinh duong CHC. Suy tu vet bay se lat cau hinh 24 lan/ngay."
+        },
+        "_bat_buoc_ghi_trong_bao_cao": "Cau hinh duong CHC 25L/R la GIA DINH, khong phai do duoc tu du lieu."
+      }
+    }
+  },
+  "VVNB": {
+    "ten": "APP Noi Bai",
+    "nguon_phap_ly": {
+      "tai_lieu": "Tai lieu khai thac Trung tam Kiem soat tiep can - tai san Noi Bai (TLKT.QLBMB-APP/TWR NB)",
+      "phien_ban": "07",
+      "quyet_dinh": "6290/QD-QLB ngay 27/8/2026",
+      "hieu_luc": "2026-09-03"
+    },
+    "phan_khu": [
+      "TMC",
+      "ARR"
+    ],
+    "bien_che": {
+      "truc_kip_truong": 1,
+      "ksvkl_dieu_hanh_TMC": 1,
+      "ksvkl_dieu_hanh_ARR": 1,
+      "ksvkl_hiep_dong_dung_chung": 1,
+      "_ghi_chu": "KHAC VVTS: chi 01 vi tri hiep dong DUNG CHUNG cho ca hai phan khu, khong phai moi phan khu mot PLC.",
+      "trang_bi": [
+        "ATM Selex ES",
+        "AMAN/DMAN"
+      ]
+    },
+    "tan_so_MHz": {
+      "TMC": {
+        "chinh": 125.1,
+        "du_phong": 126.575,
+        "khan_nguy": 121.5
+      },
+      "ARR": {
+        "chinh": 121.0,
+        "du_phong": 120.075,
+        "khan_nguy": 121.5
+      },
+      "TWR": {
+        "chinh": 118.4,
+        "du_phong": 118.9
+      },
+      "GCU": {
+        "chinh": 121.9,
+        "du_phong": 121.65
+      },
+      "CD": {
+        "chinh": 119.25,
+        "du_phong": 125.225
+      }
+    },
+    "nang_luc_tau_bay_gio": {
+      "TMC": null,
+      "ARR": null,
+      "can_xac_nhan": true,
+      "ly_do": "TLKT Noi Bai PB 07 KHONG ghi chi so tau bay/gio rieng cho TMC/ARR. Danh gia qua tai ATFM (muc 5.2.10: GSt, MIT/MINIT, MDI, GDP/CTOT) dung chi so gioi han nang luc da cong bo rieng — chua co trong repo."
+    },
+    "duong_chc": {
+      "cap_song_song_phu_thuoc": [
+        "11L/29R",
+        "11R/29L"
+      ],
+      "khoang_cach_tim_m": 250,
+      "huong_chinh": "11",
+      "huong_tu_do": 109,
+      "_han_che_29": "Dau 29L/R chi dung khi khong co hoat dong phan luc chien dau tai Noi Bai."
+    },
+    "phan_cach": {
+      "_pham_vi": "Ban kinh 40 NM tam NOB, den FL155",
+      "giam_sat_toi_thieu_NM": 3,
+      "_dieu_kien_3NM": "Co toi thieu 03 nguon: 2 SSR + 1 PSR, hoac 1 SSR + 1 PSR + 1 ADS-B",
+      "giam_sat_mot_nguon_NM": 5,
+      "wake_hang": [
+        "SUPER",
+        "HEAVY",
+        "MEDIUM",
+        "LIGHT"
+      ],
+      "wake_NM": {
+        "S-S": 3,
+        "S-H": 5,
+        "S-M": 7,
+        "S-L": 8,
+        "H-S": 3,
+        "H-H": 4,
+        "H-M": 5,
+        "H-L": 6,
+        "M-L": 5,
+        "_M_con_lai": 3,
+        "_L_tat_ca": 3
+      },
+      "stca": {
+        "du_bao_som_nhat_s": 100,
+        "mau_du_bao": "da cam",
+        "canh_bao_s": 40,
+        "mau_canh_bao": "do",
+        "vi_pham": {
+          "ngang_NM": 5,
+          "dung_ft": 1000
+        },
+        "xu_ly_s": {
+          "xac_dinh": 2,
+          "hanh_dong": 5,
+          "dut_diem": 30
+        }
+      }
+    },
+    "bien_dang_toc_do_rnav1": {
+      "FL110_FL250_toi_thieu_kt": 250,
+      "duoi_FL100_va_sequencing_legs_toi_da_kt": 250,
+      "tien_nhap_point_merge_toi_da_kt": 220,
+      "canh_4_hoac_25NM_tu_nguong_kt": [
+        190,
+        200
+      ],
+      "10NM_tu_nguong_kt": [
+        160,
+        180
+      ],
+      "5NM_tu_nguong_kt": [
+        150,
+        160
+      ],
+      "_ghi_chu": "Khong kiem soat toc do IFR trong vong 5 NM cuoi; giai doan tiep can giua/chot khong dieu chinh qua 20 kt."
+    },
+    "hinh_hoc": {
+      "TMC": {
+        "loai_vung_troi": "C",
+        "tam": "NOB",
+        "ban_kinh_km": 75,
+        "ban_kinh_NM": 40,
+        "cao_tu_m": 750,
+        "cao_den": "FL155",
+        "cao_den_m": 4700,
+        "tru": [
+          "ARR Noi Bai",
+          "TWR Noi Bai (ban kinh 10 km, SFC - 600 m / 2.000 ft)",
+          "DCH Gia Lam",
+          "DCH Kep",
+          "DCH Hoa Lac",
+          "DCH Kien An"
+        ],
+        "uy_quyen_tang_thap": [
+          {
+            "tu": "TWR NB",
+            "ngang": "10 km - 30 km tam NOB",
+            "cao": "SFC - 2.150 m / 7.000 ft"
+          },
+          {
+            "tu": "ACC HN",
+            "ngang": "tu mep ngoai CTR NB/Gia Lam/Hoa Lac/Kep den 40 NM",
+            "cao": "SFC - 750 m / 2.500 ft"
+          }
+        ]
+      },
+      "ARR": {
+        "loai_vung_troi": "C",
+        "_cau_hinh": "DONG theo huong duong CHC dang su dung",
+        "11L/R": [
+          {
+            "cao_m": [
+              750,
+              2300
+            ],
+            "cao_ft_xap_xi": [
+              2461,
+              7546
+            ],
+            "dinh": [
+              "BISAX",
+              "SUBUP",
+              "A1",
+              "RANH_GIOI_TMA_NB",
+              "A2",
+              "BISAX"
+            ]
+          }
+        ],
+        "29L/R": [
+          {
+            "phan": 1,
+            "cao_m": [
+              750,
+              2300
+            ],
+            "dinh": [
+              "SUBUP",
+              "A3",
+              "RANH_GIOI_TMA_NB",
+              "A4",
+              "A6",
+              "SUBUP"
+            ]
+          },
+          {
+            "phan": 2,
+            "cao_m": [
+              1500,
+              2300
+            ],
+            "dinh": [
+              "BISAX",
+              "A5",
+              "RANH_GIOI_TMA_NB",
+              "A4",
+              "A6",
+              "BISAX"
+            ]
+          }
+        ]
+      },
+      "khu_dan_dat_giam_sat": {
+        "_muc": "4.4.1.9.1",
+        "cao": "MVA - FL155",
+        "dinh_12_diem": [
+          "21°10'45\"N 105°07'16\"E",
+          "D25/R287",
+          "D16/R287",
+          "21°28'42\"N 105°53'13\"E",
+          "21°47'44\"N 106°10'59\"E",
+          "21°37'10\"N 106°24'09\"E",
+          "21°18'13\"N 106°06'28\"E",
+          "21°05'41\"N 106°44'12\"E",
+          "20°36'50\"N 106°10'01\"E",
+          "20°32'41\"N 105°44'12\"E",
+          "20°51'13\"N 105°30'41\"E",
+          "20°48'53\"N 105°15'45\"E"
+        ],
+        "can_xac_nhan": true,
+        "ly_do": "Hai dinh 'D25/R287' va 'D16/R287' la toa do CUC/PHUONG VI so voi mot dai dan duong (gan nhu chac chan NOB), ma NOB lai khong co toa do trong repo — chua dung duoc da giac nay."
+      }
+    },
+    "diem": {
+      "_trang_thai_repo": "BISAX, SUBUP, PHUTA DA CO trong aixm/normalized/designated_points.json. A1-A6 KHONG CO. NOB co ban ghi trong navaids.json nhung KHONG co toa do.",
+      "BISAX": {
+        "lat": 21.02278,
+        "lon": 105.63639,
+        "nguon": "aixm/normalized/designated_points.json"
+      },
+      "SUBUP": {
+        "lat": 21.383889,
+        "lon": 105.816944,
+        "nguon": "aixm/normalized/designated_points.json"
+      },
+      "PHUTA": {
+        "lat": 20.92972,
+        "lon": 106.46056,
+        "nguon": "aixm/normalized/designated_points.json"
+      },
+      "NOB": {
+        "lat": null,
+        "lon": null,
+        "loai": "DVOR/DME",
+        "can_xac_nhan": true,
+        "ly_do": "navaids.json chi co designator/id/name. Thieu toa do nay thi KHONG dung duoc vong tron 75 km cua TMC Noi Bai, cung khong giai duoc hai dinh D25/R287 va D16/R287."
+      },
+      "A1": {
+        "lat": null,
+        "lon": null,
+        "can_xac_nhan": true,
+        "ly_do": "Theo So do Phu luc 2 / AIP Viet Nam — khong co trong repo."
+      },
+      "A2": {
+        "lat": null,
+        "lon": null,
+        "can_xac_nhan": true,
+        "ly_do": "Theo So do Phu luc 2 / AIP Viet Nam — khong co trong repo."
+      },
+      "A3": {
+        "lat": null,
+        "lon": null,
+        "can_xac_nhan": true,
+        "ly_do": "Theo So do Phu luc 2 / AIP Viet Nam — khong co trong repo."
+      },
+      "A4": {
+        "lat": null,
+        "lon": null,
+        "can_xac_nhan": true,
+        "ly_do": "Theo So do Phu luc 2 / AIP Viet Nam — khong co trong repo."
+      },
+      "A5": {
+        "lat": null,
+        "lon": null,
+        "can_xac_nhan": true,
+        "ly_do": "Theo So do Phu luc 2 / AIP Viet Nam — khong co trong repo."
+      },
+      "A6": {
+        "lat": null,
+        "lon": null,
+        "can_xac_nhan": true,
+        "ly_do": "Theo So do Phu luc 2 / AIP Viet Nam — khong co trong repo."
+      }
+    },
+    "doi_ten_diem_giua_hai_phien_ban": {
+      "_do_duoc": "2026-12-28, bang cach so toa do trong aixm/normalized/designated_points.json",
+      "BISAX": {
+        "ten_cu_MANOP_PB04": "SONTA",
+        "lech_m": 17.4
+      },
+      "SUBUP": {
+        "ten_cu_MANOP_PB04": "SUDON",
+        "lech_m": 8.4
+      },
+      "_ket_luan": "CUNG MOT VI TRI, doi ten giua MANOP PB04 (2024) va TLKT PB07 (2026). Du lieu thang 11/2026 nam SAU ngay hieu luc 03/9/2026 nen ap dung ten va quy tac cua PB07."
+    },
+    "chia_tai": {
+      "TMC": {
+        "luong_di_phan_tram": 100,
+        "nhiem_vu": [
+          "Quyet dinh thu tu va thay doi tau bay den; quyet dinh thoi diem dua chuyen bay tu 'Non-sequenced' ve lai Timeline AMAN/DMAN",
+          "Nhan chuyen giao tu TWR Noi Bai sau roi dat trong vong 2 NM, dieu hanh lay do cao, chuyen giao ACC Ha Noi theo VBHD",
+          "Luong den vong ngoai va khu cho: nhan chuyen giao tu ACC Ha Noi (nhan dang xong >= 10 NM truoc diem chuyen giao; ACC bao tin truoc >= 15 phut)",
+          "Thong bao ACC: muc bay trong thap nhat khu cho, gian cach tiep can trung binh, EAT (lech >= 5 phut), gio thuc den diem cho (lech >= 3 phut)"
+        ],
+        "ban_giao_sang_ARR": {
+          "diem": [
+            "BISAX",
+            "SUBUP"
+          ],
+          "dieu_kien_cao_ft": 6000,
+          "_mo_ta": "Chuyen giao kiem soat VA lien lac DONG THOI tai BISAX va SUBUP khi tau bay dat 6.000 ft tro len, hoac tai diem/do cao thoa thuan.",
+          "ban_kinh_lan_can_NM": 3.0,
+          "quy_tac_du_phong": {
+            "_khi_nao": "Chuyen den KHONG di qua vung lan can BISAX/SUBUP (bay tat, vectoring, hoac den tu huong khac)",
+            "cat_tai": "thoi diem tau bay giam qua 6.000 ft, hoac vao cu ly tuong duong diem ban giao",
+            "_bat_buoc_bao_cao": "Ghi ro ty le (%) ap dung quy tac du phong trong phan ghi chu bao cao."
+          },
+          "do_duoc": {
+            "_ngay_do": "2026-12-28",
+            "_mau": "886 chuyen den Noi Bai trong 3 ngay (01-03/11/2026)",
+            "_dieu_kien": "khoang cach gan nhat toi BISAX hoac SUBUP khi tau bay con >= 5.500 ft",
+            "ty_le_theo_ban_kinh_pc": {
+              "2.0": 90.0,
+              "3.0": 91.6,
+              "5.0": 91.6,
+              "8.0": 91.6
+            },
+            "chot_ban_kinh_NM": 3.0,
+            "ty_le_quy_tac_chinh_pc": 91.6,
+            "ty_le_quy_tac_du_phong_pc": 8.4,
+            "_vi_sao_chot_3NM": "Tu 3 NM tro di con so DUNG YEN (91,6 % o ca 3, 5 va 8 NM). Noi ban kinh khong them duoc chuyen nao, nghia la 8,4 % con lai THAT SU khong bay gan hai diem do — khong phai do ban kinh hep."
+          }
+        },
+        "giao_dien_lan_can": {
+          "APP_Cat_Bi": {
+            "diem": "PHUTA",
+            "di_sang_Cat_Bi_ft": 6000,
+            "di_sang_Cat_Bi_m": 1800,
+            "den_tu_Cat_Bi_ft": 5000,
+            "den_tu_Cat_Bi_m": 1500
+          },
+          "DCH_Gia_Lam": {
+            "nhan_tau_bay_di_m": 900,
+            "giao_tau_bay_den_m": 1200,
+            "_uy_quyen": "Khi dung dau 29L/R, ARR uy quyen cho TMC kiem soat tau bay di/den Gia Lam."
+          }
+        }
+      },
+      "ARR": {
+        "luong": "den",
+        "nhan_tu": [
+          "BISAX",
+          "SUBUP"
+        ],
+        "dieu_kien_cao_ft": 6000,
+        "dan_dat_tiep_can_chot": {
+          "goc_vao_LLZ_toi_da_do": 45,
+          "goc_toi_uu_do": 30,
+          "duoi_duong_truot": true,
+          "bay_bang_truoc_GP_FAF_toi_thieu_NM": 2,
+          "tiep_can_bang_mat_toi_thieu_NM_tu_diem_cham_banh": 4
+        },
+        "bao_TWR_truoc_gio_du_tinh_ha_canh_phut": 15,
+        "chuyen_giao_TWR": {
+          "tan_so_MHz": 118.4,
+          "vi_tri": "diem bat dau giai doan tiep can chot (tiep can thiet bi) hoac theo thoa thuan"
+        }
+      },
+      "bay_lai": "TWR cap bay len va chuyen giao cho ARR HOAC TMC — do APP an dinh cu the."
+    },
+    "nhap_phan_khu": {
+      "_mo_ta": "TMC + ARR -> 01 phan khu, dung tan so TMC",
+      "khung_gio_co_dinh_UTC": [
+        "17:00",
+        "22:00"
+      ],
+      "khung_gio_dia_phuong": [
+        "00:00",
+        "05:00"
+      ],
+      "tan_so_khi_nhap_MHz": 125.1,
+      "dieu_chinh": "Khi luu luong tang dot bien, Kip truong APP chu dong dieu chinh thoi diem bat dau/ket thuc viec ket hop.",
+      "_tai_lap_duoc": true,
+      "_ghi_chu_tai_lap": "KHAC VVTS: day la khung gio CO DINH hang ngay nen tai lap duoc tu vet bay ma khong can gia thiet nao."
+    },
+    "han_che_quan_su": {
+      "khong_vuc_anh_huong": [
+        "KV 10",
+        "KV 11 (VVR7)",
+        "KV 12",
+        "KV 14",
+        "KV 20",
+        "VVR33",
+        "VVD20",
+        "VVD21"
+      ],
+      "cam_bay_bang_hoac_cho_tai": [
+        "FL100 (3.000 m)",
+        "FL160 (5.000 m)",
+        "FL170"
+      ],
+      "_dieu_kien": "Khi co hoat dong quan su tai Noi Bai hoac Noi Bai lam du bi cho quan su.",
+      "khong_dan_dat_duoi_NM_cach_ranh_gioi_trach_nhiem": 2.5
+    },
+    "vi_tri_bao_cao": {
+      "_nguyen_tac": "KHONG chia deu 50/50, KHONG cong gop PLC vao mau so chung voi EC. Moi vi tri truc la 01 CON NGUOI doc lap, co nguong tai 70 %/100 % rieng.",
+      "VVNB_TMC_EC": {
+        "mau_so_nguoi": 1,
+        "tai": "100 % tac vu DIEU HANH cua TMC (R/T, giam sat, dan dat, chuyen giao)"
+      },
+      "VVNB_ARR_EC": {
+        "mau_so_nguoi": 1,
+        "tai": "100 % tac vu DIEU HANH cua ARR"
+      },
+      "VVNB_APP_PLC": {
+        "mau_so_nguoi": 1,
+        "tai": "100 % tac vu HIEP DONG + quan ly BPD + thao tac AMAN/DMAN cua CA HAI phan khu, gom vao DUNG 01 vi tri"
+      },
+      "che_do_gop_17_22_UTC": {
+        "VVNB_APP_COMBINED_EC": {
+          "mau_so_nguoi": 1,
+          "tan_so_MHz": 125.1,
+          "tai": "Gop tai cua VVNB_TMC_EC + VVNB_ARR_EC"
+        },
+        "VVNB_APP_PLC": "GIU NGUYEN 01 PLC, khong doi"
+      }
+    }
+  },
+  "_khong_tron_voi": {
+    "ten": "LT-TSN ConOps V4.1",
+    "mo_ta": "Phuong an THIET KE TUONG LAI: ARR TSN co dinh tran 7.500 ft, TMC chia 3 phan khu tran FL185.",
+    "canh_bao": "TUYET DOI khong dung cac con so cua V4.1 cho duong co so hien hanh trong tep nay, va nguoc lai."
+  },
+  "_quyet_dinh_nguoi_dung": {
+    "_ngay": "2026-12-28",
+    "_ghi_chu": "Ba diem chot de trien khai, do nguoi dung quyet. Khong suy dien them."
+  }
+}

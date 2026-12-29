@@ -317,7 +317,10 @@
   "source": "manop_2026_12_26",
   "nguon": "MANOP Co so kiem soat tiep can va Dai kiem soat tai san bay Tan Son Nhat, phien ban 05 sua doi 00, NGAY HIEU LUC 15/12/2025 (xac minh 27/12/2026: chuoi 'Ngay hieu luc: 15/12/2025' xuat hien 82 lan o header tai lieu); Chuong 2 muc 2.6.2.1 \"Cac vi tri lam viec\" (PDF tr.55-56) va muc 2.1 (tr.33) -- APP tach hai phan khu TMC va ARR, moi phan khu 01 vi tri dieu hanh + 01 vi tri hiep dong RIENG. Tai lieu ghi \"01 vi tri ...\" (so VI TRI, khong phai so NGUOI); quy uoc 01 vi tri = 01 KSVKL. CANH BAO TRANG THAI: ban trong kho la DU THAO PB 06 (thu muc 'MANOP TSN PB6 T5.2026 BS TMC PQC', tep 'PB 05 APP TWR TSN bo sung APP PQ 05.5.2026.docx'), danh dau sua doi bang GACH NGANG CHU theo muc 1.5.3 chu khong dung Track Changes; than bai van ghi \"Phien ban: 05\" va so quyet dinh phe chuan PB 06 CON DE TRONG. Ban trich day du: docs/MANOP_VI_TRI_TRUC_TSN_NB.md.",
   "can_xac_nhan": true,
-  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi)."
+  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi).",
+  "phan_khu_atwi": "VVTS_ARR",
+  "vai_atwi": "EC",
+  "nguon_quy_tac": "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json"
  },
  {
   "id": "pos-vvts-app-arr-plc",
@@ -336,7 +339,10 @@
   "source": "manop_2026_12_26",
   "nguon": "MANOP Co so kiem soat tiep can va Dai kiem soat tai san bay Tan Son Nhat, phien ban 05 sua doi 00, NGAY HIEU LUC 15/12/2025 (xac minh 27/12/2026: chuoi 'Ngay hieu luc: 15/12/2025' xuat hien 82 lan o header tai lieu); Chuong 2 muc 2.6.2.1 \"Cac vi tri lam viec\" (PDF tr.55-56) va muc 2.1 (tr.33) -- APP tach hai phan khu TMC va ARR, moi phan khu 01 vi tri dieu hanh + 01 vi tri hiep dong RIENG. Tai lieu ghi \"01 vi tri ...\" (so VI TRI, khong phai so NGUOI); quy uoc 01 vi tri = 01 KSVKL. CANH BAO TRANG THAI: ban trong kho la DU THAO PB 06 (thu muc 'MANOP TSN PB6 T5.2026 BS TMC PQC', tep 'PB 05 APP TWR TSN bo sung APP PQ 05.5.2026.docx'), danh dau sua doi bang GACH NGANG CHU theo muc 1.5.3 chu khong dung Track Changes; than bai van ghi \"Phien ban: 05\" va so quyet dinh phe chuan PB 06 CON DE TRONG. Ban trich day du: docs/MANOP_VI_TRI_TRUC_TSN_NB.md.",
   "can_xac_nhan": true,
-  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi)."
+  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi).",
+  "phan_khu_atwi": "VVTS_ARR",
+  "vai_atwi": "PLC",
+  "nguon_quy_tac": "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json"
  },
  {
   "id": "pos-vvts-app-tmc-ec",
@@ -357,7 +363,10 @@
   "source": "manop_2026_12_26",
   "nguon": "MANOP Co so kiem soat tiep can va Dai kiem soat tai san bay Tan Son Nhat, phien ban 05 sua doi 00, NGAY HIEU LUC 15/12/2025 (xac minh 27/12/2026: chuoi 'Ngay hieu luc: 15/12/2025' xuat hien 82 lan o header tai lieu); Chuong 2 muc 2.6.2.1 \"Cac vi tri lam viec\" (PDF tr.55-56) va muc 2.1 (tr.33) -- APP tach hai phan khu TMC va ARR, moi phan khu 01 vi tri dieu hanh + 01 vi tri hiep dong RIENG. Tai lieu ghi \"01 vi tri ...\" (so VI TRI, khong phai so NGUOI); quy uoc 01 vi tri = 01 KSVKL. CANH BAO TRANG THAI: ban trong kho la DU THAO PB 06 (thu muc 'MANOP TSN PB6 T5.2026 BS TMC PQC', tep 'PB 05 APP TWR TSN bo sung APP PQ 05.5.2026.docx'), danh dau sua doi bang GACH NGANG CHU theo muc 1.5.3 chu khong dung Track Changes; than bai van ghi \"Phien ban: 05\" va so quyet dinh phe chuan PB 06 CON DE TRONG. Ban trich day du: docs/MANOP_VI_TRI_TRUC_TSN_NB.md.",
   "can_xac_nhan": true,
-  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi)."
+  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi).",
+  "phan_khu_atwi": "VVTS_TMC",
+  "vai_atwi": "EC",
+  "nguon_quy_tac": "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json"
  },
  {
   "id": "pos-vvts-app-tmc-plc",
@@ -376,7 +385,10 @@
   "source": "manop_2026_12_26",
   "nguon": "MANOP Co so kiem soat tiep can va Dai kiem soat tai san bay Tan Son Nhat, phien ban 05 sua doi 00, NGAY HIEU LUC 15/12/2025 (xac minh 27/12/2026: chuoi 'Ngay hieu luc: 15/12/2025' xuat hien 82 lan o header tai lieu); Chuong 2 muc 2.6.2.1 \"Cac vi tri lam viec\" (PDF tr.55-56) va muc 2.1 (tr.33) -- APP tach hai phan khu TMC va ARR, moi phan khu 01 vi tri dieu hanh + 01 vi tri hiep dong RIENG. Tai lieu ghi \"01 vi tri ...\" (so VI TRI, khong phai so NGUOI); quy uoc 01 vi tri = 01 KSVKL. CANH BAO TRANG THAI: ban trong kho la DU THAO PB 06 (thu muc 'MANOP TSN PB6 T5.2026 BS TMC PQC', tep 'PB 05 APP TWR TSN bo sung APP PQ 05.5.2026.docx'), danh dau sua doi bang GACH NGANG CHU theo muc 1.5.3 chu khong dung Track Changes; than bai van ghi \"Phien ban: 05\" va so quyet dinh phe chuan PB 06 CON DE TRONG. Ban trich day du: docs/MANOP_VI_TRI_TRUC_TSN_NB.md.",
   "can_xac_nhan": true,
-  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi)."
+  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi).",
+  "phan_khu_atwi": "VVTS_TMC",
+  "vai_atwi": "PLC",
+  "nguon_quy_tac": "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json"
  },
  {
   "id": "pos-vvnb-gcu",
@@ -448,7 +460,16 @@
   "source": "manop_2026_12_26",
   "nguon": "MANOP Co so kiem soat tiep can va Dai kiem soat tai san bay Noi Bai, phien ban 04, ban hanh kem Quyet dinh 934/QD-CHK ngay 23/4/2024 cua Cuc truong Cuc Hang khong Viet Nam, ngay hieu luc 05/5/2024; muc 2.2.1 \"Cac vi tri lam viec\" (tr.11-12) va muc 4.1.4 (tr.50-51). Tai lieu ghi \"01 vi tri ...\" (so VI TRI, khong phai so NGUOI); quy uoc 01 vi tri = 01 KSVKL. APP Noi Bai bo tri 02 vi tri DIEU HANH (TMC, ARR) + 01 vi tri HIEP DONG DUNG CHUNG -- KHAC Tan Son Nhat (moi phan khu mot cap rieng). Kip truc TWR va kip truc GCU la MOT kip duy nhat ('Kip truc TWR/GCU Noi Bai'). Ban trich day du: docs/MANOP_VI_TRI_TRUC_TSN_NB.md.",
   "can_xac_nhan": true,
-  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi). Ngoai ra MANOP Noi Bai chi co 01 vi tri hiep dong dung chung cho ca TMC lan ARR, khong phai mot cap moi phan khu."
+  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi). Ngoai ra MANOP Noi Bai chi co 01 vi tri hiep dong dung chung cho ca TMC lan ARR, khong phai mot cap moi phan khu.",
+  "phan_khu_atwi": "VVNB_ARR_EC",
+  "vai_atwi": "EC",
+  "nguon_quy_tac": "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json",
+  "gop_khung_gio": {
+   "don_vi_gop": "VVNB_APP_COMBINED_EC",
+   "tu_UTC": "17:00",
+   "den_UTC": "22:00",
+   "_can_cu": "TLKT Noi Bai PB 07 — khung gio mat do thap co dinh hang ngay."
+  }
  },
  {
   "id": "pos-vvnb-app-plc",
@@ -467,7 +488,10 @@
   "source": "manop_2026_12_26",
   "nguon": "MANOP Co so kiem soat tiep can va Dai kiem soat tai san bay Noi Bai, phien ban 04, ban hanh kem Quyet dinh 934/QD-CHK ngay 23/4/2024 cua Cuc truong Cuc Hang khong Viet Nam, ngay hieu luc 05/5/2024; muc 2.2.1 \"Cac vi tri lam viec\" (tr.11-12) va muc 4.1.4 (tr.50-51). Tai lieu ghi \"01 vi tri ...\" (so VI TRI, khong phai so NGUOI); quy uoc 01 vi tri = 01 KSVKL. APP Noi Bai bo tri 02 vi tri DIEU HANH (TMC, ARR) + 01 vi tri HIEP DONG DUNG CHUNG -- KHAC Tan Son Nhat (moi phan khu mot cap rieng). Kip truc TWR va kip truc GCU la MOT kip duy nhat ('Kip truc TWR/GCU Noi Bai'). Ban trich day du: docs/MANOP_VI_TRI_TRUC_TSN_NB.md.",
   "can_xac_nhan": true,
-  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi). Ngoai ra MANOP Noi Bai chi co 01 vi tri hiep dong dung chung cho ca TMC lan ARR, khong phai mot cap moi phan khu."
+  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi). Ngoai ra MANOP Noi Bai chi co 01 vi tri hiep dong dung chung cho ca TMC lan ARR, khong phai mot cap moi phan khu.",
+  "phan_khu_atwi": "VVNB_APP_PLC",
+  "vai_atwi": "PLC",
+  "nguon_quy_tac": "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json"
  },
  {
   "id": "pos-vvnb-app-tmc-ec",
@@ -488,7 +512,16 @@
   "source": "manop_2026_12_26",
   "nguon": "MANOP Co so kiem soat tiep can va Dai kiem soat tai san bay Noi Bai, phien ban 04, ban hanh kem Quyet dinh 934/QD-CHK ngay 23/4/2024 cua Cuc truong Cuc Hang khong Viet Nam, ngay hieu luc 05/5/2024; muc 2.2.1 \"Cac vi tri lam viec\" (tr.11-12) va muc 4.1.4 (tr.50-51). Tai lieu ghi \"01 vi tri ...\" (so VI TRI, khong phai so NGUOI); quy uoc 01 vi tri = 01 KSVKL. APP Noi Bai bo tri 02 vi tri DIEU HANH (TMC, ARR) + 01 vi tri HIEP DONG DUNG CHUNG -- KHAC Tan Son Nhat (moi phan khu mot cap rieng). Kip truc TWR va kip truc GCU la MOT kip duy nhat ('Kip truc TWR/GCU Noi Bai'). Ban trich day du: docs/MANOP_VI_TRI_TRUC_TSN_NB.md.",
   "can_xac_nhan": true,
-  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi). Ngoai ra MANOP Noi Bai chi co 01 vi tri hiep dong dung chung cho ca TMC lan ARR, khong phai mot cap moi phan khu."
+  "can_xac_nhan_ly_do": "Vung trach nhiem ARR/TMC chua tach duoc trong bo tinh (thieu da giac con trong nguon vung troi). Ngoai ra MANOP Noi Bai chi co 01 vi tri hiep dong dung chung cho ca TMC lan ARR, khong phai mot cap moi phan khu.",
+  "phan_khu_atwi": "VVNB_TMC_EC",
+  "vai_atwi": "EC",
+  "nguon_quy_tac": "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json",
+  "gop_khung_gio": {
+   "don_vi_gop": "VVNB_APP_COMBINED_EC",
+   "tu_UTC": "17:00",
+   "den_UTC": "22:00",
+   "_can_cu": "TLKT Noi Bai PB 07 — khung gio mat do thap co dinh hang ngay."
+  }
  },
  {
   "id": "pos-vvdb-ctr-ec",
