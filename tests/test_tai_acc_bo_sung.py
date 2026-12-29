@@ -279,3 +279,40 @@ def test_tep_ket_qua_neu_ro_la_uoc_luong() -> None:
     assert "KHÔNG sửa và KHÔNG thay con số chính thức" in d["mo_ta"]
     assert d["ma_track_da_phu_khong_bo_sung"]
     assert len(d["han_che"]) >= 5
+
+
+# ---------------------------------------------------------------------------
+# Gộp nhiều ngày
+# ---------------------------------------------------------------------------
+
+
+def test_gop_giu_tach_bach_ba_cot() -> None:
+    """Gộp nhiều ngày KHÔNG được trộn phần đo được với phần ước lượng.
+
+    `ty_trong_bo_sung_percent` là thước đo mức phụ thuộc vào nguồn mềm — mất nó
+    thì người đọc không biết bao nhiêu phần con số dựa trên mẫu 15 tàu bay.
+    """
+    theo_ngay = {
+        "2026-11-01": [{"don_vi": "VVHN-4", "vi_tri": "pos-vvhn-pk4-plc",
+                        "ten": "", "vai_tro": "PLC", "so_ksvkl": 1,
+                        "so_tau_bay_ngay": 1000,
+                        "ATWI_chinh_thuc_toan_cuoc": 20.0,
+                        "ATWI_bo_sung_toan_cuoc": 30.0,
+                        "ATWI_uoc_luong_toan_cuoc": 50.0,
+                        "ATWI_uoc_luong_dinh": 90.0}],
+        "2026-11-02": [{"don_vi": "VVHN-4", "vi_tri": "pos-vvhn-pk4-plc",
+                        "ten": "", "vai_tro": "PLC", "so_ksvkl": 1,
+                        "so_tau_bay_ngay": 800,
+                        "ATWI_chinh_thuc_toan_cuoc": 20.0,
+                        "ATWI_bo_sung_toan_cuoc": 10.0,
+                        "ATWI_uoc_luong_toan_cuoc": 30.0,
+                        "ATWI_uoc_luong_dinh": 50.0}],
+    }
+    r = T.gop_nhieu_ngay(theo_ngay, 85.0)[0]
+    assert r["chinh_thuc_tb"] == 20.0
+    assert r["bo_sung_tb"] == 20.0
+    assert r["uoc_luong_tb"] == 40.0
+    assert r["ty_trong_bo_sung_percent"] == 50.0
+    assert r["so_ngay_dinh_vuot_nguong"] == 1
+    assert r["uoc_luong_dinh_ngay"] == "2026-11-01"
+    assert r["so_tau_bay_tb_moi_ngay"] == 900.0

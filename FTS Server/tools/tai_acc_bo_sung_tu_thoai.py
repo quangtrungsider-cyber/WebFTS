@@ -234,6 +234,133 @@ def tinh_bo_sung(
     return ra
 
 
+def gop_nhieu_ngay(theo_ngay: dict[str, list[dict]],
+                   nguong_cao: float) -> list[dict]:
+    """Gộp kết quả nhiều ngày theo vị trí trực ACC.
+
+    Giữ riêng ba cột chính thức / bổ sung / ước lượng ở dạng trung bình, vì gộp
+    chúng lại sẽ mất đúng thứ mà tệp này tồn tại để cho thấy: phần nào đo được,
+    phần nào là ước lượng từ thoại.
+    """
+    gom: dict[str, dict] = {}
+    for ngay, bang in sorted(theo_ngay.items()):
+        for r in bang:
+            g = gom.setdefault(r["vi_tri"], {
+                "don_vi": r["don_vi"], "vi_tri": r["vi_tri"],
+                "ten": r.get("ten", ""), "vai_tro": r["vai_tro"],
+                "so_ksvkl": r["so_ksvkl"],
+                "_ct": [], "_bs": [], "_ul": [], "_dinh_ul": [], "_tb": [],
+                "_ngay": [],
+            })
+            g["_ct"].append(r["ATWI_chinh_thuc_toan_cuoc"])
+            g["_bs"].append(r["ATWI_bo_sung_toan_cuoc"])
+            g["_ul"].append(r["ATWI_uoc_luong_toan_cuoc"])
+            g["_dinh_ul"].append(r["ATWI_uoc_luong_dinh"])
+            g["_tb"].append(r["so_tau_bay_ngay"])
+            g["_ngay"].append(ngay)
+
+    ra: list[dict] = []
+    for g in gom.values():
+        ct, bs, ul = g.pop("_ct"), g.pop("_bs"), g.pop("_ul")
+        dinh, tb, ngays = g.pop("_dinh_ul"), g.pop("_tb"), g.pop("_ngay")
+        i = max(range(len(dinh)), key=lambda k: dinh[k])
+        vuot = [n for n, d in zip(ngays, dinh, strict=True) if d > nguong_cao]
+        n = len(ct)
+        g.update({
+            "so_ngay": n,
+            "chinh_thuc_tb": round(sum(ct) / n, 2),
+            "bo_sung_tb": round(sum(bs) / n, 2),
+            "uoc_luong_tb": round(sum(ul) / n, 2),
+            "ty_trong_bo_sung_percent": round(
+                100.0 * sum(bs) / sum(ul), 1) if sum(ul) else 0.0,
+            "uoc_luong_dinh_cao_nhat": round(max(dinh), 2),
+            "uoc_luong_dinh_ngay": ngays[i],
+            "so_ngay_dinh_vuot_nguong": len(vuot),
+            "so_tau_bay_tb_moi_ngay": round(sum(tb) / n, 1),
+        })
+        ra.append(g)
+    ra.sort(key=lambda r: -r["uoc_luong_tb"])
+    return ra
+
+
+def _chay_moi_ngay(a, vi_tri_ds: list[dict], don_gia: dict[str, float],
+                   mo_hinh: dict, thoai: dict) -> int:
+    """Chạy toàn bộ các ngày có trong thư mục kết quả track-based."""
+    suat = suat_acc(thoai, vi_tri_ds)
+    ngay_ds = sorted(
+        d for d in os.listdir(a.ket_qua_track)
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)
+        and os.path.exists(os.path.join(a.ket_qua_track, d,
+                                        "atwi_chi_so_thanh_phan.json"))
+    )
+    if not ngay_ds:
+        print(f"Không có ngày nào trong {a.ket_qua_track}", file=sys.stderr)
+        return 2
+    nguong = float((mo_hinh.get("thresholds") or {}).get("highMax", 85))
+    print(f"chạy {len(ngay_ds)} ngày: {ngay_ds[0]} → {ngay_ds[-1]}"
+          f"  |  ngưỡng cao {nguong:.0f}%")
+
+    theo_ngay: dict[str, list[dict]] = {}
+    for ng in ngay_ds:
+        tm = os.path.join(a.ket_qua_track, ng)
+        tp = nap_json(os.path.join(tm, "atwi_chi_so_thanh_phan.json"))
+        tep_cs = os.path.join(tm, "atwi_timeseries_by_unit.csv")
+        chuoi = doc_chuoi_cua_so(tep_cs) if os.path.exists(tep_cs) else {}
+        bang = tinh_bo_sung(tp["don_vi"], chuoi, vi_tri_ds, suat, don_gia,
+                            mo_hinh, a.cua_so)
+        if not bang:
+            print(f"  {ng}: không có đơn vị ACC — bỏ qua", file=sys.stderr)
+            continue
+        theo_ngay[ng] = bang
+        cao = max(bang, key=lambda r: r["ATWI_uoc_luong_toan_cuoc"])
+        print(f"  {ng}: {len(bang):3d} vị trí, cao nhất"
+              f" {cao['ATWI_uoc_luong_toan_cuoc']:6.1f}% ({cao['vi_tri']})")
+
+    if not theo_ngay:
+        return 2
+    gop = gop_nhieu_ngay(theo_ngay, nguong)
+    print(f"\nvị trí trực ACC, gộp {len(theo_ngay)} ngày:")
+    print(f"  {'vị trí':<22}{'vai':<5}{'tàu bay':>9}{'chính thức':>12}"
+          f"{'bổ sung':>9}{'ước lượng':>11}{'% bổ sung':>11}")
+    for r in gop:
+        print(f"  {r['vi_tri']:<22}{r['vai_tro']:<5}"
+              f"{r['so_tau_bay_tb_moi_ngay']:>9.0f}{r['chinh_thuc_tb']:>12.1f}"
+              f"{r['bo_sung_tb']:>9.1f}{r['uoc_luong_tb']:>11.1f}"
+              f"{r['ty_trong_bo_sung_percent']:>10.0f}%")
+
+    ket_qua = {
+        "mo_ta": (
+            "ƯỚC LƯỢNG BỔ SUNG cho vị trí trực ACC, gộp nhiều ngày. Phơi nhiễm"
+            " lấy từ bản chạy track-based (vệt bay thật), suất tác vụ từ thoại"
+            " thật. KHÔNG sửa và KHÔNG thay con số chính thức."
+        ),
+        "sinh_boi": "FTS Server/tools/tai_acc_bo_sung_tu_thoai.py --moi-ngay",
+        "tham_so": {"so_ngay": len(theo_ngay), "cua_so_giay": a.cua_so,
+                    "nguong_cao_percent": nguong,
+                    "ngay_dau": ngay_ds[0], "ngay_cuoi": ngay_ds[-1]},
+        "ma_track_da_phu_khong_bo_sung": sorted(MA_TRACK_DA_PHU),
+        "suat_thoai_acc": {ma: round(k, 3) for ma, k in sorted(suat.items())},
+        "han_che": [
+            "Chạy 30 ngày KHÔNG làm con số chắc hơn: cùng một suất thoại (mẫu 15"
+            " tàu bay phân biệt) và cùng một bộ `baseEffortSec` giả định được"
+            " dùng lại cho cả 30 ngày. Nó chỉ cho biết tải dao động thế nào theo"
+            " phơi nhiễm thật.",
+            "Cột `ty_trong_bo_sung_percent` là thước đo mức PHỤ THUỘC vào nguồn"
+            " mềm: càng cao thì con số càng ít dựa trên phép đo.",
+            "Mọi hạn chế của bản một ngày giữ nguyên — xem `tai_acc_bo_sung.json`.",
+        ],
+        "gop_theo_vi_tri": gop,
+    }
+    ra = a.ra
+    if ra.endswith(".json") and "moi_ngay" not in ra:
+        ra = ra[:-5] + "_moi_ngay.json"
+    with open(ra, "w", encoding="utf-8") as f:
+        json.dump(ket_qua, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("\nđã ghi:", ra)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -246,7 +373,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--thoai", default=TEP_THOAI)
     ap.add_argument("--cua-so", dest="cua_so", type=float, default=300.0)
     ap.add_argument("--ra", default=os.path.join(DU_LIEU, "tai_acc_bo_sung.json"))
+    ap.add_argument("--moi-ngay", dest="moi_ngay", action="store_true",
+                    help="chạy mọi ngày có trong thư mục kết quả rồi gộp")
     a = ap.parse_args(argv)
+
+    if a.moi_ngay:
+        return _chay_moi_ngay(a, nap_json(TEP_VI_TRI),
+                              {t["code"]: float(t.get("baseEffortSec") or 0.0)
+                               for t in nap_json(TEP_TAC_VU)},
+                              nap_json(TEP_MO_HINH)[0], nap_json(a.thoai))
 
     ngay = {"dinh": NGAY_DINH, "dien-hinh": NGAY_DIEN_HINH}.get(a.ngay, a.ngay)
     thu_muc = os.path.join(a.ket_qua_track, ngay)

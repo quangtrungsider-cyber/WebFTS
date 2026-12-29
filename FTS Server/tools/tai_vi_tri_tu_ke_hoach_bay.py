@@ -609,9 +609,172 @@ def doi_chung_khong_co_thoai(
     }
 
 
+def gop_nhieu_ngay(theo_ngay: dict[str, list[dict]],
+                   nguong_cao: float) -> list[dict]:
+    """Gộp kết quả nhiều ngày về một bảng theo vị trí.
+
+    Ba đại lượng trả lời ba câu khác nhau, giữ cả ba:
+
+    * `toan_cuoc_tb` — tải trung bình của một ngày thường. Dùng để xếp hạng.
+    * `dinh_cao_nhat` — cửa sổ 5 phút nặng nhất của CẢ THÁNG. Dùng để biết đỉnh
+      có thật sự chạm trần không, nhưng một đỉnh đơn lẻ không nói lên nhiều.
+    * `so_ngay_dinh_vuot_nguong` — bao nhiêu NGÀY có ít nhất một cửa sổ vượt
+      ngưỡng. Đây mới là thứ phân biệt "quá tải thường xuyên" với "một ngày xui".
+    """
+    gom: dict[str, dict] = {}
+    for ngay, bang in sorted(theo_ngay.items()):
+        for r in bang:
+            g = gom.setdefault(r["vi_tri"], {
+                "vi_tri": r["vi_tri"], "icao": r["icao"],
+                "loai_ban": r["loai_ban"], "vai_tro": r["vai_tro"],
+                "so_ksvkl": r["so_ksvkl"], "ten": r.get("ten", ""),
+                "_tc": [], "_dinh": [], "_luot": [], "_ngay": [],
+            })
+            g["_tc"].append(r["ATWI_toan_cuoc_percent"])
+            g["_dinh"].append(r["ATWI_max_percent"])
+            g["_luot"].append(r["so_luot"])
+            g["_ngay"].append(ngay)
+
+    ra: list[dict] = []
+    for g in gom.values():
+        tc = sorted(g.pop("_tc"))
+        dinh = g.pop("_dinh")
+        luot = g.pop("_luot")
+        ngays = g.pop("_ngay")
+        i_dinh = max(range(len(dinh)), key=lambda i: dinh[i])
+        vuot = [n for n, d in zip(ngays, dinh, strict=True) if d > nguong_cao]
+        g.update({
+            "so_ngay": len(tc),
+            "toan_cuoc_tb": round(sum(tc) / len(tc), 2),
+            "toan_cuoc_trung_vi": round(tc[len(tc) // 2], 2),
+            "toan_cuoc_thap_nhat": round(tc[0], 2),
+            "toan_cuoc_cao_nhat": round(tc[-1], 2),
+            "dinh_cao_nhat": round(max(dinh), 2),
+            "dinh_cao_nhat_ngay": ngays[i_dinh],
+            "dinh_tb_cac_ngay": round(sum(dinh) / len(dinh), 2),
+            "so_ngay_dinh_vuot_nguong": len(vuot),
+            "ngay_dinh_vuot_nguong": vuot,
+            "luot_tb_moi_ngay": round(sum(luot) / len(luot), 1),
+            "luot_ca_thang": sum(luot),
+        })
+        ra.append(g)
+    ra.sort(key=lambda r: -r["toan_cuoc_tb"])
+    return ra
+
+
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
+
+
+def _chay_moi_ngay(a, fpl: dict, thoai: dict, vi_tri_ds: list[dict],
+                   don_gia: dict[str, float], mo_hinh: dict) -> int:
+    """Chạy từng ngày rồi gộp.
+
+    KHÁC `--ngay tat-ca`: chế độ đó dồn cả 30 ngày vào MỘT dải thời gian, nên
+    mẫu số thành ~720 giờ và mọi con số loãng ra 30 lần. Ở đây mỗi ngày là một
+    phép tính riêng với mẫu số tròn 24 giờ, rồi mới gộp thống kê.
+    """
+    suat = suat_thoai(thoai)
+    ngay_ds = sorted({r["ngay"] for r in fpl["chuyen_bay"]
+                      if r.get("nguon") == "cat_ha" and r.get("movement_tai_vn")
+                      and r.get("ngay")})
+    nguong = float((mo_hinh.get("thresholds") or {}).get("highMax", 85))
+    print(f"chạy {len(ngay_ds)} ngày: {ngay_ds[0]} → {ngay_ds[-1]}"
+          f"  |  cửa sổ {a.cua_so:.0f}s  |  ngưỡng cao {nguong:.0f}%")
+
+    theo_ngay: dict[str, list[dict]] = {}
+    tom_tat_ngay: list[dict] = []
+    for ng in ngay_ds:
+        dem, kk = phoi_nhiem(fpl["chuyen_bay"], ng, a.cua_so)
+        if not kk["so_luot_tinh_duoc"]:
+            print(f"  {ng}: KHÔNG có lượt nào — bỏ qua", file=sys.stderr)
+            continue
+        bang, _chuoi, bo_qua = tinh(dem, vi_tri_ds, suat, don_gia, mo_hinh,
+                                    a.cua_so, mot_ngay=True)
+        theo_ngay[ng] = bang
+        tom_tat_ngay.append({
+            "ngay": ng,
+            "so_luot": kk["so_luot_tinh_duoc"],
+            "so_san_bay": kk["so_san_bay"],
+            "so_vi_tri": len(bang),
+            "so_vi_tri_bo_qua": len(bo_qua),
+            "vi_tri_tai_cao_nhat": bang[0]["vi_tri"] if bang else None,
+            "dinh_cao_nhat": bang[0]["ATWI_max_percent"] if bang else 0.0,
+        })
+        print(f"  {ng}: {kk['so_luot_tinh_duoc']:5d} lượt, {len(bang):3d} vị trí,"
+              f" đỉnh {tom_tat_ngay[-1]['dinh_cao_nhat']:6.1f}%"
+              f" ({tom_tat_ngay[-1]['vi_tri_tai_cao_nhat']})")
+
+    if not theo_ngay:
+        print("Không ngày nào tính được", file=sys.stderr)
+        return 2
+
+    gop = gop_nhieu_ngay(theo_ngay, nguong)
+    print(f"\n15 vị trí tải cao nhất, gộp {len(theo_ngay)} ngày:")
+    print(f"  {'vị trí':<26}{'bàn':<5}{'TB %':>7}{'thấp':>7}{'cao':>7}"
+          f"{'đỉnh tháng':>12}{'ngày vượt':>11}")
+    for r in gop[:15]:
+        print(f"  {r['vi_tri']:<26}{r['loai_ban']:<5}"
+              f"{r['toan_cuoc_tb']:>7.1f}{r['toan_cuoc_thap_nhat']:>7.1f}"
+              f"{r['toan_cuoc_cao_nhat']:>7.1f}{r['dinh_cao_nhat']:>12.1f}"
+              f"{r['so_ngay_dinh_vuot_nguong']:>8}/{len(theo_ngay)}")
+
+    vuot_moi_ngay = [r["vi_tri"] for r in gop
+                     if r["so_ngay_dinh_vuot_nguong"] == len(theo_ngay)]
+    khong_bao_gio = [r["vi_tri"] for r in gop if r["so_ngay_dinh_vuot_nguong"] == 0]
+    print(f"\nvượt ngưỡng {nguong:.0f}% ở CẢ {len(theo_ngay)} ngày:"
+          f" {len(vuot_moi_ngay)} vị trí")
+    print(f"không ngày nào vượt: {len(khong_bao_gio)} vị trí")
+
+    ket_qua = {
+        "mo_ta": (
+            "Tải từng vị trí trực tính từ KẾ HOẠCH BAY nhân SUẤT TÁC VỤ đo từ"
+            " thoại, chạy TỪNG NGÀY rồi gộp. Mỗi ngày một phép tính riêng với"
+            " mẫu số tròn 24 giờ — không dồn 30 ngày vào một dải."
+        ),
+        "sinh_boi": "FTS Server/tools/tai_vi_tri_tu_ke_hoach_bay.py --moi-ngay",
+        "nguon": {
+            "ke_hoach_bay": duong_dan_ghi_nhan(a.fpl),
+            "suat_thoai": duong_dan_ghi_nhan(a.thoai),
+            "mo_hinh": mo_hinh["id"],
+        },
+        "tham_so": {
+            "so_ngay": len(theo_ngay), "cua_so_giay": a.cua_so,
+            "nguong_cao_percent": nguong,
+            "ngay_dau": ngay_ds[0], "ngay_cuoi": ngay_ds[-1],
+        },
+        "han_che": [
+            "Mọi hạn chế của bản một ngày vẫn giữ nguyên — xem"
+            " `tai_vi_tri_ke_hoach_bay.json`. Chạy 30 ngày KHÔNG làm con số chắc"
+            " hơn: nó chỉ cho biết tải ổn định hay dao động, vì cùng một suất"
+            " thoại và cùng một bộ `baseEffortSec` giả định được dùng lại cho cả"
+            " 30 ngày.",
+            "`so_ngay_dinh_vuot_nguong` đếm NGÀY có ít nhất một cửa sổ vượt"
+            " ngưỡng — đây mới là thứ phân biệt quá tải thường xuyên với một ngày"
+            " bất thường. Đừng xếp hạng bằng `dinh_cao_nhat`.",
+            "ĐỈNH BỊ LƯỢNG TỬ HOÁ nên đừng đọc kỹ quá hai chữ số. Tải một lượt"
+            " cất/hạ ở đài TWR là ~170 giây, sức chứa một cửa sổ 5 phút là 300"
+            " giây, nên MỖI lượt thêm vào cộng ~58 điểm phần trăm. Vì vậy nhiều"
+            " sân ra ĐỈNH Y HỆT NHAU — đã kiểm: cả VVTS lẫn VVNB đều chạm 6"
+            " lượt/cửa sổ trong tháng (VVTS 4 ngày, VVNB chỉ 14/11), nên cùng ra"
+            " 350,2 %. Đó là trùng thật, không phải lỗi; `dinh_cao_nhat_ngay` ghi"
+            " rõ hai ngày khác nhau.",
+        ],
+        "tom_tat_tung_ngay": tom_tat_ngay,
+        "vi_tri_vuot_nguong_moi_ngay": vuot_moi_ngay,
+        "vi_tri_khong_ngay_nao_vuot": khong_bao_gio,
+        "gop_theo_vi_tri": gop,
+    }
+    ra = a.ra
+    if ra.endswith(".json") and "moi_ngay" not in ra:
+        ra = ra[:-5] + "_moi_ngay.json"
+    os.makedirs(os.path.dirname(os.path.abspath(ra)), exist_ok=True)
+    with open(ra, "w", encoding="utf-8") as f:
+        json.dump(ket_qua, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("\nđã ghi:", ra)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -630,6 +793,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--doi-chieu-track", dest="doi_chieu_track", default=None,
                     help="thư mục kết quả chạy track-based (ví dụ "
                          "results/atwi_thang11) để đối chiếu cùng ngày")
+    ap.add_argument("--moi-ngay", dest="moi_ngay", action="store_true",
+                    help="chạy TỪNG NGÀY rồi gộp — khác hẳn `--ngay tat-ca` vốn "
+                         "dồn cả 30 ngày vào một dải thời gian duy nhất")
     a = ap.parse_args(argv)
 
     if not os.path.exists(a.fpl):
@@ -648,6 +814,9 @@ def main(argv: list[str] | None = None) -> int:
     don_gia = {t["code"]: float(t.get("baseEffortSec") or 0.0)
                for t in nap_json(TEP_TAC_VU)}
     mo_hinh = nap_json(TEP_MO_HINH)[0]
+
+    if a.moi_ngay:
+        return _chay_moi_ngay(a, fpl, thoai, vi_tri_ds, don_gia, mo_hinh)
 
     dem, kk = phoi_nhiem(fpl["chuyen_bay"], ngay, a.cua_so)
     print(f"ngày: {ngay or 'tất cả 30 ngày'}  |  cửa sổ: {a.cua_so:.0f}s")
