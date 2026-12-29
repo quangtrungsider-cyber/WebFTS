@@ -796,10 +796,11 @@ vẫn tồn tại.
 | Tổng lần chuyến | 96 (48 + 48) | **48** (33 + 15) |
 | Callsign | trùng nhau → phải thêm hậu tố `T` | **mỗi callsign đúng một lần**, không hậu tố |
 | Nguồn chia | Bảng 31 / Bảng 12+40 cho mỗi sân, 24 chuyến/luồng | **quy tắc 5.6.2** chia 48 chuyến; rồi Bảng 31 / 12+40 cho 14+19 chuyến TSN |
-| Đỉnh đồng thời | 51 tàu bay | **26** tàu bay |
+| Đỉnh đồng thời | 52 tàu bay | **26** tàu bay |
 | Cặp gần nhất chưa đủ phân cách đứng | 4,11 NM / 0 ft (ANHOA) | **12,56 NM** / 999 ft (`HVN1371 × QTR970`) |
 | Lượt mẫu-cặp đo phân cách hai sân | — | **224 640** lượt, **0 vi phạm** |
-| Kiểm chứng | 25 mục, 25 ĐẠT | **32 mục, 32 ĐẠT** |
+| Kiểm chứng | **29 mục, 29 ĐẠT** | **32 mục, 32 ĐẠT** |
+| Gán phương thức | theo phương vị (đồng bộ 29/12) | theo phương vị (28/12) |
 
 Hai kịch bản **bổ sung cho nhau**: lượt 96 chuyến trả lời *"nếu cả hai sân bay đều chạy hết công
 suất thiết kế thì vùng trời có chịu được không"*; lượt này trả lời *"với đúng nhu cầu hiện có của

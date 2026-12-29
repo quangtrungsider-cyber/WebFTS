@@ -2,7 +2,7 @@
  "ten": "TSNLT-25-23-48X2",
  "mo_ta": "48 chuyen VVTS (24 ha 25R / 24 cat 25L, phuong thuc V4.1 series-9) CHAY SONG SONG voi 48 chuyen VVLT (24 ha 23R / 24 cat 23L) trong CUNG MOT tep .scn. Cau hinh C2 cua CONOPS V4.1.",
  "seed": 20261227,
- "ngay_tao": "2026-12-27",
+ "ngay_tao": "2026-12-29",
  "nguon": {
   "thuyet_minh": "2026.12.23 Thuyet minh PTB VT cum LT-TSN_V4.1.docx",
   "conops": "2026.12.23 CONOPS TSN_Long Thanh_V4.1.docx",
@@ -43,6 +43,111 @@
  },
  "chia_tai_luong": {
   "ghi_chu": "Day la bang CHIA TAI theo luong cua Thuyet minh -- yeu cau 'chia tai cua TSN 48 lan chuyen theo dung luong thuyet minh'.",
+  "VAI_TRO_TU_29_12_2026": "Hai bang chia tai duoi day khong con la RANG BUOC gan phuong thuc. Phuong thuc duoc gan theo PHUONG VI huong bay that cua tung chuyen (xem `phuong_vi_dich_do` / `lech_huong_do`); hai bang giu lai lam MOC DOI CHIEU. Do lech thuc te: xem `do_lech_so_voi_bang`. Cung quyet dinh voi nhanh CHIA48 (chu du an chot 28/12/2026).",
+  "do_lech_so_voi_bang": {
+   "den_theo_cua": {
+    "TS-GA01": {
+     "bang": 20,
+     "thuc_te": 16,
+     "lech": -4
+    },
+    "TS-GA02": {
+     "bang": 3,
+     "thuc_te": 6,
+     "lech": 3
+    },
+    "TS-GA03": {
+     "bang": 1,
+     "thuc_te": 2,
+     "lech": 1
+    }
+   },
+   "den_theo_star": {
+    "BIXEX 9F": {
+     "bang": 2,
+     "thuc_te": 1,
+     "lech": -1
+    },
+    "BMT 9F": {
+     "bang": 18,
+     "thuc_te": 15,
+     "lech": -3
+    },
+    "SAPEN 9F": {
+     "bang": 1,
+     "thuc_te": 2,
+     "lech": 1
+    },
+    "TRN 9F": {
+     "bang": 2,
+     "thuc_te": 1,
+     "lech": -1
+    },
+    "VEPKI 9F": {
+     "bang": 1,
+     "thuc_te": 5,
+     "lech": 4
+    }
+   },
+   "di_theo_cua_ra": {
+    "TS-GD01": {
+     "bang": 17,
+     "thuc_te": 18,
+     "lech": 1
+    },
+    "TS-GD02": {
+     "bang": 2,
+     "thuc_te": 1,
+     "lech": -1
+    },
+    "TS-GD03": {
+     "bang": 2,
+     "thuc_te": 3,
+     "lech": 1
+    },
+    "TS-GD04": {
+     "bang": 3,
+     "thuc_te": 2,
+     "lech": -1
+    }
+   },
+   "di_theo_sid": {
+    "BIXEX 9D": {
+     "bang": 2,
+     "thuc_te": 1,
+     "lech": -1
+    },
+    "DADEM 9C": {
+     "bang": 1,
+     "thuc_te": 2,
+     "lech": 1
+    },
+    "NIXIV 9C": {
+     "bang": 2,
+     "thuc_te": 3,
+     "lech": 1
+    },
+    "PATMA 9D": {
+     "bang": 17,
+     "thuc_te": 18,
+     "lech": 1
+    },
+    "POTIX 9C": {
+     "bang": 1,
+     "thuc_te": 0,
+     "lech": -1
+    },
+    "TRN 9C": {
+     "bang": 1,
+     "thuc_te": 0,
+     "lech": -1
+    }
+   },
+   "lech_huong_lon_nhat_do": 55.7,
+   "so_chuyen_can_xac_nhan_phuong_vi": 3,
+   "ghi_chu_lech_huong": "Do lech huong con lai la HINH HOC CUA CHINH BO CUA, khong phai gan sai: TSN khong co cua ra/vao nao nam trong cung phan tu BAC (337,5-22,5 do). Cua bac nhat la PATMA 36,7 do (di) va BMT 37,8 do (den), nen chuyen di/den Ha Noi (355,6 do) tat yeu con lech ~41 do. Chon cua GAN NHAT da la toi uu."
+  },
+  "nguon_O_D": "chang va huong bay that cua 48 chuyen lay tu `phan_chia_48.bang_48` cua tsnlt_chia48_25_23_rules.json -- cung 48 lan chuyen ay, cung bang nguon. `vvts_48f_rules.json` khong co truong san bay di/den.",
   "den": {
    "nguon": "Bang 31 'Phan bo luong den theo cua vao' (luot STAR/nam)",
    "bang_goc": {
@@ -268,11 +373,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A321",
-   "star": "TRN 9F",
-   "cua_vao": "TS-GA02",
-   "iaf": "GUTAX",
-   "diem_vao_star": "TRN",
-   "mach_iaf_if": "Transition GUTAX",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 0.0,
@@ -282,7 +387,14 @@
     "g5": 151,
     "thr": 134
    },
-   "star_series5_cu": "PTH 5D"
+   "star_series5_cu": "PTH 5D",
+   "huong_bay_thuc": "Đông / ĐB",
+   "chang_thuc": "NRT → SGN (Tokyo Narita, Nhật)",
+   "phuong_vi_dich_do": 45.2,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 7.4,
+   "nguon_phuong_vi": "san bay RJAA (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 2,
@@ -291,11 +403,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A21N",
-   "star": "BMT 9F",
-   "cua_vao": "TS-GA01",
-   "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
-   "mach_iaf_if": "Transition VAVLA",
+   "star": "VEPKI 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "VEPKI",
+   "mach_iaf_if": "Transition GUTAX",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 150.0,
@@ -305,7 +417,14 @@
     "g5": 151,
     "thr": 138
    },
-   "star_series5_cu": "NIXIV 5B"
+   "star_series5_cu": "NIXIV 5B",
+   "huong_bay_thuc": "Nam",
+   "chang_thuc": "SIN → SGN (Singapore)",
+   "phuong_vi_dich_do": 195.8,
+   "phuong_vi_diem_vao_do": 189.1,
+   "lech_huong_do": 6.7,
+   "nguon_phuong_vi": "san bay WSSS (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 3,
@@ -314,10 +433,10 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A21N",
-   "star": "BMT 9F",
+   "star": "BIXEX 9F",
    "cua_vao": "TS-GA01",
    "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
+   "diem_vao_star": "BIXEX",
    "mach_iaf_if": "Transition VAVLA",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
@@ -328,7 +447,14 @@
     "g5": 151,
     "thr": 138
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Đông Bắc",
+   "chang_thuc": "CXR → SGN (Cam Ranh)",
+   "phuong_vi_dich_do": 64.6,
+   "phuong_vi_diem_vao_do": 61.6,
+   "lech_huong_do": 3.0,
+   "nguon_phuong_vi": "san bay VVCR (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 4,
@@ -337,10 +463,10 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A359",
-   "star": "BIXEX 9F",
+   "star": "BMT 9F",
    "cua_vao": "TS-GA01",
    "iaf": "VAVLA",
-   "diem_vao_star": "BIXEX",
+   "diem_vao_star": "BMT",
    "mach_iaf_if": "Transition VAVLA",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
@@ -351,7 +477,14 @@
     "g5": 155,
     "thr": 140
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "HPH → SGN (Hải Phòng)",
+   "phuong_vi_dich_do": 0.4,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 37.4,
+   "nguon_phuong_vi": "san bay VVCI (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 5,
@@ -374,7 +507,14 @@
     "g5": 151,
     "thr": 134
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "VII → SGN (Vinh)",
+   "phuong_vi_dich_do": 353.3,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 44.5,
+   "nguon_phuong_vi": "san bay VVVH (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 6,
@@ -397,7 +537,14 @@
     "g5": 152,
     "thr": 135
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "YIH → SGN (Nghi Xương, Trung Quốc)",
+   "phuong_vi_dich_do": 11.9,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 25.9,
+   "nguon_phuong_vi": "san bay ZHYC (IATA YIH -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 7,
@@ -420,7 +567,14 @@
     "g5": 150,
     "thr": 134
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "HUI → SGN (Huế)",
+   "phuong_vi_dich_do": 10.3,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 27.5,
+   "nguon_phuong_vi": "san bay VVPB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 8,
@@ -443,7 +597,14 @@
     "g5": 156,
     "thr": 142
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "HAN → SGN (Hà Nội)",
+   "phuong_vi_dich_do": 355.6,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 42.2,
+   "nguon_phuong_vi": "san bay VVNB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 9,
@@ -466,7 +627,14 @@
     "g5": 152,
     "thr": 135
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "UIH → SGN (Quy Nhơn / Phù Cát)",
+   "phuong_vi_dich_do": 36.4,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 1.4,
+   "nguon_phuong_vi": "san bay VVPC (IATA UIH -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 10,
@@ -489,7 +657,14 @@
     "g5": 153,
     "thr": 137
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "HAN → SGN (Hà Nội)",
+   "phuong_vi_dich_do": 355.6,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 42.2,
+   "nguon_phuong_vi": "san bay VVNB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 11,
@@ -512,7 +687,14 @@
     "g5": 153,
     "thr": 138
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "DAD → SGN (Đà Nẵng)",
+   "phuong_vi_dich_do": 15.9,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 21.9,
+   "nguon_phuong_vi": "san bay VVDN (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 12,
@@ -521,11 +703,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "star": "SAPEN 9F",
-   "cua_vao": "TS-GA03",
-   "iaf": "MOXEB",
-   "diem_vao_star": "SAPEN",
-   "mach_iaf_if": "Transition MOXEB qua TS760",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 1650.0,
@@ -535,7 +717,14 @@
     "g5": 151,
     "thr": 137
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "VCL → SGN (Chu Lai)",
+   "phuong_vi_dich_do": 23.3,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 14.5,
+   "nguon_phuong_vi": "san bay VVCA (IATA VCL -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 13,
@@ -544,11 +733,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A321",
-   "star": "BMT 9F",
-   "cua_vao": "TS-GA01",
-   "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
-   "mach_iaf_if": "Transition VAVLA",
+   "star": "SAPEN 9F",
+   "cua_vao": "TS-GA03",
+   "iaf": "MOXEB",
+   "diem_vao_star": "SAPEN",
+   "mach_iaf_if": "Transition MOXEB qua TS760",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 1800.0,
@@ -558,7 +747,14 @@
     "g5": 154,
     "thr": 134
    },
-   "star_series5_cu": "SAPEN 5B"
+   "star_series5_cu": "SAPEN 5B",
+   "huong_bay_thuc": "Tây Bắc",
+   "chang_thuc": "BKK → SGN (Bangkok, Thái Lan)",
+   "phuong_vi_dich_do": 297.0,
+   "phuong_vi_diem_vao_do": 293.6,
+   "lech_huong_do": 3.4,
+   "nguon_phuong_vi": "san bay VTBS (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 14,
@@ -567,10 +763,10 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A359",
-   "star": "BIXEX 9F",
+   "star": "BMT 9F",
    "cua_vao": "TS-GA01",
    "iaf": "VAVLA",
-   "diem_vao_star": "BIXEX",
+   "diem_vao_star": "BMT",
    "mach_iaf_if": "Transition VAVLA",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
@@ -581,7 +777,14 @@
     "g5": 157,
     "thr": 142
    },
-   "star_series5_cu": "PTH 5D"
+   "star_series5_cu": "PTH 5D",
+   "huong_bay_thuc": "Đông / ĐB",
+   "chang_thuc": "ICN → SGN (Seoul Incheon, Hàn Quốc)",
+   "phuong_vi_dich_do": 30.4,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 7.4,
+   "nguon_phuong_vi": "san bay RKSI (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 15,
@@ -604,7 +807,14 @@
     "g5": 154,
     "thr": 138
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "HUI → SGN (Huế)",
+   "phuong_vi_dich_do": 10.3,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 27.5,
+   "nguon_phuong_vi": "san bay VVPB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 16,
@@ -613,11 +823,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A21N",
-   "star": "BMT 9F",
-   "cua_vao": "TS-GA01",
-   "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
-   "mach_iaf_if": "Transition VAVLA",
+   "star": "VEPKI 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "VEPKI",
+   "mach_iaf_if": "Transition GUTAX",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 2250.0,
@@ -627,7 +837,14 @@
     "g5": 154,
     "thr": 137
    },
-   "star_series5_cu": "NIXIV 5B"
+   "star_series5_cu": "NIXIV 5B",
+   "huong_bay_thuc": "Nam",
+   "chang_thuc": "SIN → SGN (Singapore)",
+   "phuong_vi_dich_do": 195.8,
+   "phuong_vi_diem_vao_do": 189.1,
+   "lech_huong_do": 6.7,
+   "nguon_phuong_vi": "san bay WSSS (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 17,
@@ -636,11 +853,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "star": "BMT 9F",
-   "cua_vao": "TS-GA01",
-   "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
-   "mach_iaf_if": "Transition VAVLA",
+   "star": "TRN 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "TRN",
+   "mach_iaf_if": "Transition GUTAX",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 2400.0,
@@ -650,7 +867,14 @@
     "g5": 153,
     "thr": 135
    },
-   "star_series5_cu": "ANBOV 5A"
+   "star_series5_cu": "ANBOV 5A",
+   "huong_bay_thuc": "Tây Nam",
+   "chang_thuc": "KUL → SGN (Kuala Lumpur, Malaysia)",
+   "phuong_vi_dich_do": 211.6,
+   "phuong_vi_diem_vao_do": 231.8,
+   "lech_huong_do": 20.2,
+   "nguon_phuong_vi": "san bay WMKK (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 18,
@@ -659,11 +883,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A321",
-   "star": "BMT 9F",
-   "cua_vao": "TS-GA01",
-   "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
-   "mach_iaf_if": "Transition VAVLA",
+   "star": "VEPKI 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "VEPKI",
+   "mach_iaf_if": "Transition GUTAX",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 2550.0,
@@ -673,7 +897,14 @@
     "g5": 150,
     "thr": 136
    },
-   "star_series5_cu": "NIXIV 5B"
+   "star_series5_cu": "NIXIV 5B",
+   "huong_bay_thuc": "Nam",
+   "chang_thuc": "VCS → SGN (Côn Đảo)",
+   "phuong_vi_dich_do": 180.5,
+   "phuong_vi_diem_vao_do": 189.1,
+   "lech_huong_do": 8.6,
+   "nguon_phuong_vi": "san bay VVCS (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 19,
@@ -696,7 +927,14 @@
     "g5": 155,
     "thr": 140
    },
-   "star_series5_cu": "NIXIV 5B"
+   "star_series5_cu": "NIXIV 5B",
+   "huong_bay_thuc": "Nam",
+   "chang_thuc": "SIN → SGN (Singapore)",
+   "phuong_vi_dich_do": 195.8,
+   "phuong_vi_diem_vao_do": 189.1,
+   "lech_huong_do": 6.7,
+   "nguon_phuong_vi": "san bay WSSS (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 20,
@@ -705,11 +943,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "star": "BMT 9F",
-   "cua_vao": "TS-GA01",
-   "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
-   "mach_iaf_if": "Transition VAVLA",
+   "star": "VEPKI 9F",
+   "cua_vao": "TS-GA02",
+   "iaf": "GUTAX",
+   "diem_vao_star": "VEPKI",
+   "mach_iaf_if": "Transition GUTAX",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 2850.0,
@@ -719,7 +957,14 @@
     "g5": 152,
     "thr": 136
    },
-   "star_series5_cu": "NIXIV 5B"
+   "star_series5_cu": "NIXIV 5B",
+   "huong_bay_thuc": "Nam",
+   "chang_thuc": "SIN → SGN (Singapore)",
+   "phuong_vi_dich_do": 195.8,
+   "phuong_vi_diem_vao_do": 189.1,
+   "lech_huong_do": 6.7,
+   "nguon_phuong_vi": "san bay WSSS (IATA SIN -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 21,
@@ -742,7 +987,14 @@
     "g5": 154,
     "thr": 135
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "VII → SGN (Vinh)",
+   "phuong_vi_dich_do": 353.3,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 44.5,
+   "nguon_phuong_vi": "san bay VVVH (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 22,
@@ -751,11 +1003,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A21N",
-   "star": "BMT 9F",
-   "cua_vao": "TS-GA01",
-   "iaf": "VAVLA",
-   "diem_vao_star": "BMT",
-   "mach_iaf_if": "Transition VAVLA",
+   "star": "SAPEN 9F",
+   "cua_vao": "TS-GA03",
+   "iaf": "MOXEB",
+   "diem_vao_star": "SAPEN",
+   "mach_iaf_if": "Transition MOXEB qua TS760",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 3150.0,
@@ -765,7 +1017,14 @@
     "g5": 154,
     "thr": 138
    },
-   "star_series5_cu": "SAPEN 5B"
+   "star_series5_cu": "SAPEN 5B",
+   "huong_bay_thuc": "Tây Bắc",
+   "chang_thuc": "KTI → SGN (Phnom Penh, Campuchia)",
+   "phuong_vi_dich_do": 315.0,
+   "phuong_vi_diem_vao_do": 293.6,
+   "lech_huong_do": 21.4,
+   "nguon_phuong_vi": "tu chi huong \"Tây Bắc\" theo ban 8 huong (KHONG tra duoc toa do san bay VDTI)",
+   "can_xac_nhan_phuong_vi": true
   },
   {
    "stt": 23,
@@ -788,7 +1047,14 @@
     "g5": 156,
     "thr": 144
    },
-   "star_series5_cu": "DOVIN 5D"
+   "star_series5_cu": "DOVIN 5D",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "CAN → SGN (Quảng Châu, Trung Quốc)",
+   "phuong_vi_dich_do": 25.9,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 11.9,
+   "nguon_phuong_vi": "san bay ZGGG (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 24,
@@ -797,11 +1063,11 @@
    "loai": "ARR",
    "san_bay": "VVTS",
    "aircraft_type": "A321",
-   "star": "TRN 9F",
-   "cua_vao": "TS-GA02",
-   "iaf": "GUTAX",
-   "diem_vao_star": "TRN",
-   "mach_iaf_if": "Transition GUTAX",
+   "star": "BMT 9F",
+   "cua_vao": "TS-GA01",
+   "iaf": "VAVLA",
+   "diem_vao_star": "BMT",
+   "mach_iaf_if": "Transition VAVLA",
    "iap": "RNP Z RWY25R",
    "fix_hoi_tu": "TS754",
    "t_target_TS754_s": 3450.0,
@@ -811,7 +1077,14 @@
     "g5": 151,
     "thr": 135
    },
-   "star_series5_cu": "PTH 5D"
+   "star_series5_cu": "PTH 5D",
+   "huong_bay_thuc": "Đông / ĐB",
+   "chang_thuc": "ICN → SGN (Seoul Incheon, Hàn Quốc)",
+   "phuong_vi_dich_do": 30.4,
+   "phuong_vi_diem_vao_do": 37.8,
+   "lech_huong_do": 7.4,
+   "nguon_phuong_vi": "san bay RKSI (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 1,
@@ -820,13 +1093,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "sid": "POTIX 9C",
-   "cua_ra": "TS-GD04",
-   "huong_bay": "Tay/Tay Bac",
-   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - POTIX",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 0.0,
-   "sid_series5_cu": "BIXEX 5C"
+   "sid_series5_cu": "BIXEX 5C",
+   "huong_bay_thuc": "Đông Bắc",
+   "chang_thuc": "SGN → KHH (Cao Hùng, Đài Loan)*",
+   "phuong_vi_dich_do": 46.3,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 9.6,
+   "nguon_phuong_vi": "san bay RCKH (IATA KHH -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 2,
@@ -841,7 +1121,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 150.0,
-   "sid_series5_cu": "PTH 5C"
+   "sid_series5_cu": "PTH 5C",
+   "huong_bay_thuc": "Đông Bắc",
+   "chang_thuc": "SGN → ICN (Seoul Incheon, Hàn Quốc)",
+   "phuong_vi_dich_do": 30.4,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 6.3,
+   "nguon_phuong_vi": "san bay RKSI (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 3,
@@ -850,13 +1137,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "B77W",
-   "sid": "PATMA 9D",
-   "cua_ra": "TS-GD01",
-   "huong_bay": "Bac/Dong Bac",
-   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "sid": "DADEM 9C",
+   "cua_ra": "TS-GD04",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - MUKUG (+8000) - DADEM",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 300.0,
-   "sid_series5_cu": "SAPEN 5K"
+   "sid_series5_cu": "SAPEN 5K",
+   "huong_bay_thuc": "Tây / Tây Bắc",
+   "chang_thuc": "SGN → KTI (Phnom Penh, Campuchia)",
+   "phuong_vi_dich_do": 292.5,
+   "phuong_vi_diem_ra_do": 273.3,
+   "lech_huong_do": 19.2,
+   "nguon_phuong_vi": "tu chi huong \"Tây / Tây Bắc\" theo ban 8 huong (KHONG tra duoc toa do san bay VDTI)",
+   "can_xac_nhan_phuong_vi": true
   },
   {
    "stt": 4,
@@ -871,7 +1165,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 450.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc / ĐB",
+   "chang_thuc": "SGN → BMV (Buôn Ma Thuột)",
+   "phuong_vi_dich_do": 37.7,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 1.0,
+   "nguon_phuong_vi": "san bay VVBM (IATA BMV -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 5,
@@ -880,13 +1181,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "sid": "BIXEX 9D",
-   "cua_ra": "TS-GD02",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
    "huong_bay": "Bac/Dong Bac",
-   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - BIXEX (+FL110)",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 600.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc / ĐB",
+   "chang_thuc": "SGN → VCL (Chu Lai)",
+   "phuong_vi_dich_do": 23.3,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 13.4,
+   "nguon_phuong_vi": "san bay VVCA (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 6,
@@ -901,7 +1209,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 750.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → HPH (Hải Phòng)",
+   "phuong_vi_dich_do": 0.4,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 36.3,
+   "nguon_phuong_vi": "san bay VVCI (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 7,
@@ -910,13 +1225,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A321",
-   "sid": "PATMA 9D",
-   "cua_ra": "TS-GD01",
+   "sid": "BIXEX 9D",
+   "cua_ra": "TS-GD02",
    "huong_bay": "Bac/Dong Bac",
-   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - BIXEX (+FL110)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 900.0,
-   "sid_series5_cu": "BIXEX 5C"
+   "sid_series5_cu": "BIXEX 5C",
+   "huong_bay_thuc": "Đông Bắc",
+   "chang_thuc": "SGN → CXR (Cam Ranh)",
+   "phuong_vi_dich_do": 64.6,
+   "phuong_vi_diem_ra_do": 61.6,
+   "lech_huong_do": 3.0,
+   "nguon_phuong_vi": "san bay VVCR (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 8,
@@ -925,13 +1247,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "sid": "PATMA 9D",
-   "cua_ra": "TS-GD01",
-   "huong_bay": "Bac/Dong Bac",
-   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "sid": "NIXIV 9C",
+   "cua_ra": "TS-GD03",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - XOBAV (-4000) - NIXIV (+7000)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 1050.0,
-   "sid_series5_cu": "NIXIV 5A"
+   "sid_series5_cu": "NIXIV 5A",
+   "huong_bay_thuc": "Nam",
+   "chang_thuc": "SGN → VCS (Côn Đảo)",
+   "phuong_vi_dich_do": 180.5,
+   "phuong_vi_diem_ra_do": 180.7,
+   "lech_huong_do": 0.2,
+   "nguon_phuong_vi": "san bay VVCS (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 9,
@@ -946,7 +1275,14 @@
    "lo_trinh_sid": "TS900 - XOBAV (-4000) - NIXIV (+7000)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 1200.0,
-   "sid_series5_cu": "NIXIV 5A"
+   "sid_series5_cu": "NIXIV 5A",
+   "huong_bay_thuc": "Nam",
+   "chang_thuc": "SGN → VCS (Côn Đảo)",
+   "phuong_vi_dich_do": 180.5,
+   "phuong_vi_diem_ra_do": 180.7,
+   "lech_huong_do": 0.2,
+   "nguon_phuong_vi": "san bay VVCS (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 10,
@@ -961,7 +1297,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 1350.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc / ĐB",
+   "chang_thuc": "SGN → DAD (Đà Nẵng)",
+   "phuong_vi_dich_do": 15.9,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 20.8,
+   "nguon_phuong_vi": "san bay VVDN (IATA DAD -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 11,
@@ -970,13 +1313,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A321",
-   "sid": "BIXEX 9D",
-   "cua_ra": "TS-GD02",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
    "huong_bay": "Bac/Dong Bac",
-   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - BIXEX (+FL110)",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 1500.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc / ĐB",
+   "chang_thuc": "SGN → DAD (Đà Nẵng)",
+   "phuong_vi_dich_do": 15.9,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 20.8,
+   "nguon_phuong_vi": "san bay VVDN (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 12,
@@ -991,7 +1341,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 1650.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → HAN (Hà Nội)",
+   "phuong_vi_dich_do": 355.6,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 41.1,
+   "nguon_phuong_vi": "san bay VVNB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 13,
@@ -1006,7 +1363,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 1800.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → HAN (Hà Nội)",
+   "phuong_vi_dich_do": 355.6,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 41.1,
+   "nguon_phuong_vi": "san bay VVNB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 14,
@@ -1015,13 +1379,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A359",
-   "sid": "TRN 9C",
-   "cua_ra": "TS-GD04",
-   "huong_bay": "Nam/Tay Nam",
-   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - TRN",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 1950.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → HAN (Hà Nội)",
+   "phuong_vi_dich_do": 355.6,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 41.1,
+   "nguon_phuong_vi": "san bay VVNB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 15,
@@ -1036,7 +1407,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 2100.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → HAN (Hà Nội)",
+   "phuong_vi_dich_do": 355.6,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 41.1,
+   "nguon_phuong_vi": "san bay VVNB (IATA HAN -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 16,
@@ -1045,13 +1423,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "sid": "NIXIV 9C",
-   "cua_ra": "TS-GD03",
-   "huong_bay": "Nam/Tay Nam",
-   "lo_trinh_sid": "TS900 - XOBAV (-4000) - NIXIV (+7000)",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 2250.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → HAN (Hà Nội)",
+   "phuong_vi_dich_do": 355.6,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 41.1,
+   "nguon_phuong_vi": "san bay VVNB (IATA HAN -> ICAO, airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 17,
@@ -1066,7 +1451,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 2400.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc / ĐB",
+   "chang_thuc": "SGN → UIH (Quy Nhơn / Phù Cát)",
+   "phuong_vi_dich_do": 36.4,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 0.3,
+   "nguon_phuong_vi": "san bay VVPC (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 18,
@@ -1075,13 +1467,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A321",
-   "sid": "PATMA 9D",
-   "cua_ra": "TS-GD01",
-   "huong_bay": "Bac/Dong Bac",
-   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "sid": "DADEM 9C",
+   "cua_ra": "TS-GD04",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - MUKUG (+8000) - DADEM",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 2550.0,
-   "sid_series5_cu": "BACHU 5A"
+   "sid_series5_cu": "BACHU 5A",
+   "huong_bay_thuc": "Tây Nam",
+   "chang_thuc": "SGN → PQC (Phú Quốc)",
+   "phuong_vi_dich_do": 257.6,
+   "phuong_vi_diem_ra_do": 273.3,
+   "lech_huong_do": 15.7,
+   "nguon_phuong_vi": "san bay VVPQ (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 19,
@@ -1090,13 +1489,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "A320",
-   "sid": "DADEM 9C",
-   "cua_ra": "TS-GD04",
-   "huong_bay": "Nam/Tay Nam",
-   "lo_trinh_sid": "TS900 - SARIP (-5000/+4000) - MUKUG (+8000) - DADEM",
+   "sid": "PATMA 9D",
+   "cua_ra": "TS-GD01",
+   "huong_bay": "Bac/Dong Bac",
+   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 2700.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → THD (Thanh Hóa)",
+   "phuong_vi_dich_do": 0.0,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 36.7,
+   "nguon_phuong_vi": "tu chi huong \"Bắc\" theo ban 8 huong (KHONG tra duoc toa do san bay VVTX)",
+   "can_xac_nhan_phuong_vi": true
   },
   {
    "stt": 20,
@@ -1111,7 +1517,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 2850.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → VII (Vinh)",
+   "phuong_vi_dich_do": 353.3,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 43.4,
+   "nguon_phuong_vi": "san bay VVVH (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 21,
@@ -1126,7 +1539,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 3000.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc",
+   "chang_thuc": "SGN → VII (Vinh)",
+   "phuong_vi_dich_do": 353.3,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 43.4,
+   "nguon_phuong_vi": "san bay VVVH (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 22,
@@ -1135,13 +1555,20 @@
    "loai": "DEP",
    "san_bay": "VVTS",
    "aircraft_type": "B789",
-   "sid": "PATMA 9D",
-   "cua_ra": "TS-GD01",
-   "huong_bay": "Bac/Dong Bac",
-   "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
+   "sid": "NIXIV 9C",
+   "cua_ra": "TS-GD03",
+   "huong_bay": "Nam/Tay Nam",
+   "lo_trinh_sid": "TS900 - XOBAV (-4000) - NIXIV (+7000)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 3150.0,
-   "sid_series5_cu": "ELSAS 5A"
+   "sid_series5_cu": "ELSAS 5A",
+   "huong_bay_thuc": "Đông Nam",
+   "chang_thuc": "SGN → BWN (Brunei)",
+   "phuong_vi_dich_do": 125.0,
+   "phuong_vi_diem_ra_do": 180.7,
+   "lech_huong_do": 55.7,
+   "nguon_phuong_vi": "san bay WBSB (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 23,
@@ -1156,7 +1583,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 3300.0,
-   "sid_series5_cu": "PATMA 5P"
+   "sid_series5_cu": "PATMA 5P",
+   "huong_bay_thuc": "Bắc / ĐB",
+   "chang_thuc": "SGN → SZX (Thâm Quyến, Trung Quốc)",
+   "phuong_vi_dich_do": 29.2,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 7.5,
+   "nguon_phuong_vi": "san bay ZGSZ (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   },
   {
    "stt": 24,
@@ -1171,7 +1605,14 @@
    "lo_trinh_sid": "CA +3000 - TS910 - DONXO (@6000) - PATMA (+FL290)",
    "duong_chc": "25L",
    "t_cat_canh_du_kien_s": 3450.0,
-   "sid_series5_cu": "SAPEN 5K"
+   "sid_series5_cu": "SAPEN 5K",
+   "huong_bay_thuc": "Tây Bắc",
+   "chang_thuc": "SGN → LJG (Lệ Giang, Trung Quốc)",
+   "phuong_vi_dich_do": 341.5,
+   "phuong_vi_diem_ra_do": 36.7,
+   "lech_huong_do": 55.2,
+   "nguon_phuong_vi": "san bay ZPLJ (airports.dat)",
+   "can_xac_nhan_phuong_vi": false
   }
  ],
  "chuyen_bay_vvlt": {

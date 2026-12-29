@@ -98,14 +98,18 @@ ARP_VVTS = (10.819, 106.652)        # airports.dat, dong VVTS
 IATA_ICAO = {
     "HAN": "VVNB", "DAD": "VVDN", "UIH": "VVPC", "VCL": "VVCA", "HPH": "VVCI",
     "VII": "VVVH", "CXR": "VVCR", "VCS": "VVCS", "PQC": "VVPQ", "HUI": "VVPB",
-    "BKK": "VTBS", "BMV": "VVBM", "KHH": "RCKH",
+    "BKK": "VTBS", "BMV": "VVBM", "KHH": "RCKH", "SIN": "WSSS", "YIH": "ZHYC",
 }
 # Ban 8 huong -- DINH NGHIA cua tu chi huong, khong phai so lieu. Chi dung lam
 # phuong vi quy chieu cho chuyen KHONG tra duoc toa do san bay doi ung.
+# Cac nhan ghep ("Bac / DB") lay DIEM GIUA hai huong thanh phan. Bang nay phu
+# cho CA 48 chuyen vi `_build_tsnlt_48x2_rules.py` dung lai no: nhanh TSN cua
+# 48X2 la ca 48 chuyen goc (gom ca nhung chuyen ma CHIA48 chia ve LT), nen co
+# them ba nhan ma CHIA48 khong gap.
 BAN_8_HUONG = {
     "Bắc": 0.0, "Đông Bắc": 45.0, "Đông": 90.0, "Đông Nam": 135.0,
     "Nam": 180.0, "Tây Nam": 225.0, "Tây": 270.0, "Tây Bắc": 315.0,
-    "Bắc / ĐB": 22.5,
+    "Bắc / ĐB": 22.5, "Đông / ĐB": 67.5, "Tây / Tây Bắc": 292.5,
 }
 
 KHAO_SAT = os.path.join(HERE, "tsnlt_chia48_rules.json")

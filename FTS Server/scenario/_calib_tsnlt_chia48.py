@@ -57,6 +57,15 @@ OUT = os.path.join(HERE, f"{TEN}.calib.json")
 RE_GIO = re.compile(r"^(\d{2}):(\d{2}):(\d{2}(?:\.\d+)?)>(.*)$")
 NGUONG_DUNG_S = 0.05        # duoi tri nay coi nhu da khop, khong hieu chuan nua
 
+# Chuyen duoc hieu chinh bang `t_spawn` thay vi `t_td` -- rieng HVN307 cua nhanh
+# CHIA48, chuyen duy nhat co lo trinh tren khong duoc dung lai (tha tai AGSIS).
+#
+# PHAI de thanh THAM SO chu khong ghi cung ten: `_calib_tsnlt_48x2.py` dung lai
+# tep nay, ma nhanh VVLT cua kich ban 96 chuyen GIU NGUYEN callsign khong hau to
+# 'T' -- tuc o do CO MOT chuyen cung ten HVN307, nhung la chuyen cua Long Thanh,
+# nhap nguyen van, tuyet doi khong duoc dong vao. Bo 48X2 dat bang nay thanh rong.
+ACID_HIEU_CHINH_SPAWN = {"HVN307"}
+
 
 def vincenty(a, b):
     """Cu ly WGS-84 giua hai diem [lat, lon], met."""
@@ -195,7 +204,7 @@ def main():
             sua[a] = {"doi_tuong": "t_td", "cong_them_s": round(cu + lech, 3),
                       "hieu_chinh_truoc_s": round(cu, 3), "phan_du_s": round(lech, 3),
                       **ghi}
-        elif a == "HVN307":
+        elif a in ACID_HIEU_CHINH_SPAWN:
             # `t_spawn` la luc THA tau: tau toi muon => THA SOM hon (-). DAU
             # NGUOC voi t_td, de nham la lan sau cang lech.
             sua[a] = {"doi_tuong": "t_spawn", "cong_them_s": round(cu - lech, 3),
@@ -221,7 +230,9 @@ def main():
 
     v = [x["lech_s"] for x in chi_do.values()]
     print(f"Do {len(chi_do)} chuyen den: lech {min(v):+.3f} .. {max(v):+.3f} s")
-    print(f"Hieu chinh {len(sua)} chuyen (14 ARR VVTS + HVN307); "
+    # KHONG ghi cung so chuyen vao day: tep nay con duoc _calib_tsnlt_48x2.py
+    # dung lai cho kich ban 96 chuyen (24 ARR VVTS, khong co HVN307).
+    print(f"Hieu chinh {len(sua)} chuyen (ARR cua VVTS, + t_spawn neu co); "
           f"giu nguyen {len(ngoai)} chuyen nhap nguyen van")
     for a, x in sorted(sua.items(), key=lambda kv: kv[1]["t_DELRTE_s"]):
         print(f"  {a:9s} {x['doi_tuong']:8s} {x['hieu_chinh_truoc_s']:+7.3f} "

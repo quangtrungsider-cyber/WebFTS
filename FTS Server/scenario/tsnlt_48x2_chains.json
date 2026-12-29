@@ -11,23 +11,232 @@
  },
  "arr": {
   "HVN307T": {
-   "star": "TRN 9F",
-   "iaf": "GUTAX",
-   "mach": "Transition GUTAX",
+   "star": "BMT 9F",
+   "iaf": "VAVLA",
+   "mach": "Transition VAVLA",
    "aircraft_type": "A321",
-   "i_TS754": 7,
-   "so_diem": 18,
+   "i_TS754": 5,
+   "so_diem": 16,
    "diem": [
     {
      "ten": null,
-     "lon": 105.7055194,
-     "lat": 10.0833833,
+     "lon": 108.123,
+     "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR TRN 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
-     "d_thr_nm": 71.87580188655092,
-     "rem_nm": 101.59385854392927
+     "d_thr_nm": 139.57841535671847,
+     "rem_nm": 143.09533429248364
+    },
+    {
+     "ten": "SUBRY",
+     "lon": 107.5435861,
+     "lat": 11.6324556,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 71,
+     "d_thr_nm": 70.86367155330528,
+     "rem_nm": 72.56527601859024
+    },
+    {
+     "ten": null,
+     "lon": 106.94770552164351,
+     "lat": 11.095368352955258,
+     "alt_ft": 7080.0,
+     "spd_kt": 250.0,
+     "nguon": "moc toc do 25 NM (noi suy tren vet)",
+     "ivet": 120,
+     "d_thr_nm": 23.30306183613876,
+     "rem_nm": 25.0
+    },
+    {
+     "ten": "VAVLA",
+     "lon": 106.9229472,
+     "lat": 11.0729833,
+     "alt_ft": 7000.0,
+     "spd_kt": 172.0,
+     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
+     "ivet": 121,
+     "d_thr_nm": 21.32358362541346,
+     "rem_nm": 23.019876285560922
+    },
+    {
+     "ten": null,
+     "lon": 106.86587158749704,
+     "lat": 10.951122165288544,
+     "alt_ft": 4000.0,
+     "spd_kt": 172.0,
+     "nguon": "moc toc do 15 NM (noi suy tren vet)",
+     "ivet": 130,
+     "d_thr_nm": 14.143937490722186,
+     "rem_nm": 15.0
+    },
+    {
+     "ten": "TS754",
+     "lon": 106.8375639,
+     "lat": 10.8906417,
+     "alt_ft": 3000.0,
+     "spd_kt": 172.0,
+     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
+     "ivet": 133,
+     "d_thr_nm": 11.019903063616727,
+     "rem_nm": 11.01996683004913
+    },
+    {
+     "ten": "TS752",
+     "lon": 106.7584333,
+     "lat": 10.8607944,
+     "alt_ft": 2000.0,
+     "spd_kt": 159.0,
+     "nguon": "IAP final -- bang ma hoa (+2000)",
+     "ivet": 139,
+     "d_thr_nm": 6.019829968545436,
+     "rem_nm": 6.019893651458998
+    },
+    {
+     "ten": null,
+     "lon": 106.7441867,
+     "lat": 10.8554219,
+     "alt_ft": 1680.0,
+     "spd_kt": 151.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 140,
+     "d_thr_nm": 5.119600603997221,
+     "rem_nm": 5.119664286910643
+    },
+    {
+     "ten": null,
+     "lon": 106.7299405,
+     "lat": 10.8500487,
+     "alt_ft": 1394.0,
+     "spd_kt": 134.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 141,
+     "d_thr_nm": 4.219364400239347,
+     "rem_nm": 4.219428083152658
+    },
+    {
+     "ten": null,
+     "lon": 106.7156948,
+     "lat": 10.8446749,
+     "alt_ft": 1107.0,
+     "spd_kt": 134.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 142,
+     "d_thr_nm": 3.3191290067827737,
+     "rem_nm": 3.319192689689361
+    },
+    {
+     "ten": null,
+     "lon": 106.7014497,
+     "lat": 10.8393003,
+     "alt_ft": 820.0,
+     "spd_kt": 134.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 143,
+     "d_thr_nm": 2.4188956847003937,
+     "rem_nm": 2.418959367581507
+    },
+    {
+     "ten": null,
+     "lon": 106.6872051,
+     "lat": 10.8339252,
+     "alt_ft": 534.0,
+     "spd_kt": 134.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 144,
+     "d_thr_nm": 1.5186653112596777,
+     "rem_nm": 1.5187289941395352
+    },
+    {
+     "ten": null,
+     "lon": 106.6729609,
+     "lat": 10.8285493,
+     "alt_ft": 247.0,
+     "spd_kt": 134.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 145,
+     "d_thr_nm": 0.6184259847969833,
+     "rem_nm": 0.6184896676587801
+    },
+    {
+     "ten": "RW25R",
+     "lon": 106.663175,
+     "lat": 10.8248556,
+     "alt_ft": 50.0,
+     "spd_kt": 134.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 146,
+     "d_thr_nm": 6.369469498229103e-05,
+     "rem_nm": 0.0
+    },
+    {
+     "ten": "TS25RTD",
+     "lon": 106.65975453125535,
+     "lat": 10.823572692394256,
+     "alt_ft": 0.0,
+     "spd_kt": 134.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.2160729209154075,
+     "rem_nm": -0.2160729209154075
+    },
+    {
+     "ten": "TS25RRO",
+     "lon": 106.64949030082784,
+     "lat": 10.819722543488403,
+     "alt_ft": 0.0,
+     "spd_kt": 134.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.8642915762812403,
+     "rem_nm": -0.8642915762812403
+    }
+   ],
+   "cu_ly_vao_toi_TS754_nm": 132.075,
+   "cu_ly_TS754_toi_nguong_nm": 11.02,
+   "da_kep_cao_do": [
+    [
+     null,
+     13000.0
+    ],
+    [
+     "SUBRY",
+     13000.0
+    ]
+   ]
+  },
+  "HVN650T": {
+   "star": "VEPKI 9F",
+   "iaf": "GUTAX",
+   "mach": "Transition GUTAX",
+   "aircraft_type": "A21N",
+   "i_TS754": 8,
+   "so_diem": 19,
+   "diem": [
+    {
+     "ten": null,
+     "lon": 106.3736111,
+     "lat": 9.1058333,
+     "alt_ft": 13500.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT) (KEP len 13500 ft, tranh leo)",
+     "ivet": 0,
+     "d_thr_nm": 104.08726827710457,
+     "rem_nm": 151.81844124500572
+    },
+    {
+     "ten": "ANHOA",
+     "lon": 105.9083333,
+     "lat": 9.7872222,
+     "alt_ft": 13500.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (+FL135)",
+     "ivet": 50,
+     "d_thr_nm": 76.37824842873765,
+     "rem_nm": 102.65376329666786
     },
     {
      "ten": "ANBOV",
@@ -35,10 +244,10 @@
      "lat": 10.2663889,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR TRN 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 34,
+     "nguon": "STAR VEPKI 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 85,
      "d_thr_nm": 41.39570612378028,
-     "rem_nm": 67.66752559980695
+     "rem_nm": 67.667525599807
     },
     {
      "ten": "GUTAX",
@@ -46,10 +255,10 @@
      "lat": 10.5453306,
      "alt_ft": 7000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR TRN 9F -- bang ma hoa (@7000)",
-     "ivet": 55,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (@7000)",
+     "ivet": 106,
      "d_thr_nm": 20.862675388033484,
-     "rem_nm": 47.1328130478101
+     "rem_nm": 47.132813047810146
     },
     {
      "ten": "TS760",
@@ -58,19 +267,19 @@
      "alt_ft": 7000.0,
      "spd_kt": 250.0,
      "nguon": "IAP Transition GUTAX -- bang ma hoa (+7000)",
-     "ivet": 67,
+     "ivet": 118,
      "d_thr_nm": 10.864573760851608,
-     "rem_nm": 35.44674870545108
+     "rem_nm": 35.44674870545111
     },
     {
      "ten": null,
      "lon": 106.77020665668007,
-     "lat": 10.739906177433546,
+     "lat": 10.739906177433548,
      "alt_ft": 5263.0,
      "spd_kt": 250.0,
      "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 78,
-     "d_thr_nm": 8.105053354325548,
+     "ivet": 129,
+     "d_thr_nm": 8.105053354325488,
      "rem_nm": 25.0
     },
     {
@@ -80,18 +289,18 @@
      "alt_ft": 4000.0,
      "spd_kt": 210.0,
      "nguon": "IAP Transition GUTAX -- bang ma hoa (+4000)",
-     "ivet": 86,
+     "ivet": 137,
      "d_thr_nm": 13.482344237700627,
-     "rem_nm": 16.606273648894483
+     "rem_nm": 16.606273648894515
     },
     {
      "ten": null,
      "lon": 106.87580015695458,
      "lat": 10.835759282656763,
      "alt_ft": 3667.0,
-     "spd_kt": 172.0,
+     "spd_kt": 166.0,
      "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 88,
+     "ivet": 139,
      "d_thr_nm": 12.571070931898344,
      "rem_nm": 15.0
     },
@@ -100,209 +309,11 @@
      "lon": 106.8375639,
      "lat": 10.8906417,
      "alt_ft": 3000.0,
-     "spd_kt": 172.0,
+     "spd_kt": 166.0,
      "nguon": "IAP Transition GUTAX -- bang ma hoa (+3000)",
-     "ivet": 92,
+     "ivet": 143,
      "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.019966830049116
-    },
-    {
-     "ten": "TS752",
-     "lon": 106.7584333,
-     "lat": 10.8607944,
-     "alt_ft": 2000.0,
-     "spd_kt": 159.0,
-     "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 98,
-     "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458982
-    },
-    {
-     "ten": null,
-     "lon": 106.7441867,
-     "lat": 10.8554219,
-     "alt_ft": 1680.0,
-     "spd_kt": 151.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 99,
-     "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910627
-    },
-    {
-     "ten": null,
-     "lon": 106.7299405,
-     "lat": 10.8500487,
-     "alt_ft": 1394.0,
-     "spd_kt": 134.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 100,
-     "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152642
-    },
-    {
-     "ten": null,
-     "lon": 106.7156948,
-     "lat": 10.8446749,
-     "alt_ft": 1107.0,
-     "spd_kt": 134.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 101,
-     "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689345
-    },
-    {
-     "ten": null,
-     "lon": 106.7014497,
-     "lat": 10.8393003,
-     "alt_ft": 820.0,
-     "spd_kt": 134.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 102,
-     "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.4189593675814915
-    },
-    {
-     "ten": null,
-     "lon": 106.6872051,
-     "lat": 10.8339252,
-     "alt_ft": 534.0,
-     "spd_kt": 134.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 103,
-     "d_thr_nm": 1.5186653112596777,
-     "rem_nm": 1.5187289941395352
-    },
-    {
-     "ten": null,
-     "lon": 106.6729609,
-     "lat": 10.8285493,
-     "alt_ft": 247.0,
-     "spd_kt": 134.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 104,
-     "d_thr_nm": 0.6184259847969833,
-     "rem_nm": 0.6184896676587801
-    },
-    {
-     "ten": "RW25R",
-     "lon": 106.663175,
-     "lat": 10.8248556,
-     "alt_ft": 50.0,
-     "spd_kt": 134.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 105,
-     "d_thr_nm": 6.369469498229103e-05,
-     "rem_nm": 0.0
-    },
-    {
-     "ten": "TS25RTD",
-     "lon": 106.65975453125535,
-     "lat": 10.823572692394256,
-     "alt_ft": 0.0,
-     "spd_kt": 134.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.2160729209154075,
-     "rem_nm": -0.2160729209154075
-    },
-    {
-     "ten": "TS25RRO",
-     "lon": 106.64949030082784,
-     "lat": 10.819722543488403,
-     "alt_ft": 0.0,
-     "spd_kt": 134.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.8642915762812403,
-     "rem_nm": -0.8642915762812403
-    }
-   ],
-   "cu_ly_vao_toi_TS754_nm": 90.574,
-   "cu_ly_TS754_toi_nguong_nm": 11.02,
-   "da_kep_cao_do": [
-    [
-     null,
-     13000.0
-    ],
-    [
-     "ANBOV",
-     13000.0
-    ]
-   ]
-  },
-  "HVN650T": {
-   "star": "BMT 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
-   "aircraft_type": "A21N",
-   "i_TS754": 5,
-   "so_diem": 16,
-   "diem": [
-    {
-     "ten": null,
-     "lon": 108.123,
-     "lat": 12.6665,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 0,
-     "d_thr_nm": 139.57841535671847,
-     "rem_nm": 143.09533429248364
-    },
-    {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 71,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859024
-    },
-    {
-     "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
-     "spd_kt": 250.0,
-     "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 120,
-     "d_thr_nm": 23.30306183613876,
-     "rem_nm": 25.0
-    },
-    {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 166.0,
-     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
-     "ivet": 121,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.019876285560922
-    },
-    {
-     "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
-     "spd_kt": 166.0,
-     "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 130,
-     "d_thr_nm": 14.143937490722186,
-     "rem_nm": 15.0
-    },
-    {
-     "ten": "TS754",
-     "lon": 106.8375639,
-     "lat": 10.8906417,
-     "alt_ft": 3000.0,
-     "spd_kt": 166.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 133,
-     "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.01996683004913
+     "rem_nm": 11.019966830049146
     },
     {
      "ten": "TS752",
@@ -311,9 +322,9 @@
      "alt_ft": 2000.0,
      "spd_kt": 160.0,
      "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 139,
+     "ivet": 149,
      "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458998
+     "rem_nm": 6.0198936514589665
     },
     {
      "ten": null,
@@ -322,9 +333,9 @@
      "alt_ft": 1680.0,
      "spd_kt": 151.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 140,
+     "ivet": 150,
      "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910643
+     "rem_nm": 5.119664286910612
     },
     {
      "ten": null,
@@ -333,9 +344,9 @@
      "alt_ft": 1394.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 141,
+     "ivet": 151,
      "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152658
+     "rem_nm": 4.219428083152626
     },
     {
      "ten": null,
@@ -344,9 +355,9 @@
      "alt_ft": 1107.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 142,
+     "ivet": 152,
      "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689361
+     "rem_nm": 3.319192689689345
     },
     {
      "ten": null,
@@ -355,7 +366,7 @@
      "alt_ft": 820.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 143,
+     "ivet": 153,
      "d_thr_nm": 2.4188956847003937,
      "rem_nm": 2.418959367581507
     },
@@ -366,7 +377,7 @@
      "alt_ft": 534.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 144,
+     "ivet": 154,
      "d_thr_nm": 1.5186653112596777,
      "rem_nm": 1.5187289941395352
     },
@@ -377,7 +388,7 @@
      "alt_ft": 247.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 145,
+     "ivet": 155,
      "d_thr_nm": 0.6184259847969833,
      "rem_nm": 0.6184896676587801
     },
@@ -388,7 +399,7 @@
      "alt_ft": 50.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 146,
+     "ivet": 156,
      "d_thr_nm": 6.369469498229103e-05,
      "rem_nm": 0.0
     },
@@ -415,21 +426,21 @@
      "rem_nm": -0.8642915762812403
     }
    ],
-   "cu_ly_vao_toi_TS754_nm": 132.075,
+   "cu_ly_vao_toi_TS754_nm": 140.798,
    "cu_ly_TS754_toi_nguong_nm": 11.02,
    "da_kep_cao_do": [
     [
      null,
-     13000.0
+     13500.0
     ],
     [
-     "SUBRY",
+     "ANBOV",
      13000.0
     ]
    ]
   },
   "HVN1345T": {
-   "star": "BMT 9F",
+   "star": "BIXEX 9F",
    "iaf": "VAVLA",
    "mach": "Transition VAVLA",
    "aircraft_type": "A21N",
@@ -438,209 +449,11 @@
    "diem": [
     {
      "ten": null,
-     "lon": 108.123,
-     "lat": 12.6665,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 0,
-     "d_thr_nm": 139.57841535671847,
-     "rem_nm": 143.09533429248364
-    },
-    {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 71,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859024
-    },
-    {
-     "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
-     "spd_kt": 250.0,
-     "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 120,
-     "d_thr_nm": 23.30306183613876,
-     "rem_nm": 25.0
-    },
-    {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 170.0,
-     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
-     "ivet": 121,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.019876285560922
-    },
-    {
-     "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
-     "spd_kt": 170.0,
-     "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 130,
-     "d_thr_nm": 14.143937490722186,
-     "rem_nm": 15.0
-    },
-    {
-     "ten": "TS754",
-     "lon": 106.8375639,
-     "lat": 10.8906417,
-     "alt_ft": 3000.0,
-     "spd_kt": 170.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 133,
-     "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.01996683004913
-    },
-    {
-     "ten": "TS752",
-     "lon": 106.7584333,
-     "lat": 10.8607944,
-     "alt_ft": 2000.0,
-     "spd_kt": 161.0,
-     "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 139,
-     "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458998
-    },
-    {
-     "ten": null,
-     "lon": 106.7441867,
-     "lat": 10.8554219,
-     "alt_ft": 1680.0,
-     "spd_kt": 151.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 140,
-     "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910643
-    },
-    {
-     "ten": null,
-     "lon": 106.7299405,
-     "lat": 10.8500487,
-     "alt_ft": 1394.0,
-     "spd_kt": 138.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 141,
-     "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152658
-    },
-    {
-     "ten": null,
-     "lon": 106.7156948,
-     "lat": 10.8446749,
-     "alt_ft": 1107.0,
-     "spd_kt": 138.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 142,
-     "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689361
-    },
-    {
-     "ten": null,
-     "lon": 106.7014497,
-     "lat": 10.8393003,
-     "alt_ft": 820.0,
-     "spd_kt": 138.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 143,
-     "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.418959367581507
-    },
-    {
-     "ten": null,
-     "lon": 106.6872051,
-     "lat": 10.8339252,
-     "alt_ft": 534.0,
-     "spd_kt": 138.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 144,
-     "d_thr_nm": 1.5186653112596777,
-     "rem_nm": 1.5187289941395352
-    },
-    {
-     "ten": null,
-     "lon": 106.6729609,
-     "lat": 10.8285493,
-     "alt_ft": 247.0,
-     "spd_kt": 138.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 145,
-     "d_thr_nm": 0.6184259847969833,
-     "rem_nm": 0.6184896676587801
-    },
-    {
-     "ten": "RW25R",
-     "lon": 106.663175,
-     "lat": 10.8248556,
-     "alt_ft": 50.0,
-     "spd_kt": 138.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 146,
-     "d_thr_nm": 6.369469498229103e-05,
-     "rem_nm": 0.0
-    },
-    {
-     "ten": "TS25RTD",
-     "lon": 106.65975453125535,
-     "lat": 10.823572692394256,
-     "alt_ft": 0.0,
-     "spd_kt": 138.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.2160729209154075,
-     "rem_nm": -0.2160729209154075
-    },
-    {
-     "ten": "TS25RRO",
-     "lon": 106.64949030082784,
-     "lat": 10.819722543488403,
-     "alt_ft": 0.0,
-     "spd_kt": 138.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.8642915762812403,
-     "rem_nm": -0.8642915762812403
-    }
-   ],
-   "cu_ly_vao_toi_TS754_nm": 132.075,
-   "cu_ly_TS754_toi_nguong_nm": 11.02,
-   "da_kep_cao_do": [
-    [
-     null,
-     13000.0
-    ],
-    [
-     "SUBRY",
-     13000.0
-    ]
-   ]
-  },
-  "HVN1177T": {
-   "star": "BIXEX 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
-   "aircraft_type": "A359",
-   "i_TS754": 5,
-   "so_diem": 16,
-   "diem": [
-    {
-     "ten": null,
      "lon": 108.1386111,
      "lat": 11.6036111,
-     "alt_ft": 11000.0,
+     "alt_ft": 13000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BIXEX 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BIXEX 9F diem vao -- duong 3D KMZ (khong co khong che)",
      "ivet": 0,
      "d_thr_nm": 98.65517406758178,
      "rem_nm": 107.64518433289295
@@ -649,9 +462,9 @@
      "ten": "SUBRY",
      "lon": 107.5435861,
      "lat": 11.6324556,
-     "alt_ft": 11000.0,
+     "alt_ft": 13000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BIXEX 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BIXEX 9F -- duong 3D KMZ (khong co khong che)",
      "ivet": 36,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859023
@@ -660,7 +473,7 @@
      "ten": null,
      "lon": 106.94770552164351,
      "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
+     "alt_ft": 7120.0,
      "spd_kt": 250.0,
      "nguon": "moc toc do 25 NM (noi suy tren vet)",
      "ivet": 85,
@@ -672,7 +485,7 @@
      "lon": 106.9229472,
      "lat": 11.0729833,
      "alt_ft": 7000.0,
-     "spd_kt": 173.0,
+     "spd_kt": 170.0,
      "nguon": "STAR BIXEX 9F -- bang ma hoa (@7000)",
      "ivet": 86,
      "d_thr_nm": 21.32358362541346,
@@ -683,7 +496,7 @@
      "lon": 106.86587158749704,
      "lat": 10.951122165288544,
      "alt_ft": 4000.0,
-     "spd_kt": 173.0,
+     "spd_kt": 170.0,
      "nguon": "moc toc do 15 NM (noi suy tren vet)",
      "ivet": 95,
      "d_thr_nm": 14.143937490722186,
@@ -694,7 +507,7 @@
      "lon": 106.8375639,
      "lat": 10.8906417,
      "alt_ft": 3000.0,
-     "spd_kt": 173.0,
+     "spd_kt": 170.0,
      "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
      "ivet": 98,
      "d_thr_nm": 11.019903063616727,
@@ -705,7 +518,7 @@
      "lon": 106.7584333,
      "lat": 10.8607944,
      "alt_ft": 2000.0,
-     "spd_kt": 165.0,
+     "spd_kt": 161.0,
      "nguon": "IAP final -- bang ma hoa (+2000)",
      "ivet": 104,
      "d_thr_nm": 6.019829968545436,
@@ -716,7 +529,7 @@
      "lon": 106.7441867,
      "lat": 10.8554219,
      "alt_ft": 1680.0,
-     "spd_kt": 155.0,
+     "spd_kt": 151.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 105,
      "d_thr_nm": 5.119600603997221,
@@ -727,7 +540,7 @@
      "lon": 106.7299405,
      "lat": 10.8500487,
      "alt_ft": 1394.0,
-     "spd_kt": 140.0,
+     "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 106,
      "d_thr_nm": 4.219364400239347,
@@ -738,7 +551,7 @@
      "lon": 106.7156948,
      "lat": 10.8446749,
      "alt_ft": 1107.0,
-     "spd_kt": 140.0,
+     "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 107,
      "d_thr_nm": 3.3191290067827737,
@@ -749,7 +562,7 @@
      "lon": 106.7014497,
      "lat": 10.8393003,
      "alt_ft": 820.0,
-     "spd_kt": 140.0,
+     "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 108,
      "d_thr_nm": 2.4188956847003937,
@@ -760,7 +573,7 @@
      "lon": 106.6872051,
      "lat": 10.8339252,
      "alt_ft": 534.0,
-     "spd_kt": 140.0,
+     "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 109,
      "d_thr_nm": 1.5186653112596777,
@@ -771,7 +584,7 @@
      "lon": 106.6729609,
      "lat": 10.8285493,
      "alt_ft": 247.0,
-     "spd_kt": 140.0,
+     "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 110,
      "d_thr_nm": 0.6184259847969833,
@@ -782,9 +595,198 @@
      "lon": 106.663175,
      "lat": 10.8248556,
      "alt_ft": 50.0,
-     "spd_kt": 140.0,
+     "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 111,
+     "d_thr_nm": 6.369469498229103e-05,
+     "rem_nm": 0.0
+    },
+    {
+     "ten": "TS25RTD",
+     "lon": 106.65975453125535,
+     "lat": 10.823572692394256,
+     "alt_ft": 0.0,
+     "spd_kt": 138.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.2160729209154075,
+     "rem_nm": -0.2160729209154075
+    },
+    {
+     "ten": "TS25RRO",
+     "lon": 106.64949030082784,
+     "lat": 10.819722543488403,
+     "alt_ft": 0.0,
+     "spd_kt": 138.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.8642915762812403,
+     "rem_nm": -0.8642915762812403
+    }
+   ],
+   "cu_ly_vao_toi_TS754_nm": 96.625,
+   "cu_ly_TS754_toi_nguong_nm": 11.02,
+   "da_kep_cao_do": []
+  },
+  "HVN1177T": {
+   "star": "BMT 9F",
+   "iaf": "VAVLA",
+   "mach": "Transition VAVLA",
+   "aircraft_type": "A359",
+   "i_TS754": 5,
+   "so_diem": 16,
+   "diem": [
+    {
+     "ten": null,
+     "lon": 108.123,
+     "lat": 12.6665,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 0,
+     "d_thr_nm": 139.57841535671847,
+     "rem_nm": 143.09533429248364
+    },
+    {
+     "ten": "SUBRY",
+     "lon": 107.5435861,
+     "lat": 11.6324556,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 71,
+     "d_thr_nm": 70.86367155330528,
+     "rem_nm": 72.56527601859024
+    },
+    {
+     "ten": null,
+     "lon": 106.94770552164351,
+     "lat": 11.095368352955258,
+     "alt_ft": 7080.0,
+     "spd_kt": 250.0,
+     "nguon": "moc toc do 25 NM (noi suy tren vet)",
+     "ivet": 120,
+     "d_thr_nm": 23.30306183613876,
+     "rem_nm": 25.0
+    },
+    {
+     "ten": "VAVLA",
+     "lon": 106.9229472,
+     "lat": 11.0729833,
+     "alt_ft": 7000.0,
+     "spd_kt": 173.0,
+     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
+     "ivet": 121,
+     "d_thr_nm": 21.32358362541346,
+     "rem_nm": 23.019876285560922
+    },
+    {
+     "ten": null,
+     "lon": 106.86587158749704,
+     "lat": 10.951122165288544,
+     "alt_ft": 4000.0,
+     "spd_kt": 173.0,
+     "nguon": "moc toc do 15 NM (noi suy tren vet)",
+     "ivet": 130,
+     "d_thr_nm": 14.143937490722186,
+     "rem_nm": 15.0
+    },
+    {
+     "ten": "TS754",
+     "lon": 106.8375639,
+     "lat": 10.8906417,
+     "alt_ft": 3000.0,
+     "spd_kt": 173.0,
+     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
+     "ivet": 133,
+     "d_thr_nm": 11.019903063616727,
+     "rem_nm": 11.01996683004913
+    },
+    {
+     "ten": "TS752",
+     "lon": 106.7584333,
+     "lat": 10.8607944,
+     "alt_ft": 2000.0,
+     "spd_kt": 165.0,
+     "nguon": "IAP final -- bang ma hoa (+2000)",
+     "ivet": 139,
+     "d_thr_nm": 6.019829968545436,
+     "rem_nm": 6.019893651458998
+    },
+    {
+     "ten": null,
+     "lon": 106.7441867,
+     "lat": 10.8554219,
+     "alt_ft": 1680.0,
+     "spd_kt": 155.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 140,
+     "d_thr_nm": 5.119600603997221,
+     "rem_nm": 5.119664286910643
+    },
+    {
+     "ten": null,
+     "lon": 106.7299405,
+     "lat": 10.8500487,
+     "alt_ft": 1394.0,
+     "spd_kt": 140.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 141,
+     "d_thr_nm": 4.219364400239347,
+     "rem_nm": 4.219428083152658
+    },
+    {
+     "ten": null,
+     "lon": 106.7156948,
+     "lat": 10.8446749,
+     "alt_ft": 1107.0,
+     "spd_kt": 140.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 142,
+     "d_thr_nm": 3.3191290067827737,
+     "rem_nm": 3.319192689689361
+    },
+    {
+     "ten": null,
+     "lon": 106.7014497,
+     "lat": 10.8393003,
+     "alt_ft": 820.0,
+     "spd_kt": 140.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 143,
+     "d_thr_nm": 2.4188956847003937,
+     "rem_nm": 2.418959367581507
+    },
+    {
+     "ten": null,
+     "lon": 106.6872051,
+     "lat": 10.8339252,
+     "alt_ft": 534.0,
+     "spd_kt": 140.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 144,
+     "d_thr_nm": 1.5186653112596777,
+     "rem_nm": 1.5187289941395352
+    },
+    {
+     "ten": null,
+     "lon": 106.6729609,
+     "lat": 10.8285493,
+     "alt_ft": 247.0,
+     "spd_kt": 140.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 145,
+     "d_thr_nm": 0.6184259847969833,
+     "rem_nm": 0.6184896676587801
+    },
+    {
+     "ten": "RW25R",
+     "lon": 106.663175,
+     "lat": 10.8248556,
+     "alt_ft": 50.0,
+     "spd_kt": 140.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 146,
      "d_thr_nm": 6.369469498229103e-05,
      "rem_nm": 0.0
     },
@@ -811,7 +813,7 @@
      "rem_nm": -0.8642915762812403
     }
    ],
-   "cu_ly_vao_toi_TS754_nm": 96.625,
+   "cu_ly_vao_toi_TS754_nm": 132.075,
    "cu_ly_TS754_toi_nguong_nm": 11.02,
    "da_kep_cao_do": [
     [
@@ -838,7 +840,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -849,7 +851,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -1036,7 +1038,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -1047,7 +1049,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -1234,7 +1236,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -1245,7 +1247,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -1432,7 +1434,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -1443,7 +1445,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -1630,7 +1632,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -1641,7 +1643,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -1828,7 +1830,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -1839,7 +1841,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -2026,7 +2028,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -2037,7 +2039,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -2211,10 +2213,208 @@
    ]
   },
   "PIC6221T": {
+   "star": "BMT 9F",
+   "iaf": "VAVLA",
+   "mach": "Transition VAVLA",
+   "aircraft_type": "A320",
+   "i_TS754": 5,
+   "so_diem": 16,
+   "diem": [
+    {
+     "ten": null,
+     "lon": 108.123,
+     "lat": 12.6665,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 0,
+     "d_thr_nm": 139.57841535671847,
+     "rem_nm": 143.09533429248364
+    },
+    {
+     "ten": "SUBRY",
+     "lon": 107.5435861,
+     "lat": 11.6324556,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 71,
+     "d_thr_nm": 70.86367155330528,
+     "rem_nm": 72.56527601859024
+    },
+    {
+     "ten": null,
+     "lon": 106.94770552164351,
+     "lat": 11.095368352955258,
+     "alt_ft": 7080.0,
+     "spd_kt": 250.0,
+     "nguon": "moc toc do 25 NM (noi suy tren vet)",
+     "ivet": 120,
+     "d_thr_nm": 23.30306183613876,
+     "rem_nm": 25.0
+    },
+    {
+     "ten": "VAVLA",
+     "lon": 106.9229472,
+     "lat": 11.0729833,
+     "alt_ft": 7000.0,
+     "spd_kt": 166.0,
+     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
+     "ivet": 121,
+     "d_thr_nm": 21.32358362541346,
+     "rem_nm": 23.019876285560922
+    },
+    {
+     "ten": null,
+     "lon": 106.86587158749704,
+     "lat": 10.951122165288544,
+     "alt_ft": 4000.0,
+     "spd_kt": 166.0,
+     "nguon": "moc toc do 15 NM (noi suy tren vet)",
+     "ivet": 130,
+     "d_thr_nm": 14.143937490722186,
+     "rem_nm": 15.0
+    },
+    {
+     "ten": "TS754",
+     "lon": 106.8375639,
+     "lat": 10.8906417,
+     "alt_ft": 3000.0,
+     "spd_kt": 166.0,
+     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
+     "ivet": 133,
+     "d_thr_nm": 11.019903063616727,
+     "rem_nm": 11.01996683004913
+    },
+    {
+     "ten": "TS752",
+     "lon": 106.7584333,
+     "lat": 10.8607944,
+     "alt_ft": 2000.0,
+     "spd_kt": 162.0,
+     "nguon": "IAP final -- bang ma hoa (+2000)",
+     "ivet": 139,
+     "d_thr_nm": 6.019829968545436,
+     "rem_nm": 6.019893651458998
+    },
+    {
+     "ten": null,
+     "lon": 106.7441867,
+     "lat": 10.8554219,
+     "alt_ft": 1680.0,
+     "spd_kt": 151.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 140,
+     "d_thr_nm": 5.119600603997221,
+     "rem_nm": 5.119664286910643
+    },
+    {
+     "ten": null,
+     "lon": 106.7299405,
+     "lat": 10.8500487,
+     "alt_ft": 1394.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 141,
+     "d_thr_nm": 4.219364400239347,
+     "rem_nm": 4.219428083152658
+    },
+    {
+     "ten": null,
+     "lon": 106.7156948,
+     "lat": 10.8446749,
+     "alt_ft": 1107.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 142,
+     "d_thr_nm": 3.3191290067827737,
+     "rem_nm": 3.319192689689361
+    },
+    {
+     "ten": null,
+     "lon": 106.7014497,
+     "lat": 10.8393003,
+     "alt_ft": 820.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 143,
+     "d_thr_nm": 2.4188956847003937,
+     "rem_nm": 2.418959367581507
+    },
+    {
+     "ten": null,
+     "lon": 106.6872051,
+     "lat": 10.8339252,
+     "alt_ft": 534.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 144,
+     "d_thr_nm": 1.5186653112596777,
+     "rem_nm": 1.5187289941395352
+    },
+    {
+     "ten": null,
+     "lon": 106.6729609,
+     "lat": 10.8285493,
+     "alt_ft": 247.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 145,
+     "d_thr_nm": 0.6184259847969833,
+     "rem_nm": 0.6184896676587801
+    },
+    {
+     "ten": "RW25R",
+     "lon": 106.663175,
+     "lat": 10.8248556,
+     "alt_ft": 50.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 146,
+     "d_thr_nm": 6.369469498229103e-05,
+     "rem_nm": 0.0
+    },
+    {
+     "ten": "TS25RTD",
+     "lon": 106.65975453125535,
+     "lat": 10.823572692394256,
+     "alt_ft": 0.0,
+     "spd_kt": 137.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.2160729209154075,
+     "rem_nm": -0.2160729209154075
+    },
+    {
+     "ten": "TS25RRO",
+     "lon": 106.64949030082784,
+     "lat": 10.819722543488403,
+     "alt_ft": 0.0,
+     "spd_kt": 137.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.8642915762812403,
+     "rem_nm": -0.8642915762812403
+    }
+   ],
+   "cu_ly_vao_toi_TS754_nm": 132.075,
+   "cu_ly_TS754_toi_nguong_nm": 11.02,
+   "da_kep_cao_do": [
+    [
+     null,
+     13000.0
+    ],
+    [
+     "SUBRY",
+     13000.0
+    ]
+   ]
+  },
+  "VJC804T": {
    "star": "SAPEN 9F",
    "iaf": "MOXEB",
    "mach": "Transition MOXEB qua TS760",
-   "aircraft_type": "A320",
+   "aircraft_type": "A321",
    "i_TS754": 6,
    "so_diem": 17,
    "diem": [
@@ -2278,7 +2478,7 @@
      "lon": 106.87580015695458,
      "lat": 10.835759282656763,
      "alt_ft": 3667.0,
-     "spd_kt": 166.0,
+     "spd_kt": 170.0,
      "nguon": "moc toc do 15 NM (noi suy tren vet)",
      "ivet": 57,
      "d_thr_nm": 12.571070931898344,
@@ -2289,7 +2489,7 @@
      "lon": 106.8375639,
      "lat": 10.8906417,
      "alt_ft": 3000.0,
-     "spd_kt": 166.0,
+     "spd_kt": 170.0,
      "nguon": "IAP Transition MOXEB qua TS760 -- bang ma hoa (+3000)",
      "ivet": 61,
      "d_thr_nm": 11.019903063616727,
@@ -2300,7 +2500,7 @@
      "lon": 106.7584333,
      "lat": 10.8607944,
      "alt_ft": 2000.0,
-     "spd_kt": 162.0,
+     "spd_kt": 161.0,
      "nguon": "IAP final -- bang ma hoa (+2000)",
      "ivet": 67,
      "d_thr_nm": 6.019829968545436,
@@ -2311,7 +2511,7 @@
      "lon": 106.7441867,
      "lat": 10.8554219,
      "alt_ft": 1680.0,
-     "spd_kt": 151.0,
+     "spd_kt": 154.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 68,
      "d_thr_nm": 5.119600603997221,
@@ -2322,7 +2522,7 @@
      "lon": 106.7299405,
      "lat": 10.8500487,
      "alt_ft": 1394.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 69,
      "d_thr_nm": 4.219364400239347,
@@ -2333,7 +2533,7 @@
      "lon": 106.7156948,
      "lat": 10.8446749,
      "alt_ft": 1107.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 70,
      "d_thr_nm": 3.3191290067827737,
@@ -2344,7 +2544,7 @@
      "lon": 106.7014497,
      "lat": 10.8393003,
      "alt_ft": 820.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 71,
      "d_thr_nm": 2.4188956847003937,
@@ -2355,7 +2555,7 @@
      "lon": 106.6872051,
      "lat": 10.8339252,
      "alt_ft": 534.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 72,
      "d_thr_nm": 1.5186653112596777,
@@ -2366,7 +2566,7 @@
      "lon": 106.6729609,
      "lat": 10.8285493,
      "alt_ft": 247.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 73,
      "d_thr_nm": 0.6184259847969833,
@@ -2377,7 +2577,7 @@
      "lon": 106.663175,
      "lat": 10.8248556,
      "alt_ft": 50.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 74,
      "d_thr_nm": 6.369469498229103e-05,
@@ -2388,7 +2588,7 @@
      "lon": 106.65975453125535,
      "lat": 10.823572692394256,
      "alt_ft": 0.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "diem sau nguong (mau TSTD/TSRO)",
      "ivet": null,
      "d_thr_nm": 0.2160729209154075,
@@ -2399,7 +2599,7 @@
      "lon": 106.64949030082784,
      "lat": 10.819722543488403,
      "alt_ft": 0.0,
-     "spd_kt": 137.0,
+     "spd_kt": 134.0,
      "nguon": "diem sau nguong (mau TSTD/TSRO)",
      "ivet": null,
      "d_thr_nm": 0.8642915762812403,
@@ -2410,11 +2610,11 @@
    "cu_ly_TS754_toi_nguong_nm": 11.02,
    "da_kep_cao_do": []
   },
-  "VJC804T": {
+  "HVN409T": {
    "star": "BMT 9F",
    "iaf": "VAVLA",
    "mach": "Transition VAVLA",
-   "aircraft_type": "A321",
+   "aircraft_type": "A359",
    "i_TS754": 5,
    "so_diem": 16,
    "diem": [
@@ -2424,7 +2624,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -2435,7 +2635,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -2500,7 +2700,7 @@
      "lon": 106.7441867,
      "lat": 10.8554219,
      "alt_ft": 1680.0,
-     "spd_kt": 154.0,
+     "spd_kt": 157.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 140,
      "d_thr_nm": 5.119600603997221,
@@ -2511,7 +2711,7 @@
      "lon": 106.7299405,
      "lat": 10.8500487,
      "alt_ft": 1394.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 141,
      "d_thr_nm": 4.219364400239347,
@@ -2522,7 +2722,7 @@
      "lon": 106.7156948,
      "lat": 10.8446749,
      "alt_ft": 1107.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 142,
      "d_thr_nm": 3.3191290067827737,
@@ -2533,7 +2733,7 @@
      "lon": 106.7014497,
      "lat": 10.8393003,
      "alt_ft": 820.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 143,
      "d_thr_nm": 2.4188956847003937,
@@ -2544,7 +2744,7 @@
      "lon": 106.6872051,
      "lat": 10.8339252,
      "alt_ft": 534.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 144,
      "d_thr_nm": 1.5186653112596777,
@@ -2555,7 +2755,7 @@
      "lon": 106.6729609,
      "lat": 10.8285493,
      "alt_ft": 247.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 145,
      "d_thr_nm": 0.6184259847969833,
@@ -2566,7 +2766,7 @@
      "lon": 106.663175,
      "lat": 10.8248556,
      "alt_ft": 50.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
      "ivet": 146,
      "d_thr_nm": 6.369469498229103e-05,
@@ -2577,7 +2777,7 @@
      "lon": 106.65975453125535,
      "lat": 10.823572692394256,
      "alt_ft": 0.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "diem sau nguong (mau TSTD/TSRO)",
      "ivet": null,
      "d_thr_nm": 0.2160729209154075,
@@ -2588,7 +2788,7 @@
      "lon": 106.64949030082784,
      "lat": 10.819722543488403,
      "alt_ft": 0.0,
-     "spd_kt": 134.0,
+     "spd_kt": 142.0,
      "nguon": "diem sau nguong (mau TSTD/TSRO)",
      "ivet": null,
      "d_thr_nm": 0.8642915762812403,
@@ -2596,204 +2796,6 @@
     }
    ],
    "cu_ly_vao_toi_TS754_nm": 132.075,
-   "cu_ly_TS754_toi_nguong_nm": 11.02,
-   "da_kep_cao_do": [
-    [
-     null,
-     13000.0
-    ],
-    [
-     "SUBRY",
-     13000.0
-    ]
-   ]
-  },
-  "HVN409T": {
-   "star": "BIXEX 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
-   "aircraft_type": "A359",
-   "i_TS754": 5,
-   "so_diem": 16,
-   "diem": [
-    {
-     "ten": null,
-     "lon": 108.1386111,
-     "lat": 11.6036111,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BIXEX 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 0,
-     "d_thr_nm": 98.65517406758178,
-     "rem_nm": 107.64518433289295
-    },
-    {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BIXEX 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 36,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859023
-    },
-    {
-     "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
-     "spd_kt": 250.0,
-     "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 85,
-     "d_thr_nm": 23.30306183613876,
-     "rem_nm": 25.0
-    },
-    {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 170.0,
-     "nguon": "STAR BIXEX 9F -- bang ma hoa (@7000)",
-     "ivet": 86,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.01987628556091
-    },
-    {
-     "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
-     "spd_kt": 170.0,
-     "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 95,
-     "d_thr_nm": 14.143937490722186,
-     "rem_nm": 15.0
-    },
-    {
-     "ten": "TS754",
-     "lon": 106.8375639,
-     "lat": 10.8906417,
-     "alt_ft": 3000.0,
-     "spd_kt": 170.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 98,
-     "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.019966830049116
-    },
-    {
-     "ten": "TS752",
-     "lon": 106.7584333,
-     "lat": 10.8607944,
-     "alt_ft": 2000.0,
-     "spd_kt": 161.0,
-     "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 104,
-     "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458982
-    },
-    {
-     "ten": null,
-     "lon": 106.7441867,
-     "lat": 10.8554219,
-     "alt_ft": 1680.0,
-     "spd_kt": 157.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 105,
-     "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910627
-    },
-    {
-     "ten": null,
-     "lon": 106.7299405,
-     "lat": 10.8500487,
-     "alt_ft": 1394.0,
-     "spd_kt": 142.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 106,
-     "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152642
-    },
-    {
-     "ten": null,
-     "lon": 106.7156948,
-     "lat": 10.8446749,
-     "alt_ft": 1107.0,
-     "spd_kt": 142.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 107,
-     "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689345
-    },
-    {
-     "ten": null,
-     "lon": 106.7014497,
-     "lat": 10.8393003,
-     "alt_ft": 820.0,
-     "spd_kt": 142.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 108,
-     "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.4189593675814915
-    },
-    {
-     "ten": null,
-     "lon": 106.6872051,
-     "lat": 10.8339252,
-     "alt_ft": 534.0,
-     "spd_kt": 142.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 109,
-     "d_thr_nm": 1.5186653112596777,
-     "rem_nm": 1.5187289941395352
-    },
-    {
-     "ten": null,
-     "lon": 106.6729609,
-     "lat": 10.8285493,
-     "alt_ft": 247.0,
-     "spd_kt": 142.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 110,
-     "d_thr_nm": 0.6184259847969833,
-     "rem_nm": 0.6184896676587801
-    },
-    {
-     "ten": "RW25R",
-     "lon": 106.663175,
-     "lat": 10.8248556,
-     "alt_ft": 50.0,
-     "spd_kt": 142.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 111,
-     "d_thr_nm": 6.369469498229103e-05,
-     "rem_nm": 0.0
-    },
-    {
-     "ten": "TS25RTD",
-     "lon": 106.65975453125535,
-     "lat": 10.823572692394256,
-     "alt_ft": 0.0,
-     "spd_kt": 142.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.2160729209154075,
-     "rem_nm": -0.2160729209154075
-    },
-    {
-     "ten": "TS25RRO",
-     "lon": 106.64949030082784,
-     "lat": 10.819722543488403,
-     "alt_ft": 0.0,
-     "spd_kt": 142.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.8642915762812403,
-     "rem_nm": -0.8642915762812403
-    }
-   ],
-   "cu_ly_vao_toi_TS754_nm": 96.625,
    "cu_ly_TS754_toi_nguong_nm": 11.02,
    "da_kep_cao_do": [
     [
@@ -2820,7 +2822,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -2831,7 +2833,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -3005,604 +3007,10 @@
    ]
   },
   "VJC812T": {
-   "star": "BMT 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
-   "aircraft_type": "A21N",
-   "i_TS754": 5,
-   "so_diem": 16,
-   "diem": [
-    {
-     "ten": null,
-     "lon": 108.123,
-     "lat": 12.6665,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 0,
-     "d_thr_nm": 139.57841535671847,
-     "rem_nm": 143.09533429248364
-    },
-    {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 71,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859024
-    },
-    {
-     "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
-     "spd_kt": 250.0,
-     "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 120,
-     "d_thr_nm": 23.30306183613876,
-     "rem_nm": 25.0
-    },
-    {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 165.0,
-     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
-     "ivet": 121,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.019876285560922
-    },
-    {
-     "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
-     "spd_kt": 165.0,
-     "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 130,
-     "d_thr_nm": 14.143937490722186,
-     "rem_nm": 15.0
-    },
-    {
-     "ten": "TS754",
-     "lon": 106.8375639,
-     "lat": 10.8906417,
-     "alt_ft": 3000.0,
-     "spd_kt": 165.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 133,
-     "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.01996683004913
-    },
-    {
-     "ten": "TS752",
-     "lon": 106.7584333,
-     "lat": 10.8607944,
-     "alt_ft": 2000.0,
-     "spd_kt": 161.0,
-     "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 139,
-     "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458998
-    },
-    {
-     "ten": null,
-     "lon": 106.7441867,
-     "lat": 10.8554219,
-     "alt_ft": 1680.0,
-     "spd_kt": 154.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 140,
-     "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910643
-    },
-    {
-     "ten": null,
-     "lon": 106.7299405,
-     "lat": 10.8500487,
-     "alt_ft": 1394.0,
-     "spd_kt": 137.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 141,
-     "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152658
-    },
-    {
-     "ten": null,
-     "lon": 106.7156948,
-     "lat": 10.8446749,
-     "alt_ft": 1107.0,
-     "spd_kt": 137.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 142,
-     "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689361
-    },
-    {
-     "ten": null,
-     "lon": 106.7014497,
-     "lat": 10.8393003,
-     "alt_ft": 820.0,
-     "spd_kt": 137.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 143,
-     "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.418959367581507
-    },
-    {
-     "ten": null,
-     "lon": 106.6872051,
-     "lat": 10.8339252,
-     "alt_ft": 534.0,
-     "spd_kt": 137.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 144,
-     "d_thr_nm": 1.5186653112596777,
-     "rem_nm": 1.5187289941395352
-    },
-    {
-     "ten": null,
-     "lon": 106.6729609,
-     "lat": 10.8285493,
-     "alt_ft": 247.0,
-     "spd_kt": 137.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 145,
-     "d_thr_nm": 0.6184259847969833,
-     "rem_nm": 0.6184896676587801
-    },
-    {
-     "ten": "RW25R",
-     "lon": 106.663175,
-     "lat": 10.8248556,
-     "alt_ft": 50.0,
-     "spd_kt": 137.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 146,
-     "d_thr_nm": 6.369469498229103e-05,
-     "rem_nm": 0.0
-    },
-    {
-     "ten": "TS25RTD",
-     "lon": 106.65975453125535,
-     "lat": 10.823572692394256,
-     "alt_ft": 0.0,
-     "spd_kt": 137.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.2160729209154075,
-     "rem_nm": -0.2160729209154075
-    },
-    {
-     "ten": "TS25RRO",
-     "lon": 106.64949030082784,
-     "lat": 10.819722543488403,
-     "alt_ft": 0.0,
-     "spd_kt": 137.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.8642915762812403,
-     "rem_nm": -0.8642915762812403
-    }
-   ],
-   "cu_ly_vao_toi_TS754_nm": 132.075,
-   "cu_ly_TS754_toi_nguong_nm": 11.02,
-   "da_kep_cao_do": [
-    [
-     null,
-     13000.0
-    ],
-    [
-     "SUBRY",
-     13000.0
-    ]
-   ]
-  },
-  "VJC826T": {
-   "star": "BMT 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
-   "aircraft_type": "A320",
-   "i_TS754": 5,
-   "so_diem": 16,
-   "diem": [
-    {
-     "ten": null,
-     "lon": 108.123,
-     "lat": 12.6665,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 0,
-     "d_thr_nm": 139.57841535671847,
-     "rem_nm": 143.09533429248364
-    },
-    {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 71,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859024
-    },
-    {
-     "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
-     "spd_kt": 250.0,
-     "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 120,
-     "d_thr_nm": 23.30306183613876,
-     "rem_nm": 25.0
-    },
-    {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 167.0,
-     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
-     "ivet": 121,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.019876285560922
-    },
-    {
-     "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
-     "spd_kt": 167.0,
-     "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 130,
-     "d_thr_nm": 14.143937490722186,
-     "rem_nm": 15.0
-    },
-    {
-     "ten": "TS754",
-     "lon": 106.8375639,
-     "lat": 10.8906417,
-     "alt_ft": 3000.0,
-     "spd_kt": 167.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 133,
-     "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.01996683004913
-    },
-    {
-     "ten": "TS752",
-     "lon": 106.7584333,
-     "lat": 10.8607944,
-     "alt_ft": 2000.0,
-     "spd_kt": 162.0,
-     "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 139,
-     "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458998
-    },
-    {
-     "ten": null,
-     "lon": 106.7441867,
-     "lat": 10.8554219,
-     "alt_ft": 1680.0,
-     "spd_kt": 153.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 140,
-     "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910643
-    },
-    {
-     "ten": null,
-     "lon": 106.7299405,
-     "lat": 10.8500487,
-     "alt_ft": 1394.0,
-     "spd_kt": 135.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 141,
-     "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152658
-    },
-    {
-     "ten": null,
-     "lon": 106.7156948,
-     "lat": 10.8446749,
-     "alt_ft": 1107.0,
-     "spd_kt": 135.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 142,
-     "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689361
-    },
-    {
-     "ten": null,
-     "lon": 106.7014497,
-     "lat": 10.8393003,
-     "alt_ft": 820.0,
-     "spd_kt": 135.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 143,
-     "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.418959367581507
-    },
-    {
-     "ten": null,
-     "lon": 106.6872051,
-     "lat": 10.8339252,
-     "alt_ft": 534.0,
-     "spd_kt": 135.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 144,
-     "d_thr_nm": 1.5186653112596777,
-     "rem_nm": 1.5187289941395352
-    },
-    {
-     "ten": null,
-     "lon": 106.6729609,
-     "lat": 10.8285493,
-     "alt_ft": 247.0,
-     "spd_kt": 135.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 145,
-     "d_thr_nm": 0.6184259847969833,
-     "rem_nm": 0.6184896676587801
-    },
-    {
-     "ten": "RW25R",
-     "lon": 106.663175,
-     "lat": 10.8248556,
-     "alt_ft": 50.0,
-     "spd_kt": 135.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 146,
-     "d_thr_nm": 6.369469498229103e-05,
-     "rem_nm": 0.0
-    },
-    {
-     "ten": "TS25RTD",
-     "lon": 106.65975453125535,
-     "lat": 10.823572692394256,
-     "alt_ft": 0.0,
-     "spd_kt": 135.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.2160729209154075,
-     "rem_nm": -0.2160729209154075
-    },
-    {
-     "ten": "TS25RRO",
-     "lon": 106.64949030082784,
-     "lat": 10.819722543488403,
-     "alt_ft": 0.0,
-     "spd_kt": 135.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.8642915762812403,
-     "rem_nm": -0.8642915762812403
-    }
-   ],
-   "cu_ly_vao_toi_TS754_nm": 132.075,
-   "cu_ly_TS754_toi_nguong_nm": 11.02,
-   "da_kep_cao_do": [
-    [
-     null,
-     13000.0
-    ],
-    [
-     "SUBRY",
-     13000.0
-    ]
-   ]
-  },
-  "HVN1858T": {
-   "star": "BMT 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
-   "aircraft_type": "A321",
-   "i_TS754": 5,
-   "so_diem": 16,
-   "diem": [
-    {
-     "ten": null,
-     "lon": 108.123,
-     "lat": 12.6665,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 0,
-     "d_thr_nm": 139.57841535671847,
-     "rem_nm": 143.09533429248364
-    },
-    {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 71,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859024
-    },
-    {
-     "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
-     "spd_kt": 250.0,
-     "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 120,
-     "d_thr_nm": 23.30306183613876,
-     "rem_nm": 25.0
-    },
-    {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 166.0,
-     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
-     "ivet": 121,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.019876285560922
-    },
-    {
-     "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
-     "spd_kt": 166.0,
-     "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 130,
-     "d_thr_nm": 14.143937490722186,
-     "rem_nm": 15.0
-    },
-    {
-     "ten": "TS754",
-     "lon": 106.8375639,
-     "lat": 10.8906417,
-     "alt_ft": 3000.0,
-     "spd_kt": 166.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 133,
-     "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.01996683004913
-    },
-    {
-     "ten": "TS752",
-     "lon": 106.7584333,
-     "lat": 10.8607944,
-     "alt_ft": 2000.0,
-     "spd_kt": 162.0,
-     "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 139,
-     "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458998
-    },
-    {
-     "ten": null,
-     "lon": 106.7441867,
-     "lat": 10.8554219,
-     "alt_ft": 1680.0,
-     "spd_kt": 150.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 140,
-     "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910643
-    },
-    {
-     "ten": null,
-     "lon": 106.7299405,
-     "lat": 10.8500487,
-     "alt_ft": 1394.0,
-     "spd_kt": 136.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 141,
-     "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152658
-    },
-    {
-     "ten": null,
-     "lon": 106.7156948,
-     "lat": 10.8446749,
-     "alt_ft": 1107.0,
-     "spd_kt": 136.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 142,
-     "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689361
-    },
-    {
-     "ten": null,
-     "lon": 106.7014497,
-     "lat": 10.8393003,
-     "alt_ft": 820.0,
-     "spd_kt": 136.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 143,
-     "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.418959367581507
-    },
-    {
-     "ten": null,
-     "lon": 106.6872051,
-     "lat": 10.8339252,
-     "alt_ft": 534.0,
-     "spd_kt": 136.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 144,
-     "d_thr_nm": 1.5186653112596777,
-     "rem_nm": 1.5187289941395352
-    },
-    {
-     "ten": null,
-     "lon": 106.6729609,
-     "lat": 10.8285493,
-     "alt_ft": 247.0,
-     "spd_kt": 136.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 145,
-     "d_thr_nm": 0.6184259847969833,
-     "rem_nm": 0.6184896676587801
-    },
-    {
-     "ten": "RW25R",
-     "lon": 106.663175,
-     "lat": 10.8248556,
-     "alt_ft": 50.0,
-     "spd_kt": 136.0,
-     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 146,
-     "d_thr_nm": 6.369469498229103e-05,
-     "rem_nm": 0.0
-    },
-    {
-     "ten": "TS25RTD",
-     "lon": 106.65975453125535,
-     "lat": 10.823572692394256,
-     "alt_ft": 0.0,
-     "spd_kt": 136.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.2160729209154075,
-     "rem_nm": -0.2160729209154075
-    },
-    {
-     "ten": "TS25RRO",
-     "lon": 106.64949030082784,
-     "lat": 10.819722543488403,
-     "alt_ft": 0.0,
-     "spd_kt": 136.0,
-     "nguon": "diem sau nguong (mau TSTD/TSRO)",
-     "ivet": null,
-     "d_thr_nm": 0.8642915762812403,
-     "rem_nm": -0.8642915762812403
-    }
-   ],
-   "cu_ly_vao_toi_TS754_nm": 132.075,
-   "cu_ly_TS754_toi_nguong_nm": 11.02,
-   "da_kep_cao_do": [
-    [
-     null,
-     13000.0
-    ],
-    [
-     "SUBRY",
-     13000.0
-    ]
-   ]
-  },
-  "SIA184T": {
    "star": "VEPKI 9F",
    "iaf": "GUTAX",
    "mach": "Transition GUTAX",
-   "aircraft_type": "A359",
+   "aircraft_type": "A21N",
    "i_TS754": 8,
    "so_diem": 19,
    "diem": [
@@ -3612,7 +3020,7 @@
      "lat": 9.1058333,
      "alt_ft": 13500.0,
      "spd_kt": 250.0,
-     "nguon": "STAR VEPKI 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130) (KEP len 13500 ft, tranh leo)",
+     "nguon": "STAR VEPKI 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT) (KEP len 13500 ft, tranh leo)",
      "ivet": 0,
      "d_thr_nm": 104.08726827710457,
      "rem_nm": 151.81844124500572
@@ -3634,7 +3042,689 @@
      "lat": 10.2663889,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR VEPKI 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR VEPKI 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 85,
+     "d_thr_nm": 41.39570612378028,
+     "rem_nm": 67.667525599807
+    },
+    {
+     "ten": "GUTAX",
+     "lon": 106.4513806,
+     "lat": 10.5453306,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (@7000)",
+     "ivet": 106,
+     "d_thr_nm": 20.862675388033484,
+     "rem_nm": 47.132813047810146
+    },
+    {
+     "ten": "TS760",
+     "lon": 106.6196667,
+     "lat": 10.6481111,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+7000)",
+     "ivet": 118,
+     "d_thr_nm": 10.864573760851608,
+     "rem_nm": 35.44674870545111
+    },
+    {
+     "ten": null,
+     "lon": 106.77020665668007,
+     "lat": 10.739906177433548,
+     "alt_ft": 5263.0,
+     "spd_kt": 250.0,
+     "nguon": "moc toc do 25 NM (noi suy tren vet)",
+     "ivet": 129,
+     "d_thr_nm": 8.105053354325488,
+     "rem_nm": 25.0
+    },
+    {
+     "ten": "TS756",
+     "lon": 106.8912278,
+     "lat": 10.8136083,
+     "alt_ft": 4000.0,
+     "spd_kt": 210.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+4000)",
+     "ivet": 137,
+     "d_thr_nm": 13.482344237700627,
+     "rem_nm": 16.606273648894515
+    },
+    {
+     "ten": null,
+     "lon": 106.87580015695458,
+     "lat": 10.835759282656763,
+     "alt_ft": 3667.0,
+     "spd_kt": 165.0,
+     "nguon": "moc toc do 15 NM (noi suy tren vet)",
+     "ivet": 139,
+     "d_thr_nm": 12.571070931898344,
+     "rem_nm": 15.0
+    },
+    {
+     "ten": "TS754",
+     "lon": 106.8375639,
+     "lat": 10.8906417,
+     "alt_ft": 3000.0,
+     "spd_kt": 165.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+3000)",
+     "ivet": 143,
+     "d_thr_nm": 11.019903063616727,
+     "rem_nm": 11.019966830049146
+    },
+    {
+     "ten": "TS752",
+     "lon": 106.7584333,
+     "lat": 10.8607944,
+     "alt_ft": 2000.0,
+     "spd_kt": 161.0,
+     "nguon": "IAP final -- bang ma hoa (+2000)",
+     "ivet": 149,
+     "d_thr_nm": 6.019829968545436,
+     "rem_nm": 6.0198936514589665
+    },
+    {
+     "ten": null,
+     "lon": 106.7441867,
+     "lat": 10.8554219,
+     "alt_ft": 1680.0,
+     "spd_kt": 154.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 150,
+     "d_thr_nm": 5.119600603997221,
+     "rem_nm": 5.119664286910612
+    },
+    {
+     "ten": null,
+     "lon": 106.7299405,
+     "lat": 10.8500487,
+     "alt_ft": 1394.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 151,
+     "d_thr_nm": 4.219364400239347,
+     "rem_nm": 4.219428083152626
+    },
+    {
+     "ten": null,
+     "lon": 106.7156948,
+     "lat": 10.8446749,
+     "alt_ft": 1107.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 152,
+     "d_thr_nm": 3.3191290067827737,
+     "rem_nm": 3.319192689689345
+    },
+    {
+     "ten": null,
+     "lon": 106.7014497,
+     "lat": 10.8393003,
+     "alt_ft": 820.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 153,
+     "d_thr_nm": 2.4188956847003937,
+     "rem_nm": 2.418959367581507
+    },
+    {
+     "ten": null,
+     "lon": 106.6872051,
+     "lat": 10.8339252,
+     "alt_ft": 534.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 154,
+     "d_thr_nm": 1.5186653112596777,
+     "rem_nm": 1.5187289941395352
+    },
+    {
+     "ten": null,
+     "lon": 106.6729609,
+     "lat": 10.8285493,
+     "alt_ft": 247.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 155,
+     "d_thr_nm": 0.6184259847969833,
+     "rem_nm": 0.6184896676587801
+    },
+    {
+     "ten": "RW25R",
+     "lon": 106.663175,
+     "lat": 10.8248556,
+     "alt_ft": 50.0,
+     "spd_kt": 137.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 156,
+     "d_thr_nm": 6.369469498229103e-05,
+     "rem_nm": 0.0
+    },
+    {
+     "ten": "TS25RTD",
+     "lon": 106.65975453125535,
+     "lat": 10.823572692394256,
+     "alt_ft": 0.0,
+     "spd_kt": 137.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.2160729209154075,
+     "rem_nm": -0.2160729209154075
+    },
+    {
+     "ten": "TS25RRO",
+     "lon": 106.64949030082784,
+     "lat": 10.819722543488403,
+     "alt_ft": 0.0,
+     "spd_kt": 137.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.8642915762812403,
+     "rem_nm": -0.8642915762812403
+    }
+   ],
+   "cu_ly_vao_toi_TS754_nm": 140.798,
+   "cu_ly_TS754_toi_nguong_nm": 11.02,
+   "da_kep_cao_do": [
+    [
+     null,
+     13500.0
+    ],
+    [
+     "ANBOV",
+     13000.0
+    ]
+   ]
+  },
+  "VJC826T": {
+   "star": "TRN 9F",
+   "iaf": "GUTAX",
+   "mach": "Transition GUTAX",
+   "aircraft_type": "A320",
+   "i_TS754": 7,
+   "so_diem": 18,
+   "diem": [
+    {
+     "ten": null,
+     "lon": 105.7055194,
+     "lat": 10.0833833,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR TRN 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 0,
+     "d_thr_nm": 71.87580188655092,
+     "rem_nm": 101.59385854392927
+    },
+    {
+     "ten": "ANBOV",
+     "lon": 106.2483333,
+     "lat": 10.2663889,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR TRN 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 34,
+     "d_thr_nm": 41.39570612378028,
+     "rem_nm": 67.66752559980695
+    },
+    {
+     "ten": "GUTAX",
+     "lon": 106.4513806,
+     "lat": 10.5453306,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR TRN 9F -- bang ma hoa (@7000)",
+     "ivet": 55,
+     "d_thr_nm": 20.862675388033484,
+     "rem_nm": 47.1328130478101
+    },
+    {
+     "ten": "TS760",
+     "lon": 106.6196667,
+     "lat": 10.6481111,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+7000)",
+     "ivet": 67,
+     "d_thr_nm": 10.864573760851608,
+     "rem_nm": 35.44674870545108
+    },
+    {
+     "ten": null,
+     "lon": 106.77020665668007,
+     "lat": 10.739906177433546,
+     "alt_ft": 5263.0,
+     "spd_kt": 250.0,
+     "nguon": "moc toc do 25 NM (noi suy tren vet)",
+     "ivet": 78,
+     "d_thr_nm": 8.105053354325548,
+     "rem_nm": 25.0
+    },
+    {
+     "ten": "TS756",
+     "lon": 106.8912278,
+     "lat": 10.8136083,
+     "alt_ft": 4000.0,
+     "spd_kt": 210.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+4000)",
+     "ivet": 86,
+     "d_thr_nm": 13.482344237700627,
+     "rem_nm": 16.606273648894483
+    },
+    {
+     "ten": null,
+     "lon": 106.87580015695458,
+     "lat": 10.835759282656763,
+     "alt_ft": 3667.0,
+     "spd_kt": 167.0,
+     "nguon": "moc toc do 15 NM (noi suy tren vet)",
+     "ivet": 88,
+     "d_thr_nm": 12.571070931898344,
+     "rem_nm": 15.0
+    },
+    {
+     "ten": "TS754",
+     "lon": 106.8375639,
+     "lat": 10.8906417,
+     "alt_ft": 3000.0,
+     "spd_kt": 167.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+3000)",
+     "ivet": 92,
+     "d_thr_nm": 11.019903063616727,
+     "rem_nm": 11.019966830049116
+    },
+    {
+     "ten": "TS752",
+     "lon": 106.7584333,
+     "lat": 10.8607944,
+     "alt_ft": 2000.0,
+     "spd_kt": 162.0,
+     "nguon": "IAP final -- bang ma hoa (+2000)",
+     "ivet": 98,
+     "d_thr_nm": 6.019829968545436,
+     "rem_nm": 6.019893651458982
+    },
+    {
+     "ten": null,
+     "lon": 106.7441867,
+     "lat": 10.8554219,
+     "alt_ft": 1680.0,
+     "spd_kt": 153.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 99,
+     "d_thr_nm": 5.119600603997221,
+     "rem_nm": 5.119664286910627
+    },
+    {
+     "ten": null,
+     "lon": 106.7299405,
+     "lat": 10.8500487,
+     "alt_ft": 1394.0,
+     "spd_kt": 135.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 100,
+     "d_thr_nm": 4.219364400239347,
+     "rem_nm": 4.219428083152642
+    },
+    {
+     "ten": null,
+     "lon": 106.7156948,
+     "lat": 10.8446749,
+     "alt_ft": 1107.0,
+     "spd_kt": 135.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 101,
+     "d_thr_nm": 3.3191290067827737,
+     "rem_nm": 3.319192689689345
+    },
+    {
+     "ten": null,
+     "lon": 106.7014497,
+     "lat": 10.8393003,
+     "alt_ft": 820.0,
+     "spd_kt": 135.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 102,
+     "d_thr_nm": 2.4188956847003937,
+     "rem_nm": 2.4189593675814915
+    },
+    {
+     "ten": null,
+     "lon": 106.6872051,
+     "lat": 10.8339252,
+     "alt_ft": 534.0,
+     "spd_kt": 135.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 103,
+     "d_thr_nm": 1.5186653112596777,
+     "rem_nm": 1.5187289941395352
+    },
+    {
+     "ten": null,
+     "lon": 106.6729609,
+     "lat": 10.8285493,
+     "alt_ft": 247.0,
+     "spd_kt": 135.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 104,
+     "d_thr_nm": 0.6184259847969833,
+     "rem_nm": 0.6184896676587801
+    },
+    {
+     "ten": "RW25R",
+     "lon": 106.663175,
+     "lat": 10.8248556,
+     "alt_ft": 50.0,
+     "spd_kt": 135.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 105,
+     "d_thr_nm": 6.369469498229103e-05,
+     "rem_nm": 0.0
+    },
+    {
+     "ten": "TS25RTD",
+     "lon": 106.65975453125535,
+     "lat": 10.823572692394256,
+     "alt_ft": 0.0,
+     "spd_kt": 135.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.2160729209154075,
+     "rem_nm": -0.2160729209154075
+    },
+    {
+     "ten": "TS25RRO",
+     "lon": 106.64949030082784,
+     "lat": 10.819722543488403,
+     "alt_ft": 0.0,
+     "spd_kt": 135.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.8642915762812403,
+     "rem_nm": -0.8642915762812403
+    }
+   ],
+   "cu_ly_vao_toi_TS754_nm": 90.574,
+   "cu_ly_TS754_toi_nguong_nm": 11.02,
+   "da_kep_cao_do": [
+    [
+     null,
+     13000.0
+    ],
+    [
+     "ANBOV",
+     13000.0
+    ]
+   ]
+  },
+  "HVN1858T": {
+   "star": "VEPKI 9F",
+   "iaf": "GUTAX",
+   "mach": "Transition GUTAX",
+   "aircraft_type": "A321",
+   "i_TS754": 8,
+   "so_diem": 19,
+   "diem": [
+    {
+     "ten": null,
+     "lon": 106.3736111,
+     "lat": 9.1058333,
+     "alt_ft": 13500.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT) (KEP len 13500 ft, tranh leo)",
+     "ivet": 0,
+     "d_thr_nm": 104.08726827710457,
+     "rem_nm": 151.81844124500572
+    },
+    {
+     "ten": "ANHOA",
+     "lon": 105.9083333,
+     "lat": 9.7872222,
+     "alt_ft": 13500.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (+FL135)",
+     "ivet": 50,
+     "d_thr_nm": 76.37824842873765,
+     "rem_nm": 102.65376329666786
+    },
+    {
+     "ten": "ANBOV",
+     "lon": 106.2483333,
+     "lat": 10.2663889,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 85,
+     "d_thr_nm": 41.39570612378028,
+     "rem_nm": 67.667525599807
+    },
+    {
+     "ten": "GUTAX",
+     "lon": 106.4513806,
+     "lat": 10.5453306,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (@7000)",
+     "ivet": 106,
+     "d_thr_nm": 20.862675388033484,
+     "rem_nm": 47.132813047810146
+    },
+    {
+     "ten": "TS760",
+     "lon": 106.6196667,
+     "lat": 10.6481111,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+7000)",
+     "ivet": 118,
+     "d_thr_nm": 10.864573760851608,
+     "rem_nm": 35.44674870545111
+    },
+    {
+     "ten": null,
+     "lon": 106.77020665668007,
+     "lat": 10.739906177433548,
+     "alt_ft": 5263.0,
+     "spd_kt": 250.0,
+     "nguon": "moc toc do 25 NM (noi suy tren vet)",
+     "ivet": 129,
+     "d_thr_nm": 8.105053354325488,
+     "rem_nm": 25.0
+    },
+    {
+     "ten": "TS756",
+     "lon": 106.8912278,
+     "lat": 10.8136083,
+     "alt_ft": 4000.0,
+     "spd_kt": 210.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+4000)",
+     "ivet": 137,
+     "d_thr_nm": 13.482344237700627,
+     "rem_nm": 16.606273648894515
+    },
+    {
+     "ten": null,
+     "lon": 106.87580015695458,
+     "lat": 10.835759282656763,
+     "alt_ft": 3667.0,
+     "spd_kt": 166.0,
+     "nguon": "moc toc do 15 NM (noi suy tren vet)",
+     "ivet": 139,
+     "d_thr_nm": 12.571070931898344,
+     "rem_nm": 15.0
+    },
+    {
+     "ten": "TS754",
+     "lon": 106.8375639,
+     "lat": 10.8906417,
+     "alt_ft": 3000.0,
+     "spd_kt": 166.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+3000)",
+     "ivet": 143,
+     "d_thr_nm": 11.019903063616727,
+     "rem_nm": 11.019966830049146
+    },
+    {
+     "ten": "TS752",
+     "lon": 106.7584333,
+     "lat": 10.8607944,
+     "alt_ft": 2000.0,
+     "spd_kt": 162.0,
+     "nguon": "IAP final -- bang ma hoa (+2000)",
+     "ivet": 149,
+     "d_thr_nm": 6.019829968545436,
+     "rem_nm": 6.0198936514589665
+    },
+    {
+     "ten": null,
+     "lon": 106.7441867,
+     "lat": 10.8554219,
+     "alt_ft": 1680.0,
+     "spd_kt": 150.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 150,
+     "d_thr_nm": 5.119600603997221,
+     "rem_nm": 5.119664286910612
+    },
+    {
+     "ten": null,
+     "lon": 106.7299405,
+     "lat": 10.8500487,
+     "alt_ft": 1394.0,
+     "spd_kt": 136.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 151,
+     "d_thr_nm": 4.219364400239347,
+     "rem_nm": 4.219428083152626
+    },
+    {
+     "ten": null,
+     "lon": 106.7156948,
+     "lat": 10.8446749,
+     "alt_ft": 1107.0,
+     "spd_kt": 136.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 152,
+     "d_thr_nm": 3.3191290067827737,
+     "rem_nm": 3.319192689689345
+    },
+    {
+     "ten": null,
+     "lon": 106.7014497,
+     "lat": 10.8393003,
+     "alt_ft": 820.0,
+     "spd_kt": 136.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 153,
+     "d_thr_nm": 2.4188956847003937,
+     "rem_nm": 2.418959367581507
+    },
+    {
+     "ten": null,
+     "lon": 106.6872051,
+     "lat": 10.8339252,
+     "alt_ft": 534.0,
+     "spd_kt": 136.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 154,
+     "d_thr_nm": 1.5186653112596777,
+     "rem_nm": 1.5187289941395352
+    },
+    {
+     "ten": null,
+     "lon": 106.6729609,
+     "lat": 10.8285493,
+     "alt_ft": 247.0,
+     "spd_kt": 136.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 155,
+     "d_thr_nm": 0.6184259847969833,
+     "rem_nm": 0.6184896676587801
+    },
+    {
+     "ten": "RW25R",
+     "lon": 106.663175,
+     "lat": 10.8248556,
+     "alt_ft": 50.0,
+     "spd_kt": 136.0,
+     "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
+     "ivet": 156,
+     "d_thr_nm": 6.369469498229103e-05,
+     "rem_nm": 0.0
+    },
+    {
+     "ten": "TS25RTD",
+     "lon": 106.65975453125535,
+     "lat": 10.823572692394256,
+     "alt_ft": 0.0,
+     "spd_kt": 136.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.2160729209154075,
+     "rem_nm": -0.2160729209154075
+    },
+    {
+     "ten": "TS25RRO",
+     "lon": 106.64949030082784,
+     "lat": 10.819722543488403,
+     "alt_ft": 0.0,
+     "spd_kt": 136.0,
+     "nguon": "diem sau nguong (mau TSTD/TSRO)",
+     "ivet": null,
+     "d_thr_nm": 0.8642915762812403,
+     "rem_nm": -0.8642915762812403
+    }
+   ],
+   "cu_ly_vao_toi_TS754_nm": 140.798,
+   "cu_ly_TS754_toi_nguong_nm": 11.02,
+   "da_kep_cao_do": [
+    [
+     null,
+     13500.0
+    ],
+    [
+     "ANBOV",
+     13000.0
+    ]
+   ]
+  },
+  "SIA184T": {
+   "star": "VEPKI 9F",
+   "iaf": "GUTAX",
+   "mach": "Transition GUTAX",
+   "aircraft_type": "A359",
+   "i_TS754": 8,
+   "so_diem": 19,
+   "diem": [
+    {
+     "ten": null,
+     "lon": 106.3736111,
+     "lat": 9.1058333,
+     "alt_ft": 13500.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT) (KEP len 13500 ft, tranh leo)",
+     "ivet": 0,
+     "d_thr_nm": 104.08726827710457,
+     "rem_nm": 151.81844124500572
+    },
+    {
+     "ten": "ANHOA",
+     "lon": 105.9083333,
+     "lat": 9.7872222,
+     "alt_ft": 13500.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (+FL135)",
+     "ivet": 50,
+     "d_thr_nm": 76.37824842873765,
+     "rem_nm": 102.65376329666786
+    },
+    {
+     "ten": "ANBOV",
+     "lon": 106.2483333,
+     "lat": 10.2663889,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 85,
      "d_thr_nm": 41.39570612378028,
      "rem_nm": 67.667525599807
@@ -3830,66 +3920,99 @@
    ]
   },
   "TGW306T": {
-   "star": "BMT 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
+   "star": "VEPKI 9F",
+   "iaf": "GUTAX",
+   "mach": "Transition GUTAX",
    "aircraft_type": "A320",
-   "i_TS754": 5,
-   "so_diem": 16,
+   "i_TS754": 8,
+   "so_diem": 19,
    "diem": [
     {
      "ten": null,
-     "lon": 108.123,
-     "lat": 12.6665,
-     "alt_ft": 11000.0,
+     "lon": 106.3736111,
+     "lat": 9.1058333,
+     "alt_ft": 13500.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR VEPKI 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT) (KEP len 13500 ft, tranh leo)",
      "ivet": 0,
-     "d_thr_nm": 139.57841535671847,
-     "rem_nm": 143.09533429248364
+     "d_thr_nm": 104.08726827710457,
+     "rem_nm": 151.81844124500572
     },
     {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
+     "ten": "ANHOA",
+     "lon": 105.9083333,
+     "lat": 9.7872222,
+     "alt_ft": 13500.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (+FL135)",
+     "ivet": 50,
+     "d_thr_nm": 76.37824842873765,
+     "rem_nm": 102.65376329666786
+    },
+    {
+     "ten": "ANBOV",
+     "lon": 106.2483333,
+     "lat": 10.2663889,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 71,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859024
+     "nguon": "STAR VEPKI 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 85,
+     "d_thr_nm": 41.39570612378028,
+     "rem_nm": 67.667525599807
+    },
+    {
+     "ten": "GUTAX",
+     "lon": 106.4513806,
+     "lat": 10.5453306,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "STAR VEPKI 9F -- bang ma hoa (@7000)",
+     "ivet": 106,
+     "d_thr_nm": 20.862675388033484,
+     "rem_nm": 47.132813047810146
+    },
+    {
+     "ten": "TS760",
+     "lon": 106.6196667,
+     "lat": 10.6481111,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+7000)",
+     "ivet": 118,
+     "d_thr_nm": 10.864573760851608,
+     "rem_nm": 35.44674870545111
     },
     {
      "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
+     "lon": 106.77020665668007,
+     "lat": 10.739906177433548,
+     "alt_ft": 5263.0,
      "spd_kt": 250.0,
      "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 120,
-     "d_thr_nm": 23.30306183613876,
+     "ivet": 129,
+     "d_thr_nm": 8.105053354325488,
      "rem_nm": 25.0
     },
     {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 171.0,
-     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
-     "ivet": 121,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.019876285560922
+     "ten": "TS756",
+     "lon": 106.8912278,
+     "lat": 10.8136083,
+     "alt_ft": 4000.0,
+     "spd_kt": 210.0,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+4000)",
+     "ivet": 137,
+     "d_thr_nm": 13.482344237700627,
+     "rem_nm": 16.606273648894515
     },
     {
      "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
+     "lon": 106.87580015695458,
+     "lat": 10.835759282656763,
+     "alt_ft": 3667.0,
      "spd_kt": 171.0,
      "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 130,
-     "d_thr_nm": 14.143937490722186,
+     "ivet": 139,
+     "d_thr_nm": 12.571070931898344,
      "rem_nm": 15.0
     },
     {
@@ -3898,10 +4021,10 @@
      "lat": 10.8906417,
      "alt_ft": 3000.0,
      "spd_kt": 171.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 133,
+     "nguon": "IAP Transition GUTAX -- bang ma hoa (+3000)",
+     "ivet": 143,
      "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.01996683004913
+     "rem_nm": 11.019966830049146
     },
     {
      "ten": "TS752",
@@ -3910,9 +4033,9 @@
      "alt_ft": 2000.0,
      "spd_kt": 158.0,
      "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 139,
+     "ivet": 149,
      "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458998
+     "rem_nm": 6.0198936514589665
     },
     {
      "ten": null,
@@ -3921,9 +4044,9 @@
      "alt_ft": 1680.0,
      "spd_kt": 152.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 140,
+     "ivet": 150,
      "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910643
+     "rem_nm": 5.119664286910612
     },
     {
      "ten": null,
@@ -3932,9 +4055,9 @@
      "alt_ft": 1394.0,
      "spd_kt": 136.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 141,
+     "ivet": 151,
      "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152658
+     "rem_nm": 4.219428083152626
     },
     {
      "ten": null,
@@ -3943,9 +4066,9 @@
      "alt_ft": 1107.0,
      "spd_kt": 136.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 142,
+     "ivet": 152,
      "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689361
+     "rem_nm": 3.319192689689345
     },
     {
      "ten": null,
@@ -3954,7 +4077,7 @@
      "alt_ft": 820.0,
      "spd_kt": 136.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 143,
+     "ivet": 153,
      "d_thr_nm": 2.4188956847003937,
      "rem_nm": 2.418959367581507
     },
@@ -3965,7 +4088,7 @@
      "alt_ft": 534.0,
      "spd_kt": 136.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 144,
+     "ivet": 154,
      "d_thr_nm": 1.5186653112596777,
      "rem_nm": 1.5187289941395352
     },
@@ -3976,7 +4099,7 @@
      "alt_ft": 247.0,
      "spd_kt": 136.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 145,
+     "ivet": 155,
      "d_thr_nm": 0.6184259847969833,
      "rem_nm": 0.6184896676587801
     },
@@ -3987,7 +4110,7 @@
      "alt_ft": 50.0,
      "spd_kt": 136.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 146,
+     "ivet": 156,
      "d_thr_nm": 6.369469498229103e-05,
      "rem_nm": 0.0
     },
@@ -4014,15 +4137,15 @@
      "rem_nm": -0.8642915762812403
     }
    ],
-   "cu_ly_vao_toi_TS754_nm": 132.075,
+   "cu_ly_vao_toi_TS754_nm": 140.798,
    "cu_ly_TS754_toi_nguong_nm": 11.02,
    "da_kep_cao_do": [
     [
      null,
-     13000.0
+     13500.0
     ],
     [
-     "SUBRY",
+     "ANBOV",
      13000.0
     ]
    ]
@@ -4041,7 +4164,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -4052,7 +4175,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -4226,66 +4349,77 @@
    ]
   },
   "HVN921T": {
-   "star": "BMT 9F",
-   "iaf": "VAVLA",
-   "mach": "Transition VAVLA",
+   "star": "SAPEN 9F",
+   "iaf": "MOXEB",
+   "mach": "Transition MOXEB qua TS760",
    "aircraft_type": "A21N",
-   "i_TS754": 5,
-   "so_diem": 16,
+   "i_TS754": 6,
+   "so_diem": 17,
    "diem": [
     {
      "ten": null,
-     "lon": 108.123,
-     "lat": 12.6665,
-     "alt_ft": 11000.0,
+     "lon": 106.1833333,
+     "lat": 11.02,
+     "alt_ft": 8000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR SAPEN 9F diem vao -- bang ma hoa (+8000)",
      "ivet": 0,
-     "d_thr_nm": 139.57841535671847,
-     "rem_nm": 143.09533429248364
+     "d_thr_nm": 30.62756193742621,
+     "rem_nm": 71.08269860285128
     },
     {
-     "ten": "SUBRY",
-     "lon": 107.5435861,
-     "lat": 11.6324556,
-     "alt_ft": 11000.0,
+     "ten": "MOXEB",
+     "lon": 106.4627778,
+     "lat": 10.8994444,
+     "alt_ft": 7000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 71,
-     "d_thr_nm": 70.86367155330528,
-     "rem_nm": 72.56527601859024
+     "nguon": "STAR SAPEN 9F -- bang ma hoa (@7000)",
+     "ivet": 18,
+     "d_thr_nm": 12.642011885015044,
+     "rem_nm": 53.08698736177975
+    },
+    {
+     "ten": "TS760",
+     "lon": 106.6196667,
+     "lat": 10.6481111,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "IAP Transition MOXEB qua TS760 -- bang ma hoa (+7000)",
+     "ivet": 36,
+     "d_thr_nm": 10.864573760851608,
+     "rem_nm": 35.446748705451114
     },
     {
      "ten": null,
-     "lon": 106.94770552164351,
-     "lat": 11.095368352955258,
-     "alt_ft": 7080.0,
+     "lon": 106.77020665668007,
+     "lat": 10.739906177433548,
+     "alt_ft": 5263.0,
      "spd_kt": 250.0,
      "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 120,
-     "d_thr_nm": 23.30306183613876,
+     "ivet": 47,
+     "d_thr_nm": 8.105053354325488,
      "rem_nm": 25.0
     },
     {
-     "ten": "VAVLA",
-     "lon": 106.9229472,
-     "lat": 11.0729833,
-     "alt_ft": 7000.0,
-     "spd_kt": 164.0,
-     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
-     "ivet": 121,
-     "d_thr_nm": 21.32358362541346,
-     "rem_nm": 23.019876285560922
+     "ten": "TS756",
+     "lon": 106.8912278,
+     "lat": 10.8136083,
+     "alt_ft": 4000.0,
+     "spd_kt": 210.0,
+     "nguon": "IAP Transition MOXEB qua TS760 -- bang ma hoa (+4000)",
+     "ivet": 55,
+     "d_thr_nm": 13.482344237700627,
+     "rem_nm": 16.606273648894497
     },
     {
      "ten": null,
-     "lon": 106.86587158749704,
-     "lat": 10.951122165288544,
-     "alt_ft": 4000.0,
+     "lon": 106.87580015695458,
+     "lat": 10.835759282656763,
+     "alt_ft": 3667.0,
      "spd_kt": 164.0,
      "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 130,
-     "d_thr_nm": 14.143937490722186,
+     "ivet": 57,
+     "d_thr_nm": 12.571070931898344,
      "rem_nm": 15.0
     },
     {
@@ -4294,10 +4428,10 @@
      "lat": 10.8906417,
      "alt_ft": 3000.0,
      "spd_kt": 164.0,
-     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
-     "ivet": 133,
+     "nguon": "IAP Transition MOXEB qua TS760 -- bang ma hoa (+3000)",
+     "ivet": 61,
      "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.01996683004913
+     "rem_nm": 11.019966830049116
     },
     {
      "ten": "TS752",
@@ -4306,9 +4440,9 @@
      "alt_ft": 2000.0,
      "spd_kt": 162.0,
      "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 139,
+     "ivet": 67,
      "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458998
+     "rem_nm": 6.0198936514589665
     },
     {
      "ten": null,
@@ -4317,9 +4451,9 @@
      "alt_ft": 1680.0,
      "spd_kt": 154.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 140,
+     "ivet": 68,
      "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910643
+     "rem_nm": 5.119664286910619
     },
     {
      "ten": null,
@@ -4328,9 +4462,9 @@
      "alt_ft": 1394.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 141,
+     "ivet": 69,
      "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152658
+     "rem_nm": 4.219428083152634
     },
     {
      "ten": null,
@@ -4339,9 +4473,9 @@
      "alt_ft": 1107.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 142,
+     "ivet": 70,
      "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689361
+     "rem_nm": 3.319192689689337
     },
     {
      "ten": null,
@@ -4350,9 +4484,9 @@
      "alt_ft": 820.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 143,
+     "ivet": 71,
      "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.418959367581507
+     "rem_nm": 2.4189593675814915
     },
     {
      "ten": null,
@@ -4361,7 +4495,7 @@
      "alt_ft": 534.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 144,
+     "ivet": 72,
      "d_thr_nm": 1.5186653112596777,
      "rem_nm": 1.5187289941395352
     },
@@ -4372,7 +4506,7 @@
      "alt_ft": 247.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 145,
+     "ivet": 73,
      "d_thr_nm": 0.6184259847969833,
      "rem_nm": 0.6184896676587801
     },
@@ -4383,7 +4517,7 @@
      "alt_ft": 50.0,
      "spd_kt": 138.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 146,
+     "ivet": 74,
      "d_thr_nm": 6.369469498229103e-05,
      "rem_nm": 0.0
     },
@@ -4410,18 +4544,9 @@
      "rem_nm": -0.8642915762812403
     }
    ],
-   "cu_ly_vao_toi_TS754_nm": 132.075,
+   "cu_ly_vao_toi_TS754_nm": 60.063,
    "cu_ly_TS754_toi_nguong_nm": 11.02,
-   "da_kep_cao_do": [
-    [
-     null,
-     13000.0
-    ],
-    [
-     "SUBRY",
-     13000.0
-    ]
-   ]
+   "da_kep_cao_do": []
   },
   "CSN373T": {
    "star": "BMT 9F",
@@ -4437,7 +4562,7 @@
      "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
      "d_thr_nm": 139.57841535671847,
      "rem_nm": 143.09533429248364
@@ -4448,7 +4573,7 @@
      "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 71,
      "d_thr_nm": 70.86367155330528,
      "rem_nm": 72.56527601859024
@@ -4622,88 +4747,66 @@
    ]
   },
   "VJC863T": {
-   "star": "TRN 9F",
-   "iaf": "GUTAX",
-   "mach": "Transition GUTAX",
+   "star": "BMT 9F",
+   "iaf": "VAVLA",
+   "mach": "Transition VAVLA",
    "aircraft_type": "A321",
-   "i_TS754": 7,
-   "so_diem": 18,
+   "i_TS754": 5,
+   "so_diem": 16,
    "diem": [
     {
      "ten": null,
-     "lon": 105.7055194,
-     "lat": 10.0833833,
+     "lon": 108.123,
+     "lat": 12.6665,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR TRN 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
+     "nguon": "STAR BMT 9F diem vao -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
      "ivet": 0,
-     "d_thr_nm": 71.87580188655092,
-     "rem_nm": 101.59385854392927
+     "d_thr_nm": 139.57841535671847,
+     "rem_nm": 143.09533429248364
     },
     {
-     "ten": "ANBOV",
-     "lon": 106.2483333,
-     "lat": 10.2663889,
+     "ten": "SUBRY",
+     "lon": 107.5435861,
+     "lat": 11.6324556,
      "alt_ft": 11000.0,
      "spd_kt": 250.0,
-     "nguon": "STAR TRN 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- trong dai cua vao TSN 7000-FL120, du tru 2000 ft voi luong LT o FL130)",
-     "ivet": 34,
-     "d_thr_nm": 41.39570612378028,
-     "rem_nm": 67.66752559980695
-    },
-    {
-     "ten": "GUTAX",
-     "lon": 106.4513806,
-     "lat": 10.5453306,
-     "alt_ft": 7000.0,
-     "spd_kt": 250.0,
-     "nguon": "STAR TRN 9F -- bang ma hoa (@7000)",
-     "ivet": 55,
-     "d_thr_nm": 20.862675388033484,
-     "rem_nm": 47.1328130478101
-    },
-    {
-     "ten": "TS760",
-     "lon": 106.6196667,
-     "lat": 10.6481111,
-     "alt_ft": 7000.0,
-     "spd_kt": 250.0,
-     "nguon": "IAP Transition GUTAX -- bang ma hoa (+7000)",
-     "ivet": 67,
-     "d_thr_nm": 10.864573760851608,
-     "rem_nm": 35.44674870545108
+     "nguon": "STAR BMT 9F -- duong 3D KMZ (khong co khong che) (KEP ve FL110 -- xem TRAN_STAR_TSN_FT / TRAN_STAR_RIENG_FT)",
+     "ivet": 71,
+     "d_thr_nm": 70.86367155330528,
+     "rem_nm": 72.56527601859024
     },
     {
      "ten": null,
-     "lon": 106.77020665668007,
-     "lat": 10.739906177433546,
-     "alt_ft": 5263.0,
+     "lon": 106.94770552164351,
+     "lat": 11.095368352955258,
+     "alt_ft": 7080.0,
      "spd_kt": 250.0,
      "nguon": "moc toc do 25 NM (noi suy tren vet)",
-     "ivet": 78,
-     "d_thr_nm": 8.105053354325548,
+     "ivet": 120,
+     "d_thr_nm": 23.30306183613876,
      "rem_nm": 25.0
     },
     {
-     "ten": "TS756",
-     "lon": 106.8912278,
-     "lat": 10.8136083,
-     "alt_ft": 4000.0,
-     "spd_kt": 210.0,
-     "nguon": "IAP Transition GUTAX -- bang ma hoa (+4000)",
-     "ivet": 86,
-     "d_thr_nm": 13.482344237700627,
-     "rem_nm": 16.606273648894483
+     "ten": "VAVLA",
+     "lon": 106.9229472,
+     "lat": 11.0729833,
+     "alt_ft": 7000.0,
+     "spd_kt": 165.0,
+     "nguon": "STAR BMT 9F -- bang ma hoa (@7000)",
+     "ivet": 121,
+     "d_thr_nm": 21.32358362541346,
+     "rem_nm": 23.019876285560922
     },
     {
      "ten": null,
-     "lon": 106.87580015695458,
-     "lat": 10.835759282656763,
-     "alt_ft": 3667.0,
+     "lon": 106.86587158749704,
+     "lat": 10.951122165288544,
+     "alt_ft": 4000.0,
      "spd_kt": 165.0,
      "nguon": "moc toc do 15 NM (noi suy tren vet)",
-     "ivet": 88,
-     "d_thr_nm": 12.571070931898344,
+     "ivet": 130,
+     "d_thr_nm": 14.143937490722186,
      "rem_nm": 15.0
     },
     {
@@ -4712,10 +4815,10 @@
      "lat": 10.8906417,
      "alt_ft": 3000.0,
      "spd_kt": 165.0,
-     "nguon": "IAP Transition GUTAX -- bang ma hoa (+3000)",
-     "ivet": 92,
+     "nguon": "IAP Transition VAVLA -- bang ma hoa (+3000)",
+     "ivet": 133,
      "d_thr_nm": 11.019903063616727,
-     "rem_nm": 11.019966830049116
+     "rem_nm": 11.01996683004913
     },
     {
      "ten": "TS752",
@@ -4724,9 +4827,9 @@
      "alt_ft": 2000.0,
      "spd_kt": 162.0,
      "nguon": "IAP final -- bang ma hoa (+2000)",
-     "ivet": 98,
+     "ivet": 139,
      "d_thr_nm": 6.019829968545436,
-     "rem_nm": 6.019893651458982
+     "rem_nm": 6.019893651458998
     },
     {
      "ten": null,
@@ -4735,9 +4838,9 @@
      "alt_ft": 1680.0,
      "spd_kt": 151.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 99,
+     "ivet": 140,
      "d_thr_nm": 5.119600603997221,
-     "rem_nm": 5.119664286910627
+     "rem_nm": 5.119664286910643
     },
     {
      "ten": null,
@@ -4746,9 +4849,9 @@
      "alt_ft": 1394.0,
      "spd_kt": 135.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 100,
+     "ivet": 141,
      "d_thr_nm": 4.219364400239347,
-     "rem_nm": 4.219428083152642
+     "rem_nm": 4.219428083152658
     },
     {
      "ten": null,
@@ -4757,9 +4860,9 @@
      "alt_ft": 1107.0,
      "spd_kt": 135.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 101,
+     "ivet": 142,
      "d_thr_nm": 3.3191290067827737,
-     "rem_nm": 3.319192689689345
+     "rem_nm": 3.319192689689361
     },
     {
      "ten": null,
@@ -4768,9 +4871,9 @@
      "alt_ft": 820.0,
      "spd_kt": 135.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 102,
+     "ivet": 143,
      "d_thr_nm": 2.4188956847003937,
-     "rem_nm": 2.4189593675814915
+     "rem_nm": 2.418959367581507
     },
     {
      "ten": null,
@@ -4779,7 +4882,7 @@
      "alt_ft": 534.0,
      "spd_kt": 135.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 103,
+     "ivet": 144,
      "d_thr_nm": 1.5186653112596777,
      "rem_nm": 1.5187289941395352
     },
@@ -4790,7 +4893,7 @@
      "alt_ft": 247.0,
      "spd_kt": 135.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 104,
+     "ivet": 145,
      "d_thr_nm": 0.6184259847969833,
      "rem_nm": 0.6184896676587801
     },
@@ -4801,7 +4904,7 @@
      "alt_ft": 50.0,
      "spd_kt": 135.0,
      "nguon": "IAP final (cao do dung lai tren 3,0 do -- SUY DIEN)",
-     "ivet": 105,
+     "ivet": 146,
      "d_thr_nm": 6.369469498229103e-05,
      "rem_nm": 0.0
     },
@@ -4828,7 +4931,7 @@
      "rem_nm": -0.8642915762812403
     }
    ],
-   "cu_ly_vao_toi_TS754_nm": 90.574,
+   "cu_ly_vao_toi_TS754_nm": 132.075,
    "cu_ly_TS754_toi_nguong_nm": 11.02,
    "da_kep_cao_do": [
     [
@@ -4836,18 +4939,18 @@
      13000.0
     ],
     [
-     "ANBOV",
+     "SUBRY",
      13000.0
     ]
    ]
   }
  },
  "dep": {
-  "POTIX 9C|A320": {
-   "sid": "POTIX 9C",
+  "PATMA 9D|A320": {
+   "sid": "PATMA 9D",
    "aircraft_type": "A320",
    "v_cat_canh_kt": 140.0,
-   "so_diem": 4,
+   "so_diem": 23,
    "diem": [
     {
      "ten": "TS25LLIFT",
@@ -4858,30 +4961,200 @@
      "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
     },
     {
-     "ten": "TS900",
-     "lon": 106.5551667,
-     "lat": 10.7805278,
-     "alt_ft": 911.0,
+     "ten": "mực cao +3000 ft",
+     "lon": 106.4788952,
+     "lat": 10.7516728,
+     "alt_ft": 3000.0,
      "spd_kt": 250.0,
-     "nguon": "SID POTIX 9C -- duong 3D KMZ (khong co khong che)",
+     "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
      "ke_thua_spd": true
     },
     {
-     "ten": "SARIP",
-     "lon": 106.1914056,
-     "lat": 10.6513861,
-     "alt_ft": 4000.0,
+     "ten": null,
+     "lon": 106.4620756,
+     "lat": 10.7477101,
+     "alt_ft": 3050.0,
      "spd_kt": 250.0,
-     "nguon": "SID POTIX 9C -- bang ma hoa (-5000/+4000)",
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 5/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.444792,
+     "lat": 10.748186,
+     "alt_ft": 3100.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 10/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4282215,
+     "lat": 10.7530683,
+     "alt_ft": 3151.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 15/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4134927,
+     "lat": 10.7620244,
+     "alt_ft": 3200.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 20/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.401609,
+     "lat": 10.7744443,
+     "alt_ft": 3251.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 25/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3933804,
+     "lat": 10.7894818,
+     "alt_ft": 3301.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 30/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3893679,
+     "lat": 10.8061127,
+     "alt_ft": 3351.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 35/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3898458,
+     "lat": 10.8232035,
+     "alt_ft": 3401.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 40/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3947821,
+     "lat": 10.8395897,
+     "alt_ft": 3451.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 45/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4038411,
+     "lat": 10.8541544,
+     "alt_ft": 3501.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 50/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4164057,
+     "lat": 10.8659045,
+     "alt_ft": 3552.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 55/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4316198,
+     "lat": 10.8740391,
+     "alt_ft": 3602.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 60/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4627286,
+     "lat": 10.8799854,
+     "alt_ft": 3694.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 66/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4957413,
+     "lat": 10.8844763,
+     "alt_ft": 3790.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 68/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5287549,
+     "lat": 10.8889637,
+     "alt_ft": 3886.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 70/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5617696,
+     "lat": 10.8934476,
+     "alt_ft": 3983.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 72/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5947852,
+     "lat": 10.8979279,
+     "alt_ft": 4079.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 74/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.6278018,
+     "lat": 10.9024046,
+     "alt_ft": 4175.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 76/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": "TS910",
+     "lon": 106.6608194,
+     "lat": 10.9068778,
+     "alt_ft": 4272.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- duong 3D KMZ (khong co khong che)"
+    },
+    {
+     "ten": "DONXO",
+     "lon": 106.9516667,
+     "lat": 11.4233333,
+     "alt_ft": 6000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- bang ma hoa (@6000)",
      "ke_thua_spd": true
     },
     {
-     "ten": "POTIX",
-     "lon": 105.6166667,
-     "lat": 10.2347222,
-     "alt_ft": 5000.0,
+     "ten": "PATMA",
+     "lon": 107.81,
+     "lat": 12.3363889,
+     "alt_ft": 29000.0,
      "spd_kt": 250.0,
-     "nguon": "SID POTIX 9C -- duong 3D KMZ (khong co khong che)",
+     "nguon": "SID PATMA 9D -- bang ma hoa (+FL290)",
      "ke_thua_spd": true
     }
    ],
@@ -4889,14 +5162,28 @@
     [
      "Mạch bay 3D / Initial climb RWY 25R",
      6.3
+    ],
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     11.6
     ]
-   ]
+   ],
+   "cung_luon_da_giu_dinh": [
+    {
+     "chang": "TS910",
+     "so_diem_kmz": 79,
+     "ti_le_mach_tren_thang": 1.83,
+     "so_dinh_giu": 18
+    }
+   ],
+   "goc_re_lon_nhat_do": 53.2,
+   "da_nang_theo_PDG_3_3": []
   },
   "PATMA 9D|A333": {
    "sid": "PATMA 9D",
    "aircraft_type": "A333",
    "v_cat_canh_kt": 139.0,
-   "so_diem": 5,
+   "so_diem": 23,
    "diem": [
     {
      "ten": "TS25LLIFT",
@@ -4916,6 +5203,168 @@
      "ke_thua_spd": true
     },
     {
+     "ten": null,
+     "lon": 106.4620756,
+     "lat": 10.7477101,
+     "alt_ft": 3050.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 5/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.444792,
+     "lat": 10.748186,
+     "alt_ft": 3100.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 10/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4282215,
+     "lat": 10.7530683,
+     "alt_ft": 3151.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 15/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4134927,
+     "lat": 10.7620244,
+     "alt_ft": 3200.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 20/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.401609,
+     "lat": 10.7744443,
+     "alt_ft": 3251.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 25/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3933804,
+     "lat": 10.7894818,
+     "alt_ft": 3301.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 30/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3893679,
+     "lat": 10.8061127,
+     "alt_ft": 3351.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 35/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3898458,
+     "lat": 10.8232035,
+     "alt_ft": 3401.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 40/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3947821,
+     "lat": 10.8395897,
+     "alt_ft": 3451.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 45/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4038411,
+     "lat": 10.8541544,
+     "alt_ft": 3501.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 50/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4164057,
+     "lat": 10.8659045,
+     "alt_ft": 3552.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 55/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4316198,
+     "lat": 10.8740391,
+     "alt_ft": 3602.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 60/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4627286,
+     "lat": 10.8799854,
+     "alt_ft": 3694.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 66/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4957413,
+     "lat": 10.8844763,
+     "alt_ft": 3790.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 68/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5287549,
+     "lat": 10.8889637,
+     "alt_ft": 3886.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 70/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5617696,
+     "lat": 10.8934476,
+     "alt_ft": 3983.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 72/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5947852,
+     "lat": 10.8979279,
+     "alt_ft": 4079.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 74/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.6278018,
+     "lat": 10.9024046,
+     "alt_ft": 4175.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 76/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
      "ten": "TS910",
      "lon": 106.6608194,
      "lat": 10.9068778,
@@ -4951,10 +5400,20 @@
      "Mạch bay 3D / Initial climb RWY 25R",
      11.6
     ]
-   ]
+   ],
+   "cung_luon_da_giu_dinh": [
+    {
+     "chang": "TS910",
+     "so_diem_kmz": 79,
+     "ti_le_mach_tren_thang": 1.83,
+     "so_dinh_giu": 18
+    }
+   ],
+   "goc_re_lon_nhat_do": 53.2,
+   "da_nang_theo_PDG_3_3": []
   },
-  "PATMA 9D|B77W": {
-   "sid": "PATMA 9D",
+  "DADEM 9C|B77W": {
+   "sid": "DADEM 9C",
    "aircraft_type": "B77W",
    "v_cat_canh_kt": 172.0,
    "so_diem": 5,
@@ -4968,525 +5427,13 @@
      "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
     },
     {
-     "ten": "mực cao +3000 ft",
-     "lon": 106.4788952,
-     "lat": 10.7516728,
-     "alt_ft": 3000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "TS910",
-     "lon": 106.6608194,
-     "lat": 10.9068778,
-     "alt_ft": 4272.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- duong 3D KMZ (khong co khong che)"
-    },
-    {
-     "ten": "DONXO",
-     "lon": 106.9516667,
-     "lat": 11.4233333,
-     "alt_ft": 6000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (@6000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "PATMA",
-     "lon": 107.81,
-     "lat": 12.3363889,
-     "alt_ft": 29000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+FL290)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ],
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     11.6
-    ]
-   ]
-  },
-  "PATMA 9D|A21N": {
-   "sid": "PATMA 9D",
-   "aircraft_type": "A21N",
-   "v_cat_canh_kt": 151.0,
-   "so_diem": 5,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 151.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "mực cao +3000 ft",
-     "lon": 106.4788952,
-     "lat": 10.7516728,
-     "alt_ft": 3000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "TS910",
-     "lon": 106.6608194,
-     "lat": 10.9068778,
-     "alt_ft": 4272.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- duong 3D KMZ (khong co khong che)"
-    },
-    {
-     "ten": "DONXO",
-     "lon": 106.9516667,
-     "lat": 11.4233333,
-     "alt_ft": 6000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (@6000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "PATMA",
-     "lon": 107.81,
-     "lat": 12.3363889,
-     "alt_ft": 29000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+FL290)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ],
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     11.6
-    ]
-   ]
-  },
-  "BIXEX 9D|A320": {
-   "sid": "BIXEX 9D",
-   "aircraft_type": "A320",
-   "v_cat_canh_kt": 140.0,
-   "so_diem": 5,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 140.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "mực cao +3000 ft",
-     "lon": 106.4788952,
-     "lat": 10.7516728,
-     "alt_ft": 3000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- bang ma hoa (+3000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "TS910",
-     "lon": 106.6608194,
-     "lat": 10.9068778,
-     "alt_ft": 4272.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- duong 3D KMZ (khong co khong che)"
-    },
-    {
-     "ten": "DONXO",
-     "lon": 106.9516667,
-     "lat": 11.4233333,
-     "alt_ft": 6000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- bang ma hoa (@6000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "BIXEX",
-     "lon": 108.1386111,
-     "lat": 11.6036111,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- bang ma hoa (+FL110)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ],
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     11.6
-    ]
-   ]
-  },
-  "PATMA 9D|A320": {
-   "sid": "PATMA 9D",
-   "aircraft_type": "A320",
-   "v_cat_canh_kt": 140.0,
-   "so_diem": 5,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 140.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "mực cao +3000 ft",
-     "lon": 106.4788952,
-     "lat": 10.7516728,
-     "alt_ft": 3000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "TS910",
-     "lon": 106.6608194,
-     "lat": 10.9068778,
-     "alt_ft": 4272.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- duong 3D KMZ (khong co khong che)"
-    },
-    {
-     "ten": "DONXO",
-     "lon": 106.9516667,
-     "lat": 11.4233333,
-     "alt_ft": 6000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (@6000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "PATMA",
-     "lon": 107.81,
-     "lat": 12.3363889,
-     "alt_ft": 29000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+FL290)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ],
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     11.6
-    ]
-   ]
-  },
-  "PATMA 9D|A321": {
-   "sid": "PATMA 9D",
-   "aircraft_type": "A321",
-   "v_cat_canh_kt": 147.0,
-   "so_diem": 5,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 147.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "mực cao +3000 ft",
-     "lon": 106.4788952,
-     "lat": 10.7516728,
-     "alt_ft": 3000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "TS910",
-     "lon": 106.6608194,
-     "lat": 10.9068778,
-     "alt_ft": 4272.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- duong 3D KMZ (khong co khong che)"
-    },
-    {
-     "ten": "DONXO",
-     "lon": 106.9516667,
-     "lat": 11.4233333,
-     "alt_ft": 6000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (@6000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "PATMA",
-     "lon": 107.81,
-     "lat": 12.3363889,
-     "alt_ft": 29000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID PATMA 9D -- bang ma hoa (+FL290)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ],
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     11.6
-    ]
-   ]
-  },
-  "NIXIV 9C|A321": {
-   "sid": "NIXIV 9C",
-   "aircraft_type": "A321",
-   "v_cat_canh_kt": 147.0,
-   "so_diem": 4,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 147.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
      "ten": "TS900",
      "lon": 106.5551667,
      "lat": 10.7805278,
-     "alt_ft": 473.0,
+     "alt_ft": 1048.0,
      "spd_kt": 250.0,
-     "nguon": "SID NIXIV 9C -- duong 3D KMZ (khong co khong che)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "XOBAV",
-     "lon": 106.6425,
-     "lat": 10.1402778,
-     "alt_ft": 4000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID NIXIV 9C -- bang ma hoa (-4000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "NIXIV",
-     "lon": 106.6338889,
-     "lat": 9.3933333,
-     "alt_ft": 7000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID NIXIV 9C -- bang ma hoa (+7000)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ]
-   ]
-  },
-  "BIXEX 9D|A321": {
-   "sid": "BIXEX 9D",
-   "aircraft_type": "A321",
-   "v_cat_canh_kt": 147.0,
-   "so_diem": 5,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 147.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "mực cao +3000 ft",
-     "lon": 106.4788952,
-     "lat": 10.7516728,
-     "alt_ft": 3000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- bang ma hoa (+3000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "TS910",
-     "lon": 106.6608194,
-     "lat": 10.9068778,
-     "alt_ft": 4272.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- duong 3D KMZ (khong co khong che)"
-    },
-    {
-     "ten": "DONXO",
-     "lon": 106.9516667,
-     "lat": 11.4233333,
-     "alt_ft": 6000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- bang ma hoa (@6000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "BIXEX",
-     "lon": 108.1386111,
-     "lat": 11.6036111,
-     "alt_ft": 11000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID BIXEX 9D -- bang ma hoa (+FL110)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ],
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     11.6
-    ]
-   ]
-  },
-  "TRN 9C|A359": {
-   "sid": "TRN 9C",
-   "aircraft_type": "A359",
-   "v_cat_canh_kt": 145.0,
-   "so_diem": 4,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 145.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "TS900",
-     "lon": 106.5551667,
-     "lat": 10.7805278,
-     "alt_ft": 911.0,
-     "spd_kt": 250.0,
-     "nguon": "SID TRN 9C -- duong 3D KMZ (khong co khong che)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "SARIP",
-     "lon": 106.1914056,
-     "lat": 10.6513861,
-     "alt_ft": 4000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID TRN 9C -- bang ma hoa (-5000/+4000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "TRN",
-     "lon": 105.7055194,
-     "lat": 10.0833833,
-     "alt_ft": 5000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID TRN 9C -- duong 3D KMZ (khong co khong che)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ]
-   ]
-  },
-  "NIXIV 9C|A320": {
-   "sid": "NIXIV 9C",
-   "aircraft_type": "A320",
-   "v_cat_canh_kt": 140.0,
-   "so_diem": 4,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 140.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "TS900",
-     "lon": 106.5551667,
-     "lat": 10.7805278,
-     "alt_ft": 473.0,
-     "spd_kt": 250.0,
-     "nguon": "SID NIXIV 9C -- duong 3D KMZ (khong co khong che)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "XOBAV",
-     "lon": 106.6425,
-     "lat": 10.1402778,
-     "alt_ft": 4000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID NIXIV 9C -- bang ma hoa (-4000)",
-     "ke_thua_spd": true
-    },
-    {
-     "ten": "NIXIV",
-     "lon": 106.6338889,
-     "lat": 9.3933333,
-     "alt_ft": 7000.0,
-     "spd_kt": 250.0,
-     "nguon": "SID NIXIV 9C -- bang ma hoa (+7000)",
-     "ke_thua_spd": true
-    }
-   ],
-   "nhanh_khoi_dau_da_bo": [
-    [
-     "Mạch bay 3D / Initial climb RWY 25R",
-     6.3
-    ]
-   ]
-  },
-  "DADEM 9C|A320": {
-   "sid": "DADEM 9C",
-   "aircraft_type": "A320",
-   "v_cat_canh_kt": 140.0,
-   "so_diem": 5,
-   "diem": [
-    {
-     "ten": "TS25LLIFT",
-     "lon": 106.65052518418803,
-     "lat": 10.816584749617881,
-     "alt_ft": 35.0,
-     "spd_kt": 140.0,
-     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
-    },
-    {
-     "ten": "TS900",
-     "lon": 106.5551667,
-     "lat": 10.7805278,
-     "alt_ft": 911.0,
-     "spd_kt": 250.0,
-     "nguon": "SID DADEM 9C -- duong 3D KMZ (khong co khong che)",
+     "nguon": "PDG 3,3 % tu DER 25L (5.16 NM) -- SUY DIEN, thay cho z duong ve KMZ 911 ft (khong phai khong che cong bo)",
+     "can_xac_nhan": true,
      "ke_thua_spd": true
     },
     {
@@ -5522,20 +5469,31 @@
      "Mạch bay 3D / Initial climb RWY 25R",
      6.3
     ]
+   ],
+   "cung_luon_da_giu_dinh": [],
+   "goc_re_lon_nhat_do": 53.3,
+   "da_nang_theo_PDG_3_3": [
+    {
+     "diem": "TS900",
+     "cu_ly_tu_DER_nm": 5.16,
+     "z_duong_ve_ft": 911.0,
+     "pdg_3_3_ft": 1048.0,
+     "thieu_ft": 137.0
+    }
    ]
   },
-  "PATMA 9D|B789": {
+  "PATMA 9D|A21N": {
    "sid": "PATMA 9D",
-   "aircraft_type": "B789",
-   "v_cat_canh_kt": 150.0,
-   "so_diem": 5,
+   "aircraft_type": "A21N",
+   "v_cat_canh_kt": 151.0,
+   "so_diem": 23,
    "diem": [
     {
      "ten": "TS25LLIFT",
      "lon": 106.65052518418803,
      "lat": 10.816584749617881,
      "alt_ft": 35.0,
-     "spd_kt": 150.0,
+     "spd_kt": 151.0,
      "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
     },
     {
@@ -5546,6 +5504,168 @@
      "spd_kt": 250.0,
      "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
      "ke_thua_spd": true
+    },
+    {
+     "ten": null,
+     "lon": 106.4620756,
+     "lat": 10.7477101,
+     "alt_ft": 3050.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 5/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.444792,
+     "lat": 10.748186,
+     "alt_ft": 3100.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 10/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4282215,
+     "lat": 10.7530683,
+     "alt_ft": 3151.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 15/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4134927,
+     "lat": 10.7620244,
+     "alt_ft": 3200.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 20/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.401609,
+     "lat": 10.7744443,
+     "alt_ft": 3251.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 25/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3933804,
+     "lat": 10.7894818,
+     "alt_ft": 3301.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 30/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3893679,
+     "lat": 10.8061127,
+     "alt_ft": 3351.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 35/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3898458,
+     "lat": 10.8232035,
+     "alt_ft": 3401.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 40/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3947821,
+     "lat": 10.8395897,
+     "alt_ft": 3451.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 45/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4038411,
+     "lat": 10.8541544,
+     "alt_ft": 3501.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 50/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4164057,
+     "lat": 10.8659045,
+     "alt_ft": 3552.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 55/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4316198,
+     "lat": 10.8740391,
+     "alt_ft": 3602.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 60/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4627286,
+     "lat": 10.8799854,
+     "alt_ft": 3694.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 66/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4957413,
+     "lat": 10.8844763,
+     "alt_ft": 3790.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 68/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5287549,
+     "lat": 10.8889637,
+     "alt_ft": 3886.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 70/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5617696,
+     "lat": 10.8934476,
+     "alt_ft": 3983.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 72/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5947852,
+     "lat": 10.8979279,
+     "alt_ft": 4079.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 74/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.6278018,
+     "lat": 10.9024046,
+     "alt_ft": 4175.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 76/78 cua chang toi TS910 (z duong 3D KMZ)"
     },
     {
      "ten": "TS910",
@@ -5583,13 +5703,611 @@
      "Mạch bay 3D / Initial climb RWY 25R",
      11.6
     ]
+   ],
+   "cung_luon_da_giu_dinh": [
+    {
+     "chang": "TS910",
+     "so_diem_kmz": 79,
+     "ti_le_mach_tren_thang": 1.83,
+     "so_dinh_giu": 18
+    }
+   ],
+   "goc_re_lon_nhat_do": 53.2,
+   "da_nang_theo_PDG_3_3": []
+  },
+  "BIXEX 9D|A321": {
+   "sid": "BIXEX 9D",
+   "aircraft_type": "A321",
+   "v_cat_canh_kt": 147.0,
+   "so_diem": 23,
+   "diem": [
+    {
+     "ten": "TS25LLIFT",
+     "lon": 106.65052518418803,
+     "lat": 10.816584749617881,
+     "alt_ft": 35.0,
+     "spd_kt": 147.0,
+     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
+    },
+    {
+     "ten": "mực cao +3000 ft",
+     "lon": 106.4788952,
+     "lat": 10.7516728,
+     "alt_ft": 3000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID BIXEX 9D -- bang ma hoa (+3000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": null,
+     "lon": 106.4620756,
+     "lat": 10.7477101,
+     "alt_ft": 3050.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 5/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.444792,
+     "lat": 10.748186,
+     "alt_ft": 3100.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 10/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4282215,
+     "lat": 10.7530683,
+     "alt_ft": 3151.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 15/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4134927,
+     "lat": 10.7620244,
+     "alt_ft": 3200.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 20/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.401609,
+     "lat": 10.7744443,
+     "alt_ft": 3251.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 25/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3933804,
+     "lat": 10.7894818,
+     "alt_ft": 3301.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 30/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3893679,
+     "lat": 10.8061127,
+     "alt_ft": 3351.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 35/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3898458,
+     "lat": 10.8232035,
+     "alt_ft": 3401.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 40/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3947821,
+     "lat": 10.8395897,
+     "alt_ft": 3451.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 45/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4038411,
+     "lat": 10.8541544,
+     "alt_ft": 3501.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 50/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4164057,
+     "lat": 10.8659045,
+     "alt_ft": 3552.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 55/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4316198,
+     "lat": 10.8740391,
+     "alt_ft": 3602.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 60/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4627286,
+     "lat": 10.8799854,
+     "alt_ft": 3694.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 66/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4957413,
+     "lat": 10.8844763,
+     "alt_ft": 3790.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 68/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5287549,
+     "lat": 10.8889637,
+     "alt_ft": 3886.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 70/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5617696,
+     "lat": 10.8934476,
+     "alt_ft": 3983.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 72/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5947852,
+     "lat": 10.8979279,
+     "alt_ft": 4079.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 74/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.6278018,
+     "lat": 10.9024046,
+     "alt_ft": 4175.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID BIXEX 9D -- dinh cung luon 76/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": "TS910",
+     "lon": 106.6608194,
+     "lat": 10.9068778,
+     "alt_ft": 4272.0,
+     "spd_kt": 250.0,
+     "nguon": "SID BIXEX 9D -- duong 3D KMZ (khong co khong che)"
+    },
+    {
+     "ten": "DONXO",
+     "lon": 106.9516667,
+     "lat": 11.4233333,
+     "alt_ft": 6000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID BIXEX 9D -- bang ma hoa (@6000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "BIXEX",
+     "lon": 108.1386111,
+     "lat": 11.6036111,
+     "alt_ft": 11000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID BIXEX 9D -- bang ma hoa (+FL110)",
+     "ke_thua_spd": true
+    }
+   ],
+   "nhanh_khoi_dau_da_bo": [
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     6.3
+    ],
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     11.6
+    ]
+   ],
+   "cung_luon_da_giu_dinh": [
+    {
+     "chang": "TS910",
+     "so_diem_kmz": 79,
+     "ti_le_mach_tren_thang": 1.83,
+     "so_dinh_giu": 18
+    }
+   ],
+   "goc_re_lon_nhat_do": 53.2,
+   "da_nang_theo_PDG_3_3": []
+  },
+  "NIXIV 9C|A320": {
+   "sid": "NIXIV 9C",
+   "aircraft_type": "A320",
+   "v_cat_canh_kt": 140.0,
+   "so_diem": 4,
+   "diem": [
+    {
+     "ten": "TS25LLIFT",
+     "lon": 106.65052518418803,
+     "lat": 10.816584749617881,
+     "alt_ft": 35.0,
+     "spd_kt": 140.0,
+     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
+    },
+    {
+     "ten": "TS900",
+     "lon": 106.5551667,
+     "lat": 10.7805278,
+     "alt_ft": 1048.0,
+     "spd_kt": 250.0,
+     "nguon": "PDG 3,3 % tu DER 25L (5.16 NM) -- SUY DIEN, thay cho z duong ve KMZ 473 ft (khong phai khong che cong bo)",
+     "can_xac_nhan": true,
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "XOBAV",
+     "lon": 106.6425,
+     "lat": 10.1402778,
+     "alt_ft": 4000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID NIXIV 9C -- bang ma hoa (-4000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "NIXIV",
+     "lon": 106.6338889,
+     "lat": 9.3933333,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID NIXIV 9C -- bang ma hoa (+7000)",
+     "ke_thua_spd": true
+    }
+   ],
+   "nhanh_khoi_dau_da_bo": [
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     6.3
+    ]
+   ],
+   "cung_luon_da_giu_dinh": [],
+   "goc_re_lon_nhat_do": 76.6,
+   "da_nang_theo_PDG_3_3": [
+    {
+     "diem": "TS900",
+     "cu_ly_tu_DER_nm": 5.16,
+     "z_duong_ve_ft": 473.0,
+     "pdg_3_3_ft": 1048.0,
+     "thieu_ft": 575.0
+    }
    ]
   },
-  "PATMA 9D|B738": {
+  "NIXIV 9C|A321": {
+   "sid": "NIXIV 9C",
+   "aircraft_type": "A321",
+   "v_cat_canh_kt": 147.0,
+   "so_diem": 4,
+   "diem": [
+    {
+     "ten": "TS25LLIFT",
+     "lon": 106.65052518418803,
+     "lat": 10.816584749617881,
+     "alt_ft": 35.0,
+     "spd_kt": 147.0,
+     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
+    },
+    {
+     "ten": "TS900",
+     "lon": 106.5551667,
+     "lat": 10.7805278,
+     "alt_ft": 1048.0,
+     "spd_kt": 250.0,
+     "nguon": "PDG 3,3 % tu DER 25L (5.16 NM) -- SUY DIEN, thay cho z duong ve KMZ 473 ft (khong phai khong che cong bo)",
+     "can_xac_nhan": true,
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "XOBAV",
+     "lon": 106.6425,
+     "lat": 10.1402778,
+     "alt_ft": 4000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID NIXIV 9C -- bang ma hoa (-4000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "NIXIV",
+     "lon": 106.6338889,
+     "lat": 9.3933333,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID NIXIV 9C -- bang ma hoa (+7000)",
+     "ke_thua_spd": true
+    }
+   ],
+   "nhanh_khoi_dau_da_bo": [
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     6.3
+    ]
+   ],
+   "cung_luon_da_giu_dinh": [],
+   "goc_re_lon_nhat_do": 76.6,
+   "da_nang_theo_PDG_3_3": [
+    {
+     "diem": "TS900",
+     "cu_ly_tu_DER_nm": 5.16,
+     "z_duong_ve_ft": 473.0,
+     "pdg_3_3_ft": 1048.0,
+     "thieu_ft": 575.0
+    }
+   ]
+  },
+  "PATMA 9D|A321": {
    "sid": "PATMA 9D",
-   "aircraft_type": "B738",
+   "aircraft_type": "A321",
+   "v_cat_canh_kt": 147.0,
+   "so_diem": 23,
+   "diem": [
+    {
+     "ten": "TS25LLIFT",
+     "lon": 106.65052518418803,
+     "lat": 10.816584749617881,
+     "alt_ft": 35.0,
+     "spd_kt": 147.0,
+     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
+    },
+    {
+     "ten": "mực cao +3000 ft",
+     "lon": 106.4788952,
+     "lat": 10.7516728,
+     "alt_ft": 3000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": null,
+     "lon": 106.4620756,
+     "lat": 10.7477101,
+     "alt_ft": 3050.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 5/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.444792,
+     "lat": 10.748186,
+     "alt_ft": 3100.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 10/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4282215,
+     "lat": 10.7530683,
+     "alt_ft": 3151.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 15/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4134927,
+     "lat": 10.7620244,
+     "alt_ft": 3200.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 20/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.401609,
+     "lat": 10.7744443,
+     "alt_ft": 3251.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 25/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3933804,
+     "lat": 10.7894818,
+     "alt_ft": 3301.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 30/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3893679,
+     "lat": 10.8061127,
+     "alt_ft": 3351.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 35/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3898458,
+     "lat": 10.8232035,
+     "alt_ft": 3401.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 40/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3947821,
+     "lat": 10.8395897,
+     "alt_ft": 3451.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 45/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4038411,
+     "lat": 10.8541544,
+     "alt_ft": 3501.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 50/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4164057,
+     "lat": 10.8659045,
+     "alt_ft": 3552.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 55/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4316198,
+     "lat": 10.8740391,
+     "alt_ft": 3602.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 60/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4627286,
+     "lat": 10.8799854,
+     "alt_ft": 3694.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 66/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4957413,
+     "lat": 10.8844763,
+     "alt_ft": 3790.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 68/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5287549,
+     "lat": 10.8889637,
+     "alt_ft": 3886.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 70/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5617696,
+     "lat": 10.8934476,
+     "alt_ft": 3983.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 72/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5947852,
+     "lat": 10.8979279,
+     "alt_ft": 4079.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 74/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.6278018,
+     "lat": 10.9024046,
+     "alt_ft": 4175.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 76/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": "TS910",
+     "lon": 106.6608194,
+     "lat": 10.9068778,
+     "alt_ft": 4272.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- duong 3D KMZ (khong co khong che)"
+    },
+    {
+     "ten": "DONXO",
+     "lon": 106.9516667,
+     "lat": 11.4233333,
+     "alt_ft": 6000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- bang ma hoa (@6000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "PATMA",
+     "lon": 107.81,
+     "lat": 12.3363889,
+     "alt_ft": 29000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- bang ma hoa (+FL290)",
+     "ke_thua_spd": true
+    }
+   ],
+   "nhanh_khoi_dau_da_bo": [
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     6.3
+    ],
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     11.6
+    ]
+   ],
+   "cung_luon_da_giu_dinh": [
+    {
+     "chang": "TS910",
+     "so_diem_kmz": 79,
+     "ti_le_mach_tren_thang": 1.83,
+     "so_dinh_giu": 18
+    }
+   ],
+   "goc_re_lon_nhat_do": 53.2,
+   "da_nang_theo_PDG_3_3": []
+  },
+  "PATMA 9D|A359": {
+   "sid": "PATMA 9D",
+   "aircraft_type": "A359",
    "v_cat_canh_kt": 145.0,
-   "so_diem": 5,
+   "so_diem": 23,
    "diem": [
     {
      "ten": "TS25LLIFT",
@@ -5609,6 +6327,168 @@
      "ke_thua_spd": true
     },
     {
+     "ten": null,
+     "lon": 106.4620756,
+     "lat": 10.7477101,
+     "alt_ft": 3050.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 5/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.444792,
+     "lat": 10.748186,
+     "alt_ft": 3100.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 10/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4282215,
+     "lat": 10.7530683,
+     "alt_ft": 3151.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 15/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4134927,
+     "lat": 10.7620244,
+     "alt_ft": 3200.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 20/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.401609,
+     "lat": 10.7744443,
+     "alt_ft": 3251.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 25/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3933804,
+     "lat": 10.7894818,
+     "alt_ft": 3301.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 30/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3893679,
+     "lat": 10.8061127,
+     "alt_ft": 3351.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 35/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3898458,
+     "lat": 10.8232035,
+     "alt_ft": 3401.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 40/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3947821,
+     "lat": 10.8395897,
+     "alt_ft": 3451.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 45/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4038411,
+     "lat": 10.8541544,
+     "alt_ft": 3501.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 50/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4164057,
+     "lat": 10.8659045,
+     "alt_ft": 3552.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 55/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4316198,
+     "lat": 10.8740391,
+     "alt_ft": 3602.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 60/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4627286,
+     "lat": 10.8799854,
+     "alt_ft": 3694.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 66/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4957413,
+     "lat": 10.8844763,
+     "alt_ft": 3790.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 68/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5287549,
+     "lat": 10.8889637,
+     "alt_ft": 3886.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 70/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5617696,
+     "lat": 10.8934476,
+     "alt_ft": 3983.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 72/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5947852,
+     "lat": 10.8979279,
+     "alt_ft": 4079.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 74/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.6278018,
+     "lat": 10.9024046,
+     "alt_ft": 4175.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 76/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
      "ten": "TS910",
      "lon": 106.6608194,
      "lat": 10.9068778,
@@ -5644,10 +6524,393 @@
      "Mạch bay 3D / Initial climb RWY 25R",
      11.6
     ]
+   ],
+   "cung_luon_da_giu_dinh": [
+    {
+     "chang": "TS910",
+     "so_diem_kmz": 79,
+     "ti_le_mach_tren_thang": 1.83,
+     "so_dinh_giu": 18
+    }
+   ],
+   "goc_re_lon_nhat_do": 53.2,
+   "da_nang_theo_PDG_3_3": []
+  },
+  "DADEM 9C|A321": {
+   "sid": "DADEM 9C",
+   "aircraft_type": "A321",
+   "v_cat_canh_kt": 147.0,
+   "so_diem": 5,
+   "diem": [
+    {
+     "ten": "TS25LLIFT",
+     "lon": 106.65052518418803,
+     "lat": 10.816584749617881,
+     "alt_ft": 35.0,
+     "spd_kt": 147.0,
+     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
+    },
+    {
+     "ten": "TS900",
+     "lon": 106.5551667,
+     "lat": 10.7805278,
+     "alt_ft": 1048.0,
+     "spd_kt": 250.0,
+     "nguon": "PDG 3,3 % tu DER 25L (5.16 NM) -- SUY DIEN, thay cho z duong ve KMZ 911 ft (khong phai khong che cong bo)",
+     "can_xac_nhan": true,
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "SARIP",
+     "lon": 106.1914056,
+     "lat": 10.6513861,
+     "alt_ft": 4000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID DADEM 9C -- bang ma hoa (-5000/+4000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "MUKUG",
+     "lon": 105.3133778,
+     "lat": 10.750925,
+     "alt_ft": 8000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID DADEM 9C -- bang ma hoa (+8000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "DADEM",
+     "lon": 105.2280556,
+     "lat": 10.8955556,
+     "alt_ft": 8000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID DADEM 9C -- duong 3D KMZ (khong co khong che)",
+     "ke_thua_spd": true
+    }
+   ],
+   "nhanh_khoi_dau_da_bo": [
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     6.3
+    ]
+   ],
+   "cung_luon_da_giu_dinh": [],
+   "goc_re_lon_nhat_do": 53.3,
+   "da_nang_theo_PDG_3_3": [
+    {
+     "diem": "TS900",
+     "cu_ly_tu_DER_nm": 5.16,
+     "z_duong_ve_ft": 911.0,
+     "pdg_3_3_ft": 1048.0,
+     "thieu_ft": 137.0
+    }
    ]
+  },
+  "NIXIV 9C|B789": {
+   "sid": "NIXIV 9C",
+   "aircraft_type": "B789",
+   "v_cat_canh_kt": 150.0,
+   "so_diem": 4,
+   "diem": [
+    {
+     "ten": "TS25LLIFT",
+     "lon": 106.65052518418803,
+     "lat": 10.816584749617881,
+     "alt_ft": 35.0,
+     "spd_kt": 150.0,
+     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
+    },
+    {
+     "ten": "TS900",
+     "lon": 106.5551667,
+     "lat": 10.7805278,
+     "alt_ft": 1048.0,
+     "spd_kt": 250.0,
+     "nguon": "PDG 3,3 % tu DER 25L (5.16 NM) -- SUY DIEN, thay cho z duong ve KMZ 473 ft (khong phai khong che cong bo)",
+     "can_xac_nhan": true,
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "XOBAV",
+     "lon": 106.6425,
+     "lat": 10.1402778,
+     "alt_ft": 4000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID NIXIV 9C -- bang ma hoa (-4000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "NIXIV",
+     "lon": 106.6338889,
+     "lat": 9.3933333,
+     "alt_ft": 7000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID NIXIV 9C -- bang ma hoa (+7000)",
+     "ke_thua_spd": true
+    }
+   ],
+   "nhanh_khoi_dau_da_bo": [
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     6.3
+    ]
+   ],
+   "cung_luon_da_giu_dinh": [],
+   "goc_re_lon_nhat_do": 76.6,
+   "da_nang_theo_PDG_3_3": [
+    {
+     "diem": "TS900",
+     "cu_ly_tu_DER_nm": 5.16,
+     "z_duong_ve_ft": 473.0,
+     "pdg_3_3_ft": 1048.0,
+     "thieu_ft": 575.0
+    }
+   ]
+  },
+  "PATMA 9D|B738": {
+   "sid": "PATMA 9D",
+   "aircraft_type": "B738",
+   "v_cat_canh_kt": 145.0,
+   "so_diem": 23,
+   "diem": [
+    {
+     "ten": "TS25LLIFT",
+     "lon": 106.65052518418803,
+     "lat": 10.816584749617881,
+     "alt_ft": 35.0,
+     "spd_kt": 145.0,
+     "nguon": "diem roi dat tren CHC 25L (BADA 1,2 x Vstall(TO) + 5 kt)"
+    },
+    {
+     "ten": "mực cao +3000 ft",
+     "lon": 106.4788952,
+     "lat": 10.7516728,
+     "alt_ft": 3000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- bang ma hoa (+3000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": null,
+     "lon": 106.4620756,
+     "lat": 10.7477101,
+     "alt_ft": 3050.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 5/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.444792,
+     "lat": 10.748186,
+     "alt_ft": 3100.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 10/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4282215,
+     "lat": 10.7530683,
+     "alt_ft": 3151.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 15/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4134927,
+     "lat": 10.7620244,
+     "alt_ft": 3200.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 20/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.401609,
+     "lat": 10.7744443,
+     "alt_ft": 3251.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 25/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3933804,
+     "lat": 10.7894818,
+     "alt_ft": 3301.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 30/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3893679,
+     "lat": 10.8061127,
+     "alt_ft": 3351.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 35/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3898458,
+     "lat": 10.8232035,
+     "alt_ft": 3401.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 40/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.3947821,
+     "lat": 10.8395897,
+     "alt_ft": 3451.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 45/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4038411,
+     "lat": 10.8541544,
+     "alt_ft": 3501.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 50/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4164057,
+     "lat": 10.8659045,
+     "alt_ft": 3552.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 55/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4316198,
+     "lat": 10.8740391,
+     "alt_ft": 3602.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 60/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4627286,
+     "lat": 10.8799854,
+     "alt_ft": 3694.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 66/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.4957413,
+     "lat": 10.8844763,
+     "alt_ft": 3790.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 68/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5287549,
+     "lat": 10.8889637,
+     "alt_ft": 3886.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 70/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5617696,
+     "lat": 10.8934476,
+     "alt_ft": 3983.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 72/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.5947852,
+     "lat": 10.8979279,
+     "alt_ft": 4079.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 74/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": null,
+     "lon": 106.6278018,
+     "lat": 10.9024046,
+     "alt_ft": 4175.0,
+     "spd_kt": 250.0,
+     "dinh_cung": true,
+     "nguon": "SID PATMA 9D -- dinh cung luon 76/78 cua chang toi TS910 (z duong 3D KMZ)"
+    },
+    {
+     "ten": "TS910",
+     "lon": 106.6608194,
+     "lat": 10.9068778,
+     "alt_ft": 4272.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- duong 3D KMZ (khong co khong che)"
+    },
+    {
+     "ten": "DONXO",
+     "lon": 106.9516667,
+     "lat": 11.4233333,
+     "alt_ft": 6000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- bang ma hoa (@6000)",
+     "ke_thua_spd": true
+    },
+    {
+     "ten": "PATMA",
+     "lon": 107.81,
+     "lat": 12.3363889,
+     "alt_ft": 29000.0,
+     "spd_kt": 250.0,
+     "nguon": "SID PATMA 9D -- bang ma hoa (+FL290)",
+     "ke_thua_spd": true
+    }
+   ],
+   "nhanh_khoi_dau_da_bo": [
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     6.3
+    ],
+    [
+     "Mạch bay 3D / Initial climb RWY 25R",
+     11.6
+    ]
+   ],
+   "cung_luon_da_giu_dinh": [
+    {
+     "chang": "TS910",
+     "so_diem_kmz": 79,
+     "ti_le_mach_tren_thang": 1.83,
+     "so_dinh_giu": 18
+    }
+   ],
+   "goc_re_lon_nhat_do": 53.2,
+   "da_nang_theo_PDG_3_3": []
   }
  },
  "canh_bao": [
-  "SIA184T STAR VEPKI 9F: diem vao 11000 ft thap hon fix ke 13500 ft -> da KEP len de tranh leo tren STAR"
+  "HVN650T STAR VEPKI 9F: diem vao 11000 ft thap hon fix ke 13500 ft -> da KEP len de tranh leo tren STAR",
+  "VJC812T STAR VEPKI 9F: diem vao 11000 ft thap hon fix ke 13500 ft -> da KEP len de tranh leo tren STAR",
+  "HVN1858T STAR VEPKI 9F: diem vao 11000 ft thap hon fix ke 13500 ft -> da KEP len de tranh leo tren STAR",
+  "SIA184T STAR VEPKI 9F: diem vao 11000 ft thap hon fix ke 13500 ft -> da KEP len de tranh leo tren STAR",
+  "TGW306T STAR VEPKI 9F: diem vao 11000 ft thap hon fix ke 13500 ft -> da KEP len de tranh leo tren STAR",
+  "DADEM 9C: TS900 o 5.16 NM tu DER chi co 911 ft tren duong ve KMZ, thieu 137 ft so voi PDG 3,3 % -> DA NANG len 1048 ft (can_xac_nhan)",
+  "NIXIV 9C: TS900 o 5.16 NM tu DER chi co 473 ft tren duong ve KMZ, thieu 575 ft so voi PDG 3,3 % -> DA NANG len 1048 ft (can_xac_nhan)",
+  "NIXIV 9C: TS900 o 5.16 NM tu DER chi co 473 ft tren duong ve KMZ, thieu 575 ft so voi PDG 3,3 % -> DA NANG len 1048 ft (can_xac_nhan)",
+  "DADEM 9C: TS900 o 5.16 NM tu DER chi co 911 ft tren duong ve KMZ, thieu 137 ft so voi PDG 3,3 % -> DA NANG len 1048 ft (can_xac_nhan)",
+  "NIXIV 9C: TS900 o 5.16 NM tu DER chi co 473 ft tren duong ve KMZ, thieu 575 ft so voi PDG 3,3 % -> DA NANG len 1048 ft (can_xac_nhan)"
  ]
 }
