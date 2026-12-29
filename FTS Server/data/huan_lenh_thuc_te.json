@@ -220,40 +220,6 @@
    ]
   },
   {
-   "ma": "STANDBY",
-   "ten": "Chờ / nhắc lại / kiểm tra liên lạc",
-   "so_lan": 126,
-   "ty_le_tren_huan_lenh": 7.22,
-   "da_co_trong_nlu": false,
-   "ma_atwi": "SYSTEM_DEGRADED",
-   "mau_cau": [
-    {
-     "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
-    },
-    {
-     "nguyen_van": "BAV140 SAY AGAIN YOUR HEADING",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "STAND BY",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "STATION CALLING SAY AGAIN",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "VJC650 SAY AGAIN",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    }
-   ]
-  },
-  {
    "ma": "REPORT",
    "ten": "Yêu cầu báo cáo",
    "so_lan": 119,
@@ -526,6 +492,40 @@
    ]
   },
   {
+   "ma": "STANDBY",
+   "ten": "Chờ / hoãn lại (không phải sự cố)",
+   "so_lan": 79,
+   "ty_le_tren_huan_lenh": 4.52,
+   "da_co_trong_nlu": false,
+   "ma_atwi": null,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "STAND BY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC729 STANDBY MAINTAIN FL100",
+     "nguon": "2022/Chép ghi âm ACC EC 6 - VJC729 .docx"
+    },
+    {
+     "nguyen_van": "EVA383 DUE TO TERRAIN STAND BY",
+     "nguon": "2023/BAN CHEP GHI AM EVA383 tai DN APP 03.10.23.docx"
+    },
+    {
+     "nguyen_van": "JNA093 STAND BY CALL YOU BACK",
+     "nguon": "2023/BAN CHEP GHI JNA093.docx"
+    }
+   ]
+  },
+  {
    "ma": "SID_STAR",
    "ten": "Bám phương thức SID/STAR",
    "so_lan": 72,
@@ -692,6 +692,40 @@
     {
      "nguyen_van": "AAR755 DN TWR CONTINUE APPROACH RWY35R",
      "nguon": "2023/BẢN CHÉP GHI ÂM KAL461 DN TWR 13.4.23.docx"
+    }
+   ]
+  },
+  {
+   "ma": "RADIO_DEGRADED",
+   "ten": "Liên lạc suy giảm / phải nhắc lại",
+   "so_lan": 47,
+   "ty_le_tren_huan_lenh": 2.69,
+   "da_co_trong_nlu": false,
+   "ma_atwi": "SYSTEM_DEGRADED",
+   "mau_cau": [
+    {
+     "nguyen_van": "BAV140 SAY AGAIN YOUR HEADING",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "STATION CALLING SAY AGAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 SAY AGAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 HOLD POSSITION I SAY AGAIN HOLD POSSITION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC519 RADIO CHECK HOW DO YOU READ ME NOW",
+     "nguon": "2022/BẢN CHÉP GHI ÂM TAI DAN APP ngay 27.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC521 RADIO CHECK HOW DO YOU READ",
+     "nguon": "2022/BẢN CHÉP GHI ÂM TAI DAN APP ngay 27.6.2022.docx"
     }
    ]
   },
@@ -1374,14 +1408,14 @@
   "mot_luot_tinh_nhieu_ma": {
    "y_nghia": "Một lượt thoại khớp nhiều họ thì cộng vào TẤT CẢ mã tương ứng. Đơn giá ATWI tính theo TÁC VỤ chứ không theo lượt phát nên điều này không hẳn sai, nhưng nó phóng đại tổng số lần — chia cho `he_so_phong_dai` nếu muốn con số theo LƯỢT PHÁT.",
    "so_luot_theo_so_ma": {
-    "0": 350,
-    "1": 953,
-    "2": 353,
-    "3": 74,
-    "4": 16
+    "0": 400,
+    "1": 918,
+    "2": 351,
+    "3": 62,
+    "4": 15
    },
-   "so_luot_tu_2_ma_tro_len": 443,
-   "ty_le_tu_2_ma_tro_len": 25.4,
+   "so_luot_tu_2_ma_tro_len": 428,
+   "ty_le_tu_2_ma_tro_len": 24.5,
    "he_so_phong_dai": 1.39,
    "cap_ma_hay_di_cung": {
     "ALTITUDE_CHANGE + VECTOR_OR_DIRECT": 96,
@@ -1464,10 +1498,10 @@
       "tren_1_tau_bay": 0.068
      },
      "SYSTEM_DEGRADED": {
-      "tu_huan_lenh_tieng_anh": 50,
+      "tu_huan_lenh_tieng_anh": 11,
       "tu_hiep_dong_tieng_viet": 1,
-      "so_lan": 51,
-      "tren_1_tau_bay": 1.159
+      "so_lan": 12,
+      "tren_1_tau_bay": 0.273
      },
      "TRAFFIC_COUNT_MONITOR": {
       "tu_huan_lenh_tieng_anh": 114,
@@ -1534,10 +1568,10 @@
       "tren_1_tau_bay": 0.48
      },
      "SYSTEM_DEGRADED": {
-      "tu_huan_lenh_tieng_anh": 28,
+      "tu_huan_lenh_tieng_anh": 22,
       "tu_hiep_dong_tieng_viet": 0,
-      "so_lan": 28,
-      "tren_1_tau_bay": 1.12
+      "so_lan": 22,
+      "tren_1_tau_bay": 0.88
      },
      "TRAFFIC_COUNT_MONITOR": {
       "tu_huan_lenh_tieng_anh": 33,
@@ -1614,10 +1648,10 @@
       "tren_1_tau_bay": 0.267
      },
      "SYSTEM_DEGRADED": {
-      "tu_huan_lenh_tieng_anh": 29,
+      "tu_huan_lenh_tieng_anh": 13,
       "tu_hiep_dong_tieng_viet": 0,
-      "so_lan": 29,
-      "tren_1_tau_bay": 1.933
+      "so_lan": 13,
+      "tren_1_tau_bay": 0.867
      },
      "TRAFFIC_COUNT_MONITOR": {
       "tu_huan_lenh_tieng_anh": 23,
@@ -1701,12 +1735,6 @@
       "so_lan": 6,
       "tren_1_tau_bay": 1.0
      },
-     "SYSTEM_DEGRADED": {
-      "tu_huan_lenh_tieng_anh": 12,
-      "tu_hiep_dong_tieng_viet": 0,
-      "so_lan": 12,
-      "tren_1_tau_bay": 2.0
-     },
      "TRAFFIC_COUNT_MONITOR": {
       "tu_huan_lenh_tieng_anh": 20,
       "tu_hiep_dong_tieng_viet": 0,
@@ -1767,10 +1795,10 @@
       "tren_1_tau_bay": 0.167
      },
      "SYSTEM_DEGRADED": {
-      "tu_huan_lenh_tieng_anh": 7,
+      "tu_huan_lenh_tieng_anh": 1,
       "tu_hiep_dong_tieng_viet": 0,
-      "so_lan": 7,
-      "tren_1_tau_bay": 0.389
+      "so_lan": 1,
+      "tren_1_tau_bay": 0.056
      },
      "VECTOR_OR_DIRECT": {
       "tu_huan_lenh_tieng_anh": 26,

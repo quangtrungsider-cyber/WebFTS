@@ -1,0 +1,722 @@
+{
+ "mo_ta": "ƯỚC LƯỢNG BỔ SUNG cho vị trí trực ACC. Phơi nhiễm (số tàu bay) lấy từ bản chạy track-based — vệt bay thật. Suất tác vụ lấy từ thoại điều hành bay thật. Chỉ bổ sung những mã mà đường track KHÔNG sinh ra được. KHÔNG sửa và KHÔNG thay con số chính thức.",
+ "sinh_boi": "FTS Server/tools/tai_acc_bo_sung_tu_thoai.py",
+ "nguon": {
+  "phoi_nhiem": "../../../results/atwi_thang11/2026-11-29/atwi_chi_so_thanh_phan.json",
+  "chuoi_cua_so": "../../../results/atwi_thang11/2026-11-29/atwi_timeseries_by_unit.csv",
+  "suat_thoai": "FTS Server/data/huan_lenh_thuc_te.json",
+  "mo_hinh": "atwi-model-vietnam-default-draft"
+ },
+ "tham_so": {
+  "ngay": "2026-11-29",
+  "cua_so_giay": 300.0
+ },
+ "ma_track_da_phu_khong_bo_sung": [
+  "ALTITUDE_CHANGE",
+  "CONFLICT_CHECK",
+  "HANDOFF_COORD",
+  "SPEED_CONTROL",
+  "STCA_RESPONSE",
+  "SURV_SCAN",
+  "TRAFFIC_COUNT_MONITOR",
+  "VECTOR_OR_DIRECT"
+ ],
+ "suat_thoai_acc": {
+  "CROSS_SECTOR_COORD": 0.467,
+  "MILITARY_COORD": 0.467,
+  "SYSTEM_DEGRADED": 0.867,
+  "WEATHER_DEVIATION": 0.667
+ },
+ "han_che": [
+  "Đây là ƯỚC LƯỢNG, không phải phép đo. Suất thoại trích từ hồ sơ điều tra sự cố — KHÔNG phải mẫu ngẫu nhiên của khai thác bình thường, nên SYSTEM_DEGRADED và WEATHER_DEVIATION nhiều khả năng cao hơn ngày thường.",
+  "Mẫu số suất ACC chỉ 15 tàu bay phân biệt trên 23 tệp. Mẫu nhỏ; riêng `CROSS_SECTOR_COORD` và `MILITARY_COORD` mỗi mã chỉ dựa trên 7 lượt hiệp đồng tiếng Việt.",
+  "Mọi `baseEffortSec` đều ở mức `evidenceLevel: assumed`. Nhân một suất đo được với một đơn giá giả định thì tích vẫn là giả định.",
+  "Phép rải theo cửa sổ dùng tỷ trọng số tàu bay làm khoá phân bổ — giả định rằng hiệp đồng và xử lý thời tiết đông hơn khi đông tàu bay. Nó giữ nguyên TỔNG ngày nên cột `toan_cuoc` không phụ thuộc giả định này; chỉ cột `dinh` mới phụ thuộc.",
+  "`CROSS_SECTOR_COORD` vốn KHÔNG có khoá trong `window_counts` của `atwi_analyzer.py` (đã ghi ở tinh_atwi_moi_co_so.py:2471, docs/ATWI_ASSESSMENT_THANG11.md:580 và docs/PLC_AIDC_RA_SOAT.md:742). Tệp này KHÔNG vá chỗ đó — chỉ ước lượng bên ngoài.",
+  "`HANDOFF_COORD` KHÔNG được bổ sung: đường track đo nó bằng số lần chuyển giao phân khu thật. Cộng suất thoại vào là tính hai lần."
+ ],
+ "theo_vi_tri": [
+  {
+   "don_vi": "VVHN-4",
+   "vi_tri": "pos-vvhn-pk4-plc",
+   "ten": "ACC Hà Nội — Phân khu 4 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 1063,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 30.56,
+   "ATWI_chinh_thuc_dinh": 105.38,
+   "ATWI_bo_sung_toan_cuoc": 36.19,
+   "ATWI_bo_sung_dinh": 94.12,
+   "ATWI_uoc_luong_toan_cuoc": 66.75,
+   "ATWI_uoc_luong_dinh": 220.81,
+   "giay_bo_sung": 41904.5,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 496.4,
+     "don_gia_giay": 18.0,
+     "giay": 8935.6
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 496.4,
+     "don_gia_giay": 20.0,
+     "giay": 9928.4
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 921.6,
+     "don_gia_giay": 25.0,
+     "giay": 23040.5
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHN-4",
+   "vi_tri": "pos-vvhn-pk4-ec",
+   "ten": "ACC Hà Nội — Phân khu 4 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 1063,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 42.78,
+   "ATWI_chinh_thuc_dinh": 155.22,
+   "ATWI_bo_sung_toan_cuoc": 12.25,
+   "ATWI_bo_sung_dinh": 31.85,
+   "ATWI_uoc_luong_toan_cuoc": 55.03,
+   "ATWI_uoc_luong_dinh": 158.54,
+   "giay_bo_sung": 14180.4,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 709.0,
+     "don_gia_giay": 20.0,
+     "giay": 14180.4
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-1",
+   "vi_tri": "pos-vvhm-pk1-plc",
+   "ten": "ACC Hồ Chí Minh — Phân khu 1 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 787,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 25.33,
+   "ATWI_chinh_thuc_dinh": 98.62,
+   "ATWI_bo_sung_toan_cuoc": 26.79,
+   "ATWI_bo_sung_dinh": 71.6,
+   "ATWI_uoc_luong_toan_cuoc": 52.12,
+   "ATWI_uoc_luong_dinh": 151.38,
+   "giay_bo_sung": 31024.3,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 367.5,
+     "don_gia_giay": 18.0,
+     "giay": 6615.5
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 367.5,
+     "don_gia_giay": 20.0,
+     "giay": 7350.6
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 682.3,
+     "don_gia_giay": 25.0,
+     "giay": 17058.2
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-2",
+   "vi_tri": "pos-vvhm-pk2-plc",
+   "ten": "ACC Hồ Chí Minh — Phân khu 2 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 772,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 24.96,
+   "ATWI_chinh_thuc_dinh": 98.62,
+   "ATWI_bo_sung_toan_cuoc": 26.28,
+   "ATWI_bo_sung_dinh": 77.41,
+   "ATWI_uoc_luong_toan_cuoc": 51.24,
+   "ATWI_uoc_luong_dinh": 156.09,
+   "giay_bo_sung": 30433.0,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 360.5,
+     "don_gia_giay": 18.0,
+     "giay": 6489.4
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 360.5,
+     "don_gia_giay": 20.0,
+     "giay": 7210.5
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 669.3,
+     "don_gia_giay": 25.0,
+     "giay": 16733.1
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHN-3",
+   "vi_tri": "pos-vvhn-pk3-plc",
+   "ten": "ACC Hà Nội — Phân khu 3 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 796,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 22.51,
+   "ATWI_chinh_thuc_dinh": 82.55,
+   "ATWI_bo_sung_toan_cuoc": 27.1,
+   "ATWI_bo_sung_dinh": 76.91,
+   "ATWI_uoc_luong_toan_cuoc": 49.61,
+   "ATWI_uoc_luong_dinh": 139.9,
+   "giay_bo_sung": 31379.1,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 371.7,
+     "don_gia_giay": 18.0,
+     "giay": 6691.2
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 371.7,
+     "don_gia_giay": 20.0,
+     "giay": 7434.6
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 690.1,
+     "don_gia_giay": 25.0,
+     "giay": 17253.3
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-3",
+   "vi_tri": "pos-vvhm-pk3-plc",
+   "ten": "ACC Hồ Chí Minh — Phân khu 3 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 654,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 21.82,
+   "ATWI_chinh_thuc_dinh": 79.48,
+   "ATWI_bo_sung_toan_cuoc": 22.26,
+   "ATWI_bo_sung_dinh": 62.88,
+   "ATWI_uoc_luong_toan_cuoc": 44.08,
+   "ATWI_uoc_luong_dinh": 145.47,
+   "giay_bo_sung": 25781.3,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 305.4,
+     "don_gia_giay": 18.0,
+     "giay": 5497.5
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 305.4,
+     "don_gia_giay": 20.0,
+     "giay": 6108.4
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 567.0,
+     "don_gia_giay": 25.0,
+     "giay": 14175.5
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-5",
+   "vi_tri": "pos-vvhm-pk5-plc",
+   "ten": "ACC Hồ Chí Minh — Phân khu 5 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 510,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 24.02,
+   "ATWI_chinh_thuc_dinh": 75.83,
+   "ATWI_bo_sung_toan_cuoc": 17.36,
+   "ATWI_bo_sung_dinh": 38.36,
+   "ATWI_uoc_luong_toan_cuoc": 41.38,
+   "ATWI_uoc_luong_dinh": 105.09,
+   "giay_bo_sung": 20104.7,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 238.2,
+     "don_gia_giay": 18.0,
+     "giay": 4287.1
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 238.2,
+     "don_gia_giay": 20.0,
+     "giay": 4763.4
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 442.2,
+     "don_gia_giay": 25.0,
+     "giay": 11054.2
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHN-2",
+   "vi_tri": "pos-vvhn-pk2-plc",
+   "ten": "ACC Hà Nội — Phân khu 2 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 533,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 17.43,
+   "ATWI_chinh_thuc_dinh": 64.53,
+   "ATWI_bo_sung_toan_cuoc": 18.14,
+   "ATWI_bo_sung_dinh": 54.14,
+   "ATWI_uoc_luong_toan_cuoc": 35.57,
+   "ATWI_uoc_luong_dinh": 133.89,
+   "giay_bo_sung": 21011.4,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 248.9,
+     "don_gia_giay": 18.0,
+     "giay": 4480.4
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 248.9,
+     "don_gia_giay": 20.0,
+     "giay": 4978.2
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 462.1,
+     "don_gia_giay": 25.0,
+     "giay": 11552.8
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-3",
+   "vi_tri": "pos-vvhm-pk3-ec",
+   "ten": "ACC Hồ Chí Minh — Phân khu 3 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 654,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 25.82,
+   "ATWI_chinh_thuc_dinh": 101.83,
+   "ATWI_bo_sung_toan_cuoc": 7.53,
+   "ATWI_bo_sung_dinh": 21.28,
+   "ATWI_uoc_luong_toan_cuoc": 33.35,
+   "ATWI_uoc_luong_dinh": 105.85,
+   "giay_bo_sung": 8724.4,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 436.2,
+     "don_gia_giay": 20.0,
+     "giay": 8724.4
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-2",
+   "vi_tri": "pos-vvhm-pk2-ec",
+   "ten": "ACC Hồ Chí Minh — Phân khu 2 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 772,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 21.83,
+   "ATWI_chinh_thuc_dinh": 83.4,
+   "ATWI_bo_sung_toan_cuoc": 8.89,
+   "ATWI_bo_sung_dinh": 26.2,
+   "ATWI_uoc_luong_toan_cuoc": 30.72,
+   "ATWI_uoc_luong_dinh": 111.77,
+   "giay_bo_sung": 10298.5,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 514.9,
+     "don_gia_giay": 20.0,
+     "giay": 10298.5
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHN-2",
+   "vi_tri": "pos-vvhn-pk2-ec",
+   "ten": "ACC Hà Nội — Phân khu 2 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 533,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 24.44,
+   "ATWI_chinh_thuc_dinh": 120.6,
+   "ATWI_bo_sung_toan_cuoc": 6.14,
+   "ATWI_bo_sung_dinh": 18.32,
+   "ATWI_uoc_luong_toan_cuoc": 30.58,
+   "ATWI_uoc_luong_dinh": 102.55,
+   "giay_bo_sung": 7110.2,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 355.5,
+     "don_gia_giay": 20.0,
+     "giay": 7110.2
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-7",
+   "vi_tri": "pos-vvhm-pk7-plc",
+   "ten": "ACC Hồ Chí Minh — Phân khu 7 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 514,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 11.53,
+   "ATWI_chinh_thuc_dinh": 51.57,
+   "ATWI_bo_sung_toan_cuoc": 17.5,
+   "ATWI_bo_sung_dinh": 71.18,
+   "ATWI_uoc_luong_toan_cuoc": 29.03,
+   "ATWI_uoc_luong_dinh": 114.42,
+   "giay_bo_sung": 20262.4,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 240.0,
+     "don_gia_giay": 18.0,
+     "giay": 4320.7
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 240.0,
+     "don_gia_giay": 20.0,
+     "giay": 4800.8
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 445.6,
+     "don_gia_giay": 25.0,
+     "giay": 11140.9
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-5",
+   "vi_tri": "pos-vvhm-pk5-ec",
+   "ten": "ACC Hồ Chí Minh — Phân khu 5 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 510,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 23.05,
+   "ATWI_chinh_thuc_dinh": 77.04,
+   "ATWI_bo_sung_toan_cuoc": 5.88,
+   "ATWI_bo_sung_dinh": 12.98,
+   "ATWI_uoc_luong_toan_cuoc": 28.93,
+   "ATWI_uoc_luong_dinh": 79.71,
+   "giay_bo_sung": 6803.4,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 340.2,
+     "don_gia_giay": 20.0,
+     "giay": 6803.4
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHN-1",
+   "vi_tri": "pos-vvhn-pk1-ec",
+   "ten": "ACC Hà Nội — Phân khu 1 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 475,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 22.49,
+   "ATWI_chinh_thuc_dinh": 99.91,
+   "ATWI_bo_sung_toan_cuoc": 5.47,
+   "ATWI_bo_sung_dinh": 18.14,
+   "ATWI_uoc_luong_toan_cuoc": 27.96,
+   "ATWI_uoc_luong_dinh": 83.28,
+   "giay_bo_sung": 6336.5,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 316.8,
+     "don_gia_giay": 20.0,
+     "giay": 6336.5
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-1",
+   "vi_tri": "pos-vvhm-pk1-ec",
+   "ten": "ACC Hồ Chí Minh — Phân khu 1 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 787,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 18.25,
+   "ATWI_chinh_thuc_dinh": 65.43,
+   "ATWI_bo_sung_toan_cuoc": 9.07,
+   "ATWI_bo_sung_dinh": 24.23,
+   "ATWI_uoc_luong_toan_cuoc": 27.32,
+   "ATWI_uoc_luong_dinh": 104.01,
+   "giay_bo_sung": 10498.6,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 524.9,
+     "don_gia_giay": 20.0,
+     "giay": 10498.6
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHN-1",
+   "vi_tri": "pos-vvhn-pk1-plc",
+   "ten": "ACC Hà Nội — Phân khu 1 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 475,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 11.04,
+   "ATWI_chinh_thuc_dinh": 46.38,
+   "ATWI_bo_sung_toan_cuoc": 16.17,
+   "ATWI_bo_sung_dinh": 53.59,
+   "ATWI_uoc_luong_toan_cuoc": 27.21,
+   "ATWI_uoc_luong_dinh": 116.37,
+   "giay_bo_sung": 18725.0,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 221.8,
+     "don_gia_giay": 18.0,
+     "giay": 3992.9
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 221.8,
+     "don_gia_giay": 20.0,
+     "giay": 4436.5
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 411.8,
+     "don_gia_giay": 25.0,
+     "giay": 10295.6
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHN-3",
+   "vi_tri": "pos-vvhn-pk3-ec",
+   "ten": "ACC Hà Nội — Phân khu 3 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 796,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 17.98,
+   "ATWI_chinh_thuc_dinh": 76.7,
+   "ATWI_bo_sung_toan_cuoc": 9.17,
+   "ATWI_bo_sung_dinh": 26.03,
+   "ATWI_uoc_luong_toan_cuoc": 27.15,
+   "ATWI_uoc_luong_dinh": 95.65,
+   "giay_bo_sung": 10618.6,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 530.9,
+     "don_gia_giay": 20.0,
+     "giay": 10618.6
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-4",
+   "vi_tri": "pos-vvhm-pk4-plc",
+   "ten": "ACC Hồ Chí Minh — Phân khu 4 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 370,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 12.18,
+   "ATWI_chinh_thuc_dinh": 59.97,
+   "ATWI_bo_sung_toan_cuoc": 12.6,
+   "ATWI_bo_sung_dinh": 47.72,
+   "ATWI_uoc_luong_toan_cuoc": 24.78,
+   "ATWI_uoc_luong_dinh": 98.91,
+   "giay_bo_sung": 14585.8,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 172.8,
+     "don_gia_giay": 18.0,
+     "giay": 3110.2
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 172.8,
+     "don_gia_giay": 20.0,
+     "giay": 3455.8
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 320.8,
+     "don_gia_giay": 25.0,
+     "giay": 8019.8
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-6",
+   "vi_tri": "pos-vvhm-pk6-ec",
+   "ten": "ACC Hồ Chí Minh — Phân khu 6 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 266,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 17.61,
+   "ATWI_chinh_thuc_dinh": 69.51,
+   "ATWI_bo_sung_toan_cuoc": 3.06,
+   "ATWI_bo_sung_dinh": 11.32,
+   "ATWI_uoc_luong_toan_cuoc": 20.67,
+   "ATWI_uoc_luong_dinh": 62.58,
+   "giay_bo_sung": 3548.4,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 177.4,
+     "don_gia_giay": 20.0,
+     "giay": 3548.4
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-6",
+   "vi_tri": "pos-vvhm-pk6-plc",
+   "ten": "ACC Hồ Chí Minh — Phân khu 6 (PLC)",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 266,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 10.66,
+   "ATWI_chinh_thuc_dinh": 45.4,
+   "ATWI_bo_sung_toan_cuoc": 9.06,
+   "ATWI_bo_sung_dinh": 33.46,
+   "ATWI_uoc_luong_toan_cuoc": 19.72,
+   "ATWI_uoc_luong_dinh": 84.72,
+   "giay_bo_sung": 10486.0,
+   "tac_vu_bo_sung": {
+    "CROSS_SECTOR_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 124.2,
+     "don_gia_giay": 18.0,
+     "giay": 2236.0
+    },
+    "MILITARY_COORD": {
+     "suat_tren_1_tau_bay": 0.467,
+     "so_lan_uoc_luong": 124.2,
+     "don_gia_giay": 20.0,
+     "giay": 2484.4
+    },
+    "SYSTEM_DEGRADED": {
+     "suat_tren_1_tau_bay": 0.867,
+     "so_lan_uoc_luong": 230.6,
+     "don_gia_giay": 25.0,
+     "giay": 5765.5
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-7",
+   "vi_tri": "pos-vvhm-pk7-ec",
+   "ten": "ACC Hồ Chí Minh — Phân khu 7 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 514,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 13.75,
+   "ATWI_chinh_thuc_dinh": 71.09,
+   "ATWI_bo_sung_toan_cuoc": 5.92,
+   "ATWI_bo_sung_dinh": 24.09,
+   "ATWI_uoc_luong_toan_cuoc": 19.67,
+   "ATWI_uoc_luong_dinh": 72.56,
+   "giay_bo_sung": 6856.8,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 342.8,
+     "don_gia_giay": 20.0,
+     "giay": 6856.8
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  },
+  {
+   "don_vi": "VVHM-4",
+   "vi_tri": "pos-vvhm-pk4-ec",
+   "ten": "ACC Hồ Chí Minh — Phân khu 4 (EC)",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "so_tau_bay_ngay": 370,
+   "so_cua_so": 386,
+   "ATWI_chinh_thuc_toan_cuoc": 8.13,
+   "ATWI_chinh_thuc_dinh": 42.4,
+   "ATWI_bo_sung_toan_cuoc": 4.26,
+   "ATWI_bo_sung_dinh": 16.15,
+   "ATWI_uoc_luong_toan_cuoc": 12.39,
+   "ATWI_uoc_luong_dinh": 67.34,
+   "giay_bo_sung": 4935.8,
+   "tac_vu_bo_sung": {
+    "WEATHER_DEVIATION": {
+     "suat_tren_1_tau_bay": 0.667,
+     "so_lan_uoc_luong": 246.8,
+     "don_gia_giay": 20.0,
+     "giay": 4935.8
+    }
+   },
+   "ma_khai_ma_khong_co_suat_thoai": []
+  }
+ ]
+}
