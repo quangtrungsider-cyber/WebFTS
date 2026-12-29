@@ -28,8 +28,12 @@ ngay 06/10/2026 cua Cong ty Quan ly bay mien Nam" (nguoi dung cung cap):
      Kinh do 112.638333 thi khop voi hinh (lech ~1.8 NM, trong sai so ve tay).
      Vi do cu de ho mot nem 1 030 km2 khong thuoc 5A lan 5B.
 
-  3. 5A.1 thieu EXOTO. Phu luc I tr.9: bien bac PK5 la "... DONDA - EXOTO -
-     D05", khong phai D05 noi thang toi DONDA.
+  3. (DA RUT LAI 29/12/2026) Co mot luc them EXOTO vao 5A.1, vien dan BC 3354
+     Phu luc I tr.9 "... DONDA - EXOTO - D05". SAI: doan van do ta Phan khu 5
+     HIEN HANH, khong phai 5A.1 du thao. Phu luc 8 tr.71 ta 5A.1 la "D05 -
+     doan duong bay toi diem DONDA tren duong bay M771 duoc uy quyen cho ACC
+     Ho Chi Minh dieu hanh - D29 - P07 - P08 - P09 - D21 - VIMUT - D05" --
+     KHONG co EXOTO. Da bo lai.
 
 LUU Y nguoc lai: DONDA = 14.703333N / 112.021667E va goc 114E x 14d42'12"B
 la DUNG. Lop KMZ 2026.04.20 (feature VATM_000601 trong chinh file nay) ghi
@@ -125,13 +129,15 @@ SECTORS = [
     {
         "id": "PK5NEW_5A1",
         "name": "SECTOR 5A.1 (PK5 New - du thao)",
-        "points": ["D05", "EXOTO", "DONDA", "D29", "P07", "P08", "P09", "D21", "VIMUT"],
+        "points": ["D05", "DONDA", "D29", "P07", "P08", "P09", "D21", "VIMUT"],
         "vert_lo": 0, "vert_lo_uom": "GND", "vert_hi": 460,
         "caveat": (
-            "Bien bac D05-EXOTO-DONDA lay theo BC 3354 Phu luc I tr.9 (bien bac "
-            "PK5 hien hanh); doan DONDA-D29 chay doc vi tuyen 14d42'12\"B. Tru "
-            "vung trach nhiem APP Cam Ranh, TWR Tuy Hoa va TWR Phu Cat (moi) "
-            "chua duoc tru ra khoi polygon."
+            "Doan D05-DONDA trong du thao la doan duong bay toi DONDA tren duong "
+            "bay M771 (uy quyen cho ACC HCM dieu hanh), khong phai duong thang; "
+            "o day ve THANG giua 2 diem vi thieu danh sach diem trung gian tren "
+            "M771. Doan DONDA-D29 chay doc vi tuyen 14d42'12\"B. Tru vung trach "
+            "nhiem APP Cam Ranh, TWR Tuy Hoa va TWR Phu Cat (moi) chua duoc tru "
+            "ra khoi polygon."
         ),
     },
     {

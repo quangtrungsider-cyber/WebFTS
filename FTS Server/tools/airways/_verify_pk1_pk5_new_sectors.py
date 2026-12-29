@@ -9,6 +9,9 @@ Toan bo toa do moc duoi day duoc go lai tu van ban goc:
                 -- danh sach toa do bien FIR Ho Chi Minh
   [BC3354-I-9]  Phu luc I tr.9 -- mo ta Phan khu 5 hien hanh
   [BC3354-III]  Phu luc III tr.30 -- bang ranh gioi cac phan khu moi
+  [PL8-71]      "Phu luc 8 - Du thao so do phan chia vung troi moi" tr.71
+                -- dinh nghia 5A.1 / 5A.2 / 5A.3 / 5B (nguon day du nhat,
+                Phu luc III cua BC 3354 de TRONG o ca 5A)
   [AIP-ENR33]   AIP VN ENR 3.3 (vietnam_ats_route_points.csv) -- OSIXA,
                 UDOSI, EXOTO, VIMUT, RUTIT
 
@@ -88,7 +91,7 @@ VANH_VAN_BAN = {
     "PK1NEW_1B2": ["DN4", "VIMUT", "D21", "P09", "P12"],
     "PK5NEW_5A2": ["DN4", "VIMUT", "D21", "P09", "P12"],
     "PK5NEW_5A3": ["DN4", "P12", "P09", "P08", "P07", "P11", "P06", "RUTIT", "P05", "P01"],
-    "PK5NEW_5A1": ["D05", "EXOTO", "DONDA", "D29", "P07", "P08", "P09", "D21", "VIMUT"],
+    "PK5NEW_5A1": ["D05", "DONDA", "D29", "P07", "P08", "P09", "D21", "VIMUT"],
     "PK5NEW_5B": ["D29", "P07", "P11", "OSIXA", "UDOSI", "D08", "FIR_SE", "FIR_NE"],
 }
 
