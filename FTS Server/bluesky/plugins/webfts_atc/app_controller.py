@@ -51,6 +51,7 @@ from .flight_state import Loai, Pha
 from .hazard_manager import SoVungNguyHiem
 from .holding_stack import HoldingStack
 from .orbit import BoOrbit
+from .weather_swing import BoDoiDauVIThoiTiet
 from .reroute_solver import BoGiaiDinhTuyen
 from .runway_swing import BoDoiChieuCHC
 from .safety_net import GiamSatChot, LuoiAnToan
@@ -85,6 +86,9 @@ class AppController(CongPhatLenh):
         #: M3 tầng 3 — Orbit 360°. Đặt SAU `vung_nguy_hiem` vì nó hỏi sổ này
         #: để biết đường tròn có chạm vùng cấm hay ổ mây nào không.
         self.orbit = BoOrbit(self)
+        #: CT4 — xét đổi đầu CHC khi mây chắn trục tiếp cận cuối. Chỉ QUYẾT
+        #: ĐỊNH; phần thi hành nằm ở `_ct4_xet_doi_dau` dưới đây.
+        self.doi_dau_may = BoDoiDauVIThoiTiet()
         #: Tránh SUA/FUA hai tầng. Cũng đặt SAU `vung_nguy_hiem` — tầng 2 hỏi
         #: sổ này cho từng đoạn bay, tầng 1 hỏi nó xem vùng nào đang bật.
         self.tranh_sua = BoGiaiDinhTuyen(self)
@@ -219,6 +223,68 @@ class AppController(CongPhatLenh):
     # cổng phát lệnh: cooldown + hysteresis + luật cứng TC-20
     # ------------------------------------------------------------------
 
+    # ------------------------------------------------------------------
+    # CT4 — đổi đầu CHC khi mây chắn trục tiếp cận cuối
+    # ------------------------------------------------------------------
+
+    def _truc_cuoi_thong(self, ma_cfg: str) -> bool:
+        """Trục `IF → ngưỡng` của cấu hình đó có thông không?
+
+        Đo trên chính đoạn IF→ngưỡng chứ không phải quanh sân: CT4 nói về
+        **trục tiếp cận cuối**, còn mây nằm chệch ra ngoài thì đã có lớp tránh
+        ngang lo. Hỏi sổ vùng dùng chung nên vùng cấm cũng tính — một trục bị
+        vùng cấm chắn thì đúng là không hạ được, dù cách xử lý là việc khác.
+        """
+        so = getattr(self, "vung_nguy_hiem", None)
+        if so is None:
+            return True
+        truc = self.truc_cua_cfg(ma_cfg)
+        ten_if = self.ten_if_cua_cfg(ma_cfg)
+        model = self.atc.model
+        if truc is None or not ten_if or model is None:
+            return True                      # thiếu hình học thì KHÔNG kết luận
+        p = model.lo_diem(ten_if)
+        if p is None:
+            return True
+        return so.duong_thong(p.lat, p.lon, truc.lat, truc.lon, None)
+
+    def _ct4_xet_doi_dau(self, t_sim: float, anh: dict[str, tv.TauBay]) -> None:
+        """Một lượt xét CT4. Chỉ đổi khi `weather_swing` cho phép.
+
+        VÌ SAO KHÔNG TỰ ĐỊNH NGHĨA "ĐẦU ĐỐI DIỆN": ghép cứng C1↔C2 là bịa —
+        VVLT có tới C1..C4 và hồ sơ luật không nêu phép ghép nào. Thay vào đó
+        thử MỌI cấu hình khác và lấy cái đầu tiên có trục thông; nếu không có
+        cái nào thì `weather_swing` tự từ chối với lý do "đầu đối diện cũng bị
+        chắn".
+        """
+        atc = self.atc
+        model = atc.model
+        if model is None or self.swing.dang_doi_chieu:
+            return
+        hien = atc.cau_hinh_chc
+        khac = [c for c in (model.danh_sach_cau_hinh or ()) if c != hien]
+        if not khac:
+            return
+        ung = next((c for c in khac if self._truc_cuoi_thong(c)), khac[0])
+
+        so = getattr(self, "vung_nguy_hiem", None)
+        q = self.doi_dau_may.xet(
+            t_sim, hien, ung,
+            truc_thong=self._truc_cuoi_thong,
+            co_may=lambda: bool(so is not None and so.vung_bat("CB")),
+        )
+        if not q.nen_doi:
+            return
+        ok, thong_diep = self.swing.yeu_cau(q.cfg_moi, False, t_sim, anh)
+        self.ghi_su_kien(
+            t_sim, "", "RWY_SWING", q.cfg_moi,
+            f"CT4 {q.ly_do} → {'đã yêu cầu đổi' if ok else 'bị từ chối'}: {thong_diep}",
+        )
+        if ok:
+            # `da_doi` CHỈ gọi khi `swing` nhận — nếu không, đồng hồ nguội sẽ
+            # chặn mọi lần thử sau trong 120 s dù chưa đổi được gì.
+            self.doi_dau_may.da_doi(t_sim)
+
     def tick(self, t_sim: float, anh: dict[str, tv.TauBay]) -> None:
         """Một lượt điều hành. Thứ tự ưu tiên: M5 → SWING → M4 → M1 → M3.
 
@@ -234,6 +300,7 @@ class AppController(CongPhatLenh):
         Xem `command_gate.dong_bo_co_waypoint_cuoi`.
         """
         self.dong_bo_co_waypoint_cuoi()
+        self._ct4_xet_doi_dau(t_sim, anh)
         nhom = self.swing.phan_nhom(anh)
         if not nhom:
             return

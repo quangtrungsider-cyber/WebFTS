@@ -47,7 +47,7 @@ from .control_params import (
     VECTOR_TOI_DA_S,
 )
 from .orbit import TON_CUNG_NHANH_VAO_CHO
-from .reroute_solver import NHAN, loai_vung_chan, nhan_cua
+from .reroute_solver import loai_vung_chan, nhan_cua
 
 
 def _ke(x: float, a: float, b: float) -> float:

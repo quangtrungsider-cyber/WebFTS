@@ -586,8 +586,18 @@ class WebftsAtc(core.Entity):
             s = "OFF"
         elif s in ("VANG", "DO", "VÀNG", "ĐỎ"):
             s = "ON"
+        # `AVOID` = bật VÀ ép tầng 2 tránh hình học, bất kể hạng P/R/D. Dành cho
+        # NOTAM nói một vùng hạn chế lần này KHÔNG hiệp đồng được. Làm bằng một
+        # trạng thái thứ ba thay vì thêm tham số thứ sáu: nó thuộc về cùng một
+        # câu hỏi ("vùng này đang thế nào"), và đọc trong `.scn` cũng rõ nghĩa.
+        ep_tranh: bool | None = None
+        if s in ("AVOID", "TRANH"):
+            s, ep_tranh = "ON", True
         if s not in ("ON", "OFF"):
-            return False, f"Trạng thái {state!r} không hợp lệ. Dùng ON hoặc OFF."
+            return False, (
+                f"Trạng thái {state!r} không hợp lệ. Dùng ON, OFF hoặc AVOID "
+                "(AVOID = bật và ÉP tránh hình học kể cả với vùng hạn chế)."
+            )
 
         # Quy ước "bỏ qua" của lệnh stack: -1 (giống `sep` của `VATC_ON`). Dùng
         # None ở tầng trong để phân biệt "không đặt" với "đặt bằng 0" — sàn 0 ft
@@ -632,6 +642,7 @@ class WebftsAtc(core.Entity):
                     z, s == "ON",
                     t_sim=float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0),
                     buffer_nm=bien, san_ft=san, tran_ft=tran,
+                    tranh_hinh_hoc=ep_tranh,
                 )
                 if not da_dat:
                     # `dat_trang_thai` chỉ trả False ở đây khi dải cao tự mâu
@@ -680,6 +691,24 @@ class WebftsAtc(core.Entity):
                         f"   ĐÃ GỠ cờ tránh-ngang: {z} nay chỉ chắn dải cao trên, "
                         "các mực bay ngoài dải sẽ KHÔNG còn phải vòng tránh."
                     )
+                # "ON" một mình KHÔNG đủ nghĩa: vùng hạn chế bật lên thì tầng 2
+                # vẫn không bẻ hướng. Nói thẳng ra, nếu không người trực tưởng
+                # đã có phép tránh mà thực tế không có.
+                if v is not None and s == "ON":
+                    h = so.hang(z)
+                    ten_hang = {"P": "CẤM bay", "R": "HẠN CHẾ (hiệp đồng)",
+                                "D": "NGUY HIỂM"}.get(h, "không rõ hạng")
+                    if v.tranh_hinh_hoc:
+                        dong.append(
+                            f"   Hạng {h or '?'} — {ten_hang}: tầng 2 SẼ vòng tránh."
+                        )
+                    else:
+                        dong.append(
+                            f"   Hạng {h or '?'} — {ten_hang}: tầng 2 KHÔNG vòng "
+                            f"tránh (đo trên vết thật: 18/45 chuyến bay xuyên "
+                            f"VVR19 khi vùng hoạt động). Chỉ đổi phương thức. "
+                            f"NOTAM cấm hẳn thì dùng `VATC_FUA {z},AVOID`."
+                        )
             else:
                 dong.append(
                     f"   CẢNH BÁO: {z} không có trong sổ vùng nguy hiểm — "
@@ -760,10 +789,17 @@ class WebftsAtc(core.Entity):
         if cu is None:
             return False, f"[webfts_atc] Không có ổ mây {ma!r}."
         t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        # PHẢI truyền `loai=cu.loai`: `them_cb` dựng LẠI vùng từ đầu và mặc định
+        # `loai="CB"`, nên dời một vùng hình tròn loại `PRD` sẽ âm thầm biến nó
+        # thành ổ mây — nhãn lật từ `MIL_AVOID` sang `WX_AVOID` và ATWI đếm sang
+        # mã khác. Đúng kiểu hỏng mà lớp nhãn theo loại vừa sinh ra để chặn
+        # ("tròn ≠ mây"); chỗ này sót lại vì `VATC_CB_MOVE` dựng lại chứ không
+        # sửa tại chỗ.
         so.them_cb(
             ma, lat, lon, radius if radius > 0 else cu.ban_kinh_nm,
             tran_fl=cu.gioi_han.tran_ft / 100.0, san_ft=cu.gioi_han.san_ft,
             buffer_nm=cu.buffer_nm, muc_do=cu.ten, t_sim=t_sim,
+            loai=cu.loai,
         )
         return True, f"[webfts_atc] Đã dời {ma} tới {lat:.4f},{lon:.4f}."
 

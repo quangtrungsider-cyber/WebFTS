@@ -396,6 +396,78 @@ def test_vatc_fua_vung_chi_co_ten_bao_ro_bo_qua_dai_cao(vatc):
     assert "BỊ BỎ QUA" in msg
 
 
+def test_vatc_fua_vung_han_che_ON_khong_bi_tang_2_chan(vatc):
+    """`VVR19,ON` phải bật vùng NHƯNG không bẻ hướng — và nói rõ điều đó.
+
+    Quyết định 29/12/2026 dựa trên vết thật: 18/45 chuyến bay xuyên VVR19
+    (Biên Hoà) khi vùng hoạt động, còn 0/45 chuyến vào vùng cấm VVP4.
+    """
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ok, msg = vatc.vatc_fua("VVR19", "ON")
+    assert ok
+    v = so.lay("VVR19")
+    lat, lon = v.tam_xap_xi()
+    assert so.dang_bat("VVR19") is True, "vùng phải được bật"
+    assert so.duong_thong(lat, lon, lat, lon, 10000.0), "hạn chế mà vẫn chặn"
+    assert "KHÔNG vòng" in msg and "AVOID" in msg
+
+
+def test_vatc_fua_AVOID_ep_tranh_vung_han_che(vatc):
+    """`VVR19,AVOID` = bật VÀ ép tránh hình học (NOTAM cấm hẳn lần này)."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ok, msg = vatc.vatc_fua("VVR19", "AVOID")
+    assert ok, msg
+    v = so.lay("VVR19")
+    lat, lon = v.tam_xap_xi()
+    assert so.dang_bat("VVR19") is True
+    assert not so.duong_thong(lat, lon, lat, lon, 10000.0), "AVOID mà vẫn lọt"
+    assert "SẼ vòng tránh" in msg
+    # `AVOID` phải ghi `trang_thai_fua` là ON để tầng 1 vẫn đổi khu chờ.
+    assert vatc.trang_thai_fua["VVR19"] == "ON"
+
+
+def test_vatc_fua_vung_cam_ON_thi_chan(vatc):
+    """Đối chứng: `VVP4,ON` (cấm bay) phải chặn ngay, không cần AVOID."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ok, msg = vatc.vatc_fua("VVP4", "ON")
+    assert ok
+    v = so.lay("VVP4")
+    lat, lon = v.tam_xap_xi()
+    alt = (v.gioi_han.san_ft + v.gioi_han.tran_ft) / 2.0
+    assert not so.duong_thong(lat, lon, lat, lon, alt)
+    assert "SẼ vòng tránh" in msg
+
+
+def test_vatc_fua_trang_thai_la_bi_tu_choi_co_goi_y_AVOID(vatc):
+    vatc.vatc_on("VVLT", "SHADOW")
+    ok, msg = vatc.vatc_fua("VVR19", "KHONG_BIET")
+    assert ok is False
+    assert "AVOID" in msg
+
+
+def test_vatc_cb_move_giu_nguyen_loai_vung(vatc):
+    """Dời một vùng tròn loại `PRD` KHÔNG được biến nó thành ổ mây.
+
+    `them_cb()` dựng LẠI vùng và mặc định `loai="CB"`, nên `VATC_CB_MOVE` quên
+    truyền `loai=cu.loai` sẽ lật nhãn từ `MIL_AVOID` sang `WX_AVOID` — ATWI đếm
+    sang mã khác mà không ai thấy. Đúng kiểu hỏng "tròn ≠ mây" mà lớp nhãn theo
+    loại vừa sinh ra để chặn.
+    """
+    from bluesky.plugins.webfts_atc.hazard_manager import LOAI_PRD
+
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    so.them_cb("QS-01", 10.90, 107.20, 8.0, loai=LOAI_PRD)
+    assert so.lay("QS-01").loai == LOAI_PRD
+
+    ok, msg = vatc.vatc_cb_move("QS-01", 10.95, 107.25)
+    assert ok, msg
+    assert so.lay("QS-01").loai == LOAI_PRD, "dời xong bị đổi thành ổ mây"
+
+
 def test_vatc_status_hien_dong_vung_prd(vatc):
     """`VATC_STATUS` phải nhắc tới vùng P/R/D và nêu vùng đang bật.
 

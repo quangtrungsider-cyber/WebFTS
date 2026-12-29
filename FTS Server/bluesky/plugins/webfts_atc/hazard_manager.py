@@ -30,7 +30,13 @@ import math
 from dataclasses import dataclass, field, replace
 
 from .airport_model import cu_ly_nm
-from .prd_limits import GioiHanCao, ma_vung, quy_doi
+from .prd_limits import (
+    GioiHanCao,
+    hang_han_che,
+    ma_vung,
+    quy_doi,
+    tranh_hinh_hoc_mac_dinh,
+)
 
 #: Một độ vĩ ≈ 60 NM. Kinh độ phải nhân thêm cos(vĩ độ).
 NM_MOI_DO_VI = 60.0
@@ -140,6 +146,24 @@ class VungNguyHiem:
     #: Trôi theo gió: hướng (độ) và tốc độ (kt). Chỉ dùng cho ổ mây CB.
     troi_huong_deg: float = 0.0
     troi_kt: float = 0.0
+    #: Vùng này có được TẦNG 2 (tránh hình học) tính tới không.
+    #:
+    #: QUYẾT ĐỊNH 29/12/2026 — không phải mọi vùng "đang hoạt động" đều là cấm
+    #: bay. Phân loại nằm sẵn trong tiền tố mã (ICAO Annex 15 / AIP ENR 5.1):
+    #: `VVP` cấm, `VVR` hạn chế, `VVD` nguy hiểm. Đo trên vết CAT062 thật
+    #: (`TSNLT-S0-VVR19ON-1H`, 45 chuyến, đã lọc theo dải cao):
+    #:
+    #:     VVP4  (cấm, TP.HCM)       0/45 chuyến vào trong đa giác
+    #:     VVR19 (hạn chế, Biên Hoà) 18/45 chuyến vào, sâu nhất 15,65 NM
+    #:
+    #: Tức tàu bay thật TUYỆT ĐỐI tránh vùng cấm và THƯỜNG XUYÊN bay xuyên vùng
+    #: hạn chế — đúng nghĩa "hiệp đồng" mà V4.1 ghi cho KV466C/KV88. Bắt tầng 2
+    #: tránh vùng `VVR` sẽ bẻ hướng 18/45 chuyến vốn bay đúng, làm mô phỏng
+    #: NGHIÊM NGẶT HƠN THỰC TẾ và lệch mọi mốc KPI dựng từ vết thật.
+    #:
+    #: `False` KHÔNG có nghĩa vùng bị bỏ qua: tầng 1 (`reroute_solver` đổi khu
+    #: chờ / dừng SID theo tên vùng) vẫn chạy, và `vung_bat()` vẫn liệt kê nó.
+    tranh_hinh_hoc: bool = True
     _goc: tuple[float, float] = field(default=(0.0, 0.0), repr=False)
 
     def __post_init__(self) -> None:
@@ -257,7 +281,8 @@ class SoVungNguyHiem:
     def dat_trang_thai(self, ma: str, bat: bool, t_sim: float = 0.0,
                        buffer_nm: float | None = None,
                        san_ft: float | None = None,
-                       tran_ft: float | None = None) -> bool:
+                       tran_ft: float | None = None,
+                       tranh_hinh_hoc: bool | None = None) -> bool:
         """Bật/tắt một vùng, kèm tuỳ chọn ĐÈ dải cao và biên đệm.
 
         Trả False nếu không có mã đó.
@@ -298,9 +323,15 @@ class SoVungNguyHiem:
         moi = replace(
             v, bat=bat, t_doi_s=t_sim, gioi_han=g,
             buffer_nm=v.buffer_nm if buffer_nm is None else float(buffer_nm),
+            tranh_hinh_hoc=(v.tranh_hinh_hoc if tranh_hinh_hoc is None
+                            else bool(tranh_hinh_hoc)),
         )
         self._vung[ma] = moi
         return True
+
+    def hang(self, ma: str) -> str:
+        """Hạng `P`/`R`/`D` của một mã vùng; `''` nếu không nhận ra."""
+        return hang_han_che(ma)
 
     def dang_bat(self, ma: str) -> bool:
         if ma in self._khong_hinh_hoc:
@@ -317,13 +348,20 @@ class SoVungNguyHiem:
         return sorted(m for m, b in self._khong_hinh_hoc.items() if b)
 
     # -- hỏi hình học -----------------------------------------------------
+    #
+    # HAI HÀM DƯỚI CHỈ XÉT VÙNG CÓ `tranh_hinh_hoc=True`, còn `vung_bat()` thì
+    # KHÔNG lọc. Ranh giới đó là cố ý: `vung_bat()` phục vụ BÁO CÁO (`VATC_STATUS`
+    # phải liệt kê đủ mọi vùng đang hoạt động, kể cả vùng hạn chế), còn hai hàm
+    # này phục vụ QUYẾT ĐỊNH BẺ HƯỚNG. Lọc ở `vung_bat()` thì giao diện im lặng
+    # giấu mất vùng `VVR` đang bật — đúng kiểu "không hỏng, chỉ là không nói".
     def vung_chua_diem(self, lat, lon, alt_ft=None, loai=None) -> list[VungNguyHiem]:
-        return [v for v in self.vung_bat(loai) if v.chua_diem(lat, lon, alt_ft)]
+        return [v for v in self.vung_bat(loai)
+                if v.tranh_hinh_hoc and v.chua_diem(lat, lon, alt_ft)]
 
     def vung_cat_doan(self, lat1, lon1, lat2, lon2, alt_ft=None, loai=None
                       ) -> list[VungNguyHiem]:
         return [v for v in self.vung_bat(loai)
-                if v.cat_doan(lat1, lon1, lat2, lon2, alt_ft)]
+                if v.tranh_hinh_hoc and v.cat_doan(lat1, lon1, lat2, lon2, alt_ft)]
 
     def duong_thong(self, lat1, lon1, lat2, lon2, alt_ft=None) -> bool:
         """Đoạn bay thẳng có lọt qua MỌI vùng đang bật không?
@@ -361,6 +399,11 @@ class SoVungNguyHiem:
                                 f"CB {muc_do}"),
             tam=(float(lat), float(lon)), ban_kinh_nm=float(ban_kinh_nm),
             buffer_nm=float(buffer_nm), bat=True, ten=muc_do, t_doi_s=float(t_sim),
+            # Vùng tròn cũng theo hạng P/R/D suy từ mã, y như vùng nạp từ kho:
+            # một `VVR*` dựng bằng `them_cb` mà vẫn tránh hình học thì cùng một
+            # mã lại cư xử hai kiểu tuỳ lối tạo. Mã ổ mây (`CB-01`) không khớp
+            # hạng nào nên trả True — đúng điều cần.
+            tranh_hinh_hoc=tranh_hinh_hoc_mac_dinh(ma),
         )
         self._vung[ma] = v
         return v
@@ -422,6 +465,7 @@ class SoVungNguyHiem:
                 ma=ma, loai=LOAI_PRD, gioi_han=g, dinh=dinh,
                 buffer_nm=BUFFER_PRD_NM, bat=False,
                 ten=str(tt.get("nhanh") or tt.get("description") or "")[:120],
+                tranh_hinh_hoc=tranh_hinh_hoc_mac_dinh(ma),
             ))
             n += 1
 

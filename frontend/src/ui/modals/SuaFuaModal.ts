@@ -23,6 +23,8 @@ import {
   setPrdVisible,
   isPrdVisible,
   setPrdActiveZones,
+  hangVung,
+  HANG_TRANH_HINH_HOC,
   PRD_SOURCE_URL,
   VUNG_CHI_CO_TEN,
 } from '../map/VietnamKmlAirspaceControls';
@@ -41,6 +43,13 @@ interface ZoneState {
   upper: number | null;
   /** NM; null = không đặt. */
   buffer: number | null;
+  /**
+   * Ép tầng 2 vòng tránh dù vùng thuộc hạng `R` (hạn chế).
+   *
+   * Chỉ có nghĩa với hạng `R`: `P` và `D` vốn đã tránh. Bật cờ này thì lệnh gửi
+   * đi là `AVOID` thay vì `ON`. Dùng khi NOTAM nói lần này KHÔNG hiệp đồng được.
+   */
+  epTranh?: boolean;
 }
 
 interface ZoneEntry {
@@ -174,8 +183,10 @@ export class SuaFuaModal {
    */
   private phatLenh(ma: string): void {
     const s = this.st(ma);
+    // `AVOID` chỉ dùng khi ĐANG BẬT; tắt thì luôn là `OFF`.
+    const trangThai = s.on ? (s.epTranh ? 'AVOID' : 'ON') : 'OFF';
     const phan = [
-      ma, s.on ? 'ON' : 'OFF',
+      ma, trangThai,
       s.lower === null ? '' : String(s.lower),
       s.upper === null ? '' : String(s.upper),
       s.buffer === null ? '' : String(s.buffer),
@@ -425,6 +436,26 @@ export class SuaFuaModal {
       hang1.appendChild(ma);
       hang1.appendChild(ten);
 
+      // Hạng P/R/D — thứ quyết định tầng 2 có bẻ hướng hay không. Hiện ngay
+      // cạnh mã vùng, vì "ON" một mình KHÔNG nói được điều đó: bật một vùng
+      // hạn chế thì không tàu bay nào bị vector, và người trực cần biết trước
+      // chứ không phải đọc Console mới vỡ lẽ.
+      const h = hangVung(z.ma);
+      if (h) {
+        const mau: Record<string, [string, string]> = {
+          P: ['#f87171', 'CẤM bay — tầng 2 vòng tránh'],
+          D: ['#fb923c', 'NGUY HIỂM — tầng 2 vòng tránh khi hoạt động'],
+          R: ['#38bdf8', 'HẠN CHẾ — hiệp đồng; tầng 2 KHÔNG vòng tránh'],
+        };
+        const [c, mo] = mau[h] ?? ['#94a3b8', ''];
+        const tagH = document.createElement('span');
+        tagH.className = 'sua-fua-hang';
+        tagH.textContent = h;
+        tagH.title = mo;
+        tagH.style.cssText = `font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;color:${c};background:${c}1f;border:1px solid ${c}55;`;
+        hang1.appendChild(tagH);
+      }
+
       if (!z.veDuoc) {
         const tag = document.createElement('span');
         tag.className = 'sua-fua-khong-ve';
@@ -463,6 +494,29 @@ export class SuaFuaModal {
         hang2.appendChild(ap);
 
         row.appendChild(hang2);
+
+        // Vùng HẠN CHẾ: cho ép tránh hình học khi NOTAM nói lần này không hiệp
+        // đồng được. Chỉ hiện với hạng `R` — `P`/`D` vốn đã tránh nên thêm ô
+        // này chỉ tổ gợi ý sai rằng chúng có thể KHÔNG tránh.
+        if (!HANG_TRANH_HINH_HOC.includes(h) && h === 'R') {
+          const hang3 = document.createElement('label');
+          hang3.style.cssText = 'display:flex;align-items:center;gap:6px;padding-left:22px;font-size:10px;color:#94a3b8;cursor:pointer;user-select:none;';
+          const cbEp = document.createElement('input');
+          cbEp.type = 'checkbox';
+          cbEp.className = 'sua-fua-ep-tranh';
+          cbEp.checked = !!s.epTranh;
+          cbEp.style.cssText = `margin:0;accent-color:${ACCENT};`;
+          cbEp.onchange = () => {
+            s.epTranh = cbEp.checked;
+            this.save();
+            if (s.on) this.phatLenh(z.ma);
+          };
+          const t = document.createElement('span');
+          t.textContent = 'ÉP vòng tránh (NOTAM cấm hẳn, không hiệp đồng được)';
+          hang3.appendChild(cbEp);
+          hang3.appendChild(t);
+          row.appendChild(hang3);
+        }
       }
 
       this.listContainer.appendChild(row);
