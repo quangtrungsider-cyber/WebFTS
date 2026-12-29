@@ -1,14 +1,17 @@
 # Kịch bản TSNLT-25-23-48X2 — Tân Sơn Nhất và Long Thành chạy song song
 
-**Ngày lập:** 2026-12-27 · **Kịch bản:** `TSNLT-25-23-48X2` · **Kiểm chứng:** 25 mục, **25 ĐẠT, 0 KHÔNG ĐẠT**
+**Ngày lập:** 2026-12-27 · **Cập nhật:** 2026-12-29 (đồng bộ với bản sửa của CHIA48 — xem mục 6.3) ·
+**Kịch bản:** `TSNLT-25-23-48X2` · **Kiểm chứng:** 29 mục, **29 ĐẠT, 0 KHÔNG ĐẠT**
 
 | | |
 |---|---|
 | Quy mô | **96 lần chuyến** — 48 tại VVTS (24 đến / 24 đi) + 48 tại VVLT (24 đến / 24 đi), **cùng một tệp `.scn`** |
 | Cấu hình | **C2** — TSN hạ **25R** / cất **25L**; Long Thành hạ **23R** / cất **23L** |
 | Phương thức TSN | **MỚI** — lớp `PTB-CONCEPT-V4` (V4.1, 23/12/2026), series-9 |
-| Thời lượng | 5 647 s = **94,1 phút** · 29 594 lệnh · 1 772 577 byte |
-| Đỉnh đồng thời | **51 tàu bay** (t = 3 367 s) |
+| Gán phương thức | **Theo PHƯƠNG VỊ hướng bay thật của từng chuyến** (từ 29/12/2026 — trước đó bốc ngẫu nhiên trong túi đúng số suất) |
+| Thời lượng | 5 797 s = **96,6 phút** · 29 948 lệnh · 1 793 625 byte |
+| Đỉnh đồng thời | **52 tàu bay** (t = 3 547 s) |
+| **Cấu hình engine bắt buộc** | **`performance_model = 'bada'`** (`FTS Server/settings.cfg:6`) — tốc độ rời đất lấy từ BADA `1,2 × Vstall(TO) + 5 kt` |
 
 ---
 
@@ -137,11 +140,17 @@ Chia **trong từng hướng** theo **điểm ra thực tế của chính 24 chu
 
 ---
 
-## 5. Kết quả kiểm chứng — 25 mục, 25 ĐẠT
+## 5. Kết quả kiểm chứng — 29 mục, 29 ĐẠT
+
+> **Cảnh báo về chính con số này.** Lượt 27/12 cũng đạt **25/25** — trong khi kịch bản vẫn có
+> 21/48 chuyến ra/vào sai cửa, 19 waypoint gấp khúc 160° và cả 48 chuyến đến nhảy vị trí khi
+> chuyển từ bay sang lăn. "Tất cả đều ĐẠT" chỉ có nghĩa *không phép kiểm nào bắt được lỗi*,
+> không có nghĩa *không còn lỗi*. Bốn mục 26–29 thêm ngày 29/12 chính là để lấp những lỗ hổng
+> ấy — xem mục 6.3.
 
 Bộ kiểm chứng `_verify_tsnlt_48x2.py` **độc lập hoàn toàn**: không import generator, tự đọc hồ sơ luật + thân `.scn` + vết mô phỏng, tự viết lại hàm hình học (một công thức Vincenty duy nhất).
 
-### 5.1 Kiểm tĩnh (14 mục)
+### 5.1 Kiểm tĩnh (17 mục)
 
 | # | Mục | Trị đo được |
 |---|---|---|
@@ -152,27 +161,31 @@ Bộ kiểm chứng `_verify_tsnlt_48x2.py` **độc lập hoàn toàn**: không
 | 5 | `SPD` chỉ phát cho tàu đứng yên | 72 lệnh, 0 vi phạm |
 | 6 | `VNAV ON` phát lại sau `SPD` | 48/48, độ trễ đúng 20,00 s |
 | 7 | Loại tàu bay là mã ICAO trong `SYNONYM.NEW` | 10 loại, 0 lệch (không có `A21N__`) |
-| 8 | Mỗi ACID ≥ 2 `ADDWPT` | ít nhất 4, nhiều nhất 18 |
-| 9 | **Chia tải đến** đếm lại từ `.scn` | **TS-GA01 20 / GA02 3 / GA03 1** — khớp |
-| 10 | **Chia tải đi** đếm lại từ `.scn` | **TS-GD01 17 / GD02 2 / GD03 2 / GD04 3** — khớp |
-| 11 | Cao độ SID đơn điệu không giảm | 240 điểm, **0 bước giảm** |
+| 8 | Mỗi ACID ≥ 2 `ADDWPT` | ít nhất 4, nhiều nhất 23 |
+| 9 | **Chia tải đến** — lệch Bảng 31 phải do hướng bay | mốc **GA01 20 / GA02 3 / GA03 1**; đo được **16 / 6 / 2**; **0 chuyến** lệch bảng mà không ở cửa gần nhất |
+| 10 | **Chia tải đi** — lệch Bảng 12+40 phải do hướng bay | mốc **GD01 17 / GD02 2 / GD03 2 / GD04 3**; đo được **18 / 1 / 3 / 2**; **0 chuyến** lệch bảng mà không ở cửa gần nhất |
+| 11 | Cao độ SID đơn điệu không giảm | **0 bước giảm** trên cả 48 chuyến đi |
 | 12 | Giãn cách theo lịch tại fix hội tụ | 23 khoảng × 150,0 s mỗi sân |
 | 13 | **LD1** — không dùng mạch TS755 | 0 chuyến; gần nhất 3,79 NM |
 | 14 | Thu hồi tàu bay | 48 `DEL`; 0 tàu đọng; waypoint cuối của 48 DEP cách CHC 49–113 NM |
+| **26** | **Góc rẽ giữa hai chặng liên tiếp** | lớn nhất **92,6°** (`VJC826T`, waypoint 5); **0 waypoint** vượt 120° |
+| **27** | **Gradient thiết kế đoạn leo 3,3 %** | 5 waypoint thuộc diện kiểm, **0 thiếu gradient** |
+| **28** | **Cửa khớp hướng bay thật** | 48 chuyến đối chiếu, **0 chuyến lệch**; lệch hướng còn lại lớn nhất **55,7°** (hình học của chính bộ cửa) |
 
-### 5.2 Kiểm động — mô phỏng headless thật (11 mục)
+### 5.2 Kiểm động — mô phỏng headless thật (12 mục)
 
-`performance_model = 'bada'`, lấy mẫu 1,0 s, chạy tới 5 700 s, 96 ACID, 171 057 mẫu, không ngoại lệ.
+`performance_model = 'bada'`, lấy mẫu 1,0 s, chạy tới 5 900 s, 96 ACID, không ngoại lệ.
 
 | # | Mục | VVTS (25R/25L) | VVLT (23R/23L) |
 |---|---|---|---|
 | 16 | **Giãn cách thực tại fix hội tụ** | TS754: 23 khoảng **149,97–150,03 s** (tb 150,00; lệch lớn nhất **0,03 s**) | LT754: **149,03–150,04 s** (tb 149,96; lệch lớn nhất 0,97 s) |
-| 17 | Giãn cách tại ngưỡng | 134,0–167,0 s · **5,83–6,83 NM** | 138,1–161,9 s · 5,83–6,82 NM |
-| 20 | Cao độ qua fix hội tụ | 3 000 ft, lệch **0 ft**, 24/24 | 3 000 ft, lệch 0 ft, 24/24 |
+| 17 | Giãn cách tại ngưỡng | 23 cặp · **133,9–166,0 s** (tb 150,1) · **5,56–6,58 NM** | 23 cặp · 138,1–161,9 s (tb 150,3) · 5,83–6,82 NM |
+| 20 | Cao độ qua fix hội tụ | 3 000 ft, lệch **0 ft**, 48/48 | |
 | 21 | Cổng tốc độ 3.10.2 | 10 NM **164–177 kt** (yêu cầu 160–180) · 5 NM **150–157 kt** (yêu cầu 150–160) — **0 vi phạm / 48 chuyến** | |
 | 22 | Chạm bánh và dừng hẳn | **48/48** có mẫu ≤ 1 ft và GS < 5 kt | |
-| 23 | `ntraf` không tăng đơn điệu | 79 bước giảm; đỉnh **51** (t = 3 367 s); chuỗi/300 s `0,2,4,11,15,20,25,34,40,43,46,49,49,45,45,39,36,28,21,15` | |
-| 25 | Không trôi dạt | dịch chuyển lớn nhất giữa hai mẫu **0,297 NM** | |
+| 23 | `ntraf` không tăng đơn điệu | 78 bước giảm; đỉnh **52** (t = 3 547 s) | |
+| 25 | Không trôi dạt | dịch chuyển lớn nhất giữa hai mẫu **0,102 NM** | |
+| **29** | **Bước nhảy bay → lăn** | lớn nhất **16,7 m** ở **0 ft** (`CSN373T`); **0/48** chuyến vượt 50 m | |
 
 ### 5.3 Mục 18 — phân cách GIỮA tàu bay hai sân bay
 
@@ -221,9 +234,11 @@ Nguyên nhân gốc, và tại sao thuyết minh đã nói trước:
 
 **Sau khi sửa: 0 cặp mất phân cách khác sân, 0 LOS khác sân.**
 
-### 6.2 Dồn 71% luồng đi vào một cửa ra — CHƯA xử lý, là phát hiện cần báo
+### 6.2 Dồn luồng đi vào một cửa ra — CHƯA xử lý, là phát hiện cần báo
 
 Chia tải theo Bảng 12 đưa **17/24 chuyến đi (71%) vào cùng cửa ra TS-GD01** trên cùng một SID `PATMA 9D`. Ở nhịp cất cánh đều ~150 s, **10/23 cặp cất cánh liên tiếp dùng CHUNG một SID**, nên hai tàu bay bám cùng một vệt.
+
+> **Cập nhật 29/12/2026 — phát hiện này MẠNH LÊN, không yếu đi.** Sau khi gán phương thức theo **phương vị hướng bay thật** (mục 6.3), con số thành **18/24 = 75 %** vào TS-GD01. Trước đây có thể phản bác rằng 71 % là sản phẩm của phép bốc ngẫu nhiên trong túi; nay thì không — nó là **hệ quả trực tiếp của cơ cấu điểm đến thật**: 11/24 chuyến đi của TSN bay về phía bắc (Hà Nội ×5, Vinh ×2, Thanh Hoá, Hải Phòng, Đà Nẵng ×2) mà TSN **chỉ có một cửa ra phía bắc**. Nhu cầu MDI theo SID vì thế là kết luận về **mạng cửa ra**, không phải về cách dựng kịch bản.
 
 Đo được: `KAL470T` (A333) và `QTR970T` (B77W) — hai tàu HEAVY liên tiếp, cách nhau 149 s, cùng `PATMA 9D` — cách ngang **1,92 NM** với chênh cao **986 ft** lúc t = 2 312 s (3 170 / 2 184 ft, cả hai đang leo).
 
@@ -233,6 +248,61 @@ Chia tải theo Bảng 12 đưa **17/24 chuyến đi (71%) vào cùng cửa ra T
 > Bảng 7 (công cụ): *"DMAN — Ấn định giãn cách khởi hành tối thiểu (MDI) theo từng SID — **Tránh dồn tàu bay vào một cửa ra**"*
 
 Kịch bản hiện **không mô hình hoá MDI theo SID** — nó dùng nhịp đều 150 s. Vì vậy kết quả này chính là **bằng chứng định lượng cho nhu cầu MDI**, một trong chín câu hỏi mà thuyết minh đặt ra cho mô phỏng (P529). Muốn khử, cần một trong hai: ấn định MDI lớn hơn cho `PATMA 9D` (giãn nhịp cất cánh cùng cửa ra), hoặc xen kẽ SID theo đúng khuyến nghị P476.
+
+### 6.3 Đồng bộ với bản sửa của nhánh CHIA48 (29/12/2026)
+
+Bản đánh giá độc lập ngày 28/12 (`Ý kiến kịch bản.docx`) nhắm vào kịch bản `TSNLT-25-23-CHIA48`,
+nhưng **ba trong số các lỗi nó phơi ra nằm ở mã DÙNG CHUNG**, nên kịch bản 96 chuyến mang đúng
+những lỗi ấy. Bộ kiểm 25 mục của lượt 27/12 **đạt 25/25** mà không bắt được mục nào — vì nó
+không có phép kiểm nào cho ba thứ đó. Đo lại trên chính bản 27/12 bằng bốn phép kiểm mới:
+
+| Lỗi | Đo được trên bản 27/12 | Nguồn gốc |
+|---|---|---|
+| **Cung lượn bị nén** | **19 waypoint** ở **160,0°** (PATMA 9D bảy loại tàu + BIXEX 9D hai) | `_build_tsnlt_chains.py` — **dùng chung** với CHIA48 |
+| **Thiếu gradient thiết kế** | **5/5 waypoint** thuộc diện kiểm đều thiếu: TS900 ở 5,16 NM mang 473 ft (NIXIV 9C) hoặc 911 ft (DADEM/POTIX/TRN 9C), cần 1 048 ft | cùng bộ dựng chuỗi |
+| **Sai cửa so với hướng bay thật** | **21/48 chuyến** (nặng hơn CHIA48: 10/33) | `_build_tsnlt_48x2_rules.py` — `random.shuffle` riêng của nhánh này |
+| **Mốc chuyển bay → lăn** | đo tới NGƯỠNG 25R nhưng đặt `MOVE` tại TS25RTD cách 400 m | `_probe_tsnlt_48x2.py` + `_gen_tsnlt_48x2.py` |
+
+**Vì sao 48X2 sai hướng nặng hơn CHIA48.** Nhánh TSN của kịch bản này là **cả 48 lần chuyến
+gốc**, gồm cả 15 chuyến quốc tế mà CHIA48 chia sang Long Thành (Singapore ×4, Seoul ×2, Tokyo,
+Quảng Châu, Thâm Quyến, Kuala Lumpur, Brunei, Lệ Giang…). Đó toàn là chuyến **nam / tây nam /
+đông**, nên khi bốc ngẫu nhiên thì chúng rơi vào cửa bắc rất nhiều.
+
+**Cách sửa — dùng lại mã của CHIA48, không chép sang.** `_build_tsnlt_48x2_rules.py` nay
+`import _build_tsnlt_chia48_rules` và gọi thẳng các hàm đo phương vị của nhánh đó (đã đối chiếu:
+`STAR_CUA_VAO` và `SID_CUA_RA` của hai kịch bản **trùng khít**). Tương tự, `_verify_tsnlt_48x2.py`
+dùng lại các hàm đo của `_verify_tsnlt_chia48.py`, và `_calib_tsnlt_48x2.py` chỉ là một lớp mỏng
+trỏ đường dẫn cho `_calib_tsnlt_chia48.py`. Chép sang là tạo ra hai bản có thể lệch nhau — mà hai
+bộ kiểm thì **phải đo cùng một thứ** thì kết luận mới so sánh được với nhau.
+
+**Nguồn O/D.** `vvts_48f_rules.json` (danh sách 48 chuyến của nhánh này) **không có** trường sân
+bay đi/đến. Việc tra O/D cho đúng 48 lần chuyến ấy đã làm một lần trong pipeline CHIA48, nên ở
+đây đọc lại `phan_chia_48.bang_48` của `tsnlt_chia48_25_23_rules.json` thay vì tra lần hai. Chiều
+phụ thuộc này được ghi rõ trong `chia_tai_luong.nguon_O_D`; bộ sinh tự dừng nếu thiếu callsign.
+
+**Một phép kiểm được siết thêm nhân dịp này — cho CẢ HAI kịch bản.** Mục "cửa khớp hướng bay"
+ban đầu so phương thức **ghi trong hồ sơ luật** với phương thức gần nhất — tức nó chỉ kiểm chính
+hồ sơ, còn bộ sinh có bám theo hồ sơ hay không thì không ai soát. Nay nó so với **cửa ĐO TỪ
+`.scn`** (ánh xạ bằng toạ độ waypoint so với IAF / fix cuối). Chính nhờ siết lại mà con số
+21/48 ở trên mới lộ ra — với tiêu chí cũ thì mục này đã "ĐẠT" ngay sau khi dựng lại hồ sơ luật.
+
+**Một bẫy nữa đã chặn trước khi chạy: `HVN307` là callsign TRÙNG giữa hai nhánh.** Nhánh VVLT của
+kịch bản này giữ nguyên callsign **không hậu tố `T`**, nên trong `.scn` có đúng một tàu bay tên
+`HVN307` — và đó là chuyến của **Long Thành**, nhập nguyên văn. Bộ hiệu chuẩn của CHIA48 lại có
+một nhánh đặc biệt `a == "HVN307"` (chuyến duy nhất bên đó được kéo dài lộ trình, hiệu chỉnh
+`t_spawn` thay vì `t_td`). Dùng lại nguyên bộ ấy thì nhánh đặc biệt sẽ bắn nhầm vào chuyến Long
+Thành. Đã chuyển thành tham số `ACID_HIEU_CHINH_SPAWN`, và `_calib_tsnlt_48x2.py` đặt nó thành
+tập rỗng kèm một phép kiểm tự dừng nếu có chuyến nào bị hiệu chỉnh `t_spawn`.
+
+**Kết quả trước / sau:**
+
+| Phép đo | Lượt 27/12 | Lượt 29/12 |
+|---|---:|---:|
+| Góc rẽ lớn nhất trên lộ trình | **160,0°** (19 waypoint) | **92,6°** (0 waypoint vượt 120°) |
+| Waypoint đoạn leo thiếu gradient 3,3 % | **5/5** | **0/5** |
+| Chuyến ra/vào sai cửa so với hướng bay thật | **21/48** | **0/48** |
+| Bước nhảy vị trí khi chuyển bay → lăn | **114,2 m** ở 13 ft (24/48 chuyến vượt ngưỡng) | **16,7 m** ở **0 ft** (0/48 vượt ngưỡng) |
+| Dồn vào cửa ra TS-GD01 | 17/24 = 71 % | **18/24 = 75 %** (mục 6.2 — mạnh lên) |
 
 ---
 
@@ -247,7 +317,16 @@ Ghi đầy đủ trong `tsnlt_48x2_25_23_rules.json` > `can_xac_nhan_tong_hop` (
 | **Độ cao vào STAR của TSN (FL110)** | Trị suy diễn — xem mục 6.1. Độ cao chuyển giao ACC → TMC thật nằm trong **VBHĐ**, không có trong bộ hồ sơ. |
 | **Giao cắt tại ANHOA chưa tách được bằng độ cao** | ANHOA cũng được Bảng 39 đánh dấu *"Dùng chung – tách theo độ cao"*, nhưng có khống chế **công bố** `+FL135` trên cả STAR `VEPKI 9F` (TSN) lẫn luồng đến LT qua XOBAV — **không được ghi đè số liệu công bố** nên không kẹp được như BIXEX. Đo được `SIA184T` × `VJC826` cách ngang **4,11 NM** với chênh cao **0 ft** tại 13 500 ft (đạt 3 NM ngang nhưng không có phân cách đứng). Kịch bản chỉ có 1 chuyến dùng `VEPKI 9F` nên rủi ro thấp; ở lưu lượng cao hơn đây là điểm phải xử lý. |
 
-Ngoài ra: đoạn hạ cuối 25R (khống chế `@280` ft của KMZ là **DA/OCA** chứ không phải cao độ vượt ngưỡng — cùng bẫy với `@670 ft` tại RW23R của nhánh VVLT; đã dựng lại trên 3,0° / TCH 50 ft), tốc độ trên STAR series-9 (phần lớn chặng không có `speed_raw`), và cao độ `TS900` khác nhau theo từng SID (144,1 m ở `NIXIV 9C` so với 277,8 m ở `DADEM 9C` — z của nét vẽ, không phải khống chế; trùng phát hiện "LT800 có ba cao độ").
+Ngoài ra: đoạn hạ cuối 25R (khống chế `@280` ft của KMZ là **DA/OCA** chứ không phải cao độ vượt ngưỡng — cùng bẫy với `@670 ft` tại RW23R của nhánh VVLT; đã dựng lại trên 3,0° / TCH 50 ft) và tốc độ trên STAR series-9 (phần lớn chặng không có `speed_raw`).
+
+**Hai mục thêm ngày 29/12/2026:**
+
+| Mục | Vấn đề |
+|---|---|
+| **Cao độ `TS900` là SUY DIỄN từ PDG 3,3 %** | Trước đây mục này chỉ ghi nhận *"TS900 khác nhau theo từng SID"* (144,1 m ở `NIXIV 9C` so với 277,8 m ở `DADEM 9C` — z của nét vẽ, không phải khống chế). Nay đã **xử lý**: thay bằng `16 ft + 200 ft/NM × 5,16 NM = 1 048 ft` (ICAO Doc 8168 Vol II mục 2.2) cho cả năm SID `*9C`. **Cần bảng mã hoá PTB chính thức để thay số suy diễn này.** |
+| **Ba chuyến không tra được toạ độ sân bay đối ứng** | `HVN921T` và `QTR970T` (VDTI — Techo, Phnom Penh) và `VJC248T` (VVTX — Thọ Xuân) không có trong `airports.dat`. Phương vị quy chiếu của ba chuyến này lấy từ **từ chỉ hướng** theo bàn 8 hướng, mang `can_xac_nhan_phuong_vi: true`. Cả ba vẫn ra/vào cửa gần nhất, nhưng căn cứ yếu hơn 45 chuyến còn lại. |
+
+> **Hai chuyến mang độ lệch hướng lớn nhất là bằng chứng của một mục `can_xac_nhan` đã biết, không phải lỗi gán.** `RBA382T` (SGN → Brunei, phương vị **125°**) lệch **55,7°** và `RLH5052T` (SGN → Lệ Giang, **341,5°**) lệch **55,2°**. Hướng **Đông/Đông Nam** không có cửa ra TSN nào trong Bảng 40 (đã loại khỏi phép chia — xem mục 4.2), và TSN cũng không có cửa nào trong cung phần tư **BẮC**. Hai chuyến ấy rơi đúng vào hai lỗ hổng đó của mạng cửa ra.
 
 ---
 
@@ -256,25 +335,42 @@ Ngoài ra: đoạn hạ cuối 25R (khống chế `@280` ft của KMZ là **DA/O
 | Tệp | Vai trò |
 |---|---|
 | `tsnlt_48x2_25_23_rules.json` | Hồ sơ luật — chia tải, cấu hình, khoá liên động, `can_xac_nhan` |
-| `_build_tsnlt_48x2_rules.py` | Dựng hồ sơ luật từ Bảng 31 / 12 / 40 |
-| `_build_tsnlt_chains.py` | Dựng chuỗi điểm bay từ geojson V4.1 series-9 |
-| `_probe_tsnlt_48x2.py` | Hiệu chuẩn BADA (24 tổ hợp, mô phỏng headless thật) |
+| `_build_tsnlt_48x2_rules.py` | Dựng hồ sơ luật; **gán phương thức theo phương vị** bằng cách `import _build_tsnlt_chia48_rules` |
+| `_build_tsnlt_chains.py` | Dựng chuỗi điểm bay từ geojson V4.1 series-9 — **dùng chung với CHIA48** |
+| `_probe_tsnlt_48x2.py` | Đo thời gian bay bằng BADA (24 tổ hợp, mô phỏng headless thật) — đo tới **TS754** và tới **TS25RTD (chạm bánh)** |
+| `_calib_tsnlt_48x2.py` 🆕 | **Hiệu chuẩn bước 4/7** — lớp mỏng trỏ đường dẫn cho `_calib_tsnlt_chia48.py` |
 | `_gen_tsnlt_48x2.py` | Sinh kịch bản gộp |
-| `_verify_tsnlt_48x2.py` | Kiểm chứng độc lập, 25 mục |
-| `Kich_ban_TSN-LT_NEW/TSNLT-25-23-48X2.scn` | **Kịch bản** (1 772 577 byte) |
-| `TSNLT-25-23-48X2.plan.json` · `.probe.json` · `.kiemchung.json` | Lịch bay, hiệu chuẩn, kết quả kiểm chứng |
+| `_verify_tsnlt_48x2.py` | Kiểm chứng độc lập, **29 mục**; dùng lại hàm đo của `_verify_tsnlt_chia48.py` |
+| `Kich_ban_TSN-LT_NEW/TSNLT-25-23-48X2.scn` | **Kịch bản** |
+| `TSNLT-25-23-48X2.plan.json` · `.probe.json` · `.calib.json` · `.kiemchung.json` | Lịch bay, số đo, hiệu chuẩn, kết quả kiểm chứng |
+
+> **Phụ thuộc vào pipeline CHIA48.** `vvts_48f_rules.json` không có trường sân bay đi/đến, nên
+> bảng O/D của 48 lần chuyến được đọc từ `tsnlt_chia48_25_23_rules.json` >
+> `phan_chia_48.bang_48` (cùng 48 lần chuyến ấy, cùng bảng nguồn). Phải chạy
+> `_build_tsnlt_chia48_rules.py` **trước**; bộ sinh tự dừng nếu thiếu.
+>
+> **Bắt buộc `performance_model = 'bada'`** (`FTS Server/settings.cfg:6`) — cùng lý do với
+> CHIA48: tốc độ rời đất lấy từ BADA `1,2 × Vstall(TO) + 5 kt`.
 
 ```bash
+# Dùng Python của môi trường ảo: .venv/Scripts/python.exe (Windows)
+python "FTS Server/scenario/_build_tsnlt_chia48_rules.py"            # cần cho bảng O/D
 python "FTS Server/scenario/_build_tsnlt_48x2_rules.py"
 python "FTS Server/scenario/_build_tsnlt_chains.py"
 python "FTS Server/scenario/_probe_tsnlt_48x2.py" --song-song 6      # ~8 phút
 python "FTS Server/scenario/_gen_tsnlt_48x2.py"
 python "FTS Server/scenario/_verify_tsnlt_48x2.py" --static          # vài giây
 python "FTS Server/scenario/_verify_tsnlt_48x2.py"                   # ~13 phút, có mô phỏng
+python "FTS Server/scenario/_calib_tsnlt_48x2.py"                    # hiệu chuẩn bước 4/7
+python "FTS Server/scenario/_gen_tsnlt_48x2.py"                      # sinh lại với hiệu chuẩn
+python "FTS Server/scenario/_verify_tsnlt_48x2.py"                   # kiểm lại
 ```
 
-**Tái lập được:** chạy lại cả chuỗi `rules → chains → gen` cho tệp `.scn` **giống hệt từng byte**
-(`sha256 93736c5317ce5093d5a36b73ffe0435d7b4eb956365c1a4bbf04db4256d0b2f9`). Seed cố định `20261227`.
+Vòng `verify → calib → gen → verify` lặp cho tới khi `calib` báo phần dư < 0,05 s.
+
+**Tái lập được:** chạy lại `gen` hai lần liên tiếp cho tệp `.scn` **giống hệt từng byte**
+(`sha256 8f588932688ef440ce05b07bc59fd22ca553f33a967dd34f830fa06f2921cb17`). Phép gán phương thức
+**tất định** (không còn `random.shuffle`), nên hằng `SEED` nay chỉ còn ý nghĩa truy vết.
 
 `.track.json` (11 MB) **không commit** — đã có trong `FTS Server/.gitignore:142`.
 

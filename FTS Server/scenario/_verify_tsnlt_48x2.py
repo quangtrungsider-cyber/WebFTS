@@ -45,6 +45,12 @@ import sys
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# Dung lai cac ham do cua bo kiem CHIA48 (phuong vi cua, khong che cong bo cua
+# SID, bang san bay) thay vi chep sang day. Chep la tao ra hai ban co the lech
+# nhau -- ma hai bo kiem phai do CUNG MOT thu thi ket luan moi so sanh duoc.
+import _verify_tsnlt_chia48 as V  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FTS = os.path.abspath(os.path.join(HERE, ".."))
@@ -66,7 +72,7 @@ OUT = os.path.join(HERE, f"{TEN}.kiemchung.json")
 
 # ------------------------------------------------------------- tham so thiet ke
 # Nguon: de bai kich ban + tsnlt_48x2_25_23_rules.json > gian_cach_s / cau_hinh.
-T_END = 5700.0            # lenh cuoi cua .scn o 5586,68 s
+T_END = 5900.0            # lenh cuoi cua .scn o 5797 s (sau khi gan lai phuong thuc 29/12)
 DT_MAU = 1.0              # du cho moi phep do duoi day (xem docstring)
 GIAN_CACH_S = 150.0       # rules > gian_cach_s.tai_TS754_s / tai_LT754_s
 T_FIX_DAU_S = 1530.0      # chuyen den dau tien qua fix hoi tu
@@ -89,6 +95,10 @@ IAF_TSN = {"VAVLA": (11.07298, 106.92295),
            "GUTAX": (10.54533, 106.45138),
            "MOXEB": (10.89944, 106.46278)}
 CUA_VAO_TSN = {"VAVLA": "TS-GA01", "GUTAX": "TS-GA02", "MOXEB": "TS-GA03"}
+# STAR -> cua vao (Bang 39 "Diem vao STAR va cua vao tuong ung"). TU CHEP LAI,
+# can cho muc 28 de doi chieu cua GAN NHAT voi cua DO TU .scn.
+B31_STAR_CUA = {"BMT 9F": "TS-GA01", "BIXEX 9F": "TS-GA01", "TRN 9F": "TS-GA02",
+                "VEPKI 9F": "TS-GA02", "SAPEN 9F": "TS-GA03"}
 FIX_RA_TSN = {"PATMA": (12.33639, 107.81), "BIXEX": (11.60361, 108.13861),
               "NIXIV": (9.39333, 106.63389), "DADEM": (10.89556, 105.22806),
               "TRN": (10.08338, 105.70552), "POTIX": (10.23472, 105.61667)}
@@ -108,7 +118,26 @@ BRG = {"25R": 249.1, "25L": 249.1, "23R": 234.1, "23L": 234.07}
 CHIA_DEN = {"TS-GA01": 20, "TS-GA02": 3, "TS-GA03": 1}
 CHIA_DI = {"TS-GD01": 17, "TS-GD02": 2, "TS-GD03": 2, "TS-GD04": 3}
 
+# DER 25L -- dau phia Tay cua tim duong CHC trong runway_centerlines.geojson.
+# Can cho muc 27 (gradient thiet ke tinh TU DER, khong tu diem roi dat).
+DER_25L = (10.81135885, 106.63682522)
+
 KQ: list[tuple[str, bool, str, str]] = []       # (ten, dat, tieu_chi, tri_do_duoc)
+
+
+def bang_48_goc() -> dict:
+    """{callsign goc: hang bang 48 chuyen} -- chang va huong bay THAT.
+
+    Ho so luat cua kich ban nay khong co muc `phan_chia_48`; bang O/D nam trong
+    ho so cua nhanh CHIA48 (cung 48 lan chuyen ay, cung bang nguon). Bo kiem doc
+    THANG tu do chu khong hoi bo sinh.
+    """
+    p = os.path.join(HERE, "tsnlt_chia48_25_23_rules.json")
+    if not os.path.exists(p):
+        raise SystemExit(f"[LOI] thieu {os.path.basename(p)} -- can bang 48 chuyen "
+                         f"de doi chieu huong bay (muc 28)")
+    return {x["callsign"]: x
+            for x in json.load(open(p, encoding="utf-8"))["phan_chia_48"]["bang_48"]}
 
 
 def kq(ten: str, dat: bool, tieu_chi: str, tri: str) -> None:
@@ -370,6 +399,7 @@ def chay_sim() -> None:
 def kiem_tinh(S: dict, R: dict, RLT: dict) -> dict:          # noqa: C901, PLR0915
     """Muc 1-14: chi doc .scn + ho so luat, tu tinh lai. Vai giay."""
     cre = S["cre"]
+    addwpt = S["addwpt"]
     acids = sorted(cre)
     tsn = sorted(a for a in acids if a.endswith("T"))
     lt = sorted(a for a in acids if not a.endswith("T"))
@@ -532,12 +562,24 @@ def kiem_tinh(S: dict, R: dict, RLT: dict) -> dict:          # noqa: C901, PLR09
         cua = CUA_VAO_TSN[khop[0][0]]
         dem9[cua] += 1
         chi9[a] = [khop[0][0], cua, khop[0][1]]
-    ok9 = dem9 == CHIA_DEN and not vp9
-    kq("9. Chia tải luồng ĐẾN TSN theo cửa vào (Bảng 31)", ok9,
-       f"đếm lại từ .scn phải ra đúng {CHIA_DEN}; ánh xạ bằng TOẠ ĐỘ waypoint so "
-       f"với IAF, dung sai {TOL_FIX_NM} NM",
-       f"đo được {dem9}; {len(chi9)}/24 ARR ánh xạ được 1 cửa duy nhất"
-       + (f"; BẤT THƯỜNG {vp9[:4]}" if vp9 else ""))
+    # TU 29/12/2026 tieu chi doi: huong bay THAT cua tung chuyen THANG ty le chia
+    # tai theo cua. Bang 31 tro thanh MOC DOI CHIEU. Muc nay khong con doi hoi
+    # trung khit bang, ma doi hoi MOI chuyen lech bang phai duoc muc 28 giai thich
+    # (cua da gan DUNG LA cua gan huong bay that nhat). Vua lech bang VUA khong o
+    # cua gan nhat thi van la LOI.
+    _tc9, _l9 = V.chon_cua_doc_lap(R, b48=bang_48_goc())
+    lech_kgt_9 = sorted(a for a in arr_tsn
+                        if a in _tc9 and _tc9[a]["da_gan"] != _tc9[a]["gan_nhat"])
+    kq("9. Chia tải luồng ĐẾN TSN theo cửa vào — lệch Bảng 31 phải do hướng bay",
+       not vp9 and not lech_kgt_9,
+       f"mốc Bảng 31 là {CHIA_DEN}; từ 29/12/2026 bảng này là MỐC ĐỐI CHIẾU, không "
+       f"phải ràng buộc: tiêu chí là mọi chuyến lệch bảng đều phải đang ở cửa GẦN "
+       f"HƯỚNG BAY THẬT NHẤT (mục 28). Ánh xạ bằng TOẠ ĐỘ waypoint so với IAF, dung "
+       f"sai {TOL_FIX_NM} NM",
+       f"mốc {CHIA_DEN}; đo được {dem9}; {len(chi9)}/24 ARR ánh xạ được 1 cửa duy "
+       f"nhất; {len(lech_kgt_9)} chuyến lệch bảng mà KHÔNG ở cửa gần nhất"
+       + (f"; BẤT THƯỜNG {vp9[:4]}" if vp9 else "")
+       + (f"; KHÔNG GIẢI THÍCH ĐƯỢC {lech_kgt_9}" if lech_kgt_9 else ""))
 
     # ---------------------------------------------------------------- [10]
     # Anh xa moi DEP cua VVTS ve CUA RA bang toa do fix CUOI, roi KIEM CHUNG
@@ -567,12 +609,18 @@ def kiem_tinh(S: dict, R: dict, RLT: dict) -> dict:          # noqa: C901, PLR09
             vp10.append((a, f"gan TS-GD03 nhung khong qua XOBAV ({qua['XOBAV']} NM)"))
         if cua == "TS-GD04" and qua["SARIP"] > TOL_FIX_NM:
             vp10.append((a, f"gan TS-GD04 nhung khong qua SARIP ({qua['SARIP']} NM)"))
-    ok10 = dem10 == CHIA_DI and not vp10
-    kq("10. Chia tải luồng ĐI TSN theo cửa ra (Bảng 12 + Bảng 40)", ok10,
-       f"đếm lại từ .scn phải ra đúng {CHIA_DI}; ánh xạ bằng toạ độ fix CUỐI, kiểm "
-       f"chứng chéo bằng điểm trung gian XOBAV (GD03) / SARIP (GD04)",
-       f"đo được {dem10}; {len(chi10)}/24 DEP ánh xạ được"
-       + (f"; BẤT THƯỜNG {vp10[:4]}" if vp10 else ""))
+    # Cung doi tieu chi nhu muc 9.
+    lech_kgt_10 = sorted(a for a in dep_tsn
+                         if a in _tc9 and _tc9[a]["da_gan"] != _tc9[a]["gan_nhat"])
+    kq("10. Chia tải luồng ĐI TSN theo cửa ra — lệch Bảng 12+40 phải do hướng bay",
+       not vp10 and not lech_kgt_10,
+       f"mốc Bảng 12+40 là {CHIA_DI}; từ 29/12/2026 là MỐC ĐỐI CHIẾU: mọi chuyến lệch "
+       f"bảng phải đang ở cửa GẦN HƯỚNG BAY THẬT NHẤT (mục 28). Ánh xạ bằng toạ độ fix "
+       f"CUỐI, kiểm chứng chéo bằng XOBAV (GD03) / SARIP (GD04)",
+       f"mốc {CHIA_DI}; đo được {dem10}; {len(chi10)}/24 DEP ánh xạ được; "
+       f"{len(lech_kgt_10)} chuyến lệch bảng mà KHÔNG ở cửa gần nhất"
+       + (f"; BẤT THƯỜNG {vp10[:4]}" if vp10 else "")
+       + (f"; KHÔNG GIẢI THÍCH ĐƯỢC {lech_kgt_10}" if lech_kgt_10 else ""))
 
     # ---------------------------------------------------------------- [11]
     vp11, bang11 = [], {}
@@ -661,7 +709,93 @@ def kiem_tinh(S: dict, R: dict, RLT: dict) -> dict:          # noqa: C901, PLR09
        + (f"; BẤT THƯỜNG arr_thieu_DEL={arr_khong_del[:3]} gan={gan[:3]}"
           if not ok14 else ""))
 
-    ghi.update(so_wp=so_wp, chia_den=dem9, chia_den_chi_tiet=chi9, chia_di=dem10,
+    # ======================= BON MUC THEM 29/12/2026 ========================
+    # Bo kiem 25 muc cua lan 27/12 DAT 25/25 trong khi kich ban van mang day du
+    # ba loi ma ban danh gia doc lap tim ra tren nhanh CHIA48. Bon muc duoi day
+    # la ban sao cua muc 29-32 ben do; moi muc ghi ro lo hong no lap.
+    cb_fix = V.khong_che_cong_bo_sid()
+    tu_chon, lech31 = _tc9, _l9
+
+    # ------------------------------------------------- [26] GOC RE
+    goc = []
+    for a in acids:
+        w = addwpt.get(a) or []
+        # Tau DEP duoc CRE tai BEN roi LAN bang MOVE: vi tri CRE KHONG phai diem
+        # dau lo trinh bay. Noi no vao waypoint dau se bao goc re gia (da gap:
+        # 5 chuyen di cua VVLT bao 131-153 do trong khi khong chang SID nao cua
+        # VVLT la cung luon).
+        dau = [] if a in dep else [(cre[a]["lat"], cre[a]["lon"])]
+        p = dau + [(x["lat"], x["lon"]) for x in w]
+        p = [q for k, q in enumerate(p)
+             if k == 0 or cu_ly_m(p[k - 1][0], p[k - 1][1], q[0], q[1]) > 1.0]
+        for k in range(1, len(p) - 1):
+            b1 = phuong_vi_do(p[k - 1][0], p[k - 1][1], p[k][0], p[k][1])
+            b2 = phuong_vi_do(p[k][0], p[k][1], p[k + 1][0], p[k + 1][1])
+            goc.append((abs((b2 - b1 + 180.0) % 360.0 - 180.0), a, k,
+                        round(p[k][0], 5), round(p[k][1], 5)))
+    goc.sort(reverse=True)
+    vp26 = [x for x in goc if x[0] > V.GOC_RE_TOI_DA_DO]
+    kq("26. Không lộ trình nào có góc rẽ quá lớn giữa hai chặng liên tiếp", not vp26,
+       f"góc đổi hướng tại MỌI waypoint ≤ {V.GOC_RE_TOI_DA_DO:.0f}° — vượt ngưỡng gần "
+       f"như luôn là một CUNG LƯỢN của KMZ bị nén thành một điểm, khiến LNAV cắt góc "
+       f"từ R×tan(góc/2) và tàu rẽ ngay sau khi rời đất",
+       f"lớn nhất {goc[0][0]:.1f}° ({goc[0][1]} tại waypoint {goc[0][2]}, "
+       f"{goc[0][3]:.5f},{goc[0][4]:.5f}); {len(vp26)} waypoint vượt ngưỡng"
+       + (f": {[(x[1], round(x[0], 1)) for x in vp26[:6]]}" if vp26 else ""))
+
+    # ------------------------------------------------- [27] PDG 3,3 %
+    vp27, ct27 = [], []
+    for a in dep_tsn:
+        gap_cong_bo = False
+        for x in addwpt.get(a) or []:
+            if gap_cong_bo:
+                break
+            if V.gan_khong_che(cb_fix, x["lat"], x["lon"]) is not None:
+                gap_cong_bo = True
+                continue
+            d_nm = float(cu_ly_m(x["lat"], x["lon"],
+                                 DER_25L[0], DER_25L[1])) / 1852.0
+            alt = float(x["alt"]) if x["alt"] is not None else None
+            if alt is None or d_nm < 0.3 or alt <= 35.0:
+                continue
+            can = V.PDG_GOC_FT + V.PDG_FT_TREN_NM * d_nm
+            ct27.append((a, round(d_nm, 2), alt, round(can, 0)))
+            if alt < can - 1.0:
+                vp27.append((a, round(d_nm, 2), alt, round(can, 0)))
+    kq("27. Đoạn leo ban đầu của SID đạt gradient thiết kế 3,3 %", not vp27,
+       f"mọi waypoint KHÔNG CÓ khống chế công bố nằm trước khống chế đầu tiên phải có "
+       f"cao độ ≥ {V.PDG_GOC_FT:.0f} ft + {V.PDG_FT_TREN_NM:.0f} ft/NM × cự ly từ "
+       f"DER 25L (ICAO Doc 8168 Vol II mục 2.2)",
+       f"{len(ct27)} waypoint thuộc diện kiểm, {len(vp27)} thiếu gradient"
+       + (f": {vp27[:6]}" if vp27 else ""))
+
+    # ------------------------------------------------- [28] CUA KHOP HUONG BAY
+    # So voi CUA DO TU .scn (chi9/chi10 anh xa bang TOA DO waypoint), KHONG so voi
+    # truong `star`/`sid` cua ho so luat -- neu so voi ho so thi muc nay chi kiem
+    # chinh ho so, con bo sinh co bam theo ho so hay khong thi khong ai soat.
+    vp28 = []
+    for k, v in tu_chon.items():
+        do_scn = (chi9.get(k) or chi10.get(k) or [None, None])[1]
+        mong = (B31_STAR_CUA.get(v["gan_nhat"])
+                or CUA_RA_TSN.get(v["gan_nhat"].split()[0]))
+        v["cua_do_tu_scn"] = do_scn
+        v["cua_gan_nhat"] = mong
+        if do_scn is None or mong is None or do_scn != mong:
+            vp28.append((k, do_scn, mong, v["gan_nhat"]))
+    kq("28. Mỗi chuyến ra/vào đúng cửa gần hướng bay thật nhất", not vp28,
+       "bộ kiểm tự đo phương vị TSN → sân bay đối ứng (airports.dat) và TSN → điểm "
+       "vào/ra của từng phương thức (geojson KMZ), tự chọn phương thức có phương vị "
+       "gần nhất, rồi so cửa của phương thức ấy với CỬA ĐO TỪ .scn (toạ độ waypoint "
+       "so với IAF / fix cuối) — không so với trường star/sid của hồ sơ luật",
+       f"{len(tu_chon)} chuyến đối chiếu, {len(vp28)} chuyến lệch; lệch hướng còn lại "
+       f"lớn nhất {lech31:.1f}° (hình học của chính bộ cửa — TSN không có cửa nào "
+       f"trong cung phần tư BẮC)"
+       + (f"; LỆCH (acid, cửa trong .scn, cửa gần nhất, phương thức) {vp28[:6]}"
+          if vp28 else ""))
+
+    ghi.update(goc_re_lon_nhat_do=[[x[1], round(x[0], 1), x[2]] for x in goc[:10]],
+               pdg_doan_leo=ct27, cua_tu_chon_doc_lap=tu_chon,
+               so_wp=so_wp, chia_den=dem9, chia_den_chi_tiet=chi9, chia_di=dem10,
                chia_di_chi_tiet=chi10, cao_do_sid=bang11, lich_tsn_khoang_s=iv_ts,
                delrte=drt, spd_chi_tiet=ct5, vnav_tra_quyen_s=do6,
                spd_khoi_hanh_lan=bo_qua6, loai_tau_bay=loai,
@@ -1146,7 +1280,39 @@ def kiem_dong(S: dict, ST: dict, A: dict, G: dict) -> dict:   # noqa: C901, PLR0
        f"{len(vp25)} tàu vượt ngưỡng"
        + (f": {[(x[1], round(x[0], 2)) for x in vp25[:5]]}" if vp25 else ""))
 
+    # ------------------------------------------------- [29] NOI BAY -> LAN
+    # Muc 25 o tren CHI soat trôi dạt giữa hai mẫu liên tiếp CUA CHINH VET, ma
+    # buoc nhay do MOVE gay ra thi KHONG nam trong vet -- engine ghi vi tri SAU
+    # khi da nhay. Vi the phai do rieng: cu ly giua vi tri tau luc DELRTE va dich
+    # cua MOVE dau tien.
+    nhay29 = []
+    for a in arr_tsn + arr_lt:
+        ds = S["delrte"].get(a) or []
+        if not ds or a not in A:
+            continue
+        t_dr = min(ds)
+        mv = [m for m in S["move"].get(a, []) if m["t"] >= t_dr]
+        if not mv:
+            continue
+        p = vi_tri_tai(A[a], t_dr)
+        if p is None:
+            continue
+        m0 = min(mv, key=lambda m: m["t"])
+        nhay29.append((float(cu_ly_m(p[0], p[1], m0["lat"], m0["lon"])), a,
+                       round(t_dr, 2), round(p[2], 1)))
+    nhay29.sort(reverse=True)
+    vp29 = [x for x in nhay29 if x[0] > V.NHAY_BAY_LAN_M]
+    kq("29. Không nhảy vị trí khi chuyển từ bay sang lăn", not vp29,
+       f"khoảng cách giữa vị trí tàu bay lúc DELRTE và đích của lệnh MOVE đầu tiên "
+       f"≤ {V.NHAY_BAY_LAN_M:.0f} m với mọi chuyến đến (mốc đo phải là điểm CHẠM BÁNH "
+       f"TS25RTD — chính là gốc của chuỗi MOVE — chứ không phải NGƯỠNG)",
+       (f"lớn nhất {nhay29[0][0]:.1f} m ({nhay29[0][1]} t={nhay29[0][2]:.1f} s, "
+        f"alt {nhay29[0][3]:.0f} ft); {len(vp29)}/{len(nhay29)} chuyến vượt ngưỡng"
+        if nhay29 else "không đo được chuyến nào")
+       + (f": {[(x[1], round(x[0])) for x in vp29[:6]]}" if vp29 else ""))
+
     do.update(
+        nhay_bay_sang_lan_m=[[x[1], round(x[0], 1), x[2], x[3]] for x in nhay29],
         t_qua_fix_s={a: (round(t_fix[a], 2) if t_fix[a] is not None else None)
                      for a in t_fix},
         cu_ly_tam_fix_m={a: (round(d_fix[a] * 1852.0, 1)

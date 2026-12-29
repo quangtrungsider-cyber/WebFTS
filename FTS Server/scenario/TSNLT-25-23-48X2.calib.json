@@ -1,0 +1,641 @@
+{
+ "ten": "TSNLT-25-23-48X2",
+ "buoc": "4/7 hieu chuan moc cham banh",
+ "nguon": {
+  "scn": "TSNLT-25-23-48X2.scn",
+  "track": "TSNLT-25-23-48X2.track.json"
+ },
+ "phuong_phap": "thoi diem vet o gan dich cua MOVE dau tien nhat, noi suy PARABOL tren d^2, CHI xet doan vet truoc khi MOVE tac dong",
+ "nguong_dung_s": 0.05,
+ "pham_vi": "chi hieu chuan 14 chuyen den VVTS (doi t_td) va HVN307 (doi t_spawn); 9 chuyen den VVLT con lai nhap nguyen van nen chi DO",
+ "hieu_chinh": {
+  "HVN307T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.512,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.512,
+   "t_DELRTE_s": 2000.79,
+   "t_tau_toi_dich_s": 2002.3,
+   "lech_s": 1.512,
+   "cu_ly_con_lai_m": 158.8,
+   "toc_do_khep_dich_m_tren_s": 68.99
+  },
+  "HVN650T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.536,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.536,
+   "t_DELRTE_s": 2146.22,
+   "t_tau_toi_dich_s": 2147.76,
+   "lech_s": 1.536,
+   "cu_ly_con_lai_m": 125.8,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "HVN1345T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.535,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.535,
+   "t_DELRTE_s": 2296.86,
+   "t_tau_toi_dich_s": 2298.4,
+   "lech_s": 1.535,
+   "cu_ly_con_lai_m": 171.5,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "HVN1177T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.519,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.519,
+   "t_DELRTE_s": 2438.71,
+   "t_tau_toi_dich_s": 2440.23,
+   "lech_s": 1.519,
+   "cu_ly_con_lai_m": 167.6,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "HVN1265T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.507,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.507,
+   "t_DELRTE_s": 2605.29,
+   "t_tau_toi_dich_s": 2606.8,
+   "lech_s": 1.507,
+   "cu_ly_con_lai_m": 124.0,
+   "toc_do_khep_dich_m_tren_s": 68.98
+  },
+  "QDA6189T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.516,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.516,
+   "t_DELRTE_s": 2752.02,
+   "t_tau_toi_dich_s": 2753.54,
+   "lech_s": 1.516,
+   "cu_ly_con_lai_m": 106.7,
+   "toc_do_khep_dich_m_tren_s": 69.51
+  },
+  "HVN1371T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.527,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.527,
+   "t_DELRTE_s": 2903.16,
+   "t_tau_toi_dich_s": 2904.69,
+   "lech_s": 1.527,
+   "cu_ly_con_lai_m": 116.3,
+   "toc_do_khep_dich_m_tren_s": 68.98
+  },
+  "HVN213T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.488,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.488,
+   "t_DELRTE_s": 3036.58,
+   "t_tau_toi_dich_s": 3038.07,
+   "lech_s": 1.488,
+   "cu_ly_con_lai_m": 155.5,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "BAV1123T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.524,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.524,
+   "t_DELRTE_s": 3201.53,
+   "t_tau_toi_dich_s": 3203.05,
+   "lech_s": 1.524,
+   "cu_ly_con_lai_m": 142.8,
+   "toc_do_khep_dich_m_tren_s": 69.5
+  },
+  "VJC135T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.529,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.529,
+   "t_DELRTE_s": 3349.41,
+   "t_tau_toi_dich_s": 3350.94,
+   "lech_s": 1.529,
+   "cu_ly_con_lai_m": 136.7,
+   "toc_do_khep_dich_m_tren_s": 70.52
+  },
+  "HVN123T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.504,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.504,
+   "t_DELRTE_s": 3496.49,
+   "t_tau_toi_dich_s": 3497.99,
+   "lech_s": 1.504,
+   "cu_ly_con_lai_m": 141.7,
+   "toc_do_khep_dich_m_tren_s": 71.04
+  },
+  "PIC6221T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.51,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.51,
+   "t_DELRTE_s": 3650.9,
+   "t_tau_toi_dich_s": 3652.41,
+   "lech_s": 1.51,
+   "cu_ly_con_lai_m": 170.0,
+   "toc_do_khep_dich_m_tren_s": 70.54
+  },
+  "VJC804T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.525,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.525,
+   "t_DELRTE_s": 3798.37,
+   "t_tau_toi_dich_s": 3799.89,
+   "lech_s": 1.525,
+   "cu_ly_con_lai_m": 130.7,
+   "toc_do_khep_dich_m_tren_s": 68.99
+  },
+  "HVN409T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.489,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.489,
+   "t_DELRTE_s": 3940.55,
+   "t_tau_toi_dich_s": 3942.04,
+   "lech_s": 1.489,
+   "cu_ly_con_lai_m": 153.3,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "VJC307T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.507,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.507,
+   "t_DELRTE_s": 4100.18,
+   "t_tau_toi_dich_s": 4101.69,
+   "lech_s": 1.507,
+   "cu_ly_con_lai_m": 119.8,
+   "toc_do_khep_dich_m_tren_s": 71.04
+  },
+  "VJC812T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.493,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.493,
+   "t_DELRTE_s": 4246.53,
+   "t_tau_toi_dich_s": 4248.02,
+   "lech_s": 1.493,
+   "cu_ly_con_lai_m": 144.9,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "VJC826T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.503,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.503,
+   "t_DELRTE_s": 4399.0,
+   "t_tau_toi_dich_s": 4400.5,
+   "lech_s": 1.503,
+   "cu_ly_con_lai_m": 104.5,
+   "toc_do_khep_dich_m_tren_s": 69.5
+  },
+  "HVN1858T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.534,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.534,
+   "t_DELRTE_s": 4548.94,
+   "t_tau_toi_dich_s": 4550.47,
+   "lech_s": 1.534,
+   "cu_ly_con_lai_m": 173.2,
+   "toc_do_khep_dich_m_tren_s": 70.02
+  },
+  "SIA184T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.502,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.502,
+   "t_DELRTE_s": 4686.72,
+   "t_tau_toi_dich_s": 4688.22,
+   "lech_s": 1.502,
+   "cu_ly_con_lai_m": 167.0,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "TGW306T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.517,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.517,
+   "t_DELRTE_s": 4846.45,
+   "t_tau_toi_dich_s": 4847.97,
+   "lech_s": 1.517,
+   "cu_ly_con_lai_m": 137.7,
+   "toc_do_khep_dich_m_tren_s": 70.02
+  },
+  "VJC217T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.509,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.509,
+   "t_DELRTE_s": 4998.58,
+   "t_tau_toi_dich_s": 5000.09,
+   "lech_s": 1.509,
+   "cu_ly_con_lai_m": 149.6,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "HVN921T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.49,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.49,
+   "t_DELRTE_s": 5146.96,
+   "t_tau_toi_dich_s": 5148.45,
+   "lech_s": 1.49,
+   "cu_ly_con_lai_m": 175.4,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "CSN373T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.503,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.503,
+   "t_DELRTE_s": 5290.92,
+   "t_tau_toi_dich_s": 5292.42,
+   "lech_s": 1.503,
+   "cu_ly_con_lai_m": 179.7,
+   "toc_do_khep_dich_m_tren_s": 74.15
+  },
+  "VJC863T": {
+   "doi_tuong": "t_td",
+   "cong_them_s": 1.503,
+   "hieu_chinh_truoc_s": 0.0,
+   "phan_du_s": 1.503,
+   "t_DELRTE_s": 5453.42,
+   "t_tau_toi_dich_s": 5454.92,
+   "lech_s": 1.503,
+   "cu_ly_con_lai_m": 133.7,
+   "toc_do_khep_dich_m_tren_s": 69.5
+  }
+ },
+ "do_duoc_toan_bo": {
+  "HVN307": {
+   "t_DELRTE_s": 1980.41,
+   "t_tau_toi_dich_s": 1980.47,
+   "lech_s": 0.055,
+   "cu_ly_con_lai_m": 34.5,
+   "toc_do_khep_dich_m_tren_s": 74.18
+  },
+  "HVN307T": {
+   "t_DELRTE_s": 2000.79,
+   "t_tau_toi_dich_s": 2002.3,
+   "lech_s": 1.512,
+   "cu_ly_con_lai_m": 158.8,
+   "toc_do_khep_dich_m_tren_s": 68.99
+  },
+  "HVN123": {
+   "t_DELRTE_s": 2136.17,
+   "t_tau_toi_dich_s": 2136.2,
+   "lech_s": 0.035,
+   "cu_ly_con_lai_m": 14.1,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "HVN650T": {
+   "t_DELRTE_s": 2146.22,
+   "t_tau_toi_dich_s": 2147.76,
+   "lech_s": 1.536,
+   "cu_ly_con_lai_m": 125.8,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "VJC804": {
+   "t_DELRTE_s": 2282.96,
+   "t_tau_toi_dich_s": 2282.99,
+   "lech_s": 0.032,
+   "cu_ly_con_lai_m": 67.2,
+   "toc_do_khep_dich_m_tren_s": 67.73
+  },
+  "HVN1345T": {
+   "t_DELRTE_s": 2296.86,
+   "t_tau_toi_dich_s": 2298.4,
+   "lech_s": 1.535,
+   "cu_ly_con_lai_m": 171.5,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "BAV1123": {
+   "t_DELRTE_s": 2438.4,
+   "t_tau_toi_dich_s": 2438.43,
+   "lech_s": 0.035,
+   "cu_ly_con_lai_m": 29.4,
+   "toc_do_khep_dich_m_tren_s": 67.71
+  },
+  "HVN1177T": {
+   "t_DELRTE_s": 2438.71,
+   "t_tau_toi_dich_s": 2440.23,
+   "lech_s": 1.519,
+   "cu_ly_con_lai_m": 167.6,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "TGW306": {
+   "t_DELRTE_s": 2583.04,
+   "t_tau_toi_dich_s": 2583.05,
+   "lech_s": 0.006,
+   "cu_ly_con_lai_m": 3.1,
+   "toc_do_khep_dich_m_tren_s": 67.7
+  },
+  "HVN1265T": {
+   "t_DELRTE_s": 2605.29,
+   "t_tau_toi_dich_s": 2606.8,
+   "lech_s": 1.507,
+   "cu_ly_con_lai_m": 124.0,
+   "toc_do_khep_dich_m_tren_s": 68.98
+  },
+  "HVN409": {
+   "t_DELRTE_s": 2730.46,
+   "t_tau_toi_dich_s": 2730.51,
+   "lech_s": 0.045,
+   "cu_ly_con_lai_m": 37.9,
+   "toc_do_khep_dich_m_tren_s": 75.06
+  },
+  "QDA6189T": {
+   "t_DELRTE_s": 2752.02,
+   "t_tau_toi_dich_s": 2753.54,
+   "lech_s": 1.516,
+   "cu_ly_con_lai_m": 106.7,
+   "toc_do_khep_dich_m_tren_s": 69.51
+  },
+  "VJC135": {
+   "t_DELRTE_s": 2886.18,
+   "t_tau_toi_dich_s": 2886.2,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 14.1,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "HVN1371T": {
+   "t_DELRTE_s": 2903.16,
+   "t_tau_toi_dich_s": 2904.69,
+   "lech_s": 1.527,
+   "cu_ly_con_lai_m": 116.3,
+   "toc_do_khep_dich_m_tren_s": 68.98
+  },
+  "HVN1371": {
+   "t_DELRTE_s": 3036.18,
+   "t_tau_toi_dich_s": 3036.2,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 14.1,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "HVN213T": {
+   "t_DELRTE_s": 3036.58,
+   "t_tau_toi_dich_s": 3038.07,
+   "lech_s": 1.488,
+   "cu_ly_con_lai_m": 155.5,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "HVN1858": {
+   "t_DELRTE_s": 3187.93,
+   "t_tau_toi_dich_s": 3187.94,
+   "lech_s": 0.014,
+   "cu_ly_con_lai_m": 59.3,
+   "toc_do_khep_dich_m_tren_s": 62.84
+  },
+  "BAV1123T": {
+   "t_DELRTE_s": 3201.53,
+   "t_tau_toi_dich_s": 3203.05,
+   "lech_s": 1.524,
+   "cu_ly_con_lai_m": 142.8,
+   "toc_do_khep_dich_m_tren_s": 69.5
+  },
+  "VJC307": {
+   "t_DELRTE_s": 3338.41,
+   "t_tau_toi_dich_s": 3338.43,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 29.4,
+   "toc_do_khep_dich_m_tren_s": 67.71
+  },
+  "VJC135T": {
+   "t_DELRTE_s": 3349.41,
+   "t_tau_toi_dich_s": 3350.94,
+   "lech_s": 1.529,
+   "cu_ly_con_lai_m": 136.7,
+   "toc_do_khep_dich_m_tren_s": 70.52
+  },
+  "HVN1177": {
+   "t_DELRTE_s": 3486.18,
+   "t_tau_toi_dich_s": 3486.2,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 14.1,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "HVN123T": {
+   "t_DELRTE_s": 3496.49,
+   "t_tau_toi_dich_s": 3497.99,
+   "lech_s": 1.504,
+   "cu_ly_con_lai_m": 141.7,
+   "toc_do_khep_dich_m_tren_s": 71.04
+  },
+  "SIA184": {
+   "t_DELRTE_s": 3624.75,
+   "t_tau_toi_dich_s": 3624.75,
+   "lech_s": 0.004,
+   "cu_ly_con_lai_m": 56.6,
+   "toc_do_khep_dich_m_tren_s": 75.06
+  },
+  "PIC6221T": {
+   "t_DELRTE_s": 3650.9,
+   "t_tau_toi_dich_s": 3652.41,
+   "lech_s": 1.51,
+   "cu_ly_con_lai_m": 170.0,
+   "toc_do_khep_dich_m_tren_s": 70.54
+  },
+  "VJC217": {
+   "t_DELRTE_s": 3786.18,
+   "t_tau_toi_dich_s": 3786.2,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 14.1,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "VJC804T": {
+   "t_DELRTE_s": 3798.37,
+   "t_tau_toi_dich_s": 3799.89,
+   "lech_s": 1.525,
+   "cu_ly_con_lai_m": 130.7,
+   "toc_do_khep_dich_m_tren_s": 68.99
+  },
+  "VJC863": {
+   "t_DELRTE_s": 3936.22,
+   "t_tau_toi_dich_s": 3936.24,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 16.9,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "HVN409T": {
+   "t_DELRTE_s": 3940.55,
+   "t_tau_toi_dich_s": 3942.04,
+   "lech_s": 1.489,
+   "cu_ly_con_lai_m": 153.3,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "VJC812": {
+   "t_DELRTE_s": 4080.94,
+   "t_tau_toi_dich_s": 4080.95,
+   "lech_s": 0.007,
+   "cu_ly_con_lai_m": 65.2,
+   "toc_do_khep_dich_m_tren_s": 68.91
+  },
+  "VJC307T": {
+   "t_DELRTE_s": 4100.18,
+   "t_tau_toi_dich_s": 4101.69,
+   "lech_s": 1.507,
+   "cu_ly_con_lai_m": 119.8,
+   "toc_do_khep_dich_m_tren_s": 71.04
+  },
+  "HVN213": {
+   "t_DELRTE_s": 4230.52,
+   "t_tau_toi_dich_s": 4230.51,
+   "lech_s": -0.005,
+   "cu_ly_con_lai_m": 38.6,
+   "toc_do_khep_dich_m_tren_s": 75.05
+  },
+  "VJC812T": {
+   "t_DELRTE_s": 4246.53,
+   "t_tau_toi_dich_s": 4248.02,
+   "lech_s": 1.493,
+   "cu_ly_con_lai_m": 144.9,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "PIC6221": {
+   "t_DELRTE_s": 4388.41,
+   "t_tau_toi_dich_s": 4388.43,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 29.4,
+   "toc_do_khep_dich_m_tren_s": 67.71
+  },
+  "VJC826T": {
+   "t_DELRTE_s": 4399.0,
+   "t_tau_toi_dich_s": 4400.5,
+   "lech_s": 1.503,
+   "cu_ly_con_lai_m": 104.5,
+   "toc_do_khep_dich_m_tren_s": 69.5
+  },
+  "HVN650": {
+   "t_DELRTE_s": 4530.94,
+   "t_tau_toi_dich_s": 4530.95,
+   "lech_s": 0.007,
+   "cu_ly_con_lai_m": 65.2,
+   "toc_do_khep_dich_m_tren_s": 68.91
+  },
+  "HVN1858T": {
+   "t_DELRTE_s": 4548.94,
+   "t_tau_toi_dich_s": 4550.47,
+   "lech_s": 1.534,
+   "cu_ly_con_lai_m": 173.2,
+   "toc_do_khep_dich_m_tren_s": 70.02
+  },
+  "SIA184T": {
+   "t_DELRTE_s": 4686.72,
+   "t_tau_toi_dich_s": 4688.22,
+   "lech_s": 1.502,
+   "cu_ly_con_lai_m": 167.0,
+   "toc_do_khep_dich_m_tren_s": 75.17
+  },
+  "QDA6189": {
+   "t_DELRTE_s": 4688.41,
+   "t_tau_toi_dich_s": 4688.43,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 29.4,
+   "toc_do_khep_dich_m_tren_s": 67.71
+  },
+  "CSN373": {
+   "t_DELRTE_s": 4836.18,
+   "t_tau_toi_dich_s": 4836.2,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 14.1,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "TGW306T": {
+   "t_DELRTE_s": 4846.45,
+   "t_tau_toi_dich_s": 4847.97,
+   "lech_s": 1.517,
+   "cu_ly_con_lai_m": 137.7,
+   "toc_do_khep_dich_m_tren_s": 70.02
+  },
+  "VJC826": {
+   "t_DELRTE_s": 4980.95,
+   "t_tau_toi_dich_s": 4980.95,
+   "lech_s": -0.001,
+   "cu_ly_con_lai_m": 65.4,
+   "toc_do_khep_dich_m_tren_s": 68.91
+  },
+  "VJC217T": {
+   "t_DELRTE_s": 4998.58,
+   "t_tau_toi_dich_s": 5000.09,
+   "lech_s": 1.509,
+   "cu_ly_con_lai_m": 149.6,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "HVN921": {
+   "t_DELRTE_s": 5130.87,
+   "t_tau_toi_dich_s": 5130.89,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 61.6,
+   "toc_do_khep_dich_m_tren_s": 68.89
+  },
+  "HVN921T": {
+   "t_DELRTE_s": 5146.96,
+   "t_tau_toi_dich_s": 5148.45,
+   "lech_s": 1.49,
+   "cu_ly_con_lai_m": 175.4,
+   "toc_do_khep_dich_m_tren_s": 71.61
+  },
+  "HVN1345": {
+   "t_DELRTE_s": 5286.23,
+   "t_tau_toi_dich_s": 5286.23,
+   "lech_s": 0.003,
+   "cu_ly_con_lai_m": 16.0,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "CSN373T": {
+   "t_DELRTE_s": 5290.92,
+   "t_tau_toi_dich_s": 5292.42,
+   "lech_s": 1.503,
+   "cu_ly_con_lai_m": 179.7,
+   "toc_do_khep_dich_m_tren_s": 74.15
+  },
+  "HVN1265": {
+   "t_DELRTE_s": 5436.18,
+   "t_tau_toi_dich_s": 5436.2,
+   "lech_s": 0.025,
+   "cu_ly_con_lai_m": 14.1,
+   "toc_do_khep_dich_m_tren_s": 68.84
+  },
+  "VJC863T": {
+   "t_DELRTE_s": 5453.42,
+   "t_tau_toi_dich_s": 5454.92,
+   "lech_s": 1.503,
+   "cu_ly_con_lai_m": 133.7,
+   "toc_do_khep_dich_m_tren_s": 69.5
+  }
+ },
+ "khong_hieu_chinh": [
+  "BAV1123",
+  "CSN373",
+  "HVN1177",
+  "HVN123",
+  "HVN1265",
+  "HVN1345",
+  "HVN1371",
+  "HVN1858",
+  "HVN213",
+  "HVN307",
+  "HVN409",
+  "HVN650",
+  "HVN921",
+  "PIC6221",
+  "QDA6189",
+  "SIA184",
+  "TGW306",
+  "VJC135",
+  "VJC217",
+  "VJC307",
+  "VJC804",
+  "VJC812",
+  "VJC826",
+  "VJC863"
+ ]
+}

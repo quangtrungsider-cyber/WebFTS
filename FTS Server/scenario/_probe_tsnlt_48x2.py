@@ -250,9 +250,14 @@ def main():
                               f"{c['toc_do_tiep_can']['g10']}-{c['toc_do_tiep_can']['g6']}-"
                               f"{c['toc_do_tiep_can']['g5']}-{c['toc_do_tiep_can']['thr']}"][kk]
                         for kk in ("sai_so_qua_TS754_m", "alt_tai_TS754_ft",
-                                   "cas_tai_TS754_kt", "dt_TS754_den_nguong_s")},
+                                   "cas_tai_TS754_kt", "dt_TS754_den_nguong_s",
+                                   "dt_TS754_den_cham_banh_s",
+                                   "alt_tai_cham_banh_ft")},
         }
 
+    dt_cb = [v["do_kiem"]["dt_TS754_den_cham_banh_s"] for v in chuyen.values()]
+    if any(x is None for x in dt_cb):
+        raise SystemExit("[LOI] khong do duoc dt TS754 -> cham banh (TS25RTD)")
     am = [c for c, v in chuyen.items() if v["t_spawn_s"] < -0.001]
     out = {
         "ten": TEN, "gian_cach_s": GIAN_CACH_S, "T_base_s": T_base,
@@ -262,6 +267,12 @@ def main():
         "t_spawn_am": am,
         "t_TS754_dau_s": T_base,
         "t_TS754_cuoi_s": round(T_base + 23 * GIAN_CACH_S, 2),
+        # Moc CHAM BANH (TS25RTD) -- diem ma chuoi MOVE mat dat lay lam goc. Do
+        # toi NGUONG roi dat MOVE tai TS25RTD (cach nguong 400 m) la lech san,
+        # thanh buoc nhay vi tri khi chuyen tu bay sang lan.
+        "dt_TS754_den_cham_banh_trung_binh_s": round(sum(dt_cb) / len(dt_cb), 2),
+        "dt_TS754_den_cham_banh_min_s": round(min(dt_cb), 2),
+        "dt_TS754_den_cham_banh_max_s": round(max(dt_cb), 2),
     }
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

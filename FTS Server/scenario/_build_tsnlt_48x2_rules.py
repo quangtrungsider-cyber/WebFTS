@@ -48,11 +48,16 @@ from __future__ import annotations
 
 import json
 import os
-import random
 import sys
 from datetime import datetime
 
 sys.stdout.reconfigure(encoding="utf-8")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# Dung lai phep gan phuong thuc THEO PHUONG VI cua nhanh CHIA48 thay vi chep
+# sang day -- chep la tao ra hai ban co the lech nhau. Hai kich ban dung CUNG bo
+# STAR/SID (da doi chieu: STAR_CUA_VAO va SID_CUA_RA trung khit).
+import _build_tsnlt_chia48_rules as C  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEN = "TSNLT-25-23-48X2"
@@ -164,8 +169,29 @@ def phan_du_lon_nhat(trong_so: dict, tong: int) -> dict:
     return ra
 
 
+def o_d_theo_callsign():
+    """{callsign_goc: hang cua bang 48 chuyen} -- chang va huong bay THAT.
+
+    `vvts_48f_rules.json` (nguon cua nhanh TSN o day) CHI co callsign, loai tau
+    bay va phuong thuc series-5; no KHONG co san bay di/den. Viec tra O/D cho 48
+    chuyen ay da lam MOT LAN trong pipeline CHIA48 -- cung dung 48 lan chuyen ay,
+    cung mot bang nguon (Bang_SID_STAR.docx + Bang_SID_STAR_VVLT.docx) -- nen o
+    day doc lai ket qua do thay vi tra lai lan hai.
+
+    Chu y chieu phu thuoc: 48X2 doc ho so luat cua CHIA48. Hai kich ban doc lap
+    ve noi dung nhung dung chung bang O/D nay; neu bang doi thi phai dung lai CA
+    HAI. Ham tu dung neu thieu bat ky callsign nao.
+    """
+    p = os.path.join(HERE, "tsnlt_chia48_25_23_rules.json")
+    if not os.path.exists(p):
+        raise SystemExit(
+            f"[LOI] can {os.path.basename(p)} de tra chang/huong bay that cua 48 "
+            f"chuyen. Chay _build_tsnlt_chia48_rules.py truoc.")
+    return {x["callsign"]: x
+            for x in json.load(open(p, encoding="utf-8"))["phan_chia_48"]["bang_48"]}
+
+
 def main():
-    rnd = random.Random(SEED)
     ts = json.load(open(os.path.join(HERE, "vvts_48f_rules.json"), encoding="utf-8"))
     lt = json.load(open(os.path.join(HERE, "vvlt_48chuyen_rules.json"), encoding="utf-8"))
 
@@ -207,16 +233,36 @@ def main():
 
     # ---------------- gan phuong thuc cho tung chuyen ----------------
     # Giu NGUYEN callsign + loai tau bay cua 48 chuyen TSN (Bang_SID_STAR.docx),
-    # chi GAN LAI phuong thuc theo bang chia tai o tren. Thu tu bam theo
-    # `thu_tu` goc de tat dinh; gan tuan tu theo tui da sap xep.
-    tui_arr = [s for s, n in sorted(arr_theo_star.items()) for _ in range(n)]
-    tui_dep = [s for s, n in sorted(dep_theo_sid.items()) for _ in range(n)]
-    rnd.shuffle(tui_arr)
-    rnd.shuffle(tui_dep)
+    # chi GAN LAI phuong thuc.
+    #
+    # TU 29/12/2026: gan theo PHUONG VI, khong boc ngau nhien. Truoc do o day la
+    #     tui_arr = [...]; rnd.shuffle(tui_arr)
+    # tuc do phuong thuc vao mot tui co dung so suat cua Bang 31 / Bang 12+40 roi
+    # boc ngau nhien theo thu tu khe: TONG moi cua khop bang tuyet doi -- va vi
+    # the moi phep kiem chia tai deu DAT -- nhung TUNG CHUYEN thi roi vao cua bat
+    # ky. Chinh bay nay da duoc do tren nhanh CHIA48 ngay 28/12: 10/33 chuyen bay
+    # sai huong, trong do hai chuyen di Ha Noi ra cua NAM. Xem khoi chu thich cua
+    # `_build_tsnlt_chia48_rules.phuong_vi`.
+    #
+    # Hai bang chia tai o tren VAN duoc tinh va ghi vao ho so, nhung tu nay la
+    # MOC DOI CHIEU chu khong con la rang buoc. Do lech ghi o
+    # `chia_tai_luong.do_lech_so_voi_bang`.
+    proc_ts = json.load(open(C.PROC_TS, encoding="utf-8"))
+    pv_pt = C.phuong_vi_phuong_thuc(proc_ts)
+    san_bay = C.doc_san_bay()
+    b48 = o_d_theo_callsign()
+    # Ngoac BAT BUOC: `-` buoc chat hon `|` nen thieu ngoac se tinh thanh
+    # arr | (dep - b48) va bao nham ca 24 chuyen den la thieu.
+    thieu = sorted(({a["callsign"] for a in ts["arr"]}
+                    | {d["callsign"] for d in ts["dep"]}) - set(b48))
+    if thieu:
+        raise SystemExit(f"[LOI] {len(thieu)} callsign khong co trong bang 48 chuyen: "
+                         f"{thieu}")
 
     arr = []
-    for i, a in enumerate(sorted(ts["arr"], key=lambda x: x["thu_tu"])):
-        star = tui_arr[i]
+    for a in sorted(ts["arr"], key=lambda x: x["thu_tu"]):
+        pv_d, nguon_pv, suy_dien = C.phuong_vi_dich(b48[a["callsign"]], san_bay)
+        star = C.chon_phuong_thuc(pv_d, pv_pt, list(STAR_CUA_VAO))
         iaf = STAR_CUA_VAO[star]["iaf"]
         arr.append({
             "stt": a["thu_tu"], "callsign": a["callsign"] + "T", "callsign_goc": a["callsign"],
@@ -228,10 +274,18 @@ def main():
             "t_target_TS754_s": (a["thu_tu"] - 1) * 150.0,
             "toc_do_tiep_can": a["toc_do_tiep_can"],
             "star_series5_cu": a["star"],
+            "huong_bay_thuc": b48[a["callsign"]]["huong_bay_bang_LT"],
+            "chang_thuc": b48[a["callsign"]]["chang_bang_LT"],
+            "phuong_vi_dich_do": round(pv_d, 1),
+            "phuong_vi_diem_vao_do": pv_pt[star],
+            "lech_huong_do": round(C.lech_goc(pv_pt[star], pv_d), 1),
+            "nguon_phuong_vi": nguon_pv,
+            "can_xac_nhan_phuong_vi": suy_dien,
         })
     dep = []
-    for i, d in enumerate(sorted(ts["dep"], key=lambda x: x["thu_tu"])):
-        sid = tui_dep[i]
+    for d in sorted(ts["dep"], key=lambda x: x["thu_tu"]):
+        pv_d, nguon_pv, suy_dien = C.phuong_vi_dich(b48[d["callsign"]], san_bay)
+        sid = C.chon_phuong_thuc(pv_d, pv_pt, list(SID_CUA_RA))
         dep.append({
             "stt": d["thu_tu"], "callsign": d["callsign"] + "T", "callsign_goc": d["callsign"],
             "loai": "DEP", "san_bay": "VVTS", "aircraft_type": d["type"],
@@ -240,7 +294,38 @@ def main():
             "lo_trinh_sid": SID_CUA_RA[sid]["lo_trinh"],
             "duong_chc": "25L", "t_cat_canh_du_kien_s": (d["thu_tu"] - 1) * 150.0,
             "sid_series5_cu": d["sid"],
+            "huong_bay_thuc": b48[d["callsign"]]["huong_bay_bang_LT"],
+            "chang_thuc": b48[d["callsign"]]["chang_bang_LT"],
+            "phuong_vi_dich_do": round(pv_d, 1),
+            "phuong_vi_diem_ra_do": pv_pt[sid],
+            "lech_huong_do": round(C.lech_goc(pv_pt[sid], pv_d), 1),
+            "nguon_phuong_vi": nguon_pv,
+            "can_xac_nhan_phuong_vi": suy_dien,
         })
+
+    # ---- do lech so suat tung cua so voi hai bang chia tai (chi de BAO CAO)
+    def _dem(ds, khoa, bang):
+        th = {}
+        for c in ds:
+            th[c[khoa]] = th.get(c[khoa], 0) + 1
+        return {k: {"bang": bang.get(k, 0), "thuc_te": th.get(k, 0),
+                    "lech": th.get(k, 0) - bang.get(k, 0)}
+                for k in sorted(set(bang) | set(th))}
+
+    lech_chia_tai = {
+        "den_theo_cua": _dem(arr, "cua_vao", cua_arr),
+        "den_theo_star": _dem(arr, "star", arr_theo_star),
+        "di_theo_cua_ra": _dem(dep, "cua_ra", dep_theo_cua),
+        "di_theo_sid": _dem(dep, "sid", dep_theo_sid),
+        "lech_huong_lon_nhat_do": max(c["lech_huong_do"] for c in arr + dep),
+        "so_chuyen_can_xac_nhan_phuong_vi": sum(1 for c in arr + dep
+                                                if c["can_xac_nhan_phuong_vi"]),
+        "ghi_chu_lech_huong": (
+            "Do lech huong con lai la HINH HOC CUA CHINH BO CUA, khong phai gan sai: "
+            "TSN khong co cua ra/vao nao nam trong cung phan tu BAC (337,5-22,5 do). "
+            "Cua bac nhat la PATMA 36,7 do (di) va BMT 37,8 do (den), nen chuyen di/den "
+            "Ha Noi (355,6 do) tat yeu con lech ~41 do. Chon cua GAN NHAT da la toi uu."),
+    }
 
     r = {
         "ten": TEN,
@@ -289,6 +374,17 @@ def main():
         "chia_tai_luong": {
             "ghi_chu": ("Day la bang CHIA TAI theo luong cua Thuyet minh -- yeu cau "
                         "'chia tai cua TSN 48 lan chuyen theo dung luong thuyet minh'."),
+            "VAI_TRO_TU_29_12_2026": (
+                "Hai bang chia tai duoi day khong con la RANG BUOC gan phuong thuc. "
+                "Phuong thuc duoc gan theo PHUONG VI huong bay that cua tung chuyen "
+                "(xem `phuong_vi_dich_do` / `lech_huong_do`); hai bang giu lai lam MOC "
+                "DOI CHIEU. Do lech thuc te: xem `do_lech_so_voi_bang`. Cung quyet dinh "
+                "voi nhanh CHIA48 (chu du an chot 28/12/2026)."),
+            "do_lech_so_voi_bang": lech_chia_tai,
+            "nguon_O_D": (
+                "chang va huong bay that cua 48 chuyen lay tu `phan_chia_48.bang_48` "
+                "cua tsnlt_chia48_25_23_rules.json -- cung 48 lan chuyen ay, cung bang "
+                "nguon. `vvts_48f_rules.json` khong co truong san bay di/den."),
             "den": {
                 "nguon": "Bang 31 'Phan bo luong den theo cua vao' (luot STAR/nam)",
                 "bang_goc": BANG31_TSN,

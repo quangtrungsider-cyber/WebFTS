@@ -37,6 +37,7 @@ TEN = "TSNLT-25-23-48X2"
 RULES = os.path.join(HERE, "tsnlt_48x2_25_23_rules.json")
 CHAINS = os.path.join(HERE, "tsnlt_48x2_chains.json")
 PROBE = os.path.join(HERE, f"{TEN}.probe.json")
+CALIB = os.path.join(HERE, f"{TEN}.calib.json")
 SCN_LT = os.path.join(HERE, "Kich_ban_TSN-LT_NEW",
                       "VVLT-48CHUYEN-LT754-23R23L.scn")
 OUT = os.path.join(HERE, "Kich_ban_TSN-LT_NEW", f"{TEN}.scn")
@@ -98,6 +99,14 @@ def main():
     dep = sorted([c for c in r["chuyen_bay_vvts"] if c["loai"] == "DEP"],
                  key=lambda x: x["stt"])
 
+    # Hieu chuan buoc 4/7: sai lech con lai giua moc cham banh DU BAO (do tu
+    # probe chay RIENG LE) va moc THUC TE trong kich ban day du. Tep calib do
+    # tren chinh vet mo phong cua lan sinh truoc; chua co thi coi nhu 0.
+    hc = {}
+    if os.path.exists(CALIB):
+        cb = json.load(open(CALIB, encoding="utf-8"))
+        hc = {a: float(x["cong_them_s"]) for a, x in cb["hieu_chinh"].items()}
+
     delta_lt = float(pb["T_base_s"]) - T_BASE_LT_S
     lenh: list[tuple[float, str]] = []
     plan = {"ten": TEN, "vvts": {"arr": [], "dep": []},
@@ -142,7 +151,14 @@ def main():
         # moi khong che toc do tren lo trinh (bay muc 4.1).
 
         # ---- pha mat dat: DELRTE tai moc cham banh roi chuyen sang MOVE ----
-        t_td = p["t_target_TS754_s"] + p["do_kiem"]["dt_TS754_den_nguong_s"]
+        # Moc nay phai la thoi diem qua DUNG TS25RTD -- diem ma chuoi MOVE lay
+        # lam goc. Truoc 29/12/2026 o day dung `dt_TS754_den_nguong_s` (thoi diem
+        # qua NGUONG 25R) trong khi MOVE dau tien lai dat tau tai TS25RTD cach
+        # nguong 400 m; chenh lech ay bien thanh mot BUOC NHAY vi tri cho moi
+        # chuyen den -- do duoc 523-579 m o 65-75 ft tren nhanh CHIA48.
+        # `hc` = hieu chuan buoc 4/7, do tren chinh vet cua lan sinh truoc.
+        t_td = (p["t_target_TS754_s"] + p["do_kiem"]["dt_TS754_den_cham_banh_s"]
+                + hc.get(acid, 0.0))
         em(t_td, f"DELRTE {acid}")
         # diem cham banh = nguong 25R doi theo huong CHC 400 m (= TS25RTD)
         td = next(x for x in diem if x["ten"] == "TS25RTD")

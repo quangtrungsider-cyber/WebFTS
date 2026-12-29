@@ -148,11 +148,14 @@ ARP_VVTS = (10.819, 106.652)
 IATA_ICAO_KIEM = {
     "HAN": "VVNB", "DAD": "VVDN", "UIH": "VVPC", "VCL": "VVCA", "HPH": "VVCI",
     "VII": "VVVH", "CXR": "VVCR", "VCS": "VVCS", "PQC": "VVPQ", "HUI": "VVPB",
-    "BKK": "VTBS", "BMV": "VVBM", "KHH": "RCKH",
+    "BKK": "VTBS", "BMV": "VVBM", "KHH": "RCKH", "SIN": "WSSS", "YIH": "ZHYC",
 }
+# Ban 8 huong -- DINH NGHIA cua tu chi huong, TU CHEP LAI (khong import tu bo
+# sinh). Nhan ghep lay diem giua hai huong thanh phan. Ba nhan cuoi chi xuat hien
+# o bang 48 chuyen DAY DU (bo kiem cua TSNLT-25-23-48X2 dung lai ham nay).
 BAN_8_HUONG_KIEM = {"Bắc": 0.0, "Đông Bắc": 45.0, "Đông": 90.0, "Đông Nam": 135.0,
                     "Nam": 180.0, "Tây Nam": 225.0, "Tây": 270.0, "Tây Bắc": 315.0,
-                    "Bắc / ĐB": 22.5}
+                    "Bắc / ĐB": 22.5, "Đông / ĐB": 67.5, "Tây / Tây Bắc": 292.5}
 STAR_TSN_KIEM = ["BMT 9F", "BIXEX 9F", "TRN 9F", "VEPKI 9F", "SAPEN 9F"]
 SID_TSN_KIEM = ["PATMA 9D", "BIXEX 9D", "NIXIV 9C", "DADEM 9C", "TRN 9C", "POTIX 9C"]
 
@@ -218,12 +221,17 @@ def _doc_airports():
     return ra
 
 
-def chon_cua_doc_lap(R: dict):
+def chon_cua_doc_lap(R: dict, b48: dict | None = None):
     """Tu chon phuong thuc theo phuong vi cho tung chuyen TSN.
 
     KHONG doc truong `star`/`sid` de KET LUAN -- chi doc de doi chieu. Phuong vi
     diem vao/ra do lai tu geojson KMZ; phuong vi san bay doi ung do tu
     airports.dat. Tra ({callsign: {...}}, lech_huong_lon_nhat).
+
+    `b48` = bang 48 lan chuyen (chang + huong bay that), khoa theo callsign GOC.
+    Bo trong thi lay tu chinh `R`. Bo kiem cua TSNLT-25-23-48X2 truyen bang nay
+    vao vi ho so luat cua no khong co muc `phan_chia_48`, va callsign cua no mang
+    hau to 'T' nen phai tra theo `callsign_goc`.
     """
     chang = _chang_geojson()
     pv = {}
@@ -236,10 +244,11 @@ def chon_cua_doc_lap(R: dict):
             continue
         pv[ten] = phuong_vi_do(ARP_VVTS[0], ARP_VVTS[1], p[1], p[0])
     apt = _doc_airports()
-    b48 = {x["callsign"]: x for x in R["phan_chia_48"]["bang_48"]}
+    if b48 is None:
+        b48 = {x["callsign"]: x for x in R["phan_chia_48"]["bang_48"]}
     ra, lech_max = {}, 0.0
     for c in R["chuyen_bay_vvts"]:
-        b = b48[c["callsign"]]
+        b = b48[c.get("callsign_goc") or c["callsign"]]
         ic = b.get("san_bay_doi_ung")
         if ic not in apt:
             chg = str(b.get("chang_bang_LT") or "")
@@ -1014,16 +1023,28 @@ def kiem_tinh(S: dict, R: dict) -> dict:          # noqa: C901, PLR0915
     # Bo kiem TU TINH phuong vi tu TSN toi san bay doi ung va toi diem vao/ra cua
     # tung phuong thuc, roi tu chon cua GAN NHAT -- khong doc truong `star`/`sid`
     # cua ho so luat de ket luan, chi doc de DOI CHIEU.
-    tu_chon, lech31 = chon_cua_doc_lap(R)
-    vp31 = sorted(k for k, v in tu_chon.items() if v["da_gan"] != v["gan_nhat"])
+    tu_chon, lech31 = tc9, _l9
+    # So voi CUA DO TU .scn (chi9/chi10 anh xa bang TOA DO waypoint), KHONG so voi
+    # truong `star`/`sid` cua ho so luat -- neu so voi ho so thi muc nay chi kiem
+    # chinh ho so, con bo sinh co bam theo ho so hay khong thi khong ai soat.
+    vp31 = []
+    for k, v in tu_chon.items():
+        do_scn = (chi9.get(k) or chi10.get(k) or [None, None])[1]
+        mong = (B31_STAR_CUA.get(v["gan_nhat"])
+                or CUA_RA_TSN.get(v["gan_nhat"].split()[0]))
+        v["cua_do_tu_scn"] = do_scn
+        v["cua_gan_nhat"] = mong
+        if do_scn is None or mong is None or do_scn != mong:
+            vp31.append((k, do_scn, mong, v["gan_nhat"]))
     kq("31. Mỗi chuyến ra/vào đúng cửa gần hướng bay thật nhất", not vp31,
        "bộ kiểm tự đo phương vị TSN → sân bay đối ứng (airports.dat) và TSN → điểm "
-       "vào/ra của từng phương thức (geojson KMZ), rồi tự chọn phương thức có phương "
-       "vị gần nhất; kết quả phải trùng phương thức đã gán trong .scn",
+       "vào/ra của từng phương thức (geojson KMZ), tự chọn phương thức có phương vị "
+       "gần nhất, rồi so cửa của phương thức ấy với CỬA ĐO TỪ .scn (toạ độ waypoint "
+       "so với IAF / fix cuối) — không so với trường star/sid của hồ sơ luật",
        f"{len(tu_chon)} chuyến đối chiếu, {len(vp31)} chuyến lệch; lệch hướng còn lại "
        f"lớn nhất {lech31:.1f}° (hình học của chính bộ cửa — TSN không có cửa nào "
        f"trong cung phần tư BẮC)"
-       + (f"; LỆCH {[(k, tu_chon[k]['da_gan'], tu_chon[k]['gan_nhat']) for k in vp31[:6]]}"
+       + (f"; LỆCH (acid, cửa trong .scn, cửa gần nhất, phương thức) {vp31[:6]}"
           if vp31 else ""))
 
     ghi.update(goc_re_lon_nhat_do=[[x[1], round(x[0], 1), x[2]] for x in goc[:10]],
