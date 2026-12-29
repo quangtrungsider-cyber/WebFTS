@@ -34,6 +34,11 @@ import math
 import re
 from pathlib import Path
 
+try:
+    from server.atwi_he_so import HE_SO_MAC_DINH
+except (ImportError, ModuleNotFoundError):
+    from .atwi_he_so import HE_SO_MAC_DINH
+
 MA_MUC = ("weather", "military", "airportSurface", "degraded")
 HE_SO_MUC = {"weather": "weatherCoeff", "military": "militaryCoeff",
              "airportSurface": "airportCoeff", "degraded": "degradedCoeff"}
@@ -50,8 +55,12 @@ def he_so_dia_phuong_hoa(muc: dict, coefficients: dict,
     13 dong mau khop chinh xac voi bon so hang tren. Giu lai vi day la cho duy
     nhat ma duong 'Tep kich ban' phan anh mat do giao thong; bao cao phai ghi ro
     no khong thuoc dac ta goc.
+
+    Gia tri du phong lay tu `atwi_he_so.HE_SO_MAC_DINH`, KHONG viet lai o day
+    (truoc 29/12/2026 ham nay tu khai 0,12 trong khi tep mo hinh ghi 0,15).
     """
-    h = 1.0 + float(coefficients.get("complexityCoeff", 0.12)) * complexity_factor
+    h = 1.0 + float(coefficients.get(
+        "complexityCoeff", HE_SO_MAC_DINH["complexityCoeff"])) * complexity_factor
     for k in MA_MUC:
         m = max(0.0, min(3.0, float(muc.get(k, 0) or 0)))
         h += float(coefficients.get(HE_SO_MUC[k], 0.0)) * m

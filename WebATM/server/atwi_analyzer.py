@@ -10,6 +10,11 @@ try:
 except (ImportError, ModuleNotFoundError):
     from .recordings_api import safe_resolve_recording_path, read_jsonl
 
+try:
+    from server.atwi_he_so import HE_SO_MAC_DINH
+except (ImportError, ModuleNotFoundError):
+    from .atwi_he_so import HE_SO_MAC_DINH
+
 TASK_INDEX_FILE = Path("FTS Server/data/atwi_task_index.json")
 
 
@@ -152,6 +157,11 @@ def muc_do_boi_canh(nguon: dict | None) -> dict:
     return ra
 
 
+def _he_so(coefficients: dict, khoa: str) -> float:
+    """Doc mot he so tu mo hinh, thieu thi nga ve nguon chuan chung."""
+    return float(coefficients.get(khoa, HE_SO_MAC_DINH[khoa]))
+
+
 def he_so_dia_phuong_hoa(coefficients: dict, levels: dict,
                          complexity_factor: float = 0.0) -> float:
     """He so dia phuong hoa theo DAC TA v2.1.
@@ -168,15 +178,19 @@ def he_so_dia_phuong_hoa(coefficients: dict, levels: dict,
     Hai so hang `coordination` va `complexity` la MO RONG NGOAI dac ta — dac ta
     chi co 4 yeu to. Giu lai de khong lam hong hanh vi san co, nhung goi rieng
     de bao cao duoc ca hai chieu.
+
+    Gia tri du phong lay tu `atwi_he_so.HE_SO_MAC_DINH`, KHONG viet lai o day.
+    Truoc 29/12/2026 ham nay tu khai 0,16 / 0,12 trong khi `atwi_models.json`
+    ghi 0,12 / 0,15 — xem docstring cua mo-dun do.
     """
     return (
         1.0
-        + float(coefficients.get("weatherCoeff", 0.18)) * levels["weather"]
-        + float(coefficients.get("militaryCoeff", 0.22)) * levels["military"]
-        + float(coefficients.get("airportCoeff", 0.14)) * levels["airport"]
-        + float(coefficients.get("degradedCoeff", 0.30)) * levels["degraded"]
-        + float(coefficients.get("coordinationCoeff", 0.16)) * levels["coordination"]
-        + float(coefficients.get("complexityCoeff", 0.12)) * complexity_factor
+        + _he_so(coefficients, "weatherCoeff") * levels["weather"]
+        + _he_so(coefficients, "militaryCoeff") * levels["military"]
+        + _he_so(coefficients, "airportCoeff") * levels["airport"]
+        + _he_so(coefficients, "degradedCoeff") * levels["degraded"]
+        + _he_so(coefficients, "coordinationCoeff") * levels["coordination"]
+        + _he_so(coefficients, "complexityCoeff") * complexity_factor
     )
 
 
