@@ -47,7 +47,7 @@ from .control_params import (
     VECTOR_TOI_DA_S,
 )
 from .orbit import TON_CUNG_NHANH_VAO_CHO
-from .reroute_solver import NHAN
+from .reroute_solver import NHAN, loai_vung_chan, nhan_cua
 
 
 def _ke(x: float, a: float, b: float) -> float:
@@ -277,7 +277,15 @@ class TangDieuHanh:
                     "điểm nào vừa thoát vùng vừa qua được TC-20"
                 )
             return False
-        if ctl.dat_hdg(t_sim, cs, pa.hdg_deg, f"M3-SUA {pa.ly_do}", nhan=NHAN):
+        # Nhãn theo LOẠI vùng chắn, không cứng `MIL_AVOID`: cùng bộ giải này
+        # tránh được cả ổ mây CB (đo 29/12: `ma_vung_chan=('CB-T',)`), và nhãn
+        # sai thì ATWI đếm vào `MILITARY_COORD` thay vì `WEATHER_DEVIATION` —
+        # hỏng im lặng, không ai thấy.
+        _so = getattr(ctl, "vung_nguy_hiem", None)
+        _loai = loai_vung_chan(_so, getattr(pa, "ma_vung_chan", ()))
+        _nhan = nhan_cua(_so, getattr(pa, "ma_vung_chan", ()))
+        _tien_to = "M3-CB" if _loai == "CB" else "M3-SUA"
+        if ctl.dat_hdg(t_sim, cs, pa.hdg_deg, f"{_tien_to} {pa.ly_do}", nhan=_nhan):
             st.dang_vector = True
             st.t_vector_s = t_sim
             st.ghi_chu.pop("tranh_sua_bo_qua", None)
