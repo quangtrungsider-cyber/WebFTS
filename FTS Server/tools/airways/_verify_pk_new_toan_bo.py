@@ -183,8 +183,12 @@ def main():
     #   ve phia TAY cua doan thang TULTU-D26 trong he kinh-vi do: 0,065 NM
     #   (~120 m) va 0,036 NM (~67 m). Chenh do tao mot dai mong ~7 km2. Day
     #   la hien vat cua phep ve duong thang trong he kinh-vi do, KHONG phai
-    #   xung dot vung troi that. Khong tu y them NIXIV/VEPKI vao vanh 3.2 vi
-    #   nhu vay la sua danh sach diem ma van ban ghi ro.
+    #   xung dot vung troi that.
+    #
+    #   NGUOI DUNG DA CHOT 29/12/2026: GIU NGUYEN THEO VAN BAN, khong sua
+    #   vanh 3.2. Tuc KHONG duoc them NIXIV/VEPKI vao danh sach diem cua
+    #   PK3NEW_32 de "lam khit" -- lam vay la sua danh sach diem ma Phu luc 8
+    #   ghi ro. Dai 7 km2 nay la co y, khong phai loi bo sot.
     CHO_PHEP = {("PK3NEW_32", "PK4NEW_42"): 20.0}
 
     chong, da_biet = [], []

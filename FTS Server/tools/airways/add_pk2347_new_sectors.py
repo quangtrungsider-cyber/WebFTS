@@ -101,6 +101,12 @@ SECTORS = [
         ),
     },
     {
+        # KHONG them NIXIV/VEPKI vao doan TULTU-D26 (nguoi dung chot
+        # 29/12/2026). [PL8] ta cung duong ranh gioi nay theo hai cach: 3.2
+        # ghi "TULTU - D26", 4.2 ghi "TULTU - NIXIV - VEPKI - D26". Hai diem
+        # do lech 0,065 NM (~120 m) va 0,036 NM ve phia tay doan thang trong
+        # he kinh-vi do, tao dai chong 7 km2 giua 3.2 va 4.2. Giu nguyen theo
+        # van ban; dai do la co y, _verify_pk_new_toan_bo.py co ghi nhan.
         "id": "PK3NEW_32", "pk": "3", "ten": "SECTOR 3.2",
         "points": ["D28", "D15", "RUNOP", "ESDOB", "P05", "TULTU", "D26", "D27", "RG"],
         "vert_lo": 305, "vert_lo_uom": "FL", "vert_hi": 460,
