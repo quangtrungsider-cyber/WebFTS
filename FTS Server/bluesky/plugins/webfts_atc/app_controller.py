@@ -51,6 +51,7 @@ from .flight_state import Loai, Pha
 from .hazard_manager import SoVungNguyHiem
 from .holding_stack import HoldingStack
 from .orbit import BoOrbit
+from .reroute_solver import BoGiaiDinhTuyen
 from .runway_swing import BoDoiChieuCHC
 from .safety_net import GiamSatChot, LuoiAnToan
 
@@ -84,6 +85,9 @@ class AppController(CongPhatLenh):
         #: M3 tầng 3 — Orbit 360°. Đặt SAU `vung_nguy_hiem` vì nó hỏi sổ này
         #: để biết đường tròn có chạm vùng cấm hay ổ mây nào không.
         self.orbit = BoOrbit(self)
+        #: Tránh SUA/FUA hai tầng. Cũng đặt SAU `vung_nguy_hiem` — tầng 2 hỏi
+        #: sổ này cho từng đoạn bay, tầng 1 hỏi nó xem vùng nào đang bật.
+        self.tranh_sua = BoGiaiDinhTuyen(self)
         self._tt: dict[str, TrangThaiDieuHanh] = {}
         #: Callsign đã chạm bánh — loại VĨNH VIỄN khỏi danh sách đến.
         self._da_ha_canh: set[str] = set()
@@ -478,4 +482,8 @@ class AppController(CongPhatLenh):
             f"Huấn lệnh đã phát: {self.so_lenh_da_phat} · sự kiện LOS: "
             f"{len(self.su_kien_los)}"
         )
+        # Thay đổi phương thức do vùng quân sự. Đọc trạng thái FUA từ lớp nền
+        # (`entry.trang_thai_fua`) CHỨ KHÔNG giữ bản sao ở đây — hai nguồn trạng
+        # thái song song đúng là lỗ hổng đã vá 29/12/2026.
+        dong.extend(self.tranh_sua.tom_tat(getattr(self.atc, "trang_thai_fua", None)))
         return dong

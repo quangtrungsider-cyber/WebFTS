@@ -247,18 +247,56 @@ class SoVungNguyHiem:
     def lay(self, ma: str) -> VungNguyHiem | None:
         return self._vung.get(ma)
 
+    #: Ghi vào `GioiHanCao.nguon` khi dải cao do NGƯỜI DÙNG đặt, không phải từ
+    #: kho AIXM. Phải phân biệt được: số của kho đã đối chiếu tài liệu, còn số
+    #: người dùng gõ thì chỉ đúng bằng NOTAM/hiệp đồng mà họ đang cầm. Bộ phận
+    #: nào báo cáo giới hạn vùng phải nói rõ nó đến từ đâu.
+    NGUON_NGUOI_DUNG = "NGƯỜI DÙNG đặt lúc chạy (VATC_FUA) — KHÔNG phải số của kho"
+
     # -- bật / tắt --------------------------------------------------------
     def dat_trang_thai(self, ma: str, bat: bool, t_sim: float = 0.0,
-                       buffer_nm: float | None = None) -> bool:
-        """Bật/tắt một vùng. Trả False nếu không có mã đó."""
+                       buffer_nm: float | None = None,
+                       san_ft: float | None = None,
+                       tran_ft: float | None = None) -> bool:
+        """Bật/tắt một vùng, kèm tuỳ chọn ĐÈ dải cao và biên đệm.
+
+        Trả False nếu không có mã đó.
+
+        VÌ SAO ĐÈ DẢI CAO LẠI QUAN TRỌNG: 22/74 vùng trong kho mang cờ
+        `tranh_ngang` vì nguồn AIXM không quy đổi được cao độ (mốc `HGT` thiếu
+        dữ liệu địa hình, hoặc trần ghi `UNSPECIFIED`). Chúng chắn MỌI mực bay
+        nên tàu bay phải vòng tránh cả khi vùng chỉ hoạt động tới 3.000 ft.
+        Người trực lại CÓ số thật trong NOTAM/văn bản hiệp đồng — đặt được dải
+        cao vào đây là biến tránh-thừa thành tránh-đúng.
+
+        Đè dải cao đồng nghĩa **gỡ cờ `tranh_ngang`**: đó chính là mục đích, và
+        nó an toàn theo một chiều duy nhất — người dùng khẳng định mạnh hơn
+        nguồn, nên `nguon` ghi rõ :data:`NGUON_NGUOI_DUNG` để không ai nhầm số
+        này với số đã đối chiếu tài liệu.
+
+        Chỉ cho một đầu thì đầu kia lấy của vùng hiện tại; nếu vùng đang
+        `tranh_ngang` (tức `san_ft`/`tran_ft` vô nghĩa) thì lấy mặc định mở
+        (0 ft / vô hạn) chứ KHÔNG lấy số rác đang nằm đó.
+        """
         if ma in self._khong_hinh_hoc:
+            # Vùng chỉ có TÊN: không hình học thì dải cao và biên đệm đều không
+            # có chỗ bám. Vẫn nhận bật/tắt cho tầng 1; bên gọi tự cảnh báo.
             self._khong_hinh_hoc[ma] = bat
             return True
         v = self._vung.get(ma)
         if v is None:
             return False
+        g = v.gioi_han
+        if san_ft is not None or tran_ft is not None:
+            co_so_san = 0.0 if g.tranh_ngang else g.san_ft
+            co_so_tran = math.inf if g.tranh_ngang else g.tran_ft
+            s = co_so_san if san_ft is None else float(san_ft)
+            t = co_so_tran if tran_ft is None else float(tran_ft)
+            if s > t:
+                return False            # bên gọi báo lỗi; KHÔNG tự hoán đổi
+            g = GioiHanCao(s, t, False, "", self.NGUON_NGUOI_DUNG)
         moi = replace(
-            v, bat=bat, t_doi_s=t_sim,
+            v, bat=bat, t_doi_s=t_sim, gioi_han=g,
             buffer_nm=v.buffer_nm if buffer_nm is None else float(buffer_nm),
         )
         self._vung[ma] = moi

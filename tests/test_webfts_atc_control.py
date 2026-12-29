@@ -154,11 +154,18 @@ import bluesky as bs
 T_END = float(os.environ["T_END"])
 MODE = os.environ.get("MODE", "")
 DTM = os.environ.get("DTM", "")
+# San bay cho `VATC_ON` (VVLT mac dinh) va danh sach khu vuc quan su bat sau do.
+# Hai bien nay them 29/12/2026 de kiem lop tranh SUA tren CHINH khung do nay,
+# thay vi dung mot vong chay rieng — xem ghi chu ve DOI_WP ben duoi.
+SAN = os.environ.get("SAN", "VVLT")
+FUA = os.environ.get("FUA", "")
+VUNG = os.environ.get("VUNG", "")
+import bluesky.plugins.webfts_atc as pkg0
 
 bs.init(mode="sim", detached=True)
 bs.stack.stack("IC " + os.environ["SCN"])
 bs.sim.op()
-da_ghi_de = False
+da_ghi_de = da_nap = da_fua = False
 mau, nl, loi = {}, 0.0, ""
 # Theo doi trang thai lo trinh cua MOT tau bay. Tat mac dinh: bat bang bien moi
 # truong DOI_WP=<callsign>. Dat trong CHINH vong lay mau nay thay vi dung mot
@@ -176,12 +183,39 @@ while bs.sim.simt < T_END:
     # Ghi đè chế độ / DTMULT sau khi lô lệnh giây 0 của kịch bản đã chạy, nhưng
     # TRƯỚC tick 1 Hz đầu tiên (t = 1,0 s) — nếu đặt trước `bs.sim.op()` thì dòng
     # `DTMULT 1` / `VATC_ON ... RULE_ONLY` của kịch bản sẽ ghi đè ngược lại.
-    if not da_ghi_de and t >= 0.2:
-        da_ghi_de = True
-        if MODE:
-            bs.stack.stack("VATC_ON VVLT,%s,,C2" % MODE)
+    if not da_nap and t >= 0.2:
+        # Kich ban doi chung (vi du TSNLT-S0-VVR19ON-1H) KHONG co dong
+        # `PLUGIN LOAD WEBFTS_ATC`. Nap o day thay vi sua kich ban: nhung tep do
+        # la MOC DOI CHUNG hien hanh, them lenh vao la hong vai tro doi chung.
+        da_nap = True
+        import bluesky.plugins.webfts_atc as _pkg
+        if _pkg.WebftsAtc.instance() is None:
+            bs.stack.stack("PLUGIN LOAD WEBFTS_ATC")
         if DTM:
             bs.stack.stack("DTMULT %s" % DTM)
+    # BA LO LENH, BA TICK KHAC NHAU — khong gop lai duoc. `bs.stack.stack` chi
+    # XEP HANG, nen `VATC_ON` phat cung tick voi `PLUGIN LOAD` se chay khi plugin
+    # chua co; va `VATC_FUA` phat cung tick voi `VATC_ON` thi mat trang thai vi
+    # `VATC_ON` dung lai AppController va nap lai so vung tu dau.
+    if not da_ghi_de and t >= 1.2:
+        da_ghi_de = True
+        if MODE:
+            bs.stack.stack("VATC_ON %s,%s,,C2" % (SAN, MODE))
+    if not da_fua and t >= 2.2:
+        da_fua = True
+        for _z in [z for z in FUA.split(",") if z]:
+            bs.stack.stack("VATC_FUA %s,ON" % _z)
+        # VUNG DAT TAY "lat,lon,ban_kinh_nm" — do thang vao so vung nguy hiem.
+        # Vi sao phai co: KHONG mot vung P/R/D nao trong kho cat mach DOVIN cua
+        # kich ban nay (da do: VVR19 gan nhat con cach 7,6 NM), nen bat mot vung
+        # that KHONG kiem duoc lop tranh. Day la do ket noi M3 <-> bo giai, con
+        # hinh hoc da co bai kiem rieng tren da giac VVD32 that.
+        if VUNG:
+            _la, _lo, _r = (float(x) for x in VUNG.split(","))
+            _e = pkg0.WebftsAtc.instance()
+            if _e is not None and _e.controller is not None:
+                _e.controller.vung_nguy_hiem.them_cb(
+                    "TEST01", _la, _lo, _r, tran_fl=400.0, san_ft=0.0, t_sim=t)
     if t >= nl:
         nl += 1.0
         for i, a in enumerate(bs.traf.id):
@@ -222,15 +256,25 @@ while bs.sim.simt < T_END:
 
 import bluesky.plugins.webfts_atc as pkg
 e = pkg.WebftsAtc.instance()
+# Plugin khong nap duoc thi VAN ghi vet: thieu tep vet thi `_chay` chi bao
+# "khong sinh vet" mà giau mat nguyen nhan — da mat mot luot chay vi chuyen do.
 json.dump({
     "mau": mau,
     "loi": loi,
     "t_cuoi": float(bs.sim.simt),
     "dtmult": float(bs.sim.dtmult),
-    "che_do": e.che_do,
-    "enabled": bool(e.enabled),
-    "loi_cuoi": e.loi_cuoi,
-    "ban_ghi": [b.thanh_dict() for b in e.logger.ban_ghi],
+    "khong_co_plugin": e is None,
+    "che_do": e.che_do if e else "",
+    "enabled": bool(e.enabled) if e else False,
+    "loi_cuoi": e.loi_cuoi if e else "plugin khong nap duoc",
+    "ban_ghi": [b.thanh_dict() for b in e.logger.ban_ghi] if e else [],
+    # Anh chup so vung nguy hiem + ghi chu cua tung tau bay. Thieu hai thu nay
+    # thi "0 lenh tranh" khong phan biet duoc: so vung rong / mach khong bi chan
+    # / bi chan nhung cong chan tu choi. Da mat mot luot chay vi thieu chung.
+    "vung": (e.controller.vung_nguy_hiem.trang_thai()
+             if e and e.controller else {}),
+    "ghi_chu_tt": ({k: v.ghi_chu for k, v in e.controller._tt.items() if v.ghi_chu}
+                   if e and e.controller else {}),
     "wp_vet": wp_vet[-40:],
     "wp_cuoi": wp_cuoi,
 }, open(os.environ["OUT"], "w", encoding="utf-8"), ensure_ascii=False)
@@ -245,6 +289,9 @@ def _chay(
     scn: str = TEN_KICH_BAN,
     t_end: float = T_KET_THUC_S,
     doi_wp: str = "",
+    san: str = "VVLT",
+    fua: str = "",
+    vung: str = "",
 ) -> dict:
     out = os.path.join(tmp, f"vet_{ten}.json")
     env = {
@@ -257,6 +304,9 @@ def _chay(
         "DTM": dtmult,
         # Theo doi lo trinh mot tau bay. Rong = tat, khong doi hanh vi gi.
         "DOI_WP": doi_wp,
+        "SAN": san,
+        "FUA": fua,
+        "VUNG": vung,
         "PYTHONUTF8": "1",
         "PYTHONIOENCODING": "utf-8",
     }
@@ -935,3 +985,99 @@ def test_hang_nhieu_dong_j_theo_danh_muc_loai():
     """Hạng J (Super) không suy từ MTOW mà theo danh mục loại tàu bay."""
     tb = dataclasses.replace(_tau_gia("A", 0, 0, 0, 0), loai_tb="A388")
     assert tb.hang_nhieu_dong == "J"
+
+
+# ===========================================================================
+# TRÁNH VÙNG NGUY HIỂM TRONG VÒNG ĐIỀU HÀNH M3
+#
+# Đo HỆ QUẢ từ vết bay, không đọc biến nội bộ: cự ly nhỏ nhất từ mỗi tàu bay
+# tới tâm vùng, so giữa lượt CÓ vùng và lượt ĐỐI CHỨNG không vùng. Nhật ký
+# huấn lệnh chỉ dùng để trả lời "cơ chế nào đã kích hoạt".
+#
+# VÙNG ĐẶT TAY, VÀ VÌ SAO: không một vùng P/R/D nào trong kho cắt mạch
+# `DOVIN→UNVOR→TEGAR` của kịch bản này — đo ngày 29/12/2026, vùng gần nhất là
+# VVR19 còn cách 7,6 NM. Nên muốn kiểm lớp tránh thì phải đặt vùng lên chính
+# mạch bay. Hình học của bộ giải đã có bài kiểm riêng trên đa giác VVD32 THẬT
+# ở `test_webfts_atc_reroute.py`.
+#
+# TÂM VÙNG đặt giữa chặng DOVIN→UNVOR, cách mỗi đầu ~20 NM trong khi bán kính
+# + biên đệm là 13 NM. Phải kiểm điều này: đặt sát UNVOR hơn 13 NM thì chính
+# lộ điểm đích nằm trong vùng, không đỉnh vòng tránh nào cứu được chặng cuối,
+# và kết quả là 0 lệnh tránh — đã tự bẫy mình đúng kiểu đó một lần.
+# ===========================================================================
+
+_SUA_TAM = (11.623, 107.983)
+_SUA_BAN_KINH_NM = 8.0
+#: `them_cb` lấy biên đệm mặc định `hazard_manager.BUFFER_CB_NM` = 5 NM.
+_SUA_BIEN_DEM_NM = 5.0
+_SUA_NGUONG_NM = _SUA_BAN_KINH_NM + _SUA_BIEN_DEM_NM
+
+
+@pytest.fixture(scope="session")
+def vet_sua(tmp_path_factory) -> dict:
+    """Hai lượt: có vùng trên mạch bay và đối chứng không vùng."""
+    tmp = str(tmp_path_factory.mktemp("vatc_sua"))
+    vung = f"{_SUA_TAM[0]},{_SUA_TAM[1]},{_SUA_BAN_KINH_NM}"
+    return {
+        "co_vung": _chay(tmp, "co_vung", mode="RULE_ONLY", dtmult="8",
+                         t_end=1200.0, vung=vung),
+        "doi_chung": _chay(tmp, "doi_chung", mode="RULE_ONLY", dtmult="8",
+                           t_end=1200.0),
+    }
+
+
+def _cu_ly_nho_nhat_toi_vung(vet_mot_luot: dict) -> dict:
+    return {
+        cs: min(cu_ly(_SUA_TAM, (m[1], m[2])) for m in ms)
+        for cs, ms in vet_mot_luot["mau"].items()
+    }
+
+
+def test_sua_doi_chung_that_su_xuyen_qua_vung(vet_sua):
+    """ĐIỀU KIỆN CẦN của bài dưới: không có vùng thì tàu bay BAY XUYÊN chỗ đó.
+
+    Thiếu bài này thì `test_sua_tranh_duoc` có thể ĐẠT một cách vô nghĩa — vì
+    mạch bay vốn đã không đi qua đó.
+    """
+    d = _cu_ly_nho_nhat_toi_vung(vet_sua["doi_chung"])
+    xuyen = [cs for cs, x in d.items() if x < _SUA_BAN_KINH_NM]
+    assert len(xuyen) >= 5, f"chỉ {len(xuyen)} chuyến đi qua chỗ đặt vùng: {d}"
+
+
+def test_sua_tranh_duoc(vet_sua):
+    """Bật vùng thì MỌI tàu bay phải ra ngoài bán kính + biên đệm."""
+    d = _cu_ly_nho_nhat_toi_vung(vet_sua["co_vung"])
+    vi_pham = {cs: round(x, 2) for cs, x in d.items() if x < _SUA_NGUONG_NM}
+    assert not vi_pham, f"còn chuyến vào trong {_SUA_NGUONG_NM:g} NM: {vi_pham}"
+
+
+def test_sua_co_huan_lenh_dung_nhan(vet_sua):
+    """Phải có huấn lệnh `HDG` mang nhãn MIL_AVOID, và đúng những chuyến bị chặn."""
+    bg = vet_sua["co_vung"]["ban_ghi"]
+    mil = [b for b in bg if b.get("nhan") == "MIL_AVOID"]
+    assert mil, "không có huấn lệnh nào mang nhãn MIL_AVOID"
+    assert all(b["lenh"] == "HDG" for b in mil), "lệnh tránh phải là HDG"
+    assert all(b["da_phat"] for b in mil), "RULE_ONLY mà lệnh không xuống engine"
+    # Chỉ những chuyến THẬT SỰ đi qua chỗ đó mới bị vector.
+    d0 = _cu_ly_nho_nhat_toi_vung(vet_sua["doi_chung"])
+    for b in mil:
+        assert d0.get(b["callsign"], 1e9) < _SUA_NGUONG_NM, (
+            f"{b['callsign']} bị vector tránh trong khi mạch của nó không qua vùng"
+        )
+
+
+def test_sua_khong_lam_mat_tau_bay(vet_sua):
+    """Lớp tránh không được làm tàu bay biến mất — bẫy `swlastwp` đã biết."""
+    a = set(vet_sua["doi_chung"]["mau"])
+    b = set(vet_sua["co_vung"]["mau"])
+    assert a == b, f"lệch danh sách tàu bay: thiếu {a - b}, thừa {b - a}"
+    assert not vet_sua["co_vung"]["loi"], vet_sua["co_vung"]["loi"]
+
+
+def test_sua_tat_vung_thi_khong_co_lenh_tranh(chinh):
+    """Lượt chạy thường (không vùng nào bật) KHÔNG được sinh lệnh tránh nào.
+
+    Vùng P/R/D mặc định TẮT hết, nên đây là phép kiểm chống hồi quy cho việc
+    lớp tránh tự ý can thiệp khi người dùng chưa bật gì.
+    """
+    assert not [b for b in chinh["ban_ghi"] if b.get("nhan") == "MIL_AVOID"]
