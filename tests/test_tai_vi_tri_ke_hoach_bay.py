@@ -653,3 +653,55 @@ def test_muc_do_khop_do_tren_toan_bo_vi_tri() -> None:
     assert mk["so_vi_tri_co_ca_hai_so"] == 2
     assert mk["ty_le_cao_nhat"] == pytest.approx(9.0)  # 90/10 — phần đuôi lệch
     assert mk["so_vi_tri_trong_khoang_25_percent"] == 1
+
+
+# ---------------------------------------------------------------------------
+# Gộp nhiều ngày
+# ---------------------------------------------------------------------------
+
+
+def test_gop_nhieu_ngay_dem_ngay_vuot_nguong_khong_phai_dinh() -> None:
+    """Xếp hạng phải dựa trên tải thường ngày, không dựa trên một đỉnh đơn lẻ.
+
+    Vị trí A: ngày nào cũng vượt ngưỡng. Vị trí B: 29 ngày êm, một ngày vọt rất
+    cao. `dinh_cao_nhat` của B lớn hơn, nhưng `so_ngay_dinh_vuot_nguong` mới nói
+    đúng ai quá tải thường xuyên.
+    """
+    theo_ngay = {}
+    for i in range(30):
+        ng = f"2026-11-{i + 1:02d}"
+        theo_ngay[ng] = [
+            {"vi_tri": "A", "icao": "VVTS", "loai_ban": "TWR", "vai_tro": "EC",
+             "so_ksvkl": 1, "ATWI_toan_cuoc_percent": 90.0,
+             "ATWI_max_percent": 95.0, "so_luot": 100},
+            {"vi_tri": "B", "icao": "VVNB", "loai_ban": "TWR", "vai_tro": "EC",
+             "so_ksvkl": 1, "ATWI_toan_cuoc_percent": 20.0,
+             "ATWI_max_percent": 300.0 if i == 7 else 10.0, "so_luot": 50},
+        ]
+    gop = {r["vi_tri"]: r for r in T.gop_nhieu_ngay(theo_ngay, 85.0)}
+    assert gop["A"]["so_ngay_dinh_vuot_nguong"] == 30
+    assert gop["B"]["so_ngay_dinh_vuot_nguong"] == 1
+    assert gop["B"]["dinh_cao_nhat"] > gop["A"]["dinh_cao_nhat"]
+    assert gop["B"]["dinh_cao_nhat_ngay"] == "2026-11-08"
+    # xếp hạng theo tải trung bình -> A đứng trước B
+    assert T.gop_nhieu_ngay(theo_ngay, 85.0)[0]["vi_tri"] == "A"
+
+
+def test_gop_nhieu_ngay_giu_dai_thap_cao() -> None:
+    """Phải giữ cả dải để thấy tải ổn định hay dao động."""
+    theo_ngay = {
+        "2026-11-01": [{"vi_tri": "A", "icao": "VVTS", "loai_ban": "TWR",
+                        "vai_tro": "EC", "so_ksvkl": 1,
+                        "ATWI_toan_cuoc_percent": 10.0,
+                        "ATWI_max_percent": 20.0, "so_luot": 10}],
+        "2026-11-02": [{"vi_tri": "A", "icao": "VVTS", "loai_ban": "TWR",
+                        "vai_tro": "EC", "so_ksvkl": 1,
+                        "ATWI_toan_cuoc_percent": 30.0,
+                        "ATWI_max_percent": 40.0, "so_luot": 30}],
+    }
+    r = T.gop_nhieu_ngay(theo_ngay, 85.0)[0]
+    assert r["toan_cuoc_thap_nhat"] == 10.0
+    assert r["toan_cuoc_cao_nhat"] == 30.0
+    assert r["toan_cuoc_tb"] == 20.0
+    assert r["luot_ca_thang"] == 40
+    assert r["so_ngay"] == 2
