@@ -8,16 +8,18 @@ da dung cho Sector 1 & Sector 5 cu.
 """
 import csv
 import json
+import os
 import math
 from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GEOJSON = HERE.parent.parent.parent / "WebATM" / "static" / "data" / "vatm_kmz" / "vatm_acc_fir_sectors.geojson"
-RAW_CSV = Path(
+RAW_CSV = Path(os.environ.get(
+    "SECTOR_KPI_RAW_TRACKS",
     r"C:/Users/trunglq/AppData/Local/Temp/claude/D--Coding-D---n-FTS-WebFTS-v4/"
     r"1c74b732-eedf-40e6-9e64-71071fab81b1/scratchpad/sector_kpi/raw_tracks_window.csv"
-)
+))
 KPI_RESULT = HERE / "sector_kpi_result_new.json"
 ATWI_RESULT = HERE / "sector_atwi_result_new.json"
 SIM_T0 = datetime(2026, 6, 5, 7, 20, 0, tzinfo=timezone.utc)

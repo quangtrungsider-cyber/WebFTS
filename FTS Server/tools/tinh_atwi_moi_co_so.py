@@ -1022,8 +1022,10 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
             # an theo CHINH mau nay, chi khac bo ma tac vu. Mot mau vao HAI
             # don vi la dung — hai con nguoi khac nhau, hai mau so rieng.
             khoa_them = None
-            if khoa in ("VVNB-APP", "VVTS-APP") and nhan_pk:
-                x = (nhan_pk.get(acid) or [None] * len(ds))[_i]
+            if khoa in nhan_pk:
+                # Tra bang nhan CUA DUNG SAN DO. Dung mot bang chung thi mau
+                # cua san nay lot sang san kia — xem ghi chu trong phan_khu_app.
+                x = (nhan_pk[khoa].get(acid) or [None] * len(ds))[_i]
                 if x:
                     if khoa == "VVNB-APP":
                         khoa_them = "VVNB_APP_PLC"

@@ -110,7 +110,7 @@ const doc = new Document({
       new Paragraph({ text: "", spacing: { after: 200 } }),
 
       new Paragraph({ text: "1. Phương pháp", heading: HeadingLevel.HEADING_1 }),
-      new Paragraph({ text: "• Dùng lại NGUYÊN VẸN traffic thật đã trích cho lần đánh giá Sector 1/Sector 5 trước đó (59 chuyến bay thật, track radar/ADS-B ngày 05/06/2026, khung 07:20–08:00 UTC, đã chạy qua BlueSky) — không trích lại dữ liệu mới, chỉ đổi polygon phân loại sang ranh giới PK1A/PK1B/PK5A/PK5B New (dự thảo tách, tọa độ từ Toa_do_tach_PK1_PK5_ACC_HCM.docx)." }),
+      new Paragraph({ text: "• Dùng lại NGUYÊN VẸN traffic thật đã trích cho lần đánh giá Sector 1/Sector 5 trước đó (59 chuyến bay thật, track radar/ADS-B ngày 05/06/2026, khung 07:20–08:00 UTC, đã chạy qua BlueSky) — không trích lại dữ liệu mới, chỉ đổi polygon phân loại sang ranh giới PK1A/PK1B/PK5A/PK5B New (dự thảo tách, tọa độ từ Toa_do_tach_PK1_PK5_ACC_HCM.docx, đã đối chiếu Phụ lục kèm Báo cáo số 3354/BC-QLBMN ngày 06/10/2026 của Công ty Quản lý bay miền Nam)." }),
       new Paragraph({ text: "• PK1B New = hợp của 2 mảnh toạ độ (1B.1 GND–FL460, 1B.2 GND–FL265); PK5A New = hợp của 3 mảnh (5A.1 GND–FL460, 5A.2 FL265–460, 5A.3 FL305–460) — đúng cấu trúc đã lưu trong vatm_acc_fir_sectors.geojson." }),
       new Paragraph({ text: "• Workload dùng đúng mô hình ATWI mở rộng đã dùng cho Sector 1/5 cũ (cùng công thức/hệ số/ngưỡng), tổng quát hoá CROSS_SECTOR_COORD cho mọi cặp trong 4 vị trí thay vì chỉ 1 cặp Sector1↔Sector5." }),
       new Paragraph({ text: "• Kết quả đã kiểm chứng độc lập (_verify_new.py): đếm lại distinct/peak/dwell bằng ray-casting tự viết — khớp 100%; vét cạn phân cách thật trong ±10s — xác nhận cả 4 vị trí mới đều 0 vi phạm, khớp với kết quả chính." }),

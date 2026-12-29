@@ -39,7 +39,7 @@
             <div class="header-center">
                 <div class="airport-search-container">
                     <i class="fa-solid fa-magnifying-glass airport-search-icon"></i>
-                    <input type="text" id="airport-search-input" class="airport-search-input" placeholder="Tìm sân bay (ICAO/IATA)..." autocomplete="off" maxlength="8">
+                    <input type="text" id="airport-search-input" class="airport-search-input" placeholder="Tìm sân bay, lộ điểm, phương thức..." autocomplete="off" maxlength="16">
                 </div>
                 <span id="airport-search-feedback" class="airport-search-feedback"></span>
             </div>
@@ -179,6 +179,61 @@
 
 
 
+                <!-- Huấn lệnh bằng giọng nói.
+                     Nhận dạng chạy TẠI CHỖ (faster-whisper trên CPU máy chủ);
+                     không một byte âm thanh nào rời khỏi máy. Panel chỉ thu âm
+                     và hiển thị — phần hiểu/kiểm chứng/readback là của
+                     WebATM/nlu/, và lệnh chỉ tới engine sau khi bấm xác nhận.
+                     Hành vi ở frontend/src/ui/panels/left/VoiceClearancePanel.ts -->
+                <div class="panel voice-panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-microphone" aria-hidden="true"></i>Huấn lệnh giọng nói</h3>
+                        <button class="collapse-btn" data-target="voice-clearance-content">▼</button>
+                    </div>
+                    <div class="panel-content" id="voice-clearance-content">
+                        <div class="voice-status voice-status--busy" id="voice-status">Đang kiểm tra lớp giọng nói…</div>
+
+                        <button id="voice-ptt-btn" class="nav-btn voice-ptt-btn" disabled>
+                            <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                            <span id="voice-ptt-label">Đang kiểm tra…</span>
+                        </button>
+                        <div class="voice-hint">
+                            Giữ nút rồi đọc huấn lệnh <strong>tiếng Anh</strong> theo thoại ICAO,
+                            ví dụ “VJC890 turn left heading two three four”. Nhả nút để gửi.
+                        </div>
+
+                        <div class="voice-result" id="voice-result" style="display: none;">
+                            <div class="voice-status-badge" id="voice-status-badge"></div>
+
+                            <div class="voice-block">
+                                <div class="voice-block-title">1 · Nghe được</div>
+                                <div class="voice-transcript" id="voice-transcript"></div>
+                                <div class="voice-meta" id="voice-transcript-meta"></div>
+                            </div>
+
+                            <div class="voice-block">
+                                <div class="voice-block-title">2 · Hiểu thành huấn lệnh</div>
+                                <div id="voice-commands"></div>
+                            </div>
+
+                            <div class="voice-block" id="voice-readback-block">
+                                <div class="voice-block-title">3 · Đọc lại trước khi gửi</div>
+                                <div class="voice-readback" id="voice-readback"></div>
+                                <ul class="voice-warnings" id="voice-warnings"></ul>
+                            </div>
+
+                            <ul class="voice-issues" id="voice-issues"></ul>
+
+                            <div class="voice-actions">
+                                <button id="voice-confirm-btn" class="nav-btn voice-confirm-btn" disabled>
+                                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Xác nhận &amp; gửi
+                                </button>
+                                <button id="voice-cancel-btn" class="nav-btn">Huỷ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Display options -->
                 <div class="panel display-panel">
                     <div class="panel-header">
@@ -214,6 +269,17 @@
                             <label class="checkbox-label">
                                 <input type="checkbox" id="show-aircraft-trails">
                                 Aircraft Trails
+                            </label>
+                            <!-- Hai lớp dưới do buồng ra-đa dùng chung (ui/radar/)
+                                 vẽ, cùng bộ mã với trang Huấn luyện ATC. Mặc định
+                                 TẮT để màn hình này giữ nguyên hình như trước. -->
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="show-speed-vectors">
+                                Speed Vectors
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="show-range-rings">
+                                Range Rings
                             </label>
                             <label class="checkbox-label">
                                 <input type="checkbox" id="show-protected-zones">

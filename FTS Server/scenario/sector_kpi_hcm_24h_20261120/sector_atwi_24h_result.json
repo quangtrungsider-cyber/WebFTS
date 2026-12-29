@@ -11,8 +11,8 @@
     "bandWindowCounts": {
       "normal": 207,
       "watch": 37,
-      "critical": 28,
-      "high": 17
+      "critical": 35,
+      "high": 10
     },
     "totalWindows": 289,
     "totalConflicts": 0,
@@ -175,7 +175,7 @@
   "HCM ACC Sector 5": {
     "position": "HCM ACC Sector 5",
     "overallAtwiPercent": 86.23,
-    "overallBand": "high",
+    "overallBand": "critical",
     "medianWindowAtwi": 83.8,
     "p95WindowAtwi": 150.0,
     "peakWindowAtwi": 150.0,
@@ -183,8 +183,8 @@
     "peakWindowActive": 25,
     "bandWindowCounts": {
       "normal": 75,
-      "high": 40,
-      "critical": 131,
+      "high": 32,
+      "critical": 139,
       "watch": 43
     },
     "totalWindows": 289,
@@ -357,8 +357,8 @@
     "bandWindowCounts": {
       "normal": 263,
       "watch": 13,
-      "high": 10,
-      "critical": 3
+      "high": 8,
+      "critical": 5
     },
     "totalWindows": 289,
     "totalConflicts": 0,
@@ -691,7 +691,7 @@
   },
   "PK5A New": {
     "position": "PK5A New",
-    "overallAtwiPercent": 66.85,
+    "overallAtwiPercent": 66.66,
     "overallBand": "watch",
     "medianWindowAtwi": 64.8,
     "p95WindowAtwi": 120.7,
@@ -701,25 +701,25 @@
     "bandWindowCounts": {
       "normal": 128,
       "watch": 49,
-      "high": 47,
-      "critical": 65
+      "high": 32,
+      "critical": 80
     },
     "totalWindows": 289,
     "totalConflicts": 0,
     "totalStca": 0,
     "totalDuplicateTrackPairsExcluded": 20,
-    "totalHandoffs": 532,
+    "totalHandoffs": 533,
     "hourly": [
       {
         "hour_utc": "2026-11-20T08:00:00+00:00",
         "hour_epoch": 1795161600,
-        "atwi_mean": 30.4,
+        "atwi_mean": 30.9,
         "atwi_max": 77.6
       },
       {
         "hour_utc": "2026-11-20T09:00:00+00:00",
         "hour_epoch": 1795165200,
-        "atwi_mean": 59.8,
+        "atwi_mean": 59.4,
         "atwi_max": 75.4
       },
       {
@@ -743,7 +743,7 @@
       {
         "hour_utc": "2026-11-20T13:00:00+00:00",
         "hour_epoch": 1795179600,
-        "atwi_mean": 88.9,
+        "atwi_mean": 87.9,
         "atwi_max": 134.4
       },
       {
@@ -755,7 +755,7 @@
       {
         "hour_utc": "2026-11-20T15:00:00+00:00",
         "hour_epoch": 1795186800,
-        "atwi_mean": 102.5,
+        "atwi_mean": 102.1,
         "atwi_max": 150.0
       },
       {
@@ -773,13 +773,13 @@
       {
         "hour_utc": "2026-11-20T18:00:00+00:00",
         "hour_epoch": 1795197600,
-        "atwi_mean": 63.3,
+        "atwi_mean": 62.9,
         "atwi_max": 92.1
       },
       {
         "hour_utc": "2026-11-20T19:00:00+00:00",
         "hour_epoch": 1795201200,
-        "atwi_mean": 102.3,
+        "atwi_mean": 101.9,
         "atwi_max": 138.7
       },
       {
@@ -815,14 +815,14 @@
       {
         "hour_utc": "2026-11-21T01:00:00+00:00",
         "hour_epoch": 1795222800,
-        "atwi_mean": 64.4,
+        "atwi_mean": 64.1,
         "atwi_max": 95.5
       },
       {
         "hour_utc": "2026-11-21T02:00:00+00:00",
         "hour_epoch": 1795226400,
-        "atwi_mean": 79.1,
-        "atwi_max": 116.6
+        "atwi_mean": 78.2,
+        "atwi_max": 108.0
       },
       {
         "hour_utc": "2026-11-21T03:00:00+00:00",
@@ -833,7 +833,7 @@
       {
         "hour_utc": "2026-11-21T04:00:00+00:00",
         "hour_epoch": 1795233600,
-        "atwi_mean": 64.7,
+        "atwi_mean": 63.9,
         "atwi_max": 100.8
       },
       {
@@ -851,7 +851,7 @@
       {
         "hour_utc": "2026-11-21T07:00:00+00:00",
         "hour_epoch": 1795244400,
-        "atwi_mean": 77.4,
+        "atwi_mean": 76.8,
         "atwi_max": 121.9
       },
       {
@@ -864,167 +864,167 @@
   },
   "PK5B New": {
     "position": "PK5B New",
-    "overallAtwiPercent": 34.8,
+    "overallAtwiPercent": 38.4,
     "overallBand": "normal",
-    "medianWindowAtwi": 31.9,
-    "p95WindowAtwi": 70.6,
-    "peakWindowAtwi": 102.41,
-    "peakWindowTimeUtc": "2026-11-21T03:35:00+00:00",
-    "peakWindowActive": 14,
+    "medianWindowAtwi": 36.0,
+    "p95WindowAtwi": 76.2,
+    "peakWindowAtwi": 108.17,
+    "peakWindowTimeUtc": "2026-11-20T20:10:00+00:00",
+    "peakWindowActive": 17,
     "bandWindowCounts": {
-      "normal": 256,
-      "high": 7,
-      "watch": 24,
-      "critical": 2
+      "normal": 239,
+      "critical": 10,
+      "high": 6,
+      "watch": 34
     },
     "totalWindows": 289,
     "totalConflicts": 0,
     "totalStca": 0,
-    "totalDuplicateTrackPairsExcluded": 99,
-    "totalHandoffs": 302,
+    "totalDuplicateTrackPairsExcluded": 101,
+    "totalHandoffs": 304,
     "hourly": [
       {
         "hour_utc": "2026-11-20T08:00:00+00:00",
         "hour_epoch": 1795161600,
-        "atwi_mean": 27.2,
-        "atwi_max": 78.3
+        "atwi_mean": 30.1,
+        "atwi_max": 88.0
       },
       {
         "hour_utc": "2026-11-20T09:00:00+00:00",
         "hour_epoch": 1795165200,
-        "atwi_mean": 28.0,
-        "atwi_max": 57.6
+        "atwi_mean": 35.8,
+        "atwi_max": 76.2
       },
       {
         "hour_utc": "2026-11-20T10:00:00+00:00",
         "hour_epoch": 1795168800,
-        "atwi_mean": 17.3,
-        "atwi_max": 29.9
+        "atwi_mean": 19.3,
+        "atwi_max": 28.7
       },
       {
         "hour_utc": "2026-11-20T11:00:00+00:00",
         "hour_epoch": 1795172400,
-        "atwi_mean": 22.2,
-        "atwi_max": 59.0
+        "atwi_mean": 24.0,
+        "atwi_max": 63.5
       },
       {
         "hour_utc": "2026-11-20T12:00:00+00:00",
         "hour_epoch": 1795176000,
-        "atwi_mean": 58.3,
-        "atwi_max": 80.6
+        "atwi_mean": 61.2,
+        "atwi_max": 89.3
       },
       {
         "hour_utc": "2026-11-20T13:00:00+00:00",
         "hour_epoch": 1795179600,
-        "atwi_mean": 33.5,
-        "atwi_max": 46.3
+        "atwi_mean": 36.3,
+        "atwi_max": 59.0
       },
       {
         "hour_utc": "2026-11-20T14:00:00+00:00",
         "hour_epoch": 1795183200,
-        "atwi_mean": 34.8,
+        "atwi_mean": 35.4,
         "atwi_max": 69.4
       },
       {
         "hour_utc": "2026-11-20T15:00:00+00:00",
         "hour_epoch": 1795186800,
-        "atwi_mean": 40.1,
-        "atwi_max": 51.5
+        "atwi_mean": 41.3,
+        "atwi_max": 55.9
       },
       {
         "hour_utc": "2026-11-20T16:00:00+00:00",
         "hour_epoch": 1795190400,
-        "atwi_mean": 41.3,
-        "atwi_max": 74.0
+        "atwi_mean": 47.2,
+        "atwi_max": 68.1
       },
       {
         "hour_utc": "2026-11-20T17:00:00+00:00",
         "hour_epoch": 1795194000,
-        "atwi_mean": 46.7,
-        "atwi_max": 61.4
+        "atwi_mean": 53.2,
+        "atwi_max": 72.8
       },
       {
         "hour_utc": "2026-11-20T18:00:00+00:00",
         "hour_epoch": 1795197600,
-        "atwi_mean": 40.1,
-        "atwi_max": 64.4
+        "atwi_mean": 47.2,
+        "atwi_max": 78.4
       },
       {
         "hour_utc": "2026-11-20T19:00:00+00:00",
         "hour_epoch": 1795201200,
-        "atwi_mean": 58.4,
-        "atwi_max": 87.5
+        "atwi_mean": 66.3,
+        "atwi_max": 102.7
       },
       {
         "hour_utc": "2026-11-20T20:00:00+00:00",
         "hour_epoch": 1795204800,
-        "atwi_mean": 56.9,
-        "atwi_max": 97.7
+        "atwi_mean": 64.2,
+        "atwi_max": 108.2
       },
       {
         "hour_utc": "2026-11-20T21:00:00+00:00",
         "hour_epoch": 1795208400,
-        "atwi_mean": 29.0,
-        "atwi_max": 41.1
+        "atwi_mean": 34.0,
+        "atwi_max": 50.2
       },
       {
         "hour_utc": "2026-11-20T22:00:00+00:00",
         "hour_epoch": 1795212000,
-        "atwi_mean": 9.1,
-        "atwi_max": 24.0
+        "atwi_mean": 9.8,
+        "atwi_max": 27.9
       },
       {
         "hour_utc": "2026-11-20T23:00:00+00:00",
         "hour_epoch": 1795215600,
-        "atwi_mean": 14.0,
-        "atwi_max": 27.9
+        "atwi_mean": 14.2,
+        "atwi_max": 29.9
       },
       {
         "hour_utc": "2026-11-21T00:00:00+00:00",
         "hour_epoch": 1795219200,
-        "atwi_mean": 13.4,
+        "atwi_mean": 12.9,
         "atwi_max": 21.2
       },
       {
         "hour_utc": "2026-11-21T01:00:00+00:00",
         "hour_epoch": 1795222800,
-        "atwi_mean": 33.1,
-        "atwi_max": 72.0
+        "atwi_mean": 36.9,
+        "atwi_max": 66.1
       },
       {
         "hour_utc": "2026-11-21T02:00:00+00:00",
         "hour_epoch": 1795226400,
-        "atwi_mean": 54.2,
-        "atwi_max": 75.8
+        "atwi_mean": 59.9,
+        "atwi_max": 85.6
       },
       {
         "hour_utc": "2026-11-21T03:00:00+00:00",
         "hour_epoch": 1795230000,
-        "atwi_mean": 56.3,
-        "atwi_max": 102.4
+        "atwi_mean": 60.0,
+        "atwi_max": 107.6
       },
       {
         "hour_utc": "2026-11-21T04:00:00+00:00",
         "hour_epoch": 1795233600,
-        "atwi_mean": 44.0,
+        "atwi_mean": 48.1,
         "atwi_max": 79.3
       },
       {
         "hour_utc": "2026-11-21T05:00:00+00:00",
         "hour_epoch": 1795237200,
-        "atwi_mean": 19.8,
-        "atwi_max": 35.8
+        "atwi_mean": 20.7,
+        "atwi_max": 39.8
       },
       {
         "hour_utc": "2026-11-21T06:00:00+00:00",
         "hour_epoch": 1795240800,
-        "atwi_mean": 30.4,
-        "atwi_max": 70.3
+        "atwi_mean": 34.8,
+        "atwi_max": 74.9
       },
       {
         "hour_utc": "2026-11-21T07:00:00+00:00",
         "hour_epoch": 1795244400,
-        "atwi_mean": 27.4,
+        "atwi_mean": 29.2,
         "atwi_max": 60.1
       },
       {

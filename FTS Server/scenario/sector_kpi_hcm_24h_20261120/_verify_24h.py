@@ -10,6 +10,7 @@ vao bao cao).
 """
 import csv
 import json
+import os
 import re
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -19,10 +20,14 @@ HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent.parent.parent
 OLD_GEOJSON = PROJECT_ROOT / "WebATM" / "static" / "data" / "vietnam_acc_sector_boundaries.geojson"
 NEW_GEOJSON = PROJECT_ROOT / "WebATM" / "static" / "data" / "vatm_kmz" / "vatm_acc_fir_sectors.geojson"
-TRACK_CSV = Path(
+# CSV vet bay da giai ma tu cat062_20nov26.pcap. Mac dinh tro toi scratchpad
+# cua phien da sinh ra no -- thu muc do co the da bi xoa; khi can chay lai,
+# giai ma lai pcap roi dat bien moi truong CAT062_TRACKS tro toi ban moi.
+TRACK_CSV = Path(os.environ.get(
+    "CAT062_TRACKS",
     r"C:/Users/trunglq/AppData/Local/Temp/claude/D--Coding-D---n-FTS-WebFTS-v4/"
     r"1c74b732-eedf-40e6-9e64-71071fab81b1/scratchpad/cat062/tracks_20261120_full.csv"
-)
+))
 RESULT_JSON = HERE / "sector_kpi_24h_result.json"
 DAY_START = datetime(2026, 11, 20, 0, 0, 0, tzinfo=timezone.utc)
 BIN_SEC = 3600.0

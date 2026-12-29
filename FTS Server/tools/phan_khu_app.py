@@ -356,30 +356,40 @@ def nhan_phan_khu_ca_ngay(track: dict, qt: dict, *, goc_utc_gio: float = 0.0
         g = (goc_utc_gio + t / 3600.0) % 24
         return gop_tu <= g < gop_den
 
-    nhan: dict[str, list[str | None]] = {}
+    # HAI bang nhan RIENG cho hai san, khong phai mot bang chung.
+    #
+    # LOI DA SUA (28/12/2026) — doc truoc khi gop lai lam mot: ban dau day la
+    # `if ... elif ...` nen MOI CHUYEN chi mang nhan CUA MOT SAN. Mot chuyen
+    # Ha Noi - TP.HCM cat canh o Noi Bai duoc gan nhan VVNB_* cho CA HANH
+    # TRINH, nen khi no bay vao TMA Tan Son Nhat thi cho moc van nhet mau do
+    # vao VVNB_TMC_EC. Do duoc: 112 chuyen, 7.656 mau lan tu TSN sang Noi Bai
+    # — dung bang chenh lech da thay (VVNB +7.699 mau, VVTS -8.060).
+    #
+    # Chieu nguoc lai bang 0 dung vi `elif`: chuyen cham ca hai san luon roi
+    # vao nhanh Noi Bai truoc.
+    nhan_nb: dict[str, list[str | None]] = {}
+    nhan_ts: dict[str, list[str | None]] = {}
     for acid, mau in track.items():
         if len(mau) < 5:
-            nhan[acid] = [None] * len(mau)
+            nhan_nb[acid] = nhan_ts[acid] = [None] * len(mau)
             continue
-        nb_den, nb_di = _la_den_di(mau, arp["VVNB"])
-        ts_den, ts_di = _la_den_di(mau, arp["VVTS"])
-        if nb_den or nb_di:
-            tho = nb.cat(mau, nb_den)
-            nhan[acid] = [
-                ("VVNB_APP_COMBINED_EC" if trong_khung_gop(m[T])
-                 else ("VVNB_TMC_EC" if x == "TMC" else "VVNB_ARR_EC"))
-                for x, m in zip(tho, mau)
-            ]
-        elif ts_den or ts_di:
-            nhan[acid] = ["VVTS_TMC" if x == "TMC" else "VVTS_ARR"
-                          for x in ts.cat(mau, moc)]
-        else:
-            nhan[acid] = [None] * len(mau)
+        nb_den, _nb_di = _la_den_di(mau, arp["VVNB"])
+        # Chuyen qua canh trong TMA Noi Bai cung la viec cua TMC (ARR chi lo
+        # tau bay den), nen `cat(..., False)` tra ve toan TMC — dung.
+        tho = nb.cat(mau, nb_den)
+        nhan_nb[acid] = [
+            ("VVNB_APP_COMBINED_EC" if trong_khung_gop(m[T])
+             else ("VVNB_TMC_EC" if x == "TMC" else "VVNB_ARR_EC"))
+            for x, m in zip(tho, mau)
+        ]
+        nhan_ts[acid] = ["VVTS_TMC" if x == "TMC" else "VVTS_ARR"
+                         for x in ts.cat(mau, moc)]
+    nhan = {"VVNB-APP": nhan_nb, "VVTS-APP": nhan_ts}
 
     # Vi tri hiep dong: an theo CHINH nhung mau da gan cho EC, khac bo ma.
     # Noi Bai 01 PLC dung chung cho ca hai phan khu; TSN moi phan khu mot PLC.
-    n_nb = sum(1 for v in nhan.values() for x in v if x and x.startswith("VVNB"))
-    n_ts = {k: sum(1 for v in nhan.values() for x in v if x == k)
+    n_nb = sum(1 for v in nhan_nb.values() for x in v if x)
+    n_ts = {k: sum(1 for v in nhan_ts.values() for x in v if x == k)
             for k in ("VVTS_TMC", "VVTS_ARR")}
     plc = {"VVNB_APP_PLC": n_nb,
            "VVTS_TMC_PLC": n_ts["VVTS_TMC"],

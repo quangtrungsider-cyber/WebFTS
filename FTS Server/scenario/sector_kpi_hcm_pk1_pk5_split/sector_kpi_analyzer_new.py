@@ -13,6 +13,7 @@ phan loai, khong doi luu luong.
 """
 import csv
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,10 +23,11 @@ from shapely.prepared import prep
 
 HERE = Path(__file__).resolve().parent
 GEOJSON = HERE.parent.parent.parent / "WebATM" / "static" / "data" / "vatm_kmz" / "vatm_acc_fir_sectors.geojson"
-RAW_CSV = Path(
+RAW_CSV = Path(os.environ.get(
+    "SECTOR_KPI_RAW_TRACKS",
     r"C:/Users/trunglq/AppData/Local/Temp/claude/D--Coding-D---n-FTS-WebFTS-v4/"
     r"1c74b732-eedf-40e6-9e64-71071fab81b1/scratchpad/sector_kpi/raw_tracks_window.csv"
-)
+))
 SIM_T0 = datetime(2026, 6, 5, 7, 20, 0, tzinfo=timezone.utc)
 
 # (id_feature, alt_lo_ft, alt_hi_ft) -- khop dung voi add_pk1_pk5_new_sectors.py

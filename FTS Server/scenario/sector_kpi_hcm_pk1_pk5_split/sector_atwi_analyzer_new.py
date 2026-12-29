@@ -9,6 +9,7 @@ CROSS_SECTOR_COORD duoc tinh cho MOI CAP trong 4 vi tri (khong chi 1 cap).
 """
 import csv
 import json
+import os
 import math
 import re
 from datetime import datetime, timezone
@@ -21,10 +22,11 @@ HERE = Path(__file__).resolve().parent
 GEOJSON = HERE.parent.parent.parent / "WebATM" / "static" / "data" / "vatm_kmz" / "vatm_acc_fir_sectors.geojson"
 ATWI_MODELS = HERE.parent.parent.parent / "FTS Server" / "data" / "atwi_models.json"
 ATWI_TASKS = HERE.parent.parent.parent / "FTS Server" / "data" / "atwi_task_index.json"
-RAW_CSV = Path(
+RAW_CSV = Path(os.environ.get(
+    "SECTOR_KPI_RAW_TRACKS",
     r"C:/Users/trunglq/AppData/Local/Temp/claude/D--Coding-D---n-FTS-WebFTS-v4/"
     r"1c74b732-eedf-40e6-9e64-71071fab81b1/scratchpad/sector_kpi/raw_tracks_window.csv"
-)
+))
 
 SIM_T0 = datetime(2026, 6, 5, 7, 20, 0, tzinfo=timezone.utc)
 WINDOW_SEC = 300.0
