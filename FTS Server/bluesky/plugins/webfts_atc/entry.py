@@ -39,6 +39,7 @@ HÀNG RÀO AN TOÀN
 # Mọi chú thích kiểu hiện đại (`X | None`, `dict[str, Any]`) đều chạy tốt trên
 # Python 3.13 mà không cần future import.
 
+import math
 import traceback
 from pathlib import Path
 from typing import Any
@@ -321,6 +322,45 @@ class WebftsAtc(core.Entity):
             return {"loi": f"{type(e).__name__}: {e}"}
         return tk
 
+    def _dong_vung_prd(self) -> list[str]:
+        """Dòng tóm tắt vùng P/R/D, dùng CHUNG cho `VATC_ON` và `VATC_STATUS`.
+
+        Trước đây chỉ `VATC_ON` in dòng này nên `VATC_STATUS` không hề nhắc tới
+        vùng nguy hiểm — bật `VVD32` xong gõ `VATC_STATUS` thì không thấy gì,
+        tưởng chưa bật. Gom về một chỗ để hai lệnh không bao giờ lệch nhau.
+
+        Dòng thứ hai chỉ hiện khi có vùng được ĐÈ TAY dải cao: số người dùng gõ
+        phải nhìn thấy được, nếu không thì không ai kiểm lại được vì sao một
+        vùng hết chắn mực bay nào đó.
+        """
+        tk = getattr(self, "thong_ke_prd", None)
+        if not tk:
+            return []
+        if tk.get("loi"):
+            return [f"Vùng P/R/D: KHÔNG nạp được — {tk['loi']}"]
+        so = self.controller.vung_nguy_hiem if self.controller else None
+        if so is None:
+            return []
+        tt = so.trang_thai()
+        ra = [
+            f"Vùng P/R/D: {tk['so_vung']} có hình học "
+            f"({tk['so_tranh_ngang']} phải tránh ngang vì thiếu cao độ), "
+            f"{tk['so_chi_co_ten']} chỉ có tên; "
+            f"đang bật: {', '.join(tt.get('dang_bat') or ['(không)'])}"
+        ]
+        de_tay = [
+            v for v in so.vung_bat()
+            if v.gioi_han.nguon == so.NGUON_NGUOI_DUNG
+        ]
+        for v in sorted(de_tay, key=lambda x: x.ma):
+            tran = ("vô hạn" if v.gioi_han.tran_ft == math.inf
+                    else f"{v.gioi_han.tran_ft:.0f} ft")
+            ra.append(
+                f"   {v.ma}: dải cao ĐÈ TAY {v.gioi_han.san_ft:.0f} ft – {tran}, "
+                f"biên đệm {v.buffer_nm:.1f} NM (không phải số của kho)"
+            )
+        return ra
+
     # ------------------------------------------------------------------
     # đẩy quyết định lên giao diện
     # ------------------------------------------------------------------
@@ -439,18 +479,7 @@ class WebftsAtc(core.Entity):
             dong.append("SHADOW: chỉ ghi nhật ký huấn lệnh dự kiến, KHÔNG phát lệnh.")
         if che_do == "HYBRID_AI":
             dong.append(cfg.tom_tat_env())
-        tk = getattr(self, "thong_ke_prd", None)
-        if tk:
-            if tk.get("loi"):
-                dong.append(f"Vùng P/R/D: KHÔNG nạp được — {tk['loi']}")
-            else:
-                bat = self.controller.vung_nguy_hiem.trang_thai()                     if self.controller else {}
-                dong.append(
-                    f"Vùng P/R/D: {tk['so_vung']} có hình học "
-                    f"({tk['so_tranh_ngang']} phải tránh ngang vì thiếu cao độ), "
-                    f"{tk['so_chi_co_ten']} chỉ có tên; "
-                    f"đang bật: {', '.join(bat.get('dang_bat') or ['(không)'])}"
-                )
+        dong.extend(self._dong_vung_prd())
         if self.logger.duong_dan is not None:
             dong.append(f"Nhật ký: {self.logger.duong_dan}")
         truc = self.controller.truc()
@@ -510,6 +539,7 @@ class WebftsAtc(core.Entity):
         )
         if self.trang_thai_fua:
             dong.append(f"FUA: {self.trang_thai_fua}")
+        dong.extend(self._dong_vung_prd())
         if self.controller is not None:
             dong.extend(self.controller.tom_tat())
         if self.che_do == "HYBRID_AI":
@@ -517,11 +547,31 @@ class WebftsAtc(core.Entity):
         return True, "\n".join(dong)
 
     @stack.command(name="VATC_FUA")
-    def vatc_fua(self, zone: "txt" = "", state: "txt" = ""):  # noqa: F821
-        """VATC_FUA zone,state — đặt trạng thái khu vực quân sự (FUA).
+    def vatc_fua(
+        self,
+        zone: "txt" = "",  # noqa: F821
+        state: "txt" = "",  # noqa: F821
+        lower: float = -1.0,
+        upper: float = -1.0,
+        buffer: float = -1.0,
+    ):
+        """VATC_FUA zone,state,[lower_ft],[upper_ft],[buffer_nm] — trạng thái FUA.
 
-        zone  : VVR19 | KV466C | KV88 | VVD32 | ... (xem Bảng 32 Thuyết minh V4.1)
-        state : ON | OFF  (Xanh = OFF/không hoạt động; Vàng-Đỏ = ON/hoạt động)
+        zone      : VVR19 | KV466C | KV88 | VVD32 | ... (Bảng 32 Thuyết minh V4.1)
+        state     : ON | OFF  (Xanh = OFF/không hoạt động; Vàng-Đỏ = ON/hoạt động)
+        lower_ft  : sàn vùng, ft AMSL. Bỏ qua (hoặc -1) = giữ nguyên của kho.
+        upper_ft  : trần vùng, ft AMSL. Bỏ qua (hoặc -1) = giữ nguyên. Đặt MỖI
+                    sàn trên một vùng `tranh_ngang` thì trần thành VÔ HẠN — đó
+                    là cách nói "vùng này cao vô tận nhưng sàn thì tôi biết".
+        buffer_nm : biên đệm quanh vùng, NM. Bỏ qua = giữ nguyên (P/R/D: 3 NM).
+
+        Ba tham số sau là **số của NGƯỜI DÙNG**, không phải của kho: dùng khi
+        NOTAM / văn bản hiệp đồng cho dải cao thật mà nguồn AIXM không có. Đặt
+        dải cao sẽ GỠ cờ `tranh_ngang` của vùng (22/74 vùng đang mang cờ đó và
+        vì thế chắn mọi mực bay) — xem `hazard_manager.dat_trang_thai`.
+
+        `VATC_ON` nạp lại sổ vùng từ kho nên MỌI đè tay bị xoá; đặt lại sau khi
+        bật lớp điều hành, hoặc ghi vào `.scn` sau dòng `VATC_ON`.
         """
         if not zone:
             if not self.trang_thai_fua:
@@ -539,6 +589,31 @@ class WebftsAtc(core.Entity):
         if s not in ("ON", "OFF"):
             return False, f"Trạng thái {state!r} không hợp lệ. Dùng ON hoặc OFF."
 
+        # Quy ước "bỏ qua" của lệnh stack: -1 (giống `sep` của `VATC_ON`). Dùng
+        # None ở tầng trong để phân biệt "không đặt" với "đặt bằng 0" — sàn 0 ft
+        # (mặt đất) là trị số HỢP LỆ và rất hay gặp, nên không được gộp hai thứ.
+        san = None if lower is None or float(lower) < 0.0 else float(lower)
+        tran = None if upper is None or float(upper) < 0.0 else float(upper)
+        bien = None if buffer is None or float(buffer) < 0.0 else float(buffer)
+        if san is not None and tran is not None and san > tran:
+            return False, (
+                f"Sàn {san:.0f} ft cao hơn trần {tran:.0f} ft. KHÔNG tự hoán đổi — "
+                "hãy kiểm lại NOTAM rồi gõ đúng thứ tự lower,upper."
+            )
+
+        # Ghi `trang_thai_fua` SAU khi sổ vùng đã nhận, và hoàn nguyên nếu sổ từ
+        # chối: hai nguồn trạng thái này phải cùng đúng hoặc cùng không đổi. Bản
+        # trước ghi dict ngay tại đây nên một lệnh bị từ chối vì dải cao mâu
+        # thuẫn vẫn kịp đổi `trang_thai_fua` — tức lệnh báo LỖI mà vẫn đổi được
+        # phương thức khu chờ ở tầng 1.
+        fua_cu = self.trang_thai_fua.get(z)
+
+        def _hoan_nguyen() -> None:
+            if fua_cu is None:
+                self.trang_thai_fua.pop(z, None)
+            else:
+                self.trang_thai_fua[z] = fua_cu
+
         self.trang_thai_fua[z] = s
         dong = [f"[webfts_atc] FUA {z} = {s}."]
 
@@ -552,24 +627,58 @@ class WebftsAtc(core.Entity):
         if self.controller is not None:
             so = self.controller.vung_nguy_hiem
             if z in so:
-                so.dat_trang_thai(
+                truoc = so.lay(z)
+                da_dat = so.dat_trang_thai(
                     z, s == "ON",
                     t_sim=float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0),
+                    buffer_nm=bien, san_ft=san, tran_ft=tran,
                 )
+                if not da_dat:
+                    # `dat_trang_thai` chỉ trả False ở đây khi dải cao tự mâu
+                    # thuẫn SAU khi ghép với số sẵn có của vùng (ví dụ chỉ đặt
+                    # trần thấp hơn sàn đang có). Phải báo, không nuốt.
+                    _hoan_nguyen()
+                    return False, (
+                        f"Không đặt được dải cao cho {z}: sàn/trần mâu thuẫn với "
+                        f"trị số hiện có ({truoc.gioi_han.san_ft:.0f}–"
+                        f"{truoc.gioi_han.tran_ft:.0f} ft). Đặt CẢ hai đầu cùng lúc."
+                        if truoc else f"Không đặt được trạng thái cho {z}."
+                    )
                 v = so.lay(z)
                 if v is None:
                     dong.append(
                         f"   Vùng {z} chỉ có TÊN trong ma trận FUA, không có đa "
                         f"giác trong kho → chỉ đổi phương thức, KHÔNG tránh hình học."
                     )
+                    if san is not None or tran is not None or bien is not None:
+                        dong.append(
+                            "   Dải cao / biên đệm BỊ BỎ QUA: không có hình học "
+                            "thì không có gì để áp chúng lên."
+                        )
                 elif v.gioi_han.tranh_ngang:
                     dong.append(
                         f"   {z}: tránh NGANG bất kể độ cao — {v.gioi_han.ly_do}"
                     )
-                else:
                     dong.append(
-                        f"   {z}: {v.gioi_han.san_ft:.0f}–{v.gioi_han.tran_ft:.0f} ft, "
+                        f"   Có số thật trong NOTAM? Gỡ tránh-ngang bằng "
+                        f"`VATC_FUA {z},{s},<sàn_ft>,<trần_ft>`."
+                    )
+                else:
+                    tran_txt = ("vô hạn" if v.gioi_han.tran_ft == float("inf")
+                                else f"{v.gioi_han.tran_ft:.0f} ft")
+                    dong.append(
+                        f"   {z}: {v.gioi_han.san_ft:.0f} ft – {tran_txt}, "
                         f"biên đệm {v.buffer_nm:.1f} NM"
+                    )
+                # Số người dùng gõ KHÁC số đã đối chiếu tài liệu — nói rõ mỗi lần,
+                # vì nhật ký và báo cáo sau này đều đọc lại dòng này.
+                if v is not None and v.gioi_han.nguon == so.NGUON_NGUOI_DUNG:
+                    dong.append(f"   Nguồn dải cao: {so.NGUON_NGUOI_DUNG}.")
+                if v is not None and truoc is not None \
+                        and truoc.gioi_han.tranh_ngang and not v.gioi_han.tranh_ngang:
+                    dong.append(
+                        f"   ĐÃ GỠ cờ tránh-ngang: {z} nay chỉ chắn dải cao trên, "
+                        "các mực bay ngoài dải sẽ KHÔNG còn phải vòng tránh."
                     )
             else:
                 dong.append(
