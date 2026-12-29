@@ -1,0 +1,4165 @@
+{
+ "ten": "TSNLT-25-23-48X2",
+ "buoc": "5/7 - kiem chung doc lap",
+ "che_do": "day_du",
+ "tham_so": {
+  "T_END_s": 5700.0,
+  "dt_mau_s": 1.0,
+  "gian_cach_s": 150.0,
+  "t_fix_dau_s": 1530.0,
+  "t_fix_cuoi_s": 4980.0,
+  "zoner_nm": 3.0,
+  "zonedh_ft": 1000.0,
+  "nguong_dang_bay_ft": 10.0,
+  "cong_310_2": [
+   [
+    10.0,
+    160.0,
+    180.0
+   ],
+   [
+    5.0,
+    150.0,
+    160.0
+   ]
+  ],
+  "cong_thuc_cu_ly": "Vincenty inverse WGS-84 (ham cu_ly_m, duy nhat trong ca tep)",
+  "settings_cfg": {
+   "recv_port": "11000",
+   "send_port": "11001",
+   "performance_model": "bada",
+   "verbose": "False",
+   "log_path": "output",
+   "scenario_path": "scenario",
+   "gfx_path": "graphics",
+   "cache_path": "cache",
+   "navdata_path": "navdata",
+   "perf_path": "performance",
+   "perf_path_bada": "performance/BADA",
+   "plugin_path": "plugins",
+   "enabled_plugins": "['area', 'datafeed']",
+   "start_location": "EHAM",
+   "simdt": "0.05",
+   "performance_dt": "1.0",
+   "fms_dt": "1.0",
+   "prefer_compiled": "True",
+   "max_nnodes": "999",
+   "asas_dtlookahead": "300.0",
+   "asas_dt": "1.0",
+   "asas_pzr": "5.0",
+   "asas_pzh": "1000.0",
+   "asas_marh": "1.05",
+   "asas_marv": "1.05",
+   "text_size": "13",
+   "apt_size": "10",
+   "wpt_size": "10",
+   "ac_size": "16",
+   "stack_text_color": "0, 255, 0",
+   "stack_background_color": "102, 102, 102"
+  }
+ },
+ "tong": 25,
+ "dat": 25,
+ "khong_dat": 0,
+ "muc": [
+  {
+   "ten": "1. DTMULT đúng một lần, tại 00:00:00.00",
+   "dat": true,
+   "tieu_chi": "xuất hiện đúng 1 lần VÀ mốc giờ = 00:00:00.00 (mục 4.1)",
+   "tri_do_duoc": "1 lần, mốc giờ ['00:00:00.00']"
+  },
+  {
+   "ten": "2. Không dòng IC nào kèm tiền tố scenario/",
+   "dat": true,
+   "tieu_chi": "0 dòng IC chứa 'scenario/' (settings.cfg đã có scenario_path)",
+   "tri_do_duoc": "0 dòng vi phạm; tổng số dòng lệnh 29594"
+  },
+  {
+   "ten": "3. Đúng 96 ACID phân biệt — 48 hậu tố T (VVTS) + 48 (VVLT)",
+   "dat": true,
+   "tieu_chi": "96 ACID phân biệt, 48 kết thúc bằng T, 48 còn lại, 0 ACID trùng",
+   "tri_do_duoc": "96 ACID (48 hậu tố T + 48 không hậu tố); 0 ACID trùng; phân loại từ tham số CRE: 48 ARR (24 TSN + 24 LT) / 48 DEP (24 TSN + 24 LT)"
+  },
+  {
+   "ten": "4. Mọi ADDWPT toạ độ đều có CẢ cao độ VÀ tốc độ",
+   "dat": true,
+   "tieu_chi": "0 ADDWPT toạ độ thiếu alt hoặc spd (bẫy VMO, mục 4.3); bỏ qua FLYOVER/FLYBY",
+   "tri_do_duoc": "969 ADDWPT toạ độ, 0 thiếu"
+  },
+  {
+   "ten": "5. SPD chỉ phát cho tàu đang đứng yên trên mặt đất",
+   "dat": true,
+   "tieu_chi": "với mỗi SPD, lệnh MOVE/CRE gần nhất TRƯỚC đó của chính ACID phải có tốc độ 0 kt",
+   "tri_do_duoc": "72 lệnh SPD, 0 vi phạm; độ trễ SPD so với lệnh 0 kt 0.50–24.50 s"
+  },
+  {
+   "ten": "6. Mỗi SPD nạp lộ trình của tàu DEP đều có VNAV ON phát lại sau 15–30 s",
+   "dat": true,
+   "tieu_chi": "mọi SPD phát SAU khi đã có VNAV ON phải có thêm một VNAV ON trong 15–30 s (mục 4.1 — trả quyền tốc độ)",
+   "tri_do_duoc": "48/48 SPD nạp lộ trình đạt, độ trễ 20.00–20.00 s; 24 SPD khởi hành lăn (tàu chưa có VNAV, điều khiển bằng MOVE) được loại khỏi phép kiểm"
+  },
+  {
+   "ten": "7. Mọi loại tàu bay trong CRE là mã ICAO có trong SYNONYM.NEW",
+   "dat": true,
+   "tieu_chi": "mỗi loại trong CRE phải có ở cột 2 của SYNONYM.NEW; KHÔNG được là tên tệp BADA kiểu A21N__ (bẫy rơi về hiệu năng B747-400, mục 4.1)",
+   "tri_do_duoc": "10 loại dùng trong kịch bản ['A21N', 'A320', 'A321', 'A333', 'A359', 'AT76', 'B738', 'B77W', 'B789', 'E190']; 1832 mã ICAO trong SYNONYM.NEW; 0 loại không khớp"
+  },
+  {
+   "ten": "8. Mỗi ACID có ≥ 2 ADDWPT toạ độ",
+   "dat": true,
+   "tieu_chi": "≥ 2 ADDWPT toạ độ cho mọi ACID (lộ trình 1 điểm → engine KHÔNG BAO GIỜ xoá tàu, mục 4.1)",
+   "tri_do_duoc": "ít nhất 4 điểm, nhiều nhất 18 điểm; 0 ACID dưới ngưỡng"
+  },
+  {
+   "ten": "9. Chia tải luồng ĐẾN TSN theo cửa vào (Bảng 31)",
+   "dat": true,
+   "tieu_chi": "đếm lại từ .scn phải ra đúng {'TS-GA01': 20, 'TS-GA02': 3, 'TS-GA03': 1}; ánh xạ bằng TOẠ ĐỘ waypoint so với IAF, dung sai 0.2 NM",
+   "tri_do_duoc": "đo được {'TS-GA01': 20, 'TS-GA02': 3, 'TS-GA03': 1}; 24/24 ARR ánh xạ được 1 cửa duy nhất"
+  },
+  {
+   "ten": "10. Chia tải luồng ĐI TSN theo cửa ra (Bảng 12 + Bảng 40)",
+   "dat": true,
+   "tieu_chi": "đếm lại từ .scn phải ra đúng {'TS-GD01': 17, 'TS-GD02': 2, 'TS-GD03': 2, 'TS-GD04': 3}; ánh xạ bằng toạ độ fix CUỐI, kiểm chứng chéo bằng điểm trung gian XOBAV (GD03) / SARIP (GD04)",
+   "tri_do_duoc": "đo được {'TS-GD01': 17, 'TS-GD02': 2, 'TS-GD03': 2, 'TS-GD04': 3}; 24/24 DEP ánh xạ được"
+  },
+  {
+   "ten": "11. Cao độ SID đơn điệu KHÔNG GIẢM cho cả 48 chuyến đi",
+   "dat": true,
+   "tieu_chi": "chuỗi cao độ các ADDWPT của mọi DEP không được giảm (phép kiểm rẻ tiền phát hiện nối nhầm nhiều phương án SID, mục 4.3)",
+   "tri_do_duoc": "48 chuyến đi, 240 điểm; 0 bước giảm; cao độ cuối 5000–29000 ft"
+  },
+  {
+   "ten": "12. Giãn cách theo LỊCH tại TS754 và LT754 = 150,0 s × 23 khoảng mỗi sân",
+   "dat": true,
+   "tieu_chi": "23 khoảng đúng 150.0 s mỗi sân; đầu 1530 s, cuối 4980 s; 24 ARR mỗi sân có mặt trong .scn",
+   "tri_do_duoc": "TSN (rules t_target_TS754_s): 23 khoảng, tất cả = {150.0} s, span 3450 s; VVLT (rules gian_cach_s): 150.0 s × 23 khoảng = 3450 s; .scn có 24 + 24 ARR. Mốc lệnh DELRTE (bàn giao chạm bánh — HẠ LƯU của fix hội tụ nên phân tán theo tốc độ tiếp cận): TSN 133.9–166.1 s (tb 150.11), LT 138.6–161.4 s (tb 150.25)"
+  },
+  {
+   "ten": "13. Khoá liên động LD1 — 0 chuyến đến TSN đi qua TS755",
+   "dat": true,
+   "tieu_chi": "0/24 ARR của VVTS có waypoint trong 0.2 NM quanh TS755 (10.98047/106.80886) — Bảng 42a cấm mạch MOXEB→TS755→IF khi có tàu cất cánh SID Bắc rẽ phải (kịch bản có 19 chuyến 9D)",
+   "tri_do_duoc": "0 chuyến dùng TS755; waypoint gần TS755 nhất trong cả 24 chuyến = 3.79 NM"
+  },
+  {
+   "ten": "14. Mọi tàu bay được thu hồi bằng DEL hoặc còn đang bay khi kết thúc",
+   "dat": true,
+   "tieu_chi": "mọi ARR (tàu hạ cánh — sẽ đọng lại sân) phải có DEL; mọi DEP không DEL phải có waypoint cuối ≥ 30 NM khỏi CHC cất cánh (mục 4.1)",
+   "tri_do_duoc": "48 lệnh DEL; 0 ARR thiếu DEL; 0 DEP bị DEL; waypoint cuối của 48 DEP cách CHC 49–113 NM, 0 chuyến < 30 NM"
+  },
+  {
+   "ten": "15. Đủ 96 tàu bay được tạo trong mô phỏng",
+   "dat": true,
+   "tieu_chi": "mọi ACID của .scn đều xuất hiện trong vết, không có ACID lạ",
+   "tri_do_duoc": "96/96 ACID có vết; 0 thiếu, 0 lạ; mô phỏng dừng tại t=5700.0 s, performance_model='bada'; không ngoại lệ"
+  },
+  {
+   "ten": "16. Giãn cách THỰC tại TS754 / LT754",
+   "dat": true,
+   "tieu_chi": "23 khoảng mỗi sân, mỗi khoảng 150 ± 2.0 s (đo từ vết, nội suy parabol trên bình phương cự ly tới tâm fix)",
+   "tri_do_duoc": "TS754: 23 khoảng 149.97–150.03 s (tb 150.00, lệch lớn nhất 0.03 s), t 1591.0→5041.0 s, cự ly tới tâm fix 95–780 m; LT754: 23 khoảng 149.03–150.04 s (tb 149.96, lệch lớn nhất 0.97 s), t 1591.0→5040.0 s, cự ly tới tâm fix 9–980 m"
+  },
+  {
+   "ten": "17. Giãn cách tại ngưỡng từng sân (thời gian + cự ly giữa hai lần hạ cánh)",
+   "dat": true,
+   "tieu_chi": "24 mốc chạm bánh mỗi sân → 23 cặp liên tiếp; cự ly đo tại đúng lúc tàu trước chạm bánh và CHỈ KHI tàu sau CÒN ĐANG BAY (> 10 ft, mục 4.4)",
+   "tri_do_duoc": "VVTS 25R: 23 cặp (tàu sau còn bay 23), thời gian 134.0–167.0 s (tb 150.1), cự ly 5.83–6.83 NM (gần nhất HVN1371T/HVN213T 5.83 NM), chạm bánh ở dọc trục +0.238..+0.273 NM sau ngưỡng; VVLT 23R: 23 cặp (tàu sau còn bay 23), thời gian 138.1–161.9 s (tb 150.3), cự ly 5.83–6.82 NM (gần nhất HVN1177/SIA184 5.83 NM), chạm bánh ở dọc trục +0.305..+0.391 NM sau ngưỡng"
+  },
+  {
+   "ten": "18. Phân cách giữa tàu bay HAI SÂN BAY (VVTS × VVLT)",
+   "dat": true,
+   "tieu_chi": "0 cặp (tàu VVTS, tàu VVLT) vi phạm ĐỒNG THỜI 3 NM ngang VÀ 1000 ft đứng (ZONER/ZONEDH của chính .scn); chỉ xét tàu đang bay > 10 ft (mục 4.4)",
+   "tri_do_duoc": "987046 lượt cặp-mẫu trên 5067 mẫu thời gian có cả hai sân cùng bay; 0 lượt vi phạm thuộc 0 cặp tàu bay. Cặp GẦN NHẤT (mọi chênh cao): VJC812T × HVN921 tại t=4078.0 s — ngang 0.83 NM, chênh cao 12741 ft (cao độ 259 / 13000 ft), vị trí [10.82878, 106.67358] / [10.81525, 106.67051]. Cặp GẦN NHẤT KHI CHƯA ĐỦ PHÂN CÁCH ĐỨNG (< 1000 ft): SIA184T × VJC826 tại t=3174.0 s — ngang 4.11 NM, chênh cao 0 ft (cao độ 13500 / 13500 ft), vị trí [9.8445, 105.94735] / [9.78738, 105.90865]"
+  },
+  {
+   "ten": "19. Cặp xung đột do chính engine phát hiện (tách cùng sân / khác sân)",
+   "dat": true,
+   "tieu_chi": "SỐ LIỆU — đếm confpairs_unique tích luỹ của bs.traf.cd (CDMETHOD STATEBASED, ZONER 3 NM / ZONEDH 1000 ft / DTLOOK 300 s, RESO OFF); LOS = vi phạm phân cách thực sự",
+   "tri_do_duoc": "xung đột (dự báo trong 300 s): 636 cặp — 635 CÙNG SÂN, 1 KHÁC SÂN; đỉnh 80 cặp đồng thời. LOS (vi phạm thực): 426 cặp — 426 cùng sân, 0 khác sân. 5 cặp KHÁC SÂN dai nhất: [('PIC6221T|VJC812', [2839.0, 2, 2840.0])]"
+  },
+  {
+   "ten": "20. Cao độ khi qua TS754 / LT754 = 3000 ft",
+   "dat": true,
+   "tieu_chi": "3000 ± 100 ft cho cả 48 chuyến đến (nội suy tại thời điểm cự ly tới tâm fix cực tiểu)",
+   "tri_do_duoc": "48/48 đo được; khoảng 3000–3000 ft, lệch lớn nhất 0 ft; 0 chuyến ngoài dung sai"
+  },
+  {
+   "ten": "21. Tốc độ tại cổng 10 NM / 5 NM trước ngưỡng (quy định 3.10.2)",
+   "dat": true,
+   "tieu_chi": "cổng 10 NM 160–180 kt CAS, cổng 5 NM 150–160 kt CAS cho cả hai sân; chỉ đo TRÊN ĐOẠN TIẾP CẬN CHÓT (sau fix hội tụ) — mục 4.4",
+   "tri_do_duoc": "48/48 chuyến: cổng 10 NM 164–177 kt CAS, cổng 5 NM 150–157 kt CAS; 0 vi phạm"
+  },
+  {
+   "ten": "22. Mọi chuyến đến thật sự CHẠM BÁNH và dừng hẳn",
+   "dat": true,
+   "tieu_chi": "mỗi chuyến đến phải có mẫu cao độ ≤ 1 ft VÀ GS < 5 kt sau khi qua fix hội tụ",
+   "tri_do_duoc": "48/48 chuyến có mẫu ≤ 1 ft; 48/48 chuyến có mẫu ≤ 1 ft và GS < 5 kt"
+  },
+  {
+   "ten": "23. ntraf KHÔNG tăng đơn điệu (bẫy tàu đọng, mục 4.1)",
+   "dat": true,
+   "tieu_chi": "chuỗi ntraf phải có ít nhất một bước GIẢM — tăng đơn điệu nghĩa là tàu hết nhiệm vụ không được thu hồi",
+   "tri_do_duoc": "80 bước giảm / 5700 bước; 1 đỉnh cục bộ; ntraf lớn nhất 51 (t=3397 s), cuối cùng 15; chuỗi theo 300 s [0, 2, 4, 11, 15, 19, 25, 34, 40, 42, 46, 49, 50, 46, 44, 40, 37, 28, 22, 15]"
+  },
+  {
+   "ten": "24. LD4 — cửa ra dùng chung XOBAV và SARIP (TSN × LT)",
+   "dat": true,
+   "tieu_chi": "trong bán kính 15 NM quanh XOBAV/SARIP, mọi cặp (DEP TSN, DEP LT) đang bay phải cách ngang ≥ 3 NM HOẶC chênh cao ≥ 1000 ft (Bảng 43)",
+   "tri_do_duoc": "XOBAV: 2 chuyến TSN + 3 chuyến LT thật sự đi qua vùng (cửa sổ BAV254T TS 4622–5025s @4000–7000ft | HVN1829 LT 5081–5475s @6000–10372ft | HVN1885 LT 3739–4134s @6000–7000ft | HVN1885T TS 3567–3971s @4000–7000ft | VFC8093 LT 3814–4394s @6000–7000ft), 233 mẫu có cả hai sân cùng trong vùng; gần nhất HVN1885T×HVN1885 12.37 NM ngang / 16 ft đứng tại t=3863 s (alt 5984 / 6000 ft); 0 lượt cặp ngang < 3 NM; SARIP: 3 chuyến TSN + 1 chuyến LT thật sự đi qua vùng (cửa sổ HVN250T TS 4103–4508s @3040–5000ft | QTR970 LT 3085–3478s @6000–8000ft | VJC248T TS 4857–5257s @3016–8000ft | VJC890T TS 2157–2562s @3016–5000ft), 0 mẫu có cả hai sân cùng trong vùng; hai luồng KHÔNG trùng thời gian nên không có cặp nào; 0 lượt cặp ngang < 3 NM"
+  },
+  {
+   "ten": "25. Không trôi dạt bất thường giữa hai mẫu liên tiếp",
+   "dat": true,
+   "tieu_chi": "dịch chuyển giữa hai mẫu ≤ 2 NM với mọi tàu (đo từ DỊCH CHUYỂN, KHÔNG dùng tốc độ tức thời của engine — mục 4.4)",
+   "tri_do_duoc": "lớn nhất 0.297 NM (SIA184T t=4532.0 s, alt 0 ft) ≈ 1069 kt tương đương; 0 tàu vượt ngưỡng"
+  }
+ ],
+ "kiem_tinh": {
+  "acid": {
+   "tsn": [
+    "BAV1123T",
+    "BAV170T",
+    "BAV254T",
+    "CSN373T",
+    "CSN8466T",
+    "HVN1177T",
+    "HVN123T",
+    "HVN1265T",
+    "HVN1266T",
+    "HVN1345T",
+    "HVN1346T",
+    "HVN1371T",
+    "HVN1394T",
+    "HVN1829T",
+    "HVN1858T",
+    "HVN1885T",
+    "HVN213T",
+    "HVN214T",
+    "HVN250T",
+    "HVN307T",
+    "HVN409T",
+    "HVN650T",
+    "HVN921T",
+    "KAL470T",
+    "PIC6221T",
+    "QDA6189T",
+    "QTR970T",
+    "RBA382T",
+    "RLH5052T",
+    "SIA184T",
+    "TGW306T",
+    "VFC8093T",
+    "VJC1144T",
+    "VJC1282T",
+    "VJC134T",
+    "VJC135T",
+    "VJC1378T",
+    "VJC1630T",
+    "VJC217T",
+    "VJC226T",
+    "VJC248T",
+    "VJC307T",
+    "VJC354T",
+    "VJC804T",
+    "VJC812T",
+    "VJC826T",
+    "VJC863T",
+    "VJC890T"
+   ],
+   "lt": [
+    "BAV1123",
+    "BAV170",
+    "BAV254",
+    "CSN373",
+    "CSN8466",
+    "HVN1177",
+    "HVN123",
+    "HVN1265",
+    "HVN1266",
+    "HVN1345",
+    "HVN1346",
+    "HVN1371",
+    "HVN1394",
+    "HVN1829",
+    "HVN1858",
+    "HVN1885",
+    "HVN213",
+    "HVN214",
+    "HVN250",
+    "HVN307",
+    "HVN409",
+    "HVN650",
+    "HVN921",
+    "KAL470",
+    "PIC6221",
+    "QDA6189",
+    "QTR970",
+    "RBA382",
+    "RLH5052",
+    "SIA184",
+    "TGW306",
+    "VFC8093",
+    "VJC1144",
+    "VJC1282",
+    "VJC134",
+    "VJC135",
+    "VJC1378",
+    "VJC1630",
+    "VJC217",
+    "VJC226",
+    "VJC248",
+    "VJC307",
+    "VJC354",
+    "VJC804",
+    "VJC812",
+    "VJC826",
+    "VJC863",
+    "VJC890"
+   ]
+  },
+  "arr": {
+   "tsn": [
+    "BAV1123T",
+    "CSN373T",
+    "HVN1177T",
+    "HVN123T",
+    "HVN1265T",
+    "HVN1345T",
+    "HVN1371T",
+    "HVN1858T",
+    "HVN213T",
+    "HVN307T",
+    "HVN409T",
+    "HVN650T",
+    "HVN921T",
+    "PIC6221T",
+    "QDA6189T",
+    "SIA184T",
+    "TGW306T",
+    "VJC135T",
+    "VJC217T",
+    "VJC307T",
+    "VJC804T",
+    "VJC812T",
+    "VJC826T",
+    "VJC863T"
+   ],
+   "lt": [
+    "BAV1123",
+    "CSN373",
+    "HVN1177",
+    "HVN123",
+    "HVN1265",
+    "HVN1345",
+    "HVN1371",
+    "HVN1858",
+    "HVN213",
+    "HVN307",
+    "HVN409",
+    "HVN650",
+    "HVN921",
+    "PIC6221",
+    "QDA6189",
+    "SIA184",
+    "TGW306",
+    "VJC135",
+    "VJC217",
+    "VJC307",
+    "VJC804",
+    "VJC812",
+    "VJC826",
+    "VJC863"
+   ]
+  },
+  "dep": {
+   "tsn": [
+    "BAV170T",
+    "BAV254T",
+    "CSN8466T",
+    "HVN1266T",
+    "HVN1346T",
+    "HVN1394T",
+    "HVN1829T",
+    "HVN1885T",
+    "HVN214T",
+    "HVN250T",
+    "KAL470T",
+    "QTR970T",
+    "RBA382T",
+    "RLH5052T",
+    "VFC8093T",
+    "VJC1144T",
+    "VJC1282T",
+    "VJC134T",
+    "VJC1378T",
+    "VJC1630T",
+    "VJC226T",
+    "VJC248T",
+    "VJC354T",
+    "VJC890T"
+   ],
+   "lt": [
+    "BAV170",
+    "BAV254",
+    "CSN8466",
+    "HVN1266",
+    "HVN1346",
+    "HVN1394",
+    "HVN1829",
+    "HVN1885",
+    "HVN214",
+    "HVN250",
+    "KAL470",
+    "QTR970",
+    "RBA382",
+    "RLH5052",
+    "VFC8093",
+    "VJC1144",
+    "VJC1282",
+    "VJC134",
+    "VJC1378",
+    "VJC1630",
+    "VJC226",
+    "VJC248",
+    "VJC354",
+    "VJC890"
+   ]
+  },
+  "so_wp": {
+   "BAV1123": 15,
+   "BAV1123T": 15,
+   "BAV170": 5,
+   "BAV170T": 5,
+   "BAV254": 5,
+   "BAV254T": 4,
+   "CSN373": 15,
+   "CSN373T": 15,
+   "CSN8466": 5,
+   "CSN8466T": 5,
+   "HVN1177": 15,
+   "HVN1177T": 15,
+   "HVN123": 15,
+   "HVN123T": 15,
+   "HVN1265": 15,
+   "HVN1265T": 15,
+   "HVN1266": 5,
+   "HVN1266T": 5,
+   "HVN1345": 15,
+   "HVN1345T": 15,
+   "HVN1346": 5,
+   "HVN1346T": 5,
+   "HVN1371": 15,
+   "HVN1371T": 15,
+   "HVN1394": 5,
+   "HVN1394T": 5,
+   "HVN1829": 5,
+   "HVN1829T": 5,
+   "HVN1858": 16,
+   "HVN1858T": 15,
+   "HVN1885": 5,
+   "HVN1885T": 4,
+   "HVN213": 15,
+   "HVN213T": 15,
+   "HVN214": 5,
+   "HVN214T": 5,
+   "HVN250": 5,
+   "HVN250T": 4,
+   "HVN307": 10,
+   "HVN307T": 17,
+   "HVN409": 14,
+   "HVN409T": 15,
+   "HVN650": 16,
+   "HVN650T": 15,
+   "HVN921": 16,
+   "HVN921T": 15,
+   "KAL470": 5,
+   "KAL470T": 5,
+   "PIC6221": 15,
+   "PIC6221T": 16,
+   "QDA6189": 15,
+   "QDA6189T": 15,
+   "QTR970": 7,
+   "QTR970T": 5,
+   "RBA382": 5,
+   "RBA382T": 5,
+   "RLH5052": 7,
+   "RLH5052T": 5,
+   "SIA184": 16,
+   "SIA184T": 18,
+   "TGW306": 16,
+   "TGW306T": 15,
+   "VFC8093": 5,
+   "VFC8093T": 5,
+   "VJC1144": 5,
+   "VJC1144T": 5,
+   "VJC1282": 5,
+   "VJC1282T": 5,
+   "VJC134": 5,
+   "VJC134T": 5,
+   "VJC135": 15,
+   "VJC135T": 15,
+   "VJC1378": 5,
+   "VJC1378T": 5,
+   "VJC1630": 5,
+   "VJC1630T": 5,
+   "VJC217": 15,
+   "VJC217T": 15,
+   "VJC226": 5,
+   "VJC226T": 5,
+   "VJC248": 5,
+   "VJC248T": 5,
+   "VJC307": 15,
+   "VJC307T": 15,
+   "VJC354": 5,
+   "VJC354T": 5,
+   "VJC804": 16,
+   "VJC804T": 15,
+   "VJC812": 16,
+   "VJC812T": 15,
+   "VJC826": 16,
+   "VJC826T": 15,
+   "VJC863": 14,
+   "VJC863T": 17,
+   "VJC890": 5,
+   "VJC890T": 4
+  },
+  "chia_den": {
+   "TS-GA01": 20,
+   "TS-GA02": 3,
+   "TS-GA03": 1
+  },
+  "chia_den_chi_tiet": {
+   "BAV1123T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "CSN373T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN1177T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN123T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN1265T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN1345T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN1371T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN1858T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN213T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN307T": [
+    "GUTAX",
+    "TS-GA02",
+    0.0001
+   ],
+   "HVN409T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN650T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "HVN921T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "PIC6221T": [
+    "MOXEB",
+    "TS-GA03",
+    0.0003
+   ],
+   "QDA6189T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "SIA184T": [
+    "GUTAX",
+    "TS-GA02",
+    0.0001
+   ],
+   "TGW306T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "VJC135T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "VJC217T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "VJC307T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "VJC804T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "VJC812T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "VJC826T": [
+    "VAVLA",
+    "TS-GA01",
+    0.0003
+   ],
+   "VJC863T": [
+    "GUTAX",
+    "TS-GA02",
+    0.0001
+   ]
+  },
+  "chia_di": {
+   "TS-GD01": 17,
+   "TS-GD02": 2,
+   "TS-GD03": 2,
+   "TS-GD04": 3
+  },
+  "chia_di_chi_tiet": {
+   "BAV170T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "BAV254T": [
+    "NIXIV",
+    "TS-GD03",
+    0.0002,
+    {
+     "XOBAV": 0.0,
+     "SARIP": 22.828
+    }
+   ],
+   "CSN8466T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "HVN1266T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "HVN1346T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "HVN1394T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "HVN1829T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "HVN1885T": [
+    "NIXIV",
+    "TS-GD03",
+    0.0002,
+    {
+     "XOBAV": 0.0,
+     "SARIP": 22.828
+    }
+   ],
+   "HVN214T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "HVN250T": [
+    "TRN",
+    "TS-GD04",
+    0.0002,
+    {
+     "XOBAV": 38.586,
+     "SARIP": 0.0
+    }
+   ],
+   "KAL470T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "QTR970T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "RBA382T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "RLH5052T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VFC8093T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC1144T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC1282T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC134T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC1378T": [
+    "BIXEX",
+    "TS-GD02",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC1630T": [
+    "BIXEX",
+    "TS-GD02",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC226T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC248T": [
+    "DADEM",
+    "TS-GD04",
+    0.0004,
+    {
+     "XOBAV": 38.586,
+     "SARIP": 0.0
+    }
+   ],
+   "VJC354T": [
+    "PATMA",
+    "TS-GD01",
+    0.0001,
+    {
+     "XOBAV": 37.775,
+     "SARIP": 18.007
+    }
+   ],
+   "VJC890T": [
+    "POTIX",
+    "TS-GD04",
+    0.0002,
+    {
+     "XOBAV": 38.586,
+     "SARIP": 0.0
+    }
+   ]
+  },
+  "cao_do_sid": {
+   "BAV170": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "BAV170T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "BAV254": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "BAV254T": [
+    35.0,
+    473.0,
+    4000.0,
+    7000.0
+   ],
+   "CSN8466": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "CSN8466T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "HVN1266": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "HVN1266T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "HVN1346": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "HVN1346T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "HVN1394": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "HVN1394T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "HVN1829": [
+    210.0,
+    1299.0,
+    6000.0,
+    6000.0,
+    13500.0
+   ],
+   "HVN1829T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "HVN1885": [
+    210.0,
+    1299.0,
+    6000.0,
+    6000.0,
+    7000.0
+   ],
+   "HVN1885T": [
+    35.0,
+    473.0,
+    4000.0,
+    7000.0
+   ],
+   "HVN214": [
+    204.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "HVN214T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "HVN250": [
+    204.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "HVN250T": [
+    35.0,
+    911.0,
+    4000.0,
+    5000.0
+   ],
+   "KAL470": [
+    204.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "KAL470T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "QTR970": [
+    204.0,
+    1299.0,
+    6000.0,
+    6000.0,
+    6000.0,
+    8000.0,
+    8000.0
+   ],
+   "QTR970T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "RBA382": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "RBA382T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "RLH5052": [
+    210.0,
+    1299.0,
+    6000.0,
+    6000.0,
+    6000.0,
+    8000.0,
+    8000.0
+   ],
+   "RLH5052T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "VFC8093": [
+    210.0,
+    1299.0,
+    6000.0,
+    6000.0,
+    7000.0
+   ],
+   "VFC8093T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "VJC1144": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC1144T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "VJC1282": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC1282T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "VJC134": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC134T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "VJC1378": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC1378T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    11000.0
+   ],
+   "VJC1630": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC1630T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    11000.0
+   ],
+   "VJC226": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC226T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "VJC248": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC248T": [
+    35.0,
+    911.0,
+    4000.0,
+    8000.0,
+    8000.0
+   ],
+   "VJC354": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC354T": [
+    35.0,
+    3000.0,
+    4272.0,
+    6000.0,
+    29000.0
+   ],
+   "VJC890": [
+    210.0,
+    990.0,
+    1832.0,
+    6000.0,
+    13500.0
+   ],
+   "VJC890T": [
+    35.0,
+    911.0,
+    4000.0,
+    5000.0
+   ]
+  },
+  "lich_tsn_khoang_s": [
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0,
+   150.0
+  ],
+  "delrte": {
+   "TSN": {
+    "n": 24,
+    "dau": 1842.01,
+    "cuoi": 5294.63,
+    "iv_min": 133.9,
+    "iv_max": 166.1,
+    "iv_tb": 150.11,
+    "so_khoang": 23
+   },
+   "LT": {
+    "n": 24,
+    "dau": 1830.41,
+    "cuoi": 5286.18,
+    "iv_min": 138.57,
+    "iv_max": 161.43,
+    "iv_tb": 150.25,
+    "so_khoang": 23
+   }
+  },
+  "spd_chi_tiet": [
+   [
+    "VJC890",
+    630.5,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "KAL470",
+    1501.41,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "QTR970",
+    1670.55,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC354",
+    1849.18,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC890",
+    1860.91,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC890T",
+    1872.51,
+    140.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC1378",
+    1932.48,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "KAL470T",
+    2023.66,
+    139.0,
+    "MOVE",
+    1.65,
+    0.0
+   ],
+   [
+    "VJC1282",
+    2026.46,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN1346",
+    2042.18,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "KAL470",
+    2158.91,
+    172.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "QTR970T",
+    2172.51,
+    172.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "VFC8093",
+    2287.18,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "QTR970",
+    2307.05,
+    172.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC354T",
+    2322.51,
+    151.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC354",
+    2400.68,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN1885",
+    2478.68,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC1378T",
+    2479.49,
+    140.0,
+    "MOVE",
+    7.48,
+    0.0
+   ],
+   [
+    "VJC1378",
+    2501.48,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC1282",
+    2610.96,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC1282T",
+    2626.27,
+    140.0,
+    "MOVE",
+    4.26,
+    0.0
+   ],
+   [
+    "VJC1630",
+    2717.41,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "BAV170",
+    2737.43,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN1346",
+    2766.68,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN1346T",
+    2777.36,
+    147.0,
+    "MOVE",
+    5.35,
+    0.0
+   ],
+   [
+    "VJC134",
+    2829.75,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VFC8093T",
+    2922.51,
+    140.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "VFC8093",
+    2923.18,
+    111.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN1885",
+    3073.18,
+    138.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN1885T",
+    3075.77,
+    147.0,
+    "MOVE",
+    3.76,
+    0.0
+   ],
+   [
+    "HVN214",
+    3079.75,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "BAV170T",
+    3223.74,
+    140.0,
+    "MOVE",
+    1.73,
+    0.0
+   ],
+   [
+    "BAV170",
+    3229.43,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN250",
+    3290.68,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC1630T",
+    3372.51,
+    147.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC1630",
+    3374.91,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC1144",
+    3397.05,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC134",
+    3505.25,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC134T",
+    3522.51,
+    140.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "BAV254",
+    3533.44,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN1394",
+    3580.91,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN214T",
+    3675.56,
+    151.0,
+    "MOVE",
+    3.55,
+    0.0
+   ],
+   [
+    "HVN214",
+    3726.25,
+    150.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN1829",
+    3749.41,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN250T",
+    3822.51,
+    145.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN250",
+    3842.18,
+    145.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC1144",
+    3972.72,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC1144T",
+    3974.55,
+    140.0,
+    "MOVE",
+    2.54,
+    0.0
+   ],
+   [
+    "HVN1266",
+    4067.41,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC248",
+    4110.44,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "BAV254",
+    4117.94,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "BAV254T",
+    4123.97,
+    140.0,
+    "MOVE",
+    1.96,
+    0.0
+   ],
+   [
+    "VJC226",
+    4224.95,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN1394",
+    4268.91,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN1394T",
+    4276.27,
+    151.0,
+    "MOVE",
+    4.26,
+    0.0
+   ],
+   [
+    "HVN1829",
+    4424.91,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "HVN1829T",
+    4426.25,
+    147.0,
+    "MOVE",
+    4.24,
+    0.0
+   ],
+   [
+    "RBA382",
+    4448.45,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC248T",
+    4572.51,
+    140.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "CSN8466",
+    4586.87,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "VJC248",
+    4597.94,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "RLH5052",
+    4717.23,
+    5.0,
+    "CRE",
+    0.5,
+    0.0
+   ],
+   [
+    "HVN1266T",
+    4723.72,
+    151.0,
+    "MOVE",
+    1.71,
+    0.0
+   ],
+   [
+    "HVN1266",
+    4724.91,
+    147.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC226",
+    4861.45,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "VJC226T",
+    4872.99,
+    140.0,
+    "MOVE",
+    0.98,
+    0.0
+   ],
+   [
+    "RBA382",
+    5017.45,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "RBA382T",
+    5024.4,
+    150.0,
+    "MOVE",
+    2.39,
+    0.0
+   ],
+   [
+    "CSN8466T",
+    5172.51,
+    139.0,
+    "MOVE",
+    0.5,
+    0.0
+   ],
+   [
+    "CSN8466",
+    5186.37,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "RLH5052",
+    5322.73,
+    140.0,
+    "MOVE",
+    24.5,
+    0.0
+   ],
+   [
+    "RLH5052T",
+    5324.63,
+    145.0,
+    "MOVE",
+    2.62,
+    0.0
+   ]
+  ],
+  "vnav_tra_quyen_s": [
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0,
+   20.0
+  ],
+  "spd_khoi_hanh_lan": [
+   [
+    "VJC890",
+    630.5,
+    5.0
+   ],
+   [
+    "KAL470",
+    1501.41,
+    5.0
+   ],
+   [
+    "QTR970",
+    1670.55,
+    5.0
+   ],
+   [
+    "VJC354",
+    1849.18,
+    5.0
+   ],
+   [
+    "VJC1378",
+    1932.48,
+    5.0
+   ],
+   [
+    "VJC1282",
+    2026.46,
+    5.0
+   ],
+   [
+    "HVN1346",
+    2042.18,
+    5.0
+   ],
+   [
+    "VFC8093",
+    2287.18,
+    5.0
+   ],
+   [
+    "HVN1885",
+    2478.68,
+    5.0
+   ],
+   [
+    "VJC1630",
+    2717.41,
+    5.0
+   ],
+   [
+    "BAV170",
+    2737.43,
+    5.0
+   ],
+   [
+    "VJC134",
+    2829.75,
+    5.0
+   ],
+   [
+    "HVN214",
+    3079.75,
+    5.0
+   ],
+   [
+    "HVN250",
+    3290.68,
+    5.0
+   ],
+   [
+    "VJC1144",
+    3397.05,
+    5.0
+   ],
+   [
+    "BAV254",
+    3533.44,
+    5.0
+   ],
+   [
+    "HVN1394",
+    3580.91,
+    5.0
+   ],
+   [
+    "HVN1829",
+    3749.41,
+    5.0
+   ],
+   [
+    "HVN1266",
+    4067.41,
+    5.0
+   ],
+   [
+    "VJC248",
+    4110.44,
+    5.0
+   ],
+   [
+    "VJC226",
+    4224.95,
+    5.0
+   ],
+   [
+    "RBA382",
+    4448.45,
+    5.0
+   ],
+   [
+    "CSN8466",
+    4586.87,
+    5.0
+   ],
+   [
+    "RLH5052",
+    4717.23,
+    5.0
+   ]
+  ],
+  "loai_tau_bay": [
+   "A21N",
+   "A320",
+   "A321",
+   "A333",
+   "A359",
+   "AT76",
+   "B738",
+   "B77W",
+   "B789",
+   "E190"
+  ],
+  "cu_ly_waypoint_toi_TS755_nm": {
+   "BAV1123T": 3.794,
+   "CSN373T": 3.794,
+   "HVN1177T": 3.794,
+   "HVN123T": 3.794,
+   "HVN1265T": 3.794,
+   "HVN1345T": 3.794,
+   "HVN1371T": 3.794,
+   "HVN1858T": 3.794,
+   "HVN213T": 3.794,
+   "HVN307T": 5.626,
+   "HVN409T": 3.794,
+   "HVN650T": 3.794,
+   "HVN921T": 3.794,
+   "PIC6221T": 5.626,
+   "QDA6189T": 3.794,
+   "SIA184T": 5.626,
+   "TGW306T": 3.794,
+   "VJC135T": 3.794,
+   "VJC217T": 3.794,
+   "VJC307T": 3.794,
+   "VJC804T": 3.794,
+   "VJC812T": 3.794,
+   "VJC826T": 3.794,
+   "VJC863T": 5.626
+  },
+  "waypoint_cuoi_cach_chc_nm": {
+   "BAV170": 60.5,
+   "BAV170T": 112.6,
+   "BAV254": 60.5,
+   "BAV254T": 85.5,
+   "CSN8466": 60.5,
+   "CSN8466T": 112.6,
+   "HVN1266": 60.5,
+   "HVN1266T": 112.6,
+   "HVN1346": 60.5,
+   "HVN1346T": 112.6,
+   "HVN1394": 60.5,
+   "HVN1394T": 112.6,
+   "HVN1829": 90.7,
+   "HVN1829T": 112.6,
+   "HVN1885": 87.4,
+   "HVN1885T": 85.5,
+   "HVN214": 60.5,
+   "HVN214T": 112.6,
+   "HVN250": 60.5,
+   "HVN250T": 72.1,
+   "KAL470": 60.5,
+   "KAL470T": 112.6,
+   "QTR970": 108.1,
+   "QTR970T": 112.6,
+   "RBA382": 48.9,
+   "RBA382T": 112.6,
+   "RLH5052": 108.1,
+   "RLH5052T": 112.6,
+   "VFC8093": 87.4,
+   "VFC8093T": 112.6,
+   "VJC1144": 60.5,
+   "VJC1144T": 112.6,
+   "VJC1282": 60.5,
+   "VJC1282T": 112.6,
+   "VJC134": 60.5,
+   "VJC134T": 112.6,
+   "VJC1378": 60.5,
+   "VJC1378T": 98.4,
+   "VJC1630": 60.5,
+   "VJC1630T": 98.4,
+   "VJC226": 60.5,
+   "VJC226T": 112.6,
+   "VJC248": 60.5,
+   "VJC248T": 85.2,
+   "VJC354": 60.5,
+   "VJC354T": 112.6,
+   "VJC890": 60.5,
+   "VJC890T": 71.5
+  },
+  "t_lenh_cuoi_s": 5646.68,
+  "so_dong_lenh": 29594
+ },
+ "kiem_dong": {
+  "t_qua_fix_s": {
+   "BAV1123T": 2791.03,
+   "CSN373T": 4891.02,
+   "HVN1177T": 2041.04,
+   "HVN123T": 3091.02,
+   "HVN1265T": 2191.01,
+   "HVN1345T": 1891.02,
+   "HVN1371T": 2491.03,
+   "HVN1858T": 4141.02,
+   "HVN213T": 2641.01,
+   "HVN307T": 1591.03,
+   "HVN409T": 3541.01,
+   "HVN650T": 1741.02,
+   "HVN921T": 4741.01,
+   "PIC6221T": 3241.04,
+   "QDA6189T": 2341.02,
+   "SIA184T": 4291.03,
+   "TGW306T": 4441.04,
+   "VJC135T": 2941.03,
+   "VJC217T": 4591.03,
+   "VJC307T": 3691.01,
+   "VJC804T": 3391.02,
+   "VJC812T": 3841.01,
+   "VJC826T": 3991.02,
+   "VJC863T": 5041.0,
+   "BAV1123": 2040.03,
+   "CSN373": 4440.03,
+   "HVN1177": 3090.03,
+   "HVN123": 1740.03,
+   "HVN1265": 5040.03,
+   "HVN1345": 4890.01,
+   "HVN1371": 2640.03,
+   "HVN1858": 2790.01,
+   "HVN213": 3840.0,
+   "HVN307": 1591.0,
+   "HVN409": 2340.05,
+   "HVN650": 4140.01,
+   "HVN921": 4740.03,
+   "PIC6221": 3990.03,
+   "QDA6189": 4290.03,
+   "SIA184": 3240.01,
+   "TGW306": 2190.01,
+   "VJC135": 2490.03,
+   "VJC217": 3390.03,
+   "VJC307": 2940.03,
+   "VJC804": 1890.03,
+   "VJC812": 3690.01,
+   "VJC826": 4590.01,
+   "VJC863": 3540.03
+  },
+  "cu_ly_tam_fix_m": {
+   "BAV1123T": 99.4,
+   "CSN373T": 104.6,
+   "HVN1177T": 105.3,
+   "HVN123T": 104.6,
+   "HVN1265T": 94.9,
+   "HVN1345T": 102.6,
+   "HVN1371T": 99.4,
+   "HVN1858T": 96.9,
+   "HVN213T": 110.0,
+   "HVN307T": 743.4,
+   "HVN409T": 102.3,
+   "HVN650T": 96.9,
+   "HVN921T": 94.9,
+   "PIC6221T": 773.4,
+   "QDA6189T": 98.9,
+   "SIA184T": 746.9,
+   "TGW306T": 103.5,
+   "VJC135T": 99.4,
+   "VJC217T": 99.4,
+   "VJC307T": 96.6,
+   "VJC804T": 102.6,
+   "VJC812T": 96.6,
+   "VJC826T": 98.9,
+   "VJC863T": 780.4,
+   "BAV1123": 9.3,
+   "CSN373": 9.3,
+   "HVN1177": 9.3,
+   "HVN123": 9.3,
+   "HVN1265": 9.3,
+   "HVN1345": 9.1,
+   "HVN1371": 9.3,
+   "HVN1858": 860.6,
+   "HVN213": 10.2,
+   "HVN307": 91.2,
+   "HVN409": 10.0,
+   "HVN650": 886.9,
+   "HVN921": 891.7,
+   "PIC6221": 9.3,
+   "QDA6189": 9.3,
+   "SIA184": 979.7,
+   "TGW306": 886.9,
+   "VJC135": 9.3,
+   "VJC217": 9.3,
+   "VJC307": 9.3,
+   "VJC804": 891.7,
+   "VJC812": 886.9,
+   "VJC826": 886.0,
+   "VJC863": 9.3
+  },
+  "cao_do_tai_fix_ft": {
+   "BAV1123T": 3000.0,
+   "CSN373T": 3000.0,
+   "HVN1177T": 3000.0,
+   "HVN123T": 3000.0,
+   "HVN1265T": 3000.0,
+   "HVN1345T": 3000.0,
+   "HVN1371T": 3000.0,
+   "HVN1858T": 3000.0,
+   "HVN213T": 3000.0,
+   "HVN307T": 3000.0,
+   "HVN409T": 3000.0,
+   "HVN650T": 3000.0,
+   "HVN921T": 3000.0,
+   "PIC6221T": 3000.0,
+   "QDA6189T": 3000.0,
+   "SIA184T": 3000.0,
+   "TGW306T": 3000.0,
+   "VJC135T": 3000.0,
+   "VJC217T": 3000.0,
+   "VJC307T": 3000.0,
+   "VJC804T": 3000.0,
+   "VJC812T": 3000.0,
+   "VJC826T": 3000.0,
+   "VJC863T": 3000.0,
+   "BAV1123": 3000.0,
+   "CSN373": 3000.0,
+   "HVN1177": 3000.0,
+   "HVN123": 3000.0,
+   "HVN1265": 3000.0,
+   "HVN1345": 3000.0,
+   "HVN1371": 3000.0,
+   "HVN1858": 3000.0,
+   "HVN213": 3000.0,
+   "HVN307": 3000.0,
+   "HVN409": 3000.0,
+   "HVN650": 3000.0,
+   "HVN921": 3000.0,
+   "PIC6221": 3000.0,
+   "QDA6189": 3000.0,
+   "SIA184": 3000.0,
+   "TGW306": 3000.0,
+   "VJC135": 3000.0,
+   "VJC217": 3000.0,
+   "VJC307": 3000.0,
+   "VJC804": 3000.0,
+   "VJC812": 3000.0,
+   "VJC826": 3000.0,
+   "VJC863": 3000.0
+  },
+  "gian_cach_thuc_tai_fix": {
+   "TS754": {
+    "so_khoang": 23,
+    "min": 149.97,
+    "max": 150.03,
+    "tb": 150.0,
+    "lech_max": 0.03,
+    "t_dau": 1591.03,
+    "t_cuoi": 5041.0,
+    "cu_ly_tam_fix_m": [
+     743.4,
+     96.9,
+     102.6,
+     105.3,
+     94.9,
+     98.9,
+     99.4,
+     110.0,
+     99.4,
+     99.4,
+     104.6,
+     773.4,
+     102.6,
+     102.3,
+     96.6,
+     96.6,
+     98.9,
+     96.9,
+     746.9,
+     103.5,
+     99.4,
+     94.9,
+     104.6,
+     780.4
+    ],
+    "thu_tu": [
+     "HVN307T",
+     "HVN650T",
+     "HVN1345T",
+     "HVN1177T",
+     "HVN1265T",
+     "QDA6189T",
+     "HVN1371T",
+     "HVN213T",
+     "BAV1123T",
+     "VJC135T",
+     "HVN123T",
+     "PIC6221T",
+     "VJC804T",
+     "HVN409T",
+     "VJC307T",
+     "VJC812T",
+     "VJC826T",
+     "HVN1858T",
+     "SIA184T",
+     "TGW306T",
+     "VJC217T",
+     "HVN921T",
+     "CSN373T",
+     "VJC863T"
+    ],
+    "khoang_s": [
+     149.99,
+     150.0,
+     150.02,
+     149.98,
+     150.01,
+     150.01,
+     149.97,
+     150.03,
+     150.0,
+     149.98,
+     150.03,
+     149.97,
+     149.99,
+     150.0,
+     150.0,
+     150.01,
+     150.0,
+     150.01,
+     150.01,
+     150.0,
+     149.98,
+     150.0,
+     149.99
+    ]
+   },
+   "LT754": {
+    "so_khoang": 23,
+    "min": 149.03,
+    "max": 150.04,
+    "tb": 149.96,
+    "lech_max": 0.97,
+    "t_dau": 1591.0,
+    "t_cuoi": 5040.03,
+    "cu_ly_tam_fix_m": [
+     91.2,
+     9.3,
+     891.7,
+     9.3,
+     886.9,
+     10.0,
+     9.3,
+     9.3,
+     860.6,
+     9.3,
+     9.3,
+     979.7,
+     9.3,
+     9.3,
+     886.9,
+     10.2,
+     9.3,
+     886.9,
+     9.3,
+     9.3,
+     886.0,
+     891.7,
+     9.1,
+     9.3
+    ],
+    "thu_tu": [
+     "HVN307",
+     "HVN123",
+     "VJC804",
+     "BAV1123",
+     "TGW306",
+     "HVN409",
+     "VJC135",
+     "HVN1371",
+     "HVN1858",
+     "VJC307",
+     "HVN1177",
+     "SIA184",
+     "VJC217",
+     "VJC863",
+     "VJC812",
+     "HVN213",
+     "PIC6221",
+     "HVN650",
+     "QDA6189",
+     "CSN373",
+     "VJC826",
+     "HVN921",
+     "HVN1345",
+     "HVN1265"
+    ],
+    "khoang_s": [
+     149.03,
+     150.0,
+     150.0,
+     149.98,
+     150.04,
+     149.99,
+     150.0,
+     149.98,
+     150.02,
+     150.0,
+     149.98,
+     150.02,
+     150.0,
+     149.98,
+     149.99,
+     150.03,
+     149.98,
+     150.02,
+     150.0,
+     149.97,
+     150.03,
+     149.98,
+     150.02
+    ]
+   }
+  },
+  "gian_cach_nguong": {
+   "VVTS 25R": {
+    "so_cap": 23,
+    "so_cap_tau_sau_dang_bay": 23,
+    "dt_min": 134.0,
+    "dt_max": 167.0,
+    "dt_tb": 150.13,
+    "d_min": 5.83,
+    "d_max": 6.83,
+    "gan_nhat": [
+     "HVN1371T",
+     "HVN213T",
+     134.0,
+     5.83,
+     1847.0,
+     true
+    ],
+    "cap": [
+     [
+      "HVN307T",
+      "HVN650T",
+      152.0,
+      6.37,
+      2026.0,
+      true
+     ],
+     [
+      "HVN650T",
+      "HVN1345T",
+      147.0,
+      6.18,
+      1961.0,
+      true
+     ],
+     [
+      "HVN1345T",
+      "HVN1177T",
+      142.0,
+      6.21,
+      1979.0,
+      true
+     ],
+     [
+      "HVN1177T",
+      "HVN1265T",
+      167.0,
+      6.83,
+      2172.0,
+      true
+     ],
+     [
+      "HVN1265T",
+      "QDA6189T",
+      146.0,
+      5.98,
+      1889.0,
+      true
+     ],
+     [
+      "QDA6189T",
+      "HVN1371T",
+      151.0,
+      6.13,
+      1950.0,
+      true
+     ],
+     [
+      "HVN1371T",
+      "HVN213T",
+      134.0,
+      5.83,
+      1847.0,
+      true
+     ],
+     [
+      "HVN213T",
+      "BAV1123T",
+      165.0,
+      6.83,
+      2169.0,
+      true
+     ],
+     [
+      "BAV1123T",
+      "VJC135T",
+      148.0,
+      6.13,
+      1945.0,
+      true
+     ],
+     [
+      "VJC135T",
+      "HVN123T",
+      147.0,
+      6.13,
+      1943.0,
+      true
+     ],
+     [
+      "HVN123T",
+      "PIC6221T",
+      151.0,
+      6.28,
+      1996.0,
+      true
+     ],
+     [
+      "PIC6221T",
+      "VJC804T",
+      154.0,
+      6.25,
+      1993.0,
+      true
+     ],
+     [
+      "VJC804T",
+      "HVN409T",
+      139.0,
+      6.09,
+      1928.0,
+      true
+     ],
+     [
+      "HVN409T",
+      "VJC307T",
+      160.0,
+      6.72,
+      2134.0,
+      true
+     ],
+     [
+      "VJC307T",
+      "VJC812T",
+      149.0,
+      6.27,
+      1992.0,
+      true
+     ],
+     [
+      "VJC812T",
+      "VJC826T",
+      152.0,
+      6.25,
+      1988.0,
+      true
+     ],
+     [
+      "VJC826T",
+      "HVN1858T",
+      150.0,
+      6.17,
+      1965.0,
+      true
+     ],
+     [
+      "HVN1858T",
+      "SIA184T",
+      135.0,
+      5.88,
+      1862.0,
+      true
+     ],
+     [
+      "SIA184T",
+      "TGW306T",
+      163.0,
+      6.75,
+      2144.0,
+      true
+     ],
+     [
+      "TGW306T",
+      "VJC217T",
+      149.0,
+      6.24,
+      1984.0,
+      true
+     ],
+     [
+      "VJC217T",
+      "HVN921T",
+      151.0,
+      6.38,
+      2029.0,
+      true
+     ],
+     [
+      "HVN921T",
+      "CSN373T",
+      142.0,
+      6.1,
+      1943.0,
+      true
+     ],
+     [
+      "CSN373T",
+      "VJC863T",
+      159.0,
+      6.55,
+      2078.0,
+      true
+     ]
+    ],
+    "t_cham_banh": {
+     "BAV1123T": 3046.98,
+     "CSN373T": 5136.98,
+     "HVN1177T": 2283.99,
+     "HVN123T": 3341.98,
+     "HVN1265T": 2450.98,
+     "HVN1345T": 2141.98,
+     "HVN1371T": 2747.98,
+     "HVN1858T": 4396.98,
+     "HVN213T": 2881.98,
+     "HVN307T": 1842.98,
+     "HVN409T": 3785.98,
+     "HVN650T": 1994.98,
+     "HVN921T": 4994.99,
+     "PIC6221T": 3492.98,
+     "QDA6189T": 2596.98,
+     "SIA184T": 4531.99,
+     "TGW306T": 4694.98,
+     "VJC135T": 3194.98,
+     "VJC217T": 4843.98,
+     "VJC307T": 3945.98,
+     "VJC804T": 3646.98,
+     "VJC812T": 4094.98,
+     "VJC826T": 4246.98,
+     "VJC863T": 5295.98
+    },
+    "doc_truc_cham_banh_nm": {
+     "BAV1123T": [
+      0.26,
+      -0.03,
+      59.2
+     ],
+     "CSN373T": [
+      0.273,
+      -0.021,
+      56.0
+     ],
+     "HVN1177T": [
+      0.239,
+      -0.058,
+      68.2
+     ],
+     "HVN123T": [
+      0.26,
+      -0.033,
+      60.3
+     ],
+     "HVN1265T": [
+      0.271,
+      -0.019,
+      55.0
+     ],
+     "HVN1345T": [
+      0.243,
+      -0.05,
+      65.6
+     ],
+     "HVN1371T": [
+      0.238,
+      -0.052,
+      66.3
+     ],
+     "HVN1858T": [
+      0.244,
+      -0.048,
+      65.0
+     ],
+     "HVN213T": [
+      0.243,
+      -0.051,
+      66.2
+     ],
+     "HVN307T": [
+      0.251,
+      -0.039,
+      62.1
+     ],
+     "HVN409T": [
+      0.245,
+      -0.05,
+      65.7
+     ],
+     "HVN650T": [
+      0.265,
+      -0.026,
+      57.8
+     ],
+     "HVN921T": [
+      0.239,
+      -0.055,
+      67.2
+     ],
+     "PIC6221T": [
+      0.246,
+      -0.047,
+      64.9
+     ],
+     "QDA6189T": [
+      0.242,
+      -0.048,
+      65.1
+     ],
+     "SIA184T": [
+      0.239,
+      -0.058,
+      68.2
+     ],
+     "TGW306T": [
+      0.263,
+      -0.029,
+      58.7
+     ],
+     "VJC135T": [
+      0.263,
+      -0.029,
+      58.9
+     ],
+     "VJC217T": [
+      0.253,
+      -0.039,
+      62.4
+     ],
+     "VJC307T": [
+      0.271,
+      -0.021,
+      56.0
+     ],
+     "VJC804T": [
+      0.267,
+      -0.021,
+      56.1
+     ],
+     "VJC812T": [
+      0.254,
+      -0.038,
+      61.9
+     ],
+     "VJC826T": [
+      0.242,
+      -0.048,
+      65.2
+     ],
+     "VJC863T": [
+      0.266,
+      -0.024,
+      57.0
+     ]
+    }
+   },
+   "VVLT 23R": {
+    "so_cap": 23,
+    "so_cap_tau_sau_dang_bay": 23,
+    "dt_min": 138.13,
+    "dt_max": 161.87,
+    "dt_tb": 150.26,
+    "d_min": 5.83,
+    "d_max": 6.82,
+    "gan_nhat": [
+     "HVN1177",
+     "SIA184",
+     138.13,
+     5.83,
+     1997.0,
+     true
+    ],
+    "cap": [
+     [
+      "HVN307",
+      "HVN123",
+      155.91,
+      6.54,
+      2206.0,
+      true
+     ],
+     [
+      "HVN123",
+      "VJC804",
+      146.18,
+      5.97,
+      2000.0,
+      true
+     ],
+     [
+      "VJC804",
+      "BAV1123",
+      155.92,
+      6.37,
+      2175.0,
+      true
+     ],
+     [
+      "BAV1123",
+      "TGW306",
+      144.67,
+      5.87,
+      2000.0,
+      true
+     ],
+     [
+      "TGW306",
+      "HVN409",
+      147.34,
+      6.23,
+      2127.0,
+      true
+     ],
+     [
+      "HVN409",
+      "VJC135",
+      155.89,
+      6.54,
+      2206.0,
+      true
+     ],
+     [
+      "VJC135",
+      "HVN1371",
+      150.0,
+      6.22,
+      2120.0,
+      true
+     ],
+     [
+      "HVN1371",
+      "HVN1858",
+      151.14,
+      5.98,
+      2000.0,
+      true
+     ],
+     [
+      "HVN1858",
+      "VJC307",
+      150.95,
+      6.13,
+      2103.0,
+      true
+     ],
+     [
+      "VJC307",
+      "HVN1177",
+      147.9,
+      6.11,
+      2089.0,
+      true
+     ],
+     [
+      "HVN1177",
+      "SIA184",
+      138.13,
+      5.83,
+      1997.0,
+      true
+     ],
+     [
+      "SIA184",
+      "VJC217",
+      161.87,
+      6.82,
+      2292.0,
+      true
+     ],
+     [
+      "VJC217",
+      "VJC863",
+      150.0,
+      6.22,
+      2120.0,
+      true
+     ],
+     [
+      "VJC863",
+      "VJC812",
+      144.15,
+      5.97,
+      2000.0,
+      true
+     ],
+     [
+      "VJC812",
+      "HVN213",
+      149.95,
+      6.34,
+      2165.0,
+      true
+     ],
+     [
+      "HVN213",
+      "PIC6221",
+      158.0,
+      6.54,
+      2206.0,
+      true
+     ],
+     [
+      "PIC6221",
+      "HVN650",
+      142.05,
+      5.87,
+      2000.0,
+      true
+     ],
+     [
+      "HVN650",
+      "QDA6189",
+      157.95,
+      6.47,
+      2205.0,
+      true
+     ],
+     [
+      "QDA6189",
+      "CSN373",
+      147.9,
+      6.11,
+      2089.0,
+      true
+     ],
+     [
+      "CSN373",
+      "VJC826",
+      144.15,
+      5.97,
+      2000.0,
+      true
+     ],
+     [
+      "VJC826",
+      "HVN921",
+      150.0,
+      6.22,
+      2044.0,
+      true
+     ],
+     [
+      "HVN921",
+      "HVN1345",
+      155.85,
+      6.47,
+      2205.0,
+      true
+     ],
+     [
+      "HVN1345",
+      "HVN1265",
+      150.01,
+      6.22,
+      2120.0,
+      true
+     ]
+    ],
+    "t_cham_banh": {
+     "BAV1123": 2288.91,
+     "CSN373": 4686.82,
+     "HVN1177": 3336.82,
+     "HVN123": 1986.82,
+     "HVN1265": 5286.82,
+     "HVN1345": 5136.81,
+     "HVN1371": 2886.82,
+     "HVN1858": 3037.96,
+     "HVN213": 4080.92,
+     "HVN307": 1830.9,
+     "HVN409": 2580.92,
+     "HVN650": 4380.97,
+     "HVN921": 4980.96,
+     "PIC6221": 4238.91,
+     "QDA6189": 4538.91,
+     "SIA184": 3474.95,
+     "TGW306": 2433.58,
+     "VJC135": 2736.82,
+     "VJC217": 3636.82,
+     "VJC307": 3188.91,
+     "VJC804": 2132.99,
+     "VJC812": 3930.97,
+     "VJC826": 4830.97,
+     "VJC863": 3786.82
+    },
+    "doc_truc_cham_banh_nm": {
+     "BAV1123": [
+      0.337,
+      0.299,
+      11.6
+     ],
+     "CSN373": [
+      0.347,
+      0.309,
+      5.5
+     ],
+     "HVN1177": [
+      0.347,
+      0.309,
+      5.5
+     ],
+     "HVN123": [
+      0.347,
+      0.309,
+      5.5
+     ],
+     "HVN1265": [
+      0.347,
+      0.309,
+      5.5
+     ],
+     "HVN1345": [
+      0.347,
+      0.31,
+      5.3
+     ],
+     "HVN1371": [
+      0.347,
+      0.309,
+      5.5
+     ],
+     "HVN1858": [
+      0.305,
+      0.271,
+      25.6
+     ],
+     "HVN213": [
+      0.391,
+      0.352,
+      11.8
+     ],
+     "HVN307": [
+      0.389,
+      0.348,
+      10.5
+     ],
+     "HVN409": [
+      0.39,
+      0.35,
+      13.1
+     ],
+     "HVN650": [
+      0.32,
+      0.283,
+      28.7
+     ],
+     "HVN921": [
+      0.322,
+      0.285,
+      27.0
+     ],
+     "PIC6221": [
+      0.335,
+      0.299,
+      11.6
+     ],
+     "QDA6189": [
+      0.335,
+      0.299,
+      11.6
+     ],
+     "SIA184": [
+      0.378,
+      0.337,
+      19.2
+     ],
+     "TGW306": [
+      0.347,
+      0.31,
+      2.4
+     ],
+     "VJC135": [
+      0.347,
+      0.309,
+      5.5
+     ],
+     "VJC217": [
+      0.347,
+      0.309,
+      5.5
+     ],
+     "VJC307": [
+      0.335,
+      0.299,
+      11.6
+     ],
+     "VJC804": [
+      0.312,
+      0.276,
+      33.1
+     ],
+     "VJC812": [
+      0.32,
+      0.283,
+      28.7
+     ],
+     "VJC826": [
+      0.32,
+      0.283,
+      28.8
+     ],
+     "VJC863": [
+      0.346,
+      0.309,
+      5.5
+     ]
+    }
+   }
+  },
+  "phan_cach_hai_san": {
+   "tieu_chuan": "3 NM ngang VA 1000 ft dung",
+   "so_luot_cap_mau": 987046,
+   "so_mau_thoi_gian": 5067,
+   "so_luot_vi_pham": 0,
+   "vi_pham_10": [],
+   "vi_pham_theo_cap": {},
+   "cap_gan_nhat": {
+    "ngang_nm": 0.828,
+    "tsn": "VJC812T",
+    "lt": "HVN921",
+    "t_s": 4078.0,
+    "chenh_cao_ft": 12740.9,
+    "alt_tsn_ft": 259.1,
+    "alt_lt_ft": 13000.0,
+    "vi_tri_tsn": [
+     10.82878,
+     106.67358
+    ],
+    "vi_tri_lt": [
+     10.81525,
+     106.67051
+    ]
+   },
+   "cap_gan_nhat_khi_chua_du_phan_cach_dung": {
+    "ngang_nm": 4.11,
+    "tsn": "SIA184T",
+    "lt": "VJC826",
+    "t_s": 3174.0,
+    "chenh_cao_ft": 0.0,
+    "alt_tsn_ft": 13500.0,
+    "alt_lt_ft": 13500.0,
+    "vi_tri_tsn": [
+     9.8445,
+     105.94735
+    ],
+    "vi_tri_lt": [
+     9.78738,
+     105.90865
+    ]
+   }
+  },
+  "xung_dot_engine": {
+   "tong": 636,
+   "cung_san": 635,
+   "khac_san": 1,
+   "dinh_dong_thoi": 80,
+   "khac_san_chi_tiet": [
+    [
+     "PIC6221T|VJC812",
+     [
+      2839.0,
+      2,
+      2840.0
+     ]
+    ]
+   ],
+   "los_tong": 426,
+   "los_cung_san": 426,
+   "los_khac_san": []
+  },
+  "cong_310_2": {
+   "BAV1123T": [
+    [
+     10.0,
+     9.98,
+     168.0
+    ],
+    [
+     5.0,
+     5.02,
+     152.0
+    ]
+   ],
+   "CSN373T": [
+    [
+     10.0,
+     10.01,
+     172.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "HVN1177T": [
+    [
+     10.0,
+     10.0,
+     173.0
+    ],
+    [
+     5.0,
+     5.01,
+     155.0
+    ]
+   ],
+   "HVN123T": [
+    [
+     10.0,
+     10.01,
+     172.0
+    ],
+    [
+     5.0,
+     5.01,
+     153.0
+    ]
+   ],
+   "HVN1265T": [
+    [
+     10.0,
+     10.01,
+     164.0
+    ],
+    [
+     5.0,
+     5.01,
+     151.0
+    ]
+   ],
+   "HVN1345T": [
+    [
+     10.0,
+     10.02,
+     170.0
+    ],
+    [
+     5.0,
+     5.02,
+     151.0
+    ]
+   ],
+   "HVN1371T": [
+    [
+     10.0,
+     9.98,
+     168.0
+    ],
+    [
+     5.0,
+     5.0,
+     150.0
+    ]
+   ],
+   "HVN1858T": [
+    [
+     10.0,
+     10.0,
+     166.0
+    ],
+    [
+     5.0,
+     4.99,
+     150.0
+    ]
+   ],
+   "HVN213T": [
+    [
+     10.0,
+     9.98,
+     177.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN307T": [
+    [
+     10.0,
+     10.01,
+     172.0
+    ],
+    [
+     5.0,
+     4.99,
+     151.0
+    ]
+   ],
+   "HVN409T": [
+    [
+     10.0,
+     10.02,
+     170.0
+    ],
+    [
+     5.0,
+     5.01,
+     157.0
+    ]
+   ],
+   "HVN650T": [
+    [
+     10.0,
+     10.0,
+     166.0
+    ],
+    [
+     5.0,
+     5.0,
+     151.0
+    ]
+   ],
+   "HVN921T": [
+    [
+     10.0,
+     10.01,
+     164.0
+    ],
+    [
+     5.0,
+     4.99,
+     154.0
+    ]
+   ],
+   "PIC6221T": [
+    [
+     10.0,
+     9.99,
+     166.0
+    ],
+    [
+     5.0,
+     4.99,
+     151.0
+    ]
+   ],
+   "QDA6189T": [
+    [
+     10.0,
+     9.99,
+     167.0
+    ],
+    [
+     5.0,
+     5.0,
+     152.0
+    ]
+   ],
+   "SIA184T": [
+    [
+     10.0,
+     10.01,
+     171.0
+    ],
+    [
+     5.0,
+     5.01,
+     155.0
+    ]
+   ],
+   "TGW306T": [
+    [
+     10.0,
+     10.01,
+     171.0
+    ],
+    [
+     5.0,
+     5.01,
+     152.0
+    ]
+   ],
+   "VJC135T": [
+    [
+     10.0,
+     9.98,
+     168.0
+    ],
+    [
+     5.0,
+     5.01,
+     153.0
+    ]
+   ],
+   "VJC217T": [
+    [
+     10.0,
+     9.98,
+     168.0
+    ],
+    [
+     5.0,
+     5.0,
+     153.2
+    ]
+   ],
+   "VJC307T": [
+    [
+     10.0,
+     10.0,
+     165.0
+    ],
+    [
+     5.0,
+     5.0,
+     154.0
+    ]
+   ],
+   "VJC804T": [
+    [
+     10.0,
+     10.02,
+     170.0
+    ],
+    [
+     5.0,
+     5.01,
+     152.6
+    ]
+   ],
+   "VJC812T": [
+    [
+     10.0,
+     10.0,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     154.0
+    ]
+   ],
+   "VJC826T": [
+    [
+     10.0,
+     9.99,
+     167.0
+    ],
+    [
+     5.0,
+     5.0,
+     153.0
+    ]
+   ],
+   "VJC863T": [
+    [
+     10.0,
+     9.99,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     151.0
+    ]
+   ],
+   "BAV1123": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "CSN373": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN1177": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN123": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN1265": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN1345": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN1371": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN1858": [
+    [
+     10.0,
+     10.0,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "HVN213": [
+    [
+     10.0,
+     10.0,
+     170.0
+    ],
+    [
+     5.0,
+     4.98,
+     156.0
+    ]
+   ],
+   "HVN307": [
+    [
+     10.0,
+     10.0,
+     170.0
+    ],
+    [
+     5.0,
+     4.98,
+     156.0
+    ]
+   ],
+   "HVN409": [
+    [
+     10.0,
+     10.0,
+     170.0
+    ],
+    [
+     5.0,
+     4.98,
+     156.0
+    ]
+   ],
+   "HVN650": [
+    [
+     10.0,
+     9.99,
+     165.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "HVN921": [
+    [
+     10.0,
+     9.99,
+     165.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "PIC6221": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "QDA6189": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "SIA184": [
+    [
+     10.0,
+     10.0,
+     170.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "TGW306": [
+    [
+     10.0,
+     9.99,
+     165.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "VJC135": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "VJC217": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "VJC307": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ],
+   "VJC804": [
+    [
+     10.0,
+     9.99,
+     165.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "VJC812": [
+    [
+     10.0,
+     9.99,
+     165.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "VJC826": [
+    [
+     10.0,
+     9.99,
+     165.0
+    ],
+    [
+     5.0,
+     5.0,
+     156.0
+    ]
+   ],
+   "VJC863": [
+    [
+     10.0,
+     10.01,
+     165.0
+    ],
+    [
+     5.0,
+     5.01,
+     156.0
+    ]
+   ]
+  },
+  "cham_banh": {
+   "alt_le_1ft": {
+    "BAV1123T": 3047.0,
+    "CSN373T": 5137.0,
+    "HVN1177T": 2284.0,
+    "HVN123T": 3342.0,
+    "HVN1265T": 2451.0,
+    "HVN1345T": 2142.0,
+    "HVN1371T": 2748.0,
+    "HVN1858T": 4397.0,
+    "HVN213T": 2882.0,
+    "HVN307T": 1843.0,
+    "HVN409T": 3786.0,
+    "HVN650T": 1995.0,
+    "HVN921T": 4995.0,
+    "PIC6221T": 3493.0,
+    "QDA6189T": 2597.0,
+    "SIA184T": 4532.0,
+    "TGW306T": 4695.0,
+    "VJC135T": 3195.0,
+    "VJC217T": 4844.0,
+    "VJC307T": 3946.0,
+    "VJC804T": 3647.0,
+    "VJC812T": 4095.0,
+    "VJC826T": 4247.0,
+    "VJC863T": 5296.0,
+    "BAV1123": 2289.0,
+    "CSN373": 4687.0,
+    "HVN1177": 3337.0,
+    "HVN123": 1987.0,
+    "HVN1265": 5287.0,
+    "HVN1345": 5137.0,
+    "HVN1371": 2887.0,
+    "HVN1858": 3038.0,
+    "HVN213": 4081.0,
+    "HVN307": 1831.0,
+    "HVN409": 2581.0,
+    "HVN650": 4381.0,
+    "HVN921": 4981.0,
+    "PIC6221": 4239.0,
+    "QDA6189": 4539.0,
+    "SIA184": 3475.0,
+    "TGW306": 2434.0,
+    "VJC135": 2737.0,
+    "VJC217": 3637.0,
+    "VJC307": 3189.0,
+    "VJC804": 2133.0,
+    "VJC812": 3931.0,
+    "VJC826": 4831.0,
+    "VJC863": 3787.0
+   },
+   "dung_han": {
+    "BAV1123T": 3123.0,
+    "CSN373T": 5208.0,
+    "HVN1177T": 2358.0,
+    "HVN123T": 3416.0,
+    "HVN1265T": 2528.0,
+    "HVN1345T": 2217.0,
+    "HVN1371T": 2825.0,
+    "HVN1858T": 4473.0,
+    "HVN213T": 2955.0,
+    "HVN307T": 1920.0,
+    "HVN409T": 3859.0,
+    "HVN650T": 2069.0,
+    "HVN921T": 5070.0,
+    "PIC6221T": 3568.0,
+    "QDA6189T": 2674.0,
+    "SIA184T": 4606.0,
+    "TGW306T": 4770.0,
+    "VJC135T": 3270.0,
+    "VJC217T": 4921.0,
+    "VJC307T": 4020.0,
+    "VJC804T": 3724.0,
+    "VJC812T": 4170.0,
+    "VJC826T": 4324.0,
+    "VJC863T": 5372.0,
+    "BAV1123": 2470.0,
+    "CSN373": 4815.0,
+    "HVN1177": 3465.0,
+    "HVN123": 2148.0,
+    "HVN1265": 5448.0,
+    "HVN1345": 5298.0,
+    "HVN1371": 3048.0,
+    "HVN1858": 3200.0,
+    "HVN213": 4235.0,
+    "HVN307": 1986.0,
+    "HVN409": 2735.0,
+    "HVN650": 4543.0,
+    "HVN921": 5161.0,
+    "PIC6221": 4400.0,
+    "QDA6189": 4700.0,
+    "SIA184": 3629.0,
+    "TGW306": 2562.0,
+    "VJC135": 2898.0,
+    "VJC217": 3817.0,
+    "VJC307": 3350.0,
+    "VJC804": 2295.0,
+    "VJC812": 4093.0,
+    "VJC826": 4992.0,
+    "VJC863": 3948.0
+   },
+   "so_cham": 48,
+   "so_dung": 48
+  },
+  "ntraf": {
+   "chuoi_300s": [
+    [
+     0,
+     0
+    ],
+    [
+     300,
+     2
+    ],
+    [
+     600,
+     4
+    ],
+    [
+     900,
+     11
+    ],
+    [
+     1200,
+     15
+    ],
+    [
+     1500,
+     19
+    ],
+    [
+     1800,
+     25
+    ],
+    [
+     2100,
+     34
+    ],
+    [
+     2400,
+     40
+    ],
+    [
+     2700,
+     42
+    ],
+    [
+     3000,
+     46
+    ],
+    [
+     3300,
+     49
+    ],
+    [
+     3600,
+     50
+    ],
+    [
+     3900,
+     46
+    ],
+    [
+     4200,
+     44
+    ],
+    [
+     4500,
+     40
+    ],
+    [
+     4800,
+     37
+    ],
+    [
+     5100,
+     28
+    ],
+    [
+     5400,
+     22
+    ],
+    [
+     5700,
+     15
+    ]
+   ],
+   "so_buoc_giam": 80,
+   "so_dinh": 1,
+   "lon_nhat": 51,
+   "cuoi": 15
+  },
+  "ld4_cua_ra_dung_chung": {
+   "XOBAV": {
+    "so_mau": 233,
+    "cua_so_tung_chuyen": [
+     [
+      "VVTS",
+      "BAV254T",
+      4622.0,
+      5025.0,
+      4000.0,
+      7000.0,
+      0.02
+     ],
+     [
+      "VVLT",
+      "HVN1829",
+      5081.0,
+      5475.0,
+      6000.0,
+      10372.0,
+      0.01
+     ],
+     [
+      "VVLT",
+      "HVN1885",
+      3739.0,
+      4134.0,
+      6000.0,
+      7000.0,
+      0.04
+     ],
+     [
+      "VVTS",
+      "HVN1885T",
+      3567.0,
+      3971.0,
+      4000.0,
+      7000.0,
+      0.02
+     ],
+     [
+      "VVLT",
+      "VFC8093",
+      3814.0,
+      4394.0,
+      6000.0,
+      7000.0,
+      0.01
+     ]
+    ],
+    "so_chuyen_tsn": 2,
+    "so_chuyen_lt": 3,
+    "gan_nhat": {
+     "ngang_nm": 12.369,
+     "tsn": "HVN1885T",
+     "lt": "HVN1885",
+     "t_s": 3863.0,
+     "chenh_cao_ft": 16.4,
+     "alt_tsn_ft": 5984.0,
+     "alt_lt_ft": 6000.0
+    },
+    "so_cap_ngang_duoi_3nm": 0,
+    "chenh_cao_min_khi_ngang_duoi_3nm": null,
+    "chi_tiet": []
+   },
+   "SARIP": {
+    "so_mau": 0,
+    "cua_so_tung_chuyen": [
+     [
+      "VVTS",
+      "HVN250T",
+      4103.0,
+      4508.0,
+      3040.0,
+      5000.0,
+      0.04
+     ],
+     [
+      "VVLT",
+      "QTR970",
+      3085.0,
+      3478.0,
+      6000.0,
+      8000.0,
+      0.02
+     ],
+     [
+      "VVTS",
+      "VJC248T",
+      4857.0,
+      5257.0,
+      3016.0,
+      8000.0,
+      0.04
+     ],
+     [
+      "VVTS",
+      "VJC890T",
+      2157.0,
+      2562.0,
+      3016.0,
+      5000.0,
+      0.04
+     ]
+    ],
+    "so_chuyen_tsn": 3,
+    "so_chuyen_lt": 1,
+    "gan_nhat": null,
+    "so_cap_ngang_duoi_3nm": 0,
+    "chenh_cao_min_khi_ngang_duoi_3nm": null,
+    "chi_tiet": []
+   }
+  },
+  "troi_dat_nm": [
+   [
+    "SIA184T",
+    0.297,
+    4532.0,
+    0.0
+   ],
+   [
+    "HVN1177T",
+    0.297,
+    2284.0,
+    0.0
+   ],
+   [
+    "HVN409T",
+    0.295,
+    3786.0,
+    0.0
+   ],
+   [
+    "HVN213T",
+    0.295,
+    2882.0,
+    0.0
+   ],
+   [
+    "CSN373T",
+    0.294,
+    5137.0,
+    0.0
+   ],
+   [
+    "HVN921T",
+    0.294,
+    4995.0,
+    0.0
+   ],
+   [
+    "PIC6221T",
+    0.294,
+    3493.0,
+    0.0
+   ],
+   [
+    "HVN123T",
+    0.293,
+    3342.0,
+    0.0
+   ],
+   [
+    "VJC217T",
+    0.293,
+    4844.0,
+    0.0
+   ],
+   [
+    "VJC135T",
+    0.292,
+    3195.0,
+    0.0
+   ]
+  ],
+  "lech_luoi_thoi_gian_s": 0.0,
+  "simt_cuoi_s": 5700.0,
+  "ngoai_le_engine": null,
+  "performance_model": "bada"
+ },
+ "doc_lap": {
+  "khong_import": [
+   "_gen_tsnlt_48x2.py",
+   "_build_tsnlt_chains.py",
+   "_probe_tsnlt_48x2.py",
+   "_tsn48_common.py",
+   "_gen_vvlt_48chuyen_23R23L.py"
+  ],
+  "nguon_doc": [
+   "tsnlt_48x2_25_23_rules.json",
+   "vvlt_48chuyen_rules.json",
+   "Kich_ban_TSN-LT_NEW/TSNLT-25-23-48X2.scn",
+   "bluesky/resources/performance/BADA/SYNONYM.NEW",
+   "settings.cfg",
+   "vatm_procedures_VVTS.geojson (doi chieu toa do fix)"
+  ],
+  "ghi_chu": "Moi dai luong deu duoc tinh lai tu than .scn + ho so luat + vet mo phong. Khong lay bat ky ket qua nao tu tsnlt_48x2_chains.json / .plan.json / .probe.json."
+ },
+ "phan_tich_muc_khong_dat": {
+  "muc_5_sua_phep_do_27_12": "Lan chay dau tien muc 5 bao 24 VI PHAM — toan bo la lenh `SPD <acid> 5` khoi hanh lan cua 24 tau DI nhanh VVLT. DAY LA LOI PHEP DO, KHONG phai loi kich ban. Phep so cu lay 'lenh MOVE/CRE co moc gio <= moc gio cua SPD', trong khi `.scn` co ba dong lien tiep cung moc gio: CRE (0 kt) o dong 90 -> SPD o dong 91 -> MOVE (5 kt) o dong 92, hai dong sau CUNG o 00:09:30.50. `simstack` xu ly lenh theo THU TU TRONG TEP trong cung mot moc gio, nen trang thai tau luc `SPD` chay la trang thai cua `CRE` (0 kt) — tau dung yen that. Phep so cu keo nham dong 92 (nam SAU SPD) vao va bao oan. Da sua: sap xep theo khoa (moc gio, SO DONG) va chi xet lenh dung TRUOC theo khoa do. Chung cu: ca 24 ca deu co dang CRE 0 kt o dong n, SPD o dong n+1, MOVE 5 kt o dong n+2; do lai cho 0 vi pham. Tieu chi GIU NGUYEN (SPD chi phat cho tau 0 kt).",
+  "muc_6_pham_vi_tieu_chi": "De bai ghi 'moi tau DEP co SPD thi phai co VNAV ON sau do 15-30 s'. Ap nguyen van cho CA 72 lenh SPD se bao 24 vi pham o cac lenh `SPD 5` khoi hanh lan: luc do tau CHUA co lo trinh VNAV nao (dieu khien bang MOVE), khong co quyen toc do nao de tra lai. Ban than muc 4.1 cua huong dan dat quy tac nay dung cho tinh huong 'phat lai VNAV ON khoang 20 s sau SPD (luc tau da lan)' — tuc SPD di kem NAP LO TRINH. Vi vay tieu chi do tren 48 lenh SPD phat sau khi da co `VNAV <acid> ON`; 24 lenh SPD khoi hanh lan duoc bao rieng, khong cham diem. Ca 48/48 deu dat dung 20,00 s.",
+  "muc_17_sua_phep_do_27_12": "Phep do ban dau lay 'moc VUOT NGUONG khi tau con > 10 ft' (doi dau cu ly DOC TRUC). Phep do do bao 0/24 moc o nhanh TSN va lam muc 17 vo nghia. DAY LA LOI PHEP DO: do tu vet, nhanh TSN phat `DELRTE` + chuoi `MOVE` ban giao KHI TAU CON O 55-68 ft va CON TRUOC nguong 25R (doc truc -0,058..-0,020 NM, tuc 37-107 m truoc nguong); mau ke tiep da o doc truc +0,237..+0,273 NM va 0 ft. Vi vay KHONG TON TAI mau nao vua o sau nguong vua con > 10 ft. Nhanh VVLT ban giao muon hon (mau truoc cham banh 2-33 ft, da o sau nguong +0,271..+0,352 NM) nen phep so cu chi bat duoc 24/48 moc. Da doi sang moc CHAM BANH (mau dau tien sau fix hoi tu co alt <= 1 ft, noi suy tuyen tinh qua moc 1 ft) — dung nghia 'hai lan ha canh lien tiep' cua de bai, do duoc ca 48/48. Dieu kien 'chi xet tau CON DANG BAY' cua muc 4.4 duoc giu o cho dung cua no: TAU SAU phai > 10 ft thi cu ly moi co nghia. Vi tri cham banh (+0,24..+0,39 NM sau nguong) duoc bao kem lam chung cu tau tiep dat TREN mat duong.",
+  "muc_18_LOI_KICH_BAN_THAT": "MUC DUY NHAT KHONG DAT — va la LOI KICH BAN THAT, khong phai loi tieu chi. Chung cu so lieu: (1) Cap HVN1177T (VVTS, A359, STAR BIXEX 9F) x HVN123 (VVLT, A321) giao cat nhau o DOAN HANH TRINH gan diem sinh, CA HAI deu bay BANG o DUNG 13.000 ft nen chenh cao = 0,0 ft tuyet doi; cu ly ngang cuc tieu 2,63 NM tai t = 831 s, nam duoi tieu chuan 3 NM. Vi pham keo dai 30 s (t = 815-844 s, 30 luot cap-mau lien tuc). (2) CHINH ENGINE xac nhan doc lap: trong 5.700 s mo phong, `HVN1177T|HVN123` la cap LOS KHAC SAN DUY NHAT (lospairs_all) va bi bao xung dot suot 109 mau. (3) Nguyen nhan goc: hai nhanh duoc sinh DOC LAP roi gop lai — nhanh VVLT nhap NGUYEN khoi tu VVLT-48CHUYEN-LT754-23R23L (rules ghi `giu_nguyen: true`), nhanh TSN sinh moi; ca hai deu tha tau den o CUNG mot cao do vao 13.000 ft tai fix dau STAR cua minh. Duong vao TSN tu BIXEX (11,6036/108,1386, huong 272,8 do) va duong vao VVLT tu phia bac (11,9169/108,1081, huong 202,7 do) cat nhau quanh (11,60/108,00) ma khong nhanh nao biet nhanh kia ton tai. (4) Tieu chuan ap dung la ZONER 3 NM / ZONEDH 1000 ft do CHINH .scn khai bao o dong dau — khong phai tri so verifier tu dat; voi ICAO Doc 4444 thi 3 NM con la dau LENH NHAT (en-route 5 NM), nen vi pham nay dung o moi cach doc. DE XUAT SUA (viec cua buoc 4, khong phai cua verifier): tach cao do vao cua hai luong (vi du TSN giu 13.000 ft, VVLT vao 14.000 ft hoac nguoc lai) hoac doi delta thoi gian cua nhanh VVLT (hien 570 s) sao cho hai chuyen nay khong con gap nhau tai diem cat. Luu y: doi delta se lam dich toan bo lich LT754 nen phai hieu chuan lai; tach cao do vao la cach re hon.",
+  "muc_12_vi_sao_khong_do_tu_moc_lenh": "Giãn cach tai fix hoi tu KHONG suy duoc truc tiep tu moc lenh trong .scn: thoi diem qua TS754/LT754 = thoi diem sinh tau + thoi gian bay, ma thoi gian bay la ket qua HIEU CHUAN (buoc 3) chu khong co trong than tep. Moc lenh gan nhat voi su kien la `DELRTE` (ban giao tai cham banh) — nam HA LUU cua fix hoi tu nen phan tan theo toc do tiep can tung loai tau (do duoc 133,9-166,1 s o TSN va 138,6-161,4 s o LT, trung binh 150,1 / 150,2 s). Vi vay muc 12 cham LICH (tu ho so luat: 23 khoang x 150,0 s moi san) + su hien dien du 24 ARR moi san trong .scn, con GIAN CACH THUC tai chinh fix do bang vet mo phong o muc 16."
+ }
+}
