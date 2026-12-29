@@ -1,9 +1,9 @@
 {
- "mo_ta": "Tập huấn lệnh THẬT trích từ các bản chép ghi âm thoại vô tuyến trong hồ sơ điều tra sự cố. Chỉ gồm mẫu câu thoại tiếng Anh và thống kê tần suất; mọi dòng tiếng Việt (hiệp đồng nội bộ, lời dẫn báo cáo) đã bị loại bỏ cùng với tên người. Không chứa kết luận điều tra.",
+ "mo_ta": "Tập huấn lệnh THẬT trích từ các bản chép ghi âm thoại vô tuyến trong hồ sơ điều tra sự cố. Mẫu câu NGUYÊN VĂN chỉ lấy từ thoại vô tuyến tiếng Anh. Phần hiệp đồng nội bộ (tiếng Việt, qua hotline) chỉ được ĐẾM theo họ — không lưu một dòng nguyên văn nào, vì đó là nơi tên người xuất hiện. Không chứa kết luận điều tra. `atwi_theo_vi_tri` là suất tác vụ ATWI đo được theo loại vị trí trực, dùng cho các mã mà lệnh engine không sinh ra được.",
  "sinh_boi": "tools/trich_huan_lenh_thuc_te.py",
  "khao_sat": {
   "so_tep_doc_duoc": 115,
-  "so_tep_co_luot_thoai": 101,
+  "so_tep_co_luot_thoai": 96,
   "so_tep_chua_doc_duoc": 16,
   "tep_chua_doc_duoc": [
    "2021/Bản chép ghi âm HVN1954_28.02.2021.doc",
@@ -24,36 +24,41 @@
    "2025 Sự cố/20. sự cố CR nhiễu tần số 12.5/Ghi âm sự cố VHF127.9Mhz tại APP CR 12.5.2025_2.doc"
   ],
   "canh_bao": [
-   "2024/KL/báo cáo và trịch lục ghi âm HVN1590 NGÀY 07-12-2024 Tại TWR ĐOH.pdf: PDF không có bảng nhận dạng được",
-   "2024/KT/16_BC-QLBMB.hc không có tín hiệu ghi âm ra tại bàn đk VHF IP tăng cường tại P.đin và ĐB Đông.pdf: PDF không có bảng nhận dạng được",
-   "2024/KT/2785-BC-QLBMT máy ghi âm số 2 tại CR không hđ.pdf: PDF không có bảng nhận dạng được",
-   "2025 Sự cố/49.VJC268 ngày 16.10.2025/trích lục ghi âm VJC268 ngày 16-10-2025.pdf: PDF không có bảng nhận dạng được",
-   "2025 Sự cố/58.TGW300 VVNB ngày 21112025/Trích lục ghi âm.pdf: PDF không có bảng nhận dạng được"
+   "2024/KL/Bản chép ghi âm ctac ĐHB RAJA01 sector 2+APP TSN+HF ngày 8.6.24.pdf: thiếu pdfplumber",
+   "2024/KL/báo cáo và trịch lục ghi âm HVN1590 NGÀY 07-12-2024 Tại TWR ĐOH.pdf: thiếu pdfplumber",
+   "2024/KT/16_BC-QLBMB.hc không có tín hiệu ghi âm ra tại bàn đk VHF IP tăng cường tại P.đin và ĐB Đông.pdf: thiếu pdfplumber",
+   "2024/KT/2785-BC-QLBMT máy ghi âm số 2 tại CR không hđ.pdf: thiếu pdfplumber",
+   "2025 Sự cố/47.QTR975 27.8/BẢN CHÉP GHI ÂM QTR975 27.8.2025.pdf: thiếu pdfplumber",
+   "2025 Sự cố/49.VJC268 ngày 16.10.2025/trích lục ghi âm VJC268 ngày 16-10-2025.pdf: thiếu pdfplumber",
+   "2025 Sự cố/58.TGW300 VVNB ngày 21112025/Trích lục ghi âm.pdf: thiếu pdfplumber",
+   "2025 Sự cố/60.VAG302 VVTS 27.7/BẢN CHÉP GHI ÂM VAG302 27.12.2025 .pdf: thiếu pdfplumber",
+   "2026 Sự cố/07.JQ63 VVTS 17.01/BẢN CHÉP GHI ÂM JSA63 17.01.2026.pdf: thiếu pdfplumber",
+   "2026 Sự cố/15.SPQ869 VN-TS 22.3.2026/Bản chép ghi âm.pdf: thiếu pdfplumber"
   ],
-  "so_luot_tho": 5673,
-  "so_luot_giu": 4102,
+  "so_luot_tho": 5552,
+  "so_luot_giu": 3996,
   "loai_bo": {
-   "tieng_viet": 1393,
-   "ky_tu_ngoai_bang_thoai": 177
+   "tieng_viet": 1391,
+   "ky_tu_ngoai_bang_thoai": 164
   }
  },
  "phan_bo": {
   "theo_vai_tro": {
-   "to_bay": 2041,
-   "kiem_soat": 1799,
+   "to_bay": 1988,
+   "kiem_soat": 1746,
    "khong_ro": 262
   },
   "theo_loai": {
-   "huan_lenh": 1799,
-   "doc_lai": 1193,
-   "bao_cao": 848,
+   "huan_lenh": 1746,
+   "doc_lai": 1166,
+   "bao_cao": 822,
    "khong_ro": 262
   },
   "theo_vi_tri_kiem_soat": {
    "TWR": 696,
-   "ACC": 358,
    "APP": 334,
-   "ATC": 285,
+   "ACC": 317,
+   "ATC": 273,
    "GCU": 126
   },
   "theo_san_bay": {
@@ -64,26 +69,27 @@
    "VVPK": 125,
    "VVCR": 82,
    "VVDH": 81,
-   "VVTS": 73,
    "VVVH": 38,
-   "ACC HCM": 37
+   "ACC HCM": 37,
+   "VVTS": 16
   },
   "theo_nam": {
    "2021": 237,
    "2022": 486,
    "2023": 457,
-   "2024": 1504,
-   "2025": 685,
-   "2026": 733
+   "2024": 1484,
+   "2025": 635,
+   "2026": 697
   }
  },
  "ho_huan_lenh": [
   {
    "ma": "ALT",
    "ten": "Mực bay / độ cao",
-   "so_lan": 406,
-   "ty_le_tren_huan_lenh": 22.57,
+   "so_lan": 396,
+   "ty_le_tren_huan_lenh": 22.68,
    "da_co_trong_nlu": true,
+   "ma_atwi": "ALTITUDE_CHANGE",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 AFTER DEPARTURE FOLLOW SID CLIMB TO FL140",
@@ -114,9 +120,10 @@
   {
    "ma": "ACKNOWLEDGE",
    "ten": "Tiếp thu / xác nhận ngắn",
-   "so_lan": 207,
-   "ty_le_tren_huan_lenh": 11.51,
+   "so_lan": 196,
+   "ty_le_tren_huan_lenh": 11.23,
    "da_co_trong_nlu": false,
+   "ma_atwi": null,
    "mau_cau": [
     {
      "nguyen_van": "COPIED COPIED SIR",
@@ -147,9 +154,10 @@
   {
    "ma": "HDG",
    "ten": "Hướng bay",
-   "so_lan": 152,
-   "ty_le_tren_huan_lenh": 8.45,
+   "so_lan": 150,
+   "ty_le_tren_huan_lenh": 8.59,
    "da_co_trong_nlu": true,
+   "ma_atwi": "VECTOR_OR_DIRECT",
    "mau_cau": [
     {
      "nguyen_van": "BAV140 SAY AGAIN YOUR HEADING",
@@ -181,8 +189,9 @@
    "ma": "WEATHER",
    "ten": "Thông báo khí tượng / QNH",
    "so_lan": 134,
-   "ty_le_tren_huan_lenh": 7.45,
+   "ty_le_tren_huan_lenh": 7.67,
    "da_co_trong_nlu": false,
+   "ma_atwi": "WEATHER_DEVIATION",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 WIND 360 DEGREE 14 KT RWY35R CLEAR FOR TAKE OFF",
@@ -211,77 +220,12 @@
    ]
   },
   {
-   "ma": "STANDBY",
-   "ten": "Chờ / nhắc lại / kiểm tra liên lạc",
-   "so_lan": 130,
-   "ty_le_tren_huan_lenh": 7.23,
-   "da_co_trong_nlu": false,
-   "mau_cau": [
-    {
-     "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
-    },
-    {
-     "nguyen_van": "BAV140 SAY AGAIN YOUR HEADING",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "STAND BY",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "STATION CALLING SAY AGAIN",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "VJC650 SAY AGAIN",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    }
-   ]
-  },
-  {
-   "ma": "COM",
-   "ten": "Chuyển tần số / liên lạc",
-   "so_lan": 127,
-   "ty_le_tren_huan_lenh": 7.06,
-   "da_co_trong_nlu": true,
-   "mau_cau": [
-    {
-     "nguyen_van": "HVN128 NOW CONTACT APPROACH 120.45",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
-    },
-    {
-     "nguyen_van": "HVN163 CONTIUNE APPROACH RWY35R CONTACT DAN TWR 118.35",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "BAV140 CONTACT DAN CTL 125.3",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "VJC650 CONTACT DAN TWR 118.35",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "HVN116 CONTACT DAN TWR 118.35 BYE BYE",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
-    },
-    {
-     "nguyen_van": "VJC651 NOW YOU CONTACT TWR 118.35 GOOD DAY",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    }
-   ]
-  },
-  {
    "ma": "REPORT",
    "ten": "Yêu cầu báo cáo",
-   "so_lan": 121,
-   "ty_le_tren_huan_lenh": 6.73,
+   "so_lan": 119,
+   "ty_le_tren_huan_lenh": 6.82,
    "da_co_trong_nlu": false,
+   "ma_atwi": "TRAFFIC_COUNT_MONITOR",
    "mau_cau": [
     {
      "nguyen_van": "HVN163 WHEN OVER TAMLA CONTINUE DESCEND VIA STAR CLEAR FOR ILSW APPROACH RWY35R REPORT ESTABLISH",
@@ -310,11 +254,46 @@
    ]
   },
   {
+   "ma": "COM",
+   "ten": "Chuyển tần số / liên lạc",
+   "so_lan": 117,
+   "ty_le_tren_huan_lenh": 6.7,
+   "da_co_trong_nlu": true,
+   "ma_atwi": "HANDOFF_COORD",
+   "mau_cau": [
+    {
+     "nguyen_van": "HVN128 NOW CONTACT APPROACH 120.45",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "HVN163 CONTIUNE APPROACH RWY35R CONTACT DAN TWR 118.35",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "BAV140 CONTACT DAN CTL 125.3",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 CONTACT DAN TWR 118.35",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN116 CONTACT DAN TWR 118.35 BYE BYE",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 NOW YOU CONTACT TWR 118.35 GOOD DAY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    }
+   ]
+  },
+  {
    "ma": "CONFIRM",
    "ten": "Yêu cầu xác nhận",
-   "so_lan": 117,
-   "ty_le_tren_huan_lenh": 6.5,
+   "so_lan": 115,
+   "ty_le_tren_huan_lenh": 6.59,
    "da_co_trong_nlu": false,
+   "ma_atwi": null,
    "mau_cau": [
     {
      "nguyen_van": "VJC651 CONFIRM FULLY READY FOR DEPARTURE",
@@ -343,44 +322,12 @@
    ]
   },
   {
-   "ma": "HOLD_SHORT",
-   "ten": "Chờ tại vị trí / chờ ngoài đường CHC",
-   "so_lan": 107,
-   "ty_le_tren_huan_lenh": 5.95,
-   "da_co_trong_nlu": false,
-   "mau_cau": [
-    {
-     "nguyen_van": "VJC651 CONTINUE TAXI VIA E TO HOLDING POINT CAT I",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    },
-    {
-     "nguyen_van": "HVN1441 CONTINUE TAXI TURN LEFT TO JOIN E TAXI TO CAT I HOLDING POINT 35R",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    },
-    {
-     "nguyen_van": "HVN1441 HOLD POSSITION",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    },
-    {
-     "nguyen_van": "AFFIRM YOU TURN RIGHT TO JOIN E TAXI TO CAT I HOLDING POINT",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    },
-    {
-     "nguyen_van": "HVN1441 HOLD POSSITION I SAY AGAIN HOLD POSSITION",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
-    },
-    {
-     "nguyen_van": "EVA391 GCU CONTINUE TAXI V HOLD SHORT Z1",
-     "nguon": "2022/BẢN CHÉP GHI ÂM EVA391.docx"
-    }
-   ]
-  },
-  {
    "ma": "DCT",
    "ten": "Bay thẳng tới điểm",
-   "so_lan": 104,
-   "ty_le_tren_huan_lenh": 5.78,
+   "so_lan": 102,
+   "ty_le_tren_huan_lenh": 5.84,
    "da_co_trong_nlu": true,
+   "ma_atwi": "VECTOR_OR_DIRECT",
    "mau_cau": [
     {
      "nguyen_van": "BAV140 DIRECT TO LAIKA APPROVED",
@@ -409,11 +356,46 @@
    ]
   },
   {
+   "ma": "HOLD_SHORT",
+   "ten": "Chờ tại vị trí / chờ ngoài đường CHC",
+   "so_lan": 99,
+   "ty_le_tren_huan_lenh": 5.67,
+   "da_co_trong_nlu": false,
+   "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 CONTINUE TAXI VIA E TO HOLDING POINT CAT I",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 CONTINUE TAXI TURN LEFT TO JOIN E TAXI TO CAT I HOLDING POINT 35R",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 HOLD POSSITION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "AFFIRM YOU TURN RIGHT TO JOIN E TAXI TO CAT I HOLDING POINT",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 HOLD POSSITION I SAY AGAIN HOLD POSSITION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "EVA391 GCU CONTINUE TAXI V HOLD SHORT Z1",
+     "nguon": "2022/BẢN CHÉP GHI ÂM EVA391.docx"
+    }
+   ]
+  },
+  {
    "ma": "TAXI",
    "ten": "Lăn",
-   "so_lan": 95,
-   "ty_le_tren_huan_lenh": 5.28,
+   "so_lan": 93,
+   "ty_le_tren_huan_lenh": 5.33,
    "da_co_trong_nlu": false,
+   "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 CONTINUE TAXI AND VACATE VIA E4",
@@ -445,8 +427,9 @@
    "ma": "VACATE",
    "ten": "Thoát ly đường CHC",
    "so_lan": 90,
-   "ty_le_tren_huan_lenh": 5.0,
+   "ty_le_tren_huan_lenh": 5.15,
    "da_co_trong_nlu": false,
+   "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
@@ -477,9 +460,10 @@
   {
    "ma": "TRAFFIC_INFO",
    "ten": "Thông báo hoạt động bay",
-   "so_lan": 89,
-   "ty_le_tren_huan_lenh": 4.95,
+   "so_lan": 86,
+   "ty_le_tren_huan_lenh": 4.93,
    "da_co_trong_nlu": false,
+   "ma_atwi": "CONFLICT_CHECK",
    "mau_cau": [
     {
      "nguyen_van": "AFFIRM HVN128 GO AROUND WE HAVE TRAFFIC ON RWY",
@@ -508,11 +492,46 @@
    ]
   },
   {
+   "ma": "STANDBY",
+   "ten": "Chờ / hoãn lại (không phải sự cố)",
+   "so_lan": 79,
+   "ty_le_tren_huan_lenh": 4.52,
+   "da_co_trong_nlu": false,
+   "ma_atwi": null,
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "STAND BY",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC729 STANDBY MAINTAIN FL100",
+     "nguon": "2022/Chép ghi âm ACC EC 6 - VJC729 .docx"
+    },
+    {
+     "nguyen_van": "EVA383 DUE TO TERRAIN STAND BY",
+     "nguon": "2023/BAN CHEP GHI AM EVA383 tai DN APP 03.10.23.docx"
+    },
+    {
+     "nguyen_van": "JNA093 STAND BY CALL YOU BACK",
+     "nguon": "2023/BAN CHEP GHI JNA093.docx"
+    }
+   ]
+  },
+  {
    "ma": "SID_STAR",
    "ten": "Bám phương thức SID/STAR",
-   "so_lan": 73,
-   "ty_le_tren_huan_lenh": 4.06,
+   "so_lan": 72,
+   "ty_le_tren_huan_lenh": 4.12,
    "da_co_trong_nlu": false,
+   "ma_atwi": "VECTOR_OR_DIRECT",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 AFTER DEPARTURE FOLLOW SID CLIMB TO FL140",
@@ -544,8 +563,9 @@
    "ma": "EXPECT",
    "ten": "Thông báo dự kiến",
    "so_lan": 71,
-   "ty_le_tren_huan_lenh": 3.95,
+   "ty_le_tren_huan_lenh": 4.07,
    "da_co_trong_nlu": false,
+   "ma_atwi": "TRAFFIC_COUNT_MONITOR",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 STAND BY SIR EXPECT VACATE RWY VIA E4",
@@ -576,9 +596,10 @@
   {
    "ma": "APPROVED",
    "ten": "Chấp thuận đề nghị",
-   "so_lan": 67,
-   "ty_le_tren_huan_lenh": 3.72,
+   "so_lan": 66,
+   "ty_le_tren_huan_lenh": 3.78,
    "da_co_trong_nlu": false,
+   "ma_atwi": null,
    "mau_cau": [
     {
      "nguyen_van": "BAV140 HEADING 024 APPROVED",
@@ -609,9 +630,10 @@
   {
    "ma": "CLEARED_LAND",
    "ten": "Huấn lệnh hạ cánh",
-   "so_lan": 60,
-   "ty_le_tren_huan_lenh": 3.34,
+   "so_lan": 58,
+   "ty_le_tren_huan_lenh": 3.32,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "VJC374 ROGER WIND 190 DEGREE 9 KT RWY32 CLEAR TO LAND",
@@ -642,9 +664,10 @@
   {
    "ma": "CONTINUE_APPROACH",
    "ten": "Tiếp tục tiếp cận",
-   "so_lan": 55,
-   "ty_le_tren_huan_lenh": 3.06,
+   "so_lan": 52,
+   "ty_le_tren_huan_lenh": 2.98,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "HVN128 DAN TWR CONTINUE APPROACH RWY35R E4 E6 AVAILABLE",
@@ -673,11 +696,46 @@
    ]
   },
   {
+   "ma": "RADIO_DEGRADED",
+   "ten": "Liên lạc suy giảm / phải nhắc lại",
+   "so_lan": 47,
+   "ty_le_tren_huan_lenh": 2.69,
+   "da_co_trong_nlu": false,
+   "ma_atwi": "SYSTEM_DEGRADED",
+   "mau_cau": [
+    {
+     "nguyen_van": "BAV140 SAY AGAIN YOUR HEADING",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "STATION CALLING SAY AGAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC650 SAY AGAIN",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 120.45 DAN APP 26.12.21.docx"
+    },
+    {
+     "nguyen_van": "HVN1441 HOLD POSSITION I SAY AGAIN HOLD POSSITION",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 121.6 DAN GCU 19.12.21.docx"
+    },
+    {
+     "nguyen_van": "VJC519 RADIO CHECK HOW DO YOU READ ME NOW",
+     "nguon": "2022/BẢN CHÉP GHI ÂM TAI DAN APP ngay 27.6.2022.docx"
+    },
+    {
+     "nguyen_van": "VJC521 RADIO CHECK HOW DO YOU READ",
+     "nguon": "2022/BẢN CHÉP GHI ÂM TAI DAN APP ngay 27.6.2022.docx"
+    }
+   ]
+  },
+  {
    "ma": "VS",
    "ten": "Tốc độ lên/xuống",
    "so_lan": 44,
-   "ty_le_tren_huan_lenh": 2.45,
+   "ty_le_tren_huan_lenh": 2.52,
    "da_co_trong_nlu": true,
+   "ma_atwi": "ALTITUDE_CHANGE",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 LINE UP RWY35R VIA E EXPEDITE ACTION",
@@ -708,9 +766,10 @@
   {
    "ma": "STAND_ASSIGN",
    "ten": "Chỉ định vị trí đỗ",
-   "so_lan": 35,
+   "so_lan": 34,
    "ty_le_tren_huan_lenh": 1.95,
    "da_co_trong_nlu": false,
+   "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
    "mau_cau": [
     {
      "nguyen_van": "HVN1441 STAND 29 START UP APPROVED",
@@ -741,9 +800,10 @@
   {
    "ma": "START_UP",
    "ten": "Nổ máy / đẩy lùi",
-   "so_lan": 33,
+   "so_lan": 32,
    "ty_le_tren_huan_lenh": 1.83,
    "da_co_trong_nlu": false,
+   "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 PUSH BACK APPROVED FACE SOUTH STAND BY FOR START UP",
@@ -772,44 +832,12 @@
    ]
   },
   {
-   "ma": "CLEARED_TAKEOFF",
-   "ten": "Huấn lệnh cất cánh",
-   "so_lan": 32,
-   "ty_le_tren_huan_lenh": 1.78,
-   "da_co_trong_nlu": false,
-   "mau_cau": [
-    {
-     "nguyen_van": "VJC651 WIND 360 DEGREE 14 KT RWY35R CLEAR FOR TAKE OFF",
-     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
-    },
-    {
-     "nguyen_van": "VFC8066 NIXUP 1A DEP SURFACE WIND VARIABLE 3 KTS RWY11 CLEARED FOR TAKE OFF",
-     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
-    },
-    {
-     "nguyen_van": "PIC6243 WIND 340 DEGREE 12KTS RW29 CLEARED FOR TAKE OFF",
-     "nguon": "2021/THOẠI ĐIỀU HÀNH.docx"
-    },
-    {
-     "nguyen_van": "BAV1691 NOW 350-03 KT RWY 16 CLEAR FOR TAKEOFF- BAV1691 RWY16 CLEAR FOR TAKEOFF",
-     "nguon": "2022/Trích lục ghi âm.docx"
-    },
-    {
-     "nguyen_van": "HVN172 COPIED YOUR REQUEST WIND 350 2 KT RWY35R CLEAR FOR TAKE-OFF",
-     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
-    },
-    {
-     "nguyen_van": "VJC 371 CORRECT WIND VARIABLE 2 KNOTS RWY14 CLEAR FOR TAKE OFF",
-     "nguon": "2023/BAN CHEP GHI AM VJC371 tai CL TWR ngày 8.10.2023.docx"
-    }
-   ]
-  },
-  {
    "ma": "LINE_UP",
    "ten": "Vào vị trí chờ trên đường CHC",
-   "so_lan": 31,
+   "so_lan": 30,
    "ty_le_tren_huan_lenh": 1.72,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "VJC651 LINE UP RWY35R VIA E EXPEDITE ACTION",
@@ -838,11 +866,46 @@
    ]
   },
   {
+   "ma": "CLEARED_TAKEOFF",
+   "ten": "Huấn lệnh cất cánh",
+   "so_lan": 28,
+   "ty_le_tren_huan_lenh": 1.6,
+   "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
+   "mau_cau": [
+    {
+     "nguyen_van": "VJC651 WIND 360 DEGREE 14 KT RWY35R CLEAR FOR TAKE OFF",
+     "nguon": "2021/BẢN CHÉP GHI ÂM 118.docx"
+    },
+    {
+     "nguyen_van": "VFC8066 NIXUP 1A DEP SURFACE WIND VARIABLE 3 KTS RWY11 CLEARED FOR TAKE OFF",
+     "nguon": "2021/BẢN CHÉP GHI ÂM VFC8066 21.04.2021.docx"
+    },
+    {
+     "nguyen_van": "PIC6243 WIND 340 DEGREE 12KTS RW29 CLEARED FOR TAKE OFF",
+     "nguon": "2021/THOẠI ĐIỀU HÀNH.docx"
+    },
+    {
+     "nguyen_van": "BAV1691 NOW 350-03 KT RWY 16 CLEAR FOR TAKEOFF- BAV1691 RWY16 CLEAR FOR TAKEOFF",
+     "nguon": "2022/Trích lục ghi âm.docx"
+    },
+    {
+     "nguyen_van": "HVN172 COPIED YOUR REQUEST WIND 350 2 KT RWY35R CLEAR FOR TAKE-OFF",
+     "nguon": "2023/22.08.23 Ban chep ghi am TWR HVN172 tai DN TWR 21.8.23.docx"
+    },
+    {
+     "nguyen_van": "VJC 371 CORRECT WIND VARIABLE 2 KNOTS RWY14 CLEAR FOR TAKE OFF",
+     "nguon": "2023/BAN CHEP GHI AM VJC371 tai CL TWR ngày 8.10.2023.docx"
+    }
+   ]
+  },
+  {
    "ma": "GO_AROUND",
    "ten": "Bay lại",
-   "so_lan": 28,
-   "ty_le_tren_huan_lenh": 1.56,
+   "so_lan": 25,
+   "ty_le_tren_huan_lenh": 1.43,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "HVN128 NOW GO AROUND SIR HVN128 NOW GO AROUND",
@@ -874,8 +937,9 @@
    "ma": "HOLDING_PATTERN",
    "ten": "Vòng chờ",
    "so_lan": 25,
-   "ty_le_tren_huan_lenh": 1.39,
+   "ty_le_tren_huan_lenh": 1.43,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "VJC374 CLIMB TO 6000FT AND JOIN THE HOLDING PATTERN RWY32 YOU NOT ON THE RIGHT TRACK",
@@ -907,8 +971,9 @@
    "ma": "CROSS_RWY",
    "ten": "Cắt qua đường CHC",
    "so_lan": 22,
-   "ty_le_tren_huan_lenh": 1.22,
+   "ty_le_tren_huan_lenh": 1.26,
    "da_co_trong_nlu": false,
+   "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
    "mau_cau": [
     {
      "nguyen_van": "JNA093 VACATE G5 CROSS RWY02L TO W5",
@@ -939,9 +1004,10 @@
   {
    "ma": "SPD",
    "ten": "Tốc độ",
-   "so_lan": 20,
-   "ty_le_tren_huan_lenh": 1.11,
+   "so_lan": 19,
+   "ty_le_tren_huan_lenh": 1.09,
    "da_co_trong_nlu": true,
+   "ma_atwi": "SPEED_CONTROL",
    "mau_cau": [
     {
      "nguyen_van": "HVN116 YOU ARE NUMBER 3 IN SEQUENCE IF ABLE SPEED 210 KT OR LESS",
@@ -973,8 +1039,9 @@
    "ma": "ATC_CLEARANCE",
    "ten": "Huấn lệnh đường dài (ATC clearance)",
    "so_lan": 15,
-   "ty_le_tren_huan_lenh": 0.83,
+   "ty_le_tren_huan_lenh": 0.86,
    "da_co_trong_nlu": false,
+   "ma_atwi": "VECTOR_OR_DIRECT",
    "mau_cau": [
     {
      "nguyen_van": "VFC8066 ATC CLEARANCE",
@@ -1006,8 +1073,9 @@
    "ma": "CLEARED_APPROACH",
    "ten": "Huấn lệnh tiếp cận",
    "so_lan": 14,
-   "ty_le_tren_huan_lenh": 0.78,
+   "ty_le_tren_huan_lenh": 0.8,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "HVN163 WHEN OVER TAMLA CONTINUE DESCEND VIA STAR CLEAR FOR ILSW APPROACH RWY35R REPORT ESTABLISH",
@@ -1039,8 +1107,9 @@
    "ma": "SQUAWK",
    "ten": "Mã máy phát đáp",
    "so_lan": 12,
-   "ty_le_tren_huan_lenh": 0.67,
+   "ty_le_tren_huan_lenh": 0.69,
    "da_co_trong_nlu": false,
+   "ma_atwi": "SURV_SCAN",
    "mau_cau": [
     {
      "nguyen_van": "ATC CLEARED VFC8066 TO TSN AIRPORT VIA W9 FL 110 SQUAWK 6011",
@@ -1072,8 +1141,9 @@
    "ma": "BACKTRACK",
    "ten": "Chạy ngược đường CHC",
    "so_lan": 11,
-   "ty_le_tren_huan_lenh": 0.61,
+   "ty_le_tren_huan_lenh": 0.63,
    "da_co_trong_nlu": false,
+   "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
    "mau_cau": [
     {
      "nguyen_van": "VJC425 BACKTRACK AT THE END RWY",
@@ -1107,6 +1177,7 @@
    "so_lan": 3,
    "ty_le_tren_huan_lenh": 0.17,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "HVN7560 CANCEL TAKE-OFF CLEARANCE FEMALE VOICE",
@@ -1124,6 +1195,7 @@
    "so_lan": 2,
    "ty_le_tren_huan_lenh": 0.11,
    "da_co_trong_nlu": false,
+   "ma_atwi": "RUNWAY_SEQUENCE",
    "mau_cau": [
     {
      "nguyen_van": "HVN116 YOU ARE NUMBER 3 IN SEQUENCE IF ABLE SPEED 210 KT OR LESS",
@@ -1137,8 +1209,8 @@
   }
  ],
  "chua_phu": {
-  "so_luot": 190,
-  "ty_le_tren_huan_lenh": 10.56,
+  "so_luot": 186,
+  "ty_le_tren_huan_lenh": 10.65,
   "cum_mo_dau_hay_gap": {
    "GOOD DAY": 5,
    "MESSAGE FROM": 4,
@@ -1165,6 +1237,584 @@
    "SAY YOUR": 2,
    "DN APP": 2,
    "POSSITION NOW": 2
+  }
+ },
+ "hiep_dong": {
+  "ghi_chu_bao_mat": "Chỉ lưu SỐ LẦN. Không lưu nguyên văn dòng tiếng Việt, vì hiệp đồng nội bộ là nơi tên người xuất hiện. ATWI chỉ cần số lần để nhân với baseEffortSec nên không cần văn bản.",
+  "so_dong_tieng_viet": 1346,
+  "so_dong_khung_bao_cao_da_loai": 45,
+  "so_dong_xep_duoc_ho": 207,
+  "ty_le_xep_duoc": 15.38,
+  "ho_chua_co_ma_atwi": [
+   "HD_CO_QUAN",
+   "HD_TRUC_PHU"
+  ],
+  "ho": [
+   {
+    "ma": "HD_TRUC_PHU",
+    "ten": "Hiệp đồng trực chính / trực phụ trong kíp",
+    "ma_atwi": null,
+    "so_lan": 72
+   },
+   {
+    "ma": "HD_MAT_DAT",
+    "ten": "Hiệp đồng mặt đất (xe dẫn / signalman / bảo trì khu bay)",
+    "ma_atwi": "AIRPORT_SURFACE_FEEDBACK",
+    "so_lan": 54
+   },
+   {
+    "ma": "HD_CO_QUAN",
+    "ten": "Hiệp đồng cơ quan ngoài (cảng vụ / TKCN / an ninh)",
+    "ma_atwi": null,
+    "so_lan": 31
+   },
+   {
+    "ma": "HD_QUAN_SU",
+    "ten": "Hiệp đồng quân sự / vùng hạn chế",
+    "ma_atwi": "MILITARY_COORD",
+    "so_lan": 23
+   },
+   {
+    "ma": "HD_THOI_TIET",
+    "ten": "Hiệp đồng / thông báo thời tiết",
+    "ma_atwi": "WEATHER_DEVIATION",
+    "so_lan": 12
+   },
+   {
+    "ma": "HD_THU_TU",
+    "ten": "Điều phối thứ tự / giãn cách liên phân khu",
+    "ma_atwi": "CROSS_SECTOR_COORD",
+    "so_lan": 11
+   },
+   {
+    "ma": "HD_MUC_BAY",
+    "ten": "Xin / cho mực bay qua ranh giới",
+    "ma_atwi": "CROSS_SECTOR_COORD",
+    "so_lan": 9
+   },
+   {
+    "ma": "HD_CHUYEN_GIAO",
+    "ten": "Chuyển giao kiểm soát",
+    "ma_atwi": "HANDOFF_COORD",
+    "so_lan": 6
+   },
+   {
+    "ma": "HD_SUY_GIAM",
+    "ten": "Sự cố thiết bị / suy giảm hệ thống",
+    "ma_atwi": "SYSTEM_DEGRADED",
+    "so_lan": 2
+   }
+  ],
+  "theo_vi_tri_kiem_soat": {
+   "TWR": {
+    "so_luot": 24,
+    "theo_ho": {
+     "HD_MAT_DAT": 13,
+     "HD_CO_QUAN": 4,
+     "HD_QUAN_SU": 4,
+     "HD_MUC_BAY": 2,
+     "HD_THOI_TIET": 1
+    }
+   },
+   "ACC": {
+    "so_luot": 16,
+    "theo_ho": {
+     "HD_QUAN_SU": 6,
+     "HD_THU_TU": 5,
+     "HD_THOI_TIET": 3,
+     "HD_MUC_BAY": 1,
+     "HD_CHUYEN_GIAO": 1,
+     "HD_CO_QUAN": 1
+    }
+   },
+   "ATC": {
+    "so_luot": 9,
+    "theo_ho": {
+     "HD_CO_QUAN": 8,
+     "HD_THU_TU": 1
+    }
+   },
+   "APP": {
+    "so_luot": 3,
+    "theo_ho": {
+     "HD_THOI_TIET": 3
+    }
+   }
+  },
+  "theo_vi_tri_quy_theo_tep": {
+   "ATC": {
+    "so_luot": 80,
+    "theo_ho": {
+     "HD_TRUC_PHU": 55,
+     "HD_CO_QUAN": 21,
+     "HD_THU_TU": 3,
+     "HD_THOI_TIET": 2,
+     "HD_MUC_BAY": 2,
+     "HD_MAT_DAT": 2,
+     "HD_CHUYEN_GIAO": 1,
+     "HD_QUAN_SU": 1
+    }
+   },
+   "TWR": {
+    "so_luot": 66,
+    "theo_ho": {
+     "HD_MAT_DAT": 42,
+     "HD_QUAN_SU": 9,
+     "HD_CO_QUAN": 6,
+     "HD_MUC_BAY": 6,
+     "HD_THU_TU": 2,
+     "HD_SUY_GIAM": 1
+    }
+   },
+   "ACC": {
+    "so_luot": 17,
+    "theo_ho": {
+     "HD_QUAN_SU": 7,
+     "HD_THU_TU": 6,
+     "HD_THOI_TIET": 2,
+     "HD_MUC_BAY": 1,
+     "HD_CHUYEN_GIAO": 1,
+     "HD_CO_QUAN": 1
+    }
+   },
+   "GCU": {
+    "so_luot": 11,
+    "theo_ho": {
+     "HD_MAT_DAT": 10,
+     "HD_THOI_TIET": 1
+    }
+   },
+   "APP": {
+    "so_luot": 5,
+    "theo_ho": {
+     "HD_THOI_TIET": 5
+    }
+   }
+  },
+  "doi_tac_khong_quy_duoc_vi_tri": {
+   "HD_TRUC_PHU": 72,
+   "HD_MAT_DAT": 41,
+   "HD_CO_QUAN": 18,
+   "HD_QUAN_SU": 13,
+   "HD_MUC_BAY": 6,
+   "HD_THOI_TIET": 5,
+   "HD_CHUYEN_GIAO": 5,
+   "HD_THU_TU": 5,
+   "HD_SUY_GIAM": 2
+  }
+ },
+ "atwi_theo_vi_tri": {
+  "cach_dung": "`tren_1_tau_bay` nhân với `aircraft_count` của mỗi cửa sổ trong atwi_analyzer sẽ ra số lần tác vụ ước lượng cho cửa sổ đó, dùng cho các mã mà lệnh engine không sinh ra được.",
+  "mot_luot_tinh_nhieu_ma": {
+   "y_nghia": "Một lượt thoại khớp nhiều họ thì cộng vào TẤT CẢ mã tương ứng. Đơn giá ATWI tính theo TÁC VỤ chứ không theo lượt phát nên điều này không hẳn sai, nhưng nó phóng đại tổng số lần — chia cho `he_so_phong_dai` nếu muốn con số theo LƯỢT PHÁT.",
+   "so_luot_theo_so_ma": {
+    "0": 400,
+    "1": 918,
+    "2": 351,
+    "3": 62,
+    "4": 15
+   },
+   "so_luot_tu_2_ma_tro_len": 428,
+   "ty_le_tu_2_ma_tro_len": 24.5,
+   "he_so_phong_dai": 1.39,
+   "cap_ma_hay_di_cung": {
+    "ALTITUDE_CHANGE + VECTOR_OR_DIRECT": 96,
+    "RUNWAY_SEQUENCE + WEATHER_DEVIATION": 78,
+    "ALTITUDE_CHANGE + CONFLICT_CHECK": 37,
+    "AIRPORT_SURFACE_FEEDBACK + VECTOR_OR_DIRECT": 35,
+    "ALTITUDE_CHANGE + TRAFFIC_COUNT_MONITOR": 33,
+    "ALTITUDE_CHANGE + WEATHER_DEVIATION": 26,
+    "AIRPORT_SURFACE_FEEDBACK + TRAFFIC_COUNT_MONITOR": 25,
+    "ALTITUDE_CHANGE + RUNWAY_SEQUENCE": 23,
+    "RUNWAY_SEQUENCE + TRAFFIC_COUNT_MONITOR": 22,
+    "AIRPORT_SURFACE_FEEDBACK + CONFLICT_CHECK": 22
+   }
+  },
+  "moc_doi_phuong_phap": {
+   "canh_bao": "ĐÂY LÀ MỐC ĐỔI PHƯƠNG PHÁP ĐO. Trước mốc này, sáu mã HANDOFF_COORD / CROSS_SECTOR_COORD / WEATHER_DEVIATION / MILITARY_COORD / SYSTEM_DEGRADED / AIRPORT_SURFACE_FEEDBACK luôn đếm 0 vì atwi_analyzer chỉ soi văn bản lệnh engine. Mọi con số ATWI tính SAU khi đấu nguồn này vào KHÔNG so sánh trực tiếp được với số công bố trước đó — tải sẽ tăng vì phép đo rộng ra, không phải vì công việc nặng lên.",
+   "so_sanh_voi": "Báo cáo ATWI tháng 11/2026 đã công bố kèm ghi chú '27/33 nhóm tác vụ PLC chưa có mã — con số là CẬN DƯỚI'. Đặt hai bảng cạnh nhau mà không nói mốc này là sẽ kết luận sai.",
+   "chua_dau_vao_analyzer": true
+  },
+  "han_che": [
+   "Hồ sơ sự cố KHÔNG phải mẫu ngẫu nhiên của khai thác bình thường: chúng được chọn vì có bất thường, nên SYSTEM_DEGRADED và WEATHER_DEVIATION nhiều khả năng cao hơn ngày thường.",
+   "Mẫu số `so_tau_bay` đếm trên toàn tệp chứ không tách theo vị trí (bản chép không ghi tổ bay đang nói với vị trí nào), nên là cận trên; `tren_1_tau_bay` do đó là cận dưới.",
+   "Cột `tu_hiep_dong_tieng_viet` quy theo VỊ TRÍ CHỦ ĐẠO của tệp, vì phần lớn lượt hiệp đồng do đầu bên kia phát nên không quy trực tiếp được. Đây là ước lượng; con số quy chặt nằm ở `hiep_dong.theo_vi_tri_kiem_soat` để đối chiếu.",
+   "Lượt chỉ ghi \"KSV\" (không nói rõ bàn trực) được phân giải theo vị trí cụ thể chủ đạo của chính tệp đó; tệp nào không có vị trí cụ thể nào thì mới nằm lại ở KHONG_RO_VI_TRI.",
+   "Bản chép chỉ có giờ phát, không có thời lượng mỗi lượt, nên KHÔNG hiệu chỉnh được `baseEffortSec` — những đơn giá đó vẫn là giả định.",
+   "CROSS_SECTOR_COORD hiện KHÔNG có khoá trong `window_counts` của atwi_analyzer (dòng 377): có suất rồi vẫn phải thêm khoá thì mới tính vào."
+  ],
+  "theo_loai_vi_tri": {
+   "TWR": {
+    "so_luot_phat_cua_ksv": 754,
+    "so_tep": 43,
+    "so_tau_bay": 44,
+    "tac_vu": {
+     "AIRPORT_SURFACE_FEEDBACK": {
+      "tu_huan_lenh_tieng_anh": 201,
+      "tu_hiep_dong_tieng_viet": 42,
+      "so_lan": 243,
+      "tren_1_tau_bay": 5.523
+     },
+     "ALTITUDE_CHANGE": {
+      "tu_huan_lenh_tieng_anh": 112,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 112,
+      "tren_1_tau_bay": 2.545
+     },
+     "CONFLICT_CHECK": {
+      "tu_huan_lenh_tieng_anh": 36,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 36,
+      "tren_1_tau_bay": 0.818
+     },
+     "CROSS_SECTOR_COORD": {
+      "tu_huan_lenh_tieng_anh": 0,
+      "tu_hiep_dong_tieng_viet": 8,
+      "so_lan": 8,
+      "tren_1_tau_bay": 0.182
+     },
+     "HANDOFF_COORD": {
+      "tu_huan_lenh_tieng_anh": 59,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 59,
+      "tren_1_tau_bay": 1.341
+     },
+     "MILITARY_COORD": {
+      "tu_huan_lenh_tieng_anh": 0,
+      "tu_hiep_dong_tieng_viet": 9,
+      "so_lan": 9,
+      "tren_1_tau_bay": 0.205
+     },
+     "RUNWAY_SEQUENCE": {
+      "tu_huan_lenh_tieng_anh": 193,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 193,
+      "tren_1_tau_bay": 4.386
+     },
+     "SURV_SCAN": {
+      "tu_huan_lenh_tieng_anh": 3,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 3,
+      "tren_1_tau_bay": 0.068
+     },
+     "SYSTEM_DEGRADED": {
+      "tu_huan_lenh_tieng_anh": 11,
+      "tu_hiep_dong_tieng_viet": 1,
+      "so_lan": 12,
+      "tren_1_tau_bay": 0.273
+     },
+     "TRAFFIC_COUNT_MONITOR": {
+      "tu_huan_lenh_tieng_anh": 114,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 114,
+      "tren_1_tau_bay": 2.591
+     },
+     "VECTOR_OR_DIRECT": {
+      "tu_huan_lenh_tieng_anh": 93,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 93,
+      "tren_1_tau_bay": 2.114
+     },
+     "WEATHER_DEVIATION": {
+      "tu_huan_lenh_tieng_anh": 91,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 91,
+      "tren_1_tau_bay": 2.068
+     }
+    },
+    "ngoai_bo_ma_atwi": {
+     "HD_CO_QUAN": 6
+    }
+   },
+   "APP": {
+    "so_luot_phat_cua_ksv": 334,
+    "so_tep": 18,
+    "so_tau_bay": 25,
+    "tac_vu": {
+     "AIRPORT_SURFACE_FEEDBACK": {
+      "tu_huan_lenh_tieng_anh": 4,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 4,
+      "tren_1_tau_bay": 0.16
+     },
+     "ALTITUDE_CHANGE": {
+      "tu_huan_lenh_tieng_anh": 159,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 159,
+      "tren_1_tau_bay": 6.36
+     },
+     "CONFLICT_CHECK": {
+      "tu_huan_lenh_tieng_anh": 13,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 13,
+      "tren_1_tau_bay": 0.52
+     },
+     "HANDOFF_COORD": {
+      "tu_huan_lenh_tieng_anh": 18,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 18,
+      "tren_1_tau_bay": 0.72
+     },
+     "RUNWAY_SEQUENCE": {
+      "tu_huan_lenh_tieng_anh": 18,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 18,
+      "tren_1_tau_bay": 0.72
+     },
+     "SPEED_CONTROL": {
+      "tu_huan_lenh_tieng_anh": 12,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 12,
+      "tren_1_tau_bay": 0.48
+     },
+     "SYSTEM_DEGRADED": {
+      "tu_huan_lenh_tieng_anh": 22,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 22,
+      "tren_1_tau_bay": 0.88
+     },
+     "TRAFFIC_COUNT_MONITOR": {
+      "tu_huan_lenh_tieng_anh": 33,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 33,
+      "tren_1_tau_bay": 1.32
+     },
+     "VECTOR_OR_DIRECT": {
+      "tu_huan_lenh_tieng_anh": 100,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 100,
+      "tren_1_tau_bay": 4.0
+     },
+     "WEATHER_DEVIATION": {
+      "tu_huan_lenh_tieng_anh": 15,
+      "tu_hiep_dong_tieng_viet": 5,
+      "so_lan": 20,
+      "tren_1_tau_bay": 0.8
+     }
+    },
+    "ngoai_bo_ma_atwi": {}
+   },
+   "ACC": {
+    "so_luot_phat_cua_ksv": 320,
+    "so_tep": 23,
+    "so_tau_bay": 15,
+    "tac_vu": {
+     "AIRPORT_SURFACE_FEEDBACK": {
+      "tu_huan_lenh_tieng_anh": 22,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 22,
+      "tren_1_tau_bay": 1.467
+     },
+     "ALTITUDE_CHANGE": {
+      "tu_huan_lenh_tieng_anh": 114,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 114,
+      "tren_1_tau_bay": 7.6
+     },
+     "CONFLICT_CHECK": {
+      "tu_huan_lenh_tieng_anh": 17,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 17,
+      "tren_1_tau_bay": 1.133
+     },
+     "CROSS_SECTOR_COORD": {
+      "tu_huan_lenh_tieng_anh": 0,
+      "tu_hiep_dong_tieng_viet": 7,
+      "so_lan": 7,
+      "tren_1_tau_bay": 0.467
+     },
+     "HANDOFF_COORD": {
+      "tu_huan_lenh_tieng_anh": 24,
+      "tu_hiep_dong_tieng_viet": 1,
+      "so_lan": 25,
+      "tren_1_tau_bay": 1.667
+     },
+     "MILITARY_COORD": {
+      "tu_huan_lenh_tieng_anh": 0,
+      "tu_hiep_dong_tieng_viet": 7,
+      "so_lan": 7,
+      "tren_1_tau_bay": 0.467
+     },
+     "RUNWAY_SEQUENCE": {
+      "tu_huan_lenh_tieng_anh": 11,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 11,
+      "tren_1_tau_bay": 0.733
+     },
+     "SPEED_CONTROL": {
+      "tu_huan_lenh_tieng_anh": 4,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 4,
+      "tren_1_tau_bay": 0.267
+     },
+     "SYSTEM_DEGRADED": {
+      "tu_huan_lenh_tieng_anh": 13,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 13,
+      "tren_1_tau_bay": 0.867
+     },
+     "TRAFFIC_COUNT_MONITOR": {
+      "tu_huan_lenh_tieng_anh": 23,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 23,
+      "tren_1_tau_bay": 1.533
+     },
+     "VECTOR_OR_DIRECT": {
+      "tu_huan_lenh_tieng_anh": 79,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 79,
+      "tren_1_tau_bay": 5.267
+     },
+     "WEATHER_DEVIATION": {
+      "tu_huan_lenh_tieng_anh": 8,
+      "tu_hiep_dong_tieng_viet": 2,
+      "so_lan": 10,
+      "tren_1_tau_bay": 0.667
+     }
+    },
+    "ngoai_bo_ma_atwi": {
+     "HD_CO_QUAN": 1
+    }
+   },
+   "KHONG_RO_VI_TRI": {
+    "so_luot_phat_cua_ksv": 212,
+    "so_tep": 10,
+    "so_tau_bay": 6,
+    "tac_vu": {
+     "AIRPORT_SURFACE_FEEDBACK": {
+      "tu_huan_lenh_tieng_anh": 55,
+      "tu_hiep_dong_tieng_viet": 2,
+      "so_lan": 57,
+      "tren_1_tau_bay": 9.5
+     },
+     "ALTITUDE_CHANGE": {
+      "tu_huan_lenh_tieng_anh": 46,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 46,
+      "tren_1_tau_bay": 7.667
+     },
+     "CONFLICT_CHECK": {
+      "tu_huan_lenh_tieng_anh": 10,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 10,
+      "tren_1_tau_bay": 1.667
+     },
+     "CROSS_SECTOR_COORD": {
+      "tu_huan_lenh_tieng_anh": 0,
+      "tu_hiep_dong_tieng_viet": 5,
+      "so_lan": 5,
+      "tren_1_tau_bay": 0.833
+     },
+     "HANDOFF_COORD": {
+      "tu_huan_lenh_tieng_anh": 7,
+      "tu_hiep_dong_tieng_viet": 1,
+      "so_lan": 8,
+      "tren_1_tau_bay": 1.333
+     },
+     "MILITARY_COORD": {
+      "tu_huan_lenh_tieng_anh": 0,
+      "tu_hiep_dong_tieng_viet": 1,
+      "so_lan": 1,
+      "tren_1_tau_bay": 0.167
+     },
+     "RUNWAY_SEQUENCE": {
+      "tu_huan_lenh_tieng_anh": 15,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 15,
+      "tren_1_tau_bay": 2.5
+     },
+     "SPEED_CONTROL": {
+      "tu_huan_lenh_tieng_anh": 3,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 3,
+      "tren_1_tau_bay": 0.5
+     },
+     "SURV_SCAN": {
+      "tu_huan_lenh_tieng_anh": 6,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 6,
+      "tren_1_tau_bay": 1.0
+     },
+     "TRAFFIC_COUNT_MONITOR": {
+      "tu_huan_lenh_tieng_anh": 20,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 20,
+      "tren_1_tau_bay": 3.333
+     },
+     "VECTOR_OR_DIRECT": {
+      "tu_huan_lenh_tieng_anh": 41,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 41,
+      "tren_1_tau_bay": 6.833
+     },
+     "WEATHER_DEVIATION": {
+      "tu_huan_lenh_tieng_anh": 15,
+      "tu_hiep_dong_tieng_viet": 2,
+      "so_lan": 17,
+      "tren_1_tau_bay": 2.833
+     }
+    },
+    "ngoai_bo_ma_atwi": {
+     "HD_TRUC_PHU": 55,
+     "HD_CO_QUAN": 21
+    }
+   },
+   "GCU": {
+    "so_luot_phat_cua_ksv": 126,
+    "so_tep": 15,
+    "so_tau_bay": 18,
+    "tac_vu": {
+     "AIRPORT_SURFACE_FEEDBACK": {
+      "tu_huan_lenh_tieng_anh": 99,
+      "tu_hiep_dong_tieng_viet": 10,
+      "so_lan": 109,
+      "tren_1_tau_bay": 6.056
+     },
+     "ALTITUDE_CHANGE": {
+      "tu_huan_lenh_tieng_anh": 9,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 9,
+      "tren_1_tau_bay": 0.5
+     },
+     "CONFLICT_CHECK": {
+      "tu_huan_lenh_tieng_anh": 10,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 10,
+      "tren_1_tau_bay": 0.556
+     },
+     "HANDOFF_COORD": {
+      "tu_huan_lenh_tieng_anh": 9,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 9,
+      "tren_1_tau_bay": 0.5
+     },
+     "SURV_SCAN": {
+      "tu_huan_lenh_tieng_anh": 3,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 3,
+      "tren_1_tau_bay": 0.167
+     },
+     "SYSTEM_DEGRADED": {
+      "tu_huan_lenh_tieng_anh": 1,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 1,
+      "tren_1_tau_bay": 0.056
+     },
+     "VECTOR_OR_DIRECT": {
+      "tu_huan_lenh_tieng_anh": 26,
+      "tu_hiep_dong_tieng_viet": 0,
+      "so_lan": 26,
+      "tren_1_tau_bay": 1.444
+     },
+     "WEATHER_DEVIATION": {
+      "tu_huan_lenh_tieng_anh": 5,
+      "tu_hiep_dong_tieng_viet": 1,
+      "so_lan": 6,
+      "tren_1_tau_bay": 0.333
+     }
+    },
+    "ngoai_bo_ma_atwi": {}
+   }
   }
  }
 }

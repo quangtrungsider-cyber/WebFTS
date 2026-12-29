@@ -74,6 +74,77 @@ function applyAirwayFilter(map: maplibregl.Map, names: string[] | null): void {
   });
 }
 
+/* ---------- Vùng P/R/D và bảng SUA/FUA (hộp thoại SuaFuaModal) ---------- */
+export const PRD_SOURCE_ID = "vatm-kmz-prd";
+export const PRD_SOURCE_URL = "/static/data/vatm_kmz/vatm_prd_airspace.geojson";
+
+/**
+ * Mã vùng CÓ TÊN trong ma trận FUA nhưng KHÔNG có đa giác trong kho.
+ *
+ * NGUỒN SỰ THẬT là `entry.VUNG_CHI_CO_TEN` (Python, phía engine); đây là bản
+ * sao để giao diện liệt kê được chúng mà không cần gọi engine. Hai bản phải
+ * khớp — `tests/test_webfts_atc_ui_fua.py` đối chiếu trực tiếp tệp này với
+ * hằng số Python và sẽ gãy nếu một bên đổi mà bên kia không.
+ *
+ * Vì sao vẫn phải hiện ra: chúng dùng được ở TẦNG 1 (đổi phương thức theo tên
+ * vùng — `KV466C` đổi khu chờ TEGAR→UNVOR, `KV88` đổi AKVUK→XOBAV), chỉ là
+ * không vẽ được lên bản đồ và không tránh hình học được.
+ */
+export const VUNG_CHI_CO_TEN: readonly string[] = [
+  "KV80", "KV81", "KV82", "KV83", "KV84", "KV85",
+  "KV86", "KV87", "KV88", "KV466C", "DQ BV", "HL BV"
+];
+
+/** Bật/tắt lớp P/R/D trên bản đồ; nút trên thanh công cụ cập nhật theo. */
+export function setPrdVisible(map: maplibregl.Map, visible: boolean): void {
+  const group = GROUPS.find(g => g.key === "prd");
+  if (!group) return;
+  ensureGroupVisibility(map, group, visible);
+  syncGroupButton(group);
+  saveGroupStates();
+}
+
+/** Lớp P/R/D có đang hiện không (để hộp thoại đồng bộ ô tích). */
+export function isPrdVisible(): boolean {
+  return GROUPS.find(g => g.key === "prd")?.active ?? false;
+}
+
+/**
+ * Tô ĐẬM các vùng đang hoạt động (state ON) để phân biệt với vùng chỉ đang vẽ.
+ *
+ * Dùng `setPaintProperty` với biểu thức trên `properties.name` thay vì tạo lớp
+ * riêng: vùng hoạt động và vùng không hoạt động khác nhau ở MÀU chứ không ở
+ * hình, nên thêm lớp chỉ tổ phải giữ hai lớp đồng bộ.
+ *
+ * KHOÁ LÀ `name`, KHÔNG PHẢI `ICAO_TXT`. Tệp geojson dồn mọi thuộc tính AIXM
+ * vào chuỗi `description` phẳng, nên `ICAO_TXT` KHÔNG tồn tại ở cấp cao nhất —
+ * biểu thức dùng nó sẽ không khớp vùng nào và việc tô đậm im lặng không chạy.
+ * Đã đối chiếu 29/12/2026: `properties.name` trùng `prd_limits.ma_vung()` ở cả
+ * 74/74 vùng và không trùng lặp.
+ */
+export function setPrdActiveZones(map: maplibregl.Map, zones: string[]): void {
+  const fillId = `${PRD_SOURCE_ID}-fill`;
+  const lineId = `${PRD_SOURCE_ID}-line`;
+  if (!map.getLayer(fillId)) return;
+  try {
+    if (zones.length === 0) {
+      map.setPaintProperty(fillId, "fill-opacity", 0.15);
+      if (map.getLayer(lineId)) map.setPaintProperty(lineId, "line-width", 1.8);
+      return;
+    }
+    map.setPaintProperty(fillId, "fill-opacity", [
+      "case", ["in", ["get", "name"], ["literal", zones]], 0.45, 0.1
+    ] as unknown as maplibregl.DataDrivenPropertyValueSpecification<number>);
+    if (map.getLayer(lineId)) {
+      map.setPaintProperty(lineId, "line-width", [
+        "case", ["in", ["get", "name"], ["literal", zones]], 3.0, 1.2
+      ] as unknown as maplibregl.DataDrivenPropertyValueSpecification<number>);
+    }
+  } catch (e) {
+    console.error("[VietnamKmlAirspaceControls] setPrdActiveZones", e);
+  }
+}
+
 /**
  * Chọn những đường bay hiển thị. names = null → tất cả; [] → ẩn lớp.
  * Lớp "Đường bay" được bật khi có ít nhất một tên; nút trên thanh công cụ cập nhật theo.
@@ -864,6 +935,14 @@ function createVatmOverlayToolbar(map: maplibregl.Map): void {
       btn.title = "Chọn đường bay hiển thị";
       btn.onclick = () => {
         import('../modals/AirwaysModal').then(m => m.airwaysModal.open());
+      };
+    } else if (group.key === "prd") {
+      // P/R/D: mở bảng SUA/FUA. Nút này KHÔNG còn chỉ bật-tắt lớp vẽ, vì trạng
+      // thái thật sự quan trọng là vùng nào ĐANG HOẠT ĐỘNG (ảnh hưởng luồng
+      // bay), chứ không phải vùng nào đang được tô lên bản đồ.
+      btn.title = "Bảng SUA/FUA — trạng thái hoạt động khu vực quân sự";
+      btn.onclick = () => {
+        import('../modals/SuaFuaModal').then(m => m.suaFuaModal.open());
       };
     } else {
       btn.onclick = () => {

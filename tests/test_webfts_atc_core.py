@@ -15,6 +15,7 @@ mới lộ ra lỗi "hai singleton" — `import` thẳng thì không. Có một 
 
 from __future__ import annotations
 
+import math
 import os
 import sys
 
@@ -250,6 +251,192 @@ def test_vatc_fua_ghi_nhan_trang_thai(vatc):
     ok, msg = vatc.vatc_fua("KV466C", "KHONG_BIET")
     assert ok is False
     assert vatc.trang_thai_fua["KV466C"] == "ON", "trạng thái bị sửa dù lệnh bị từ chối"
+
+
+def _vung_tranh_ngang(vatc) -> str:
+    """Mã một vùng THẬT đang mang cờ tránh-ngang và CÓ đa giác."""
+    so = vatc.controller.vung_nguy_hiem
+    return next(m for m, v in sorted(so._vung.items())
+                if v.gioi_han.tranh_ngang and v.dinh)
+
+
+def test_vatc_fua_dat_dai_cao_go_co_tranh_ngang(vatc):
+    """Đặt sàn/trần phải GỠ cờ tránh-ngang và ghi rõ nguồn là NGƯỜI DÙNG.
+
+    22/74 vùng mang cờ này vì nguồn AIXM không quy đổi được cao độ, nên chúng
+    chắn mọi mực bay. Đây là lối để người trực đưa số thật của NOTAM vào.
+    """
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ma = _vung_tranh_ngang(vatc)
+
+    ok, msg = vatc.vatc_fua(ma, "ON", 0.0, 9000.0, 5.0)
+    assert ok, msg
+    v = so.lay(ma)
+    assert v.gioi_han.tranh_ngang is False
+    assert (v.gioi_han.san_ft, v.gioi_han.tran_ft) == (0.0, 9000.0)
+    assert v.buffer_nm == 5.0
+    assert v.gioi_han.nguon == so.NGUON_NGUOI_DUNG
+    assert "GỠ" in msg and "NGƯỜI DÙNG" in msg
+
+
+def test_vatc_fua_dai_cao_that_su_loc_theo_muc_bay(vatc):
+    """Không chỉ đổi số: đoạn bay NGOÀI dải cao phải hết bị chặn.
+
+    Đây mới là phép kiểm thật — đổi trường mà hình học không đổi theo thì đúng
+    kiểu hỏng "không sập, chỉ là không làm gì".
+    """
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ma = _vung_tranh_ngang(vatc)
+    tam = so.lay(ma).tam_xap_xi()
+    a, b = (tam[0], tam[1] - 0.6), (tam[0], tam[1] + 0.6)
+
+    def chan(alt):
+        return bool(so.vung_cat_doan(a[0], a[1], b[0], b[1], alt))
+
+    vatc.vatc_fua(ma, "ON")
+    assert chan(5000) and chan(13000) and chan(35000), "tránh ngang phải chắn hết"
+
+    vatc.vatc_fua(ma, "ON", 0.0, 9000.0)
+    assert chan(5000) and not chan(13000) and not chan(35000)
+
+    vatc.vatc_fua(ma, "ON", 10000.0, 20000.0)
+    assert not chan(5000) and chan(13000) and not chan(35000)
+
+
+def test_vatc_fua_bien_dem_doi_pham_vi_chan(vatc):
+    """Biên đệm rộng ra thì điểm vốn nằm ngoài phải thành nằm trong."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ma = _vung_tranh_ngang(vatc)
+    tam = so.lay(ma).tam_xap_xi()
+
+    vatc.vatc_fua(ma, "ON", -1.0, -1.0, 3.0)
+    lon = tam[1]
+    while so.lay(ma).cu_ly_toi_bien_nm(tam[0], lon) < 5.0:
+        lon += 0.002
+    assert not so.lay(ma).chua_diem(tam[0], lon, 13000.0)
+
+    vatc.vatc_fua(ma, "ON", -1.0, -1.0, 8.0)
+    assert so.lay(ma).chua_diem(tam[0], lon, 13000.0)
+
+
+def test_vatc_fua_san_cao_hon_tran_bi_tu_choi(vatc):
+    """Nguồn tự mâu thuẫn thì KHÔNG tự hoán đổi — bắt người dùng gõ lại."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ma = _vung_tranh_ngang(vatc)
+    truoc = so.lay(ma).gioi_han
+
+    ok, msg = vatc.vatc_fua(ma, "ON", 20000.0, 5000.0)
+    assert ok is False
+    assert "hoán đổi" in msg
+    assert so.lay(ma).gioi_han == truoc, "dải cao bị sửa dù lệnh bị từ chối"
+
+
+def test_vatc_fua_tu_choi_thi_KHONG_doi_trang_thai_fua(vatc):
+    """Lệnh bị từ chối vì dải cao mâu thuẫn phải để `trang_thai_fua` NGUYÊN.
+
+    Hai nguồn trạng thái (dict phẳng cho tầng 1, sổ vùng cho tầng 2) phải cùng
+    đúng hoặc cùng không đổi. Nếu dict kịp đổi còn sổ thì không, một lệnh báo
+    LỖI vẫn đổi được phương thức khu chờ — đúng kiểu lỗi nửa vời khó thấy nhất.
+
+    Dùng nhánh "chỉ đặt TRẦN thấp hơn sàn đang có": nó đi qua được phép kiểm
+    sớm (vì chỉ có một đầu) rồi mới bị sổ vùng bác.
+    """
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ma = _vung_tranh_ngang(vatc)
+
+    assert vatc.vatc_fua(ma, "ON", 10000.0, 20000.0)[0]
+    assert vatc.trang_thai_fua[ma] == "ON"
+    g_truoc = so.lay(ma).gioi_han
+
+    ok, msg = vatc.vatc_fua(ma, "OFF", -1.0, 5000.0)
+    assert ok is False, msg
+    assert vatc.trang_thai_fua[ma] == "ON", "dict đổi dù lệnh bị từ chối"
+    assert so.lay(ma).gioi_han == g_truoc
+    assert so.lay(ma).bat is True, "vùng bị tắt dù lệnh bị từ chối"
+
+
+def test_vatc_fua_san_0_ft_khong_bi_coi_la_bo_qua(vatc):
+    """Sàn `0` là trị số HỢP LỆ (mặt đất), không phải "không đặt".
+
+    Quy ước bỏ qua là `-1`. Gộp 0 với "bỏ qua" thì mọi vùng từ mặt đất lên đều
+    đặt hụt sàn mà không ai thấy.
+    """
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ma = _vung_tranh_ngang(vatc)
+    ok, _ = vatc.vatc_fua(ma, "ON", 0.0, 4000.0)
+    assert ok
+    assert so.lay(ma).gioi_han.san_ft == 0.0
+    assert so.lay(ma).gioi_han.tranh_ngang is False
+
+
+def test_vatc_fua_chi_dat_san_thi_tran_vo_han(vatc):
+    """Chỉ biết sàn: trần thành vô hạn, KHÔNG lấy số rác của vùng tránh-ngang."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    ma = _vung_tranh_ngang(vatc)
+    ok, msg = vatc.vatc_fua(ma, "ON", 3000.0)
+    assert ok, msg
+    g = so.lay(ma).gioi_han
+    assert g.san_ft == 3000.0
+    assert g.tran_ft == math.inf
+    assert "vô hạn" in msg
+
+
+def test_vatc_fua_vung_chi_co_ten_bao_ro_bo_qua_dai_cao(vatc):
+    """Vùng không có đa giác: nhận bật/tắt nhưng phải NÓI RÕ dải cao bị bỏ qua."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    ok, msg = vatc.vatc_fua("KV466C", "ON", 0.0, 9000.0, 5.0)
+    assert ok
+    assert "BỊ BỎ QUA" in msg
+
+
+def test_vatc_status_hien_dong_vung_prd(vatc):
+    """`VATC_STATUS` phải nhắc tới vùng P/R/D và nêu vùng đang bật.
+
+    Trước đây dòng này CHỈ có trong trả lời của `VATC_ON`, nên bật `VVD32` xong
+    gõ `VATC_STATUS` thì không thấy gì và tưởng chưa bật.
+    """
+    vatc.vatc_on("VVLT", "SHADOW")
+    ma = _vung_tranh_ngang(vatc)
+    vatc.vatc_fua(ma, "ON")
+
+    ok, msg = vatc.vatc_status()
+    assert ok
+    assert "Vùng P/R/D" in msg
+    assert ma in msg
+
+
+def test_vatc_status_neu_ro_dai_cao_de_tay(vatc):
+    """Dải cao do người dùng đặt phải HIỆN RA kèm ghi chú không phải số của kho."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    ma = _vung_tranh_ngang(vatc)
+
+    _, truoc = vatc.vatc_status()
+    assert "ĐÈ TAY" not in truoc
+
+    vatc.vatc_fua(ma, "ON", 0.0, 9000.0, 5.0)
+    _, sau = vatc.vatc_status()
+    assert "ĐÈ TAY" in sau
+    assert "không phải số của kho" in sau
+
+
+def test_vatc_fua_vatc_on_xoa_moi_de_tay(vatc):
+    """`VATC_ON` nạp lại sổ từ kho nên đè tay phải MẤT — đã ghi trong trợ giúp."""
+    vatc.vatc_on("VVLT", "SHADOW")
+    ma = _vung_tranh_ngang(vatc)
+    vatc.vatc_fua(ma, "ON", 0.0, 9000.0, 5.0)
+    assert vatc.controller.vung_nguy_hiem.lay(ma).gioi_han.tranh_ngang is False
+
+    vatc.vatc_on("VVLT", "SHADOW")
+    v = vatc.controller.vung_nguy_hiem.lay(ma)
+    assert v.gioi_han.tranh_ngang is True, "đè tay sống sót qua VATC_ON"
+    assert v.bat is False, "vùng phải về TẮT sau khi nạp lại"
 
 
 # ---------------------------------------------------------------------------
