@@ -284,6 +284,133 @@ class PhanKhuVVTS:
 
 
 # ===========================================================================
+# LUOT TIEN XU LY — nhan phan khu cho TUNG MAU cua ca ngay
+# ===========================================================================
+def _arp_tu_aixm() -> dict[str, tuple[float, float]]:
+    import glob
+    ra = {}
+    for f in glob.glob(str(GOC / "FTS Server/data/aixm/**/normalized/aerodromes.json"),
+                       recursive=True):
+        for x in json.loads(Path(f).read_text(encoding="utf-8")):
+            ma = x.get("icao") or x.get("designator")
+            if ma in ("VVNB", "VVTS") and x.get("lat") is not None:
+                ra[ma] = (float(x["lat"]), float(x["lon"]))
+    return ra
+
+
+def nhan_phan_khu_ca_ngay(track: dict, qt: dict, *, goc_utc_gio: float = 0.0
+                          ) -> tuple[dict, dict]:
+    """`{acid: [nhan, ...]}` cho moi mau, + bao cao kiem chung.
+
+    VI SAO LA LUOT RIENG: `_khoa_don_vi()` cua bo tinh chi nhan (lat, lon, alt)
+    cua MOT mau. Noi Bai thi khong cat duoc tu mot mau — phai biet ca hanh
+    trinh moi biet tau bay da qua BISAX/SUBUP chua. Nen tinh truoc o day roi
+    bo tinh chi tra bang.
+
+    `goc_utc_gio`: gio UTC ung voi t = 0 cua ban ghi. Can cho khung gop
+    17:00-22:00 UTC cua Noi Bai.
+
+    Nhan tra ve la don vi cua vi tri DIEU HANH (EC), da tinh ca che do gop:
+        VVNB_TMC_EC | VVNB_ARR_EC | VVNB_APP_COMBINED_EC
+        VVTS_TMC    | VVTS_ARR
+
+    VI TRI HIEP DONG KHONG NAM TRONG BANG NHAN NAY — va day la cho de hieu
+    nham nhat cua ca mo-dun:
+
+      Tai cua PLC khong tach theo KHONG GIAN ma theo BO MA TAC VU. O Noi Bai
+      chi co 01 PLC dung chung, nguoi do lam hiep dong + BPD + AMAN/DMAN cho
+      CA HAI phan khu, tren CHINH nhung mau da gan cho TMC_EC va ARR_EC. Tuc
+      mot mau vua nuoi EC vua nuoi PLC, chi khac bo ma.
+
+      Ban dau ham nay tra ve mot nhan cho moi mau nen `VVNB_APP_PLC` nhan
+      DUNG 0 mau — do duoc 28/12/2026. Sua bang cach tra ve them `plc`:
+      bang {ma_don_vi_PLC: so mau} de bo tinh biet PLC an theo nhung mau nao.
+
+      Tan Son Nhat thi moi phan khu co PLC rieng nen nhan khong gian da du —
+      PLC cua TMC an theo mau TMC, PLC cua ARR an theo mau ARR.
+    """
+    arp = _arp_tu_aixm()
+    nb, ts, suy = PhanKhuVVNB(qt), PhanKhuVVTS(qt), SuyHuongCHC(qt)
+
+    # --- Tan Son Nhat: chot cau hinh duong CHC cho ca ngay ----------------
+    phieu = []
+    for acid, mau in track.items():
+        if len(mau) < 5:
+            continue
+        den, di = _la_den_di(mau, arp["VVTS"])
+        if den or di:
+            ph = suy.phieu(mau, arp["VVTS"], den)
+            if ph:
+                phieu.append(ph)
+    nq = do_nhat_quan_theo_gio(phieu)
+    tl = nq["ty_le_ap_dao_trung_vi"]
+    suy_duoc = tl is not None and tl >= 0.70
+    moc = (moc_doi_huong(phieu, suy.lien_tiep, suy.mac_dinh) if suy_duoc
+           else [(0.0, suy.mac_dinh)])
+
+    # --- Khung gop Noi Bai -------------------------------------------------
+    gop = qt["VVNB"]["nhap_phan_khu"]["khung_gio_co_dinh_UTC"]
+    gop_tu, gop_den = (float(x.split(":")[0]) for x in gop)
+
+    def trong_khung_gop(t: float) -> bool:
+        g = (goc_utc_gio + t / 3600.0) % 24
+        return gop_tu <= g < gop_den
+
+    nhan: dict[str, list[str | None]] = {}
+    for acid, mau in track.items():
+        if len(mau) < 5:
+            nhan[acid] = [None] * len(mau)
+            continue
+        nb_den, nb_di = _la_den_di(mau, arp["VVNB"])
+        ts_den, ts_di = _la_den_di(mau, arp["VVTS"])
+        if nb_den or nb_di:
+            tho = nb.cat(mau, nb_den)
+            nhan[acid] = [
+                ("VVNB_APP_COMBINED_EC" if trong_khung_gop(m[T])
+                 else ("VVNB_TMC_EC" if x == "TMC" else "VVNB_ARR_EC"))
+                for x, m in zip(tho, mau)
+            ]
+        elif ts_den or ts_di:
+            nhan[acid] = ["VVTS_TMC" if x == "TMC" else "VVTS_ARR"
+                          for x in ts.cat(mau, moc)]
+        else:
+            nhan[acid] = [None] * len(mau)
+
+    # Vi tri hiep dong: an theo CHINH nhung mau da gan cho EC, khac bo ma.
+    # Noi Bai 01 PLC dung chung cho ca hai phan khu; TSN moi phan khu mot PLC.
+    n_nb = sum(1 for v in nhan.values() for x in v if x and x.startswith("VVNB"))
+    n_ts = {k: sum(1 for v in nhan.values() for x in v if x == k)
+            for k in ("VVTS_TMC", "VVTS_ARR")}
+    plc = {"VVNB_APP_PLC": n_nb,
+           "VVTS_TMC_PLC": n_ts["VVTS_TMC"],
+           "VVTS_ARR_PLC": n_ts["VVTS_ARR"]}
+
+    return nhan, {
+        "vi_tri_hiep_dong_an_theo_mau": plc,
+        "_ghi_chu_plc": ("PLC khong co nhan khong gian rieng. Noi Bai: 01 PLC "
+                         "dung chung an theo TOAN BO mau cua ca hai phan khu. "
+                         "TSN: moi phan khu mot PLC, an theo mau cua phan khu do."),
+        "VVNB": nb.bao_cao(),
+        "VVTS": {
+            "so_la_phieu": len(phieu),
+            **nq,
+            "suy_duoc_huong_chc": suy_duoc,
+            "cau_hinh_dung": ("suy tu vet bay" if suy_duoc
+                              else f"MAC DINH {suy.mac_dinh} (GIA DINH)"),
+            "so_moc_doi_cau_hinh": len(moc) - 1,
+        },
+        "khung_gop_vvnb_UTC": gop,
+    }
+
+
+def _la_den_di(mau: list, arp: tuple[float, float]) -> tuple[bool, bool]:
+    """(la chuyen den, la chuyen di) so voi mot san bay."""
+    c, d = mau[-1], mau[0]
+    return (nm((c[LAT], c[LON]), arp) <= 5 and c[ALT] <= 3000,
+            nm((d[LAT], d[LON]), arp) <= 5 and d[ALT] <= 3000)
+
+
+# ===========================================================================
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--track", required=True)
