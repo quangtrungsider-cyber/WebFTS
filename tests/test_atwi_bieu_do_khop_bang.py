@@ -145,3 +145,61 @@ def test_phu_luc_excel_cat_dung_moc_24_gio():
         f"Phep cat khong bo hang nao ({len(tho)} hang) — ban ghi ngay {d} "
         f"co the dung 24 gio, xem lai truoc khi xoa test nay."
     )
+
+
+# ---------------------------------------------------------------------------
+# Nhãn đơn vị cho phân khu tiếp cận ĐÃ TÁCH
+# ---------------------------------------------------------------------------
+#
+# Từ 29/12/2026 `tinh_atwi_moi_co_so.py` mặc định BẬT `--tach-phan-khu-app`, nên
+# khoá đơn vị mới là `VVTS_ARR` / `VVTS_TMC` / `VVNB_APP_PLC` — dùng GẠCH DƯỚI.
+# `dung_ten_co_so()` nhận diện nhánh bằng GẠCH NGANG (`VVNB-TWR`, `VVNB-APP`),
+# nên nếu không có bảng riêng thì ba khoá này rơi xuống nhánh cuối và hiện ra
+# bằng MÃ THÔ giữa một báo cáo tiếng Việt — đúng điều chú thích trong chính hàm
+# đó cảnh báo: *"người đọc không có cách nào biết VVNB-TWR khác VVNB-APP ở chỗ
+# nào"*.
+
+
+def _ve_bieu_do_module():
+    import importlib.util
+
+    tep = GOC / "FTS Server" / "tools" / "ve_bieu_do_atwi_thang11.py"
+    if not tep.exists():
+        pytest.skip(f"chưa có {tep}")
+    spec = importlib.util.spec_from_file_location("ve_bieu_do_atwi_thang11", tep)
+    if spec is None or spec.loader is None:
+        pytest.skip("không nạp được bộ vẽ")
+    m = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(m)
+    except ImportError as e:                      # matplotlib/numpy thiếu
+        pytest.skip(f"thiếu phụ thuộc của bộ vẽ: {e}")
+    return m
+
+
+@pytest.mark.parametrize(
+    ("khoa", "phai_co"),
+    [
+        ("VVTS_ARR", "phân khu ARR"),
+        ("VVTS_TMC", "phân khu TMC"),
+        ("VVNB_APP_PLC", "hiệp đồng dùng chung"),
+    ],
+)
+def test_phan_khu_app_tach_ra_co_nhan_tieng_viet(khoa: str, phai_co: str) -> None:
+    m = _ve_bieu_do_module()
+    nhan = m.dung_ten_co_so(GOC, [khoa])[khoa]
+    assert nhan != khoa, (
+        f"{khoa} hiện ra bằng mã thô — thiếu nhãn thì báo cáo tiếng Việt sẽ có"
+        f" mã ICAO trần sau khi lật mặc định --tach-phan-khu-app"
+    )
+    assert phai_co in nhan, f"{khoa} -> {nhan!r}, thiếu '{phai_co}'"
+
+
+def test_nhan_cu_khong_bi_pha() -> None:
+    """Lật mặc định không được làm hỏng nhãn của các khoá cũ."""
+    m = _ve_bieu_do_module()
+    ra = m.dung_ten_co_so(GOC, ["VVTS-TWR", "VVTS-APP", "VVHN-4", "VVHN"])
+    assert "Đài kiểm soát tại sân" in ra["VVTS-TWR"]
+    assert "Kiểm soát tiếp cận" in ra["VVTS-APP"]
+    assert ra["VVHN-4"] == "ACC Hà Nội — Phân khu 4"
+    assert ra["VVHN"] == "ACC Hà Nội (toàn ACC)"

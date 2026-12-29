@@ -991,9 +991,24 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
     if tach_phan_khu_app:
         import sys as _sys
         _sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from phan_khu_app import nap_quy_tac, nhan_phan_khu_ca_ngay
-        nhan_pk, bao_cao_pk = nhan_phan_khu_ca_ngay(
-            vet, nap_quy_tac(), goc_utc_gio=goc_utc_gio)
+        from phan_khu_app import ThieuARP, nap_quy_tac, nhan_phan_khu_ca_ngay
+        try:
+            nhan_pk, bao_cao_pk = nhan_phan_khu_ca_ngay(
+                vet, nap_quy_tac(), goc_utc_gio=goc_utc_gio)
+        except ThieuARP as e:
+            # LUI VE KHONG TACH thay vi nga. Cat phan khu can toa do ARP tu bo
+            # AIXM, ma bo do KHONG nam trong git — mot ban sao kho ma sach se
+            # khong co. Nga o day thi TOAN BO phep tinh ATWI bien mat chi vi mot
+            # tinh nang phu.
+            #
+            # Phat hien 29/12/2026 ngay khi lat mac dinh co sang BAT: hai bai
+            # `test_tinh_atwi_moi_co_so.py` do voi `KeyError: 'VVTS'` tran —
+            # khong noi thieu tep gi, lay o dau. Nay lui co GHI LAI: bao cao mang
+            # nguyen van ly do va ben goi dat `tham_so.tach_phan_khu_app` = False
+            # nen tep ket qua khai DUNG trang thai THAT, khong phai trang thai
+            # duoc yeu cau.
+            bao_cao_pk = {"lui_ve_khong_tach": str(e)}
+            nhan_pk = {}
 
     mau_theo_don_vi: dict[str, list[dict]] = defaultdict(list)
     chuoi_theo_acid: dict[str, list[tuple[float, str | None]]] = {}
@@ -1606,6 +1621,11 @@ def chay(args) -> dict:
             f"{bo_ctr.tran_thay_the_ft:.0f} ft. can_xac_nhan=true — xep hang tai "
             f"cua cac san nay PHU THUOC vao ban kinh, xem "
             f"atwi_do_nhay_ban_kinh_ctr.csv.")
+    # Canh bao "dang tach" KHONG dat o day duoc: luc nay moi biet co duoc YEU
+    # CAU, chua biet co tach duoc that khong (thieu ARP thi lui ve khong tach).
+    # Dat som thi hai canh bao da nhau — mot noi "cam cong phan khu con", mot noi
+    # "da lui ve khong tach" — va ai chi doc cai dau se bi dan sai. Dat SAU khi
+    # biet ket qua that, ngay duoi cho xu `lui_ve_khong_tach`.
     nguong_chc = nap_nguong_chc()
 
     # --- chuan phan cach cho phat hien xung dot ---
@@ -1750,6 +1770,29 @@ def chay(args) -> dict:
                                      tach_phan_khu_app=getattr(args, "tach_phan_khu_app", False))
     tk = phu["tk"]
     chuoi = phu["chuoi"]
+
+    # Neu `gan_co_so()` da LUI VE KHONG TACH vi thieu ARP thi sua lai chinh co
+    # tren `args` — `tham_so` duoc dung tu do, nen tep ket qua phai khai dung
+    # trang thai THAT chu khong phai trang thai duoc yeu cau.
+    _lui = (phu.get("phan_khu_app") or {}).get("lui_ve_khong_tach")
+    if _lui:
+        args.tach_phan_khu_app = False
+        canh_bao.append(
+            f"YEU CAU tach phan khu APP nhung DA LUI VE KHONG TACH: {_lui} "
+            f"=> khoa don vi van la `VVTS-APP`/`VVNB-APP`, va `app-arr` voi "
+            f"`app-tmc` se ra SO Y HET NHAU. `tham_so.tach_phan_khu_app` da duoc "
+            f"dat False cho dung trang thai that.")
+    elif args.tach_phan_khu_app:
+        canh_bao.append(
+            "Tach phan khu APP DANG AP DUNG: `VVTS-APP`/`VVNB-APP` bi thay bang "
+            "cac don vi con (`VVTS_ARR`, `VVTS_TMC`, ...), moi don vi mot tap "
+            "mau rieng — nho do `app-arr` va `app-tmc` KHONG con ra so y het "
+            "nhau. CAM CONG tai cac don vi con lai de ra 'tong APP': mot tau bay "
+            "dang duoc ban giao TMC->ARR nam o CA HAI phan khu trong cung mot "
+            "cua so va duoc tinh o ca hai (dung, vi ca hai KSVKL deu nhin no). "
+            "Do 29/12/2026: so mau duoc BAO TOAN (22.572 + 29.787 = 52.359) "
+            "nhung so (tau bay x cua so) tang 1,42 lan va tong tai tang 1,26 "
+            "lan. Day KHONG phai loi — xem hanh_vi_ham_san_pham_can_biet.")
 
     # CTR co da giac nhung khong co vi tri truc -> khong tinh duoc ATWI
     khoa_co_so = {c.khoa for c in co_so_ds}
@@ -2284,6 +2327,12 @@ def chay(args) -> dict:
             "nguong_doi_cao_ft": args.nguong_doi_cao_ft,
             "nguong_doi_toc_kt": args.nguong_doi_toc_kt,
             "hiep_dong_truoc_s": args.hiep_dong_truoc_s,
+            # GHI CO TACH PHAN KHU VAO KET QUA. Thieu truong nay thi doc mot tep
+            # ket qua KHONG the biet no chay o che do nao: ban tach co khoa don
+            # vi `VVTS_ARR`/`VVTS_TMC`, ban khong tach co `VVTS-APP`, va hai ban
+            # KHONG so truc tiep duoc. Do duoc 29/12/2026 tren
+            # TSNLT-25-23-48X2: tach -> 4,80 gio cong, khong tach -> 3,81 (1,26x).
+            "tach_phan_khu_app": args.tach_phan_khu_app,
             "khong_suy_dien_lenh": args.khong_suy_dien_lenh,
             "khong_phat_hien_tiem_can": args.khong_phat_hien_tiem_can,
             "khong_gan_tma": args.khong_gan_tma,
@@ -2472,6 +2521,26 @@ def chay(args) -> dict:
             "dung co so.",
             "atwi_analyzer.py:327 — window_counts KHONG co CROSS_SECTOR_COORD, "
             "nen tac vu nay luon = 0 du atwi_task_index.json co dinh nghia no.",
+            "atwi_analyzer.py:313 — 'Per-position workload is just the same "
+            "per-window task totals, re-summed over whichever taskCodes belong "
+            "to each position.' Moi vi tri cua MOT don vi dung chung MOT chuoi "
+            "dem tac vu, chi khac bo ma khai bao. Vi `pos-*-app-arr-ec` va "
+            "`pos-*-app-tmc-ec` khai taskCodes Y HET NHAU nen chung ra so y het "
+            "nhau. Day la HE QUA CUA THIET KE ham san pham, khong phai loi gan "
+            "vung. Go bang co `--tach-phan-khu-app`: moi phan khu con thanh mot "
+            "DON VI rieng (`VVTS_ARR` / `VVTS_TMC`) voi tap mau rieng.",
+            "TONG TAI CAC PHAN KHU CON > TONG CUA CO SO ME LA DUNG, dung coi la "
+            "loi. Do 29/12/2026 tren TSNLT-25-23-48X2: tach -> 4,80 gio cong, "
+            "khong tach -> 3,81 (1,26x); so (tau bay x cua so) 265 -> 376 "
+            "(1,42x); va 16/17 cua so co tau bay o CA HAI phan khu con. Mot tau "
+            "bay dang duoc ban giao TMC->ARR thi THAT SU nam o ca hai phan khu "
+            "trong cua so do, va CA HAI kiem soat vien that su deu nhin no — nen "
+            "SURV_SCAN + TRAFFIC_COUNT_MONITOR duoc tinh o moi phan khu la "
+            "DUNG. Cai sai la CONG hai con so lai de ra 'tong APP'. Day cung "
+            "chinh la dieu tests/test_atwi_tsn_lt_48chuyen.py::"
+            "test_vi_tri_dung_chung_vung_phai_canh_bao da canh bao cho truong "
+            "hop KHONG tach: 'cong hai con so lai se ket luan sai ve tong tai "
+            "APP Tan Son Nhat'.",
         ],
         "canh_bao": canh_bao,
         "disclaimer": "ATWI la chi so ho tro quyet dinh cho mo phong. Khong phai "
@@ -2612,11 +2681,27 @@ def bo_phan_tich() -> argparse.ArgumentParser:
                    help="do dai cua so phan tich, giay (mac dinh 300)")
     p.add_argument("--model", help="id mo hinh ATWI (mac dinh: mo hinh dau tien "
                                    "trong atwi_models.json)")
+    # MAC DINH BAT ke tu 29/12/2026. Truoc do TAT vi tuong "tach co so ra ma
+    # tong tai lai TANG la sai". Da do va ket luan nguoc lai: tang la DUNG — xem
+    # `hanh_vi_ham_san_pham_can_biet`. Tat thi `pos-*-app-arr-ec` va
+    # `pos-*-app-tmc-ec` ra SO Y HET NHAU, vi moi vi tri cua mot don vi dung
+    # chung mot chuoi dem tac vu (atwi_analyzer.py:313) ma hai vi tri nay khai
+    # taskCodes giong het nhau.
+    #
+    # CHU Y: mac dinh cua HAM `gan_co_so()` van la False. Doi o day chu khong
+    # doi o do la co y — cac bai test goi thang ham de ghim hanh vi KHONG tach
+    # (vi du `mau["VVTS-APP"]` co 180 mau), doi chu ky ham la lam hong chung ma
+    # khong lien quan gi den quyet dinh nay.
     p.add_argument("--tach-phan-khu-app", dest="tach_phan_khu_app",
-                   action="store_true",
+                   action="store_true", default=True,
                    help="Tach VVNB-APP va VVTS-APP thanh phan khu TMC/ARR theo "
-                        "app_tmc_arr_rules_vvts_vvnb.json. MAC DINH TAT: bat len "
-                        "la doi khoa don vi nen moi bang so se lech ban cu.")
+                        "app_tmc_arr_rules_vvts_vvnb.json. MAC DINH BAT ke tu "
+                        "29/12/2026.")
+    p.add_argument("--khong-tach-phan-khu-app", dest="tach_phan_khu_app",
+                   action="store_false",
+                   help="Tro ve hanh vi cu: KHONG tach, khoa don vi la "
+                        "`VVTS-APP`/`VVNB-APP`. Can cai nay de TAI LAP bao cao "
+                        "thang 11/2026 — ban do sinh truoc khi lat mac dinh.")
     p.add_argument("--thu-muc-ket-qua", dest="thu_muc_ket_qua",
                    default=THU_MUC_KET_QUA_MD,
                    help=f"thu muc xuat CSV/JSON (mac dinh {THU_MUC_KET_QUA_MD})")
