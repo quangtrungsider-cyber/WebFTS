@@ -5,12 +5,36 @@ cac Phan khu 1, Phan khu 5 cu.
 
 Nguon toa do: file Word "Toa_do_tach_PK1_PK5_ACC_HCM.docx" nguoi dung cung
 cap, trich tu Phu luc 3 va Phu luc 8 (Phuong an to chuc vung troi ACC Ho Chi
-Minh, du thao tach PK1/PK5). Cac diem D29, DONDA lay bo sung tu
+Minh, du thao tach PK1/PK5). DONDA lay bo sung tu
 vietnam_acc_sector_boundaries.geojson (da doi chieu AIP SUP A37/23).
 
-Doan bien gioi FIR (VN-Campuchia cho 1A; FIR HCM-Singapore/Manila cho 5B)
-KHONG co toa do chi tiet trong nguon -- noi THANG giua 2 diem da biet, danh
-dau geometry_caveat ro rang thay vi bia them diem.
+Doan bien gioi Viet Nam-Campuchia (cho 1A) KHONG co toa do chi tiet trong
+nguon -- noi THANG giua 2 diem da biet, danh dau geometry_caveat ro rang
+thay vi bia them diem.
+
+HIEU CHINH 29/12/2026 sau khi doi chieu "Phu luc kem Bao cao so 3354/BC-QLBMN
+ngay 06/10/2026 cua Cong ty Quan ly bay mien Nam" (nguoi dung cung cap):
+
+  1. Canh dong cua 5B KHONG phai duong thang. Phu luc III ghi 5B di "doc ranh
+     gioi FIR HCM/Singapore - doc ranh gioi FIR HCM/Manila"; Phu luc I tr.1
+     liet ke bien FIR HCM gom cac doan THANG noi toa do, trong do co hai goc
+     114E x 10d30'B va 114E x 16d40'B. Phai chen goc FIR_SE (114.0, 10.5)
+     giua D08 va goc bac. Thieu goc nay lam hut 41 459 km2.
+
+  2. D29 nam TREN vi tuyen 14d42'12"B (= 14.703333), khong phai 14.617222.
+     Phu luc I tr.9 xac dinh bien bac PK5 chay "doc vi tuyen 14d42'12"B";
+     Hinh 12 (Phu luc III) ve duong ranh 5A/5B bat dau dung tren vi tuyen do
+     -- do pixel anh nhung: vi tuyen o hang y=184, net dut dau tien o y=187.
+     Kinh do 112.638333 thi khop voi hinh (lech ~1.8 NM, trong sai so ve tay).
+     Vi do cu de ho mot nem 1 030 km2 khong thuoc 5A lan 5B.
+
+  3. 5A.1 thieu EXOTO. Phu luc I tr.9: bien bac PK5 la "... DONDA - EXOTO -
+     D05", khong phai D05 noi thang toi DONDA.
+
+LUU Y nguoc lai: DONDA = 14.703333N / 112.021667E va goc 114E x 14d42'12"B
+la DUNG. Lop KMZ 2026.04.20 (feature VATM_000601 trong chinh file nay) ghi
+DONDA 14.503660N va goc 114E x 14.5N -- lech ~12 NM va MAU THUAN voi ca bao
+cao 3354 lan AIP; dung lay KMZ lam chuan cho bien bac PK5.
 
 Ghi vao:
   - WebATM/static/data/vatm_kmz/vatm_acc_fir_sectors.geojson  (them feature)
@@ -41,7 +65,9 @@ PTS = {
     "P12": (11.942222, 108.641389),
     "P08": (11.062778, 109.148056),
     "P07": (10.634444, 110.017778),
-    "D29": (14.617222, 112.638333),
+    # vi do = vi tuyen 14d42'12"B (bien bac PK5, BC 3354 Phu luc I tr.9);
+    # kinh do tu bang toa do docx, doi chieu Hinh 12 lech ~1.8 NM
+    "D29": (14.703333, 112.638333),
     "P11": (9.555000, 109.333889),
     "P06": (9.575833, 108.995000),
     "RUTIT": (10.454167, 107.757500),
@@ -50,6 +76,13 @@ PTS = {
     "OSIXA": (9.522222, 109.843889),
     "D08": (9.564722, 112.368889),
     "DONDA": (14.703333333, 112.021666667),  # tu vietnam_acc_sector_boundaries.geojson (AIP SUP A37/23)
+    "EXOTO": (15.358333, 111.050000),        # AIP ENR 3.3 (vietnam_ats_route_points.csv): 152130N 1110300E
+    # goc dong-nam cua FIR HCM: giao cat ranh gioi FIR HCM/Singapore voi kinh
+    # tuyen 114 do Dong -- BC 3354 Phu luc I tr.1 "10d30'00"B - 114d00'00"D"
+    "FIR_SE": (10.500000, 114.000000),
+    # giao cat kinh tuyen 114 do Dong voi vi tuyen 14d42'12"B -- BC 3354 Phu
+    # luc I tr.9 (bien bac PK5)
+    "FIR_NE": (14.703333333, 114.000000),
 }
 
 
@@ -92,14 +125,13 @@ SECTORS = [
     {
         "id": "PK5NEW_5A1",
         "name": "SECTOR 5A.1 (PK5 New - du thao)",
-        "points": ["D05", "DONDA", "D29", "P07", "P08", "P09", "D21", "VIMUT"],
+        "points": ["D05", "EXOTO", "DONDA", "D29", "P07", "P08", "P09", "D21", "VIMUT"],
         "vert_lo": 0, "vert_lo_uom": "GND", "vert_hi": 460,
         "caveat": (
-            "Doan D05-DONDA trong du thao la doan duong bay toi DONDA tren duong "
-            "bay M771 (uy quyen cho ACC HCM dieu hanh), khong phai duong thang; "
-            "o day ve THANG giua 2 diem vi thieu danh sach diem trung gian tren "
-            "M771. Tru vung trach nhiem APP Cam Ranh, TWR Tuy Hoa va TWR Phu Cat "
-            "(moi) chua duoc tru ra khoi polygon."
+            "Bien bac D05-EXOTO-DONDA lay theo BC 3354 Phu luc I tr.9 (bien bac "
+            "PK5 hien hanh); doan DONDA-D29 chay doc vi tuyen 14d42'12\"B. Tru "
+            "vung trach nhiem APP Cam Ranh, TWR Tuy Hoa va TWR Phu Cat (moi) "
+            "chua duoc tru ra khoi polygon."
         ),
     },
     {
@@ -117,16 +149,16 @@ SECTORS = [
     {
         "id": "PK5NEW_5B",
         "name": "SECTOR 5B (PK5 New - du thao)",
-        "points": ["D29", "P07", "P11", "OSIXA", "UDOSI_MISSING", "D08"],
+        "points": ["D29", "P07", "P11", "OSIXA", "UDOSI_MISSING", "D08",
+                   "FIR_SE", "FIR_NE"],
         "vert_lo": 0, "vert_lo_uom": "GND", "vert_hi": 460,
         "caveat": (
-            "Doan D08 -> ranh gioi FIR HCM-Singapore -> ranh gioi FIR HCM-Manila "
-            "(kinh tuyen 114 do Dong) -> giao cat vi tuyen 14 do 42'12\"B -> doc "
-            "vi tuyen do -> D29 trong du thao bam theo duong bien FIR that, KHONG "
-            "phai duong thang; o day ve THANG tu D08 toi giao diem toan hoc "
-            "114 do Dong x 14 do 42'12\"B (14.703333N, 114.0E) roi toi D29, vi "
-            "thieu toa do chi tiet duong bien FIR trong nguon duoc cung cap. "
-            "CAN xac nhan lai tu AIP/KMZ ranh gioi FIR truoc khi dung chinh thuc."
+            "Doan D08 - FIR_SE - FIR_NE - D29 bam theo bien FIR HCM: ranh gioi "
+            "FIR HCM/Singapore toi goc 10d30'B x 114d00'D, roi doc kinh tuyen "
+            "114 do Dong (ranh gioi FIR HCM/Manila) len giao cat vi tuyen "
+            "14d42'12\"B, roi doc vi tuyen do ve D29. Bien FIR o doan nay la cac "
+            "doan THANG noi toa do liet ke trong BC 3354 Phu luc I tr.1, nen "
+            "hinh hoc la CHINH XAC, khong phai xap xi."
         ),
     },
 ]
@@ -137,21 +169,17 @@ def main():
     # sung truc tiep vi document nguon ghi ro "khong liet ke toa do UDOSI"
     PTS["UDOSI_MISSING"] = (9.546944, 111.181389)
 
-    # diem giao toan hoc 114E x 14 do42'12"N dung de khep polygon 5B
-    corner_114E = [114.0, 14.703333333]
-
     with open(GEOJSON_PATH, encoding="utf-8") as f:
         geo = json.load(f)
-    existing_ids = {f["properties"]["id"] for f in geo["features"]}
+
+    # Chay lai duoc nhieu lan: feature cu cung id bi THAY THE tai dung cho,
+    # khong chen them ban sao (truoc 29/12/2026 script bao loi va dung lai).
+    our_ids = {sec["id"] for sec in SECTORS}
+    replaced = sum(1 for f in geo["features"] if f["properties"]["id"] in our_ids)
 
     new_features = []
     for sec in SECTORS:
-        if sec["id"] in existing_ids:
-            raise RuntimeError(f"ID da ton tai, dung lai: {sec['id']}")
         coords = ring(sec["points"])
-        if sec["id"] == "PK5NEW_5B":
-            # chen diem goc toan hoc giua D08 va D29 (dong vong) truoc khi khep
-            coords = coords[:-1] + [corner_114E, coords[-1]]
         props = {
             "id": sec["id"],
             "name": sec["name"],
@@ -174,7 +202,8 @@ def main():
             "source": (
                 "Du thao Phuong an to chuc vung troi ACC Ho Chi Minh - Phu luc 3 va "
                 "Phu luc 8 (tach PK1/PK5) + bang toa do WGS-84 xac nhan "
-                "(Toa_do_tach_PK1_PK5_ACC_HCM.docx)"
+                "(Toa_do_tach_PK1_PK5_ACC_HCM.docx); bien FIR va bien bac PK5 "
+                "hieu chinh theo Phu luc kem BC 3354/BC-QLBMN ngay 06/10/2026"
             ),
             "status": "DỰ THẢO - CHƯA PHÊ DUYỆT / Decision-support / Non-operational",
         }
@@ -186,10 +215,14 @@ def main():
             "geometry": {"type": "Polygon", "coordinates": [coords]},
         })
 
-    geo["features"].extend(new_features)
+    by_id = {f["properties"]["id"]: f for f in new_features}
+    out = [by_id.pop(f["properties"]["id"], f) for f in geo["features"]]
+    out.extend(by_id[sec["id"]] for sec in SECTORS if sec["id"] in by_id)
+    geo["features"] = out
     with open(GEOJSON_PATH, "w", encoding="utf-8") as f:
         json.dump(geo, f, ensure_ascii=False, indent=2)
-    print(f"Da them {len(new_features)} polygon vao {GEOJSON_PATH}")
+    print(f"Ghi {len(new_features)} polygon vao {GEOJSON_PATH} "
+          f"({replaced} thay the, {len(new_features) - replaced} them moi)")
 
     with open(INDEX_PATH, encoding="utf-8") as f:
         idx = json.load(f)

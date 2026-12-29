@@ -162,11 +162,24 @@ def main(argv=None):
     ten_acc = {"HA NOI ACC": ("VVHN", "ACC Hà Nội"),
                "HO CHI MINH ACC": ("VVHM", "ACC Hồ Chí Minh")}
     bo_manh_vo = 0
+    bo_du_thao = 0
     for f in kmz["features"]:
         pr = f["properties"]
         fid = str(pr.get("id") or "")
         if fid in HN_BO:
             bo_manh_vo += 1
+            continue
+        # LOAI DA GIAC DU THAO TACH PK1/PK5 (nguoi dung chot 29/12/2026).
+        # Chung la DU THAO CHUA PHE DUYET nhung lai mang Ident_Txt "HO CHI
+        # MINH ACC (DU THAO)" nen tu_description() van doc ra phan_khu 1 va 5,
+        # khien chung bi gop chung vao vung trach nhiem cua phan khu dang khai
+        # thac. Sau khi hieu chinh toa do theo BC 3354 (bien bac len vi tuyen
+        # 14d42'12"B) thi hop cac khoi Phan khu 5 phinh them 1 580 km2 so voi
+        # da giac KMZ hien hanh -- tai ATWI se bi tinh tren vung trach nhiem
+        # khong co that. Danh gia PK1/PK5 New dung bo polygon rieng trong
+        # vatm_acc_fir_sectors.geojson, khong di qua tep nay.
+        if fid.startswith(("PK1NEW_", "PK5NEW_")):
+            bo_du_thao += 1
             continue
         if f["geometry"]["type"] != "Polygon":
             continue
@@ -232,6 +245,8 @@ def main(argv=None):
         khoi[p["acc"]] += 1
     print(f"Da ghi {RA}")
     print(f"Hinh hoc: KMZ cho CA HAI ACC | bo {bo_manh_vo} manh vo | "
+          f"bo {bo_du_thao} da giac du thao PK1NEW_/PK5NEW_ | ")
+    print(f"         "
           f"nguon AIP chi dung de lay tan so ({bo_linestring} LineString "
           f"cua ACC Ha Noi trong AIP khong khep kin, khong dung duoc)")
     for acc in sorted(pk):

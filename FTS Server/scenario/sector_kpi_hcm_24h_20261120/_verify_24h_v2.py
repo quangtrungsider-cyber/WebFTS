@@ -12,11 +12,16 @@ Doc lap o CA HAI tang:
      voi tau bay duong dai). Neu lay mau > sweep-line thi chac chan sweep-line
      sai.
 
-Kiem 3 vi tri quan trong nhat voi ket luan: Sector 5 cu, PK5A New (manh tai
-nang nhat sau tach) va Sector 1 cu.
+Kiem 4 vi tri quan trong nhat voi ket luan: Sector 5 cu, PK5A New (manh tai
+nang nhat sau tach), Sector 1 cu va PK5B New.
+
+PK5B New duoc them vao danh sach kiem ngay 29/12/2026, sau khi sua hinh hoc
+5B (chen hai goc bien FIR tren kinh tuyen 114 do Dong) -- do la vi tri duy
+nhat co dien tich thay doi dang ke, nen phai co phep kiem doc lap rieng.
 """
 import csv
 import json
+import os
 import re
 import statistics
 from collections import defaultdict
@@ -27,10 +32,14 @@ HERE = Path(__file__).resolve().parent
 PROJECT_ROOT = HERE.parent.parent.parent
 OLD_GEOJSON = PROJECT_ROOT / "WebATM" / "static" / "data" / "vietnam_acc_sector_boundaries.geojson"
 NEW_GEOJSON = PROJECT_ROOT / "WebATM" / "static" / "data" / "vatm_kmz" / "vatm_acc_fir_sectors.geojson"
-TRACK_CSV = Path(
+# CSV vet bay da giai ma tu cat062_20nov26.pcap. Mac dinh tro toi scratchpad
+# cua phien da sinh ra no -- thu muc do co the da bi xoa; khi can chay lai,
+# giai ma lai pcap roi dat bien moi truong CAT062_TRACKS tro toi ban moi.
+TRACK_CSV = Path(os.environ.get(
+    "CAT062_TRACKS",
     r"C:/Users/trunglq/AppData/Local/Temp/claude/D--Coding-D---n-FTS-WebFTS-v4/"
     r"1c74b732-eedf-40e6-9e64-71071fab81b1/scratchpad/cat062/tracks_20261120_full.csv"
-)
+))
 RESULT_JSON = HERE / "sector_kpi_24h_result_v2.json"
 TRK_SPLIT_GAP_S = 1200.0
 SAMPLE_STEP_S = 10.0
@@ -73,6 +82,7 @@ def load_bands():
     bands["PK5A New"] = [(rings["PK5NEW_5A1"], 0, 46000),
                          (rings["PK5NEW_5A2"], 26500, 46000),
                          (rings["PK5NEW_5A3"], 30500, 46000)]
+    bands["PK5B New"] = [(rings["PK5NEW_5B"], 0, 46000)]
     return bands
 
 
@@ -113,7 +123,8 @@ def main():
     prev = json.load(open(RESULT_JSON, encoding="utf-8"))
     errors = []
 
-    for pos_name in ("HCM ACC Sector 1", "HCM ACC Sector 5", "PK5A New"):
+    VI_TRI_KIEM = ("HCM ACC Sector 1", "HCM ACC Sector 5", "PK5A New", "PK5B New")
+    for pos_name in VI_TRI_KIEM:
         bands = bands_all[pos_name]
 
         def is_in(lon, lat, alt):
@@ -175,7 +186,7 @@ def main():
         for e in errors:
             print("  ", e)
         return 1
-    print("KIEM CHUNG THANH CONG: ket qua v2 dung tren ca 3 vi tri kiem tra")
+    print(f"KIEM CHUNG THANH CONG: ket qua v2 dung tren ca {len(VI_TRI_KIEM)} vi tri kiem tra")
     return 0
 
 

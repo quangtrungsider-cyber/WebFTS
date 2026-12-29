@@ -17,6 +17,7 @@ Han che cua proxy nay da duoc ghi ro trong bao cao va KHONG thay doi o day.
 import bisect
 import csv
 import json
+import os
 import math
 import re
 import statistics
@@ -33,10 +34,14 @@ OLD_GEOJSON = ROOT / "WebATM" / "static" / "data" / "vietnam_acc_sector_boundari
 NEW_GEOJSON = ROOT / "WebATM" / "static" / "data" / "vatm_kmz" / "vatm_acc_fir_sectors.geojson"
 ATWI_MODELS = ROOT / "FTS Server" / "data" / "atwi_models.json"
 ATWI_TASKS = ROOT / "FTS Server" / "data" / "atwi_task_index.json"
-TRACK_CSV = Path(
+# CSV vet bay da giai ma tu cat062_20nov26.pcap. Mac dinh tro toi scratchpad
+# cua phien da sinh ra no -- thu muc do co the da bi xoa; khi can chay lai,
+# giai ma lai pcap roi dat bien moi truong CAT062_TRACKS tro toi ban moi.
+TRACK_CSV = Path(os.environ.get(
+    "CAT062_TRACKS",
     r"C:/Users/trunglq/AppData/Local/Temp/claude/D--Coding-D---n-FTS-WebFTS-v4/"
     r"1c74b732-eedf-40e6-9e64-71071fab81b1/scratchpad/cat062/tracks_20261120_full.csv"
-)
+))
 OUT_JSON = HERE / "sector_atwi_24h_result.json"
 
 WINDOW_SEC = 300.0
