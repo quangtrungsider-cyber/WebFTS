@@ -39,8 +39,10 @@ _spec.loader.exec_module(T)
     [
         ("pos-vvts-app-arr-ec", {"ha"}),
         ("pos-vvts-app-arr-plc", {"ha"}),
-        ("pos-vvts-app-tmc-ec", {"cat"}),
-        ("pos-vvts-app-tmc-plc", {"cat"}),
+        # TMC nhận 100 % luồng ĐI **và** luồng ĐẾN vòng ngoài rồi mới bàn sang
+        # ARR — `chia_tai.TMC` trong app_tmc_arr_rules_vvts_vvnb.json.
+        ("pos-vvts-app-tmc-ec", {"cat", "ha"}),
+        ("pos-vvts-app-tmc-plc", {"cat", "ha"}),
         ("pos-vvts-twr-ec", {"cat", "ha"}),
         ("pos-vvts-gcu", {"cat", "ha"}),
         ("pos-vvcs-ctr-ec", {"cat", "ha"}),
@@ -50,8 +52,41 @@ def test_chieu_phu_trach(ma: str, mong_doi: set[str]) -> None:
     assert T.chieu_phu_trach(ma) == frozenset(mong_doi)
 
 
+def test_tmc_khong_duoc_coi_la_chi_luong_di() -> None:
+    """Bản nháp đầu đặt `tmc → chỉ lượt cất`, TỰ BỊA trong khi đặc tả đã có sẵn.
+
+    `FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json` khoá `chia_tai.TMC` ghi
+    `luong_di_phan_tram: 100` **và** nhiệm vụ "Luồng đến vòng ngoài và bay chờ",
+    bàn sang ARR ~7 NM trước ranh giới (VVTS) / tại BISAX-SUBUP ≥6.000 ft (VVNB).
+    Một chuyến ĐẾN vì thế đi qua TMC rồi mới tới ARR — đếm ở cả hai đơn vị.
+
+    Bài kiểm này đọc thẳng tệp đặc tả, nên đặc tả đổi thì nó đổi theo.
+    """
+    tep = os.path.join(GOC, "FTS Server", "data",
+                       "app_tmc_arr_rules_vvts_vvnb.json")
+    if not os.path.exists(tep):
+        pytest.skip(f"chưa có {tep}")
+    spec = T.nap_json(tep)
+    for icao in ("VVTS", "VVNB"):
+        tmc = spec[icao]["chia_tai"]["TMC"]
+        assert tmc["luong_di_phan_tram"] == 100, icao
+        assert any("den vong ngoai" in n.lower() or "đến vòng ngoài" in n.lower()
+                   for n in tmc["nhiem_vu"]), (
+            f"{icao}: đặc tả không còn nói TMC lo luồng đến vòng ngoài —"
+            " đọc lại chia_tai trước khi đổi chieu_phu_trach()"
+        )
+        assert spec[icao]["chia_tai"]["ARR"]["luong"] == "den", icao
+    assert T.chieu_phu_trach("pos-vvts-app-tmc-ec") == frozenset({"cat", "ha"})
+    assert T.chieu_phu_trach("pos-vvnb-app-arr-ec") == frozenset({"ha"})
+
+
 def test_arr_va_tmc_khong_duoc_ra_so_y_het_nhau() -> None:
-    """Lỗi của bản nháp đầu: cả hai cùng nhận toàn bộ lượt của sân."""
+    """Lỗi của bản nháp đầu: cả hai cùng nhận toàn bộ lượt của sân.
+
+    Theo `chia_tai`, ARR chỉ lo luồng đến còn TMC lo cả hai chiều — nên hai vị
+    trí vẫn phải ra số KHÁC nhau, chỉ là khác theo đúng đặc tả: 1 chuyến đi +
+    2 chuyến đến thì ARR = 2, TMC = 3.
+    """
     chuyen_bay = [
         {
             "nguon": "cat_ha",
@@ -110,8 +145,8 @@ def test_arr_va_tmc_khong_duoc_ra_so_y_het_nhau() -> None:
         300.0,
     )
     theo_ma = {r["vi_tri"]: r for r in tong_hop}
-    assert theo_ma["pos-vvts-app-arr-ec"]["so_luot"] == 2
-    assert theo_ma["pos-vvts-app-tmc-ec"]["so_luot"] == 1
+    assert theo_ma["pos-vvts-app-arr-ec"]["so_luot"] == 2, "ARR: chỉ 2 lượt đến"
+    assert theo_ma["pos-vvts-app-tmc-ec"]["so_luot"] == 3, "TMC: cả 3 lượt"
     assert (
         theo_ma["pos-vvts-app-arr-ec"]["tong_giay"]
         != theo_ma["pos-vvts-app-tmc-ec"]["tong_giay"]
@@ -349,6 +384,37 @@ def test_atwi_toan_cuoc_tinh_tren_ca_dai_thoi_gian() -> None:
     assert r["ATWI_tb_percent"] > r["ATWI_toan_cuoc_percent"]
 
 
+def test_mot_ngay_thi_mau_so_la_tron_24_gio() -> None:
+    """Giờ trong kế hoạch bay CÓ THỂ vượt 86.400 s — đuôi qua nửa đêm.
+
+    Quy ước của chính bộ dữ liệu (`quy_uoc.gio_*_utc`): "giây kể từ 00:00 UTC
+    của trường `ngay`; có thể ÂM (hôm trước) hoặc >86400 (hôm sau)". Đo trên
+    ngày đỉnh: 119/2.253 mốc ≥ 86.400, muộn nhất 116.100 s = 32 h 15 m.
+
+    Lấy dải QUAN SÁT làm mẫu số thì một ngày hoá 388 cửa sổ (32,3 h) với 8 giờ
+    cuối gần như rỗng → con số toàn cuộc bị loãng và không so được với bản chạy
+    track-based. Lượt ở phần đuôi vẫn phải vào TỬ SỐ.
+    """
+    import collections
+
+    # cửa sổ 300 ≈ 25 h kể từ 00:00 — tức phần đuôi qua nửa đêm
+    dem = {("VVTS", "cat"): collections.Counter({0: 60, 300: 40})}
+    vi_tri = [{"id": "pos-vvts-twr-ec", "icao": "VVTS", "atcoCount": 1,
+               "taskCodes": ["SURV_SCAN"]}]
+    args = (dem, vi_tri, {"TWR": {}}, {"SURV_SCAN": 4.0},
+            {"availableSecondsPerAtcoPerHour": 3600}, 300.0)
+
+    mot_ngay, _, _ = T.tinh(*args, mot_ngay=True)
+    ca_dai, _, _ = T.tinh(*args, mot_ngay=False)
+    assert mot_ngay[0]["so_cua_so_toan_cuoc"] == 288, "24 h / 300 s = 288"
+    assert ca_dai[0]["so_cua_so_toan_cuoc"] == 301, "dải quan sát 0..300"
+    assert mot_ngay[0]["so_cua_so_quan_sat"] == 301, "dải quan sát vẫn phải ghi lại"
+    # lượt ở cửa sổ 300 (ngoài 24 h) vẫn được tính vào tử số
+    assert mot_ngay[0]["tong_giay"] == pytest.approx(100 * 4.0)
+    assert mot_ngay[0]["so_luot"] == 100
+    assert mot_ngay[0]["ATWI_toan_cuoc_percent"] > ca_dai[0]["ATWI_toan_cuoc_percent"]
+
+
 def test_hai_tac_vu_giam_sat_khong_lay_suat_thoai() -> None:
     """SURV_SCAN / TRAFFIC_COUNT_MONITOR = 1 lần mỗi tàu bay mỗi cửa sổ.
 
@@ -401,10 +467,18 @@ def test_tac_vu_can_quy_dao_khong_duoc_bia() -> None:
 
 
 def test_doi_chung_chi_ra_vi_tri_truoc_day_bang_0() -> None:
-    """Phép đối chứng là thứ cho thấy nguồn thoại thay đổi gì.
+    """Phép đối chứng cho thấy phần tải nào PHỤ THUỘC HOÀN TOÀN vào nguồn thoại.
 
-    Vị trí GCU khai đúng một mã `AIRPORT_SURFACE_FEEDBACK`, mã mà engine không
-    bao giờ sinh ra — nên không có nguồn thoại thì nó chấm đúng 0.
+    ⚠ KHÔNG phải danh sách vị trí bị tính sai. Trên đường track-based, số 0 của
+    GCU là ĐÚNG và đang được khoá: `test_gcu_bang_0_vi_chua_mo_phong_pha_lan`
+    (*"kịch bản chưa mô phỏng lăn → đúng bằng 0, KHÔNG phải lỗi dữ liệu"*) và
+    `test_tac_vu_khong_co_trong_kich_ban_phai_bang_0` (*"không được BỊA tải cho
+    thời tiết/quân sự/suy giảm/mặt đất"*), cả hai ở
+    `tests/test_atwi_tsn_lt_48chuyen.py`.
+
+    Hai đường trả lời hai câu khác nhau — xem docstring đầu
+    `FTS Server/tools/tai_vi_tri_tu_ke_hoach_bay.py`. Vì thế tuyệt đối không đấu
+    suất thoại vào đường track-based.
     """
     import collections
 
@@ -430,6 +504,31 @@ def test_doi_chung_chi_ra_vi_tri_truoc_day_bang_0() -> None:
     assert dc["so_vi_tri_truoc_day_bang_0"] == 1
     assert dc["vi_tri_truoc_day_bang_0"] == ["pos-vvts-gcu"]
     assert tong_hop[0]["tong_giay"] == pytest.approx(4 * 6.0 * 16.0)
+    assert "KHÔNG phải vị trí bị tính sai" in dc["khong_phai_danh_sach_loi"]
+
+
+def test_khong_duoc_dau_suat_thoai_vao_duong_track() -> None:
+    """Ràng buộc KIẾN TRÚC, không phải khuyến nghị.
+
+    `tests/test_atwi_tsn_lt_48chuyen.py::test_tac_vu_khong_co_trong_kich_ban_phai_bang_0`
+    bắt buộc WEATHER_DEVIATION / MILITARY_COORD / SYSTEM_DEGRADED /
+    AIRPORT_SURFACE_FEEDBACK **bằng 0** ở mọi cửa sổ của bản chạy theo vết, với
+    lý do nguyên văn *"Không được BỊA tải cho thời tiết/quân sự/suy giảm/mặt
+    đất"*. Đổ suất thoại vào đó chính là việc bị cấm.
+
+    Bài kiểm này đỏ nếu phép khoá bên kia biến mất — khi đó phải đọc lại chứ
+    đừng coi là đã được phép đấu nguồn.
+    """
+    tep = os.path.join(GOC, "tests", "test_atwi_tsn_lt_48chuyen.py")
+    if not os.path.exists(tep):
+        pytest.skip(f"chưa có {tep}")
+    with open(tep, encoding="utf-8") as f:
+        nguon = f.read()
+    assert "def test_tac_vu_khong_co_trong_kich_ban_phai_bang_0" in nguon
+    assert "def test_gcu_bang_0_vi_chua_mo_phong_pha_lan" in nguon
+    for ma in ("WEATHER_DEVIATION", "MILITARY_COORD", "SYSTEM_DEGRADED",
+               "AIRPORT_SURFACE_FEEDBACK"):
+        assert ma in nguon, f"{ma} không còn bị khoá về 0 ở đường track-based"
 
 
 def test_doi_chieu_track_tra_ve_none_khi_thieu_tep() -> None:
@@ -438,11 +537,30 @@ def test_doi_chieu_track_tra_ve_none_khi_thieu_tep() -> None:
 
 
 def test_phat_hien_cap_ec_plc_trung_task_codes() -> None:
-    """Cặp EC/PLC khai trùng khít thì phép tách chỉ có trên tên.
+    """Hàm chỉ LIỆT KÊ cặp trùng khít — KHÔNG được gán nhãn lỗi.
 
-    Đo được trên dữ liệu thật: 16/38 cặp trùng khít, tất cả là sân lẻ `-ctr-`,
-    cả hai vị trí nhận đủ 14 mã nên cùng một việc tính hai lần và hai vị trí
-    luôn ra số y hệt nhau (cả bộ track-based cũng vậy: VVDB 17,6 cho cả hai).
+    ⚠ KẾT LUẬN ĐẦU TIÊN Ở ĐÂY LÀ SAI, và đã suýt làm hỏng dữ liệu. Bản đầu gọi
+    16/38 cặp trùng khít là "lỗi dữ liệu, cùng một việc tính hai lần". Thực tế:
+
+    * **15/16 cặp là CỐ Ý.** Ở đài kiểm soát tại sân nhỏ (nhóm `SAN_LE`, 15 sân),
+      công việc EC và PLC NHƯ NHAU — người dùng chốt 24/12/2026 — và điều đó đã
+      được khoá sẵn bởi
+      `tests/test_atwi_vi_tri_ksvkl.py::test_san_le_ec_va_plc_cung_bo_ma_tac_vu`.
+      Hai vị trí ra số y hệt nhau ở các sân đó là ĐÚNG THIẾT KẾ. Phiên Virtual
+      ATC đã thử tách 32 vị trí theo kết luận sai ấy → **17 bài đỏ**, phải hoàn
+      tác sạch.
+    * **Cặp thứ 16** (`pos-vvci-app-phankhu-ec/plc`, 13 mã) đúng là lệch, nhưng
+      cũng **đã ghi nhận từ trước** trong `LECH_VAI_DA_BIET` của chính tệp test
+      ấy, kèm lý do chưa sửa. Nghĩa là phát hiện này **không thêm thông tin mới**
+      cho dự án.
+
+    Gốc của sai lầm: **xác minh được CON SỐ rồi coi như đã xác minh cả KẾT LUẬN.**
+    16/38 là đúng; "đó là lỗi" thì chưa ai kiểm. Cách kiểm rẻ nhất có sẵn: chạy
+    bộ test TRƯỚC khi sửa dữ liệu — bộ test là nơi ghi ý định thiết kế.
+
+    Vẫn giữ một chi tiết kỹ thuật đúng: phải so BẰNG NHAU giữa hai vị trí trong
+    cặp, đừng so với một con số cố định — cặp Cát Bi có 13 mã nên phép kiểm kiểu
+    "ôm đủ 14 mã" sẽ sót nó.
     """
     ds = [
         {"id": "pos-x-ctr-ec", "taskCodes": ["SURV_SCAN", "HANDOFF_COORD"]},
@@ -454,6 +572,30 @@ def test_phat_hien_cap_ec_plc_trung_task_codes() -> None:
     assert kq["tong_so_cap_ec_plc"] == 2
     assert kq["so_cap_trung_khit"] == 1
     assert kq["cap_trung_khit"][0]["ec"] == "pos-x-ctr-ec"
+    # Không được gán nhãn lỗi, và phải trỏ về nơi phân định thật
+    assert "KHÔNG phải danh sách lỗi" in kq["y_nghia"]
+    assert "test_atwi_vi_tri_ksvkl" in kq["nguon_phan_dinh"]
+
+
+def test_trung_task_codes_o_san_le_la_co_y_va_da_co_test_khoa() -> None:
+    """Chốt lại rằng trùng mã ở sân lẻ là CỐ Ý, không phải lỗi.
+
+    Bài kiểm này đọc thẳng tệp test giữ ý định thiết kế, nên nếu ai đó xoá phép
+    khoá bên đó thì ở đây đỏ theo — thay vì lại có người kết luận "lỗi dữ liệu"
+    một lần nữa rồi đi sửa `atwi_positions.json`.
+    """
+    tep = os.path.join(GOC, "tests", "test_atwi_vi_tri_ksvkl.py")
+    if not os.path.exists(tep):
+        pytest.skip(f"chưa có {tep}")
+    with open(tep, encoding="utf-8") as f:
+        nguon = f.read()
+    assert "def test_san_le_ec_va_plc_cung_bo_ma_tac_vu" in nguon, (
+        "phép khoá 'sân lẻ EC và PLC cùng bộ mã' đã biến mất — trước khi coi"
+        " trùng mã là lỗi, phải tra lại quy định 24/12/2026"
+    )
+    assert "LECH_VAI_DA_BIET" in nguon, (
+        "danh sách lệch ĐÃ GHI NHẬN biến mất — Cát Bi / Phú Quốc nằm trong đó"
+    )
 
 
 def test_cap_ec_plc_task_codes_rong_khong_tinh_la_trung() -> None:

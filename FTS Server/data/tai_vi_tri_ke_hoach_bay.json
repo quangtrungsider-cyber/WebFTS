@@ -46,7 +46,7 @@
   "Mỗi lần cất/hạ được gán vào cửa sổ chứa GIỜ TẠI ĐƯỜNG CHC. Thực tế GCU bận trước đó (lăn ra) và APP bận sau đó (tiếp cận); độ lệch này chưa hiệu chỉnh vì chưa có số liệu thời gian lăn đo được.",
   "Nhóm quá cảnh (38.692 bản ghi) KHÔNG được tính: không sinh lần cất/hạ nào, và `gio_vao_fir`/`gio_ra_fir` của QC MN là null nên không đặt được vào phân khu ACC. ⇒ tệp này chỉ phủ vị trí SÂN BAY.",
   "Dữ liệu tên tệp ghi 11.2025, người dùng chỉ định coi như 11/2026 — giả định khai thác, đi kèm mọi số rút ra từ đây.",
-  "PHÁT HIỆN VỀ BẢN CHẠY TRACK-BASED, không phải về tệp này: trong `results/atwi_thang11/*/atwi_chi_so_thanh_phan.json`, hai vị trí `app-arr-*` và `app-tmc-*` của cùng một sân luôn ra SỐ Y HỆT NHAU (VVTS 253,51/69,0 cả hai) — bên đó cũng chưa tách luồng đến và luồng đi. Tệp này tách theo chiều cất/hạ nên hai vị trí ra số khác nhau; chênh lệch giữa hai bộ ở cặp vị trí này KHÔNG phải sai số."
+  "VỀ CẶP `app-arr` / `app-tmc` RA SỐ Y HỆT NHAU Ở BẢN TRACK-BASED (VVTS 253,51/69,0 cả hai): đó là HẠN CHẾ ĐÃ GHI NHẬN, không phải sót. `tests/test_atwi_tsn_lt_48chuyen.py` có `test_vi_tri_dung_chung_vung_phai_canh_bao` bắt buộc cả bốn vị trí mang ghi chú 'CẬN TRÊN' vì hai phân khu đo trên CÙNG vùng 40 NM, và `test_arr_va_tmc_do_tren_cung_vung` ghim chính sự trùng số đó. Lý do: cộng hai con số lại sẽ kết luận sai về tổng tải APP TSN. Tệp này tách theo chiều cất/hạ theo `app_tmc_arr_rules_vvts_vvnb.json` nên ra số khác nhau — chênh lệch giữa hai bộ ở cặp này KHÔNG phải sai số của bên nào."
  ],
  "khong_do_duoc_tu_ke_hoach_bay": [
   "CONFLICT_CHECK",
@@ -227,6 +227,7 @@
  ],
  "doi_chung_khong_co_thoai": {
   "y_nghia": "Cột `giay_khi_khong_co_thoai` chỉ giữ hai tác vụ giám sát mà hàm sản phẩm tính theo số tàu bay. Mọi tác vụ còn lại của vị trí đều phải chờ nguồn thoại (hoặc nhật ký engine) mới khác 0.",
+  "khong_phai_danh_sach_loi": "Vị trí ở `vi_tri_truoc_day_bang_0` KHÔNG phải vị trí bị tính sai. Trên đường track-based, số 0 của chúng là ĐÚNG và đang được khoá bởi `tests/test_atwi_tsn_lt_48chuyen.py` — `test_tac_vu_khong_co_trong_kich_ban_phai_bang_0` (cấm bịa tải cho thời tiết/quân sự/suy giảm/mặt đất) và `test_gcu_bang_0_vi_chua_mo_phong_pha_lan`. Cột này chỉ cho biết phần tải nào của vị trí PHỤ THUỘC HOÀN TOÀN vào nguồn thoại, tức chỗ con số mềm nhất — đọc kèm `he_so_phong_dai` và các mục `han_che`.",
   "so_vi_tri_truoc_day_bang_0": 8,
   "vi_tri_truoc_day_bang_0": [
    "pos-vvts-gcu",
@@ -254,6 +255,22 @@
     "giay_khi_khong_co_thoai": 2728.0,
     "giay_khi_co_thoai": 119435.9,
     "ty_le_phan_khong_thoai": 2.3
+   },
+   {
+    "vi_tri": "pos-vvts-app-tmc-ec",
+    "loai_ban": "APP",
+    "vai_tro": "EC",
+    "giay_khi_khong_co_thoai": 2996.0,
+    "giay_khi_co_thoai": 101444.6,
+    "ty_le_phan_khong_thoai": 3.0
+   },
+   {
+    "vi_tri": "pos-vvnb-app-tmc-ec",
+    "loai_ban": "APP",
+    "vai_tro": "EC",
+    "giay_khi_khong_co_thoai": 2728.0,
+    "giay_khi_co_thoai": 92370.1,
+    "ty_le_phan_khong_thoai": 3.0
    },
    {
     "vi_tri": "pos-vvdn-twr-ec",
@@ -320,27 +337,11 @@
     "ty_le_phan_khong_thoai": 3.0
    },
    {
-    "vi_tri": "pos-vvts-app-tmc-ec",
-    "loai_ban": "APP",
-    "vai_tro": "EC",
-    "giay_khi_khong_co_thoai": 1492.0,
-    "giay_khi_co_thoai": 50519.1,
-    "ty_le_phan_khong_thoai": 3.0
-   },
-   {
     "vi_tri": "pos-vvnb-app-arr-ec",
     "loai_ban": "APP",
     "vai_tro": "EC",
     "giay_khi_khong_co_thoai": 1360.0,
     "giay_khi_co_thoai": 46049.6,
-    "ty_le_phan_khong_thoai": 3.0
-   },
-   {
-    "vi_tri": "pos-vvnb-app-tmc-ec",
-    "loai_ban": "APP",
-    "vai_tro": "EC",
-    "giay_khi_khong_co_thoai": 1368.0,
-    "giay_khi_co_thoai": 46320.5,
     "ty_le_phan_khong_thoai": 3.0
    },
    {
@@ -608,6 +609,14 @@
     "ty_le_phan_khong_thoai": 3.8
    },
    {
+    "vi_tri": "pos-vvts-app-tmc-plc",
+    "loai_ban": "APP",
+    "vai_tro": "PLC",
+    "giay_khi_khong_co_thoai": 3745.0,
+    "giay_khi_co_thoai": 32806.2,
+    "ty_le_phan_khong_thoai": 11.4
+   },
+   {
     "vi_tri": "pos-vvnb-app-plc",
     "loai_ban": "APP",
     "vai_tro": "PLC",
@@ -680,14 +689,6 @@
     "ty_le_phan_khong_thoai": 11.4
    },
    {
-    "vi_tri": "pos-vvts-app-tmc-plc",
-    "loai_ban": "APP",
-    "vai_tro": "PLC",
-    "giay_khi_khong_co_thoai": 1865.0,
-    "giay_khi_co_thoai": 16337.4,
-    "ty_le_phan_khong_thoai": 11.4
-   },
-   {
     "vi_tri": "pos-vvcr-twr-plc",
     "loai_ban": "TWR",
     "vai_tro": "PLC",
@@ -738,7 +739,8 @@
   ]
  },
  "cap_ec_plc_trung_task_codes": {
-  "y_nghia": "Cặp EC/PLC khai taskCodes trùng khít thì phép tách chỉ có trên tên: cùng một việc tính hai lần, và hai vị trí luôn ra số y hệt nhau.",
+  "y_nghia": "LIỆT KÊ, KHÔNG phải danh sách lỗi. Ở đài kiểm soát tại sân nhỏ (nhóm SAN_LE), công việc EC và PLC NHƯ NHAU — người dùng chốt 24/12/2026 — nên trùng bộ mã là CỐ Ý và hai vị trí ra số y hệt nhau là đúng thiết kế.",
+  "nguon_phan_dinh": "tests/test_atwi_vi_tri_ksvkl.py — `SAN_LE` + `test_san_le_ec_va_plc_cung_bo_ma_tac_vu` (cố ý) và `LECH_VAI_DA_BIET` (lệch đã ghi nhận, chưa sửa vì sẽ lệch số so với báo cáo đã phát hành). Đừng chép hai danh sách đó sang đây.",
   "tong_so_cap_ec_plc": 38,
   "so_cap_trung_khit": 16,
   "cap_trung_khit": [
@@ -843,7 +845,7 @@
    "ty_le_trung_vi": 1.95,
    "ty_le_thap_nhat": 0.53,
    "ty_le_cao_nhat": 12.41,
-   "so_vi_tri_trong_khoang_25_percent": 6,
+   "so_vi_tri_trong_khoang_25_percent": 9,
    "doc_nhu_the_nao": "Khớp tốt ở các vị trí BẬN NHẤT (sân lớn, cả hai bên đều nhiều dữ liệu), lệch mạnh ở sân lẻ — ở đó bản track chỉ đếm mẫu nằm TRONG vùng CTR nên nhiều chuyến chỉ bay qua thì không tính, còn tệp này đếm mọi chuyến có lịch cất/hạ. ⇒ con số tuyệt đối của tệp này CHƯA được kiểm chứng ngoài nhóm sân lớn."
   },
   "chi_tiet": [
@@ -853,8 +855,17 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 291.88,
     "track_dinh": 276.1,
-    "ke_hoach_bay_toan_cuoc": 112.69,
+    "ke_hoach_bay_toan_cuoc": 151.82,
     "track_toan_cuoc": 76.99
+   },
+   {
+    "vi_tri": "pos-vvts-app-tmc-ec",
+    "loai_ban": "APP",
+    "vai_tro": "EC",
+    "ke_hoach_bay_dinh": 225.73,
+    "track_dinh": 253.51,
+    "ke_hoach_bay_toan_cuoc": 117.41,
+    "track_toan_cuoc": 68.97
    },
    {
     "vi_tri": "pos-vvts-app-arr-ec",
@@ -862,16 +873,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 135.44,
     "track_dinh": 253.51,
-    "ke_hoach_bay_toan_cuoc": 43.75,
-    "track_toan_cuoc": 68.97
-   },
-   {
-    "vi_tri": "pos-vvts-app-tmc-ec",
-    "loai_ban": "APP",
-    "vai_tro": "EC",
-    "ke_hoach_bay_dinh": 135.44,
-    "track_dinh": 253.51,
-    "ke_hoach_bay_toan_cuoc": 43.4,
+    "ke_hoach_bay_toan_cuoc": 58.94,
     "track_toan_cuoc": 68.97
    },
    {
@@ -880,8 +882,17 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 291.88,
     "track_dinh": 240.56,
-    "ke_hoach_bay_toan_cuoc": 102.61,
+    "ke_hoach_bay_toan_cuoc": 138.24,
     "track_toan_cuoc": 63.02
+   },
+   {
+    "vi_tri": "pos-vvnb-app-tmc-ec",
+    "loai_ban": "APP",
+    "vai_tro": "EC",
+    "ke_hoach_bay_dinh": 225.73,
+    "track_dinh": 218.24,
+    "ke_hoach_bay_toan_cuoc": 106.91,
+    "track_toan_cuoc": 56.09
    },
    {
     "vi_tri": "pos-vvnb-app-arr-ec",
@@ -889,16 +900,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 135.44,
     "track_dinh": 218.24,
-    "ke_hoach_bay_toan_cuoc": 39.56,
-    "track_toan_cuoc": 56.09
-   },
-   {
-    "vi_tri": "pos-vvnb-app-tmc-ec",
-    "loai_ban": "APP",
-    "vai_tro": "EC",
-    "ke_hoach_bay_dinh": 135.44,
-    "track_dinh": 218.24,
-    "ke_hoach_bay_toan_cuoc": 39.79,
+    "ke_hoach_bay_toan_cuoc": 53.3,
     "track_toan_cuoc": 56.09
    },
    {
@@ -907,7 +909,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 175.13,
     "track_dinh": 78.45,
-    "ke_hoach_bay_toan_cuoc": 38.06,
+    "ke_hoach_bay_toan_cuoc": 51.28,
     "track_toan_cuoc": 19.14
    },
    {
@@ -916,7 +918,16 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 102.44,
     "track_dinh": 73.5,
-    "ke_hoach_bay_toan_cuoc": 39.55,
+    "ke_hoach_bay_toan_cuoc": 53.28,
+    "track_toan_cuoc": 20.97
+   },
+   {
+    "vi_tri": "pos-vvts-app-tmc-plc",
+    "loai_ban": "APP",
+    "vai_tro": "PLC",
+    "ke_hoach_bay_dinh": 73.0,
+    "track_dinh": 73.5,
+    "ke_hoach_bay_toan_cuoc": 37.97,
     "track_toan_cuoc": 20.97
    },
    {
@@ -925,16 +936,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 43.8,
     "track_dinh": 73.5,
-    "ke_hoach_bay_toan_cuoc": 14.15,
-    "track_toan_cuoc": 20.97
-   },
-   {
-    "vi_tri": "pos-vvts-app-tmc-plc",
-    "loai_ban": "APP",
-    "vai_tro": "PLC",
-    "ke_hoach_bay_dinh": 43.8,
-    "track_dinh": 73.5,
-    "ke_hoach_bay_toan_cuoc": 14.04,
+    "ke_hoach_bay_toan_cuoc": 19.06,
     "track_toan_cuoc": 20.97
    },
    {
@@ -943,7 +945,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 135.44,
     "track_dinh": 71.82,
-    "ke_hoach_bay_toan_cuoc": 29.44,
+    "ke_hoach_bay_toan_cuoc": 39.66,
     "track_toan_cuoc": 15.14
    },
    {
@@ -952,7 +954,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 65.48,
-    "ke_hoach_bay_toan_cuoc": 6.71,
+    "ke_hoach_bay_toan_cuoc": 9.04,
     "track_toan_cuoc": 2.74
    },
    {
@@ -961,7 +963,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 65.48,
-    "ke_hoach_bay_toan_cuoc": 6.71,
+    "ke_hoach_bay_toan_cuoc": 9.04,
     "track_toan_cuoc": 2.74
    },
    {
@@ -970,7 +972,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 102.44,
     "track_dinh": 64.07,
-    "ke_hoach_bay_toan_cuoc": 36.01,
+    "ke_hoach_bay_toan_cuoc": 48.52,
     "track_toan_cuoc": 14.93
    },
    {
@@ -979,7 +981,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 73.0,
     "track_dinh": 64.07,
-    "ke_hoach_bay_toan_cuoc": 25.66,
+    "ke_hoach_bay_toan_cuoc": 34.57,
     "track_toan_cuoc": 14.93
    },
    {
@@ -988,7 +990,7 @@
     "vai_tro": "don",
     "ke_hoach_bay_dinh": 168.44,
     "track_dinh": 59.01,
-    "ke_hoach_bay_toan_cuoc": 24.02,
+    "ke_hoach_bay_toan_cuoc": 32.36,
     "track_toan_cuoc": 8.19
    },
    {
@@ -997,7 +999,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 116.75,
     "track_dinh": 51.23,
-    "ke_hoach_bay_toan_cuoc": 15.95,
+    "ke_hoach_bay_toan_cuoc": 21.49,
     "track_toan_cuoc": 8.83
    },
    {
@@ -1006,7 +1008,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 51.16,
-    "ke_hoach_bay_toan_cuoc": 9.15,
+    "ke_hoach_bay_toan_cuoc": 12.32,
     "track_toan_cuoc": 4.12
    },
    {
@@ -1015,7 +1017,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 51.16,
-    "ke_hoach_bay_toan_cuoc": 9.15,
+    "ke_hoach_bay_toan_cuoc": 12.32,
     "track_toan_cuoc": 4.12
    },
    {
@@ -1024,7 +1026,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 90.29,
     "track_dinh": 44.87,
-    "ke_hoach_bay_toan_cuoc": 12.33,
+    "ke_hoach_bay_toan_cuoc": 16.62,
     "track_toan_cuoc": 6.05
    },
    {
@@ -1033,7 +1035,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 43.26,
-    "ke_hoach_bay_toan_cuoc": 5.69,
+    "ke_hoach_bay_toan_cuoc": 7.67,
     "track_toan_cuoc": 2.71
    },
    {
@@ -1042,7 +1044,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 43.26,
-    "ke_hoach_bay_toan_cuoc": 5.69,
+    "ke_hoach_bay_toan_cuoc": 7.67,
     "track_toan_cuoc": 2.71
    },
    {
@@ -1051,7 +1053,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 64.07,
     "track_dinh": 41.1,
-    "ke_hoach_bay_toan_cuoc": 6.6,
+    "ke_hoach_bay_toan_cuoc": 8.9,
     "track_toan_cuoc": 7.93
    },
    {
@@ -1060,7 +1062,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 64.07,
     "track_dinh": 41.1,
-    "ke_hoach_bay_toan_cuoc": 6.6,
+    "ke_hoach_bay_toan_cuoc": 8.9,
     "track_toan_cuoc": 7.93
    },
    {
@@ -1069,7 +1071,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 40.51,
-    "ke_hoach_bay_toan_cuoc": 2.24,
+    "ke_hoach_bay_toan_cuoc": 3.01,
     "track_toan_cuoc": 0.94
    },
    {
@@ -1078,7 +1080,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 40.51,
-    "ke_hoach_bay_toan_cuoc": 2.24,
+    "ke_hoach_bay_toan_cuoc": 3.01,
     "track_toan_cuoc": 0.94
    },
    {
@@ -1087,7 +1089,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 40.51,
-    "ke_hoach_bay_toan_cuoc": 5.69,
+    "ke_hoach_bay_toan_cuoc": 7.67,
     "track_toan_cuoc": 2.34
    },
    {
@@ -1096,7 +1098,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 40.51,
-    "ke_hoach_bay_toan_cuoc": 5.69,
+    "ke_hoach_bay_toan_cuoc": 7.67,
     "track_toan_cuoc": 2.34
    },
    {
@@ -1105,7 +1107,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 157.73,
     "track_dinh": 39.14,
-    "ke_hoach_bay_toan_cuoc": 3.46,
+    "ke_hoach_bay_toan_cuoc": 4.66,
     "track_toan_cuoc": 1.4
    },
    {
@@ -1114,7 +1116,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 157.73,
     "track_dinh": 39.14,
-    "ke_hoach_bay_toan_cuoc": 3.46,
+    "ke_hoach_bay_toan_cuoc": 4.66,
     "track_toan_cuoc": 1.4
    },
    {
@@ -1123,7 +1125,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 35.36,
-    "ke_hoach_bay_toan_cuoc": 0.81,
+    "ke_hoach_bay_toan_cuoc": 1.1,
     "track_toan_cuoc": 0.3
    },
    {
@@ -1132,7 +1134,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 35.36,
-    "ke_hoach_bay_toan_cuoc": 0.81,
+    "ke_hoach_bay_toan_cuoc": 1.1,
     "track_toan_cuoc": 0.3
    },
    {
@@ -1141,7 +1143,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 58.38,
     "track_dinh": 34.83,
-    "ke_hoach_bay_toan_cuoc": 6.02,
+    "ke_hoach_bay_toan_cuoc": 8.11,
     "track_toan_cuoc": 6.13
    },
    {
@@ -1150,7 +1152,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 34.13,
-    "ke_hoach_bay_toan_cuoc": 2.03,
+    "ke_hoach_bay_toan_cuoc": 2.74,
     "track_toan_cuoc": 3.03
    },
    {
@@ -1159,7 +1161,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 34.13,
-    "ke_hoach_bay_toan_cuoc": 2.03,
+    "ke_hoach_bay_toan_cuoc": 2.74,
     "track_toan_cuoc": 3.03
    },
    {
@@ -1168,7 +1170,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 33.99,
-    "ke_hoach_bay_toan_cuoc": 4.07,
+    "ke_hoach_bay_toan_cuoc": 5.48,
     "track_toan_cuoc": 1.65
    },
    {
@@ -1177,7 +1179,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 33.99,
-    "ke_hoach_bay_toan_cuoc": 4.07,
+    "ke_hoach_bay_toan_cuoc": 5.48,
     "track_toan_cuoc": 1.65
    },
    {
@@ -1186,7 +1188,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 31.24,
-    "ke_hoach_bay_toan_cuoc": 3.05,
+    "ke_hoach_bay_toan_cuoc": 4.11,
     "track_toan_cuoc": 1.66
    },
    {
@@ -1195,7 +1197,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 31.24,
-    "ke_hoach_bay_toan_cuoc": 3.05,
+    "ke_hoach_bay_toan_cuoc": 4.11,
     "track_toan_cuoc": 1.66
    },
    {
@@ -1204,7 +1206,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 29.87,
-    "ke_hoach_bay_toan_cuoc": 2.44,
+    "ke_hoach_bay_toan_cuoc": 3.29,
     "track_toan_cuoc": 2.49
    },
    {
@@ -1213,7 +1215,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 29.87,
-    "ke_hoach_bay_toan_cuoc": 2.44,
+    "ke_hoach_bay_toan_cuoc": 3.29,
     "track_toan_cuoc": 2.49
    },
    {
@@ -1222,7 +1224,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 61.47,
     "track_dinh": 25.09,
-    "ke_hoach_bay_toan_cuoc": 13.36,
+    "ke_hoach_bay_toan_cuoc": 18.0,
     "track_toan_cuoc": 4.7
    },
    {
@@ -1231,7 +1233,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 43.8,
     "track_dinh": 25.09,
-    "ke_hoach_bay_toan_cuoc": 9.52,
+    "ke_hoach_bay_toan_cuoc": 12.83,
     "track_toan_cuoc": 4.7
    },
    {
@@ -1240,7 +1242,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 24.36,
-    "ke_hoach_bay_toan_cuoc": 3.46,
+    "ke_hoach_bay_toan_cuoc": 4.66,
     "track_toan_cuoc": 1.38
    },
    {
@@ -1249,7 +1251,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 24.36,
-    "ke_hoach_bay_toan_cuoc": 3.46,
+    "ke_hoach_bay_toan_cuoc": 4.66,
     "track_toan_cuoc": 1.38
    },
    {
@@ -1258,7 +1260,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 40.98,
     "track_dinh": 22.97,
-    "ke_hoach_bay_toan_cuoc": 5.6,
+    "ke_hoach_bay_toan_cuoc": 7.54,
     "track_toan_cuoc": 1.81
    },
    {
@@ -1267,7 +1269,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 29.2,
     "track_dinh": 22.97,
-    "ke_hoach_bay_toan_cuoc": 3.99,
+    "ke_hoach_bay_toan_cuoc": 5.37,
     "track_toan_cuoc": 1.81
    },
    {
@@ -1276,7 +1278,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 17.59,
-    "ke_hoach_bay_toan_cuoc": 0.41,
+    "ke_hoach_bay_toan_cuoc": 0.55,
     "track_toan_cuoc": 0.16
    },
    {
@@ -1285,7 +1287,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 78.86,
     "track_dinh": 17.59,
-    "ke_hoach_bay_toan_cuoc": 0.41,
+    "ke_hoach_bay_toan_cuoc": 0.55,
     "track_toan_cuoc": 0.16
    },
    {
@@ -1294,7 +1296,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 20.49,
     "track_dinh": 15.67,
-    "ke_hoach_bay_toan_cuoc": 2.11,
+    "ke_hoach_bay_toan_cuoc": 2.85,
     "track_toan_cuoc": 1.8
    },
    {
@@ -1303,7 +1305,7 @@
     "vai_tro": "EC",
     "ke_hoach_bay_dinh": 58.38,
     "track_dinh": 13.53,
-    "ke_hoach_bay_toan_cuoc": 0.45,
+    "ke_hoach_bay_toan_cuoc": 0.61,
     "track_toan_cuoc": 0.11
    },
    {
@@ -1312,7 +1314,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 10.8,
     "track_dinh": 10.6,
-    "ke_hoach_bay_toan_cuoc": 1.54,
+    "ke_hoach_bay_toan_cuoc": 2.07,
     "track_toan_cuoc": 0.7
    },
    {
@@ -1321,7 +1323,7 @@
     "vai_tro": "PLC",
     "ke_hoach_bay_dinh": 20.49,
     "track_dinh": 6.76,
-    "ke_hoach_bay_toan_cuoc": 0.16,
+    "ke_hoach_bay_toan_cuoc": 0.21,
     "track_toan_cuoc": 0.04
    },
    {
@@ -1330,7 +1332,7 @@
     "vai_tro": "don",
     "ke_hoach_bay_dinh": 78.95,
     "track_dinh": 6.36,
-    "ke_hoach_bay_toan_cuoc": 11.26,
+    "ke_hoach_bay_toan_cuoc": 15.17,
     "track_toan_cuoc": 2.9
    },
    {
@@ -1339,7 +1341,7 @@
     "vai_tro": "don",
     "ke_hoach_bay_dinh": 161.49,
     "track_dinh": 0.0,
-    "ke_hoach_bay_toan_cuoc": 62.35,
+    "ke_hoach_bay_toan_cuoc": 84.0,
     "track_toan_cuoc": 0.0
    },
    {
@@ -1348,7 +1350,7 @@
     "vai_tro": "don",
     "ke_hoach_bay_dinh": 161.49,
     "track_dinh": 0.0,
-    "ke_hoach_bay_toan_cuoc": 56.77,
+    "ke_hoach_bay_toan_cuoc": 76.49,
     "track_toan_cuoc": 0.0
    },
    {
@@ -1357,7 +1359,7 @@
     "vai_tro": "don",
     "ke_hoach_bay_dinh": 96.9,
     "track_dinh": 0.0,
-    "ke_hoach_bay_toan_cuoc": 13.82,
+    "ke_hoach_bay_toan_cuoc": 18.62,
     "track_toan_cuoc": 0.0
    },
    {
@@ -1366,7 +1368,7 @@
     "vai_tro": "don",
     "ke_hoach_bay_dinh": 96.9,
     "track_dinh": 0.0,
-    "ke_hoach_bay_toan_cuoc": 21.06,
+    "ke_hoach_bay_toan_cuoc": 28.37,
     "track_toan_cuoc": 0.0
    },
    {
@@ -1375,7 +1377,7 @@
     "vai_tro": "don",
     "ke_hoach_bay_dinh": 64.6,
     "track_dinh": 0.0,
-    "ke_hoach_bay_toan_cuoc": 8.82,
+    "ke_hoach_bay_toan_cuoc": 11.89,
     "track_toan_cuoc": 0.0
    },
    {
@@ -1403,12 +1405,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành TWR (EC)",
-   "ATWI_toan_cuoc_percent": 112.69,
+   "ATWI_toan_cuoc_percent": 151.82,
    "ATWI_tb_percent": 152.88,
    "ATWI_max_percent": 291.88,
    "tong_giay": 131169.4,
    "so_cua_so_co_chuyen": 286,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 749,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -1459,12 +1462,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành TWR (EC)",
-   "ATWI_toan_cuoc_percent": 102.61,
+   "ATWI_toan_cuoc_percent": 138.24,
    "ATWI_tb_percent": 136.81,
    "ATWI_max_percent": 291.88,
    "tong_giay": 119435.9,
    "so_cua_so_co_chuyen": 291,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 682,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -1503,6 +1507,114 @@
    ]
   },
   {
+   "vi_tri": "pos-vvts-app-tmc-ec",
+   "icao": "VVTS",
+   "loai_ban": "APP",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "chieu_phu_trach": [
+    "cat",
+    "ha"
+   ],
+   "suat_lay_tu_ban": "APP",
+   "suat_la_bi_danh": false,
+   "ten": "Vi tri dieu hanh TMC TSN (EC)",
+   "ATWI_toan_cuoc_percent": 117.41,
+   "ATWI_tb_percent": 118.23,
+   "ATWI_max_percent": 225.73,
+   "tong_giay": 101444.6,
+   "so_cua_so_co_chuyen": 286,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
+   "so_luot": 749,
+   "tac_vu": {
+    "ALTITUDE_CHANGE": {
+     "so_lan": 4763.6,
+     "giay": 47636.4,
+     "don_gia": 10.0
+    },
+    "VECTOR_OR_DIRECT": {
+     "so_lan": 2996.0,
+     "giay": 35952.0,
+     "don_gia": 12.0
+    },
+    "WEATHER_DEVIATION": {
+     "so_lan": 599.2,
+     "giay": 11984.0,
+     "don_gia": 20.0
+    },
+    "SURV_SCAN": {
+     "so_lan": 749.0,
+     "giay": 2996.0,
+     "don_gia": 4.0
+    },
+    "SPEED_CONTROL": {
+     "so_lan": 359.5,
+     "giay": 2876.2,
+     "don_gia": 8.0
+    }
+   },
+   "thieu_suat_thoai": [],
+   "khong_do_duoc": [
+    "CONFLICT_CHECK",
+    "STCA_RESPONSE"
+   ]
+  },
+  {
+   "vi_tri": "pos-vvnb-app-tmc-ec",
+   "icao": "VVNB",
+   "loai_ban": "APP",
+   "vai_tro": "EC",
+   "so_ksvkl": 1,
+   "chieu_phu_trach": [
+    "cat",
+    "ha"
+   ],
+   "suat_lay_tu_ban": "APP",
+   "suat_la_bi_danh": false,
+   "ten": "Vi tri dieu hanh TMC Noi Bai (EC)",
+   "ATWI_toan_cuoc_percent": 106.91,
+   "ATWI_tb_percent": 105.81,
+   "ATWI_max_percent": 225.73,
+   "tong_giay": 92370.1,
+   "so_cua_so_co_chuyen": 291,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
+   "so_luot": 682,
+   "tac_vu": {
+    "ALTITUDE_CHANGE": {
+     "so_lan": 4337.5,
+     "giay": 43375.2,
+     "don_gia": 10.0
+    },
+    "VECTOR_OR_DIRECT": {
+     "so_lan": 2728.0,
+     "giay": 32736.0,
+     "don_gia": 12.0
+    },
+    "WEATHER_DEVIATION": {
+     "so_lan": 545.6,
+     "giay": 10912.0,
+     "don_gia": 20.0
+    },
+    "SURV_SCAN": {
+     "so_lan": 682.0,
+     "giay": 2728.0,
+     "don_gia": 4.0
+    },
+    "SPEED_CONTROL": {
+     "so_lan": 327.4,
+     "giay": 2618.9,
+     "don_gia": 8.0
+    }
+   },
+   "thieu_suat_thoai": [],
+   "khong_do_duoc": [
+    "CONFLICT_CHECK",
+    "STCA_RESPONSE"
+   ]
+  },
+  {
    "vi_tri": "pos-vvdn-twr-ec",
    "icao": "VVDN",
    "loai_ban": "TWR",
@@ -1515,12 +1627,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành TWR (EC)",
-   "ATWI_toan_cuoc_percent": 38.06,
+   "ATWI_toan_cuoc_percent": 51.28,
    "ATWI_tb_percent": 83.91,
    "ATWI_max_percent": 175.13,
    "tong_giay": 44306.9,
    "so_cua_so_co_chuyen": 176,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 253,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -1571,12 +1684,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành APP",
-   "ATWI_toan_cuoc_percent": 24.02,
+   "ATWI_toan_cuoc_percent": 32.36,
    "ATWI_tb_percent": 72.25,
    "ATWI_max_percent": 168.44,
    "tong_giay": 27961.0,
    "so_cua_so_co_chuyen": 129,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 166,
    "tac_vu": {
     "ALTITUDE_CHANGE": {
@@ -1636,12 +1750,13 @@
    "suat_lay_tu_ban": "GCU",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành GCU",
-   "ATWI_toan_cuoc_percent": 62.35,
+   "ATWI_toan_cuoc_percent": 84.0,
    "ATWI_tb_percent": 84.59,
    "ATWI_max_percent": 161.49,
    "tong_giay": 72575.1,
    "so_cua_so_co_chuyen": 286,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 749,
    "tac_vu": {
     "AIRPORT_SURFACE_FEEDBACK": {
@@ -1666,12 +1781,13 @@
    "suat_lay_tu_ban": "GCU",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành GCU",
-   "ATWI_toan_cuoc_percent": 56.77,
+   "ATWI_toan_cuoc_percent": 76.49,
    "ATWI_tb_percent": 75.7,
    "ATWI_max_percent": 161.49,
    "tong_giay": 66083.1,
    "so_cua_so_co_chuyen": 291,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 682,
    "tac_vu": {
     "AIRPORT_SURFACE_FEEDBACK": {
@@ -1696,12 +1812,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Thọ Xuân — EC",
-   "ATWI_toan_cuoc_percent": 3.46,
+   "ATWI_toan_cuoc_percent": 4.66,
    "ATWI_tb_percent": 83.79,
    "ATWI_max_percent": 157.73,
    "tong_giay": 4022.1,
    "so_cua_so_co_chuyen": 16,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 17,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -1777,12 +1894,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Thọ Xuân — PLC",
-   "ATWI_toan_cuoc_percent": 3.46,
+   "ATWI_toan_cuoc_percent": 4.66,
    "ATWI_tb_percent": 83.79,
    "ATWI_max_percent": 157.73,
    "tong_giay": 4022.1,
    "so_cua_so_co_chuyen": 16,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 17,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -1858,12 +1976,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành APP (EC)",
-   "ATWI_toan_cuoc_percent": 29.44,
+   "ATWI_toan_cuoc_percent": 39.66,
    "ATWI_tb_percent": 64.9,
    "ATWI_max_percent": 135.44,
    "tong_giay": 34266.3,
    "so_cua_so_co_chuyen": 176,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 253,
    "tac_vu": {
     "ALTITUDE_CHANGE": {
@@ -1910,12 +2029,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Vi tri dieu hanh ARR TSN (EC)",
-   "ATWI_toan_cuoc_percent": 43.75,
+   "ATWI_toan_cuoc_percent": 58.94,
    "ATWI_tb_percent": 69.0,
    "ATWI_max_percent": 135.44,
    "tong_giay": 50925.4,
    "so_cua_so_co_chuyen": 246,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 376,
    "tac_vu": {
     "ALTITUDE_CHANGE": {
@@ -1951,58 +2071,6 @@
    ]
   },
   {
-   "vi_tri": "pos-vvts-app-tmc-ec",
-   "icao": "VVTS",
-   "loai_ban": "APP",
-   "vai_tro": "EC",
-   "so_ksvkl": 1,
-   "chieu_phu_trach": [
-    "cat"
-   ],
-   "suat_lay_tu_ban": "APP",
-   "suat_la_bi_danh": false,
-   "ten": "Vi tri dieu hanh TMC TSN (EC)",
-   "ATWI_toan_cuoc_percent": 43.4,
-   "ATWI_tb_percent": 70.46,
-   "ATWI_max_percent": 135.44,
-   "tong_giay": 50519.1,
-   "so_cua_so_co_chuyen": 239,
-   "so_cua_so_toan_cuoc": 388,
-   "so_luot": 373,
-   "tac_vu": {
-    "ALTITUDE_CHANGE": {
-     "so_lan": 2372.3,
-     "giay": 23722.8,
-     "don_gia": 10.0
-    },
-    "VECTOR_OR_DIRECT": {
-     "so_lan": 1492.0,
-     "giay": 17904.0,
-     "don_gia": 12.0
-    },
-    "WEATHER_DEVIATION": {
-     "so_lan": 298.4,
-     "giay": 5968.0,
-     "don_gia": 20.0
-    },
-    "SURV_SCAN": {
-     "so_lan": 373.0,
-     "giay": 1492.0,
-     "don_gia": 4.0
-    },
-    "SPEED_CONTROL": {
-     "so_lan": 179.0,
-     "giay": 1432.3,
-     "don_gia": 8.0
-    }
-   },
-   "thieu_suat_thoai": [],
-   "khong_do_duoc": [
-    "CONFLICT_CHECK",
-    "STCA_RESPONSE"
-   ]
-  },
-  {
    "vi_tri": "pos-vvnb-app-arr-ec",
    "icao": "VVNB",
    "loai_ban": "APP",
@@ -2014,12 +2082,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Vi tri dieu hanh ARR Noi Bai (EC)",
-   "ATWI_toan_cuoc_percent": 39.56,
+   "ATWI_toan_cuoc_percent": 53.3,
    "ATWI_tb_percent": 65.04,
    "ATWI_max_percent": 135.44,
    "tong_giay": 46049.6,
    "so_cua_so_co_chuyen": 236,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 340,
    "tac_vu": {
     "ALTITUDE_CHANGE": {
@@ -2055,58 +2124,6 @@
    ]
   },
   {
-   "vi_tri": "pos-vvnb-app-tmc-ec",
-   "icao": "VVNB",
-   "loai_ban": "APP",
-   "vai_tro": "EC",
-   "so_ksvkl": 1,
-   "chieu_phu_trach": [
-    "cat"
-   ],
-   "suat_lay_tu_ban": "APP",
-   "suat_la_bi_danh": false,
-   "ten": "Vi tri dieu hanh TMC Noi Bai (EC)",
-   "ATWI_toan_cuoc_percent": 39.79,
-   "ATWI_tb_percent": 68.62,
-   "ATWI_max_percent": 135.44,
-   "tong_giay": 46320.5,
-   "so_cua_so_co_chuyen": 225,
-   "so_cua_so_toan_cuoc": 388,
-   "so_luot": 342,
-   "tac_vu": {
-    "ALTITUDE_CHANGE": {
-     "so_lan": 2175.1,
-     "giay": 21751.2,
-     "don_gia": 10.0
-    },
-    "VECTOR_OR_DIRECT": {
-     "so_lan": 1368.0,
-     "giay": 16416.0,
-     "don_gia": 12.0
-    },
-    "WEATHER_DEVIATION": {
-     "so_lan": 273.6,
-     "giay": 5472.0,
-     "don_gia": 20.0
-    },
-    "SURV_SCAN": {
-     "so_lan": 342.0,
-     "giay": 1368.0,
-     "don_gia": 4.0
-    },
-    "SPEED_CONTROL": {
-     "so_lan": 164.2,
-     "giay": 1313.3,
-     "don_gia": 8.0
-    }
-   },
-   "thieu_suat_thoai": [],
-   "khong_do_duoc": [
-    "CONFLICT_CHECK",
-    "STCA_RESPONSE"
-   ]
-  },
-  {
    "vi_tri": "pos-vvcr-twr-ec",
    "icao": "VVCR",
    "loai_ban": "TWR",
@@ -2119,12 +2136,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành TWR (EC)",
-   "ATWI_toan_cuoc_percent": 15.95,
+   "ATWI_toan_cuoc_percent": 21.49,
    "ATWI_tb_percent": 68.0,
    "ATWI_max_percent": 116.75,
    "tong_giay": 18563.4,
    "so_cua_so_co_chuyen": 91,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 106,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2175,12 +2193,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng TWR (PLC)",
-   "ATWI_toan_cuoc_percent": 39.55,
+   "ATWI_toan_cuoc_percent": 53.28,
    "ATWI_tb_percent": 53.66,
    "ATWI_max_percent": 102.44,
    "tong_giay": 46038.0,
    "so_cua_so_co_chuyen": 286,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 749,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -2225,12 +2244,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng TWR (PLC)",
-   "ATWI_toan_cuoc_percent": 36.01,
+   "ATWI_toan_cuoc_percent": 48.52,
    "ATWI_tb_percent": 48.02,
    "ATWI_max_percent": 102.44,
    "tong_giay": 41919.8,
    "so_cua_so_co_chuyen": 291,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 682,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -2275,12 +2295,13 @@
    "suat_lay_tu_ban": "GCU",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành GCU",
-   "ATWI_toan_cuoc_percent": 13.82,
+   "ATWI_toan_cuoc_percent": 18.62,
    "ATWI_tb_percent": 41.56,
    "ATWI_max_percent": 96.9,
    "tong_giay": 16084.7,
    "so_cua_so_co_chuyen": 129,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 166,
    "tac_vu": {
     "AIRPORT_SURFACE_FEEDBACK": {
@@ -2305,12 +2326,13 @@
    "suat_lay_tu_ban": "GCU",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành GCU",
-   "ATWI_toan_cuoc_percent": 21.06,
+   "ATWI_toan_cuoc_percent": 28.37,
    "ATWI_tb_percent": 46.43,
    "ATWI_max_percent": 96.9,
    "tong_giay": 24514.7,
    "so_cua_so_co_chuyen": 176,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 253,
    "tac_vu": {
     "AIRPORT_SURFACE_FEEDBACK": {
@@ -2335,12 +2357,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành APP (EC)",
-   "ATWI_toan_cuoc_percent": 12.33,
+   "ATWI_toan_cuoc_percent": 16.62,
    "ATWI_tb_percent": 52.59,
    "ATWI_max_percent": 90.29,
    "tong_giay": 14356.6,
    "so_cua_so_co_chuyen": 91,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 106,
    "tac_vu": {
     "ALTITUDE_CHANGE": {
@@ -2388,12 +2411,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành TWR",
-   "ATWI_toan_cuoc_percent": 11.26,
+   "ATWI_toan_cuoc_percent": 15.17,
    "ATWI_tb_percent": 33.86,
    "ATWI_max_percent": 78.95,
    "tong_giay": 13105.4,
    "so_cua_so_co_chuyen": 129,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 166,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2420,12 +2444,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL dieu hanh CTR Dien Bien — EC",
-   "ATWI_toan_cuoc_percent": 0.41,
+   "ATWI_toan_cuoc_percent": 0.55,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 473.2,
    "so_cua_so_co_chuyen": 2,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 2,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2501,12 +2526,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL dieu hanh CTR Dien Bien — PLC",
-   "ATWI_toan_cuoc_percent": 0.41,
+   "ATWI_toan_cuoc_percent": 0.55,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 473.2,
    "so_cua_so_co_chuyen": 2,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 2,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2582,12 +2608,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Buôn Ma Thuột — EC",
-   "ATWI_toan_cuoc_percent": 3.46,
+   "ATWI_toan_cuoc_percent": 4.66,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 4022.1,
    "so_cua_so_co_chuyen": 17,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 17,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2663,12 +2690,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Buôn Ma Thuột — PLC",
-   "ATWI_toan_cuoc_percent": 3.46,
+   "ATWI_toan_cuoc_percent": 4.66,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 4022.1,
    "so_cua_so_co_chuyen": 17,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 17,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2744,12 +2772,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Chu Lai — EC",
-   "ATWI_toan_cuoc_percent": 2.24,
+   "ATWI_toan_cuoc_percent": 3.01,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2602.5,
    "so_cua_so_co_chuyen": 11,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 11,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2825,12 +2854,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Chu Lai — PLC",
-   "ATWI_toan_cuoc_percent": 2.24,
+   "ATWI_toan_cuoc_percent": 3.01,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2602.5,
    "so_cua_so_co_chuyen": 11,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 11,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2906,12 +2936,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Côn Sơn — EC",
-   "ATWI_toan_cuoc_percent": 6.71,
+   "ATWI_toan_cuoc_percent": 9.04,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 7807.5,
    "so_cua_so_co_chuyen": 33,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 33,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -2987,12 +3018,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Côn Sơn — PLC",
-   "ATWI_toan_cuoc_percent": 6.71,
+   "ATWI_toan_cuoc_percent": 9.04,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 7807.5,
    "so_cua_so_co_chuyen": 33,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 33,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3068,12 +3100,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Cần Thơ — EC",
-   "ATWI_toan_cuoc_percent": 4.07,
+   "ATWI_toan_cuoc_percent": 5.48,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 4731.8,
    "so_cua_so_co_chuyen": 20,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 20,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3149,12 +3182,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Cần Thơ — PLC",
-   "ATWI_toan_cuoc_percent": 4.07,
+   "ATWI_toan_cuoc_percent": 5.48,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 4731.8,
    "so_cua_so_co_chuyen": 20,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 20,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3230,12 +3264,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Đồng Hới — EC",
-   "ATWI_toan_cuoc_percent": 2.44,
+   "ATWI_toan_cuoc_percent": 3.29,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2839.1,
    "so_cua_so_co_chuyen": 12,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 12,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3311,12 +3346,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Đồng Hới — PLC",
-   "ATWI_toan_cuoc_percent": 2.44,
+   "ATWI_toan_cuoc_percent": 3.29,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2839.1,
    "so_cua_so_co_chuyen": 12,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 12,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3392,12 +3428,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Liên Khương — EC",
-   "ATWI_toan_cuoc_percent": 9.15,
+   "ATWI_toan_cuoc_percent": 12.32,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 10646.6,
    "so_cua_so_co_chuyen": 45,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 45,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3473,12 +3510,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Liên Khương — PLC",
-   "ATWI_toan_cuoc_percent": 9.15,
+   "ATWI_toan_cuoc_percent": 12.32,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 10646.6,
    "so_cua_so_co_chuyen": 45,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 45,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3554,12 +3592,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Phú Bài — EC",
-   "ATWI_toan_cuoc_percent": 5.69,
+   "ATWI_toan_cuoc_percent": 7.67,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 6624.6,
    "so_cua_so_co_chuyen": 28,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 28,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3635,12 +3674,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Phú Bài — PLC",
-   "ATWI_toan_cuoc_percent": 5.69,
+   "ATWI_toan_cuoc_percent": 7.67,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 6624.6,
    "so_cua_so_co_chuyen": 28,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 28,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3716,12 +3756,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Phù Cát — EC",
-   "ATWI_toan_cuoc_percent": 3.05,
+   "ATWI_toan_cuoc_percent": 4.11,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 3548.9,
    "so_cua_so_co_chuyen": 15,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 15,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3797,12 +3838,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Phù Cát — PLC",
-   "ATWI_toan_cuoc_percent": 3.05,
+   "ATWI_toan_cuoc_percent": 4.11,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 3548.9,
    "so_cua_so_co_chuyen": 15,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 15,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3878,12 +3920,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Pleiku — EC",
-   "ATWI_toan_cuoc_percent": 2.03,
+   "ATWI_toan_cuoc_percent": 2.74,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2365.9,
    "so_cua_so_co_chuyen": 10,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 10,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -3959,12 +4002,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Pleiku — PLC",
-   "ATWI_toan_cuoc_percent": 2.03,
+   "ATWI_toan_cuoc_percent": 2.74,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2365.9,
    "so_cua_so_co_chuyen": 10,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 10,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4040,12 +4084,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Rạch Giá — EC",
-   "ATWI_toan_cuoc_percent": 2.44,
+   "ATWI_toan_cuoc_percent": 3.29,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2839.1,
    "so_cua_so_co_chuyen": 12,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 12,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4121,12 +4166,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Rạch Giá — PLC",
-   "ATWI_toan_cuoc_percent": 2.44,
+   "ATWI_toan_cuoc_percent": 3.29,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 2839.1,
    "so_cua_so_co_chuyen": 12,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 12,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4202,12 +4248,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Tuy Hoà — EC",
-   "ATWI_toan_cuoc_percent": 0.81,
+   "ATWI_toan_cuoc_percent": 1.1,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 946.4,
    "so_cua_so_co_chuyen": 4,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 4,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4283,12 +4330,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Tuy Hoà — PLC",
-   "ATWI_toan_cuoc_percent": 0.81,
+   "ATWI_toan_cuoc_percent": 1.1,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 946.4,
    "so_cua_so_co_chuyen": 4,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 4,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4364,12 +4412,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Vinh — EC",
-   "ATWI_toan_cuoc_percent": 5.69,
+   "ATWI_toan_cuoc_percent": 7.67,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 6624.6,
    "so_cua_so_co_chuyen": 28,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 28,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4445,12 +4494,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": true,
    "ten": "KSVKL điều hành CTR Vinh — PLC",
-   "ATWI_toan_cuoc_percent": 5.69,
+   "ATWI_toan_cuoc_percent": 7.67,
    "ATWI_tb_percent": 78.86,
    "ATWI_max_percent": 78.86,
    "tong_giay": 6624.6,
    "so_cua_so_co_chuyen": 28,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 28,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4514,6 +4564,50 @@
    ]
   },
   {
+   "vi_tri": "pos-vvts-app-tmc-plc",
+   "icao": "VVTS",
+   "loai_ban": "APP",
+   "vai_tro": "PLC",
+   "so_ksvkl": 1,
+   "chieu_phu_trach": [
+    "cat",
+    "ha"
+   ],
+   "suat_lay_tu_ban": "APP",
+   "suat_la_bi_danh": false,
+   "ten": "Vi tri hiep dong TMC TSN (PLC)",
+   "ATWI_toan_cuoc_percent": 37.97,
+   "ATWI_tb_percent": 38.24,
+   "ATWI_max_percent": 73.0,
+   "tong_giay": 32806.2,
+   "so_cua_so_co_chuyen": 286,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
+   "so_luot": 749,
+   "tac_vu": {
+    "SYSTEM_DEGRADED": {
+     "so_lan": 838.9,
+     "giay": 20972.0,
+     "don_gia": 25.0
+    },
+    "HANDOFF_COORD": {
+     "so_lan": 539.3,
+     "giay": 8089.2,
+     "don_gia": 15.0
+    },
+    "TRAFFIC_COUNT_MONITOR": {
+     "so_lan": 749.0,
+     "giay": 3745.0,
+     "don_gia": 5.0
+    }
+   },
+   "thieu_suat_thoai": [
+    "CROSS_SECTOR_COORD",
+    "MILITARY_COORD"
+   ],
+   "khong_do_duoc": []
+  },
+  {
    "vi_tri": "pos-vvnb-app-plc",
    "icao": "VVNB",
    "loai_ban": "APP",
@@ -4526,12 +4620,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng APP Nội Bài (dùng chung ARR và TMC)",
-   "ATWI_toan_cuoc_percent": 25.66,
+   "ATWI_toan_cuoc_percent": 34.57,
    "ATWI_tb_percent": 34.22,
    "ATWI_max_percent": 73.0,
    "tong_giay": 29871.6,
    "so_cua_so_co_chuyen": 291,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 682,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -4569,12 +4664,13 @@
    "suat_lay_tu_ban": "GCU",
    "suat_la_bi_danh": false,
    "ten": "Trực điều hành GCU",
-   "ATWI_toan_cuoc_percent": 8.82,
+   "ATWI_toan_cuoc_percent": 11.89,
    "ATWI_tb_percent": 37.62,
    "ATWI_max_percent": 64.6,
    "tong_giay": 10271.0,
    "so_cua_so_co_chuyen": 91,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 106,
    "tac_vu": {
     "AIRPORT_SURFACE_FEEDBACK": {
@@ -4599,12 +4695,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "KSVKL phân khu tiếp cận Cát Bi – Vân Đồn (Cát Bi) — EC",
-   "ATWI_toan_cuoc_percent": 6.6,
+   "ATWI_toan_cuoc_percent": 8.9,
    "ATWI_tb_percent": 64.07,
    "ATWI_max_percent": 64.07,
    "tong_giay": 7688.0,
    "so_cua_so_co_chuyen": 40,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 40,
    "tac_vu": {
     "ALTITUDE_CHANGE": {
@@ -4675,12 +4772,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "KSVKL phân khu tiếp cận Cát Bi – Vân Đồn (Cát Bi) — PLC",
-   "ATWI_toan_cuoc_percent": 6.6,
+   "ATWI_toan_cuoc_percent": 8.9,
    "ATWI_tb_percent": 64.07,
    "ATWI_max_percent": 64.07,
    "tong_giay": 7688.0,
    "so_cua_so_co_chuyen": 40,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 40,
    "tac_vu": {
     "ALTITUDE_CHANGE": {
@@ -4751,12 +4849,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng TWR (PLC)",
-   "ATWI_toan_cuoc_percent": 13.36,
+   "ATWI_toan_cuoc_percent": 18.0,
    "ATWI_tb_percent": 29.45,
    "ATWI_max_percent": 61.47,
    "tong_giay": 15550.9,
    "so_cua_so_co_chuyen": 176,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 253,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -4801,12 +4900,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Truc dieu hanh TWR Van Don",
-   "ATWI_toan_cuoc_percent": 0.45,
+   "ATWI_toan_cuoc_percent": 0.61,
    "ATWI_tb_percent": 58.38,
    "ATWI_max_percent": 58.38,
    "tong_giay": 525.4,
    "so_cua_so_co_chuyen": 3,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 3,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4857,12 +4957,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Truc dieu hanh TWR Cat Bi",
-   "ATWI_toan_cuoc_percent": 6.02,
+   "ATWI_toan_cuoc_percent": 8.11,
    "ATWI_tb_percent": 58.38,
    "ATWI_max_percent": 58.38,
    "tong_giay": 7005.0,
    "so_cua_so_co_chuyen": 40,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 40,
    "tac_vu": {
     "RUNWAY_SEQUENCE": {
@@ -4913,12 +5014,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng APP (PLC)",
-   "ATWI_toan_cuoc_percent": 9.52,
+   "ATWI_toan_cuoc_percent": 12.83,
    "ATWI_tb_percent": 20.99,
    "ATWI_max_percent": 43.8,
    "tong_giay": 11081.4,
    "so_cua_so_co_chuyen": 176,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 253,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -4955,12 +5057,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Vi tri hiep dong ARR TSN (PLC)",
-   "ATWI_toan_cuoc_percent": 14.15,
+   "ATWI_toan_cuoc_percent": 19.06,
    "ATWI_tb_percent": 22.32,
    "ATWI_max_percent": 43.8,
    "tong_giay": 16468.8,
    "so_cua_so_co_chuyen": 246,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 376,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -4986,48 +5089,6 @@
    "khong_do_duoc": []
   },
   {
-   "vi_tri": "pos-vvts-app-tmc-plc",
-   "icao": "VVTS",
-   "loai_ban": "APP",
-   "vai_tro": "PLC",
-   "so_ksvkl": 1,
-   "chieu_phu_trach": [
-    "cat"
-   ],
-   "suat_lay_tu_ban": "APP",
-   "suat_la_bi_danh": false,
-   "ten": "Vi tri hiep dong TMC TSN (PLC)",
-   "ATWI_toan_cuoc_percent": 14.04,
-   "ATWI_tb_percent": 22.79,
-   "ATWI_max_percent": 43.8,
-   "tong_giay": 16337.4,
-   "so_cua_so_co_chuyen": 239,
-   "so_cua_so_toan_cuoc": 388,
-   "so_luot": 373,
-   "tac_vu": {
-    "SYSTEM_DEGRADED": {
-     "so_lan": 417.8,
-     "giay": 10444.0,
-     "don_gia": 25.0
-    },
-    "HANDOFF_COORD": {
-     "so_lan": 268.6,
-     "giay": 4028.4,
-     "don_gia": 15.0
-    },
-    "TRAFFIC_COUNT_MONITOR": {
-     "so_lan": 373.0,
-     "giay": 1865.0,
-     "don_gia": 5.0
-    }
-   },
-   "thieu_suat_thoai": [
-    "CROSS_SECTOR_COORD",
-    "MILITARY_COORD"
-   ],
-   "khong_do_duoc": []
-  },
-  {
    "vi_tri": "pos-vvcr-twr-plc",
    "icao": "VVCR",
    "loai_ban": "TWR",
@@ -5040,12 +5101,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng TWR (PLC)",
-   "ATWI_toan_cuoc_percent": 5.6,
+   "ATWI_toan_cuoc_percent": 7.54,
    "ATWI_tb_percent": 23.87,
    "ATWI_max_percent": 40.98,
    "tong_giay": 6515.4,
    "so_cua_so_co_chuyen": 91,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 106,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -5090,12 +5152,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng APP (PLC)",
-   "ATWI_toan_cuoc_percent": 3.99,
+   "ATWI_toan_cuoc_percent": 5.37,
    "ATWI_tb_percent": 17.01,
    "ATWI_max_percent": 29.2,
    "tong_giay": 4642.8,
    "so_cua_so_co_chuyen": 91,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 106,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -5133,12 +5196,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Truc hiep dong TWR Van Don",
-   "ATWI_toan_cuoc_percent": 0.16,
+   "ATWI_toan_cuoc_percent": 0.21,
    "ATWI_tb_percent": 20.49,
    "ATWI_max_percent": 20.49,
    "tong_giay": 184.4,
    "so_cua_so_co_chuyen": 3,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 3,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -5183,12 +5247,13 @@
    "suat_lay_tu_ban": "TWR",
    "suat_la_bi_danh": false,
    "ten": "Truc hiep dong TWR Cat Bi",
-   "ATWI_toan_cuoc_percent": 2.11,
+   "ATWI_toan_cuoc_percent": 2.85,
    "ATWI_tb_percent": 20.49,
    "ATWI_max_percent": 20.49,
    "tong_giay": 2458.6,
    "so_cua_so_co_chuyen": 40,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 40,
    "tac_vu": {
     "SYSTEM_DEGRADED": {
@@ -5233,12 +5298,13 @@
    "suat_lay_tu_ban": "APP",
    "suat_la_bi_danh": false,
    "ten": "Trực hiệp đồng APP",
-   "ATWI_toan_cuoc_percent": 1.54,
+   "ATWI_toan_cuoc_percent": 2.07,
    "ATWI_tb_percent": 4.63,
    "ATWI_max_percent": 10.8,
    "tong_giay": 1792.8,
    "so_cua_so_co_chuyen": 129,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 166,
    "tac_vu": {
     "HANDOFF_COORD": {
@@ -5268,7 +5334,8 @@
    "ATWI_max_percent": 0.0,
    "tong_giay": 0.0,
    "so_cua_so_co_chuyen": 0,
-   "so_cua_so_toan_cuoc": 388,
+   "so_cua_so_toan_cuoc": 288,
+   "so_cua_so_quan_sat": 388,
    "so_luot": 0,
    "tac_vu": {},
    "thieu_suat_thoai": [],

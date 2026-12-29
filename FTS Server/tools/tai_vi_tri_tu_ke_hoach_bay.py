@@ -11,22 +11,36 @@
 Nhân hai thứ đó ra số lần tác vụ, nhân tiếp `baseEffortSec` ra giây công việc,
 chia cho sức chứa thì ra ATWI cho **từng vị trí trực**, không cần chạy mô phỏng.
 
-VÌ SAO CẦN BỘ NÀY, đo trên `atwi_positions.json` (88 vị trí):
+VÌ SAO CẦN BỘ NÀY — và nói cho đúng, vì cách diễn đạt đầu tiên đã SAI:
 
-* Vị trí **GCU** khai đúng MỘT mã: `AIRPORT_SURFACE_FEEDBACK`. Mã này engine
-  không bao giờ sinh ra (`TAXI` của engine là công tắc bool toàn cục của plugin
-  AREA, không phải huấn lệnh lăn). ⇒ **mọi vị trí GCU toàn quốc đang chấm đúng 0.**
-* Vị trí **PLC** (trực hiệp đồng) khai 5 mã, trong đó **4 mã** thuộc nhóm engine
-  mù: `CROSS_SECTOR_COORD`, `HANDOFF_COORD`, `MILITARY_COORD`, `SYSTEM_DEGRADED`.
-  Chỉ `TRAFFIC_COUNT_MONITOR` ra số. ⇒ tải PLC gần như chỉ còn phần đếm tàu bay.
+Vị trí **GCU** khai đúng MỘT mã `AIRPORT_SURFACE_FEEDBACK`, còn vị trí **PLC**
+khai 5 mã trong đó 4 thuộc nhóm `CROSS_SECTOR_COORD` / `HANDOFF_COORD` /
+`MILITARY_COORD` / `SYSTEM_DEGRADED`. Trên đường track-based, những mã đó ra 0.
 
-Nguồn thoại vá đúng hai chỗ đó.
+**Số 0 đó KHÔNG phải khiếm khuyết — nó ĐÚNG, và đang được test bảo vệ:**
+
+* `tests/test_atwi_tsn_lt_48chuyen.py::test_tac_vu_khong_co_trong_kich_ban_phai_bang_0`
+  — *"Không được BỊA tải cho thời tiết/quân sự/suy giảm/mặt đất"* — bắt buộc bốn
+  mã đó bằng 0 ở MỌI cửa sổ, vì kịch bản không chứa các hiện tượng ấy.
+* `...::test_gcu_bang_0_vi_chua_mo_phong_pha_lan` — *"GCU chỉ có tác vụ mặt đất,
+  mà kịch bản chưa mô phỏng lăn → ĐÚNG BẰNG 0. Đây KHÔNG phải lỗi dữ liệu."*
+
+Nghĩa là tệp này **không vá một lỗi**. Nó trả lời một CÂU HỎI KHÁC:
+
+    track-based : "kịch bản mô phỏng NÀY tạo ra bao nhiêu tải?"  -> 0 là đúng,
+                  vì trong kịch bản không có thời tiết/quân sự/lăn.
+    tệp này     : "một LỊCH BAY THẬT, với nhịp làm việc đo từ THOẠI THẬT, thì
+                  ước lượng ra bao nhiêu tải?"  -> khác 0, vì ngoài đời có.
+
+⚠ HỆ QUẢ BẮT BUỘC: **không được đấu nguồn suất thoại vào đường track-based.** Làm
+thế chính là "bịa tải cho thời tiết/quân sự/suy giảm/mặt đất" mà bài test trên
+cấm. Hai đường phải đứng riêng, và mọi con số ở đây là **ƯỚC LƯỢNG từ suất lịch
+sử**, không bao giờ được gọi là "đo được cho kịch bản".
 
 KHÁC GÌ `tinh_atwi_moi_co_so.py`: bộ kia ăn `--track` (vệt bay thật hoặc do chạy
 headless sinh), nên đo được xung đột và chuyển giao phân khu. Bộ này ăn kế hoạch
 bay, **không có quỹ đạo** nên KHÔNG đo được `CONFLICT_CHECK`, `STCA_RESPONSE`,
 `RUNWAY_VISUAL_SCAN` — các mã đó để 0 và liệt ở `khong_do_duoc_tu_ke_hoach_bay`.
-Số ra là **CẬN DƯỚI**, dùng để sàng lọc theo lịch bay chứ không thay bộ kia.
 
 Chạy:
     python "FTS Server/tools/tai_vi_tri_tu_ke_hoach_bay.py" --ngay 2026-11-29
@@ -167,15 +181,27 @@ def chieu_phu_trach(ma_vi_tri: str) -> frozenset[str]:
     hiệu rõ ràng là phép tính sai, vì phân khu ARR và TMC không cùng làm một
     việc. Chiều cất/hạ vốn đã có sẵn trong kế hoạch bay, chỉ là bị vứt đi.
 
-    * `arr` → chỉ lượt HẠ.
-    * `dep`/`tmc` → chỉ lượt CẤT. (TMC Tân Sơn Nhất điều hành luồng đi và quá
-      cảnh TMA; luồng đến thuộc ARR — xem tên vị trí trong `atwi_positions.json`.)
+    NGUỒN: `FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json`, khoá `chia_tai`
+    (đặc tả nghiệp vụ người dùng cung cấp 28/12/2026, dẫn MANOPS APP/TWR TSN
+    04/2025). KHÔNG suy diễn từ tên vị trí.
+
+    * `arr` → chỉ lượt HẠ. `chia_tai.ARR.luong = "den"`.
+    * `tmc` → **CẢ HAI**. `chia_tai.TMC.luong_di_phan_tram = 100`, và nhiệm vụ
+      còn gồm *"Luồng đến vòng ngoài và bay chờ: quản lý trì hoãn…"*, bàn sang
+      ARR khoảng 7 NM trước ranh giới (VVTS) / tại `BISAX`-`SUBUP` ở ≥6.000 ft
+      (VVNB). Nghĩa là một chuyến ĐẾN đi qua TMC **rồi mới** tới ARR.
+    * `dep` → chỉ lượt CẤT (tên gọi tường minh, chưa sân nào dùng).
     * TWR / GCU / APP không tách → cả hai, vì một đài phục vụ cả hai chiều.
+
+    BẢN NHÁP ĐẦU ĐẶT `tmc → chỉ lượt cất` — SAI, và sai vì **tự bịa luật trong
+    khi đặc tả đã có sẵn trong kho**. Hậu quả đo được: TMC hụt mất toàn bộ luồng
+    đến (VVTS 373 thay vì 749 lượt). Ghi nhớ dự án cũng đã nói sẵn *"một chuyến
+    đi qua cả TMC rồi ARR thì đếm ở cả hai đơn vị"*.
     """
     p = ma_vi_tri.lower().split("-")
     if "arr" in p:
         return frozenset({"ha"})
-    if "dep" in p or "tmc" in p:
+    if "dep" in p:
         return frozenset({"cat"})
     return frozenset({"cat", "ha"})
 
@@ -262,6 +288,7 @@ def tinh(
     don_gia: dict[str, float],
     mo_hinh: dict,
     cua_so: float,
+    mot_ngay: bool = False,
 ) -> tuple[list[dict], list[dict], list[dict]]:
     """Trả về (bảng tổng hợp theo vị trí, bảng chuỗi theo cửa sổ, vị trí bỏ qua)."""
     giay_moi_gio = max(1, int(mo_hinh.get("availableSecondsPerAtcoPerHour", 3600)))
@@ -276,7 +303,21 @@ def tinh(
     # `tinh_atwi_moi_co_so.py` phải ghi hai mốc thời gian vào `event_log`.
     moi_w = [w for c in dem.values() for w in c]
     w_dau, w_cuoi = (min(moi_w), max(moi_w)) if moi_w else (0, 0)
-    so_cua_so_toan_cuoc = w_cuoi - w_dau + 1
+    so_cua_so_quan_sat = w_cuoi - w_dau + 1
+
+    # MẪU SỐ CỦA CON SỐ TOÀN CUỘC. Quy ước của chính bộ dữ liệu (`quy_uoc` trong
+    # fpl_thang11_hop_nhat.json): `gio_*_utc` là "giây kể từ 00:00 UTC của trường
+    # `ngay`; có thể ÂM (hôm trước) hoặc >86400 (hôm sau)". Đo trên ngày đỉnh:
+    # 119/2.253 mốc ≥ 86400, mốc muộn nhất 116.100 s = 32 h 15 m. Lấy dải quan
+    # sát làm mẫu số thì một ngày hoá ra 388 cửa sổ (32,3 h), trong đó 8 giờ
+    # cuối gần như rỗng — con số toàn cuộc bị LOÃNG và không so được với bản
+    # chạy track-based (mẫu số ~24 h).
+    #
+    # Nên khi lọc đúng MỘT ngày thì mẫu số là tròn 24 giờ. Lượt thuộc phần đuôi
+    # qua nửa đêm vẫn được tính vào TỬ SỐ — đó là việc thật, chỉ ghi sang hôm
+    # trước.
+    so_cua_so_toan_cuoc = (round(86400.0 / cua_so) if mot_ngay
+                           else so_cua_so_quan_sat)
 
     for p in vi_tri_ds:
         icao = p.get("icao") or ""
@@ -310,7 +351,8 @@ def tinh(
                 "ATWI_toan_cuoc_percent": 0.0,
                 "ATWI_tb_percent": 0.0, "ATWI_max_percent": 0.0,
                 "tong_giay": 0.0, "so_cua_so_co_chuyen": 0,
-                "so_cua_so_toan_cuoc": so_cua_so_toan_cuoc, "so_luot": 0,
+                "so_cua_so_toan_cuoc": so_cua_so_toan_cuoc,
+                "so_cua_so_quan_sat": so_cua_so_quan_sat, "so_luot": 0,
                 "tac_vu": {}, "thieu_suat_thoai": [], "khong_do_duoc": [],
             })
             continue
@@ -377,6 +419,7 @@ def tinh(
             "tong_giay": round(tong_giay, 1),
             "so_cua_so_co_chuyen": len(atwi_ds),
             "so_cua_so_toan_cuoc": so_cua_so_toan_cuoc,
+            "so_cua_so_quan_sat": so_cua_so_quan_sat,
             "so_luot": tong_luot,
             "tac_vu": {
                 ma: {"so_lan": round(v["so_lan"], 1), "giay": round(v["giay"], 1),
@@ -392,13 +435,24 @@ def tinh(
 
 
 def cap_ec_plc_trung_task_codes(vi_tri_ds: list[dict]) -> dict[str, Any]:
-    """Cặp EC/PLC nào được khai `taskCodes` TRÙNG KHÍT.
+    """LIỆT KÊ các cặp EC/PLC khai `taskCodes` trùng khít. KHÔNG gán nhãn lỗi.
 
-    Trùng khít nghĩa là phép tách trực điều hành / trực hiệp đồng chỉ có trên
-    tên: cả hai vị trí nhận đủ 14 mã, nên cùng một việc được tính HAI LẦN và hai
-    vị trí luôn ra số y hệt nhau. Đây là vấn đề của `atwi_positions.json`, ảnh
-    hưởng cả bộ tính track-based lẫn tệp này — nên phát hiện tự động chứ đừng để
-    ai đó tình cờ nhận ra mỗi lần đọc bảng.
+    ⚠ ĐÃ TỪNG KẾT LUẬN SAI Ở ĐÂY. Bản đầu gọi đây là "lỗi dữ liệu, cùng một việc
+    bị tính hai lần". Sai với phần lớn các cặp: **ở đài kiểm soát tại sân nhỏ,
+    công việc EC và PLC NHƯ NHAU** — người dùng chốt 24/12/2026 — nên trùng bộ mã
+    là CỐ Ý và đã được khoá bởi
+    `tests/test_atwi_vi_tri_ksvkl.py::test_san_le_ec_va_plc_cung_bo_ma_tac_vu`
+    (nhóm `SAN_LE`, 15 sân). Hai vị trí ra số y hệt nhau ở các sân đó là ĐÚNG
+    THIẾT KẾ, không phải triệu chứng.
+
+    Riêng `pos-vvci-app-phankhu-ec/plc` (13 mã) thì đúng là lệch — nhưng cũng
+    **đã được ghi nhận từ trước** trong `LECH_VAI_DA_BIET` của chính tệp test ấy,
+    kèm lý do chưa sửa (sửa sẽ làm lệch số so với báo cáo đã phát hành).
+
+    Nên hàm này chỉ ĐẾM và LIỆT KÊ. Việc phân định cặp nào cố ý, cặp nào lệch
+    thuộc về `tests/test_atwi_vi_tri_ksvkl.py` — đó là nơi ghi ý định thiết kế,
+    và cũng là nguồn duy nhất của danh sách `SAN_LE`/`LECH_VAI_DA_BIET`. Chép
+    danh sách đó sang đây sẽ tạo nguồn sự thật thứ hai.
     """
     theo_ma = {p["id"]: p for p in vi_tri_ds}
     trung: list[dict] = []
@@ -416,8 +470,16 @@ def cap_ec_plc_trung_task_codes(vi_tri_ds: list[dict]) -> dict[str, Any]:
             trung.append({"ec": ma, "plc": ma_plc, "so_ma_tac_vu": len(a)})
     return {
         "y_nghia": (
-            "Cặp EC/PLC khai taskCodes trùng khít thì phép tách chỉ có trên tên:"
-            " cùng một việc tính hai lần, và hai vị trí luôn ra số y hệt nhau."
+            "LIỆT KÊ, KHÔNG phải danh sách lỗi. Ở đài kiểm soát tại sân nhỏ"
+            " (nhóm SAN_LE), công việc EC và PLC NHƯ NHAU — người dùng chốt"
+            " 24/12/2026 — nên trùng bộ mã là CỐ Ý và hai vị trí ra số y hệt nhau"
+            " là đúng thiết kế."
+        ),
+        "nguon_phan_dinh": (
+            "tests/test_atwi_vi_tri_ksvkl.py — `SAN_LE` +"
+            " `test_san_le_ec_va_plc_cung_bo_ma_tac_vu` (cố ý) và"
+            " `LECH_VAI_DA_BIET` (lệch đã ghi nhận, chưa sửa vì sẽ lệch số so với"
+            " báo cáo đã phát hành). Đừng chép hai danh sách đó sang đây."
         ),
         "tong_so_cap_ec_plc": tong_cap,
         "so_cap_trung_khit": len(trung),
@@ -530,6 +592,17 @@ def doi_chung_khong_co_thoai(
             " phẩm tính theo số tàu bay. Mọi tác vụ còn lại của vị trí đều phải"
             " chờ nguồn thoại (hoặc nhật ký engine) mới khác 0."
         ),
+        "khong_phai_danh_sach_loi": (
+            "Vị trí ở `vi_tri_truoc_day_bang_0` KHÔNG phải vị trí bị tính sai."
+            " Trên đường track-based, số 0 của chúng là ĐÚNG và đang được khoá"
+            " bởi `tests/test_atwi_tsn_lt_48chuyen.py` —"
+            " `test_tac_vu_khong_co_trong_kich_ban_phai_bang_0` (cấm bịa tải cho"
+            " thời tiết/quân sự/suy giảm/mặt đất) và"
+            " `test_gcu_bang_0_vi_chua_mo_phong_pha_lan`. Cột này chỉ cho biết"
+            " phần tải nào của vị trí PHỤ THUỘC HOÀN TOÀN vào nguồn thoại, tức"
+            " chỗ con số mềm nhất — đọc kèm `he_so_phong_dai` và các mục"
+            " `han_che`."
+        ),
         "so_vi_tri_truoc_day_bang_0": len(bang_0),
         "vi_tri_truoc_day_bang_0": bang_0,
         "chi_tiet": truoc,
@@ -586,7 +659,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     suat = suat_thoai(thoai)
-    tong_hop, chuoi, bo_qua = tinh(dem, vi_tri_ds, suat, don_gia, mo_hinh, a.cua_so)
+    tong_hop, chuoi, bo_qua = tinh(dem, vi_tri_ds, suat, don_gia, mo_hinh,
+                                   a.cua_so, mot_ngay=bool(ngay))
     doi_chung = doi_chung_khong_co_thoai(tong_hop, don_gia)
 
     print(f"\nvị trí trực tính được: {len(tong_hop)}/{len(vi_tri_ds)}"
@@ -634,10 +708,11 @@ def main(argv: list[str] | None = None) -> int:
 
     cap_trung = cap_ec_plc_trung_task_codes(vi_tri_ds)
     if cap_trung["so_cap_trung_khit"]:
-        print(f"\nCẢNH BÁO dữ liệu vị trí trực:"
-              f" {cap_trung['so_cap_trung_khit']}/{cap_trung['tong_so_cap_ec_plc']}"
-              f" cặp EC/PLC khai taskCodes TRÙNG KHÍT — phép tách chỉ có trên tên,"
-              f" cùng một việc bị tính hai lần.")
+        print(f"\nGhi nhận: {cap_trung['so_cap_trung_khit']}"
+              f"/{cap_trung['tong_so_cap_ec_plc']} cặp EC/PLC khai taskCodes trùng"
+              f" khít nên hai vị trí ra số y hệt nhau. KHÔNG phải lỗi — ở đài sân"
+              f" nhỏ công việc EC và PLC như nhau (chốt 24/12/2026). Phân định"
+              f" cặp nào cố ý: tests/test_atwi_vi_tri_ksvkl.py")
 
     # Gộp union toàn cục thì SAI NGHĨA: `WEATHER_DEVIATION` có suất ở TWR nhưng
     # vị trí GCU không khai nó, vậy mà union vẫn liệt nó ra như thể thiếu hẳn.
@@ -693,12 +768,16 @@ def main(argv: list[str] | None = None) -> int:
             " không đặt được vào phân khu ACC. ⇒ tệp này chỉ phủ vị trí SÂN BAY.",
             "Dữ liệu tên tệp ghi 11.2025, người dùng chỉ định coi như 11/2026 —"
             " giả định khai thác, đi kèm mọi số rút ra từ đây.",
-            "PHÁT HIỆN VỀ BẢN CHẠY TRACK-BASED, không phải về tệp này: trong"
-            " `results/atwi_thang11/*/atwi_chi_so_thanh_phan.json`, hai vị trí"
-            " `app-arr-*` và `app-tmc-*` của cùng một sân luôn ra SỐ Y HỆT NHAU"
-            " (VVTS 253,51/69,0 cả hai) — bên đó cũng chưa tách luồng đến và"
-            " luồng đi. Tệp này tách theo chiều cất/hạ nên hai vị trí ra số khác"
-            " nhau; chênh lệch giữa hai bộ ở cặp vị trí này KHÔNG phải sai số.",
+            "VỀ CẶP `app-arr` / `app-tmc` RA SỐ Y HỆT NHAU Ở BẢN TRACK-BASED"
+            " (VVTS 253,51/69,0 cả hai): đó là HẠN CHẾ ĐÃ GHI NHẬN, không phải"
+            " sót. `tests/test_atwi_tsn_lt_48chuyen.py` có"
+            " `test_vi_tri_dung_chung_vung_phai_canh_bao` bắt buộc cả bốn vị trí"
+            " mang ghi chú 'CẬN TRÊN' vì hai phân khu đo trên CÙNG vùng 40 NM,"
+            " và `test_arr_va_tmc_do_tren_cung_vung` ghim chính sự trùng số đó."
+            " Lý do: cộng hai con số lại sẽ kết luận sai về tổng tải APP TSN."
+            " Tệp này tách theo chiều cất/hạ theo `app_tmc_arr_rules_vvts_vvnb"
+            ".json` nên ra số khác nhau — chênh lệch giữa hai bộ ở cặp này KHÔNG"
+            " phải sai số của bên nào.",
         ],
         "khong_do_duoc_tu_ke_hoach_bay": sorted(TAC_VU_CAN_QUY_DAO),
         "ma_chua_co_suat_thoai": thieu_tat,
