@@ -448,6 +448,26 @@ def test_vatc_fua_trang_thai_la_bi_tu_choi_co_goi_y_AVOID(vatc):
     assert "AVOID" in msg
 
 
+def test_vatc_cb_move_giu_nguyen_loai_vung(vatc):
+    """Dời một vùng tròn loại `PRD` KHÔNG được biến nó thành ổ mây.
+
+    `them_cb()` dựng LẠI vùng và mặc định `loai="CB"`, nên `VATC_CB_MOVE` quên
+    truyền `loai=cu.loai` sẽ lật nhãn từ `MIL_AVOID` sang `WX_AVOID` — ATWI đếm
+    sang mã khác mà không ai thấy. Đúng kiểu hỏng "tròn ≠ mây" mà lớp nhãn theo
+    loại vừa sinh ra để chặn.
+    """
+    from bluesky.plugins.webfts_atc.hazard_manager import LOAI_PRD
+
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    so.them_cb("QS-01", 10.90, 107.20, 8.0, loai=LOAI_PRD)
+    assert so.lay("QS-01").loai == LOAI_PRD
+
+    ok, msg = vatc.vatc_cb_move("QS-01", 10.95, 107.25)
+    assert ok, msg
+    assert so.lay("QS-01").loai == LOAI_PRD, "dời xong bị đổi thành ổ mây"
+
+
 def test_vatc_status_hien_dong_vung_prd(vatc):
     """`VATC_STATUS` phải nhắc tới vùng P/R/D và nêu vùng đang bật.
 

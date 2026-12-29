@@ -789,10 +789,17 @@ class WebftsAtc(core.Entity):
         if cu is None:
             return False, f"[webfts_atc] Không có ổ mây {ma!r}."
         t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        # PHẢI truyền `loai=cu.loai`: `them_cb` dựng LẠI vùng từ đầu và mặc định
+        # `loai="CB"`, nên dời một vùng hình tròn loại `PRD` sẽ âm thầm biến nó
+        # thành ổ mây — nhãn lật từ `MIL_AVOID` sang `WX_AVOID` và ATWI đếm sang
+        # mã khác. Đúng kiểu hỏng mà lớp nhãn theo loại vừa sinh ra để chặn
+        # ("tròn ≠ mây"); chỗ này sót lại vì `VATC_CB_MOVE` dựng lại chứ không
+        # sửa tại chỗ.
         so.them_cb(
             ma, lat, lon, radius if radius > 0 else cu.ban_kinh_nm,
             tran_fl=cu.gioi_han.tran_ft / 100.0, san_ft=cu.gioi_han.san_ft,
             buffer_nm=cu.buffer_nm, muc_do=cu.ten, t_sim=t_sim,
+            loai=cu.loai,
         )
         return True, f"[webfts_atc] Đã dời {ma} tới {lat:.4f},{lon:.4f}."
 

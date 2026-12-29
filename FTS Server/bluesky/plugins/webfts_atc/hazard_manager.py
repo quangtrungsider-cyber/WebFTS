@@ -399,6 +399,11 @@ class SoVungNguyHiem:
                                 f"CB {muc_do}"),
             tam=(float(lat), float(lon)), ban_kinh_nm=float(ban_kinh_nm),
             buffer_nm=float(buffer_nm), bat=True, ten=muc_do, t_doi_s=float(t_sim),
+            # Vùng tròn cũng theo hạng P/R/D suy từ mã, y như vùng nạp từ kho:
+            # một `VVR*` dựng bằng `them_cb` mà vẫn tránh hình học thì cùng một
+            # mã lại cư xử hai kiểu tuỳ lối tạo. Mã ổ mây (`CB-01`) không khớp
+            # hạng nào nên trả True — đúng điều cần.
+            tranh_hinh_hoc=tranh_hinh_hoc_mac_dinh(ma),
         )
         self._vung[ma] = v
         return v

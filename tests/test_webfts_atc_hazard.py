@@ -412,3 +412,18 @@ def test_o_may_CB_luon_tranh_hinh_hoc():
     so.them_cb("CB01", 10.0, 106.0, ban_kinh_nm=5.0)
     assert so.lay("CB01").tranh_hinh_hoc is True
     assert not so.duong_thong(10.0, 106.0, 10.0, 106.0, 10000.0)
+
+
+def test_them_cb_theo_hang_cua_ma():
+    """Vùng tròn cũng theo hạng P/R/D suy từ mã, không chỉ vùng nạp từ kho.
+
+    Nếu không thì cùng một mã `VVR19` sẽ cư xử hai kiểu tuỳ lối tạo: nạp từ
+    geojson thì không tránh, dựng bằng `them_cb` thì tránh.
+    """
+    so = SoVungNguyHiem()
+    so.them_cb("CB-01", 10.0, 106.0, 5.0)
+    assert so.lay("CB-01").tranh_hinh_hoc is True
+    so.them_cb("VVR19", 11.0, 107.0, 5.0, loai=LOAI_PRD)
+    assert so.lay("VVR19").tranh_hinh_hoc is False
+    so.them_cb("VVP9", 12.0, 108.0, 5.0, loai=LOAI_PRD)
+    assert so.lay("VVP9").tranh_hinh_hoc is True
