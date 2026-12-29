@@ -153,6 +153,22 @@ class TestTang1:
 # ===========================================================================
 # 2. KHỚP BỘ PHÂN TÍCH ATWI
 # ===========================================================================
+def _moi_mau_atwi() -> dict[str, re.Pattern]:
+    """TOÀN BỘ bảng `patterns` đọc từ mã nguồn `atwi_analyzer.py`.
+
+    Cần cả bảng chứ không chỉ một mẫu: phải kiểm được câu lý do KHÔNG khớp nhầm
+    mã khác, vì vòng khớp bên đó không `break`.
+    """
+    with open(_TEP_ATWI, encoding="utf-8") as f:
+        nguon = f.read()
+    ra = {
+        m.group(1): re.compile(m.group(2), re.IGNORECASE)
+        for m in re.finditer(r'"(\w+)":\s*re\.compile\(r"\(([^"]+)\)"', nguon)
+    }
+    assert ra, f"không đọc được bảng patterns trong {_TEP_ATWI}"
+    return ra
+
+
 def _regex_atwi(ma_tac_vu: str) -> re.Pattern:
     """Lấy regex của một mã tác vụ TỪ MÃ NGUỒN `atwi_analyzer.py`.
 
@@ -174,14 +190,42 @@ class TestKhopAtwi:
         """Cảnh báo sớm: `SUA` biến khỏi regex thì mọi nhãn ở đây thành vô nghĩa."""
         assert _regex_atwi(MA_TAC_VU_ATWI).search(TU_KHOA_ATWI)
 
-    def test_nhan_FUA_AVOID_KHONG_tu_khop(self):
-        """Ghi lại sự thật dễ hiểu nhầm: nhãn bản ghi KHÔNG khớp regex.
+    def test_nhan_tu_khop_con_FUA_AVOID_thi_khong(self):
+        """`MIL_AVOID` khớp; tên đặt ban đầu `FUA_AVOID` thì KHÔNG khớp mã nào.
 
-        Bộ nhớ dự án từng ghi "nhãn `[FUA_AVOID]` phải nhận diện được thành
-        MILITARY_COORD". Không đúng: regex là `(MIL|MILITARY|SUA|RESTRICTED)`,
-        trong đó không có "FUA". Vì thế câu lý do mới là chỗ mang từ khoá.
+        Chốt lại lý do đổi tên nhãn: regex là `(MIL|MILITARY|SUA|RESTRICTED)`,
+        trong đó không hề có "FUA". Giữ bài này để không ai đổi ngược lại.
         """
-        assert _regex_atwi(MA_TAC_VU_ATWI).search(NHAN) is None
+        mau = _regex_atwi(MA_TAC_VU_ATWI)
+        assert mau.search(NHAN)
+        assert mau.search("FUA_AVOID") is None
+
+    def test_ly_do_khong_dung_chu_MILES(self):
+        """Regex không có `\\b` nên `MIL` ăn luôn "MILES" — lý do phải dùng `NM`.
+
+        Bẫy ngược: một câu lý do vô can chứa "5 MILES" sẽ bị đếm thành
+        MILITARY_COORD. Mọi lý do của mô-đun này phải tránh chữ đó.
+        """
+        g = BoGiaiDinhTuyen(_ctl(cau_hinh=_luat()))
+        ds = [d.ly_do for d in g.doi_phuong_thuc({"KV466C": "ON", "VVD32": "ON"})]
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0))
+        pa = BoGiaiDinhTuyen(_ctl(so)).tranh_hinh_hoc(_tb(10.0, 105.8), 10.0, 106.2)
+        ds.append(pa.ly_do)
+        for t in ds:
+            assert "MILE" not in t.upper(), t
+
+    def test_ly_do_khong_khop_nham_ma_khac(self):
+        """Lý do tầng 2 chỉ được khớp ĐÚNG `MILITARY_COORD`.
+
+        Vòng khớp của bộ phân tích KHÔNG `break`, nên một câu chứa thừa từ khoá
+        sẽ cộng vào nhiều mã cùng lúc và thổi phồng tải của mã không liên quan.
+        """
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0))
+        pa = BoGiaiDinhTuyen(_ctl(so)).tranh_hinh_hoc(_tb(10.0, 105.8), 10.0, 106.2)
+        khop = [ma for ma, mau in _moi_mau_atwi().items() if mau.search(pa.ly_do)]
+        assert khop == [MA_TAC_VU_ATWI], khop
 
     def test_ly_do_tang_1_khop(self):
         g = BoGiaiDinhTuyen(_ctl(cau_hinh=_luat()))

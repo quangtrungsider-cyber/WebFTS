@@ -50,7 +50,14 @@ from .airport_model import cu_ly_nm, phuong_vi_deg
 
 #: Nhãn bản ghi huấn lệnh. Nằm trong tập nhãn đã khai ở
 #: `clearance_logger.dat_bo_phat` nên tự động được đẩy lên giao diện.
-NHAN = "FUA_AVOID"
+#:
+#: VÌ SAO `MIL_AVOID` CHỨ KHÔNG PHẢI `FUA_AVOID` (tên đặt ban đầu): nhãn
+#: `FUA_AVOID` cho đúng chuỗi đó chạy qua bảng `patterns` của `atwi_analyzer`
+#: thì ra **KHÔNG MÃ NÀO** — regex `MILITARY_COORD` là
+#: ``(MIL|MILITARY|SUA|RESTRICTED)``, không có "FUA". `MIL_AVOID` thì khớp.
+#: Phiên "thoại điều hành bay" đo độc lập cùng ngày và chốt cùng kết luận; đổi
+#: theo để hai phiên không làm một việc theo hai cách.
+NHAN = "MIL_AVOID"
 
 #: Mã tác vụ ATWI mà quyết định tránh SUA phải đếm vào.
 MA_TAC_VU_ATWI = "MILITARY_COORD"
@@ -58,11 +65,16 @@ MA_TAC_VU_ATWI = "MILITARY_COORD"
 #: Từ khoá BẮT BUỘC có trong câu lý do.
 #:
 #: `atwi_analyzer.py` nhận diện tác vụ bằng regex trên **văn bản lệnh**, và
-#: `MILITARY_COORD` là ``(MIL|MILITARY|SUA|RESTRICTED)``. Nhãn `FUA_AVOID`
-#: KHÔNG khớp mẫu nào trong đó — chữ "FUA" không có trong regex. Nên mọi câu lý
-#: do do mô-đun này sinh ra đều phải chứa `SUA`; :func:`ly_do_sua` lo việc đó và
+#: `MILITARY_COORD` là ``(MIL|MILITARY|SUA|RESTRICTED)``. Nhãn :data:`NHAN` đã
+#: tự khớp, nhưng câu lý do mang thêm `SUA` là lớp thứ hai: bên tiêu thụ có thể
+#: ghép ``lenh + tham_so`` (``HDG 073``) mà bỏ nhãn, lúc đó chỉ còn lý do giữ
+#: được dấu vết quân sự. :func:`ly_do_sua` lo việc đó và
 #: `tests/test_webfts_atc_reroute.py` khẳng định lại bằng chính regex đọc từ mã
 #: nguồn bộ phân tích, để regex đổi thì test gãy chứ không im lặng đếm 0.
+#:
+#: CẤM ghi cự ly bằng chữ "MILES" trong lý do: regex KHÔNG có `\b` nên `MIL` ăn
+#: luôn "MILES", và vòng khớp KHÔNG `break` nên một dòng cộng vào nhiều mã. Dùng
+#: `NM`. (Bẫy này do phiên "thoại điều hành bay" đo được 29/12/2026.)
 #:
 #: GIỚI HẠN ĐÃ ĐO 29/12/2026 — ĐỪNG TƯỞNG LÀ XONG: khớp regex mới là ĐIỀU KIỆN
 #: CẦN. `command_log.jsonl` mà bộ phân tích đọc hiện do
