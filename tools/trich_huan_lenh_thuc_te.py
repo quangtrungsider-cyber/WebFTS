@@ -631,8 +631,16 @@ HO_HUAN_LENH: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     # --- CHƯA có: quản lý liên lạc / giám sát --------------------------------
     ("SQUAWK", "Mã máy phát đáp", re.compile(r"\bSQUAWK\b|\bSQU\s?\d{4}\b")),
     ("REPORT", "Yêu cầu báo cáo", re.compile(r"\bREPORT\b")),
-    ("STANDBY", "Chờ / nhắc lại / kiểm tra liên lạc", re.compile(
-        r"\bSTAND\s?BY\b|\bSAY\s+AGAIN\b|\bRADIO\s+CHECK\b|\bHOW\s+DO\s+YOU\s+READ\b")),
+    # TÁCH LÀM HAI, 29/12/2026. Bản đầu gộp cả "stand by" lẫn "radio check" vào
+    # một họ rồi ánh xạ sang `SYSTEM_DEGRADED` (đơn giá 25 s). Đo trên thoại
+    # thật: **79/126 lượt (63 %) là "stand by" TRẦN** — ở TWR tới 78 %, GCU 86 %.
+    # "Stand by" là câu hoãn lại thường gặp nhất trong thoại không-địa, không
+    # phải suy giảm hệ thống; gộp vào làm tải ACC phình gấp hơn hai lần.
+    ("STANDBY", "Chờ / hoãn lại (không phải sự cố)", re.compile(
+        r"\bSTAND\s?BY\b")),
+    ("RADIO_DEGRADED", "Liên lạc suy giảm / phải nhắc lại", re.compile(
+        r"\bSAY\s+AGAIN\b|\bRADIO\s+CHECK\b|\bHOW\s+DO\s+YOU\s+READ\b"
+        r"|\bUNREADABLE\b|\bBROKEN\b|\bREADING\s+YOU\b|\bNOT\s+RECEIV\w+\b")),
     ("WEATHER", "Thông báo khí tượng / QNH", re.compile(
         r"\bWIND\s+\d{3}\b|\bQNH\s?\d{3,4}\b|\bVIS\s?\d|\bCAVOK\b|\bDEW\b|\bTEMP\b")),
     ("TRAFFIC_INFO", "Thông báo hoạt động bay", re.compile(
@@ -673,7 +681,11 @@ MA_ATWI: dict[str, str | None] = {
     # --- sáu tác vụ engine KHÔNG cấp được -----------------------------------
     "COM": "HANDOFF_COORD",
     "WEATHER": "WEATHER_DEVIATION",
-    "STANDBY": "SYSTEM_DEGRADED",  # radio check / say again / stand by
+    # "stand by" KHÔNG ứng tác vụ nào: đó là câu hoãn lại, phần việc kéo theo đã
+    # nằm trong chính huấn lệnh phát sau đó. Chỉ dấu hiệu LIÊN LẠC SUY GIẢM mới
+    # ứng `SYSTEM_DEGRADED` — xem chú thích ở `HO_HUAN_LENH`.
+    "STANDBY": None,
+    "RADIO_DEGRADED": "SYSTEM_DEGRADED",
     "TAXI": "AIRPORT_SURFACE_FEEDBACK",
     "HOLD_SHORT": "AIRPORT_SURFACE_FEEDBACK",
     "VACATE": "AIRPORT_SURFACE_FEEDBACK",
