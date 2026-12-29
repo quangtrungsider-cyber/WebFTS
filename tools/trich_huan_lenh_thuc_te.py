@@ -651,6 +651,155 @@ HO_HUAN_LENH: tuple[tuple[str, str, re.Pattern[str]], ...] = (
 #: Họ đã có bộ phân tích trong `WebATM/nlu/patterns.py` tại thời điểm trích.
 HO_DA_CO_NLU: frozenset[str] = frozenset({"ALT", "HDG", "SPD", "DCT", "VS", "COM"})
 
+# ---------------------------------------------------------------------------
+# Cầu nối sang mã tác vụ ATWI
+# ---------------------------------------------------------------------------
+#
+# `WebATM/server/atwi_analyzer.py:299` nhận diện tác vụ bằng regex trên VĂN BẢN
+# LỆNH ENGINE. Sáu tác vụ vì thế luôn ra 0: engine không có khái niệm tần số,
+# thời tiết, hiệp đồng quân sự, suy giảm hệ thống, và `TAXI` của engine là công
+# tắc bool toàn cục của plugin AREA chứ không phải huấn lệnh lăn. Riêng
+# `CROSS_SECTOR_COORD` thì KHÔNG CÓ MẶT trong `window_counts` (dòng 377).
+#
+# Đo trên `atwi_positions.json`: 56/88 vị trí trực khai `CROSS_SECTOR_COORD`,
+# 56 khai `HANDOFF_COORD`, 57 khai `WEATHER_DEVIATION`, 56 khai `MILITARY_COORD`,
+# 56 khai `SYSTEM_DEGRADED`, 5 khai `AIRPORT_SURFACE_FEEDBACK` — tất cả đang góp
+# ~0 vào chỉ số.
+#
+# Bảng dưới là cầu nối THOẠI THẬT -> mã tác vụ ATWI. Nguồn đếm là bản chép ghi
+# âm chứ không phải lệnh engine, nên nó cấp được đúng sáu tác vụ engine mù.
+# `None` = họ thoại không ứng tác vụ ATWI nào (xã giao, tiếp thu, xác nhận).
+MA_ATWI: dict[str, str | None] = {
+    # --- sáu tác vụ engine KHÔNG cấp được -----------------------------------
+    "COM": "HANDOFF_COORD",
+    "WEATHER": "WEATHER_DEVIATION",
+    "STANDBY": "SYSTEM_DEGRADED",  # radio check / say again / stand by
+    "TAXI": "AIRPORT_SURFACE_FEEDBACK",
+    "HOLD_SHORT": "AIRPORT_SURFACE_FEEDBACK",
+    "VACATE": "AIRPORT_SURFACE_FEEDBACK",
+    "START_UP": "AIRPORT_SURFACE_FEEDBACK",
+    "STAND_ASSIGN": "AIRPORT_SURFACE_FEEDBACK",
+    "CROSS_RWY": "AIRPORT_SURFACE_FEEDBACK",
+    "BACKTRACK": "AIRPORT_SURFACE_FEEDBACK",
+    # --- tác vụ engine đã cấp được, giữ để đối chiếu chéo -------------------
+    "HDG": "VECTOR_OR_DIRECT",
+    "DCT": "VECTOR_OR_DIRECT",
+    "SID_STAR": "VECTOR_OR_DIRECT",
+    "ATC_CLEARANCE": "VECTOR_OR_DIRECT",
+    "ALT": "ALTITUDE_CHANGE",
+    "VS": "ALTITUDE_CHANGE",
+    "SPD": "SPEED_CONTROL",
+    "CLEARED_TAKEOFF": "RUNWAY_SEQUENCE",
+    "CLEARED_LAND": "RUNWAY_SEQUENCE",
+    "LINE_UP": "RUNWAY_SEQUENCE",
+    "CANCEL_TAKEOFF": "RUNWAY_SEQUENCE",
+    "CONTINUE_APPROACH": "RUNWAY_SEQUENCE",
+    "CLEARED_APPROACH": "RUNWAY_SEQUENCE",
+    "GO_AROUND": "RUNWAY_SEQUENCE",
+    "HOLDING_PATTERN": "RUNWAY_SEQUENCE",
+    "SEQUENCE": "RUNWAY_SEQUENCE",
+    "TRAFFIC_INFO": "CONFLICT_CHECK",
+    "SQUAWK": "SURV_SCAN",
+    "REPORT": "TRAFFIC_COUNT_MONITOR",
+    "EXPECT": "TRAFFIC_COUNT_MONITOR",
+    # --- không ứng tác vụ nào -----------------------------------------------
+    "CONFIRM": None,
+    "APPROVED": None,
+    "ACKNOWLEDGE": None,
+}
+
+# ---------------------------------------------------------------------------
+# Hiệp đồng — CHỈ ĐẾM, KHÔNG LƯU VĂN BẢN
+# ---------------------------------------------------------------------------
+#
+# Hiệp đồng giữa các cơ sở / phân khu diễn ra bằng TIẾNG VIỆT qua hotline, và
+# đó đúng là chỗ tên người xuất hiện. Đợt trích đầu loại sạch 1.393 dòng tiếng
+# Việt rồi báo đó là thành tích bảo mật — thực ra đã vứt luôn bằng chứng DUY
+# NHẤT cho `CROSS_SECTOR_COORD` và `MILITARY_COORD`.
+#
+# Cách gỡ: ATWI nhân `baseEffortSec` với SỐ LẦN, nó không cần văn bản. Nên ở
+# đây chỉ phân loại rồi đếm; tuyệt đối không đưa nguyên văn dòng tiếng Việt vào
+# kho mã hay vào tệp kết quả. Một con số thì không rò rỉ được tên ai.
+#
+# Khớp trên `bo_dau(noi_dung)` (chữ thường, bỏ dấu) nên bản chép có dấu hay
+# không đều nhận được.
+# CẢNH BÁO VỀ `bo_dau`: hàm này đưa đ -> d, nên MỌI từ "đồng/động/đóng" đều
+# thành `dong`. Bản nháp đầu dùng `\bdong\b` cho "dông" (mây dông) và ĐO ĐƯỢC
+# 85/97 dòng khớp là "hiệp đồng / hoạt động / đồng ý" — tức tác vụ thời tiết bị
+# thổi lên gấp tám lần. Đừng đặt lại token trần nào trùng dạng bỏ dấu với từ
+# thông dụng; luôn kèm từ định tính ("may dong", "o dong").
+HO_HIEP_DONG: tuple[tuple[str, str, str | None, re.Pattern[str]], ...] = (
+    ("HD_QUAN_SU", "Hiệp đồng quân sự / vùng hạn chế", "MILITARY_COORD", re.compile(
+        r"quan su|bay quan|khu (?:cam|nguy hiem|han che)|vung (?:cam|han che)"
+        r"|truong bay|su doan|trung doan|\bsan bay quan\b"
+        r"|\bmi\s?-?\s?(?:8|17|171|172)\b|\bsu\s?-?\s?(?:22|27|30)\b|\byak\b"
+        r"|\bl\s?-?39\b|\bkhong quan\b|\btrc\b")),
+    ("HD_SUY_GIAM", "Sự cố thiết bị / suy giảm hệ thống", "SYSTEM_DEGRADED", re.compile(
+        r"mat (?:song|lien lac|tin hieu|radar|dien)|hong (?:may|thiet bi)"
+        r"|\bsu co\b|khong (?:bat duoc|lien lac duoc|hien thi)|\bnhieu song\b"
+        r"|\bmay ghi am\b|\bloi thiet bi\b|\bmat muc tieu\b")),
+    ("HD_THOI_TIET", "Hiệp đồng / thông báo thời tiết", "WEATHER_DEVIATION", re.compile(
+        r"thoi tiet|\bmay (?:dong|vu tich|o dong)\b|\bo dong\b|\bmua (?:to|lon|rao)\b"
+        r"|gio (?:giat|manh)|tam nhin|\bvong tranh\b|tranh (?:may|thoi tiet)"
+        r"|\bgio dut\b|\bbang gia\b")),
+    ("HD_MUC_BAY", "Xin / cho mực bay qua ranh giới", "CROSS_SECTOR_COORD", re.compile(
+        r"xin (?:muc|do cao|fl|qua|cat)|cho (?:muc|fl)\b|thoa thuan"
+        r"|\bmuc bay\b|\bchuyen muc\b|\bqua ranh\b|\bdiem chuyen giao\b")),
+    ("HD_THU_TU", "Điều phối thứ tự / giãn cách liên phân khu", "CROSS_SECTOR_COORD",
+     re.compile(
+        r"\bthu tu\b|so (?:mot|hai|ba) vao|\bcho no truoc\b|\bnhuong\b|\bxep sau\b"
+        r"|\buu tien\b|\bgian cach\b|\bkeo gian\b")),
+    ("HD_CHUYEN_GIAO", "Chuyển giao kiểm soát", "HANDOFF_COORD", re.compile(
+        r"chuyen giao|ban giao|nhan (?:cua|tu) (?:acc|app|twr|dai)|\btha cho\b"
+        r"|\bnhan lien lac\b|\bchuyen cho\b")),
+    # --- ba họ dưới đây LỘ RA TỪ CHÍNH DỮ LIỆU, không có trong dự kiến ban đầu
+    # Họ này định nghĩa bằng ĐỐI TƯỢNG/PHƯƠNG TIỆN trên khu bay, KHÔNG bằng từ
+    # xưng hô. Bản nháp có `\bdai chi huy\b` và ăn 77 dòng — nhưng "đài chỉ huy"
+    # chính là đài TWR, nó cho biết AI đang nói chứ không cho biết có tác vụ mặt
+    # đất nào; đúng kiểu sai như `dong` ở trên.
+    ("HD_MAT_DAT", "Hiệp đồng mặt đất (xe dẫn / signalman / bảo trì khu bay)",
+     "AIRPORT_SURFACE_FEEDBACK", re.compile(
+        r"follow\s?-?me|\bsignal\s?man\b|\bxe dan\b|\bxe thang\b|\bxe keo\b"
+        r"|\bbao tri\b|\bkiem tra duong\b|\bquet duong\b|\bvat ngoai lai\b"
+        r"|\bxe cuu hoa\b|\bduoi chim\b|\bcat co\b|\bthi cong\b")),
+    ("HD_TRUC_PHU", "Hiệp đồng trực chính / trực phụ trong kíp", None, re.compile(
+        r"\btruc phu\b|\btruc chinh\b|\bdai pho\b|\bkip truc\b|\bgiao ca\b"
+        r"|\bdoi ca\b|\bthay ca\b")),
+    ("HD_CO_QUAN", "Hiệp đồng cơ quan ngoài (cảng vụ / TKCN / an ninh)", None,
+     re.compile(
+        r"\bcang vu\b|\btkcn\b|\btim kiem cuu nan\b|\ban ninh\b|\bhai quan\b"
+        r"|\bkhi tuong\b|\bthong bao tin tuc\b|\bnotam\b|\bhang khong\b.{0,12}\bvu\b")),
+)
+
+#: Thứ tự ưu tiên khi một dòng khớp nhiều họ: quân sự / suy giảm đứng trước, vì
+#: chúng đặc trưng hơn và `baseEffortSec` cao hơn — xếp nhầm xuống nhóm chung sẽ
+#: tính THIẾU tải. (Tuple trên đã sắp đúng thứ tự này.)
+HIEP_DONG_UU_TIEN: tuple[str, ...] = tuple(ma for ma, _t, _a, _r in HO_HIEP_DONG)
+
+#: Khung mẫu văn bản của chính bản báo cáo, KHÔNG phải lượt thoại. Đếm chúng vào
+#: mẫu số sẽ làm tỷ lệ "xếp được họ" thấp giả tạo.
+_RE_KHUNG_BAO_CAO = re.compile(
+    r"cong hoa xa hoi|doc lap - tu do|trich luc ghi am|noi dung cuoc|"
+    r"tong cong ty quan ly bay|^- (?:tieng anh|so hieu|kiem tra|khong ro)|"
+    r"^- (?:thoi gian|dia diem|nguoi)|bien ban|^kinh gui|^nguoi (?:lap|chep)"
+)
+
+
+def la_khung_bao_cao(noi_dung: str) -> bool:
+    """Dòng là khung mẫu của bản báo cáo chứ không phải lượt thoại."""
+    return bool(_RE_KHUNG_BAO_CAO.search(bo_dau(noi_dung)))
+
+
+def xep_ho_hiep_dong(noi_dung: str) -> list[str]:
+    """Phân loại một dòng hiệp đồng tiếng Việt.
+
+    Trả về DANH SÁCH MÃ HỌ, không bao giờ trả lại văn bản. Đây là ranh giới bảo
+    mật: mọi thứ đi ra khỏi hàm này đều là mã cố định trong `HO_HIEP_DONG`.
+    """
+    tho = bo_dau(noi_dung)
+    return [ma for ma, _ten, _atwi, rx in HO_HIEP_DONG if rx.search(tho)]
+
+
 _RE_SO_HIEU_TRONG_CAU = re.compile(r"\b[A-Z]{2,5}\d{1,4}[A-Z]?\b")
 
 
@@ -692,6 +841,7 @@ def thong_ke(giu: list[dict[str, Any]]) -> dict[str, Any]:
                 "so_lan": dem[ma],
                 "ty_le_tren_huan_lenh": round(100.0 * dem[ma] / tong, 2),
                 "da_co_trong_nlu": ma in HO_DA_CO_NLU,
+                "ma_atwi": MA_ATWI.get(ma),
                 "mau_cau": vi_du[ma],
             }
         )
@@ -714,6 +864,285 @@ def thong_ke(giu: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+#: Nhãn người nói chỉ cho biết "là kiểm soát viên" mà KHÔNG cho biết bàn trực
+#: nào. Bản chép hay ghi "KSV", "Kiểm soát viên nữ" — 273/1.746 lượt rơi vào đây.
+_VI_TRI_KHONG_RO_BAN: frozenset[str] = frozenset({"ATC", "", "KHONG_RO"})
+
+
+def vi_tri_chu_dao(ban_ghi: list[dict[str, Any]]) -> dict[str, str]:
+    """Vị trí trực chủ đạo của từng tệp.
+
+    Ưu tiên vị trí CỤ THỂ (TWR/APP/GCU/ACC/DEL); chỉ khi cả tệp không có vị trí
+    cụ thể nào mới trả về nhãn chung ("ATC"). Dùng để phân giải những lượt chỉ
+    ghi "KSV": một bản chép của đài Đà Nẵng mà có cả dòng "TWR" thì những dòng
+    "KSV" trong đó gần như chắc chắn cũng là TWR.
+    """
+    cu_the: dict[str, Counter[str]] = {}
+    chung: dict[str, Counter[str]] = {}
+    for b in ban_ghi:
+        if b["vai_tro"] != "kiem_soat" or not b["nguoi_noi"]:
+            continue
+        kho = chung if b["nguoi_noi"] in _VI_TRI_KHONG_RO_BAN else cu_the
+        kho.setdefault(b["nguon"], Counter())[b["nguoi_noi"]] += 1
+    ra: dict[str, str] = {}
+    for tep in set(cu_the) | set(chung):
+        c = cu_the.get(tep) or chung.get(tep)
+        if c:
+            ra[tep] = c.most_common(1)[0][0]
+    return ra
+
+
+def vi_tri_cua_luot(b: dict[str, Any], chu_dao: dict[str, str]) -> str:
+    """Vị trí trực của một lượt phát, đã phân giải nhãn chung theo tệp."""
+    vt = b["nguoi_noi"] or ""
+    if vt in _VI_TRI_KHONG_RO_BAN:
+        return chu_dao.get(b["nguon"], vt or "KHONG_RO")
+    return vt
+
+
+def thong_ke_hiep_dong(
+    ban_ghi: list[dict[str, Any]], chu_dao: dict[str, str] | None = None
+) -> dict[str, Any]:
+    """Đếm các lượt HIỆP ĐỒNG tiếng Việt — chạy TRƯỚC hàng rào lọc tiếng Việt.
+
+    Trả về CHỈ CON SỐ. Không có trường nào chứa nguyên văn, không có `mau_cau`.
+    Đây là lý do hàm nhận `ban_ghi` (chưa lọc) chứ không nhận `giu`: dòng hiệp
+    đồng theo định nghĩa là dòng sẽ bị loại khỏi kho mã.
+
+    Hai phép quy về vị trí, giữ cả hai vì chúng trả lời hai câu khác nhau:
+
+    * `theo_vi_tri_kiem_soat` — CHẶT: chỉ tính dòng do chính kiểm soát viên tại
+      vị trí đó phát. Đo được 52/207 lượt, tức bỏ sót 3/4. Đây là CẬN DƯỚI.
+    * `theo_vi_tri_quy_theo_tep` — tính cả dòng do đầu bên kia phát, quy về vị
+      trí trực CHỦ ĐẠO của tệp đó. Căn cứ: hiệp đồng là việc HAI CHIỀU — hotline
+      réo thì kiểm soát viên tại chỗ vẫn phải nghe và trả lời, đó là tải thật.
+      Đây là phép dùng cho bảng suất ATWI; nó là ước lượng, không phải phép đo
+      trực tiếp, nên tên trường nói rõ "quy theo tệp".
+    """
+    dem_vi_tri: dict[str, Counter[str]] = {}
+    dem_theo_tep: dict[str, Counter[str]] = {}
+    dem_doi_tac: Counter[str] = Counter()
+    dem_ho: Counter[str] = Counter()
+    luot_hd_vi_tri: Counter[str] = Counter()
+    luot_hd_theo_tep: Counter[str] = Counter()
+    tong_dong_viet = 0
+    dong_khung_bao_cao = 0
+    dong_viet_xep_duoc = 0
+
+    if chu_dao is None:
+        chu_dao = vi_tri_chu_dao(ban_ghi)
+
+    for b in ban_ghi:
+        nd = b["noi_dung"]
+        if not nd or not la_tieng_viet(nd):
+            continue
+        if la_khung_bao_cao(nd):
+            dong_khung_bao_cao += 1
+            continue
+        tong_dong_viet += 1
+        hos = xep_ho_hiep_dong(nd)
+        if not hos:
+            continue
+        dong_viet_xep_duoc += 1
+        for ma in hos:
+            dem_ho[ma] += 1
+        if b["vai_tro"] == "kiem_soat":
+            vt = vi_tri_cua_luot(b, chu_dao)
+            dem_vi_tri.setdefault(vt, Counter())
+            luot_hd_vi_tri[vt] += 1
+            for ma in hos:
+                dem_vi_tri[vt][ma] += 1
+        else:
+            for ma in hos:
+                dem_doi_tac[ma] += 1
+        vt_tep = chu_dao.get(b["nguon"])
+        if vt_tep:
+            dem_theo_tep.setdefault(vt_tep, Counter())
+            luot_hd_theo_tep[vt_tep] += 1
+            for ma in hos:
+                dem_theo_tep[vt_tep][ma] += 1
+
+    ho_ra = [
+        {
+            "ma": ma,
+            "ten": ten,
+            "ma_atwi": atwi,
+            "so_lan": dem_ho.get(ma, 0),
+        }
+        for ma, ten, atwi, _rx in HO_HIEP_DONG
+    ]
+    ho_ra.sort(key=lambda x: -x["so_lan"])
+
+    return {
+        "ghi_chu_bao_mat": (
+            "Chỉ lưu SỐ LẦN. Không lưu nguyên văn dòng tiếng Việt, vì hiệp đồng"
+            " nội bộ là nơi tên người xuất hiện. ATWI chỉ cần số lần để nhân với"
+            " baseEffortSec nên không cần văn bản."
+        ),
+        "so_dong_tieng_viet": tong_dong_viet,
+        "so_dong_khung_bao_cao_da_loai": dong_khung_bao_cao,
+        "so_dong_xep_duoc_ho": dong_viet_xep_duoc,
+        "ty_le_xep_duoc": round(100.0 * dong_viet_xep_duoc / (tong_dong_viet or 1), 2),
+        "ho_chua_co_ma_atwi": sorted(
+            {ma for ma, _t, atwi, _r in HO_HIEP_DONG if atwi is None}
+        ),
+        "ho": ho_ra,
+        "theo_vi_tri_kiem_soat": {
+            vt: {"so_luot": luot_hd_vi_tri[vt], "theo_ho": dict(c.most_common())}
+            for vt, c in sorted(dem_vi_tri.items(), key=lambda kv: -luot_hd_vi_tri[kv[0]])
+        },
+        "theo_vi_tri_quy_theo_tep": {
+            vt: {"so_luot": luot_hd_theo_tep[vt], "theo_ho": dict(c.most_common())}
+            for vt, c in sorted(
+                dem_theo_tep.items(), key=lambda kv: -luot_hd_theo_tep[kv[0]]
+            )
+        },
+        "doi_tac_khong_quy_duoc_vi_tri": dict(dem_doi_tac.most_common()),
+    }
+
+
+#: Vị trí trực được quy về bốn loại hình mà `atwi_positions.json` thực sự phân
+#: biệt. DEL/ATIS/FIC/ATC gộp vào nhóm riêng vì chúng không có vị trí tương ứng
+#: trong bộ 88 vị trí (ATC = người nói không ghi rõ vị trí).
+LOAI_VI_TRI: dict[str, str] = {
+    "TWR": "TWR", "APP": "APP", "GCU": "GCU", "ACC": "ACC",
+    "DEL": "DEL", "ATIS": "KHAC", "FIC": "KHAC", "ATC": "KHONG_RO_VI_TRI",
+}
+
+
+def bang_atwi_theo_vi_tri(
+    giu: list[dict[str, Any]],
+    hd: dict[str, Any],
+    chu_dao: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """Suất tác vụ ATWI đo được theo từng loại vị trí trực.
+
+    Đây là thứ `atwi_analyzer` thiếu. Bộ phân tích đã biết `aircraft_count` mỗi
+    cửa sổ; cái nó KHÔNG biết là mỗi tàu bay thì một vị trí phải làm bao nhiêu
+    lần hiệp đồng / huấn lệnh mặt đất / xử lý thời tiết. Bảng này cấp đúng tỷ số
+    đó, đo từ thoại thật.
+
+    Mẫu số `so_tau_bay`: số hiệu tàu bay PHÂN BIỆT xuất hiện trong các tệp mà vị
+    trí ấy có phát. Tệp có nhiều vị trí cùng làm việc nên mẫu số này là CẬN
+    TRÊN — suất tính ra là CẬN DƯỚI. Đã ghi rõ trong trường `han_che`.
+    """
+    if chu_dao is None:
+        chu_dao = vi_tri_chu_dao(giu)
+
+    # tệp mà mỗi loại vị trí có mặt + số tàu bay phân biệt trong từng tệp
+    tep_cua_loai: dict[str, set[str]] = {}
+    luot_cua_loai: Counter[str] = Counter()
+    tau_bay_theo_tep: dict[str, set[str]] = {}
+    for b in giu:
+        if b["vai_tro"] == "to_bay" and _RE_SO_HIEU.fullmatch(b["nguoi_noi"] or ""):
+            tau_bay_theo_tep.setdefault(b["nguon"], set()).add(b["nguoi_noi"])
+        if b["vai_tro"] != "kiem_soat" or b["loai"] != "huan_lenh":
+            continue
+        loai = LOAI_VI_TRI.get(vi_tri_cua_luot(b, chu_dao), "KHAC")
+        tep_cua_loai.setdefault(loai, set()).add(b["nguon"])
+        luot_cua_loai[loai] += 1
+
+    # đếm tác vụ ATWI từ huấn lệnh tiếng Anh, theo loại vị trí
+    dem: dict[str, Counter[str]] = {}
+    for b in giu:
+        if b["vai_tro"] != "kiem_soat" or b["loai"] != "huan_lenh":
+            continue
+        loai = LOAI_VI_TRI.get(vi_tri_cua_luot(b, chu_dao), "KHAC")
+        dem.setdefault(loai, Counter())
+        for ho in xep_ho(b["noi_dung"]):
+            ma_atwi = MA_ATWI.get(ho)
+            if ma_atwi:
+                dem[loai][ma_atwi] += 1
+
+    # cộng thêm tác vụ từ hiệp đồng tiếng Việt (chỉ có số lần).
+    # Ba họ `HD_MAT_DAT`/`HD_TRUC_PHU`/`HD_CO_QUAN` lộ ra từ chính dữ liệu; hai
+    # họ sau KHÔNG có mã ATWI nào ứng được nên gom riêng vào
+    # `ngoai_bo_ma_atwi` thay vì ép vào một mã gần đúng.
+    hd_atwi: dict[str, Counter[str]] = {}
+    hd_ngoai: dict[str, Counter[str]] = {}
+    atwi_cua_ho_hd = {ma: atwi for ma, _t, atwi, _r in HO_HIEP_DONG}
+    # Dùng phép quy THEO TỆP (phủ cả 207 lượt) chứ không dùng phép chặt (chỉ 52
+    # lượt). Phép chặt vẫn nằm trong `hiep_dong.theo_vi_tri_kiem_soat` để đối
+    # chiếu — xem giải thích ở `thong_ke_hiep_dong`.
+    for vt, goi in hd["theo_vi_tri_quy_theo_tep"].items():
+        loai = LOAI_VI_TRI.get(vt, "KHAC")
+        hd_atwi.setdefault(loai, Counter())
+        hd_ngoai.setdefault(loai, Counter())
+        for ho, n in goi["theo_ho"].items():
+            ma_atwi = atwi_cua_ho_hd[ho]
+            if ma_atwi is None:
+                hd_ngoai[loai][ho] += n
+            else:
+                hd_atwi[loai][ma_atwi] += n
+
+    ra: dict[str, Any] = {}
+    for loai in sorted(set(dem) | set(hd_atwi), key=lambda k: -luot_cua_loai[k]):
+        teps = tep_cua_loai.get(loai, set())
+        so_tau_bay = len({cs for t in teps for cs in tau_bay_theo_tep.get(t, set())})
+        tac_vu: dict[str, Any] = {}
+        for ma_atwi in sorted(set(dem.get(loai, {})) | set(hd_atwi.get(loai, {}))):
+            tu_hl = dem.get(loai, Counter()).get(ma_atwi, 0)
+            tu_hd = hd_atwi.get(loai, Counter()).get(ma_atwi, 0)
+            tac_vu[ma_atwi] = {
+                "tu_huan_lenh_tieng_anh": tu_hl,
+                "tu_hiep_dong_tieng_viet": tu_hd,
+                "so_lan": tu_hl + tu_hd,
+                "tren_1_tau_bay": round((tu_hl + tu_hd) / (so_tau_bay or 1), 3),
+            }
+        ra[loai] = {
+            "so_luot_phat_cua_ksv": luot_cua_loai[loai],
+            "so_tep": len(teps),
+            "so_tau_bay": so_tau_bay,
+            "tac_vu": tac_vu,
+            "ngoai_bo_ma_atwi": dict(hd_ngoai.get(loai, Counter()).most_common()),
+        }
+    return {
+        "cach_dung": (
+            "`tren_1_tau_bay` nhân với `aircraft_count` của mỗi cửa sổ trong"
+            " atwi_analyzer sẽ ra số lần tác vụ ước lượng cho cửa sổ đó, dùng cho"
+            " các mã mà lệnh engine không sinh ra được."
+        ),
+        "moc_doi_phuong_phap": {
+            "canh_bao": (
+                "ĐÂY LÀ MỐC ĐỔI PHƯƠNG PHÁP ĐO. Trước mốc này, sáu mã"
+                " HANDOFF_COORD / CROSS_SECTOR_COORD / WEATHER_DEVIATION /"
+                " MILITARY_COORD / SYSTEM_DEGRADED / AIRPORT_SURFACE_FEEDBACK"
+                " luôn đếm 0 vì atwi_analyzer chỉ soi văn bản lệnh engine. Mọi"
+                " con số ATWI tính SAU khi đấu nguồn này vào KHÔNG so sánh trực"
+                " tiếp được với số công bố trước đó — tải sẽ tăng vì phép đo rộng"
+                " ra, không phải vì công việc nặng lên."
+            ),
+            "so_sanh_voi": (
+                "Báo cáo ATWI tháng 11/2026 đã công bố kèm ghi chú '27/33 nhóm"
+                " tác vụ PLC chưa có mã — con số là CẬN DƯỚI'. Đặt hai bảng cạnh"
+                " nhau mà không nói mốc này là sẽ kết luận sai."
+            ),
+            "chua_dau_vao_analyzer": True,
+        },
+        "han_che": [
+            "Hồ sơ sự cố KHÔNG phải mẫu ngẫu nhiên của khai thác bình thường:"
+            " chúng được chọn vì có bất thường, nên SYSTEM_DEGRADED và"
+            " WEATHER_DEVIATION nhiều khả năng cao hơn ngày thường.",
+            "Mẫu số `so_tau_bay` đếm trên toàn tệp chứ không tách theo vị trí"
+            " (bản chép không ghi tổ bay đang nói với vị trí nào), nên là cận"
+            " trên; `tren_1_tau_bay` do đó là cận dưới.",
+            "Cột `tu_hiep_dong_tieng_viet` quy theo VỊ TRÍ CHỦ ĐẠO của tệp, vì"
+            " phần lớn lượt hiệp đồng do đầu bên kia phát nên không quy trực"
+            " tiếp được. Đây là ước lượng; con số quy chặt nằm ở"
+            " `hiep_dong.theo_vi_tri_kiem_soat` để đối chiếu.",
+            "Lượt chỉ ghi \"KSV\" (không nói rõ bàn trực) được phân giải theo vị"
+            " trí cụ thể chủ đạo của chính tệp đó; tệp nào không có vị trí cụ thể"
+            " nào thì mới nằm lại ở KHONG_RO_VI_TRI.",
+            "Bản chép chỉ có giờ phát, không có thời lượng mỗi lượt, nên KHÔNG"
+            " hiệu chỉnh được `baseEffortSec` — những đơn giá đó vẫn là giả định.",
+            "CROSS_SECTOR_COORD hiện KHÔNG có khoá trong `window_counts` của"
+            " atwi_analyzer (dòng 377): có suất rồi vẫn phải thêm khoá thì mới"
+            " tính vào.",
+        ],
+        "theo_loai_vi_tri": ra,
+    }
+
+
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
@@ -732,6 +1161,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"tổng lượt thoại thô: {len(luot)}  |  cảnh báo: {len(loi)}")
 
     ban_ghi = gan_loai(luot)
+
+    # Tính một lần trên TOÀN BỘ bản ghi rồi dùng chung cho cả hai nửa, để nửa
+    # tiếng Anh và nửa hiệp đồng không phân giải "KSV" ra hai vị trí khác nhau.
+    chu_dao = vi_tri_chu_dao(ban_ghi)
+
+    # Hiệp đồng phải đếm TRƯỚC hàng rào lọc, vì chính những dòng sắp bị loại mới
+    # là dòng hiệp đồng. Hàm này chỉ trả về con số, không trả văn bản.
+    hd = thong_ke_hiep_dong(ban_ghi, chu_dao)
 
     # --- hai hàng rào bảo mật: bỏ tiếng Việt, bỏ ký tự lạ ------------------
     giu: list[dict[str, Any]] = []
@@ -769,12 +1206,32 @@ def main(argv: list[str] | None = None) -> int:
             co = "có" if h["da_co_trong_nlu"] else "THIẾU"
             print(f"  {h['so_lan']:5d}  {h['ma']:<18} [{co}] {h['ten']}")
 
+    print(f"\ndòng tiếng Việt: {hd['so_dong_tieng_viet']}"
+          f"  |  xếp được họ hiệp đồng: {hd['so_dong_xep_duoc_ho']}"
+          f" ({hd['ty_le_xep_duoc']}%)")
+    for h in hd["ho"]:
+        if h["so_lan"]:
+            atwi = h["ma_atwi"] or "(chưa có mã ATWI)"
+            print(f"  {h['so_lan']:5d}  {h['ma']:<16} -> {atwi:<24} {h['ten']}")
+
+    bang = bang_atwi_theo_vi_tri(giu, hd, chu_dao)
+    print("\nsuất tác vụ ATWI theo loại vị trí trực (số lần / tàu bay):")
+    for loai, g in bang["theo_loai_vi_tri"].items():
+        print(f"  {loai}  —  {g['so_luot_phat_cua_ksv']} lượt phát,"
+              f" {g['so_tep']} tệp, {g['so_tau_bay']} tàu bay")
+        for ma_atwi, v in sorted(g["tac_vu"].items(), key=lambda kv: -kv[1]["so_lan"]):
+            print(f"      {ma_atwi:<26} {v['so_lan']:5d}"
+                  f"   {v['tren_1_tau_bay']:>7.3f}/tàu bay")
+
     ket_qua = {
         "mo_ta": (
             "Tập huấn lệnh THẬT trích từ các bản chép ghi âm thoại vô tuyến trong"
-            " hồ sơ điều tra sự cố. Chỉ gồm mẫu câu thoại tiếng Anh và thống kê"
-            " tần suất; mọi dòng tiếng Việt (hiệp đồng nội bộ, lời dẫn báo cáo)"
-            " đã bị loại bỏ cùng với tên người. Không chứa kết luận điều tra."
+            " hồ sơ điều tra sự cố. Mẫu câu NGUYÊN VĂN chỉ lấy từ thoại vô tuyến"
+            " tiếng Anh. Phần hiệp đồng nội bộ (tiếng Việt, qua hotline) chỉ được"
+            " ĐẾM theo họ — không lưu một dòng nguyên văn nào, vì đó là nơi tên"
+            " người xuất hiện. Không chứa kết luận điều tra."
+            " `atwi_theo_vi_tri` là suất tác vụ ATWI đo được theo loại vị trí"
+            " trực, dùng cho các mã mà lệnh engine không sinh ra được."
         ),
         "sinh_boi": "tools/trich_huan_lenh_thuc_te.py",
         "khao_sat": {
@@ -807,6 +1264,8 @@ def main(argv: list[str] | None = None) -> int:
         },
         "ho_huan_lenh": tk["ho"],
         "chua_phu": tk["chua_phu"],
+        "hiep_dong": hd,
+        "atwi_theo_vi_tri": bang,
     }
     os.makedirs(os.path.dirname(os.path.abspath(a.ra)), exist_ok=True)
     with open(a.ra, "w", encoding="utf-8") as f:
