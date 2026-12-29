@@ -706,6 +706,86 @@ class WebftsAtc(core.Entity):
         )
         return True, "\n".join(dong)
 
+    # ------------------------------------------------------------------
+    # ổ mây đối lưu (CB) — P3
+    # ------------------------------------------------------------------
+
+    @stack.command(name="VATC_CB_ADD")
+    def vatc_cb_add(self, cbid: "txt" = "", lat: float = 0.0, lon: float = 0.0,  # noqa: F821
+                    radius: float = 0.0, topfl: float = 380.0, baseft: float = 2000.0,
+                    buffer: float = 5.0, severity: "txt" = "SEVERE"):  # noqa: F821
+        """VATC_CB_ADD id,lat,lon,bán_kính_NM,[trần_FL],[sàn_ft],[đệm_NM],[mức]
+
+        Thêm hoặc CẬP NHẬT một ổ mây đối lưu. Ổ mây bật ngay khi tạo — khác
+        vùng P/R/D (có sẵn trong kho, mặc định tắt): ổ mây chỉ tồn tại khi
+        người dùng chủ động đặt ra.
+
+        Đi vào CÙNG MỘT SỔ với vùng P/R/D (`hazard_manager`), nên khe hẹp giữa
+        một ổ mây và một vùng cấm kề bên tự động bị coi là bịt.
+        """
+        if self.controller is None:
+            return False, "[webfts_atc] Chưa bật (VATC_ON) nên chưa có sổ vùng."
+        ma = (cbid or "").strip().upper()
+        if not ma:
+            return False, "Thiếu mã ổ mây. Ví dụ: VATC_CB_ADD CB-01,10.82,107.13,8"
+        if radius <= 0:
+            return False, f"Bán kính phải dương, nhận {radius!r}."
+        if not (-90.0 <= lat <= 90.0) or not (-180.0 <= lon <= 180.0):
+            return False, f"Toạ độ ngoài dải hợp lệ: {lat}, {lon}."
+        t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        v = self.controller.vung_nguy_hiem.them_cb(
+            ma, lat, lon, radius, tran_fl=topfl, san_ft=baseft,
+            buffer_nm=buffer, muc_do=(severity or "SEVERE").strip().upper(),
+            t_sim=t_sim,
+        )
+        return True, (
+            f"[webfts_atc] Ổ mây {ma}: tâm {lat:.4f},{lon:.4f} bán kính "
+            f"{radius:.1f} NM + đệm {v.buffer_nm:.1f} NM, "
+            f"{v.gioi_han.san_ft:.0f}–{v.gioi_han.tran_ft:.0f} ft, {v.ten}."
+        )
+
+    @stack.command(name="VATC_CB_MOVE")
+    def vatc_cb_move(self, cbid: "txt" = "", lat: float = 0.0, lon: float = 0.0,  # noqa: F821
+                     radius: float = 0.0):
+        """VATC_CB_MOVE id,lat,lon,[bán_kính_NM] — dời ổ mây đang có.
+
+        Giữ nguyên trần/sàn/đệm/mức độ của ổ cũ; chỉ đổi vị trí và (nếu nêu)
+        bán kính. Bán kính 0 = giữ nguyên.
+        """
+        if self.controller is None:
+            return False, "[webfts_atc] Chưa bật (VATC_ON) nên chưa có sổ vùng."
+        ma = (cbid or "").strip().upper()
+        so = self.controller.vung_nguy_hiem
+        cu = so.lay(ma)
+        if cu is None:
+            return False, f"[webfts_atc] Không có ổ mây {ma!r}."
+        t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        so.them_cb(
+            ma, lat, lon, radius if radius > 0 else cu.ban_kinh_nm,
+            tran_fl=cu.gioi_han.tran_ft / 100.0, san_ft=cu.gioi_han.san_ft,
+            buffer_nm=cu.buffer_nm, muc_do=cu.ten, t_sim=t_sim,
+        )
+        return True, f"[webfts_atc] Đã dời {ma} tới {lat:.4f},{lon:.4f}."
+
+    @stack.command(name="VATC_CB_DEL")
+    def vatc_cb_del(self, cbid: "txt" = ""):  # noqa: F821
+        """VATC_CB_DEL id|ALL — xoá một ổ mây, hoặc MỌI ổ mây.
+
+        `ALL` chỉ xoá ổ mây, KHÔNG đụng vùng P/R/D — hai loại ở chung một sổ
+        nên phải phân biệt rõ, nếu không một lệnh dọn mây sẽ tắt luôn vùng cấm.
+        """
+        if self.controller is None:
+            return False, "[webfts_atc] Chưa bật (VATC_ON) nên chưa có sổ vùng."
+        ma = (cbid or "").strip().upper()
+        if not ma:
+            return False, "Thiếu mã. Dùng VATC_CB_DEL <id> hoặc VATC_CB_DEL ALL."
+        so = self.controller.vung_nguy_hiem
+        truoc = len(so.vung_bat("CB"))
+        if not so.xoa(ma):
+            return False, f"[webfts_atc] Không có ổ mây {ma!r}."
+        con = len(so.vung_bat("CB"))
+        return True, f"[webfts_atc] Đã xoá {truoc - con} ổ mây, còn {con}."
+
     @stack.command(name="VATC_SWING_RWY")
     def vatc_swing_rwy(self, cfgcode: "txt" = "", emergency: int = 0):  # noqa: F821
         """VATC_SWING_RWY target_cfg,[emergency] — đổi hướng đường CHC giữa chừng.
