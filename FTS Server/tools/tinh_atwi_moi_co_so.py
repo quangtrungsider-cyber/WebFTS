@@ -938,7 +938,8 @@ def _khoa_don_vi(lat: float, lon: float, alt: float, bo_ctr: BoGanCTR, bo_sector
 
 def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
               tam_cat: dict, cat_nm: float, icao_cat: set[str],
-              uu_tien: str, *, bo_tma, icao_tach: set[str] | None = None
+              uu_tien: str, *, bo_tma, icao_tach: set[str] | None = None,
+              tach_phan_khu_app: bool = False, goc_utc_gio: float = 0.0
               ) -> tuple[dict[str, list[dict]], dict]:
     """Gan tung mau cho DUNG MOT don vi la (san bay, phan khu tiep can hoac
     phan khu ACC).
@@ -950,8 +951,26 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
 
     `bo_tma` la keyword BAT BUOC — truyen `None` la tuyen bo tuong minh "khong
     gan TMA" (hanh vi sai truoc 26/12/2026, chi dung de do truoc/sau).
+
+    `tach_phan_khu_app=True` thi hai cum `VVNB-APP` va `VVTS-APP` duoc TACH
+    TIEP thanh phan khu TMC/ARR theo `phan_khu_app.nhan_phan_khu_ca_ngay()`.
+    MAC DINH TAT: bat len la doi khoa don vi, moi bang so va moi bai test dang
+    doi chieu `VVTS-APP` se lech. Bat bang co dong lenh `--tach-phan-khu-app`.
     """
     icao_tach = set(icao_tach or ())
+
+    # Bang nhan phan khu TMC/ARR — tinh TRUOC ca ngay, vi Noi Bai khong cat
+    # duoc tu mot mau: phai biet ca hanh trinh moi biet tau bay qua BISAX/
+    # SUBUP chua. Xem `phan_khu_app.nhan_phan_khu_ca_ngay()`.
+    nhan_pk: dict[str, list] = {}
+    bao_cao_pk: dict = {}
+    if tach_phan_khu_app:
+        import sys as _sys
+        _sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from phan_khu_app import nap_quy_tac, nhan_phan_khu_ca_ngay
+        nhan_pk, bao_cao_pk = nhan_phan_khu_ca_ngay(
+            vet, nap_quy_tac(), goc_utc_gio=goc_utc_gio)
+
     mau_theo_don_vi: dict[str, list[dict]] = defaultdict(list)
     chuoi_theo_acid: dict[str, list[tuple[float, str | None]]] = {}
     tk = {"tong_mau_dau_vao": 0, "mau_da_gan": 0, "mau_cat_8nm": 0,
@@ -962,7 +981,7 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
     for acid, ds in vet.items():
         chuoi: list[tuple[float, str | None]] = []
         truoc_alt = truoc_t = None
-        for (t, lat, lon, alt, gs, hdg) in ds:
+        for _i, (t, lat, lon, alt, gs, hdg) in enumerate(ds):
             tk["tong_mau_dau_vao"] += 1
             vs = 0.0
             if truoc_alt is not None and t > truoc_t:
@@ -972,6 +991,12 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
             khoa, ly_do, vung = _khoa_don_vi(
                 lat, lon, alt, bo_ctr, bo_sector, tam_cat, cat_nm, icao_cat,
                 uu_tien, bo_tma=bo_tma, icao_tach=icao_tach)
+            # Tinh chinh cum APP thanh phan khu TMC/ARR. CHI dung vao hai
+            # cum do; moi khoa khac giu nguyen tuyet doi.
+            if khoa in ("VVNB-APP", "VVTS-APP") and nhan_pk:
+                x = (nhan_pk.get(acid) or [None] * len(ds))[_i]
+                if x:
+                    khoa = x
             chuoi.append((t, khoa))
             if khoa is None:
                 if ly_do == "cat_8nm":
@@ -991,7 +1016,10 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
             })
         chuoi_theo_acid[acid] = chuoi
 
-    return mau_theo_don_vi, {"tk": tk, "chuoi": chuoi_theo_acid}
+    phu = {"tk": tk, "chuoi": chuoi_theo_acid}
+    if bao_cao_pk:
+        phu["phan_khu_app"] = bao_cao_pk
+    return mau_theo_don_vi, phu
 
 
 def anh_xa_la_sang_gop(co_so_ds: list[CoSo]) -> dict[str, str]:
@@ -1681,7 +1709,8 @@ def chay(args) -> dict:
     mau_theo_don_vi, phu = gan_co_so(vet, bo_ctr, bo_sector, tam_cat,
                                      args.cat_nm, icao_cat, args.uu_tien,
                                      bo_tma=bo_tma_dung,
-                                     icao_tach=icao_tach)
+                                     icao_tach=icao_tach,
+                                     tach_phan_khu_app=getattr(args, "tach_phan_khu_app", False))
     tk = phu["tk"]
     chuoi = phu["chuoi"]
 
@@ -2546,6 +2575,11 @@ def bo_phan_tich() -> argparse.ArgumentParser:
                    help="do dai cua so phan tich, giay (mac dinh 300)")
     p.add_argument("--model", help="id mo hinh ATWI (mac dinh: mo hinh dau tien "
                                    "trong atwi_models.json)")
+    p.add_argument("--tach-phan-khu-app", dest="tach_phan_khu_app",
+                   action="store_true",
+                   help="Tach VVNB-APP va VVTS-APP thanh phan khu TMC/ARR theo "
+                        "app_tmc_arr_rules_vvts_vvnb.json. MAC DINH TAT: bat len "
+                        "la doi khoa don vi nen moi bang so se lech ban cu.")
     p.add_argument("--thu-muc-ket-qua", dest="thu_muc_ket_qua",
                    default=THU_MUC_KET_QUA_MD,
                    help=f"thu muc xuat CSV/JSON (mac dinh {THU_MUC_KET_QUA_MD})")
