@@ -465,6 +465,18 @@
     }
   },
 
+  "chan_sid_theo_fua": {
+    "_nguon": "Bảng 40b, tệp A — rà soát 22/12/2026, chép lại trong docs/LT_TSN_V4_1_CHANGELOG_FOR_WEBFTS.md mục 2.3",
+    "_ghi_chu": "Khoá theo MÃ VÙNG vì Bảng 40b phát biểu theo chiều đó (\"điều kiện sử dụng\" của từng SID). Bảng 40b chỉ nêu ĐÚNG MỘT SID phụ thuộc khu vực quân sự: hàng LT 23L/R ghi `PTH 9M` dùng được khi \"VVD32 không hoạt động\". Các hàng còn lại (`PTH 9N`, `ELSAS 9M`, `DADEM 9M`, `NIXIV`, `ANHOA 9M`) ghi \"Luôn sử dụng được\". KHÔNG thêm SID nào ngoài bảng vào đây.",
+    "VVD32": {
+      "chan": ["PTH 9M"],
+      "thay_bang": "PTH 9N",
+      "can_xac_nhan": true,
+      "ly_do_can_xac_nhan": "Bảng 40b nói `PTH 9M` phải dừng khi VVD32 hoạt động, nhưng KHÔNG chỉ ra SID thay thế. `PTH 9N` là suy diễn: cùng cửa ra PTH, cùng cấu hình C2/C4, và bảng ghi \"Luôn sử dụng được\". Cần người dùng xác nhận trước khi dùng để sinh kịch bản.",
+      "nguon": "Bảng 40b hàng LT 23L/R, tệp A"
+    }
+  },
+
   "tang_vung_troi": {
     "_nguon": "Bảng 46 + mục 9.3, tệp A",
     "TMC_1": {

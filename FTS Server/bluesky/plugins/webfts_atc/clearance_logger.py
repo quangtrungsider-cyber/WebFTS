@@ -70,7 +70,7 @@ class BanGhi:
     pha: str = ""
     ly_do: str = ""
     ghi_chu: dict[str, Any] | None = None
-    #: Nhãn phân loại quyết định: SEQUENCING, ORBIT, HOLD, FUA_AVOID, CB_AVOID,
+    #: Nhãn phân loại quyết định: SEQUENCING, ORBIT, HOLD, MIL_AVOID, WX_AVOID,
     #: RWY_SWING, AI_SUPERVISOR. Bản ghi CÓ nhãn mới được đẩy lên giao diện —
     #: xem `dat_bo_phat()`. Không nhãn thì chỉ nằm trong tệp JSONL như cũ.
     nhan: str = ""
@@ -224,7 +224,7 @@ class ClearanceLogger:
         VÌ SAO CHỈ BẢN GHI CÓ NHÃN: bộ điều khiển phát tới 8 lệnh mỗi giây, phần
         lớn là chỉnh tốc độ vụn. Đẩy hết lên giao diện thì vừa ngập màn hình vừa
         nghẽn kênh — mà kênh này đi chung đường ``ECHO`` với mọi thứ khác của
-        engine. Nhãn (`SEQUENCING`, `ORBIT`, `HOLD`, `FUA_AVOID`, `CB_AVOID`,
+        engine. Nhãn (`SEQUENCING`, `ORBIT`, `HOLD`, `MIL_AVOID`, `WX_AVOID`,
         `RWY_SWING`, `AI_SUPERVISOR`) đánh dấu đúng các quyết định cấp chiến
         thuật — thứ người trực cần thấy và cần giải trình được.
 
