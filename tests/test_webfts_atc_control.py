@@ -208,6 +208,7 @@ while bs.sim.simt < T_END:
                         "alt_ft": round(float(bs.traf.alt[_k]) * 3.280839895, 1),
                         "gs_kt": round(float(bs.traf.gs[_k]) / 0.514444, 1),
                         "lnav": bool(bs.traf.swlnav[_k]),
+                        "swlastwp": bool(bs.traf.actwp.swlastwp[_k]),
                         "vnav": bool(bs.traf.swvnav[_k]),
                         "con_lai": _r.wpname[_j + 1:_j + 4],
                     }
