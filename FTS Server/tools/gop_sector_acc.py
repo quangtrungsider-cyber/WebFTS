@@ -178,7 +178,8 @@ def main(argv=None):
         # da giac KMZ hien hanh -- tai ATWI se bi tinh tren vung trach nhiem
         # khong co that. Danh gia PK1/PK5 New dung bo polygon rieng trong
         # vatm_acc_fir_sectors.geojson, khong di qua tep nay.
-        if fid.startswith(("PK1NEW_", "PK5NEW_")):
+        if fid.startswith(("PK1NEW_", "PK2NEW_", "PK3NEW_", "PK4NEW_",
+                           "PK5NEW_", "PK6NEW_", "PK7NEW_")):
             bo_du_thao += 1
             continue
         if f["geometry"]["type"] != "Polygon":
@@ -245,7 +246,7 @@ def main(argv=None):
         khoi[p["acc"]] += 1
     print(f"Da ghi {RA}")
     print(f"Hinh hoc: KMZ cho CA HAI ACC | bo {bo_manh_vo} manh vo | "
-          f"bo {bo_du_thao} da giac du thao PK1NEW_/PK5NEW_ | ")
+          f"bo {bo_du_thao} da giac du thao PK*NEW_ | ")
     print(f"         "
           f"nguon AIP chi dung de lay tan so ({bo_linestring} LineString "
           f"cua ACC Ha Noi trong AIP khong khep kin, khong dung duoc)")

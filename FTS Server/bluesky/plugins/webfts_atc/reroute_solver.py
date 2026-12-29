@@ -59,6 +59,39 @@ from .airport_model import cu_ly_nm, phuong_vi_deg
 #: theo để hai phiên không làm một việc theo hai cách.
 NHAN = "MIL_AVOID"
 
+#: Nhãn và từ khoá ATWI **theo LOẠI vùng chắn**.
+#:
+#: VÌ SAO CẦN (29/12/2026): `tranh_hinh_hoc()` đọc `so.vung_bat()` KHÔNG lọc
+#: loại và có sẵn nhánh hình tròn, nên nó đã tránh được cả ổ mây CB — đo trên
+#: engine: `ma_vung_chan=('CB-T',) hdg=298,5 them_nm=8,22`. Nhưng nhãn thì cứng
+#: `MIL_AVOID`, nên một lần tránh MÂY bị ghi thành phối hợp QUÂN SỰ. ATWI đếm
+#: sai mã mà không ai thấy — đúng kiểu hỏng im lặng.
+#:
+#: Từ khoá phải khác nhau vì regex của `atwi_analyzer` khác nhau:
+#:   MILITARY_COORD    = (MIL|MILITARY|SUA|RESTRICTED)
+#:   WEATHER_DEVIATION = (WX|WEATHER|DEV|DEVIATION|STORM)
+NHAN_THEO_LOAI = {"PRD": "MIL_AVOID", "CB": "WX_AVOID"}
+TU_KHOA_THEO_LOAI = {"PRD": "SUA", "CB": "WX"}
+MA_ATWI_THEO_LOAI = {"PRD": "MILITARY_COORD", "CB": "WEATHER_DEVIATION"}
+
+
+def loai_vung_chan(so, ma_vung) -> str:
+    """Loại của (các) vùng đang chắn. `CB` chỉ khi TẤT CẢ đều là ổ mây.
+
+    Hỗn hợp mây + vùng cấm thì trả `PRD`: giữ dấu vết quân sự là ưu tiên cao
+    hơn, và `MIL_AVOID` vẫn là một quyết định có thật trong ca đó.
+    """
+    loai = set()
+    for m in (ma_vung or ()):
+        v = so.lay(m) if so is not None else None
+        loai.add(getattr(v, "loai", "PRD") if v is not None else "PRD")
+    return "CB" if loai == {"CB"} else "PRD"
+
+
+def nhan_cua(so, ma_vung) -> str:
+    """Nhãn nhật ký đúng với loại vùng chắn."""
+    return NHAN_THEO_LOAI[loai_vung_chan(so, ma_vung)]
+
 #: Mã tác vụ ATWI mà quyết định tránh SUA phải đếm vào.
 MA_TAC_VU_ATWI = "MILITARY_COORD"
 
@@ -130,9 +163,14 @@ _RE_MA_VUNG = re.compile(r"\b(?:VV[A-Z]\d+|KV\d+[A-Z]?|[A-Z]{2} BV)\b")
 _RE_HOAT_DONG = re.compile(r"hoạt động", re.IGNORECASE)
 
 
-def ly_do_sua(ma_vung: str, phan_con_lai: str) -> str:
-    """Câu lý do có bảo đảm chứa :data:`TU_KHOA_ATWI`. Xem ghi chú ở hằng đó."""
-    return f"tránh {TU_KHOA_ATWI} {ma_vung} — {phan_con_lai}"
+def ly_do_sua(ma_vung: str, phan_con_lai: str, loai: str = "PRD") -> str:
+    """Câu lý do có bảo đảm chứa từ khoá ATWI ĐÚNG LOẠI. Xem ghi chú ở hằng đó.
+
+    `loai="CB"` cho ổ mây → từ khoá `WX` (khớp `WEATHER_DEVIATION`);
+    mặc định `PRD` → `SUA` (khớp `MILITARY_COORD`). Mặc định giữ hành vi cũ
+    nên mọi lời gọi sẵn có không đổi.
+    """
+    return f"tránh {TU_KHOA_THEO_LOAI.get(loai, TU_KHOA_ATWI)} {ma_vung} — {phan_con_lai}"
 
 
 @dataclass(frozen=True)

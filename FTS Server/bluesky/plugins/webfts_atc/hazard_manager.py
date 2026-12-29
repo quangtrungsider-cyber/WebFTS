@@ -381,14 +381,20 @@ class SoVungNguyHiem:
     def them_cb(self, ma: str, lat: float, lon: float, ban_kinh_nm: float,
                 tran_fl: float = 380.0, san_ft: float = 2000.0,
                 buffer_nm: float = BUFFER_CB_NM, muc_do: str = "SEVERE",
-                t_sim: float = 0.0) -> VungNguyHiem:
-        """Thêm/cập nhật một ổ mây CB. Ổ mây **bật ngay** khi tạo.
+                t_sim: float = 0.0, loai: str = LOAI_CB) -> VungNguyHiem:
+        """Thêm/cập nhật một vùng HÌNH TRÒN. Mặc định là ổ mây CB, bật ngay.
+
+        `loai` PHẢI khai rõ khi vùng tròn đó không phải mây — ví dụ một vùng
+        cấm dạng tròn. Suy loại từ HÌNH DẠNG là sai: đã đo 29/12/2026, khung đo
+        dựng vùng SUA bằng chính hàm này (vì không có lối nào khác tạo vùng
+        tròn), nên lớp chọn nhãn theo loại gán nhầm `WX_AVOID` cho một vùng
+        quân sự và bài `test_sua_co_huan_lenh_dung_nhan` đỏ.
 
         Khác vùng P/R/D (có sẵn trong kho, mặc định tắt), ổ mây chỉ tồn tại khi
         người dùng kéo ra nên tạo tức là bật.
         """
         v = VungNguyHiem(
-            ma=ma, loai=LOAI_CB,
+            ma=ma, loai=loai,
             gioi_han=GioiHanCao(float(san_ft), float(tran_fl) * 100.0, False, "",
                                 f"CB {muc_do}"),
             tam=(float(lat), float(lon)), ban_kinh_nm=float(ban_kinh_nm),
