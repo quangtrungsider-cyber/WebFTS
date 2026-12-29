@@ -1,0 +1,731 @@
+#!/usr/bin/env python3
+"""Tải công việc từng VỊ TRÍ TRỰC, tính thẳng từ KẾ HOẠCH BAY.
+
+Đây là nửa còn lại của cặp nguồn mà ATWI cần:
+
+* **Thoại** (`huan_lenh_thuc_te.json`, khoá `atwi_theo_vi_tri`) cho biết mỗi tàu
+  bay thì một loại vị trí phải làm **bao nhiêu lần** mỗi tác vụ — tức SUẤT.
+* **Kế hoạch bay** (`fpl_thang11_hop_nhat.json`) cho biết **có bao nhiêu tàu bay**
+  ở sân nào, vào cửa sổ thời gian nào — tức PHƠI NHIỄM.
+
+Nhân hai thứ đó ra số lần tác vụ, nhân tiếp `baseEffortSec` ra giây công việc,
+chia cho sức chứa thì ra ATWI cho **từng vị trí trực**, không cần chạy mô phỏng.
+
+VÌ SAO CẦN BỘ NÀY, đo trên `atwi_positions.json` (88 vị trí):
+
+* Vị trí **GCU** khai đúng MỘT mã: `AIRPORT_SURFACE_FEEDBACK`. Mã này engine
+  không bao giờ sinh ra (`TAXI` của engine là công tắc bool toàn cục của plugin
+  AREA, không phải huấn lệnh lăn). ⇒ **mọi vị trí GCU toàn quốc đang chấm đúng 0.**
+* Vị trí **PLC** (trực hiệp đồng) khai 5 mã, trong đó **4 mã** thuộc nhóm engine
+  mù: `CROSS_SECTOR_COORD`, `HANDOFF_COORD`, `MILITARY_COORD`, `SYSTEM_DEGRADED`.
+  Chỉ `TRAFFIC_COUNT_MONITOR` ra số. ⇒ tải PLC gần như chỉ còn phần đếm tàu bay.
+
+Nguồn thoại vá đúng hai chỗ đó.
+
+KHÁC GÌ `tinh_atwi_moi_co_so.py`: bộ kia ăn `--track` (vệt bay thật hoặc do chạy
+headless sinh), nên đo được xung đột và chuyển giao phân khu. Bộ này ăn kế hoạch
+bay, **không có quỹ đạo** nên KHÔNG đo được `CONFLICT_CHECK`, `STCA_RESPONSE`,
+`RUNWAY_VISUAL_SCAN` — các mã đó để 0 và liệt ở `khong_do_duoc_tu_ke_hoach_bay`.
+Số ra là **CẬN DƯỚI**, dùng để sàng lọc theo lịch bay chứ không thay bộ kia.
+
+Chạy:
+    python "FTS Server/tools/tai_vi_tri_tu_ke_hoach_bay.py" --ngay 2026-11-29
+    python "FTS Server/tools/tai_vi_tri_tu_ke_hoach_bay.py" --ngay tat-ca --cua-so 3600
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import sys
+from collections import Counter, defaultdict
+from typing import Any
+
+for _luong in (sys.stdout, sys.stderr):
+    try:
+        _luong.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
+
+GOC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DU_LIEU = os.path.join(GOC, "FTS Server", "data")
+
+TEP_FPL = os.path.join(DU_LIEU, "fpl_thang11_hop_nhat.json")
+TEP_THOAI = os.path.join(DU_LIEU, "huan_lenh_thuc_te.json")
+TEP_VI_TRI = os.path.join(DU_LIEU, "atwi_positions.json")
+TEP_TAC_VU = os.path.join(DU_LIEU, "atwi_task_index.json")
+TEP_MO_HINH = os.path.join(DU_LIEU, "atwi_models.json")
+
+#: Ngày đỉnh và ngày điển hình đã chốt ở `docs/FPL_THANG11_HOP_NHAT.md` mục 1.
+NGAY_DINH = "2026-11-29"
+NGAY_DIEN_HINH = "2026-11-19"
+
+#: Tác vụ mà hàm sản phẩm tính THEO ĐỊNH NGHĨA là một lần cho mỗi tàu bay trong
+#: mỗi cửa sổ (`atwi_analyzer.py:378-379`). Chép đúng quy ước đó để hai bộ đặt
+#: cạnh nhau so được; KHÔNG lấy suất thoại cho hai mã này.
+TAC_VU_THEO_SO_TAU_BAY: frozenset[str] = frozenset(
+    {"SURV_SCAN", "TRAFFIC_COUNT_MONITOR"}
+)
+
+#: Tác vụ cần QUỸ ĐẠO mới đo được — kế hoạch bay không có. Để 0 và nói rõ.
+TAC_VU_CAN_QUY_DAO: frozenset[str] = frozenset(
+    {"CONFLICT_CHECK", "STCA_RESPONSE"}
+)
+
+#: Tác vụ đã khai trong bộ mã nhưng CHƯA có đơn giá (baseEffortSec = 0), nên dù
+#: đếm được vẫn góp 0 giây. Không phải lỗi của bộ này.
+#: (`RUNWAY_VISUAL_SCAN` — xem `atwi_task_index.json`.)
+
+
+# ---------------------------------------------------------------------------
+# Nạp dữ liệu
+# ---------------------------------------------------------------------------
+
+
+def nap_json(tep: str) -> Any:
+    with open(tep, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def duong_dan_ghi_nhan(tep: str) -> str:
+    """Đường dẫn để GHI VÀO kết quả.
+
+    `relpath` thuần cho ra `../../../FTS Server/data/...` khi tệp nằm ngoài kho
+    mã (ví dụ chạy worktree nhưng đọc dữ liệu ở cây production) — đường dẫn đó
+    vô nghĩa với người đọc sau. Nếu tên tệp trùng tệp chuẩn thì ghi đường dẫn
+    chuẩn trong kho mã; ngược lại ghi nguyên đường dẫn tuyệt đối.
+    """
+    t = os.path.abspath(tep)
+    if t.startswith(os.path.abspath(GOC) + os.sep):
+        return os.path.relpath(t, GOC).replace("\\", "/")
+    chuan = os.path.join(DU_LIEU, os.path.basename(t))
+    if os.path.basename(t) == os.path.basename(chuan):
+        return (os.path.relpath(chuan, GOC).replace("\\", "/")
+                + "  (lần chạy này đọc từ: " + t.replace("\\", "/") + ")")
+    return t.replace("\\", "/")
+
+
+#: Loại bàn mà suất thoại KHÔNG đo riêng, phải mượn suất của bàn khác.
+#: `CTR` = sân lẻ, MỘT kiểm soát viên làm cả đài + tiếp cận + mặt đất (30/88 vị
+#: trí, xem `atwi_positions.json`). Mượn suất `TWR` vì đó là bàn duy nhất có đủ
+#: cả 12 mã trong bảng suất, và phần việc trội của CTR sân lẻ là việc đài.
+#: KHÔNG cộng dồn TWR+APP+GCU: một tàu bay chỉ cần mỗi tác vụ một lần, dù một
+#: người hay ba người cùng làm — cộng dồn là tính ba lần.
+BI_DANH_BAN_TRUC: dict[str, str] = {"CTR": "TWR"}
+
+
+def loai_ban_truc(ma_vi_tri: str, ten: str) -> str:
+    """Quy một vị trí trực về loại bàn mà suất thoại phân biệt.
+
+    Suất thoại đo theo TWR / APP / GCU / ACC (nhãn người nói trong bản chép).
+    `atwi_positions.json` thì đặt mã kiểu `pos-vvts-app-tmc-plc`, nên bóc từ mã.
+    """
+    phan = ma_vi_tri.lower().split("-")
+    for p in phan:
+        if p in ("twr", "tower"):
+            return "TWR"
+        if p in ("app", "tma", "arr", "tmc"):
+            return "APP"
+        if p in ("gcu", "gnd", "smc"):
+            return "GCU"
+        if p == "ctr":
+            return "CTR"
+        if p in ("acc", "ec", "plc") and "acc" in ma_vi_tri.lower():
+            return "ACC"
+        if p in ("del", "clr"):
+            return "DEL"
+    t = (ten or "").lower()
+    for khoa, ra in (("twr", "TWR"), ("app", "APP"), ("gcu", "GCU"),
+                     ("acc", "ACC"), ("ctr", "CTR")):
+        if khoa in t:
+            return ra
+    return "KHAC"
+
+
+def ban_lay_suat(loai: str) -> str:
+    """Bàn trực mà suất thoại được lấy từ đó (có thể khác bàn thật)."""
+    return BI_DANH_BAN_TRUC.get(loai, loai)
+
+
+def vai_tro_vi_tri(ma_vi_tri: str) -> str:
+    """EC (trực điều hành) / PLC (trực hiệp đồng) / đơn (không tách)."""
+    p = ma_vi_tri.lower()
+    if p.endswith("-ec") or "-ec-" in p:
+        return "EC"
+    if p.endswith("-plc") or "-plc-" in p or "coord" in p:
+        return "PLC"
+    return "don"
+
+
+def chieu_phu_trach(ma_vi_tri: str) -> frozenset[str]:
+    """Vị trí này nhận lượt CẤT, lượt HẠ, hay cả hai.
+
+    Bản nháp đầu phát toàn bộ lượt của sân cho MỌI vị trí, nên
+    `pos-vvts-app-arr-ec` và `pos-vvts-app-tmc-ec` ra **số y hệt nhau** — dấu
+    hiệu rõ ràng là phép tính sai, vì phân khu ARR và TMC không cùng làm một
+    việc. Chiều cất/hạ vốn đã có sẵn trong kế hoạch bay, chỉ là bị vứt đi.
+
+    * `arr` → chỉ lượt HẠ.
+    * `dep`/`tmc` → chỉ lượt CẤT. (TMC Tân Sơn Nhất điều hành luồng đi và quá
+      cảnh TMA; luồng đến thuộc ARR — xem tên vị trí trong `atwi_positions.json`.)
+    * TWR / GCU / APP không tách → cả hai, vì một đài phục vụ cả hai chiều.
+    """
+    p = ma_vi_tri.lower().split("-")
+    if "arr" in p:
+        return frozenset({"ha"})
+    if "dep" in p or "tmc" in p:
+        return frozenset({"cat"})
+    return frozenset({"cat", "ha"})
+
+
+# ---------------------------------------------------------------------------
+# Bước 1 — phơi nhiễm: bao nhiêu tàu bay, ở sân nào, cửa sổ nào
+# ---------------------------------------------------------------------------
+
+
+def phoi_nhiem(
+    chuyen_bay: list[dict], ngay: str | None, cua_so: float
+) -> tuple[dict[str, Counter[int]], dict[str, Any]]:
+    """Đếm lần cất/hạ cánh theo (sân bay, cửa sổ).
+
+    BẪY ĐÃ BIẾT của bộ dữ liệu này (`docs/FPL_THANG11_DATA_AUDIT.md`): cột
+    `trang_thai` (`ARR`/`DEP`/`CNL`) là TRẠNG THÁI BẢN GHI chứ KHÔNG phải chiều
+    bay — có 2.067 bản ghi mã `ARR` mà đường bay `VVNB→WMKK`, tức rời Việt Nam.
+    Nên chiều bay ở đây căn theo ĐỊA LÝ `adep`/`ades` bắt đầu bằng `VV`, đúng
+    như bản kiểm kê kết luận. Căn theo mã loại cho tỷ lệ vào/ra 3:1, vô lý.
+    """
+    dem: dict[tuple[str, str], Counter[int]] = defaultdict(Counter)
+    thieu_gio = Counter()
+    bo_huy = 0
+    dung = 0
+    san_bay_gap: Counter[str] = Counter()
+
+    for r in chuyen_bay:
+        if r.get("nguon") != "cat_ha":
+            continue  # quá cảnh: không sinh lần cất/hạ nào trên sân
+        if ngay and r.get("ngay") != ngay:
+            continue
+        if not r.get("movement_tai_vn"):
+            bo_huy += 1
+            continue
+        for khoa_san, khoa_gio, chieu in (
+            ("adep", "gio_cat_utc", "cat"),
+            ("ades", "gio_ha_utc", "ha"),
+        ):
+            san = (r.get(khoa_san) or "").strip().upper()
+            if not san.startswith("VV"):
+                continue
+            t = r.get(khoa_gio)
+            if t is None:
+                thieu_gio[chieu] += 1
+                continue
+            dem[(san, chieu)][int(float(t) // cua_so)] += 1
+            san_bay_gap[san] += 1
+            dung += 1
+
+    return dem, {
+        "so_luot_tinh_duoc": dung,
+        "so_luot_thieu_gio": dict(thieu_gio),
+        "so_ban_ghi_khong_movement": bo_huy,
+        "so_san_bay": len({s for s, _c in dem}),
+        "so_luot_theo_chieu": {
+            c: sum(sum(w.values()) for (_s, cc), w in dem.items() if cc == c)
+            for c in ("cat", "ha")
+        },
+        "top_san_bay": dict(san_bay_gap.most_common(10)),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Bước 2 — nhân suất thoại với phơi nhiễm
+# ---------------------------------------------------------------------------
+
+
+def suat_thoai(thoai: dict) -> dict[str, dict[str, float]]:
+    """Suất `tren_1_tau_bay` theo loại bàn trực, bỏ hai mã tính theo số tàu bay."""
+    ra: dict[str, dict[str, float]] = {}
+    for loai, g in thoai["atwi_theo_vi_tri"]["theo_loai_vi_tri"].items():
+        ra[loai] = {
+            ma: v["tren_1_tau_bay"]
+            for ma, v in g["tac_vu"].items()
+            if ma not in TAC_VU_THEO_SO_TAU_BAY
+        }
+    return ra
+
+
+def tinh(
+    dem: dict[tuple[str, str], Counter[int]],
+    vi_tri_ds: list[dict],
+    suat: dict[str, dict[str, float]],
+    don_gia: dict[str, float],
+    mo_hinh: dict,
+    cua_so: float,
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Trả về (bảng tổng hợp theo vị trí, bảng chuỗi theo cửa sổ, vị trí bỏ qua)."""
+    giay_moi_gio = max(1, int(mo_hinh.get("availableSecondsPerAtcoPerHour", 3600)))
+    co_san = {s for s, _c in dem}
+    tong_hop: list[dict] = []
+    chuoi: list[dict] = []
+    bo_qua: list[dict] = []
+
+    # Lưới cửa sổ DÙNG CHUNG cho mọi vị trí, trải từ cửa sổ sớm nhất tới muộn
+    # nhất của toàn bộ dữ liệu. Thiếu lưới chung thì mỗi vị trí có mẫu số khác
+    # nhau và không đặt cạnh nhau so được — đúng lý do `ghi_ban_ghi()` của
+    # `tinh_atwi_moi_co_so.py` phải ghi hai mốc thời gian vào `event_log`.
+    moi_w = [w for c in dem.values() for w in c]
+    w_dau, w_cuoi = (min(moi_w), max(moi_w)) if moi_w else (0, 0)
+    so_cua_so_toan_cuoc = w_cuoi - w_dau + 1
+
+    for p in vi_tri_ds:
+        icao = p.get("icao") or ""
+        if icao not in co_san:
+            # Vị trí có khai báo nhưng cơ sở không xuất hiện trong kế hoạch bay.
+            # Hai nguyên nhân khác hẳn nhau, phải tách: ACC thì thiếu quỹ đạo
+            # (bản chất phương pháp), còn sân bay thì thiếu chuyến (lỗ hổng dữ
+            # liệu — VVCM Cà Mau và VVLT Long Thành KHÔNG có bản ghi nào trong
+            # cả 30 ngày). Lặng lẽ bỏ qua thì người đọc tưởng đã phủ hết.
+            bo_qua.append({
+                "vi_tri": p["id"], "icao": icao,
+                "loai_ban": loai_ban_truc(p["id"], p.get("name", "")),
+                "ly_do": ("cơ sở ACC — kế hoạch bay không có quỹ đạo nên không"
+                          " đặt được tàu bay vào phân khu"
+                          if loai_ban_truc(p["id"], p.get("name", "")) == "ACC"
+                          else "sân bay không có chuyến nào trong dữ liệu"),
+            })
+            continue
+        loai = loai_ban_truc(p["id"], p.get("name", ""))
+        chieu = chieu_phu_trach(p["id"])
+        phoi: Counter[int] = Counter()
+        for c in chieu:
+            phoi.update(dem.get((icao, c), Counter()))
+        ma_tac_vu = sorted(p.get("taskCodes") or [])
+        if not ma_tac_vu:
+            tong_hop.append({
+                "vi_tri": p["id"], "icao": icao, "loai_ban": loai,
+                "vai_tro": vai_tro_vi_tri(p["id"]), "so_ksvkl": p.get("atcoCount") or 1,
+                "chieu_phu_trach": sorted(chieu),
+                "ghi_chu": "taskCodes rỗng — không tính được gì",
+                "ATWI_toan_cuoc_percent": 0.0,
+                "ATWI_tb_percent": 0.0, "ATWI_max_percent": 0.0,
+                "tong_giay": 0.0, "so_cua_so_co_chuyen": 0,
+                "so_cua_so_toan_cuoc": so_cua_so_toan_cuoc, "so_luot": 0,
+                "tac_vu": {}, "thieu_suat_thoai": [], "khong_do_duoc": [],
+            })
+            continue
+
+        n_atco = max(1, int(p.get("atcoCount") or 1))
+        suc_chua = (cua_so / 3600.0) * n_atco * giay_moi_gio
+        ban_suat = ban_lay_suat(loai)
+        suat_loai = suat.get(ban_suat, {})
+
+        thieu: list[str] = []
+        khong_do: list[str] = []
+        he_so: dict[str, float] = {}
+        for ma in ma_tac_vu:
+            if ma in TAC_VU_THEO_SO_TAU_BAY:
+                he_so[ma] = 1.0
+            elif ma in TAC_VU_CAN_QUY_DAO:
+                khong_do.append(ma)
+            elif ma in suat_loai:
+                he_so[ma] = suat_loai[ma]
+            else:
+                thieu.append(ma)
+
+        cong_tac_vu: dict[str, dict[str, float]] = {}
+        tong_giay = 0.0
+        atwi_ds: list[float] = []
+        tong_luot = 0
+        for w, n in sorted(phoi.items()):
+            giay_w = 0.0
+            for ma, k in he_so.items():
+                so_lan = k * n
+                g = so_lan * don_gia.get(ma, 0.0)
+                giay_w += g
+                m = cong_tac_vu.setdefault(ma, {"so_lan": 0.0, "giay": 0.0})
+                m["so_lan"] += so_lan
+                m["giay"] += g
+            tong_giay += giay_w
+            tong_luot += n
+            a = 100.0 * giay_w / suc_chua
+            atwi_ds.append(a)
+            chuoi.append({
+                "vi_tri": p["id"], "icao": icao, "loai_ban": loai,
+                "cua_so": w, "giay_bat_dau_UTC": int(w * cua_so),
+                "so_luot": n, "giay_cong_viec": round(giay_w, 1),
+                "ATWI_percent": round(a, 2),
+            })
+
+        tong_hop.append({
+            "vi_tri": p["id"], "icao": icao, "loai_ban": loai,
+            "vai_tro": vai_tro_vi_tri(p["id"]), "so_ksvkl": n_atco,
+            "chieu_phu_trach": sorted(chieu),
+            "suat_lay_tu_ban": ban_suat,
+            "suat_la_bi_danh": ban_suat != loai,
+            "ten": p.get("name", ""),
+            # `ATWI_toan_cuoc` chia cho sức chứa của TOÀN BỘ dải thời gian (kể cả
+            # cửa sổ ban đêm không có chuyến nào) — cùng định nghĩa với cột
+            # `ATWI_toan_cuoc` của bản chạy track-based, nên hai bên so được.
+            # `ATWI_tb_percent` chỉ trung bình trên các cửa sổ CÓ chuyến, nên luôn
+            # cao hơn; giữ cả hai vì chúng trả lời hai câu khác nhau.
+            "ATWI_toan_cuoc_percent": round(
+                100.0 * tong_giay / (so_cua_so_toan_cuoc * suc_chua), 2
+            ) if suc_chua else 0.0,
+            "ATWI_tb_percent": round(sum(atwi_ds) / len(atwi_ds), 2) if atwi_ds else 0.0,
+            "ATWI_max_percent": round(max(atwi_ds), 2) if atwi_ds else 0.0,
+            "tong_giay": round(tong_giay, 1),
+            "so_cua_so_co_chuyen": len(atwi_ds),
+            "so_cua_so_toan_cuoc": so_cua_so_toan_cuoc,
+            "so_luot": tong_luot,
+            "tac_vu": {
+                ma: {"so_lan": round(v["so_lan"], 1), "giay": round(v["giay"], 1),
+                     "don_gia": don_gia.get(ma, 0.0)}
+                for ma, v in sorted(cong_tac_vu.items(), key=lambda kv: -kv[1]["giay"])
+            },
+            "thieu_suat_thoai": thieu,
+            "khong_do_duoc": khong_do,
+        })
+
+    tong_hop.sort(key=lambda r: -r["ATWI_max_percent"])
+    return tong_hop, chuoi, bo_qua
+
+
+def cap_ec_plc_trung_task_codes(vi_tri_ds: list[dict]) -> dict[str, Any]:
+    """Cặp EC/PLC nào được khai `taskCodes` TRÙNG KHÍT.
+
+    Trùng khít nghĩa là phép tách trực điều hành / trực hiệp đồng chỉ có trên
+    tên: cả hai vị trí nhận đủ 14 mã, nên cùng một việc được tính HAI LẦN và hai
+    vị trí luôn ra số y hệt nhau. Đây là vấn đề của `atwi_positions.json`, ảnh
+    hưởng cả bộ tính track-based lẫn tệp này — nên phát hiện tự động chứ đừng để
+    ai đó tình cờ nhận ra mỗi lần đọc bảng.
+    """
+    theo_ma = {p["id"]: p for p in vi_tri_ds}
+    trung: list[dict] = []
+    tong_cap = 0
+    for ma, p in theo_ma.items():
+        if not ma.endswith("-ec"):
+            continue
+        ma_plc = ma[:-3] + "-plc"
+        q = theo_ma.get(ma_plc)
+        if not q:
+            continue
+        tong_cap += 1
+        a, b = sorted(p.get("taskCodes") or []), sorted(q.get("taskCodes") or [])
+        if a and a == b:
+            trung.append({"ec": ma, "plc": ma_plc, "so_ma_tac_vu": len(a)})
+    return {
+        "y_nghia": (
+            "Cặp EC/PLC khai taskCodes trùng khít thì phép tách chỉ có trên tên:"
+            " cùng một việc tính hai lần, và hai vị trí luôn ra số y hệt nhau."
+        ),
+        "tong_so_cap_ec_plc": tong_cap,
+        "so_cap_trung_khit": len(trung),
+        "cap_trung_khit": trung,
+    }
+
+
+def doi_chieu_voi_track(
+    tong_hop: list[dict], tep_track: str
+) -> dict[str, Any] | None:
+    """So với bản chạy TRACK-BASED cùng ngày — phép kiểm độc lập mạnh nhất có.
+
+    Hai đường hoàn toàn khác nhau: bên kia đi từ vệt bay thật qua
+    `atwi_analyzer.py`, bên này đi từ kế hoạch bay nhân suất thoại. Trùng nhau ở
+    cột đỉnh thì cả hai cùng đúng; lệch thì ít nhất một bên sai và phải tìm ra
+    bên nào TRƯỚC khi dùng số.
+    """
+    if not os.path.exists(tep_track):
+        return None
+    d = nap_json(tep_track)
+    # Một vị trí xuất hiện ở nhiều khoá đơn vị (VVTS, VVTS-TWR, VVTS-APP). Lấy
+    # bản ghi của cơ sở GỘP (khoá không có hậu tố) vì đó là phạm vi tương đương
+    # với cách tệp này gán toàn bộ lượt của sân cho vị trí.
+    track: dict[str, dict] = {}
+    for khoa, v in (d.get("don_vi") or {}).items():
+        if "-" in khoa:
+            continue
+        for vt in v.get("vi_tri_truc") or []:
+            track[vt["id"]] = vt
+
+    hang = []
+    for r in tong_hop:
+        t = track.get(r["vi_tri"])
+        if not t:
+            continue
+        hang.append({
+            "vi_tri": r["vi_tri"],
+            "loai_ban": r["loai_ban"],
+            "vai_tro": r["vai_tro"],
+            "ke_hoach_bay_dinh": r["ATWI_max_percent"],
+            "track_dinh": t.get("ATWI_dinh"),
+            "ke_hoach_bay_toan_cuoc": r["ATWI_toan_cuoc_percent"],
+            "track_toan_cuoc": t.get("ATWI_toan_cuoc"),
+        })
+    hang.sort(key=lambda x: -(x["track_dinh"] or 0))
+
+    bang_0_track = [h["vi_tri"] for h in hang if not h["track_dinh"]]
+    co_so_ben_nay = [h for h in hang if h["ke_hoach_bay_dinh"] > 0]
+
+    # Mức độ khớp phải đo trên TOÀN BỘ vị trí so được, không chỉ nhìn vài dòng
+    # đầu bảng. Sắp theo đỉnh của bản track thì các sân lớn lên đầu và trông rất
+    # khớp, trong khi phần đuôi lệch tới cả chục lần.
+    ty: list[float] = [h["ke_hoach_bay_dinh"] / h["track_dinh"]
+                       for h in hang if h["track_dinh"]]
+    ty.sort()
+    trong_khoang = sum(1 for t in ty if 0.8 <= t <= 1.25)
+    return {
+        "tep_doi_chieu": tep_track.replace("\\", "/"),
+        "y_nghia": (
+            "Hai đường độc lập: track-based qua atwi_analyzer, và kế hoạch bay"
+            " nhân suất thoại. Cột đỉnh trùng nhau thì cả hai cùng đúng."
+        ),
+        "so_vi_tri_so_duoc": len(hang),
+        "vi_tri_track_cham_0": bang_0_track,
+        "so_vi_tri_track_cham_0": len(bang_0_track),
+        "so_vi_tri_ben_nay_khac_0": len(co_so_ben_nay),
+        "muc_do_khop": {
+            "so_vi_tri_co_ca_hai_so": len(ty),
+            "ty_le_trung_vi": round(ty[len(ty) // 2], 2) if ty else None,
+            "ty_le_thap_nhat": round(min(ty), 2) if ty else None,
+            "ty_le_cao_nhat": round(max(ty), 2) if ty else None,
+            "so_vi_tri_trong_khoang_25_percent": trong_khoang,
+            "doc_nhu_the_nao": (
+                "Khớp tốt ở các vị trí BẬN NHẤT (sân lớn, cả hai bên đều nhiều"
+                " dữ liệu), lệch mạnh ở sân lẻ — ở đó bản track chỉ đếm mẫu nằm"
+                " TRONG vùng CTR nên nhiều chuyến chỉ bay qua thì không tính,"
+                " còn tệp này đếm mọi chuyến có lịch cất/hạ. ⇒ con số tuyệt đối"
+                " của tệp này CHƯA được kiểm chứng ngoài nhóm sân lớn."
+            ),
+        },
+        "chi_tiet": hang,
+    }
+
+
+def doi_chung_khong_co_thoai(
+    tong_hop: list[dict], don_gia: dict[str, float]
+) -> dict[str, Any]:
+    """Nếu KHÔNG có nguồn thoại thì từng vị trí còn lại bao nhiêu.
+
+    Đây là phép đối chứng quan trọng nhất của tệp này: nó cho thấy nguồn thoại
+    thay đổi bức tranh tới mức nào, và vị trí nào trước đây chấm đúng 0.
+    """
+    truoc: list[dict] = []
+    for r in tong_hop:
+        giay_khong_thoai = sum(
+            v["giay"] for ma, v in r["tac_vu"].items()
+            if ma in TAC_VU_THEO_SO_TAU_BAY
+        )
+        ty = r["tong_giay"] and giay_khong_thoai / r["tong_giay"]
+        truoc.append({
+            "vi_tri": r["vi_tri"], "loai_ban": r["loai_ban"], "vai_tro": r["vai_tro"],
+            "giay_khi_khong_co_thoai": round(giay_khong_thoai, 1),
+            "giay_khi_co_thoai": r["tong_giay"],
+            "ty_le_phan_khong_thoai": round(100.0 * ty, 1) if r["tong_giay"] else 0.0,
+        })
+    bang_0 = [t["vi_tri"] for t in truoc if t["giay_khi_khong_co_thoai"] == 0]
+    return {
+        "y_nghia": (
+            "Cột `giay_khi_khong_co_thoai` chỉ giữ hai tác vụ giám sát mà hàm sản"
+            " phẩm tính theo số tàu bay. Mọi tác vụ còn lại của vị trí đều phải"
+            " chờ nguồn thoại (hoặc nhật ký engine) mới khác 0."
+        ),
+        "so_vi_tri_truoc_day_bang_0": len(bang_0),
+        "vi_tri_truoc_day_bang_0": bang_0,
+        "chi_tiet": truoc,
+    }
+
+
+# ---------------------------------------------------------------------------
+# main
+# ---------------------------------------------------------------------------
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--fpl", default=TEP_FPL)
+    ap.add_argument("--thoai", default=TEP_THOAI)
+    ap.add_argument("--ngay", default=NGAY_DINH,
+                    help=f"ngày YYYY-MM-DD, 'dinh' ({NGAY_DINH}), "
+                         f"'dien-hinh' ({NGAY_DIEN_HINH}) hoặc 'tat-ca'")
+    ap.add_argument("--cua-so", dest="cua_so", type=float, default=300.0,
+                    help="độ dài cửa sổ, giây (mặc định 300 — khớp báo cáo tháng 11)")
+    ap.add_argument("--ra", default=os.path.join(GOC, "FTS Server", "data",
+                                                 "tai_vi_tri_ke_hoach_bay.json"))
+    ap.add_argument("--csv", default=None, help="xuất thêm CSV tổng hợp")
+    ap.add_argument("--doi-chieu-track", dest="doi_chieu_track", default=None,
+                    help="thư mục kết quả chạy track-based (ví dụ "
+                         "results/atwi_thang11) để đối chiếu cùng ngày")
+    a = ap.parse_args(argv)
+
+    if not os.path.exists(a.fpl):
+        print(f"THIẾU dữ liệu đầu vào: {a.fpl}", file=sys.stderr)
+        print("Sinh lại bằng: python \"FTS Server/tools/hop_nhat_fpl_thang11.py\"",
+              file=sys.stderr)
+        print("(cần nguồn FPL THANG 11 trên OneDrive)", file=sys.stderr)
+        return 2
+
+    ngay = {"dinh": NGAY_DINH, "dien-hinh": NGAY_DIEN_HINH,
+            "tat-ca": None}.get(a.ngay, a.ngay)
+
+    fpl = nap_json(a.fpl)
+    thoai = nap_json(a.thoai)
+    vi_tri_ds = nap_json(TEP_VI_TRI)
+    don_gia = {t["code"]: float(t.get("baseEffortSec") or 0.0)
+               for t in nap_json(TEP_TAC_VU)}
+    mo_hinh = nap_json(TEP_MO_HINH)[0]
+
+    dem, kk = phoi_nhiem(fpl["chuyen_bay"], ngay, a.cua_so)
+    print(f"ngày: {ngay or 'tất cả 30 ngày'}  |  cửa sổ: {a.cua_so:.0f}s")
+    print(f"lượt cất/hạ tính được: {kk['so_luot_tinh_duoc']}"
+          f"  |  thiếu giờ: {kk['so_luot_thieu_gio']}"
+          f"  |  sân bay: {kk['so_san_bay']}")
+    if not kk["so_luot_tinh_duoc"]:
+        print("KHÔNG có lượt nào — kiểm lại --ngay", file=sys.stderr)
+        return 2
+
+    suat = suat_thoai(thoai)
+    tong_hop, chuoi, bo_qua = tinh(dem, vi_tri_ds, suat, don_gia, mo_hinh, a.cua_so)
+    doi_chung = doi_chung_khong_co_thoai(tong_hop, don_gia)
+
+    print(f"\nvị trí trực tính được: {len(tong_hop)}/{len(vi_tri_ds)}"
+          f"  |  trước đây chấm 0: {doi_chung['so_vi_tri_truoc_day_bang_0']}")
+    if bo_qua:
+        theo_ly_do = Counter(b["ly_do"] for b in bo_qua)
+        for ly_do, n in theo_ly_do.most_common():
+            print(f"  bỏ qua {n} vị trí: {ly_do}")
+        thieu_chuyen = sorted({b["icao"] for b in bo_qua
+                               if "không có chuyến" in b["ly_do"]})
+        if thieu_chuyen:
+            print(f"    sân không có chuyến nào: {thieu_chuyen}")
+    print("\n15 vị trí tải cao nhất (ATWI đỉnh của một cửa sổ):")
+    print(f"  {'vị trí':<28}{'bàn':<5}{'vai trò':<8}{'đỉnh %':>9}"
+          f"{'toàn cuộc %':>13}{'lượt':>7}")
+    for r in tong_hop[:15]:
+        print(f"  {r['vi_tri']:<28}{r['loai_ban']:<5}{r['vai_tro']:<8}"
+              f"{r['ATWI_max_percent']:>9.1f}{r['ATWI_toan_cuoc_percent']:>13.1f}"
+              f"{r['so_luot']:>7}")
+
+    dc_track = None
+    if a.doi_chieu_track and ngay:
+        dc_track = doi_chieu_voi_track(
+            tong_hop,
+            os.path.join(a.doi_chieu_track, ngay, "atwi_chi_so_thanh_phan.json"),
+        )
+    if dc_track:
+        print(f"\nĐối chiếu với bản chạy track-based ({dc_track['so_vi_tri_so_duoc']}"
+              f" vị trí so được):")
+        print(f"  {'vị trí':<28}{'đỉnh KHB':>10}{'đỉnh track':>12}"
+              f"{'t.cuộc KHB':>12}{'t.cuộc track':>14}")
+        for h in dc_track["chi_tiet"][:12]:
+            print(f"  {h['vi_tri']:<28}{h['ke_hoach_bay_dinh']:>10.1f}"
+                  f"{(h['track_dinh'] or 0):>12.1f}"
+                  f"{h['ke_hoach_bay_toan_cuoc']:>12.1f}"
+                  f"{(h['track_toan_cuoc'] or 0):>14.1f}")
+        print(f"  vị trí bản track chấm 0: {dc_track['so_vi_tri_track_cham_0']}"
+              f" -> {dc_track['vi_tri_track_cham_0']}")
+        mk = dc_track["muc_do_khop"]
+        print(f"  mức độ khớp trên CẢ {mk['so_vi_tri_co_ca_hai_so']} vị trí:"
+              f" tỷ lệ trung vị {mk['ty_le_trung_vi']},"
+              f" dải {mk['ty_le_thap_nhat']}–{mk['ty_le_cao_nhat']},"
+              f" trong ±25%: {mk['so_vi_tri_trong_khoang_25_percent']}"
+              f"/{mk['so_vi_tri_co_ca_hai_so']}")
+
+    cap_trung = cap_ec_plc_trung_task_codes(vi_tri_ds)
+    if cap_trung["so_cap_trung_khit"]:
+        print(f"\nCẢNH BÁO dữ liệu vị trí trực:"
+              f" {cap_trung['so_cap_trung_khit']}/{cap_trung['tong_so_cap_ec_plc']}"
+              f" cặp EC/PLC khai taskCodes TRÙNG KHÍT — phép tách chỉ có trên tên,"
+              f" cùng một việc bị tính hai lần.")
+
+    # Gộp union toàn cục thì SAI NGHĨA: `WEATHER_DEVIATION` có suất ở TWR nhưng
+    # vị trí GCU không khai nó, vậy mà union vẫn liệt nó ra như thể thiếu hẳn.
+    # Phải tách theo BÀN TRỰC — thiếu ở bàn nào mới là thiếu.
+    thieu_tat: dict[str, list[str]] = {}
+    for r in tong_hop:
+        if r["thieu_suat_thoai"]:
+            kho = thieu_tat.setdefault(r["loai_ban"], [])
+            for m in r["thieu_suat_thoai"]:
+                if m not in kho:
+                    kho.append(m)
+    for k in thieu_tat:
+        thieu_tat[k].sort()
+    if thieu_tat:
+        print("\nmã tác vụ vị trí có khai mà suất thoại CHƯA có, theo bàn trực:")
+        for ban, ds in sorted(thieu_tat.items()):
+            print(f"   {ban:<6} {ds}")
+
+    ket_qua = {
+        "mo_ta": (
+            "Tải từng vị trí trực tính từ KẾ HOẠCH BAY nhân với SUẤT TÁC VỤ đo từ"
+            " thoại điều hành bay. Không chạy mô phỏng, không có quỹ đạo."
+        ),
+        "sinh_boi": "FTS Server/tools/tai_vi_tri_tu_ke_hoach_bay.py",
+        "nguon": {
+            "ke_hoach_bay": duong_dan_ghi_nhan(a.fpl),
+            "suat_thoai": duong_dan_ghi_nhan(a.thoai),
+            "vi_tri_truc": "FTS Server/data/atwi_positions.json",
+            "don_gia_tac_vu": "FTS Server/data/atwi_task_index.json",
+            "mo_hinh": mo_hinh["id"],
+        },
+        "tham_so": {"ngay": ngay or "tat-ca", "cua_so_giay": a.cua_so,
+                    "atcoOnPosition": mo_hinh.get("atcoOnPosition"),
+                    "availableSecondsPerAtcoPerHour":
+                        mo_hinh.get("availableSecondsPerAtcoPerHour")},
+        "khao_sat_dau_vao": kk,
+        "han_che": [
+            "SỐ RA LÀ CẬN DƯỚI. Kế hoạch bay không có quỹ đạo nên"
+            f" {sorted(TAC_VU_CAN_QUY_DAO)} để 0; `RUNWAY_VISUAL_SCAN` thì đếm"
+            " được nhưng baseEffortSec = 0 nên vẫn góp 0 giây.",
+            "Mọi `baseEffortSec` trong atwi_task_index.json đều ở mức"
+            " `evidenceLevel: assumed`. Nhân một suất đo được với một đơn giá giả"
+            " định thì tích vẫn là giả định — dùng để SO SÁNH giữa các vị trí, chưa"
+            " dùng làm con số tuyệt đối.",
+            "Suất thoại trích từ hồ sơ điều tra sự cố, KHÔNG phải mẫu ngẫu nhiên"
+            " của khai thác bình thường; SYSTEM_DEGRADED và WEATHER_DEVIATION"
+            " nhiều khả năng cao hơn ngày thường.",
+            "Mỗi lần cất/hạ được gán vào cửa sổ chứa GIỜ TẠI ĐƯỜNG CHC. Thực tế"
+            " GCU bận trước đó (lăn ra) và APP bận sau đó (tiếp cận); độ lệch này"
+            " chưa hiệu chỉnh vì chưa có số liệu thời gian lăn đo được.",
+            "Nhóm quá cảnh (38.692 bản ghi) KHÔNG được tính: không sinh lần"
+            " cất/hạ nào, và `gio_vao_fir`/`gio_ra_fir` của QC MN là null nên"
+            " không đặt được vào phân khu ACC. ⇒ tệp này chỉ phủ vị trí SÂN BAY.",
+            "Dữ liệu tên tệp ghi 11.2025, người dùng chỉ định coi như 11/2026 —"
+            " giả định khai thác, đi kèm mọi số rút ra từ đây.",
+            "PHÁT HIỆN VỀ BẢN CHẠY TRACK-BASED, không phải về tệp này: trong"
+            " `results/atwi_thang11/*/atwi_chi_so_thanh_phan.json`, hai vị trí"
+            " `app-arr-*` và `app-tmc-*` của cùng một sân luôn ra SỐ Y HỆT NHAU"
+            " (VVTS 253,51/69,0 cả hai) — bên đó cũng chưa tách luồng đến và"
+            " luồng đi. Tệp này tách theo chiều cất/hạ nên hai vị trí ra số khác"
+            " nhau; chênh lệch giữa hai bộ ở cặp vị trí này KHÔNG phải sai số.",
+        ],
+        "khong_do_duoc_tu_ke_hoach_bay": sorted(TAC_VU_CAN_QUY_DAO),
+        "ma_chua_co_suat_thoai": thieu_tat,
+        "so_vi_tri_khai_bao": len(vi_tri_ds),
+        "vi_tri_bo_qua": bo_qua,
+        "doi_chung_khong_co_thoai": doi_chung,
+        "cap_ec_plc_trung_task_codes": cap_ec_plc_trung_task_codes(vi_tri_ds),
+        "doi_chieu_voi_track": dc_track,
+        "theo_vi_tri": tong_hop,
+    }
+    os.makedirs(os.path.dirname(os.path.abspath(a.ra)), exist_ok=True)
+    with open(a.ra, "w", encoding="utf-8") as f:
+        json.dump(ket_qua, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("\nđã ghi:", a.ra)
+
+    if a.csv:
+        with open(a.csv, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=[
+                "vi_tri", "icao", "loai_ban", "vai_tro", "so_ksvkl",
+                "ATWI_tb_percent", "ATWI_max_percent", "tong_giay", "so_luot",
+            ], extrasaction="ignore")
+            w.writeheader()
+            w.writerows(tong_hop)
+        print("đã ghi:", a.csv)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

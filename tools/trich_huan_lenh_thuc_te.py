@@ -1096,12 +1096,49 @@ def bang_atwi_theo_vi_tri(
             "tac_vu": tac_vu,
             "ngoai_bo_ma_atwi": dict(hd_ngoai.get(loai, Counter()).most_common()),
         }
+    # Một lượt thoại khớp nhiều họ thì được cộng vào TẤT CẢ các mã tương ứng.
+    # Đó không hẳn sai — ATWI tính đơn giá theo TÁC VỤ chứ không theo lượt phát,
+    # và "CLEARED TO LAND RWY 25, WIND 270/10" đúng là vừa quyết định thứ tự vừa
+    # chuyển tin khí tượng. Nhưng hệ quả phải nói ra bằng số, vì tổng đơn giá
+    # (18 + 20 = 38 s) lớn hơn nhiều thời lượng thật của một lượt phát (~6 s).
+    dem_so_ma: Counter[int] = Counter()
+    cap_ma: Counter[str] = Counter()
+    luot_co_ma = 0
+    tong_lan_tac_vu = 0
+    hl = [b for b in giu
+          if b["vai_tro"] == "kiem_soat" and b["loai"] == "huan_lenh"]
+    for b in hl:
+        mas = sorted({MA_ATWI[h] for h in xep_ho(b["noi_dung"]) if MA_ATWI.get(h)})
+        dem_so_ma[len(mas)] += 1
+        if mas:
+            luot_co_ma += 1
+            tong_lan_tac_vu += len(mas)
+        for i, x in enumerate(mas):
+            for y in mas[i + 1:]:
+                cap_ma[f"{x} + {y}"] += 1
+
     return {
         "cach_dung": (
             "`tren_1_tau_bay` nhân với `aircraft_count` của mỗi cửa sổ trong"
             " atwi_analyzer sẽ ra số lần tác vụ ước lượng cho cửa sổ đó, dùng cho"
             " các mã mà lệnh engine không sinh ra được."
         ),
+        "mot_luot_tinh_nhieu_ma": {
+            "y_nghia": (
+                "Một lượt thoại khớp nhiều họ thì cộng vào TẤT CẢ mã tương ứng."
+                " Đơn giá ATWI tính theo TÁC VỤ chứ không theo lượt phát nên điều"
+                " này không hẳn sai, nhưng nó phóng đại tổng số lần — chia cho"
+                " `he_so_phong_dai` nếu muốn con số theo LƯỢT PHÁT."
+            ),
+            "so_luot_theo_so_ma": {str(k): dem_so_ma[k] for k in sorted(dem_so_ma)},
+            "so_luot_tu_2_ma_tro_len": sum(v for k, v in dem_so_ma.items() if k >= 2),
+            "ty_le_tu_2_ma_tro_len": round(
+                100.0 * sum(v for k, v in dem_so_ma.items() if k >= 2)
+                / (len(hl) or 1), 1
+            ),
+            "he_so_phong_dai": round(tong_lan_tac_vu / (luot_co_ma or 1), 2),
+            "cap_ma_hay_di_cung": dict(cap_ma.most_common(10)),
+        },
         "moc_doi_phuong_phap": {
             "canh_bao": (
                 "ĐÂY LÀ MỐC ĐỔI PHƯƠNG PHÁP ĐO. Trước mốc này, sáu mã"

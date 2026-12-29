@@ -180,6 +180,31 @@ def test_co_moc_doi_phuong_phap(ket_qua: dict) -> None:
     )
 
 
+def test_bao_cao_he_so_phong_dai_khi_mot_luot_tinh_nhieu_ma(ket_qua: dict) -> None:
+    """Một lượt thoại khớp nhiều họ thì cộng vào TẤT CẢ mã — phải nói bằng số.
+
+    Đo được 25,4 % lượt rơi vào ≥2 mã, hệ số phóng đại 1,39×. Không hẳn sai (đơn
+    giá ATWI tính theo tác vụ chứ không theo lượt phát), nhưng tổng đơn giá của
+    cặp hay gặp nhất `RUNWAY_SEQUENCE + WEATHER_DEVIATION` là 38 s cho một lượt
+    phát dài chừng 6 s — người đọc phải biết để còn chia ra.
+
+    Phiên Virtual ATC gặp đúng họ lỗi này ở phía engine: `[WX_AVOID] ... DIRECT`
+    khớp cả WEATHER_DEVIATION lẫn VECTOR_OR_DIRECT nên tính hai lần, còn
+    `[CB_AVOID] ... DIRECT` thì MẤT hẳn mã thời tiết.
+    """
+    m = ket_qua["atwi_theo_vi_tri"]["mot_luot_tinh_nhieu_ma"]
+    assert m["he_so_phong_dai"] >= 1.0
+    assert 0 < m["ty_le_tu_2_ma_tro_len"] < 100
+    assert m["cap_ma_hay_di_cung"], "phải liệt kê cặp mã hay đi cùng nhau"
+    # Bất biến: nhóm "0 mã" phải BAO HÀM số lượt chưa xếp được họ nào, vì ngoài
+    # chúng còn những lượt xếp được họ nhưng họ ấy ánh xạ sang None (xã giao,
+    # tiếp thu, xác nhận). Ngược lại là một trong hai phép đếm sai.
+    assert (m["so_luot_theo_so_ma"]["0"]
+            >= ket_qua["chua_phu"]["so_luot"]), (
+        "số lượt không sinh mã ATWI nào phải ≥ số lượt chưa xếp được họ"
+    )
+
+
 def test_cross_sector_coord_chi_den_tu_hiep_dong(ket_qua: dict) -> None:
     """CROSS_SECTOR_COORD không có họ huấn lệnh tiếng Anh nào ánh xạ tới.
 

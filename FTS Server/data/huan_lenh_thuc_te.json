@@ -1371,6 +1371,31 @@
  },
  "atwi_theo_vi_tri": {
   "cach_dung": "`tren_1_tau_bay` nhân với `aircraft_count` của mỗi cửa sổ trong atwi_analyzer sẽ ra số lần tác vụ ước lượng cho cửa sổ đó, dùng cho các mã mà lệnh engine không sinh ra được.",
+  "mot_luot_tinh_nhieu_ma": {
+   "y_nghia": "Một lượt thoại khớp nhiều họ thì cộng vào TẤT CẢ mã tương ứng. Đơn giá ATWI tính theo TÁC VỤ chứ không theo lượt phát nên điều này không hẳn sai, nhưng nó phóng đại tổng số lần — chia cho `he_so_phong_dai` nếu muốn con số theo LƯỢT PHÁT.",
+   "so_luot_theo_so_ma": {
+    "0": 350,
+    "1": 953,
+    "2": 353,
+    "3": 74,
+    "4": 16
+   },
+   "so_luot_tu_2_ma_tro_len": 443,
+   "ty_le_tu_2_ma_tro_len": 25.4,
+   "he_so_phong_dai": 1.39,
+   "cap_ma_hay_di_cung": {
+    "ALTITUDE_CHANGE + VECTOR_OR_DIRECT": 96,
+    "RUNWAY_SEQUENCE + WEATHER_DEVIATION": 78,
+    "ALTITUDE_CHANGE + CONFLICT_CHECK": 37,
+    "AIRPORT_SURFACE_FEEDBACK + VECTOR_OR_DIRECT": 35,
+    "ALTITUDE_CHANGE + TRAFFIC_COUNT_MONITOR": 33,
+    "ALTITUDE_CHANGE + WEATHER_DEVIATION": 26,
+    "AIRPORT_SURFACE_FEEDBACK + TRAFFIC_COUNT_MONITOR": 25,
+    "ALTITUDE_CHANGE + RUNWAY_SEQUENCE": 23,
+    "RUNWAY_SEQUENCE + TRAFFIC_COUNT_MONITOR": 22,
+    "AIRPORT_SURFACE_FEEDBACK + CONFLICT_CHECK": 22
+   }
+  },
   "moc_doi_phuong_phap": {
    "canh_bao": "ĐÂY LÀ MỐC ĐỔI PHƯƠNG PHÁP ĐO. Trước mốc này, sáu mã HANDOFF_COORD / CROSS_SECTOR_COORD / WEATHER_DEVIATION / MILITARY_COORD / SYSTEM_DEGRADED / AIRPORT_SURFACE_FEEDBACK luôn đếm 0 vì atwi_analyzer chỉ soi văn bản lệnh engine. Mọi con số ATWI tính SAU khi đấu nguồn này vào KHÔNG so sánh trực tiếp được với số công bố trước đó — tải sẽ tăng vì phép đo rộng ra, không phải vì công việc nặng lên.",
    "so_sanh_voi": "Báo cáo ATWI tháng 11/2026 đã công bố kèm ghi chú '27/33 nhóm tác vụ PLC chưa có mã — con số là CẬN DƯỚI'. Đặt hai bảng cạnh nhau mà không nói mốc này là sẽ kết luận sai.",
