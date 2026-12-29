@@ -236,6 +236,41 @@ def quy_doi(thuoc_tinh: dict[str, Any]) -> GioiHanCao:
     return GioiHanCao(san, tran, False, "", nguon)
 
 
+#: Tiền tố mã vùng → hạng chế độ sử dụng vùng trời (ICAO Annex 15 / AIP ENR 5.1).
+#:
+#:   P (Prohibited) — CẤM bay, thường trực.
+#:   R (Restricted) — HẠN CHẾ: bay được theo điều kiện, tức phải hiệp đồng.
+#:   D (Danger)     — NGUY HIỂM: không cấm, nhưng có hoạt động nguy hiểm.
+#:
+#: Đếm trên kho 29/12/2026: `VVD` 49 · `VVR` 21 · `VVP` 4 = 74.
+HANG_THEO_TIEN_TO = {"VVP": "P", "VVR": "R", "VVD": "D"}
+
+#: Hạng nào được TẦNG 2 (tránh hình học) tính tới. Xem
+#: `hazard_manager.VungNguyHiem.tranh_hinh_hoc` để biết vì sao `R` không.
+HANG_TRANH_HINH_HOC = frozenset({"P", "D"})
+
+
+def hang_han_che(ma: str) -> str:
+    """Hạng `P`/`R`/`D` suy từ tiền tố mã vùng; `''` nếu không nhận ra.
+
+    Suy từ MÃ chứ không từ một trường riêng, vì kho KHÔNG có trường nào ghi hạng
+    — nhưng chính mã vùng đã mang nó theo quy ước ICAO, và cả 74/74 vùng trong
+    kho đều khớp đúng một trong ba tiền tố (đã đếm 29/12/2026). Mã lạ (ví dụ
+    `KV88`, `DQ BV` — nhóm chỉ có tên) trả `''`.
+    """
+    return HANG_THEO_TIEN_TO.get((ma or "").strip().upper()[:3], "")
+
+
+def tranh_hinh_hoc_mac_dinh(ma: str) -> bool:
+    """Vùng này có nên để tầng 2 tránh hình học theo MẶC ĐỊNH không?
+
+    Mã không nhận ra hạng thì trả `True` — thà tránh thừa còn hơn bỏ sót một
+    vùng cấm chỉ vì mã của nó không theo quy ước.
+    """
+    h = hang_han_che(ma)
+    return h in HANG_TRANH_HINH_HOC or h == ""
+
+
 def ma_vung(thuoc_tinh: dict[str, Any]) -> str:
     """Mã vùng (`VVD32`, `VVR19`...). Ưu tiên `goc.ICAO_TXT` vì đó là trường gốc.
 

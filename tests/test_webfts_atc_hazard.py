@@ -89,7 +89,7 @@ def test_doan_di_sat_canh_ma_khong_cat_van_bi_bat():
     v = _o_vuong("T4", 10.0, 106.0, buffer_nm=5.0)
     # Đoạn chạy song song, cách biên phải 3 NM, KHÔNG cắt đa giác.
     lon = 106.0 + 0.1 + 3.0 / 60.0 / math.cos(math.radians(10.0))
-    assert not v.chua_diem(10.0, lon) is None     # chỉ để chắc toạ độ hợp lệ
+    assert v.chua_diem(10.0, lon) is not None     # chỉ để chắc toạ độ hợp lệ
     assert v.cat_doan(9.8, lon, 10.2, lon), "đoạn đi sát trong biên đệm mà không bị bắt"
 
 
@@ -294,3 +294,121 @@ def test_bat_mot_vung_that_thi_tam_cua_no_bi_chan():
     assert so.duong_thong(lat, lon, lat, lon, 10000.0), "chưa bật mà đã chặn"
     so.dat_trang_thai("VVD32", True, t_sim=0.0)
     assert not so.duong_thong(lat, lon, lat, lon, 10000.0), "bật rồi mà tâm vẫn lọt"
+
+
+# ===========================================================================
+# HẠNG P/R/D — vùng nào tầng 2 vòng tránh, vùng nào chỉ hiệp đồng
+#
+# Quyết định 29/12/2026. Phân loại nằm sẵn trong tiền tố mã (ICAO Annex 15 /
+# AIP ENR 5.1) và được chứng thực bằng VẾT BAY THẬT: trong
+# `TSNLT-S0-VVR19ON-1H` (45 chuyến CAT062, đã lọc theo dải cao) có 0/45 chuyến
+# vào trong vùng CẤM VVP4 nhưng 18/45 chuyến vào sâu tới 15,65 NM trong vùng
+# HẠN CHẾ VVR19. Tàu bay thật tránh tuyệt đối vùng cấm và bay xuyên vùng hạn
+# chế — đúng nghĩa "hiệp đồng" mà V4.1 ghi cho KV466C/KV88.
+# ===========================================================================
+
+
+def test_hang_suy_tu_tien_to_ma():
+    from bluesky.plugins.webfts_atc.prd_limits import hang_han_che
+
+    assert hang_han_che("VVP4") == "P"
+    assert hang_han_che("VVR19") == "R"
+    assert hang_han_che("VVD32") == "D"
+    # Nhóm chỉ có tên không theo quy ước -> không nhận ra hạng.
+    assert hang_han_che("KV88") == ""
+    assert hang_han_che("DQ BV") == ""
+    assert hang_han_che("") == ""
+
+
+def test_ma_la_thi_van_tranh_hinh_hoc():
+    """Không nhận ra hạng thì TRÁNH — thà thừa còn hơn bỏ sót một vùng cấm."""
+    from bluesky.plugins.webfts_atc.prd_limits import tranh_hinh_hoc_mac_dinh
+
+    assert tranh_hinh_hoc_mac_dinh("KV88") is True
+    assert tranh_hinh_hoc_mac_dinh("VVP4") is True
+    assert tranh_hinh_hoc_mac_dinh("VVD32") is True
+    assert tranh_hinh_hoc_mac_dinh("VVR19") is False
+
+
+@can_du_lieu
+def test_dem_hang_tren_kho_that():
+    """Cả 74/74 vùng phải nhận ra hạng; lệch là kho đổi quy ước đặt mã."""
+    from bluesky.plugins.webfts_atc.prd_limits import hang_han_che
+
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    hang = [hang_han_che(m) for m in so._vung]
+    assert "" not in hang, "có mã vùng không theo quy ước P/R/D"
+    assert hang.count("P") == 4
+    assert hang.count("R") == 21
+    assert hang.count("D") == 49
+
+
+@can_du_lieu
+def test_vung_han_che_BAT_nhung_tang_2_khong_chan():
+    """Đây là chính cái quyết định: `VVR` bật thì KHÔNG bẻ hướng.
+
+    Và phải phân biệt được với "bỏ qua": `vung_bat()` vẫn liệt kê nó, nên
+    `VATC_STATUS` không giấu mất vùng đang hoạt động.
+    """
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    v = so.lay("VVR19")
+    assert v.tranh_hinh_hoc is False
+    lat, lon = v.tam_xap_xi()
+
+    so.dat_trang_thai("VVR19", True, t_sim=0.0)
+    assert [x.ma for x in so.vung_bat()] == ["VVR19"], "phải vẫn được liệt kê"
+    assert so.trang_thai()["dang_bat"] == ["VVR19"]
+    # ...nhưng tâm vùng KHÔNG bị chặn.
+    assert so.duong_thong(lat, lon, lat, lon, 10000.0)
+    assert so.vung_cat_doan(lat, lon, lat, lon, 10000.0) == []
+    assert so.vung_chua_diem(lat, lon, 10000.0) == []
+
+
+@can_du_lieu
+def test_vung_cam_BAT_thi_tang_2_chan():
+    """`VVP` (cấm bay) bật thì phải chặn — đối chứng của bài trên."""
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    v = so.lay("VVP4")
+    assert v.tranh_hinh_hoc is True
+    lat, lon = v.tam_xap_xi()
+    alt = (v.gioi_han.san_ft + v.gioi_han.tran_ft) / 2.0
+    so.dat_trang_thai("VVP4", True, t_sim=0.0)
+    assert not so.duong_thong(lat, lon, lat, lon, alt)
+
+
+@can_du_lieu
+def test_ep_tranh_hinh_hoc_cho_vung_han_che():
+    """NOTAM cấm hẳn một vùng hạn chế → ép được, và gỡ lại được."""
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    v = so.lay("VVR19")
+    lat, lon = v.tam_xap_xi()
+
+    so.dat_trang_thai("VVR19", True, t_sim=0.0, tranh_hinh_hoc=True)
+    assert not so.duong_thong(lat, lon, lat, lon, 10000.0), "ép rồi mà vẫn lọt"
+
+    so.dat_trang_thai("VVR19", True, t_sim=0.0, tranh_hinh_hoc=False)
+    assert so.duong_thong(lat, lon, lat, lon, 10000.0)
+
+
+@can_du_lieu
+def test_dat_trang_thai_khong_lam_mat_co_ep():
+    """Đổi biên đệm/dải cao KHÔNG được âm thầm đặt lại cờ ép tránh."""
+    so = SoVungNguyHiem()
+    so.nap_prd(_TEP_PRD, CHI_CO_TEN)
+    so.dat_trang_thai("VVR19", True, t_sim=0.0, tranh_hinh_hoc=True)
+    so.dat_trang_thai("VVR19", True, t_sim=1.0, buffer_nm=7.0)
+    v = so.lay("VVR19")
+    assert v.buffer_nm == 7.0
+    assert v.tranh_hinh_hoc is True, "cờ ép bị mất khi chỉ đổi biên đệm"
+
+
+def test_o_may_CB_luon_tranh_hinh_hoc():
+    """Ổ mây không có hạng P/R/D nhưng dứt khoát phải tránh."""
+    so = SoVungNguyHiem()
+    so.them_cb("CB01", 10.0, 106.0, ban_kinh_nm=5.0)
+    assert so.lay("CB01").tranh_hinh_hoc is True
+    assert not so.duong_thong(10.0, 106.0, 10.0, 106.0, 10000.0)

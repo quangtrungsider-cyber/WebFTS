@@ -90,6 +90,48 @@ class TestDanhSachVung:
         assert not trung, f"vừa có trong geojson vừa bị gắn 'chỉ có tên': {trung}"
 
 
+class TestHangPRD:
+    """Bảng hạng P/R/D của giao diện phải khớp engine.
+
+    Hạng quyết định tầng 2 có bẻ hướng hay không, nên lệch bảng này nghĩa là
+    giao diện hứa một đằng engine làm một nẻo.
+    """
+
+    def test_bang_tien_to_khop_hai_ben(self):
+        from bluesky.plugins.webfts_atc.prd_limits import HANG_THEO_TIEN_TO
+
+        m = re.search(
+            r"export const HANG_THEO_TIEN_TO:[^=]*=\s*\{(.*?)\}",
+            _nguon(_TS_CONTROLS), re.DOTALL,
+        )
+        assert m, "không tìm thấy HANG_THEO_TIEN_TO trong TS"
+        ts = dict(re.findall(r"(\w+):\s*'([PRD])'", m.group(1)))
+        assert ts == dict(HANG_THEO_TIEN_TO)
+
+    def test_hang_duoc_tranh_khop_hai_ben(self):
+        from bluesky.plugins.webfts_atc.prd_limits import HANG_TRANH_HINH_HOC
+
+        m = re.search(
+            r"export const HANG_TRANH_HINH_HOC:[^=]*=\s*\[(.*?)\]",
+            _nguon(_TS_CONTROLS), re.DOTALL,
+        )
+        assert m, "không tìm thấy HANG_TRANH_HINH_HOC trong TS"
+        assert set(re.findall(r"'([PRD])'", m.group(1))) == set(HANG_TRANH_HINH_HOC)
+
+    def test_R_khong_nam_trong_nhom_duoc_tranh(self):
+        """Chốt chính quyết định: hạng `R` KHÔNG được tầng 2 vòng tránh."""
+        from bluesky.plugins.webfts_atc.prd_limits import HANG_TRANH_HINH_HOC
+
+        assert "R" not in HANG_TRANH_HINH_HOC
+        assert {"P", "D"} == set(HANG_TRANH_HINH_HOC)
+
+    def test_ts_gui_AVOID_khi_ep_tranh(self):
+        """Ô "ÉP vòng tránh" phải đổi trạng thái gửi đi thành `AVOID`."""
+        nguon = _nguon(_TS_MODAL)
+        assert "'AVOID'" in nguon
+        assert "epTranh" in nguon
+
+
 class TestKhoaTraCuu:
     def test_geojson_dung_khoa_name_cho_moi_vung(self):
         """`properties.name` phải có đủ, không trùng, và khớp `prd_limits.ma_vung()`."""

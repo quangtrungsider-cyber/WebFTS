@@ -95,6 +95,24 @@ export const VUNG_CHI_CO_TEN: readonly string[] = [
   "KV86", "KV87", "KV88", "KV466C", "DQ BV", "HL BV"
 ];
 
+/**
+ * Tiền tố mã vùng → hạng chế độ sử dụng vùng trời (ICAO Annex 15 / AIP ENR 5.1).
+ *
+ * Phải khớp `prd_limits.HANG_THEO_TIEN_TO` phía engine —
+ * `tests/test_webfts_atc_ui_fua.py` đối chiếu trực tiếp hai bảng.
+ */
+export const HANG_THEO_TIEN_TO: Readonly<Record<string, string>> = {
+  VVP: 'P', VVR: 'R', VVD: 'D',
+};
+
+/** Hạng nào ĐƯỢC tầng 2 vòng tránh theo mặc định. `R` thì không — xem SuaFuaModal. */
+export const HANG_TRANH_HINH_HOC: readonly string[] = ['P', 'D'];
+
+/** Hạng `P`/`R`/`D` của một mã vùng; `''` nếu không theo quy ước (KV88, DQ BV…). */
+export function hangVung(ma: string): string {
+  return HANG_THEO_TIEN_TO[(ma || '').trim().toUpperCase().slice(0, 3)] ?? '';
+}
+
 /** Bật/tắt lớp P/R/D trên bản đồ; nút trên thanh công cụ cập nhật theo. */
 export function setPrdVisible(map: maplibregl.Map, visible: boolean): void {
   const group = GROUPS.find(g => g.key === "prd");

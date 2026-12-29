@@ -586,8 +586,18 @@ class WebftsAtc(core.Entity):
             s = "OFF"
         elif s in ("VANG", "DO", "VÀNG", "ĐỎ"):
             s = "ON"
+        # `AVOID` = bật VÀ ép tầng 2 tránh hình học, bất kể hạng P/R/D. Dành cho
+        # NOTAM nói một vùng hạn chế lần này KHÔNG hiệp đồng được. Làm bằng một
+        # trạng thái thứ ba thay vì thêm tham số thứ sáu: nó thuộc về cùng một
+        # câu hỏi ("vùng này đang thế nào"), và đọc trong `.scn` cũng rõ nghĩa.
+        ep_tranh: bool | None = None
+        if s in ("AVOID", "TRANH"):
+            s, ep_tranh = "ON", True
         if s not in ("ON", "OFF"):
-            return False, f"Trạng thái {state!r} không hợp lệ. Dùng ON hoặc OFF."
+            return False, (
+                f"Trạng thái {state!r} không hợp lệ. Dùng ON, OFF hoặc AVOID "
+                "(AVOID = bật và ÉP tránh hình học kể cả với vùng hạn chế)."
+            )
 
         # Quy ước "bỏ qua" của lệnh stack: -1 (giống `sep` của `VATC_ON`). Dùng
         # None ở tầng trong để phân biệt "không đặt" với "đặt bằng 0" — sàn 0 ft
@@ -632,6 +642,7 @@ class WebftsAtc(core.Entity):
                     z, s == "ON",
                     t_sim=float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0),
                     buffer_nm=bien, san_ft=san, tran_ft=tran,
+                    tranh_hinh_hoc=ep_tranh,
                 )
                 if not da_dat:
                     # `dat_trang_thai` chỉ trả False ở đây khi dải cao tự mâu
@@ -680,6 +691,24 @@ class WebftsAtc(core.Entity):
                         f"   ĐÃ GỠ cờ tránh-ngang: {z} nay chỉ chắn dải cao trên, "
                         "các mực bay ngoài dải sẽ KHÔNG còn phải vòng tránh."
                     )
+                # "ON" một mình KHÔNG đủ nghĩa: vùng hạn chế bật lên thì tầng 2
+                # vẫn không bẻ hướng. Nói thẳng ra, nếu không người trực tưởng
+                # đã có phép tránh mà thực tế không có.
+                if v is not None and s == "ON":
+                    h = so.hang(z)
+                    ten_hang = {"P": "CẤM bay", "R": "HẠN CHẾ (hiệp đồng)",
+                                "D": "NGUY HIỂM"}.get(h, "không rõ hạng")
+                    if v.tranh_hinh_hoc:
+                        dong.append(
+                            f"   Hạng {h or '?'} — {ten_hang}: tầng 2 SẼ vòng tránh."
+                        )
+                    else:
+                        dong.append(
+                            f"   Hạng {h or '?'} — {ten_hang}: tầng 2 KHÔNG vòng "
+                            f"tránh (đo trên vết thật: 18/45 chuyến bay xuyên "
+                            f"VVR19 khi vùng hoạt động). Chỉ đổi phương thức. "
+                            f"NOTAM cấm hẳn thì dùng `VATC_FUA {z},AVOID`."
+                        )
             else:
                 dong.append(
                     f"   CẢNH BÁO: {z} không có trong sổ vùng nguy hiểm — "
