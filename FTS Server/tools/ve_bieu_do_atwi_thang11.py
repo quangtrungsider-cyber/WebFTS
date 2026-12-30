@@ -297,9 +297,21 @@ def dung_ten_co_so(goc: Path, ma: list[str]) -> dict:
     # Chung dung GACH DUOI chu khong phai gach ngang nen hai nhanh `"-" in m` o
     # duoi KHONG bat duoc — thieu bang nay thi moi bao cao moi se hien `VVTS_ARR`
     # bang MA THO, dung cai ma chu thich ngay tren canh bao.
-    PHAN_KHU_APP = {"ARR": "Tiếp cận — phân khu ARR",
-                    "TMC": "Tiếp cận — phân khu TMC",
-                    "APP_PLC": "Tiếp cận — trực hiệp đồng dùng chung"}
+    # Hai san sinh ra HAI DANG KHOA khac nhau — do duoc 30/12/2026 tren ban chay
+    # that, ban va dau chi phu dang Tan Son Nhat nen bon khoa Noi Bai van hien ma
+    # tho:
+    #     VVTS_ARR · VVTS_TMC
+    #     VVNB_ARR_EC · VVNB_TMC_EC · VVNB_APP_PLC · VVNB_APP_COMBINED_EC
+    # (Noi Bai co hau to vai vi moi phan khu mot EC nhung CHI MOT PLC dung chung,
+    # va co che do gop ca EC trong khung 17-22 UTC.)
+    PHAN_KHU_APP = {
+        "ARR": "Tiếp cận — phân khu ARR",
+        "TMC": "Tiếp cận — phân khu TMC",
+        "ARR_EC": "Tiếp cận — phân khu ARR (EC)",
+        "TMC_EC": "Tiếp cận — phân khu TMC (EC)",
+        "APP_PLC": "Tiếp cận — trực hiệp đồng dùng chung",
+        "APP_COMBINED_EC": "Tiếp cận — hai phân khu gộp (EC)",
+    }
 
     ra = {}
     for m in ma:

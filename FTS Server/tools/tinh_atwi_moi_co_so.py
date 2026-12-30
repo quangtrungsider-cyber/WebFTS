@@ -633,10 +633,18 @@ def tam_cat_8nm(icao_cat: set[str], nguong_chc: dict, arp: dict
 # PHAN 2 — Danh muc co so (lay tu atwi_positions.json, khong go tay)
 # ==========================================================================
 
-#: Ba loai don vi SAN BAY. `san_bay` la dong GOP (hoac don vi la duy nhat khi
-#: san do khong tach duoc); `san_bay_twr` va `san_bay_app` la hai don vi LA
-#: cua san bay co ca hai nhom vi tri.
-LOAI_SAN_BAY = ("san_bay", "san_bay_twr", "san_bay_app")
+#: Cac loai don vi SAN BAY. `san_bay` la dong GOP (hoac don vi la duy nhat khi
+#: san do khong tach duoc); `san_bay_twr`/`san_bay_app` la hai don vi LA cua
+#: san bay co ca hai nhom vi tri; `app_phan_khu` la phan khu tiep can tach ra
+#: khi bat `--tach-phan-khu-app` (`VVTS_ARR`, `VVNB_TMC_EC`, ...).
+#:
+#: PHAI co `app_phan_khu` o day. `la_san_bay` quyet dinh cach dem cat/ha trong
+#: cua so dinh: don vi SAN BAY dem cat/ha TAI CHINH san do, con ACC/phan khu
+#: dem tai BAT KY san VN nao. Phan khu tiep can thuoc dung mot san, nen thieu
+#: no o day thi sau don vi con roi vao nhanh ACC va `so_cat_ha` sai han ban
+#: chat. Do duoc 30/12/2026 khi ra soat het cac bo loc `loai` sau khi lat mac
+#: dinh `--tach-phan-khu-app`.
+LOAI_SAN_BAY = ("san_bay", "san_bay_twr", "san_bay_app", "app_phan_khu")
 
 
 @dataclass
@@ -1073,6 +1081,42 @@ def gan_co_so(vet: dict[str, list[tuple]], bo_ctr: BoGanCTR, bo_sector,
     return mau_theo_don_vi, phu
 
 
+#: Don vi la la KENH NHAN BAN — mau cua no la ban sao cua mau da nam o don vi
+#: khac, nen KHONG duoc cong vao don vi gop.
+#:
+#: `VVNB_APP_PLC`: Noi Bai chi co MOT truc hiep dong dung chung cho ca hai phan
+#: khu, nguoi do an theo CHINH nhung mau da gan cho TMC_EC/ARR_EC — mot mau nuoi
+#: HAI con nguoi, hai mau so rieng, nen ton tai nhu mot don vi rieng la dung.
+#: Nhung khi GOP ve muc san bay thi phai bo, khong thi dem hai lan.
+#:
+#: Do 30/12/2026 tren ngay 01/11: `VVNB_APP_PLC` = 19.689 mau = DUNG BANG tong
+#: ba don vi EC (2.266 + 1.056 + 16.367). Khong bo thi khoa `VVNB` tu 40.330
+#: vot len 60.019.
+#:
+#: Tan Son Nhat KHONG co khoa nao kieu nay: moi phan khu co PLC rieng nen hai
+#: vai nam trong CUNG mot don vi (`VVTS_ARR` chua ca `-arr-ec` lan `-arr-plc`).
+KHOA_LA_NHAN_BAN: frozenset[str] = frozenset({"VVNB_APP_PLC"})
+
+
+def la_thuoc_gop(khoa_la: str, khoa_gop: str) -> bool:
+    """Khoa don vi LA nay co duoc cong vao don vi GOP kia khong.
+
+    PHAI nhan ca HAI dau phan cach. Don vi la thong thuong dung GACH NGANG
+    (`VVTS-TWR`, `VVHN-1`) nhung phan khu tiep can tach ra dung GACH DUOI
+    (`VVTS_ARR`, `VVNB_TMC_EC`). Chi khop gach ngang thi phan khu con KHONG
+    duoc gop vao san — do duoc 30/12/2026 ngay khi chay lai 30 ngay: khoa `VVTS`
+    tu 48.894 mau (TWR 8.536 + APP 40.358) tut con 8.536, tuc CHI CON PHAN DAI,
+    va bang xep hang co so se ghi Tan Son Nhat 6,04 thay vi 14,57 — doc len
+    nhu tai giam mot nua trong khi that ra chi la mat nua APP.
+
+    Va PHAI bo kenh nhan ban (`KHOA_LA_NHAN_BAN`), neu khong thi sua xong chieu
+    thieu lai sinh ra chieu thua: `VVNB` vot tu 40.330 len 60.019.
+    """
+    if khoa_la in KHOA_LA_NHAN_BAN:
+        return False
+    return khoa_la.startswith(khoa_gop + "-") or khoa_la.startswith(khoa_gop + "_")
+
+
 def anh_xa_la_sang_gop(co_so_ds: list[CoSo]) -> dict[str, str]:
     """{khoa don vi la: khoa don vi gop}. Dung de quy chuoi don vi cua tung tau
     bay ve muc GOP truoc khi dem chuyen giao."""
@@ -1081,7 +1125,7 @@ def anh_xa_la_sang_gop(co_so_ds: list[CoSo]) -> dict[str, str]:
         if g.la_don_vi_la:
             continue
         for c in co_so_ds:
-            if c.la_don_vi_la and c.khoa.startswith(g.khoa + "-"):
+            if c.la_don_vi_la and la_thuoc_gop(c.khoa, g.khoa):
                 ra[c.khoa] = g.khoa
     return ra
 
@@ -1176,8 +1220,10 @@ def gop_don_vi_khong_phai_la(co_so_ds: list[CoSo],
     """Dien mau cho cac don vi GOP (`la_don_vi_la == False`) tai cho.
 
     Don vi gop = ACC tong (gop tu cac phan khu) va san bay tach TWR/APP (gop tu
-    `<ICAO>-TWR` + `<ICAO>-APP`). Ca hai deu la tien to cua khoa cac don vi la
-    cua minh, nen mot phep gop chung la du.
+    `<ICAO>-TWR` + `<ICAO>-APP`, va `<ICAO>_ARR`/`<ICAO>_TMC`/... khi bat
+    `--tach-phan-khu-app`). Ca hai deu la tien to cua khoa cac don vi la cua
+    minh, nen mot phep gop chung la du — mien la nhan CA HAI dau phan cach, xem
+    `la_thuoc_gop()`.
 
     KHONG dem trung: don vi gop khong duoc coi la don vi la, nen bat bien "moi
     mau thuoc toi da mot don vi la" van giu nguyen.
@@ -1187,7 +1233,7 @@ def gop_don_vi_khong_phai_la(co_so_ds: list[CoSo],
             continue
         gop: list[dict] = []
         for k, v in mau_theo_don_vi.items():
-            if k.startswith(c.khoa + "-"):
+            if la_thuoc_gop(k, c.khoa):
                 gop.extend(v)
         if gop:
             gop.sort(key=lambda m: (m["t"], m["callsign"]))

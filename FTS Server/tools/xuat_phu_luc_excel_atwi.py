@@ -89,6 +89,24 @@ def tb_cat(hang_chuoi: list[dict]) -> dict:
 
 
 def main():
+    # Ba duong dan nay doc o nhieu ham khac nhau duoi dang BIEN TOAN CUC, nen
+    # cach nho nhat de chay duoc tren mot bo ket qua khac la rebind chung ngay
+    # dau `main()` — khong phai luon tham so qua sau ham. Can tu 30/12/2026, khi
+    # `--tach-phan-khu-app` thanh mac dinh va ket qua moi ghi sang
+    # `results/atwi_thang11_phankhu/`: khong co tuy chon thi tep nay se DE LEN
+    # dung phu luc cua ban bao cao da trinh.
+    import argparse
+
+    global KQ, RA, RA_CHUOI
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--thu-muc", dest="thu_muc", default=KQ,
+                    help=f"thu muc ket qua ATWI (mac dinh {KQ})")
+    ap.add_argument("--ra", default=RA, help=f"tep .xlsx (mac dinh {RA})")
+    ap.add_argument("--ra-chuoi", dest="ra_chuoi", default=RA_CHUOI,
+                    help="tep .xlsx chuoi thoi gian 5 phut")
+    a = ap.parse_args()
+    KQ, RA, RA_CHUOI = a.thu_muc, a.ra, a.ra_chuoi
+
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
@@ -261,4 +279,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Doc tham so NGAY TRONG `main()` — xem chu thich o do. Truoc 30/12/2026 cho
+    # nay tung co MOT KHOI argparse THU HAI: hai phien cung them tuy chon cho
+    # cung mot viec, auto-merge giu ca hai, va khoi o day chay TRUOC nen nuot mat
+    # `--ra-chuoi` (lenh co co do bao "unrecognized arguments"). Gop lam mot.
     main()

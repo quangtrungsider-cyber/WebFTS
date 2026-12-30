@@ -44,6 +44,11 @@ TEN_CO_DAU = {
     "VVVD": "Vân Đồn",
 }
 
+#: Co so bi loai khoi bieu do vi KHONG CO MAU NAO. Dien trong `phan_nhom()`,
+#: doc lai o `main()` va o ghi chu ban Word — bo im lang la kieu hong kho
+#: phat hien nhat.
+BO_VI_KHONG_DO_DUOC: list[str] = []
+
 MAU = {"A": "#1F6FB4", "B": "#C77700", "C": "#1E7A4C"}
 NHAN = {
     "A": "NHÓM A — Các sân bay địa phương",
@@ -88,7 +93,14 @@ def ten_gon(u: dict) -> str:
         return t                        # GIU nguyen: "ACC Hà Nội — Phân khu 4"
     if "—" in t:                        # "Đà Nẵng — Kiểm soát tiếp cận"
         t = t.split("—")[0].strip()
-    return f"{TEN_CO_DAU.get(ma_goc, t).strip()} ({ma_goc})"
+    t = TEN_CO_DAU.get(ma_goc, t).strip()
+
+    # Phan khu TMC/ARR chua co ten tieng Viet nen `ten` = chinh ma don vi.
+    # Them "(ma)" vao nua se ra "VVNB_TMC_EC (VVNB_TMC_EC)" — do duoc bang
+    # cach mo anh ra xem, 29/12/2026. Chi them ma khi no THEM thong tin.
+    if t in (u["ma"], ma_goc):
+        return u["ma"]
+    return f"{t} ({ma_goc})"
 
 
 def phan_nhom(dv: dict) -> dict[str, list[dict]]:
@@ -107,13 +119,32 @@ def phan_nhom(dv: dict) -> dict[str, list[dict]]:
     co_app = {u["ma"].split("-")[0] for u in dv.values()
               if u.get("loai") == "san_bay_app"}
     g: dict[str, list[dict]] = {"A": [], "B": [], "C": []}
+    BO_VI_KHONG_DO_DUOC.clear()
     for u in dv.values():
         if u.get("mean") is None:
+            continue
+        # LOC THEO SO MAU, KHONG theo `mean`. Co so khong duoc do (Ca Mau,
+        # Long Thanh — khai bien che roi nhung thang 11 chua chay) co
+        # `so_mau = 0` va `mean = 0.0` chu KHONG phai None. De nguyen thi
+        # chung hien tren bieu do thanh hai thanh 0,00 %, doc ra la "do duoc
+        # va rat ranh" — trong khi su that la CHUA HE DUOC DO.
+        #
+        # Do duoc 29/12/2026: nhom A phinh tu 15 len 17 vi dung hai dong nay.
+        if not (u.get("so_mau") or 0):
+            BO_VI_KHONG_DO_DUOC.append(u["ma"])
             continue
         loai = u.get("loai")
         if loai == "san_bay" and u["ma"] not in co_app:
             g["A"].append(u)
-        elif loai == "san_bay_app":
+        elif loai in ("san_bay_app", "app_phan_khu"):
+            # `app_phan_khu` = phan khu TMC/ARR, sinh khi chay bo tinh voi
+            # `--tach-phan-khu-app`. PHAI nam o nhom B cung voi cac APP khac.
+            #
+            # Khong co nhanh nay thi khi chay tren bo du lieu DA TACH, hai
+            # dong `VVNB-APP` va `VVTS-APP` co `so_mau = 0` (tai da chuyen het
+            # sang phan khu con) nen bi loai, va NOI BAI VOI TAN SON NHAT —
+            # hai co so ban nhat — BIEN MAT khoi nhom APP. Do duoc 29/12/2026:
+            # nhom B tut tu 6 xuong 4.
             g["B"].append(u)
         elif loai == "acc_phan_khu":
             g["C"].append(u)
@@ -211,6 +242,16 @@ def xuat_word(g: dict[str, list[dict]], hinh: Path, meta: dict) -> Path:
         "(để ở nhóm B theo nhánh tiếp cận, tránh cộng trùng), 6 nhánh đài "
         "kiểm soát tại sân và 2 dòng tổng của hai ACC."
     )
+    if BO_VI_KHONG_DO_DUOC:
+        p = d.add_paragraph()
+        p.add_run("Không có trong biểu đồ: ").bold = True
+        p.add_run(
+            f"{', '.join(sorted(BO_VI_KHONG_DO_DUOC))} — đã khai biên chế "
+            "nhưng tháng 11/2026 không có mẫu nào, nên bỏ khỏi biểu đồ thay vì "
+            "vẽ thành cột 0 %. Cột 0 % sẽ bị đọc là “đo được và rất rảnh”, "
+            "trong khi thực tế là chưa hề được đo."
+        )
+
     p = d.add_paragraph()
     p.add_run("Cách tính: ").bold = True
     p.add_run(
@@ -240,6 +281,26 @@ def xuat_word(g: dict[str, list[dict]], hinh: Path, meta: dict) -> Path:
 
 
 def main() -> None:
+    global RA_HINH, RA_WORD
+
+    # Cho phep tro sang MOT BO KET QUA KHAC (vi du ban co tach phan khu
+    # TMC/ARR). Khong co co nay thi phai sua ma moi doi duoc nguon — va sua ma
+    # de sinh mot ban bao cao la cach chac chan de hai ban khong con tai lap
+    # duoc nua.
+    import argparse
+    ap = argparse.ArgumentParser(description="Bieu do ATWI TB theo 03 nhom")
+    ap.add_argument("--thu-muc", dest="thu_muc", default=None,
+                    help="thu muc ket qua (mac dinh: ban cua bao cao thang 11)")
+    ap.add_argument("--hinh", default=str(RA_HINH))
+    ap.add_argument("--ra", default=str(RA_WORD))
+    a = ap.parse_args()
+    RA_HINH, RA_WORD = Path(a.hinh), Path(a.ra)
+
+    # `tinh()` KHONG nhan tham so — no doc bien `KQ` o cap mo-dun cua
+    # `bao_cao_atwi_thang11`. Dat lai bien do truoc khi goi, giong het cach
+    # `bao_cao_atwi_thang11.main()` van lam.
+    if a.thu_muc:
+        B.KQ = Path(a.thu_muc)
     D = B.tinh()
     g = phan_nhom(D["don_vi"])
     # `nhan_ky` la nhan ky bao cao do chinh `tinh()` dung san
@@ -251,6 +312,9 @@ def main() -> None:
     hinh = ve(g, RA_HINH / "ATWI_TB_3nhom.png")
     word = xuat_word(g, hinh, {"nhan_ky": nhan_ky})
 
+    if BO_VI_KHONG_DO_DUOC:
+        print(f"BO khoi bieu do (khong co mau nao): "
+              f"{', '.join(sorted(BO_VI_KHONG_DO_DUOC))}")
     print(f"Nhom A (san bay dia phuong): {len(g['A'])}")
     print(f"Nhom B (APP)              : {len(g['B'])}")
     print(f"Nhom C (phan khu ACC)     : {len(g['C'])}")

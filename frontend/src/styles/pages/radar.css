@@ -116,6 +116,14 @@
   color: rgba(203, 213, 225, 0.85);
 }
 
+/* Nút có biểu tượng đứng trước chữ (toàn màn hình). Biểu tượng để nhận ra ngay
+   trong lúc đang làm việc; chữ để lần đầu còn biết nó là cái gì. */
+.radar-chip--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .radar-scope__vector-length {
   display: inline-flex;
   align-items: center;

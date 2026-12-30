@@ -180,9 +180,16 @@ def _ve_bieu_do_module():
 @pytest.mark.parametrize(
     ("khoa", "phai_co"),
     [
+        # Tan Son Nhat: moi phan khu mot EC + mot PLC rieng
         ("VVTS_ARR", "phân khu ARR"),
         ("VVTS_TMC", "phân khu TMC"),
+        # Noi Bai: hau to vai, vi CHI MOT PLC dung chung + che do gop 17-22 UTC.
+        # Do duoc 30/12/2026 tren ban chay that — ban va dau chi phu dang Tan Son
+        # Nhat nen bon khoa nay van hien ra bang ma tho.
+        ("VVNB_ARR_EC", "phân khu ARR"),
+        ("VVNB_TMC_EC", "phân khu TMC"),
         ("VVNB_APP_PLC", "hiệp đồng dùng chung"),
+        ("VVNB_APP_COMBINED_EC", "hai phân khu gộp"),
     ],
 )
 def test_phan_khu_app_tach_ra_co_nhan_tieng_viet(khoa: str, phai_co: str) -> None:

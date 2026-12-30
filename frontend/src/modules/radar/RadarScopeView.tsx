@@ -59,6 +59,17 @@ interface Props {
      * Chỉ làm một lần: tự canh khung mỗi nhịp sẽ giật bản đồ dưới tay người dùng.
      */
     autoFit?: boolean;
+    /**
+     * Bật/tắt toàn màn hình. Bỏ trống thì thanh công cụ không hiện nút.
+     *
+     * Trạng thái do TRANG giữ (qua `useScopeFullscreen`) chứ không phải component
+     * này: phần tử được phóng to là khung bố cục của trang — nó còn phải chứa cả
+     * ô nhập huấn lệnh và băng cảnh báo, vốn nằm ngoài buồng ra-đa. Phần tử ngoài
+     * phần tử toàn màn hình thì trình duyệt KHÔNG kết xuất, nên chọn sai phần tử
+     * là mất ô nhập huấn lệnh.
+     */
+    onToggleFullscreen?: () => void;
+    fullscreenActive?: boolean;
     /** Nội dung phủ lên góc bản đồ (nhãn trạng thái, đồng hồ phiên...). */
     children?: React.ReactNode;
 }
@@ -80,6 +91,14 @@ const FIT_MAX_ZOOM = 11;
  */
 const TRAINING_RANGE_RINGS_NM = [10, 20, 40];
 
+/**
+ * Chờ bao lâu rồi đo lại lần cuối sau khi đổi kích thước, mili-giây.
+ *
+ * Lấy đúng 350 ms mà `PanelCollapseManager` của trang Mô phỏng trực tiếp dùng làm
+ * lưới an toàn cho chuyển cảnh panel — cùng một bài toán, nên cùng một con số.
+ */
+const FULLSCREEN_SETTLE_MS = 350;
+
 export const RadarScopeView: React.FC<Props> = ({
     source,
     selectedCallsign,
@@ -91,6 +110,8 @@ export const RadarScopeView: React.FC<Props> = ({
     initialZoom = DEFAULT_ZOOM,
     rangeRingCentre,
     autoFit = true,
+    onToggleFullscreen,
+    fullscreenActive = false,
     children,
 }) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
@@ -259,14 +280,82 @@ export const RadarScopeView: React.FC<Props> = ({
         if (navChart) scopeRef.current?.setNavChart(navChart);
     }, [navChart, source]);
 
+    /**
+     * Ép MapLibre đọc lại kích thước khung NGAY BÂY GIỜ.
+     *
+     * Bỏ qua khi khung đang 0×0 (trang bị `display:none`, hoặc đang giữa hai bước
+     * bố cục): gọi `resize()` lúc đó khoá canvas ở kích thước suy biến, và mọi lần
+     * gọi sau cũng không gỡ ra được vì MapLibre coi như không có gì đổi. Đây đúng
+     * là cái bẫy mà `PanelCollapseManager.resizeMapNow()` của trang Mô phỏng trực
+     * tiếp đã phải chặn.
+     */
+    const resizeMapNow = useCallback(() => {
+        const map = mapRef.current;
+        const element = containerRef.current;
+        if (!map || !element) return;
+        if (element.clientWidth === 0 || element.clientHeight === 0) return;
+        try {
+            // `resize()` giữ nguyên tâm và mức thu phóng — khung nhìn rộng ra chứ
+            // không nhảy. Nhờ vậy vào/ra toàn màn hình không làm mất chỗ đang xem.
+            map.resize();
+        } catch (exc) {
+            logger.warn('RadarScopeView', 'map.resize() hỏng:', exc);
+        }
+    }, []);
+
     // MapLibre chỉ đọc kích thước khung một lần lúc tạo; trang này nằm trong lưới
     // CSS nên phải theo dõi để canvas không khoá ở kích thước tạm thời.
     useEffect(() => {
         if (!containerRef.current) return;
-        const observer = new ResizeObserver(() => mapRef.current?.resize());
+        const observer = new ResizeObserver(() => resizeMapNow());
         observer.observe(containerRef.current);
         return () => observer.disconnect();
-    }, []);
+    }, [resizeMapNow]);
+
+    /**
+     * Vào/ra toàn màn hình: đo lại ở cả hai mốc, khung hình kế tiếp VÀ sau khi
+     * mọi thứ lắng.
+     *
+     * `ResizeObserver` ở trên về nguyên tắc đã đủ, nhưng chỉ về nguyên tắc. Trình
+     * duyệt đổi kích thước phần tử toàn màn hình theo NHIỀU bước (lấy màn hình,
+     * ẩn thanh công cụ, trả lại vùng an toàn), và mỗi bước là một lần bố cục
+     * riêng; thêm nữa `ResizeObserver` không bắn khi chỉ có khung nhìn đổi mà hộp
+     * của phần tử thì không. Thiếu một nhịp nào là canvas lệch hẳn với khung nhìn
+     * — nghĩa là bấm vào một vệt lại chọn trúng vệt khác, lỗi tệ nhất có thể có
+     * trên màn hình điều hành.
+     *
+     * Cùng một cách chữa mà `changeMapStyle` trong `ui/map/MapDisplay.ts` dùng sau
+     * khi đổi style (ở đó là `map.once('idle', ...)`): đừng tin một mốc duy nhất.
+     */
+    useEffect(() => {
+        let frame: number | null = null;
+        let settle: number | null = null;
+
+        const schedule = () => {
+            if (frame === null) {
+                frame = requestAnimationFrame(() => {
+                    frame = null;
+                    resizeMapNow();
+                });
+            }
+            if (settle !== null) window.clearTimeout(settle);
+            settle = window.setTimeout(() => {
+                settle = null;
+                resizeMapNow();
+            }, FULLSCREEN_SETTLE_MS);
+        };
+
+        document.addEventListener('fullscreenchange', schedule);
+        // Chế độ dự phòng trong trang không bắn `fullscreenchange`; nó đổi lớp CSS,
+        // nên bám theo chính giá trị prop.
+        schedule();
+
+        return () => {
+            document.removeEventListener('fullscreenchange', schedule);
+            if (frame !== null) cancelAnimationFrame(frame);
+            if (settle !== null) window.clearTimeout(settle);
+        };
+    }, [fullscreenActive, resizeMapNow]);
 
     const toggle = useCallback(
         (key: RadarToggleKey) => setOptions(prev => ({ ...prev, [key]: !prev[key] })),
@@ -297,6 +386,8 @@ export const RadarScopeView: React.FC<Props> = ({
                 onSpeedVectorMinutes={setSpeedVectorMinutes}
                 onRecentre={recentre}
                 navChartReady={navChartReady}
+                onToggleFullscreen={onToggleFullscreen}
+                fullscreenActive={fullscreenActive}
             />
 
             {children}
