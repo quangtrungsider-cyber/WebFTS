@@ -595,6 +595,20 @@ class TangDieuHanh:
             # quay về tầng 1, thà chậm hơn là cắt lên phía Bắc.
             self._toc_do(t_sim, cs, tb, truc, ten_if, tre, 0.0, da_xu_ly)
             return
+        # ĐÃ THỬ VÀ ĐÃ BỎ: chặn vector trễ khi hướng cắt vùng/mây.
+        #
+        # Ý tưởng nghe xuôi — `huong_an_toan` chỉ là TC-20, không biết gì về sổ
+        # vùng, và đo được HVN1906 nhận `HDG 209` "trễ +77s → vector 30° PHÍA
+        # NAM trục" rồi vào lõi ổ mây. Nhưng CHẶN LẠI thì HỎNG HƠN: đo lặp 3/3
+        # lượt, số chuyến xuyên lõi tăng 2 -> 3 (VJC1902 quay lại). Lý do:
+        # vector lệch Nam đang KÉO tàu bay RA KHỎI mây; cấm nó thì chiếc đó ở
+        # nguyên trên mạch bay — mà mạch bay mới là thứ xuyên qua mây. Tầng 1
+        # chỉ chỉnh `SPD` nên không cứu được.
+        #
+        # Bản sửa THẬT không phải "cấm vector" mà là "CHỌN hướng khác còn
+        # thông" — dò hướng như `tranh_hinh_hoc` rồi lấy hướng vừa hấp thụ được
+        # trễ vừa không cắt vùng, chứ không phủ quyết rồi rơi về tầng 1.
+        # Xem thêm ghi chú ở `_nhap_lai_mach`.
         if ctl.dat_hdg(
             t_sim,
             cs,
@@ -655,6 +669,34 @@ class TangDieuHanh:
         if lech <= GOC_CAT_TOI_DA_DEG:
             if tb.chi_so_lo_diem(ten_if) < 0:
                 return False
+            # CẤM NHẬP LẠI MẠCH KHI CHẶNG NHẬP LẠI BỊ VÙNG/MÂY CHẶN.
+            #
+            # Đây là chỗ nguy hiểm nhất đã đo được của cả lớp tránh: `DIRECT`
+            # này nhắm thẳng tới IF, mà khi ổ mây trùm đúng IF thì nó **huỷ
+            # luôn lệnh tránh vừa phát** và lái tàu bay vào lõi. Không phải
+            # "không lái ra" mà là CHỦ ĐỘNG LÁI VÀO.
+            #
+            # Đo trên `VVLT-WX-GATE-B` (mây bán kính 6 NM trùm TEGAR, IF là
+            # `LT754` nằm trong biên đệm): HVN1903 nhận `HDG 158` tránh mây ở
+            # t=782 → `DIRECT LT754` ở t=832 huỷ nó → hướng khoá 253° → vào lõi
+            # t=913, chui tới 3,64 NM. VJC1902 (t=733) và HVN1906 (t=1088) cũng
+            # xuyên ngay sau một `DIRECT` như vậy. Ngược lại VJC1904 và BAV1905
+            # được phát lệnh tránh LẶP LẠI 13–14 lần thì KHÔNG chiếc nào xuyên.
+            #
+            # Trả False chứ không phát lệnh thay thế: tầng 1 (`SPD`) vẫn chạy
+            # bình thường, còn hướng tránh hiện tại được GIỮ NGUYÊN. Thà bay
+            # thêm vòng còn hơn cắt qua ổ mây — và `_tranh_sua` vẫn cập nhật
+            # hướng mỗi tick chừng nào còn dựng được phương án.
+            _so = getattr(ctl, "vung_nguy_hiem", None)
+            _chan = (_so.vung_cat_doan(tb.lat, tb.lon, p.lat, p.lon, tb.alt_ft)
+                     if _so is not None else [])
+            if _chan:
+                st.ghi_chu["nhap_lai_bi_chan"] = (
+                    f"KHÔNG DIRECT {ten_if}: chặng nhập lại cắt vùng "
+                    f"{'+'.join(sorted(v.ma for v in _chan))} — giữ hướng tránh"
+                )
+                return False
+            st.ghi_chu.pop("nhap_lai_bi_chan", None)
             if ctl.phat(
                 t_sim,
                 cs,
