@@ -168,18 +168,25 @@ export function taoHangEngine(): HTMLElement {
     + 'border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.8);';
 
   // -- hàng tiêu đề: nhãn + phù hiệu trạng thái ----------------------------
+  // `flex-wrap` + `nowrap` trên cả hai con: trong bảng hẹp, phù hiệu rớt xuống
+  // DÒNG DƯỚI thay vì bóp nhãn. Bản đầu (30/12/2026) để nhãn `flex:1` mà không
+  // khoá `white-space`, nên "⚙️ KSVKL ảo" bị bẻ làm ba dòng ngay khi phù hiệu
+  // dài ra thành "ĐANG PHÁT LỆNH".
   const hangTren = document.createElement('div');
-  hangTren.style.cssText = 'display:flex;align-items:center;gap:6px;';
+  hangTren.style.cssText =
+    'display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:3px;';
 
   const nhan = document.createElement('span');
   nhan.textContent = '⚙️ KSVKL ảo';
-  nhan.style.cssText = 'font:600 11.5px system-ui,sans-serif;color:#dbeafe;flex:1;';
+  nhan.style.cssText =
+    'font:600 11.5px system-ui,sans-serif;color:#dbeafe;white-space:nowrap;'
+    + 'flex:1 0 auto;';
   hangTren.appendChild(nhan);
 
   const phuHieu = document.createElement('span');
   phuHieu.style.cssText =
     'font:700 9.5px system-ui,sans-serif;padding:2px 6px;border-radius:5px;'
-    + 'letter-spacing:.3px;white-space:nowrap;';
+    + 'letter-spacing:.3px;white-space:nowrap;flex:0 0 auto;';
   hangTren.appendChild(phuHieu);
   hop.appendChild(hangTren);
 
