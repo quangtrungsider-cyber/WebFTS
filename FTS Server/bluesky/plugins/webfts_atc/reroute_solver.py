@@ -285,6 +285,9 @@ class BoGiaiDinhTuyen:
         #: không. Rỗng = không. Để bên gọi nói đúng lý do thay vì gộp mọi kiểu
         #: thất bại thành "không dựng được vòng tránh".
         self.dau_cuoi_trong_vung: dict[str, Any] = {}
+        #: Thống kê dò ứng viên của lần `tranh_hinh_hoc` gần nhất, GIỮ CẢ KHI
+        #: thất bại — xem ghi chú tại chỗ gán trong `tranh_hinh_hoc`.
+        self.thong_ke_lan_cuoi: dict[str, Any] = {}
 
     # -- tiện ích ---------------------------------------------------------
     @property
@@ -469,6 +472,60 @@ class BoGiaiDinhTuyen:
             a = b
         return None
 
+    def diem_nhap_lai_thoang(
+        self, tb: Any, tam_nhin_nm: float = TAM_NHIN_MACH_NM
+    ) -> tuple[float, float, str] | None:
+        """Lộ điểm PHÍA TRƯỚC đầu tiên nằm ngoài mọi vùng, SAU một lộ điểm kẹt.
+
+        Trả ``(lat, lon, ten)`` hoặc None.
+
+        Dùng khi chính lộ điểm đích nằm trong vùng. Lúc đó `tranh_hinh_hoc`
+        không thể có phương án — mọi đỉnh vòng tránh đều hỏng ở chặng cuối, vì
+        chặng cuối kết thúc bên trong vùng. Nhưng tàu bay **không buộc phải
+        tới lộ điểm đó**: bỏ nó và nhập lại ở lộ điểm kế tiếp còn thoáng chính
+        là việc KSVKL vẫn làm ("proceed direct <lộ điểm sau>").
+
+        PHẢI CÓ MỘT LỘ ĐIỂM KẸT TRƯỚC ĐÃ. Trả None khi phần mạch trong tầm nhìn
+        không có lộ điểm nào nằm trong vùng: khi ấy đích vẫn dùng được, cái
+        chặn chỉ là vùng nằm giữa chặng, và đó là ca của `tranh_hinh_hoc` chứ
+        không phải ca bỏ lộ điểm. Thiếu điều kiện này thì hàm trả về chính lộ
+        điểm đang nhắm và lệnh vector thành vô nghĩa.
+
+        CHỈ XÉT PHÍA TRƯỚC, lọc theo ``iactwp``. Lộ điểm đã bay qua vẫn nằm
+        nguyên trong `lo_diem`, nên bỏ phép lọc này là trả về một điểm SAU
+        LƯNG. Đo 30/12/2026 trên `VVLT-WX-GATE-B`: lúc ổ mây sinh ra
+        (t=481 s) HVN1901 đã qua UNVOR 2,1 NM và đang xa dần, mà UNVOR là lộ
+        điểm **số 1** của chính mạch bay đó — đồng thời là cửa thay thế mà
+        `weather_gate` đề nghị. Lái về đó là `DIRECT` ngược, kiểu lệnh đã làm
+        engine xoá tàu bay lành lặn giữa đường.
+        """
+        so = self._so
+        if so is None or not so.vung_bat():
+            return None
+        lo = getattr(tb, "lo_diem", ()) or ()
+        if not lo:
+            return None
+        i = max(0, int(getattr(tb, "iactwp", -1)))
+        if i >= len(lo):
+            return None
+        alt = float(tb.alt_ft)
+        con_lai = float(tam_nhin_nm)
+        a = (float(tb.lat), float(tb.lon))
+        da_gap_ket = False
+        for k in range(i, len(lo)):
+            w = lo[k]
+            b = (float(w[1]), float(w[2]))
+            con_lai -= cu_ly_nm(a[0], a[1], b[0], b[1])
+            a = b
+            if con_lai <= 0.0:
+                return None
+            if so.vung_chua_diem(b[0], b[1], alt):
+                da_gap_ket = True
+                continue
+            if da_gap_ket:
+                return (b[0], b[1], str(w[0]))
+        return None
+
     def tranh_hinh_hoc(
         self,
         tb: Any,
@@ -521,6 +578,12 @@ class BoGiaiDinhTuyen:
 
         chan = so.vung_cat_doan(a[0], a[1], b[0], b[1], alt)
         if not chan:
+            # DỌN thống kê: hai lối thoát sớm không hề dò ứng viên nào, nên để
+            # nguyên trị số của lần gọi TRƯỚC là bày ra một con số lạc. Ghi chú
+            # chẩn đoán ở `delay_tiers._tranh_sua` in thẳng biến này, và hàm
+            # được gọi HAI lần mỗi tick (đích cũ rồi đích nhập lại) — chính bài
+            # `test_thong_ke_khong_de_lai_tri_so_lac` bắt được lỗi này.
+            self.thong_ke_lan_cuoi = {}
             return None                      # đoạn đã thông, không cần tránh
 
         # HAI ĐẦU ĐOẠN NẰM TRONG VÙNG — phân biệt cho bằng được, vì nó KHÔNG
@@ -540,6 +603,7 @@ class BoGiaiDinhTuyen:
                 "dau": sorted(trong_dau), "cuoi": sorted(trong_cuoi),
                 "den": ten_nhap_lai,
             }
+            self.thong_ke_lan_cuoi = {}
             return None
         self.dau_cuoi_trong_vung = {}
 
@@ -586,6 +650,13 @@ class BoGiaiDinhTuyen:
         thong_ke = {"ung_vien": dung, "loai_bac_truc": loai_bac,
                     "loai_cham_vung": loai_vung, "loai_huong": loai_hdg,
                     "thang_nm": round(thang_nm, 2)}
+        # GIỮ LẠI THỐNG KÊ CẢ KHI THẤT BẠI. Bản trước chỉ gắn `thong_ke` vào kết
+        # quả THÀNH CÔNG, nên ca "không có phương án" — ca duy nhất cần chẩn —
+        # lại là ca duy nhất không có số liệu. Mất một lượt đo ngày 30/12/2026 vì
+        # chuyện đó: biết `tranh_hinh_hoc` trả None mà không biết nó loại ứng
+        # viên vì chạm vùng hay vì TC-20, hai thứ phải sửa theo hai hướng ngược
+        # nhau. Cùng lý lẽ với `dau_cuoi_trong_vung` ngay trên.
+        self.thong_ke_lan_cuoi = thong_ke
         if tot is None:
             return None
         them, c, hdg = tot

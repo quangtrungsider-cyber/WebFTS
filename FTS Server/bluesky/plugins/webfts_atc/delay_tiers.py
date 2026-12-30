@@ -46,6 +46,7 @@ from .control_params import (
     VECTOR_NGOAI_IAF_NM,
     VECTOR_TOI_DA_S,
 )
+from .holding_pattern import BAN_KINH_QUA_FIX_NM
 from .orbit import TON_CUNG_NHANH_VAO_CHO
 from .reroute_solver import loai_vung_chan, nhan_cua
 
@@ -131,8 +132,27 @@ class TangDieuHanh:
             # đã áp bảng `thay_the_fua` cho vùng quân sự (tầng 1). Đảo thứ tự
             # thì một cửa vừa đổi vì mây có thể bị đổi tiếp vì quân sự, và
             # không ai lần ra cửa cuối cùng đến từ đâu.
+            # `.diem` CHỨ KHÔNG PHẢI `.ten`. `KhuCho` là dataclass đông cứng và
+            # trường tên của nó là `diem` — không hề có `ten`. Bản trước viết
+            # `getattr(khu, "ten", "")`, nên biểu thức này LUÔN trả "" và
+            # `_ap_dung_cua_may` thoát ngay ở phép kiểm `not ten_hoi`: nhánh
+            # CT2/CT3 CHÍNH chưa từng chạy một lần nào.
+            #
+            # Lỗi sống sót lâu vì hai lẽ, cả hai đều đáng nhớ:
+            #
+            # 1. GIÁ TRỊ MẶC ĐỊNH CỦA `getattr` NUỐT LỖI. Viết `khu.ten` thì
+            #    `AttributeError` nổ ngay lần chạy đầu; thêm `, ""` vào là biến
+            #    một lỗi ồn ào thành một nhánh chết lặng lẽ.
+            # 2. Nhánh LEO THANG (thêm 30/12/2026) truyền thẳng TÊN lộ điểm nên
+            #    vẫn chạy, và nó sinh đủ `GATE_REROUTE` để
+            #    `test_co_doi_cua_hoac_giu_cho_vi_may` xanh. Bài kiểm xanh nhờ
+            #    đường vòng, che mất đường chính đang hỏng.
+            #
+            # Dấu hiệu lần ra: 6/6 ghi chú `cua_may` trong vết đều mang
+            # `da_biet_bi_phu: true` — cờ đó CHỈ nhánh leo thang mới đặt. Không
+            # một quyết định nào đến từ đường chính.
             khu, ep_vong_cho = self._ap_dung_cua_may(
-                t_sim, cs, khu, getattr(khu, "ten", "")
+                t_sim, cs, khu, getattr(khu, "diem", ""), tb=tb, truc=truc
             )
             if ctl.orbit.dang_vong(cs):
                 # Đang bay vòng: chỉ đẩy sang bước kế, KHÔNG để tầng nào khác
@@ -165,7 +185,7 @@ class TangDieuHanh:
                 # riêng của kịch bản (không có trong kho) sẽ đọc thành "đang
                 # thoáng" — xem docstring `weather_gate.xet`.
                 khu, _ep = self._ap_dung_cua_may(
-                    t_sim, cs, khu, _leo, da_biet_bi_phu=True
+                    t_sim, cs, khu, _leo, da_biet_bi_phu=True, tb=tb, truc=truc
                 )
                 ep_vong_cho = ep_vong_cho or _ep
             # Mọi đại lượng phụ thuộc `khu` tính SAU hai chỗ trên — `khu` còn đổi
@@ -244,6 +264,7 @@ class TangDieuHanh:
     def _ap_dung_cua_may(
         self, t_sim: float, cs: str, khu: Any, ten_hoi: str,
         da_biet_bi_phu: bool = False,
+        tb: tv.TauBay | None = None, truc: Any = None,
     ) -> tuple[Any, bool]:
         """Hỏi CT2/CT3 về `ten_hoi` rồi thi hành. Trả `(khu, ép vòng chờ)`.
 
@@ -286,10 +307,51 @@ class TangDieuHanh:
         if q.hanh_dong == "DOI_CUA":
             moi = ctl.atc.model.khu_cho(q.cua_moi) if ctl.atc.model else None
             if moi is not None and getattr(moi, "lat", None) is not None:
+                # CỬA THAY THẾ PHẢI CÒN Ở PHÍA TRƯỚC. Bảng `thay_the_fua` trả về
+                # TÊN cửa, không hề xét tàu bay còn tới được hay không — nó viết
+                # cho ca vùng quân sự bật từ đầu ca trực, chứ không cho ca ổ mây
+                # sinh ra giữa chừng.
+                #
+                # Đo 30/12/2026 trên `VVLT-WX-GATE-B`, mạch
+                # `UNVOR→TEGAR→LT754→…` với ổ mây đúng tâm TEGAR: bảng đáp
+                # "TEGAR → UNVOR", mà UNVOR là lộ điểm SỐ 1. Hai chuyến hỏng hai
+                # kiểu khác hẳn nhau, cùng một gốc:
+                #
+                # * HVN1901 đã qua UNVOR 2,1 NM và đang xa dần → đổi cửa về đó
+                #   là `DIRECT` ngược, kiểu lệnh đã làm engine xoá tàu bay lành
+                #   lặn giữa đường.
+                # * HVN1906 còn phía sau nên nhận UNVOR, nhưng KHÔNG BẮT ĐƯỢC
+                #   điểm chờ ấy: `iactwp` lật qua lại 0↔1, van an toàn
+                #   `het_han_direct` nhả ra ở các giây 1213/1330/1443/1508, mỗi
+                #   lần lại thả thẳng vào chặng `UNVOR→TEGAR`. Lần cuối nó còn
+                #   cách tâm mây 13 NM, quá gần để vòng MỘT điểm gỡ được
+                #   (`loai_cham_vung=10/11`) → xuyên lõi.
+                #
+                # Đo "còn phía trước" bằng CỰ LY TỚI NGƯỠNG chứ không bằng
+                # `iactwp`, đúng như `holding_stack.chon_diem` đã làm và đã ghi
+                # rõ lý do: vector tắt `LNAV` nên `iactwp` nhảy lung tung — và
+                # chính phép đo trên vừa cho thấy nó lật 0↔1 liên tục.
+                d_moi = (truc.cu_ly_toi_nguong_nm(moi.lat, moi.lon)
+                         if truc is not None else None)
+                d_tau = (truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
+                         if truc is not None and tb is not None else None)
+                if (d_moi is None or d_tau is None
+                        or d_tau > d_moi - BAN_KINH_QUA_FIX_NM):
+                    if moi_tinh:
+                        ctl.ghi_su_kien(t_sim, cs, "GATE_REROUTE", q.cua_moi,
+                                        q.ly_do)
+                    return moi, False
+                # Cửa thay thế nằm SAU LƯNG -> giữ chờ tại chỗ như CT3, y hệt
+                # ca "kho không có khu chờ đó" ngay dưới: thà chờ chỗ thoáng còn
+                # hơn quay đầu về một điểm đã bay qua.
                 if moi_tinh:
-                    ctl.ghi_su_kien(t_sim, cs, "GATE_REROUTE", q.cua_moi,
-                                    q.ly_do)
-                return moi, False
+                    ctl.ghi_su_kien(
+                        t_sim, cs, "WX_HOLD", ten_hoi,
+                        f"{q.ly_do} — nhưng {q.cua_moi} đã ở SAU LƯNG "
+                        f"({d_tau:.1f} NM tới ngưỡng, cửa ở {d_moi:.1f} NM), "
+                        f"quay đầu là DIRECT ngược → giữ chờ tại chỗ"
+                    )
+                return khu, True
             # Có tên thay thế nhưng kho không có khu chờ đó -> KHÔNG bịa toạ
             # độ; rơi xuống vòng chờ tại chỗ như CT3.
             if moi_tinh:
@@ -378,13 +440,65 @@ class TangDieuHanh:
         )
         if pa is None:
             kep = g.dau_cuoi_trong_vung
+            # BỎ LỘ ĐIỂM KẸT RỒI NHẬP LẠI PHÍA SAU NÓ — thử TRƯỚC khi leo thang
+            # sang CT2/CT3. Chỉ khi kẹt ở đầu CUỐI: kẹt ở đầu ĐẦU nghĩa là tàu
+            # bay đang Ở TRONG vùng, lúc đó phải thoát ra đã, không phải chọn
+            # đích mới.
+            #
+            # VÌ SAO ĐẶT TRƯỚC CT2/CT3, dù CT2/CT3 mới là chiến thuật "chính
+            # thức" cho ca mây trùm cửa vào: bảng thay thế FUA trả về TÊN cửa
+            # mà không xét tàu bay còn tới được hay không. Đo 30/12/2026 trên
+            # `VVLT-WX-GATE-B`, mạch HVN1901 là UNVOR→TEGAR→LT754→…: ổ mây đặt
+            # đúng tâm lên TEGAR, `cua_may` đáp "đổi sang UNVOR", mà UNVOR là
+            # lộ điểm số 1 — tàu bay đã bay qua nó 2,1 NM. Còn LT754 ngay sau
+            # TEGAR thì cách tâm mây 26,1 NM và nằm phía trước. Vòng tránh tới
+            # LT754 vừa an toàn vừa giữ nguyên mạch công bố; đổi cửa về UNVOR
+            # là quay đầu.
+            nhap_lai = (g.diem_nhap_lai_thoang(tb) if kep.get("cuoi") else None)
+            if nhap_lai is not None:
+                pa = g.tranh_hinh_hoc(
+                    tb, nhap_lai[0], nhap_lai[1], truc=truc,
+                    giu_phia_nam=False, ten_nhap_lai=nhap_lai[2],
+                    cho_phep_hdg=lambda h: ctl.huong_an_toan(truc, tb, h),
+                )
+                if pa is not None:
+                    # `ten_den` đi vào nhật ký và `ghi_chu["tranh_sua"]`; giữ
+                    # tên lộ điểm KẸT ở đây thì nhật ký nói tàu bay đang vòng
+                    # tới chỗ nó vừa được lệnh bỏ qua.
+                    ten_den = nhap_lai[2]
+        # Hai phép kiểm `pa is None` TÁCH RỜI, không gộp làm một: lần dò lại ở
+        # trên có thể vừa lấp đầy `pa`. Bản đầu viết `if pa is None and kep`
+        # ngay trong khối cũ, thế là khi dò lại THÀNH CÔNG thì nhánh `else`
+        # bên dưới nhận, đặt ghi chú "không có vòng tránh nào" rồi `return
+        # False` — phương án tìm được bị vứt, mà nhật ký lại khai ngược hẳn.
+        if pa is None:
             if kep:
                 # Lộ điểm của chính mạch bay nằm TRONG vùng — vector không gỡ
-                # được, phải hiệp đồng hoặc sửa kịch bản. Nói rõ đầu nào kẹt.
+                # được, phải hiệp đồng hoặc sửa kịch bản.
+                #
+                # NÓI RÕ ĐẦU NÀO KẸT, mỗi đầu một câu. Bản trước gộp thành "lộ
+                # điểm X HOẶC vị trí hiện tại nằm trong vùng", và chữ "hoặc" ấy
+                # làm mất đúng thứ người đọc cần: 30/12/2026 đọc được "lộ điểm
+                # LT754 hoặc vị trí hiện tại nằm trong vùng CB-B" rồi đi tra
+                # LT754, trong khi LT754 cách tâm ổ mây 26,1 NM — vế đúng là vế
+                # kia. Mất một lượt điều tra vì một chữ "hoặc".
+                # `_ve` chứ không phải `_ke`: module đã có hàm `_ke(x, a, b)`
+                # ở đầu tệp, đặt trùng là che tên ngay trong phương thức.
+                _ve = []
+                if kep.get("cuoi"):
+                    _ve.append(f"lộ điểm đích {ten_den} nằm trong "
+                               f"{'+'.join(kep['cuoi'])}")
+                if kep.get("dau"):
+                    _ve.append("VỊ TRÍ HIỆN TẠI nằm trong "
+                               f"{'+'.join(kep['dau'])}")
+                # Kèm thống kê dò của lần gọi CUỐI (lần nhắm lại lộ điểm nhập
+                # lại, nếu có): "đã thử bao nhiêu đỉnh, loại vì lý do gì". Thiếu
+                # nó thì không phân biệt được "bó tay vì đích nằm trong vùng"
+                # với "bó tay vì TC-20 bác sạch" — hai hướng sửa ngược nhau.
+                _nl = f", nhập lại {nhap_lai[2]}" if nhap_lai else ""
                 st.ghi_chu["tranh_sua_bo_qua"] = (
-                    f"lộ điểm {ten_den} hoặc vị trí hiện tại NẰM TRONG vùng "
-                    f"{'+'.join(kep.get('cuoi') or kep.get('dau') or [])} — xung đột "
-                    "mạch bay/vùng trời, vector không gỡ được"
+                    f"{'; '.join(_ve)} — xung đột mạch bay/vùng trời, vector "
+                    f"không gỡ được{_nl} | dò: {g.thong_ke_lan_cuoi}"
                 )
                 # LEO THANG sang CT2/CT3 thay vì buông — nhưng chỉ khi HAI điều
                 # kiện cùng đúng:

@@ -549,3 +549,131 @@ class TestVungThat:
         assert tk["so_vung"] > 0
         g = BoGiaiDinhTuyen(_ctl(so))
         assert g.tranh_hinh_hoc(_tb(10.8, 106.6), 11.2, 107.2) is None
+
+
+# ---------------------------------------------------------------------------
+# 5. Bỏ lộ điểm nằm trong vùng, nhập lại ở lộ điểm thoáng kế tiếp
+# ---------------------------------------------------------------------------
+
+#: Mạch THẬT của HVN1901 trên `VVLT-WX-GATE-B`, rút gọn 4 lộ điểm đầu. Toạ độ
+#: lấy từ `configs/lt_tsn_v41_waypoints.json`, không gõ tay. Ổ mây của kịch bản
+#: đặt ĐÚNG TÂM lên TEGAR — nên TEGAR là lộ điểm DUY NHẤT nằm trong lõi, còn
+#: LT754 ngay sau nó cách tâm 26,1 NM.
+_MACH_WX = (
+    _wp("UNVOR", 11.32938889, 107.85741667),
+    _wp("TEGAR", 11.07976389, 107.60214444),
+    _wp("LT754", 10.90104722, 107.19750000),
+    _wp("LT752", 10.86000000, 107.15000000),
+)
+_CB_TAM = (11.07976389, 107.60214444)
+
+
+def _tb_mach(lo, iactwp: int, lat: float = 11.30, lon: float = 107.83,
+             alt_ft: float = 8000.0):
+    return SimpleNamespace(lat=lat, lon=lon, alt_ft=alt_ft,
+                           lo_diem=lo, iactwp=iactwp)
+
+
+def _g_co_may(ban_kinh_nm: float = 6.0, buffer_nm: float = 5.0, bat: bool = True):
+    """Bộ giải với MỘT ổ mây đúng tâm TEGAR, như kịch bản thật."""
+    so = SoVungNguyHiem()
+    so.them_cb("CB-X", _CB_TAM[0], _CB_TAM[1], ban_kinh_nm,
+               tran_fl=380.0, san_ft=2000.0, buffer_nm=buffer_nm)
+    if not bat:
+        so.dat_trang_thai("CB-X", False)
+    return BoGiaiDinhTuyen(_ctl(so))
+
+
+class TestDiemNhapLaiThoang:
+    """`diem_nhap_lai_thoang` — lối ra cho ca lộ điểm đích nằm trong vùng.
+
+    `tranh_hinh_hoc` không thể có phương án khi chính lộ điểm đích nằm trong
+    vùng: mọi đỉnh vòng tránh đều hỏng ở chặng cuối vì chặng cuối kết thúc bên
+    trong vùng. Tàu bay thì không buộc phải tới lộ điểm đó — bỏ nó và nhập lại
+    ở lộ điểm thoáng kế tiếp chính là việc KSVKL vẫn làm.
+
+    ĐO 30/12/2026: thiếu lối này thì HVN1901 bay xuyên **đúng tâm** ổ mây (cự ly
+    nhỏ nhất 0,05 NM); có rồi thì nó dừng ở 11,06 NM, tức vừa đúng ngoài vành
+    6 + 5 NM.
+    """
+
+    def test_tra_lo_diem_ngay_sau_diem_ket(self):
+        assert self._ten(_g_co_may().diem_nhap_lai_thoang(
+            _tb_mach(_MACH_WX, 1))) == "LT754"
+
+    def test_lnav_tat_iactwp_am_van_khong_tra_diem_sau_lung(self):
+        """`iactwp=-1` khi vector tắt `LNAV` — vẫn phải ra LT754, không ra UNVOR.
+
+        UNVOR là lộ điểm SỐ 1 và nằm ngoài ổ mây, nên một bản hiện thực chỉ hỏi
+        "thoáng hay không" sẽ trả về nó — mà tàu bay đã bay qua nó rồi. Chính vì
+        thế hàm đòi phải GẶP MỘT LỘ ĐIỂM KẸT trước đã.
+        """
+        assert self._ten(_g_co_may().diem_nhap_lai_thoang(
+            _tb_mach(_MACH_WX, -1))) == "LT754"
+
+    def test_da_qua_diem_ket_thi_khong_con_gi_de_bo(self):
+        assert _g_co_may().diem_nhap_lai_thoang(_tb_mach(_MACH_WX, 2)) is None
+
+    def test_khong_co_lo_diem_nao_ket_thi_tra_none(self):
+        """Không vùng nào bật → đây là ca của `tranh_hinh_hoc`, không phải ca này."""
+        assert _g_co_may(bat=False).diem_nhap_lai_thoang(
+            _tb_mach(_MACH_WX, 1)) is None
+
+    def test_diem_ket_la_lo_diem_cuoi_thi_tra_none(self):
+        """Bỏ được lộ điểm nhưng không còn chỗ nhập lại → phải đổi cửa / giữ chờ."""
+        assert _g_co_may().diem_nhap_lai_thoang(
+            _tb_mach(_MACH_WX[:2], 1)) is None
+
+    def test_ngoai_tam_nhin_thi_chua_phai_viec_cua_ham_nay(self):
+        assert _g_co_may().diem_nhap_lai_thoang(
+            _tb_mach(_MACH_WX, 1), tam_nhin_nm=5.0) is None
+
+    @pytest.mark.parametrize("iactwp", [99, 0])
+    def test_mach_rong_hoac_iactwp_vuot_mang_khong_no(self, iactwp):
+        assert _g_co_may().diem_nhap_lai_thoang(_tb_mach((), iactwp)) is None
+
+    @staticmethod
+    def _ten(kq):
+        assert kq is not None, "không tìm được lộ điểm nhập lại nào"
+        return kq[2]
+
+
+def test_thong_ke_khong_de_lai_tri_so_lac():
+    """`thong_ke_lan_cuoi` phải phản ánh ĐÚNG lần gọi gần nhất, kể cả lần thoát sớm.
+
+    Hai lẽ khiến chuyện này quan trọng hơn vẻ ngoài của nó:
+
+    1. Ca "không có phương án" là ca DUY NHẤT cần chẩn, mà bản đầu lại chỉ gắn
+       thống kê vào kết quả THÀNH CÔNG — mất một lượt đo ngày 30/12/2026 vì biết
+       `tranh_hinh_hoc` trả None mà không biết nó loại ứng viên vì chạm vùng
+       (`loai_cham_vung`) hay vì TC-20 (`loai_huong`), hai thứ sửa ngược hướng.
+    2. Sửa xong lại suýt dính lỗi NGƯỢC LẠI. Hàm có HAI lối thoát sớm không dò
+       ứng viên nào (đoạn đã thông; hai đầu nằm trong vùng), và
+       `delay_tiers._tranh_sua` gọi nó HAI LẦN mỗi tick — đích cũ rồi đích nhập
+       lại. Không dọn thì ghi chú chẩn đoán in ra số liệu của lần gọi TRƯỚC, tức
+       lại bày ra một con số lạc, đúng thứ nó sinh ra để chống. Chính bài kiểm
+       này bắt được.
+    """
+    g = _g_co_may()
+    tb = _tb_mach(_MACH_WX, 1)
+    # (a) vòng tránh tới LT754 THÀNH CÔNG -> có thống kê thật.
+    kq = g.tranh_hinh_hoc(tb, _MACH_WX[2][1], _MACH_WX[2][2],
+                          ten_nhap_lai="LT754", giu_phia_nam=False)
+    assert kq is not None, "ổ mây 6 NM mà không vòng tránh nổi tới LT754?"
+    assert set(g.thong_ke_lan_cuoi) >= {"ung_vien", "loai_bac_truc",
+                                        "loai_cham_vung", "loai_huong",
+                                        "thang_nm"}
+    # (b) ngay sau đó hỏi một đoạn ĐÃ THÔNG -> phải DỌN, không giữ (a).
+    assert g.tranh_hinh_hoc(tb, 11.31, 107.84, ten_nhap_lai="UNVOR",
+                            giu_phia_nam=False) is None
+    assert g.thong_ke_lan_cuoi == {}, (
+        "đoạn đã thông mà vẫn bày thống kê của lần gọi trước — ghi chú chẩn "
+        "đoán sẽ in ra số liệu lạc"
+    )
+    # (c) ca hai đầu NẰM TRONG vùng cũng là lối thoát sớm -> cũng phải dọn.
+    g2 = _g_co_may(ban_kinh_nm=40.0, buffer_nm=20.0)
+    g2.thong_ke_lan_cuoi = {"ung_vien": 999}          # cố tình bẩn
+    assert g2.tranh_hinh_hoc(tb, _MACH_WX[2][1], _MACH_WX[2][2],
+                             ten_nhap_lai="LT754", giu_phia_nam=False) is None
+    assert g2.dau_cuoi_trong_vung, "ca này phải khai rõ đầu nào kẹt"
+    assert g2.thong_ke_lan_cuoi == {}
