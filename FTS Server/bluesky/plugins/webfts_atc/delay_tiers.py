@@ -59,6 +59,14 @@ class TangDieuHanh:
 
     def __init__(self, ctl: Any) -> None:
         self.ctl = ctl
+        #: Bàn giao MỘT TICK từ `_tranh_sua` sang `chay`: tên lộ điểm đích mà
+        #: tầng 2 vừa bó tay vì nó nằm TRONG ổ mây. `chay` nhặt ngay sau khi
+        #: gọi `_tranh_sua` rồi leo thang sang CT2/CT3. Xoá ở đầu `_tranh_sua`
+        #: mỗi lượt nên không đời nào đọc phải tên của tick trước.
+        self._leo_thang_cua: dict[str, str] = {}
+        #: Quyết định CT2/CT3 gần nhất ĐÃ BÁO cho mỗi chuyến, để không ghi lại
+        #: cùng một quyết định ở mọi tick. Xem :meth:`_ap_dung_cua_may`.
+        self._cua_may_da_bao: dict[str, tuple[str, str, str]] = {}
 
     def dai_toc_do(self, tb: tv.TauBay, d_thr: float) -> tuple[float, float]:
         """(trần, sàn) tốc độ theo biên dạng V4.1 tại vị trí hiện tại.
@@ -123,27 +131,47 @@ class TangDieuHanh:
             # đã áp bảng `thay_the_fua` cho vùng quân sự (tầng 1). Đảo thứ tự
             # thì một cửa vừa đổi vì mây có thể bị đổi tiếp vì quân sự, và
             # không ai lần ra cửa cuối cùng đến từ đâu.
-            ep_vong_cho = False
-            if khu is not None and getattr(khu, "ten", ""):
-                q_may = ctl.cua_may.xet(khu.ten)
-                if q_may.hanh_dong == "DOI_CUA":
-                    moi_kc = ctl.atc.model.khu_cho(q_may.cua_moi)                         if ctl.atc.model else None
-                    if moi_kc is not None and getattr(moi_kc, "lat", None) is not None:
-                        ctl.ghi_su_kien(t_sim, cs, "GATE_REROUTE", q_may.cua_moi,
-                                        q_may.ly_do)
-                        khu = moi_kc
-                    else:
-                        # Có tên thay thế nhưng kho không có khu chờ đó -> KHÔNG
-                        # bịa toạ độ; rơi xuống vòng chờ tại chỗ như CT3.
-                        ep_vong_cho = True
-                        ctl.ghi_su_kien(
-                            t_sim, cs, "GATE_REROUTE", "",
-                            f"{q_may.ly_do} — nhưng kho không có khu chờ "
-                            f"{q_may.cua_moi!r}, giữ chờ tại chỗ"
-                        )
-                elif q_may.hanh_dong == "VONG_CHO":
-                    ep_vong_cho = True
-                    ctl.ghi_su_kien(t_sim, cs, "WX_HOLD", khu.ten, q_may.ly_do)
+            khu, ep_vong_cho = self._ap_dung_cua_may(
+                t_sim, cs, khu, getattr(khu, "ten", "")
+            )
+            if ctl.orbit.dang_vong(cs):
+                # Đang bay vòng: chỉ đẩy sang bước kế, KHÔNG để tầng nào khác
+                # chen lệnh vào giữa vòng. Một `SPD` hay `DIRECT` chen ngang sẽ
+                # làm vòng méo mà vẫn tính là đang vòng.
+                if ctl.orbit.tiep(t_sim, cs, tb, ten_if):
+                    da_xu_ly.add(cs)
+                    continue
+            # TRÁNH VÙNG QUÂN SỰ / Ổ MÂY — ĐẶT TRƯỚC MỌI TẦNG TRỄ.
+            #
+            # Vì sao không phải là "tầng 2,5": ba tầng M3 là thang hấp thụ TRỄ,
+            # còn vùng cấm là RÀNG BUỘC. Tàu bay đang bay vào vùng hoạt động thì
+            # phải vòng bất kể nó sớm hay muộn — xếp việc này vào thang trễ sẽ
+            # thành ra chiếc đúng giờ (trễ ≤ 90 s, rơi xuống tầng 1) cứ thế bay
+            # xuyên qua vùng, vì tầng 1 chỉ chỉnh `SPD`.
+            #
+            # Đặt SAU nhánh Orbit ở trên: vòng Orbit đã tự kiểm sổ vùng
+            # (`orbit._vong_sach_vung`) nên không cần chen vào giữa vòng.
+            if self._tranh_sua(t_sim, cs, tb, truc, ten_if, da_xu_ly):
+                continue
+            # LEO THANG CT2/CT3 — `_tranh_sua` vừa bó tay vì chính LỘ ĐIỂM ĐÍCH
+            # nằm trong ổ mây. Vector vòng tránh không gỡ được ca này (mọi đỉnh
+            # đều hỏng ở chặng cuối), nhưng BỎ QUA cũng sai: đích không dùng
+            # được thì phải đổi cửa vào hoặc giữ chờ. Trước 30/12/2026 ca này
+            # rơi qua kẽ vì CT2/CT3 chỉ được hỏi về cửa vào đang nhắm ở trên.
+            _leo = self._leo_thang_cua.pop(cs, "")
+            if _leo:
+                # `da_biet_bi_phu=True`: `_tranh_sua` vừa ĐO được lộ điểm này
+                # nằm trong vùng. Để `cua_may` tra lại theo TÊN thì lộ điểm
+                # riêng của kịch bản (không có trong kho) sẽ đọc thành "đang
+                # thoáng" — xem docstring `weather_gate.xet`.
+                khu, _ep = self._ap_dung_cua_may(
+                    t_sim, cs, khu, _leo, da_biet_bi_phu=True
+                )
+                ep_vong_cho = ep_vong_cho or _ep
+            # Mọi đại lượng phụ thuộc `khu` tính SAU hai chỗ trên — `khu` còn đổi
+            # được tới tận đây. Tính trước thì lần đổi cửa của nhánh leo thang
+            # không vào được `gan_khu_cho`/`phai_cho`, tức đổi cửa trên nhật ký
+            # mà thang tầng vẫn chạy theo cửa cũ.
             d_iaf = (
                 truc.cu_ly_toi_nguong_nm(khu.lat, khu.lon)
                 if khu is not None and khu.lat is not None
@@ -172,25 +200,6 @@ class TangDieuHanh:
             # chờ ngay, không đợi trễ bò tới 260 s mới phản ứng.
             phai_cho = (ep_vong_cho or tre > TRE_TANG4_S
                         or thieu_nm > THIEU_PHAI_CHO_NM)
-            if ctl.orbit.dang_vong(cs):
-                # Đang bay vòng: chỉ đẩy sang bước kế, KHÔNG để tầng nào khác
-                # chen lệnh vào giữa vòng. Một `SPD` hay `DIRECT` chen ngang sẽ
-                # làm vòng méo mà vẫn tính là đang vòng.
-                if ctl.orbit.tiep(t_sim, cs, tb, ten_if):
-                    da_xu_ly.add(cs)
-                    continue
-            # TRÁNH VÙNG QUÂN SỰ / Ổ MÂY — ĐẶT TRƯỚC MỌI TẦNG TRỄ.
-            #
-            # Vì sao không phải là "tầng 2,5": ba tầng M3 là thang hấp thụ TRỄ,
-            # còn vùng cấm là RÀNG BUỘC. Tàu bay đang bay vào vùng hoạt động thì
-            # phải vòng bất kể nó sớm hay muộn — xếp việc này vào thang trễ sẽ
-            # thành ra chiếc đúng giờ (trễ ≤ 90 s, rơi xuống tầng 1) cứ thế bay
-            # xuyên qua vùng, vì tầng 1 chỉ chỉnh `SPD`.
-            #
-            # Đặt SAU nhánh Orbit ở trên: vòng Orbit đã tự kiểm sổ vùng
-            # (`orbit._vong_sach_vung`) nên không cần chen vào giữa vòng.
-            if self._tranh_sua(t_sim, cs, tb, truc, ten_if, da_xu_ly):
-                continue
             if ctl.cho.dang_cho(cs):
                 self._vong_cho(
                     t_sim, cs, tb, ten_if, tre, thieu_nm, da_xu_ly
@@ -230,6 +239,72 @@ class TangDieuHanh:
             ra[sau.callsign] = max(0.0, yeu_cau + DEM_BAM_DUOI_NM - sep)
         return ra
 
+    # -- CT2/CT3: mây phủ cửa vào / phủ lộ điểm đích ------------------------
+
+    def _ap_dung_cua_may(
+        self, t_sim: float, cs: str, khu: Any, ten_hoi: str,
+        da_biet_bi_phu: bool = False,
+    ) -> tuple[Any, bool]:
+        """Hỏi CT2/CT3 về `ten_hoi` rồi thi hành. Trả `(khu, ép vòng chờ)`.
+
+        MỘT nơi thi hành cho HAI chỗ hỏi — cửa vào đang nhắm (ca thường) và lộ
+        điểm đích bị mây trùm (ca leo thang từ :meth:`_tranh_sua`). Tách thành
+        hai bản thì nhánh leo thang sẽ lệch khỏi nhánh chính ngay lần sửa đầu,
+        đúng lý do `weather_gate` gộp CT2 với CT3 vào một mô-đun.
+
+        `ten_hoi` rỗng hoặc chưa dựng `cua_may` thì KHÔNG đụng gì — trả nguyên
+        `khu` và `False`, để ca "không có cửa vào" đi tiếp đúng đường cũ.
+
+        GHI NHẬT KÝ CHỈ KHI QUYẾT ĐỊNH ĐỔI. Vòng điều hành gọi hàm này **mỗi
+        tick**, nên ghi vô điều kiện thì một ổ mây đứng yên 10 phút sinh hàng
+        nghìn bản ghi cho cùng một quyết định: đo được 2.073 bản ghi
+        `GATE_REROUTE` cho đúng 6 chuyến trên `VVLT-WX-GATE-B`. Hỏng kép —
+        nhật ký không đọc được, và `WEATHER_DEVIATION` của ATWI bị thổi vài
+        trăm lần vì nó đếm theo SỐ BẢN GHI.
+        """
+        ctl = self.ctl
+        bo = getattr(ctl, "cua_may", None)
+        if bo is None or not ten_hoi:
+            return khu, False
+        q = bo.xet(ten_hoi, da_biet_bi_phu)
+        # Vết chẩn đoán: quyết định CT2/CT3 GẦN NHẤT của chuyến này, kể cả
+        # "KHONG". Thiếu nó thì "0 bản ghi WX_HOLD" không phân biệt được ba
+        # việc khác hẳn nhau — chưa hỏi lần nào, hỏi rồi nhưng ra KHONG, hay
+        # ra VONG_CHO nhưng bị lọc trùng. Đã mất một lượt đo vì chuyện đó.
+        ctl.tt(cs).ghi_chu["cua_may"] = {
+            "hoi": ten_hoi, "hanh_dong": q.hanh_dong, "cua_moi": q.cua_moi,
+            "da_biet_bi_phu": bool(da_biet_bi_phu), "t": round(t_sim, 1),
+        }
+        # Khoá nhận dạng quyết định: cùng cửa hỏi + cùng hành động + cùng cửa
+        # thay thế thì không có gì mới để báo.
+        khoa = (ten_hoi, q.hanh_dong, q.cua_moi)
+        moi_tinh = self._cua_may_da_bao.get(cs) != khoa
+        if q.hanh_dong == "KHONG":
+            self._cua_may_da_bao.pop(cs, None)
+            return khu, False
+        self._cua_may_da_bao[cs] = khoa
+        if q.hanh_dong == "DOI_CUA":
+            moi = ctl.atc.model.khu_cho(q.cua_moi) if ctl.atc.model else None
+            if moi is not None and getattr(moi, "lat", None) is not None:
+                if moi_tinh:
+                    ctl.ghi_su_kien(t_sim, cs, "GATE_REROUTE", q.cua_moi,
+                                    q.ly_do)
+                return moi, False
+            # Có tên thay thế nhưng kho không có khu chờ đó -> KHÔNG bịa toạ
+            # độ; rơi xuống vòng chờ tại chỗ như CT3.
+            if moi_tinh:
+                ctl.ghi_su_kien(
+                    t_sim, cs, "GATE_REROUTE", "",
+                    f"{q.ly_do} — nhưng kho không có khu chờ {q.cua_moi!r}, "
+                    f"giữ chờ tại chỗ"
+                )
+            return khu, True
+        if q.hanh_dong == "VONG_CHO":
+            if moi_tinh:
+                ctl.ghi_su_kien(t_sim, cs, "WX_HOLD", ten_hoi, q.ly_do)
+            return khu, True
+        return khu, False
+
     # -- ràng buộc: tránh vùng quân sự / ổ mây ------------------------------
 
     def _tranh_sua(
@@ -257,12 +332,24 @@ class TangDieuHanh:
         Ba trường hợp trên đều ghi `ghi_chu["tranh_sua_bo_qua"]` chứ không im
         lặng: "biết mà không làm được" phải phân biệt được với "không có vùng".
 
+        **Nhánh thứ ba KHÔNG còn là ngõ cụt (30/12/2026).** Khi lộ điểm ĐÍCH
+        nằm trong vùng, hàm vẫn trả False nhưng ghi tên đích vào
+        :attr:`_leo_thang_cua` để `chay` leo thang sang CT2/CT3 ngay sau đó.
+        Đích không dùng được là ca của *đổi cửa vào / giữ chờ*, không phải ca
+        của vector vòng tránh — trước đây CT2/CT3 chỉ được hỏi về cửa vào đang
+        nhắm nên ca này rơi qua kẽ: đo trên `VVLT-WX-GATE-B` ra 4 chuyến xuyên
+        lõi ổ mây với 0 bản ghi `GATE_REROUTE` lẫn `WX_HOLD`.
+
         Khi đã vòng, cờ `dang_vector` bật nên máy nhập lại mạch sẵn có
         (`_nhap_lai_mach`) tự lo phần quay về — nhưng chỉ chạy khi hàm này đã
         buông, tức khi mạch phía trước đã thông. Không cần logic "bao giờ hết
         tránh" riêng.
         """
         ctl = self.ctl
+        # Xoá bàn giao của tick TRƯỚC ngay ở đây, không ở chỗ `pop`: hàm này
+        # thoát sớm ở bốn nhánh và `chay` thì `continue` khi nhận True, nên
+        # dọn ở lối ra sẽ bỏ sót và `chay` đọc phải tên cũ.
+        self._leo_thang_cua.pop(cs, None)
         g = getattr(ctl, "tranh_sua", None)
         if g is None or ctl.cho.dang_cho(cs):
             return False
@@ -299,6 +386,23 @@ class TangDieuHanh:
                     f"{'+'.join(kep.get('cuoi') or kep.get('dau') or [])} — xung đột "
                     "mạch bay/vùng trời, vector không gỡ được"
                 )
+                # LEO THANG sang CT2/CT3 thay vì buông — nhưng chỉ khi HAI điều
+                # kiện cùng đúng:
+                #
+                # 1. Kẹt ở đầu CUỐI. Kẹt ở đầu ĐẦU nghĩa là tàu bay ĐANG Ở
+                #    TRONG vùng: lúc đó đích vẫn dùng được, mà "giữ chờ" lại là
+                #    giữ nó ngay trong ổ mây — phản tác dụng.
+                # 2. Vùng chắn là Ổ MÂY. CT2/CT3 là chiến thuật THỜI TIẾT;
+                #    `_cua_vao_bi_may_phu` cố ý chỉ hỏi `loai="CB"`. Vùng quân
+                #    sự chắn đích là việc của tầng 1 (`thay_the_fua` trong
+                #    `chon_diem`) và của hiệp đồng, không phải của CT2/CT3 —
+                #    leo thang nhầm sẽ ghi một quyết định thời tiết cho một ca
+                #    quân sự, đúng kiểu lạc nhãn mà `nhan_cua` sinh ra để chặn.
+                if (kep.get("cuoi")
+                        and loai_vung_chan(
+                            getattr(ctl, "vung_nguy_hiem", None),
+                            tuple(kep.get("cuoi") or ())) == "CB"):
+                    self._leo_thang_cua[cs] = ten_den
             else:
                 st.ghi_chu["tranh_sua_bo_qua"] = (
                     f"mạch bị chặn tới {ten_den} nhưng không có vòng tránh một "
