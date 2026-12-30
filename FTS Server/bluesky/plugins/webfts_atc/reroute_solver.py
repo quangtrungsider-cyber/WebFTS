@@ -267,12 +267,21 @@ class TranhHinhHoc:
     ten_nhap_lai: str = ""
     #: Ứng viên đã dựng / đã bị loại — để giải trình, không dùng để quyết định.
     thong_ke: dict[str, Any] = field(default_factory=dict)
+    #: Loại vùng đã chắn — `PRD` hoặc `CB`. Quyết định TỪ KHOÁ ATWI trong
+    #: :attr:`ly_do`, nên phải mang theo tới tận đây.
+    #:
+    #: VÌ SAO LÀ TRƯỜNG chứ không tính tại chỗ: `ly_do` là property của một
+    #: dataclass đông cứng, nó KHÔNG thấy sổ vùng. Nơi duy nhất biết loại là
+    #: lúc dựng (ở đó có `self._so`). Mặc định `PRD` giữ nguyên hành vi cũ cho
+    #: mọi lời gọi dựng tay — kể cả trong bộ test.
+    loai: str = "PRD"
 
     @property
     def ly_do(self) -> str:
         return ly_do_sua(
             "+".join(self.ma_vung_chan),
             f"vòng tiếp tuyến hướng {self.hdg_deg:.0f}°, dài thêm {self.them_nm:.1f} NM",
+            loai=self.loai,
         )
 
 
@@ -596,6 +605,12 @@ class BoGiaiDinhTuyen:
             them_nm=them,
             ten_nhap_lai=ten_nhap_lai,
             thong_ke=thong_ke,
+            # Đây là nơi DUY NHẤT còn thấy sổ vùng, nên loại phải chốt tại đây.
+            # Thiếu dòng này thì một vòng tránh MÂY vẫn ghi lý do "tránh SUA" và
+            # ATWI đếm nó vào MILITARY_COORD — nhãn `WX_AVOID` đã đúng từ
+            # 29/12/2026 nhưng CÂU LÝ DO thì chưa, mà bên tiêu thụ có thể chỉ
+            # giữ lý do và bỏ nhãn.
+            loai=loai_vung_chan(self._so, ma_chan),
         )
 
     # ------------------------------------------------------------------

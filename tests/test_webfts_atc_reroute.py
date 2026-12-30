@@ -251,6 +251,55 @@ class TestKhopAtwi:
     def test_ly_do_sua_luon_mang_tu_khoa(self):
         assert TU_KHOA_ATWI in ly_do_sua("VVD32", "bất cứ điều gì")
 
+    # -- tránh MÂY phải đếm vào WEATHER_DEVIATION, không phải MILITARY_COORD --
+    #
+    # VÌ SAO CÓ BA BÀI NÀY (30/12/2026). Nhãn `WX_AVOID` đã đúng từ 29/12, nhưng
+    # CÂU LÝ DO thì vẫn cứng từ khoá `SUA`: `TranhHinhHoc.ly_do` gọi `ly_do_sua`
+    # mà không truyền `loai`, nên rơi về mặc định `PRD`. Đo trên engine thật ra
+    # câu `M3-CB tránh SUA CB-T1 — vòng tiếp tuyến hướng 154°`: tiền tố nói MÂY,
+    # lý do nói QUÂN SỰ. Hỏng im lặng — ATWI đếm một lần tránh thời tiết vào
+    # phối hợp quân sự, không ai thấy.
+
+    def _pa_may(self):
+        """Vòng tránh quanh một ổ MÂY đặt giữa chặng, hai đầu nằm ngoài vùng."""
+        so = SoVungNguyHiem()
+        so.them_cb("CB-T1", 10.0, 106.0, 4.0)
+        pa = BoGiaiDinhTuyen(_ctl(so)).tranh_hinh_hoc(_tb(10.0, 105.8), 10.0, 106.2)
+        assert pa is not None, "không dựng được vòng tránh mây để kiểm"
+        return pa
+
+    def test_ly_do_tranh_may_mang_tu_khoa_thoi_tiet(self):
+        from bluesky.plugins.webfts_atc.reroute_solver import TU_KHOA_THEO_LOAI
+
+        pa = self._pa_may()
+        assert TU_KHOA_THEO_LOAI["CB"] in pa.ly_do, pa.ly_do
+
+    def test_ly_do_tranh_may_khop_DUNG_WEATHER_DEVIATION(self):
+        """Khớp đúng một mã, và mã đó phải là thời tiết.
+
+        Kiểm trên CẢ bảng mẫu chứ không chỉ một: vòng khớp của bộ phân tích
+        KHÔNG `break`, nên câu chứa thừa từ khoá sẽ cộng vào nhiều mã cùng lúc.
+        """
+        from bluesky.plugins.webfts_atc.reroute_solver import MA_ATWI_THEO_LOAI
+
+        pa = self._pa_may()
+        khop = [ma for ma, mau in _moi_mau_atwi().items() if mau.search(pa.ly_do)]
+        assert khop == [MA_ATWI_THEO_LOAI["CB"]], (khop, pa.ly_do)
+
+    def test_ly_do_tranh_may_KHONG_bi_dem_vao_quan_su(self):
+        """Bài đảo chiều — chính là hồi quy đã xảy ra, viết riêng cho dễ đọc."""
+        pa = self._pa_may()
+        assert _regex_atwi(MA_TAC_VU_ATWI).search(pa.ly_do) is None, pa.ly_do
+
+    def test_tranh_vung_cam_van_dem_vao_quan_su(self):
+        """Chốt chiều ngược lại: sửa cho mây không được làm hỏng đường P/R/D."""
+        so = SoVungNguyHiem()
+        so.dang_ky(_vuong("VVD32", 10.0, 106.0))
+        pa = BoGiaiDinhTuyen(_ctl(so)).tranh_hinh_hoc(_tb(10.0, 105.8), 10.0, 106.2)
+        assert pa is not None
+        khop = [ma for ma, mau in _moi_mau_atwi().items() if mau.search(pa.ly_do)]
+        assert khop == [MA_TAC_VU_ATWI], (khop, pa.ly_do)
+
 
 # ===========================================================================
 # 3. TẦNG 2 — hình học tiếp tuyến
