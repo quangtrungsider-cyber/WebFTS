@@ -39,9 +39,17 @@ export interface TrackHistoryOptions {
 export const DEFAULT_HISTORY_OPTIONS: TrackHistoryOptions = {
     // 4 s ở 1x cho vệt đủ dày để thấy hình dáng khúc ngoặt mà không nặng.
     sampleIntervalS: 4,
-    // 120 mẫu × 4 s = 8 phút lịch sử. Buồng tập không cần dài hơn; vệt quá dài
-    // làm rối màn hình khi nhiều tàu bay cùng vòng chờ.
-    maxSamples: 120,
+    // 6 chấm × 4 s = 24 giây lịch sử.
+    //
+    // Trước đây để 120 (8 phút) với lý do ghi ngay tại đây là "vệt quá dài làm
+    // rối màn hình" — tự mâu thuẫn, và người dùng báo đúng điều đó ngày
+    // 30/12/2026: vệt phủ kín màn hình, không nhìn ra thứ gì phía sau.
+    //
+    // 6 chấm là con số của màn hình ra-đa thật: đủ để đọc HƯỚNG và biết tàu bay
+    // vừa ngoặt hay đang bay thẳng, mà không biến mỗi tàu bay thành một vệt dài
+    // cắt ngang đường của tàu bay khác. Vệt lịch sử trả lời "nó từ đâu tới", chứ
+    // không phải "nó đã bay những đâu từ đầu bài tập".
+    maxSamples: 6,
 };
 
 export class TrackHistoryBuffer {

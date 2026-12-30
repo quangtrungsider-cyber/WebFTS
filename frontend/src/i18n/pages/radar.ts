@@ -8,6 +8,9 @@
 export const radar = {
   vi: {
     'radar.controls': 'Lớp hiển thị ra-đa',
+    'radar.layers': 'Lớp',
+    'radar.layers.expandHint': 'Mở bảng chọn lớp hiển thị',
+    'radar.layers.collapseHint': 'Thu bảng chọn lớp để trả lại màn hình ra-đa',
     'radar.group.tracks': 'Vệt',
     'radar.group.chart': 'Nền hải đồ',
     'radar.labels': 'Nhãn',
@@ -44,6 +47,9 @@ export const radar = {
   },
   en: {
     'radar.controls': 'Radar display layers',
+    'radar.layers': 'Layers',
+    'radar.layers.expandHint': 'Open the layer picker',
+    'radar.layers.collapseHint': 'Collapse the layer picker to free up the scope',
     'radar.group.tracks': 'Tracks',
     'radar.group.chart': 'Chart underlay',
     'radar.labels': 'Labels',
