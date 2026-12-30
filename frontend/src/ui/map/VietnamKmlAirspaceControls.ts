@@ -140,22 +140,36 @@ export function isPrdVisible(): boolean {
  * Đã đối chiếu 29/12/2026: `properties.name` trùng `prd_limits.ma_vung()` ở cả
  * 74/74 vùng và không trùng lặp.
  */
-export function setPrdActiveZones(map: maplibregl.Map, zones: string[]): void {
+export function setPrdActiveZones(
+  map: maplibregl.Map,
+  zones: string[],
+  chiVungDangBat = false,
+): void {
   const fillId = `${PRD_SOURCE_ID}-fill`;
   const lineId = `${PRD_SOURCE_ID}-line`;
   if (!map.getLayer(fillId)) return;
+  // `chiVungDangBat` = ẩn HẲN các vùng không bật (độ mờ 0) thay vì vẽ nhạt.
+  //
+  // Lớp P/R/D là MỘT lớp chứa cả 86 vùng, nên mở lớp là hiện hết. Khi người
+  // dùng bật đúng một vùng, mở cả lớp làm 85 vùng kia hiện mờ — và họ đọc đó
+  // là "bật một phát ra tất cả" (phản hồi 30/12/2026). Dùng độ mờ 0 chứ không
+  // `setFilter`: lớp có thể đã mang bộ lọc riêng, ghi đè lên là mất.
+  const moKhac = chiVungDangBat ? 0 : 0.1;
+  const netKhac = chiVungDangBat ? 0 : 1.2;
   try {
     if (zones.length === 0) {
-      map.setPaintProperty(fillId, "fill-opacity", 0.15);
-      if (map.getLayer(lineId)) map.setPaintProperty(lineId, "line-width", 1.8);
+      map.setPaintProperty(fillId, "fill-opacity", chiVungDangBat ? 0 : 0.15);
+      if (map.getLayer(lineId)) {
+        map.setPaintProperty(lineId, "line-width", chiVungDangBat ? 0 : 1.8);
+      }
       return;
     }
     map.setPaintProperty(fillId, "fill-opacity", [
-      "case", ["in", ["get", "name"], ["literal", zones]], 0.45, 0.1
+      "case", ["in", ["get", "name"], ["literal", zones]], 0.45, moKhac
     ] as unknown as maplibregl.DataDrivenPropertyValueSpecification<number>);
     if (map.getLayer(lineId)) {
       map.setPaintProperty(lineId, "line-width", [
-        "case", ["in", ["get", "name"], ["literal", zones]], 3.0, 1.2
+        "case", ["in", ["get", "name"], ["literal", zones]], 3.0, netKhac
       ] as unknown as maplibregl.DataDrivenPropertyValueSpecification<number>);
     }
   } catch (e) {

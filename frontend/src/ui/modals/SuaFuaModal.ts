@@ -90,6 +90,14 @@ export class SuaFuaModal {
   private veCheckbox!: HTMLInputElement;
   private btnChiDangBat!: HTMLButtonElement;
   private chiDangBat = false;
+  /**
+   * Người dùng có muốn vẽ CẢ 86 vùng không (ô "Vẽ ranh giới").
+   *
+   * Phải là cờ riêng, KHÔNG suy từ `isPrdVisible()`: lớp còn hiện cả trong
+   * trường hợp chỉ vẽ mấy vùng đang bật, nên suy ngược lại sẽ tự tích ô và
+   * biến "bật một vùng" thành "hiện tất cả" ngay lần mở bảng kế tiếp.
+   */
+  private veTatCa = false;
 
   constructor() {
     try {
@@ -106,7 +114,7 @@ export class SuaFuaModal {
   public async open(): Promise<void> {
     if (!this.initialized) await this.init();
     if (this.modalElement) this.modalElement.style.display = 'flex';
-    this.veCheckbox.checked = isPrdVisible();
+    this.veCheckbox.checked = this.veTatCa;
     this.renderList();
     this.searchInput?.focus();
   }
@@ -236,11 +244,25 @@ export class SuaFuaModal {
     return n;
   }
 
+  /**
+   * Đồng bộ bản đồ với trạng thái bảng. Ba trường hợp, không hơn:
+   *
+   * - Ô "Vẽ ranh giới" TÍCH   → vẽ CẢ 86 vùng (xem tham chiếu để chọn), vùng
+   *   đang bật tô đậm hơn.
+   * - Ô không tích, có vùng bật → chỉ vẽ ĐÚNG những vùng đang bật.
+   * - Ô không tích, không vùng  → ẩn hẳn lớp.
+   *
+   * Trường hợp giữa là thứ bị thiếu trước đây. Lớp P/R/D là MỘT lớp chứa cả 86
+   * vùng, nên "mở lớp" = hiện hết; bật một vùng mà 85 vùng kia cùng hiện mờ thì
+   * người dùng đọc thành "bật một phát ra tất cả".
+   */
   private dongBoBanDo(): void {
     const map = getActiveAirspaceMap();
     if (!map) return;
     const bat = this.zones.filter(z => z.veDuoc && this.st(z.ma).on).map(z => z.ma);
-    setPrdActiveZones(map, bat);
+    const nenHien = this.veTatCa || bat.length > 0;
+    if (nenHien !== isPrdVisible()) setPrdVisible(map, nenHien);
+    setPrdActiveZones(map, bat, !this.veTatCa);
   }
 
   private datTrangThai(ma: string, on: boolean): void {
@@ -249,30 +271,9 @@ export class SuaFuaModal {
     this.phatLenh(ma);
     this.updateHeader();
 
-    // BẬT một vùng thì TỰ MỞ lớp vẽ (30/12/2026).
-    //
-    // Trước đây hai việc này tách hẳn nhau: ô cạnh mã vùng bật vùng CHO ENGINE
-    // TRÁNH, còn ô "Vẽ ranh giới P/R/D lên bản đồ" mới là thứ tô lên bản đồ —
-    // và ô sau mặc định TẮT. Hệ quả: người dùng tích VVR19, bảng đếm "1 đang
-    // bật / 86", mà bản đồ không đổi một nét nào. Đã hỏi hai lần "bật VVR19
-    // nhưng không hiện" — tức đây là lỗi thiết kế chứ không phải người dùng
-    // thao tác sai.
-    //
-    // Ô "Vẽ ranh giới" vẫn giữ, vì vẫn cần đường tắt lớp vẽ mà KHÔNG tắt vùng
-    // (bản đồ đỡ rối khi đã bật nhiều vùng). Chỉ bỏ cái mặc định vô lý: bật
-    // vùng xong vẫn phải đi tìm thêm một ô nữa mới thấy nó.
-    //
-    // Chỉ tự mở khi vùng THỰC SỰ VẼ ĐƯỢC. Mở lớp cho một vùng chỉ-có-tên thì
-    // bản đồ vẫn trống trơn — lại đúng cái vẻ ngoài vừa sửa xong.
-    const veDuoc = this.zones.find(z => z.ma === ma)?.veDuoc ?? false;
-    if (on && veDuoc && !isPrdVisible()) {
-      const map = getActiveAirspaceMap();
-      if (map) {
-        setPrdVisible(map, true);
-        if (this.veCheckbox) this.veCheckbox.checked = true;
-      }
-    }
-
+    // Hiện/ẩn lớp vẽ do `dongBoBanDo()` quyết — KHÔNG tự tích ô "Vẽ ranh giới"
+    // ở đây. Ô đó nay mang nghĩa "vẽ CẢ 86 vùng"; tích hộ người dùng chính là
+    // cách tạo ra đúng lỗi vừa phải sửa ("bật một vùng mà ra tất cả").
     this.dongBoBanDo();
   }
 
@@ -333,11 +334,11 @@ export class SuaFuaModal {
     this.veCheckbox.type = 'checkbox';
     this.veCheckbox.style.cssText = `margin:0;accent-color:${ACCENT};`;
     this.veCheckbox.onchange = () => {
-      const map = getActiveAirspaceMap();
-      if (map) {
-        setPrdVisible(map, this.veCheckbox.checked);
-        if (this.veCheckbox.checked) this.dongBoBanDo();
-      }
+      // Mọi quyết định hiện/ẩn và tô đậm nằm gọn trong `dongBoBanDo()`, kể cả
+      // khi bỏ tích mà vẫn còn vùng đang bật (lúc đó lớp PHẢI ở lại, chỉ thu về
+      // đúng mấy vùng ấy).
+      this.veTatCa = this.veCheckbox.checked;
+      this.dongBoBanDo();
     };
     const veText = document.createElement('span');
     veText.textContent = 'Vẽ ranh giới P/R/D lên bản đồ';
