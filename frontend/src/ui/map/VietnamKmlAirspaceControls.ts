@@ -935,6 +935,9 @@ function createVatmOverlayToolbar(map: maplibregl.Map): void {
   // nên hai tính năng kia im lặng không làm gì mà vẫn báo "đã gửi".
   import('./VatcEngineControl').then(m => {
     contentContainer.insertBefore(m.taoHangEngine(), contentContainer.firstChild);
+    // Chèn BẤT ĐỒNG BỘ nên phải đo lại chiều cao: nếu không, bảng giữ chiều cao
+    // của lúc chưa có hàng này và cắt mất mấy mục cuối.
+    datChieuCaoMo();
   }).catch(e => console.error('[VietnamKmlAirspaceControls] Không nạp được công tắc KSVKL ảo', e));
 
   const boundBtn = document.createElement('button');
@@ -1003,6 +1006,23 @@ function createVatmOverlayToolbar(map: maplibregl.Map): void {
 
   toolbar.appendChild(contentContainer);
 
+  /**
+   * Đặt chiều cao mở bằng CHIỀU CAO THẬT của nội dung.
+   *
+   * Trước 30/12/2026 đây là hai hằng số khác nhau cho cùng một trạng thái: lúc
+   * dựng bảng là `max-height:380px`, còn lúc bật lại sau khi co vào là `300px`.
+   * Cộng với `overflow:hidden`, hệ quả là co vào rồi mở ra thì mấy mục cuối
+   * BIẾN MẤT LẶNG LẼ — không thanh cuộn, không dấu hiệu gì. Thêm bất kỳ mục nào
+   * vào bảng cũng làm lỗi này lộ ra, nên phải đo thay vì đoán.
+   */
+  const datChieuCaoMo = (): void => {
+    const h = contentContainer.scrollHeight;
+    // `scrollHeight` = 0 khi chưa có bố cục; lúc đó lấy mức rộng rãi còn hơn
+    // kẹp nội dung về 0 làm bảng trông như rỗng.
+    contentContainer.style.maxHeight = h > 0 ? `${h}px` : "600px";
+  };
+  requestAnimationFrame(datChieuCaoMo);
+
   // Toggle Collapse Logic
   let isCollapsed = false;
   headerRow.onclick = () => {
@@ -1016,7 +1036,7 @@ function createVatmOverlayToolbar(map: maplibregl.Map): void {
       headerRow.style.marginBottom = "0px";
       headerRow.style.paddingBottom = "0px";
     } else {
-      contentContainer.style.maxHeight = "300px";
+      datChieuCaoMo();
       contentContainer.style.opacity = "1";
       contentContainer.style.margin = "0px";
       chevron.style.transform = "rotate(0deg)";
