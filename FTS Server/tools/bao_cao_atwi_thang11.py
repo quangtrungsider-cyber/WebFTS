@@ -197,6 +197,33 @@ CUA_SO_TRONG_NGAY = 288
 GIAY_TRONG_NGAY = 86400.0
 
 
+#: Loai don vi LA nam TRONG mot san bay (nhanh TWR/APP va phan khu tiep can
+#: tach ra). Dat mot cho de ba bo loc khong lech nhau — truoc 30/12/2026 moi
+#: cho giu mot tuple rieng, va them `app_phan_khu` vao hai cho van con sot cho
+#: thu ba khien sau don vi con BIEN MAT khoi bang phan bo.
+LOAI_NHANH_SAN_BAY = ("san_bay_twr", "san_bay_app", "app_phan_khu")
+
+
+def ma_co_so_goc(ma: str) -> str:
+    """Ma CO SO ME cua mot don vi nhanh. `VVTS-TWR` -> `VVTS`, `VVTS_ARR` -> `VVTS`.
+
+    PHAI tach bang CA HAI dau phan cach. Nhanh TWR/APP dung GACH NGANG, con phan
+    khu tiep can tach ra (tu khi `--tach-phan-khu-app` thanh mac dinh BAT) dung
+    GACH DUOI: `VVTS_ARR`, `VVTS_TMC`, `VVNB_ARR_EC`, `VVNB_TMC_EC`,
+    `VVNB_APP_PLC`, `VVNB_APP_COMBINED_EC`.
+
+    Voi `rsplit("-", 1)` thi `VVTS_ARR` khong co gach ngang nen tra ve CHINH NO —
+    don vi tu dua minh vao tap "co nhanh" roi bi loai khoi bang phan bo. Do duoc
+    30/12/2026: sau don vi con CO mat o bang vi tri truc nhung BIEN MAT khoi
+    bang B-bis.
+
+    DAT O DAY va dung chung cho ca hai bo bao cao: `xuat_bao_cao_atwi_the_thuc.py`
+    truoc do giu mot BAN SAO cua chinh dong nay, nen sua mot ben la hai ban bao
+    cao lech nhau — dung dieu docstring cua tep do noi no muon tranh.
+    """
+    return re.split(r"[-_]", ma, maxsplit=1)[0]
+
+
 def thu_muc_ngay(base: Path) -> list[tuple[str, Path]]:
     """[(YYYY-MM-DD, thu muc)] cua bo cuc NHIEU NGAY; rong neu la mot ngay."""
     if not base.is_dir():
@@ -793,8 +820,15 @@ def tinh():
     # 128,83 % va trung binh 39,44 % — chi xuat hien dung 1 lan trong ca bao cao,
     # con Tom tat dieu hanh ghi "1 don vi vuot 100 %" trong khi thuc te co HAI.
     # Day dung la kieu hong nguy hiem nhat: bao cao van du cot, van ra so.
+    #
+    # THEM `app_phan_khu` 30/12/2026 — DUNG KIEU HONG TREN, va phep chan ngay
+    # duoi day da bat dung no. Tu khi `--tach-phan-khu-app` thanh MAC DINH BAT,
+    # cum `VVTS-APP`/`VVNB-APP` bi thay bang SAU don vi con mang `loai =
+    # "app_phan_khu"`: VVTS_ARR, VVTS_TMC, VVNB_ARR_EC, VVNB_TMC_EC,
+    # VVNB_APP_PLC, VVNB_APP_COMBINED_EC. Chung CUNG MOT TANG voi
+    # `<ICAO>-TWR`/`<ICAO>-APP` (don vi con trong mot san bay) nen xep chung nhom.
     vi_tri = sorted([d for d in don_vi.values()
-                     if d["loai"] in ("san_bay_twr", "san_bay_app", "app_phan_khu")],
+                     if d["loai"] in LOAI_NHANH_SAN_BAY],
                     key=_khoa_xep_hang)
 
     # Chan tai pham: bat ky `loai` nao khong nam trong danh sach da biet se lam
@@ -803,8 +837,8 @@ def tinh():
     # sinh khi chay `tinh_atwi_moi_co_so.py --tach-phan-khu-app`. Xep
     # chung bang VI TRI TRUC vi day la don vi cap vi tri (mau so 1-2
     # nguoi), khong phai cap san bay.
-    DA_BIET = {"san_bay", "san_bay_twr", "san_bay_app", "acc",
-               "acc_phan_khu", "app_phan_khu"}
+    DA_BIET = {"san_bay", "san_bay_twr", "san_bay_app", "acc", "acc_phan_khu",
+               "app_phan_khu"}
     la = {d["loai"] for d in don_vi.values()} - DA_BIET
     if la:
         raise SystemExit(
@@ -983,7 +1017,7 @@ def _bang_phan_bo_thang(w, D) -> None:
     moi = sorted(D["don_vi"].values(), key=_khoa_xep_hang)
     # Don vi LA: bo dong GOP cua san bay co tach TWR/APP (tai cua no da nam o
     # hai nhanh roi) de khong dem hai lan cung mot khoi viec.
-    co_nhanh = {d["ma"].rsplit("-", 1)[0] for d in D["vi_tri"]}
+    co_nhanh = {ma_co_so_goc(d["ma"]) for d in D["vi_tri"]}
     la = [d for d in moi if d["ma"] not in co_nhanh]
 
     lich = CUA_SO_TRONG_NGAY * len(ds_ngay)
@@ -1043,9 +1077,9 @@ def _bang_phan_bo_thang(w, D) -> None:
     _bang([d for d in la if d["loai"] in ("acc", "acc_phan_khu")],
           f"B-bis.1 — ACC và phân khu ACC ({len([d for d in la if d['loai'] in ('acc', 'acc_phan_khu')])} cơ sở), "
           f"xếp theo ATWI trung bình tháng giảm dần")
-    _bang([d for d in la if d["loai"] in ("san_bay_twr", "san_bay_app", "app_phan_khu")],
+    _bang([d for d in la if d["loai"] in LOAI_NHANH_SAN_BAY],
           f"B-bis.2 — Vị trí trực tại sân bay có tách TWR/APP "
-          f"({len([d for d in la if d['loai'] in ('san_bay_twr', 'san_bay_app', 'app_phan_khu')])} vị trí)")
+          f"({len([d for d in la if d['loai'] in LOAI_NHANH_SAN_BAY])} vị trí)")
     _bang([d for d in la if d["loai"] == "san_bay"],
           f"B-bis.3 — Sân bay không tách vị trí trực "
           f"({len([d for d in la if d['loai'] == 'san_bay'])} sân)")

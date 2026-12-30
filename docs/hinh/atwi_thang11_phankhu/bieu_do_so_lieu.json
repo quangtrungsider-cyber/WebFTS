@@ -1,5 +1,5 @@
 {
- "sinh_luc": "2026-12-29T10:42:26Z",
+ "sinh_luc": "2026-12-30T03:57:50Z",
  "bo_cuc": "nhieu_ngay",
  "so_ngay": 30,
  "ngay": [
@@ -75,10 +75,10 @@
   "VVNB": "Nội Bài (VVNB)",
   "VVNB-APP": "Nội Bài — Kiểm soát tiếp cận (VVNB-APP)",
   "VVNB-TWR": "Nội Bài — Đài kiểm soát tại sân (VVNB-TWR)",
-  "VVNB_APP_COMBINED_EC": "VVNB_APP_COMBINED_EC",
-  "VVNB_APP_PLC": "VVNB_APP_PLC",
-  "VVNB_ARR_EC": "VVNB_ARR_EC",
-  "VVNB_TMC_EC": "VVNB_TMC_EC",
+  "VVNB_APP_COMBINED_EC": "Nội Bài — Tiếp cận — hai phân khu gộp (EC) (VVNB_APP_COMBINED_EC)",
+  "VVNB_APP_PLC": "Nội Bài — Tiếp cận — trực hiệp đồng dùng chung (VVNB_APP_PLC)",
+  "VVNB_ARR_EC": "Nội Bài — Tiếp cận — phân khu ARR (EC) (VVNB_ARR_EC)",
+  "VVNB_TMC_EC": "Nội Bài — Tiếp cận — phân khu TMC (EC) (VVNB_TMC_EC)",
   "VVPB": "Phú Bài — PLC (VVPB)",
   "VVPC": "Phù Cát — PLC (VVPC)",
   "VVPK": "Pleiku — PLC (VVPK)",
@@ -90,20 +90,14 @@
   "VVTS": "Tân Sơn Nhất (VVTS)",
   "VVTS-APP": "Tân Sơn Nhất — Kiểm soát tiếp cận (VVTS-APP)",
   "VVTS-TWR": "Tân Sơn Nhất — Đài kiểm soát tại sân (VVTS-TWR)",
-  "VVTS_ARR": "VVTS_ARR",
-  "VVTS_TMC": "VVTS_TMC",
+  "VVTS_ARR": "Tân Sơn Nhất — Tiếp cận — phân khu ARR (VVTS_ARR)",
+  "VVTS_TMC": "Tân Sơn Nhất — Tiếp cận — phân khu TMC (VVTS_TMC)",
   "VVTX": "Thọ Xuân — PLC (VVTX)",
   "VVVD": "Van Don Intl (VVVD)",
   "VVVH": "Vinh — PLC (VVVH)"
  },
  "ten_co_so_khong_co_nguon": [
-  "VVLT",
-  "VVNB_APP_COMBINED_EC",
-  "VVNB_APP_PLC",
-  "VVNB_ARR_EC",
-  "VVNB_TMC_EC",
-  "VVTS_ARR",
-  "VVTS_TMC"
+  "VVLT"
  ],
  "h1_xep_hang": {
   "acc": [
@@ -175,7 +169,7 @@
     "don_vi": "VVHM",
     "ten": "ACC Hồ Chí Minh (toàn ACC)",
     "ATWI_max": 45.57,
-    "ATWI_mean": 22.49,
+    "ATWI_mean": 21.69,
     "muc": "normal",
     "muc_theo_dinh": "normal"
    },
@@ -216,28 +210,28 @@
    {
     "don_vi": "VVTS",
     "ten": "Tân Sơn Nhất (VVTS)",
-    "ATWI_max": 54.94,
-    "ATWI_mean": 7.87,
+    "ATWI_max": 77.57,
+    "ATWI_mean": 18.99,
     "muc": "normal",
-    "muc_theo_dinh": "normal"
+    "muc_theo_dinh": "high"
    }
   ],
   "san_bay_05ksvkl": [
    {
     "don_vi": "VVNB",
     "ten": "Nội Bài (VVNB)",
-    "ATWI_max": 52.98,
-    "ATWI_mean": 12.75,
+    "ATWI_max": 63.05,
+    "ATWI_mean": 18.18,
     "muc": "normal",
-    "muc_theo_dinh": "normal"
+    "muc_theo_dinh": "watch"
    }
   ],
   "san_bay_04ksvkl": [
    {
     "don_vi": "VVDN",
     "ten": "Đà Nẵng (VVDN)",
-    "ATWI_max": 50.28,
-    "ATWI_mean": 8.11,
+    "ATWI_max": 35.09,
+    "ATWI_mean": 7.33,
     "muc": "normal",
     "muc_theo_dinh": "normal"
    },
@@ -260,8 +254,8 @@
    {
     "don_vi": "VVCI",
     "ten": "Cat Bi Intl (VVCI)",
-    "ATWI_max": 45.84,
-    "ATWI_mean": 2.57,
+    "ATWI_max": 20.34,
+    "ATWI_mean": 2.22,
     "muc": "normal",
     "muc_theo_dinh": "normal"
    }
@@ -444,16 +438,16 @@
     "ten": "ACC Hồ Chí Minh — Phân khu 4"
    },
    {
+    "don_vi": "VVTS",
+    "ten": "Tân Sơn Nhất (VVTS)"
+   },
+   {
     "don_vi": "VVNB",
     "ten": "Nội Bài (VVNB)"
    },
    {
     "don_vi": "VVDN",
     "ten": "Đà Nẵng (VVDN)"
-   },
-   {
-    "don_vi": "VVTS",
-    "ten": "Tân Sơn Nhất (VVTS)"
    },
    {
     "don_vi": "VVPQ",
@@ -557,19 +551,19 @@
    },
    {
     "don_vi": "VVNB_APP_COMBINED_EC",
-    "ten": "VVNB_APP_COMBINED_EC"
+    "ten": "Nội Bài — Tiếp cận — hai phân khu gộp (EC) (VVNB_APP_COMBINED_EC)"
    },
    {
     "don_vi": "VVNB_APP_PLC",
-    "ten": "VVNB_APP_PLC"
+    "ten": "Nội Bài — Tiếp cận — trực hiệp đồng dùng chung (VVNB_APP_PLC)"
    },
    {
     "don_vi": "VVNB_ARR_EC",
-    "ten": "VVNB_ARR_EC"
+    "ten": "Nội Bài — Tiếp cận — phân khu ARR (EC) (VVNB_ARR_EC)"
    },
    {
     "don_vi": "VVNB_TMC_EC",
-    "ten": "VVNB_TMC_EC"
+    "ten": "Nội Bài — Tiếp cận — phân khu TMC (EC) (VVNB_TMC_EC)"
    },
    {
     "don_vi": "VVPQ-APP",
@@ -585,11 +579,11 @@
    },
    {
     "don_vi": "VVTS_ARR",
-    "ten": "VVTS_ARR"
+    "ten": "Tân Sơn Nhất — Tiếp cận — phân khu ARR (VVTS_ARR)"
    },
    {
     "don_vi": "VVTS_TMC",
-    "ten": "VVTS_TMC"
+    "ten": "Tân Sơn Nhất — Tiếp cận — phân khu TMC (VVTS_TMC)"
    }
   ],
   "gio_utc": [
@@ -856,29 +850,29 @@
     62.34
    ],
    [
-    21.0,
+    18.4,
     36.66,
-    39.98,
+    37.32,
     45.57,
     39.84,
     40.29,
-    38.36,
+    39.15,
     41.88,
-    37.8,
+    37.42,
     41.22,
     38.22,
-    37.8,
-    38.43,
-    38.56,
-    34.39,
     37.49,
-    32.52,
-    30.97,
-    28.48,
-    29.1,
-    28.79,
-    25.69,
-    24.81,
+    37.04,
+    38.56,
+    34.21,
+    38.53,
+    31.8,
+    27.24,
+    21.09,
+    22.72,
+    17.71,
+    16.99,
+    15.85,
     28.14
    ],
    [
@@ -986,82 +980,82 @@
     19.89
    ],
    [
-    17.56,
-    23.28,
-    34.42,
-    29.79,
-    41.48,
-    47.84,
-    38.03,
-    44.62,
-    44.04,
-    41.32,
-    46.44,
-    52.98,
-    49.87,
-    47.76,
-    35.94,
-    35.11,
-    39.71,
-    36.42,
-    24.27,
-    21.44,
-    18.75,
-    18.2,
-    21.58,
-    25.19
+    16.51,
+    39.83,
+    52.71,
+    43.9,
+    54.17,
+    56.54,
+    49.07,
+    51.99,
+    64.29,
+    55.88,
+    77.57,
+    61.98,
+    58.56,
+    59.82,
+    66.39,
+    46.21,
+    48.6,
+    46.21,
+    24.92,
+    22.59,
+    15.62,
+    19.71,
+    27.54,
+    31.58
    ],
    [
-    41.62,
-    45.84,
-    44.41,
-    45.84,
-    45.84,
-    47.3,
-    50.28,
-    47.3,
-    48.78,
-    44.41,
-    47.3,
-    47.3,
-    48.78,
-    45.84,
-    44.41,
-    43.0,
-    48.78,
-    44.41,
-    45.84,
-    41.62,
-    29.18,
+    19.37,
+    31.05,
+    42.86,
+    39.1,
+    46.1,
+    58.53,
+    43.11,
+    49.61,
+    48.4,
+    56.35,
+    54.47,
+    63.05,
+    60.93,
+    59.37,
+    43.42,
+    44.37,
+    45.94,
+    43.11,
+    32.05,
+    25.69,
+    22.7,
+    27.93,
+    25.19,
+    24.6
+   ],
+   [
+    10.97,
+    20.26,
+    21.23,
+    27.23,
+    26.25,
+    33.04,
+    30.16,
+    33.97,
+    28.82,
+    28.82,
+    30.52,
+    35.09,
+    22.62,
+    23.89,
+    31.31,
+    23.53,
+    23.44,
+    21.68,
+    16.7,
+    13.43,
+    8.5,
     4.82,
-    39.67,
-    44.41
-   ],
-   [
-    10.36,
-    19.5,
-    33.67,
-    25.39,
-    41.81,
-    54.94,
-    27.56,
-    33.1,
-    28.25,
-    32.42,
-    53.28,
-    31.98,
-    29.53,
-    31.24,
-    40.06,
-    29.8,
-    25.05,
-    27.25,
-    14.93,
-    16.54,
-    10.62,
-    12.84,
-    16.78,
-    19.62
+    7.21,
+    14.93
    ],
    [
     11.15,
@@ -1118,28 +1112,28 @@
    [
     4.82,
     5.07,
-    41.62,
-    44.41,
-    41.62,
-    43.0,
-    43.0,
-    43.0,
-    44.41,
-    43.0,
-    43.0,
-    20.64,
+    12.02,
+    15.07,
+    15.02,
+    10.97,
+    17.93,
+    15.33,
+    15.33,
+    12.89,
+    16.48,
+    10.28,
     13.43,
-    45.84,
-    44.41,
-    44.41,
-    43.0,
-    43.0,
-    28.5,
+    20.34,
+    15.64,
+    14.02,
+    11.06,
+    10.21,
+    8.76,
     10.81,
-    31.8,
-    23.94,
-    41.62,
-    41.62
+    5.92,
+    5.07,
+    9.1,
+    8.07
    ],
    [
     14.94,
@@ -1952,7 +1946,7 @@
  "h3_trong_ngay": {
   "co_so": {
    "VVNB_TMC_EC": {
-    "ten": "VVNB_TMC_EC",
+    "ten": "Nội Bài — Tiếp cận — phân khu TMC (EC) (VVNB_TMC_EC)",
     "ATWI_max": 202.4,
     "thoi_diem_dinh_VN": "2026-11-17 23:25 +07",
     "so_cua_so": 8638,
@@ -2680,7 +2674,7 @@
     }
    },
    "VVNB_APP_PLC": {
-    "ten": "VVNB_APP_PLC",
+    "ten": "Nội Bài — Tiếp cận — trực hiệp đồng dùng chung (VVNB_APP_PLC)",
     "ATWI_max": 162.15,
     "thoi_diem_dinh_VN": "2026-11-17 23:25 +07",
     "so_cua_so": 8638,
@@ -4136,7 +4130,7 @@
     }
    },
    "VVTS_TMC": {
-    "ten": "VVTS_TMC",
+    "ten": "Tân Sơn Nhất — Tiếp cận — phân khu TMC (VVTS_TMC)",
     "ATWI_max": 137.61,
     "thoi_diem_dinh_VN": "2026-11-15 20:50 +07",
     "so_cua_so": 8638,
@@ -8082,11 +8076,11 @@
     "critical": 0.0
    },
    "so_cua_so": {
-    "normal": 8635,
+    "normal": 8638,
     "watch": 0,
     "high": 0,
     "critical": 0,
-    "tong": 8635
+    "tong": 8638
    }
   },
   "VVHN-1": {
@@ -8104,6 +8098,36 @@
     "tong": 8638
    }
   },
+  "VVTS": {
+   "ty_le_pc": {
+    "normal": 99.93,
+    "watch": 0.06,
+    "high": 0.01,
+    "critical": 0.0
+   },
+   "so_cua_so": {
+    "normal": 8632,
+    "watch": 5,
+    "high": 1,
+    "critical": 0,
+    "tong": 8638
+   }
+  },
+  "VVNB": {
+   "ty_le_pc": {
+    "normal": 99.98,
+    "watch": 0.02,
+    "high": 0.0,
+    "critical": 0.0
+   },
+   "so_cua_so": {
+    "normal": 8636,
+    "watch": 2,
+    "high": 0,
+    "critical": 0,
+    "tong": 8638
+   }
+  },
   "VVHM-6": {
    "ty_le_pc": {
     "normal": 99.8,
@@ -8115,36 +8139,6 @@
     "normal": 8621,
     "watch": 16,
     "high": 1,
-    "critical": 0,
-    "tong": 8638
-   }
-  },
-  "VVTS_ARR": {
-   "ty_le_pc": {
-    "normal": 99.78,
-    "watch": 0.22,
-    "high": 0.0,
-    "critical": 0.0
-   },
-   "so_cua_so": {
-    "normal": 8619,
-    "watch": 19,
-    "high": 0,
-    "critical": 0,
-    "tong": 8638
-   }
-  },
-  "VVHM-7": {
-   "ty_le_pc": {
-    "normal": 99.97,
-    "watch": 0.03,
-    "high": 0.0,
-    "critical": 0.0
-   },
-   "so_cua_so": {
-    "normal": 8635,
-    "watch": 3,
-    "high": 0,
     "critical": 0,
     "tong": 8638
    }

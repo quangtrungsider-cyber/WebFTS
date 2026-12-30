@@ -1393,3 +1393,60 @@ def test_mac_dinh_cua_HAM_van_la_khong_tach():
 
     ts = inspect.signature(T.gan_co_so).parameters["tach_phan_khu_app"]
     assert ts.default is False
+
+
+# ---------------------------------------------------------------------------
+# Gộp lá → đơn vị sân: hai dấu phân cách và kênh nhân bản
+# ---------------------------------------------------------------------------
+#
+# Lật mặc định `--tach-phan-khu-app` làm lộ ra hai lỗi NGƯỢC CHIỀU nhau, cả hai
+# đều ở phép gộp lá về đơn vị sân, cả hai chỉ hiện khi chạy trên dữ liệu thật:
+#
+# 1. THIẾU — `gop_don_vi_khong_phai_la()` khớp lá bằng tiền tố `khoa + "-"`
+#    (gạch ngang), mà phân khu tách dùng GẠCH DƯỚI (`VVTS_ARR`). Đo trên ngày
+#    01/11: khoá `VVTS` tụt từ 48.894 mẫu (TWR 8.536 + APP 40.358) xuống 8.536 —
+#    chỉ còn phần đài. Bảng xếp hạng sẽ ghi Tân Sơn Nhất 6,04 thay vì 14,57, đọc
+#    lên như tải giảm một nửa.
+#
+# 2. THỪA — sửa xong chiều thiếu thì `VVNB` vọt từ 40.330 lên 60.019, vì
+#    `VVNB_APP_PLC` là KÊNH NHÂN BẢN: Nội Bài chỉ có một trực hiệp đồng dùng
+#    chung, ăn theo chính những mẫu đã gán cho TMC_EC/ARR_EC. Đo được nó đúng
+#    bằng tổng ba đơn vị EC (2.266 + 1.056 + 16.367 = 19.689).
+#
+# Sửa một chiều mà quên chiều kia thì vẫn sai, chỉ đổi dấu.
+
+
+def test_gop_nhan_ca_gach_ngang_va_gach_duoi():
+    """Phân khu tách dùng gạch dưới — chỉ khớp gạch ngang là bỏ sót chúng."""
+    assert T.la_thuoc_gop("VVTS-TWR", "VVTS")
+    assert T.la_thuoc_gop("VVTS_ARR", "VVTS")
+    assert T.la_thuoc_gop("VVTS_TMC", "VVTS")
+    assert T.la_thuoc_gop("VVNB_ARR_EC", "VVNB")
+    assert T.la_thuoc_gop("VVNB_APP_COMBINED_EC", "VVNB")
+    assert T.la_thuoc_gop("VVHN-1", "VVHN")
+
+
+def test_gop_khong_nham_co_so_khac():
+    """Tiền tố phải đúng cơ sở, không được ăn sang cơ sở khác."""
+    assert not T.la_thuoc_gop("VVNB_ARR_EC", "VVTS")
+    assert not T.la_thuoc_gop("VVTS-TWR", "VVNB")
+    assert not T.la_thuoc_gop("VVTS", "VVTS"), "chính nó không phải lá của nó"
+
+
+def test_kenh_nhan_ban_bi_loai_khoi_phep_gop():
+    """`VVNB_APP_PLC` là bản sao của mẫu đã đếm ở đơn vị EC.
+
+    Tồn tại như một đơn vị riêng là ĐÚNG (hai con người, hai mẫu số), nhưng cộng
+    vào đơn vị sân là đếm hai lần.
+    """
+    assert "VVNB_APP_PLC" in T.KHOA_LA_NHAN_BAN
+    assert not T.la_thuoc_gop("VVNB_APP_PLC", "VVNB")
+
+
+def test_tan_son_nhat_khong_co_kenh_nhan_ban():
+    """TSN mỗi phân khu có PLC riêng nên hai vai nằm trong CÙNG một đơn vị.
+
+    Nếu có ai thêm `VVTS_*_PLC` vào danh sách nhân bản thì là hiểu sai mô hình
+    nhân sự — xem `bien_che` trong app_tmc_arr_rules_vvts_vvnb.json.
+    """
+    assert not any(k.startswith("VVTS") for k in T.KHOA_LA_NHAN_BAN)

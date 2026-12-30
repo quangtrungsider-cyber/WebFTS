@@ -37,7 +37,7 @@ sys.path.insert(0, str(GOC))
 
 from bao_cao_atwi_thang11 import (  # noqa: E402
     NGUONG_DINH_DON_LE, TEN_MUC, TEP_DO_NHAY, TEP_PLC, doc_chuoi_thoi_gian,
-    gom_khung, tinh, vn, _utc,
+    LOAI_NHANH_SAN_BAY, gom_khung, ma_co_so_goc, tinh, vn, _utc,
 )
 
 KQ = GOC / "results" / "atwi_thang11"
@@ -1012,7 +1012,10 @@ def muc_phan_bo_thang(doc, D, X, stt_bang: int, stt_hinh: int):
     ng, ds_ngay = D["ng"], D["ds_ngay"]
     moi = sorted(D["don_vi"].values(),
                  key=lambda x: (-(x["mean"] or 0.0), -(x["p95"] or 0.0)))
-    co_nhanh = {d["ma"].rsplit("-", 1)[0] for d in D["vi_tri"]}
+    # NHAP tu `bao_cao_atwi_thang11` thay vi giu ban sao: truoc 30/12/2026 cho
+    # nay co mot ban `rsplit("-", 1)` rieng, nen sua ben kia ma quen ben nay la
+    # hai ban bao cao lech nhau. Xem `ma_co_so_goc()`.
+    co_nhanh = {ma_co_so_goc(d["ma"]) for d in D["vi_tri"]}
     la = [d for d in moi if d["ma"] not in co_nhanh]
 
     tieu_de_muc(doc, "5. Phân bố tải trong cả tháng")
@@ -1067,7 +1070,7 @@ def muc_phan_bo_thang(doc, D, X, stt_bang: int, stt_hinh: int):
                     f"sổ duy nhất.")
 
     acc_pk = [d for d in la if d["loai"] in ("acc", "acc_phan_khu")]
-    vtr = [d for d in la if d["loai"] in ("san_bay_twr", "san_bay_app")]
+    vtr = [d for d in la if d["loai"] in LOAI_NHANH_SAN_BAY]
     sbk = [d for d in la if d["loai"] == "san_bay"]
     stt_bang = _bang_pb(
         acc_pk, f"Phân bố tải cả tháng của {len(acc_pk):02d} cơ sở kiểm soát "
