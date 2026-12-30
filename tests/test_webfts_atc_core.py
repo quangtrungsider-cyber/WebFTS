@@ -1068,3 +1068,26 @@ def test_env_example_khong_chua_gia_tri():
             continue
         ten, _, gia_tri = dong.partition("=")
         assert gia_tri.strip() == "", f"{ten} có giá trị trong .env.example"
+
+
+def test_vatc_cb_move_giu_nguyen_gio_troi(vatc):
+    """Dời một ổ mây đang TRÔI thì nó phải trôi tiếp, không đứng im.
+
+    Cùng một lớp lỗi với `loai`: `them_cb()` dựng LẠI vùng từ đầu nên MỌI trường
+    không truyền đều về mặc định. `VATC_CB_MOVE` quên `troi_*` là ổ mây đang trôi
+    bị dừng hẳn sau một lần dời — mà mây dừng giữa trời thì CT4 mất kích hoạt
+    thực tế của nó.
+    """
+    vatc.vatc_on("VVLT", "SHADOW")
+    so = vatc.controller.vung_nguy_hiem
+    vatc.vatc_cb_add("CB-01", 10.90, 107.20, 8.0)
+    vatc.vatc_cb_wind("CB-01", 90.0, 60.0)
+    assert so.lay("CB-01").troi_kt == 60.0
+
+    ok, msg = vatc.vatc_cb_move("CB-01", 10.95, 107.30)
+    assert ok, msg
+    v = so.lay("CB-01")
+    assert v.troi_kt == 60.0, "dời xong ổ mây hết trôi"
+    assert v.troi_huong_deg == 90.0
+    # ...và mốc trôi đặt lại về chỗ vừa dời, nếu không nó nhảy về quỹ đạo cũ.
+    assert v.tam_goc == (10.95, 107.30)

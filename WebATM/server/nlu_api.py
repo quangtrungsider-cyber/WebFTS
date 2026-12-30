@@ -321,13 +321,38 @@ def register_nlu_routes(app):
         ip_addr = request.remote_addr or ""
         results = []
         for command in commands:
+            # Lệnh chỉ GHI NHẬN (chuyển tần số) KHÔNG có chuỗi lệnh engine. Phải
+            # tách nhánh ở đây: `command.engine_command or ""` sẽ đẩy một chuỗi
+            # rỗng xuống engine, vừa vô nghĩa vừa làm nhật ký kiểm toán nói dối
+            # rằng đã có lệnh được phát.
+            if command.advisory:
+                results.append(
+                    {
+                        "command": None,
+                        "success": True,
+                        "advisory": True,
+                        "verb": command.intent.verb.value,
+                    }
+                )
+                log_audit_event(
+                    "nlu_command_acknowledged",
+                    user.get("sub", "unknown"),
+                    user.get("username", "unknown"),
+                    user.get("role", "unknown"),
+                    ip_addr,
+                    f"{command.intent.verb.value} {command.intent.callsign}"
+                    f" {command.intent.params} (ghi nhận, không gửi engine)",
+                )
+                continue
             engine_command = command.engine_command or ""
             try:
                 success = bool(proxy.send_command(engine_command))
             except Exception:
                 current_app.logger.exception("NLU confirm: send_command failed")
                 success = False
-            results.append({"command": engine_command, "success": success})
+            results.append(
+                {"command": engine_command, "success": success, "advisory": False}
+            )
             log_audit_event(
                 "nlu_command_sent" if success else "nlu_command_failed",
                 user.get("sub", "unknown"),

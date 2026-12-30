@@ -60,9 +60,21 @@ interface ZoneEntry {
   veDuoc: boolean;
 }
 
+/**
+ * Khai báo DUY NHẤT cho `window.app` trong nhóm hộp thoại/lớp bản đồ.
+ *
+ * Khai lại cùng thuộc tính `app` ở tệp khác sẽ xung đột (TypeScript gộp
+ * interface nhưng không cho hai khai báo cùng một thuộc tính), nên `CbCloudLayer`
+ * dùng nhờ khai báo này. Kiểu `getStateManager` để dạng CẤU TRÚC thay vì import
+ * `StateManager`: lớp bản đồ chỉ cần đúng `getSimulationTime()`, không nên kéo cả
+ * lõi ứng dụng vào chỉ để lấy một con số.
+ */
 declare global {
   interface Window {
-    app?: { sendCommand: (command: string) => void };
+    app?: {
+      sendCommand: (command: string) => void;
+      getStateManager?: () => { getSimulationTime?: () => number } | null;
+    };
   }
 }
 

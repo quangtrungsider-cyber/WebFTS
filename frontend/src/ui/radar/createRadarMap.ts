@@ -29,11 +29,25 @@
  * ngay trong mã, nên buồng ra-đa mở được khi mất mạng hoàn toàn và KHÔNG đọc
  * `WebATM/static/map/*.json` nữa.
  *
- * Còn đúng một thứ phải lấy qua mạng: **glyph** để kết xuất `text-field`. MapLibre
- * không vẽ được bất kỳ nhãn nào khi thiếu nguồn glyph, và nó hỏng LẶNG LẼ — không
- * cảnh báo, không lỗi, nhãn chỉ đơn giản biến mất. Dự án chưa có bộ glyph cục bộ
- * (`WebATM/static/map/` hiện không khai báo `glyphs`), nên hằng số dưới đây vẫn
- * trỏ ra ngoài. Khi nào bộ glyph cục bộ được đưa vào, đổi đúng một dòng.
+ * Còn đúng một thứ phải lấy qua mạng: **glyph** để kết xuất `text-field`.
+ *
+ * Đừng tin lời đồn "thiếu glyph là mất sạch nhãn" — bản trước của chính tệp này
+ * chép nó, và nó SAI. Đo ngày 23/12/2026 trên đúng MapLibre 5.22.0 mà bản dựng
+ * production dùng: style không có `glyphs` vẫn vẽ nhãn bình thường, MapLibre tự
+ * kết xuất bằng phông hệ thống của máy trạm, phủ cả chữ Việt có dấu và vẫn phân
+ * biệt đậm/thường. "Biến mất lặng lẽ" là hành vi của MapLibre đời cũ.
+ *
+ * Cái thật sự mất khi không lấy được glyph là **tính nhất quán**: `text-font`
+ * khai trong style bị bỏ qua, mỗi vị trí làm việc kết xuất bằng phông hệ thống
+ * của nó, bề rộng chữ lệch nhau. Muốn biết đang chạy đường nào thì đo advance
+ * của một glyph: lấy từ PBF ra số nguyên (`A` = 15), máy tự kết xuất ra số thập
+ * phân (`A` = 16.0078125, vì đo bằng `measureText`).
+ *
+ * Bộ glyph cục bộ đã có, nhưng ở nhánh `claude/youthful-bohr-a31d42`
+ * (`WebATM/static/fonts/` + `WebATM/server/glyphs_api.py`, phục vụ tại
+ * `/static/fonts/{fontstack}/{range}.pbf`) — CHƯA có trong cây làm việc này.
+ * Khi nào nhánh đó nhập vào thì đổi `RADAR_GLYPHS` sang đường dẫn ấy, buồng
+ * ra-đa hết hẳn phụ thuộc mạng. Đổi sớm hơn thì 404.
  */
 
 import maplibregl, { Map as MapLibreMap, type StyleSpecification } from 'maplibre-gl';
@@ -42,8 +56,13 @@ import { DEFAULT_RADAR_PALETTE } from './RadarTheme';
 /**
  * Nguồn glyph cho mọi `text-field` của buồng ra-đa.
  *
- * Thiếu nó thì toàn bộ nhãn (khối dữ liệu tàu bay, bán kính vòng cự ly, phương vị
- * hoa gió, tên lộ điểm) biến mất mà không báo gì.
+ * Thiếu nó thì nhãn KHÔNG biến mất — MapLibre 5.22 tự kết xuất bằng phông hệ
+ * thống của máy trạm. Cái mất là `text-font` khai trong style không còn hiệu
+ * lực, nên mỗi vị trí làm việc hiện nhãn bằng một phông khác nhau. Trên màn
+ * hình ra-đa thì đó mới là thiệt hại: khối dữ liệu tàu bay phải đọc giống hệt
+ * nhau ở mọi vị trí.
+ *
+ * Đây là thứ duy nhất buồng ra-đa còn lấy qua mạng — xem ghi chú đầu tệp.
  */
 export const RADAR_GLYPHS = 'https://fonts.openmaptiles.org/{fontstack}/{range}.pbf';
 

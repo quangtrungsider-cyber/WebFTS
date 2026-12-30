@@ -119,6 +119,31 @@ class TangDieuHanh:
             tre = ctl.aman.tre_s(cs)
             d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
             khu = ctl.cho.chon_diem(tb, ctl.atc.trang_thai_fua, truc)
+            # CT2/CT3 — mây phủ cửa vào. Xét SAU `chon_diem` có chủ ý: hàm đó
+            # đã áp bảng `thay_the_fua` cho vùng quân sự (tầng 1). Đảo thứ tự
+            # thì một cửa vừa đổi vì mây có thể bị đổi tiếp vì quân sự, và
+            # không ai lần ra cửa cuối cùng đến từ đâu.
+            ep_vong_cho = False
+            if khu is not None and getattr(khu, "ten", ""):
+                q_may = ctl.cua_may.xet(khu.ten)
+                if q_may.hanh_dong == "DOI_CUA":
+                    moi_kc = ctl.atc.model.khu_cho(q_may.cua_moi)                         if ctl.atc.model else None
+                    if moi_kc is not None and getattr(moi_kc, "lat", None) is not None:
+                        ctl.ghi_su_kien(t_sim, cs, "GATE_REROUTE", q_may.cua_moi,
+                                        q_may.ly_do)
+                        khu = moi_kc
+                    else:
+                        # Có tên thay thế nhưng kho không có khu chờ đó -> KHÔNG
+                        # bịa toạ độ; rơi xuống vòng chờ tại chỗ như CT3.
+                        ep_vong_cho = True
+                        ctl.ghi_su_kien(
+                            t_sim, cs, "GATE_REROUTE", "",
+                            f"{q_may.ly_do} — nhưng kho không có khu chờ "
+                            f"{q_may.cua_moi!r}, giữ chờ tại chỗ"
+                        )
+                elif q_may.hanh_dong == "VONG_CHO":
+                    ep_vong_cho = True
+                    ctl.ghi_su_kien(t_sim, cs, "WX_HOLD", khu.ten, q_may.ly_do)
             d_iaf = (
                 truc.cu_ly_toi_nguong_nm(khu.lat, khu.lon)
                 if khu is not None and khu.lat is not None
@@ -143,7 +168,10 @@ class TangDieuHanh:
             # 759 ft. Chiếc bị khoá phải chờ M1 giải toả (chiếc dưới hạ đi trước)
             # rồi mới tới lượt — đúng trình tự "hạ độ cao theo đàn".
             thieu_nm = thieu.get(cs, 0.0)
-            phai_cho = tre > TRE_TANG4_S or thieu_nm > THIEU_PHAI_CHO_NM
+            # `ep_vong_cho` (CT3) bỏ qua bậc trễ: mây phủ cửa vào thì giữ
+            # chờ ngay, không đợi trễ bò tới 260 s mới phản ứng.
+            phai_cho = (ep_vong_cho or tre > TRE_TANG4_S
+                        or thieu_nm > THIEU_PHAI_CHO_NM)
             if ctl.orbit.dang_vong(cs):
                 # Đang bay vòng: chỉ đẩy sang bước kế, KHÔNG để tầng nào khác
                 # chen lệnh vào giữa vòng. Một `SPD` hay `DIRECT` chen ngang sẽ

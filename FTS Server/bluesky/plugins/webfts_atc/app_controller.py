@@ -51,6 +51,7 @@ from .flight_state import Loai, Pha
 from .hazard_manager import SoVungNguyHiem
 from .holding_stack import HoldingStack
 from .orbit import BoOrbit
+from .weather_gate import BoDoiCuaVIThoiTiet
 from .weather_swing import BoDoiDauVIThoiTiet
 from .reroute_solver import BoGiaiDinhTuyen
 from .runway_swing import BoDoiChieuCHC
@@ -89,6 +90,13 @@ class AppController(CongPhatLenh):
         #: CT4 — xét đổi đầu CHC khi mây chắn trục tiếp cận cuối. Chỉ QUYẾT
         #: ĐỊNH; phần thi hành nằm ở `_ct4_xet_doi_dau` dưới đây.
         self.doi_dau_may = BoDoiDauVIThoiTiet()
+        #: CT2/CT3 — xét đổi cửa vào hoặc vòng chờ khi mây phủ khu chờ.
+        #: Hai hàm kiểm nối vào sổ vùng và hồ sơ luật; mô-đun tự nó không biết
+        #: gì về hệ tệp hay engine (xem docstring `weather_gate`).
+        self.cua_may = BoDoiCuaVIThoiTiet(
+            cua_bi_phu=self._cua_vao_bi_may_phu,
+            bang_thay_the=self._bang_thay_the_khu_cho,
+        )
         #: Tránh SUA/FUA hai tầng. Cũng đặt SAU `vung_nguy_hiem` — tầng 2 hỏi
         #: sổ này cho từng đoạn bay, tầng 1 hỏi nó xem vùng nào đang bật.
         self.tranh_sua = BoGiaiDinhTuyen(self)
@@ -224,6 +232,38 @@ class AppController(CongPhatLenh):
     # ------------------------------------------------------------------
 
     # ------------------------------------------------------------------
+    # CT2/CT3 — mây phủ cửa vào
+    # ------------------------------------------------------------------
+
+    def _cua_vao_bi_may_phu(self, ten: str) -> bool:
+        """Khu chờ `ten` có bị ổ mây CB phủ không?
+
+        CHỈ hỏi ổ mây (`loai="CB"`), KHÔNG hỏi vùng cấm: cửa vào bị vùng quân
+        sự chiếm là việc của `chon_diem` (bảng `thay_the_fua`, tầng 1) và nó đã
+        xử lý TRƯỚC khi tới đây. Hỏi cả hai thì một cửa vừa bị đổi vì quân sự
+        lại bị đổi tiếp vì "bị chắn", và không ai lần ra cửa cuối đến từ đâu.
+        """
+        so = getattr(self, "vung_nguy_hiem", None)
+        model = self.atc.model
+        if so is None or model is None or not ten:
+            return False
+        kc = model.khu_cho(ten)
+        lat = getattr(kc, "lat", None)
+        lon = getattr(kc, "lon", None)
+        if lat is None or lon is None:
+            p = model.lo_diem(ten)
+            lat, lon = getattr(p, "lat", None), getattr(p, "lon", None)
+        if lat is None or lon is None:
+            return False                 # thiếu toạ độ thì KHÔNG kết luận
+        return bool(so.vung_chua_diem(lat, lon, None, loai="CB"))
+
+    def _bang_thay_the_khu_cho(self) -> dict:
+        """`khu_cho.thay_the_fua` từ hồ sơ luật. Rỗng nếu không có."""
+        kho = (self.atc.cau_hinh or {}).get("khu_cho") or {}
+        b = kho.get("thay_the_fua") or {}
+        return {k: v for k, v in b.items() if not str(k).startswith("_")}
+
+    # ------------------------------------------------------------------
     # CT4 — đổi đầu CHC khi mây chắn trục tiếp cận cuối
     # ------------------------------------------------------------------
 
@@ -300,6 +340,10 @@ class AppController(CongPhatLenh):
         Xem `command_gate.dong_bo_co_waypoint_cuoi`.
         """
         self.dong_bo_co_waypoint_cuoi()
+        # Dời ổ mây theo gió TRƯỚC mọi chiến thuật: tất cả đều hỏi hình học vùng
+        # (`vung_cat_doan`), nên trôi sau thì trọn tick xét trên vị trí CŨ. Tính
+        # theo dạng đóng từ mốc nên gọi mấy lần cũng ra đúng một chỗ.
+        self.vung_nguy_hiem.cap_nhat_troi(t_sim)
         self._ct4_xet_doi_dau(t_sim, anh)
         nhom = self.swing.phan_nhom(anh)
         if not nhom:

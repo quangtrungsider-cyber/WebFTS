@@ -279,4 +279,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Doc tham so NGAY TRONG `main()` — xem chu thich o do. Truoc 30/12/2026 cho
+    # nay tung co MOT KHOI argparse THU HAI: hai phien cung them tuy chon cho
+    # cung mot viec, auto-merge giu ca hai, va khoi o day chay TRUOC nen nuot mat
+    # `--ra-chuoi` (lenh co co do bao "unrecognized arguments"). Gop lam mot.
     main()

@@ -98,6 +98,13 @@ export const simulation = {
     // Hộp thoại xác nhận chạy
     'launcher.runConfirm.title': 'Chạy kịch bản',
     'launcher.runConfirm.body': 'Chạy kịch bản với lệnh sau?',
+
+    // Nạp lười dữ liệu phương thức bay theo từng sân bay (lớp phủ bản đồ)
+    'airspace.proc.loading': 'Đang tải phương thức: {list}…',
+    'airspace.proc.ready': 'Đã nạp phương thức: {list}',
+    'airspace.proc.error': 'Lỗi tải phương thức {list} — bấm để thử lại',
+    'airspace.proc.errorDetail': 'Không tải được phương thức {apt}: {error}',
+    'airspace.proc.retryTitle': 'Bấm để tải lại dữ liệu phương thức bị lỗi',
   },
   en: {
     'launcher.sidebar.launcher': 'Scenario launcher',
@@ -188,5 +195,11 @@ export const simulation = {
 
     'launcher.runConfirm.title': 'Run scenario',
     'launcher.runConfirm.body': 'Run the scenario with this command?',
+
+    'airspace.proc.loading': 'Loading procedures: {list}…',
+    'airspace.proc.ready': 'Procedures loaded: {list}',
+    'airspace.proc.error': 'Failed to load procedures for {list} — click to retry',
+    'airspace.proc.errorDetail': 'Could not load {apt} procedures: {error}',
+    'airspace.proc.retryTitle': 'Click to reload the procedure data that failed',
   },
 };

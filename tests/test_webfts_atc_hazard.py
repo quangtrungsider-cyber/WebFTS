@@ -24,6 +24,7 @@ _FTS = os.path.join(_REPO, "FTS Server")
 if _FTS not in sys.path:
     sys.path.insert(0, _FTS)
 
+from bluesky.plugins.webfts_atc.airport_model import cu_ly_nm  # noqa: E402
 from bluesky.plugins.webfts_atc.hazard_manager import (  # noqa: E402
     BUFFER_CB_NM,
     LOAI_CB,
@@ -427,3 +428,127 @@ def test_them_cb_theo_hang_cua_ma():
     assert so.lay("VVR19").tranh_hinh_hoc is False
     so.them_cb("VVP9", 12.0, 108.0, 5.0, loai=LOAI_PRD)
     assert so.lay("VVP9").tranh_hinh_hoc is True
+
+
+# ===========================================================================
+# TRÔI THEO GIÓ — `troi_huong_deg`/`troi_kt` khai từ P0 mà tới 30/12 chưa gì dùng
+#
+# Vị trí tính theo DẠNG ĐÓNG (`tâm_gốc + vận_tốc × Δt_sim`), không cộng dồn mỗi
+# tick. Cộng dồn thì vị trí phụ thuộc SỐ LẦN gọi: gọi hai lần trong cùng một
+# giây sim là ổ mây đi gấp đôi, và `DTMULT` khác nhau cho quỹ đạo khác nhau.
+#
+# LƯU Ý KHI ĐẶT SỐ LIỆU THỬ: ở đúng `bán kính + biên đệm` thì phép so `<=` do
+# dấu phẩy động quyết định — đã gặp 30/12, cùng một độ lệch 0,16667° (= 10,0 NM
+# với r=5 + đệm=5) cho kết quả khác nhau tuỳ tâm đặt thẳng hay do trôi tới. Đừng
+# đặt mẫu ĐÚNG trên ngưỡng; chừa biên rõ ràng.
+# ===========================================================================
+
+
+def test_troi_dung_quang_duong_theo_toc_do():
+    """60 kt phải đi đúng 1 NM mỗi phút sim."""
+    so = SoVungNguyHiem()
+    so.them_cb("CB-01", 10.0, 106.0, 8.0, t_sim=0.0)
+    assert so.dat_gio("CB-01", 90.0, 60.0, t_sim=0.0)
+    for giay, mong in ((60, 1.0), (600, 10.0), (3600, 60.0)):
+        so.cap_nhat_troi(float(giay))
+        v = so.lay("CB-01")
+        d = cu_ly_nm(10.0, 106.0, v.tam[0], v.tam[1])
+        assert abs(d - mong) < 0.1, f"t={giay}s: đi {d:.2f} NM, mong {mong}"
+
+
+def test_troi_la_dang_dong_khong_cong_don():
+    """Gọi nhiều lần ở CÙNG `t_sim` phải ra đúng một chỗ."""
+    so = SoVungNguyHiem()
+    so.them_cb("CB-01", 10.0, 106.0, 8.0, t_sim=0.0)
+    so.dat_gio("CB-01", 90.0, 60.0, t_sim=0.0)
+    so.cap_nhat_troi(1800.0)
+    mot_lan = so.lay("CB-01").tam
+    for _ in range(5):
+        so.cap_nhat_troi(1800.0)
+    assert so.lay("CB-01").tam == mot_lan, "cộng dồn: gọi nhiều lần đi xa hơn"
+
+
+def test_troi_khong_phu_thuoc_nhip_goi():
+    """Nhảy thẳng tới t=1800 phải trùng với đi từng bước 60 s tới 1800."""
+    a = SoVungNguyHiem()
+    a.them_cb("CB-01", 10.0, 106.0, 8.0, t_sim=0.0)
+    a.dat_gio("CB-01", 45.0, 40.0, t_sim=0.0)
+    a.cap_nhat_troi(1800.0)
+
+    b = SoVungNguyHiem()
+    b.them_cb("CB-01", 10.0, 106.0, 8.0, t_sim=0.0)
+    b.dat_gio("CB-01", 45.0, 40.0, t_sim=0.0)
+    for t in range(0, 1801, 60):
+        b.cap_nhat_troi(float(t))
+
+    assert a.lay("CB-01").tam == b.lay("CB-01").tam
+
+
+def test_troi_KHONG_dung_vao_t_doi_s():
+    """`t_doi_s` nghĩa là 'lần gần nhất đổi TRẠNG THÁI' — trôi không được chạm.
+
+    Cập nhật nó mỗi tick thì mọi vùng mãi mãi 'vừa mới đổi' và `on_dinh_tu()`
+    (bộ chống dao động) hết tác dụng.
+    """
+    so = SoVungNguyHiem()
+    so.them_cb("CB-01", 10.0, 106.0, 8.0, t_sim=7.0)
+    so.dat_gio("CB-01", 90.0, 60.0, t_sim=7.0)
+    so.cap_nhat_troi(3600.0)
+    assert so.lay("CB-01").t_doi_s == 7.0
+    assert so.on_dinh_tu("CB-01") == 7.0
+
+
+def test_doi_gio_giua_chung_khong_lam_nhay_vi_tri():
+    """Đặt gió mới phải ĐẶT LẠI mốc, nếu không ổ mây nhảy sang chỗ khác."""
+    so = SoVungNguyHiem()
+    so.them_cb("CB-01", 10.0, 106.0, 8.0, t_sim=0.0)
+    so.dat_gio("CB-01", 90.0, 60.0, t_sim=0.0)
+    so.cap_nhat_troi(1800.0)
+    truoc = so.lay("CB-01").tam
+
+    so.dat_gio("CB-01", 180.0, 30.0, t_sim=1800.0)
+    so.cap_nhat_troi(1800.0)
+    assert so.lay("CB-01").tam == truoc, "đổi gió làm ổ mây nhảy vị trí"
+
+
+def test_toc_do_0_thi_dung_yen():
+    so = SoVungNguyHiem()
+    so.them_cb("CB-01", 10.0, 106.0, 8.0, t_sim=0.0)
+    so.dat_gio("CB-01", 90.0, 0.0, t_sim=0.0)
+    so.cap_nhat_troi(7200.0)
+    assert so.lay("CB-01").tam == (10.0, 106.0)
+    assert so.dang_troi() == []
+
+
+def test_vung_PRD_da_giac_khong_troi():
+    """Chỉ vùng HÌNH TRÒN mới trôi; đa giác P/R/D đứng yên."""
+    so = SoVungNguyHiem()
+    so.dang_ky(VungNguyHiem(
+        ma="VVD32", loai=LOAI_PRD,
+        gioi_han=GioiHanCao(0.0, math.inf, True, "", "test"),
+        dinh=((9.95, 105.95), (10.05, 105.95), (10.05, 106.05), (9.95, 106.05)),
+        bat=True,
+    ))
+    assert so.dat_gio("VVD32", 90.0, 60.0, t_sim=0.0) is False
+    assert so.cap_nhat_troi(3600.0) == 0
+
+
+def test_o_may_TROI_toi_thi_doan_bay_bi_chan():
+    """Phép kiểm HỆ QUẢ: ổ mây trôi tới thì đoạn bay đang thông hoá bị chặn.
+
+    Đây mới là lý do tính năng này tồn tại — nếu chỉ đổi toạ độ mà hình học
+    không đổi theo thì đúng kiểu hỏng "không sập, chỉ là không làm gì".
+
+    Đặt mẫu CHỪA BIÊN rõ ràng khỏi ngưỡng `bán kính + biên đệm` = 10 NM: bắt đầu
+    cách 20 NM (thông chắc chắn), kết thúc cách 2 NM (chặn chắc chắn).
+    """
+    so = SoVungNguyHiem()
+    a, b = (10.0, 106.0), (10.0, 106.4)
+    # Tâm cách đoạn 20 NM về phía Nam; r=5 + đệm=5 nên còn thoáng 10 NM.
+    so.them_cb("CB-01", 10.0 - 20.0 / 60.0, 106.2, 5.0, buffer_nm=5.0, t_sim=0.0)
+    assert so.duong_thong(a[0], a[1], b[0], b[1], 10000.0), "chưa trôi mà đã chặn"
+
+    # Trôi lên Bắc 60 kt: sau 18 phút đi 18 NM, còn cách đoạn 2 NM -> chặn.
+    so.dat_gio("CB-01", 0.0, 60.0, t_sim=0.0)
+    so.cap_nhat_troi(18.0 * 60.0)
+    assert not so.duong_thong(a[0], a[1], b[0], b[1], 10000.0), "trôi tới mà không chặn"
