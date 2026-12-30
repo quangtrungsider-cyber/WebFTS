@@ -53,6 +53,7 @@ from .airport_model import AirportModel
 from .app_controller import AppController
 from .clearance_logger import ClearanceLogger
 from .flight_state import FlightStateStore
+from .hazard_manager import LOAI_CB
 
 TEN_PLUGIN = "WEBFTS_ATC"
 
@@ -800,6 +801,11 @@ class WebftsAtc(core.Entity):
             tran_fl=cu.gioi_han.tran_ft / 100.0, san_ft=cu.gioi_han.san_ft,
             buffer_nm=cu.buffer_nm, muc_do=cu.ten, t_sim=t_sim,
             loai=cu.loai,
+            # Giữ luôn GIÓ TRÔI, cùng lý do với `loai`: `them_cb` dựng lại vùng
+            # từ đầu nên MỌI trường không truyền đều về mặc định. Thiếu hai dòng
+            # này thì dời một ổ mây đang trôi là nó đứng im luôn — và mốc trôi
+            # tự đặt lại về vị trí mới, đúng điều cần khi dời.
+            troi_huong_deg=cu.troi_huong_deg, troi_kt=cu.troi_kt,
         )
         return True, f"[webfts_atc] Đã dời {ma} tới {lat:.4f},{lon:.4f}."
 
@@ -821,6 +827,45 @@ class WebftsAtc(core.Entity):
             return False, f"[webfts_atc] Không có ổ mây {ma!r}."
         con = len(so.vung_bat("CB"))
         return True, f"[webfts_atc] Đã xoá {truoc - con} ổ mây, còn {con}."
+
+    @stack.command(name="VATC_CB_WIND")
+    def vatc_cb_wind(self, cbid: "txt" = "", heading: float = -1.0,  # noqa: F821
+                     speed: float = -1.0):
+        """VATC_CB_WIND id|ALL,hướng_độ,tốc_kt — cho ổ mây TRÔI theo gió.
+
+        id      : mã một ổ mây, hoặc `ALL` cho mọi ổ mây đang có
+        hướng_độ: hướng ổ mây ĐI TỚI (không phải hướng gió thổi từ đâu)
+        tốc_kt  : tốc độ trôi; `0` = đứng yên
+
+        Vị trí tính theo DẠNG ĐÓNG từ mốc (`tâm_gốc + vận_tốc × Δt_sim`), nên
+        không phụ thuộc số lần cập nhật hay `DTMULT`, và giao diện tính lại bằng
+        đúng công thức đó sẽ luôn khớp.
+
+        Đặt gió sẽ ĐẶT LẠI mốc về vị trí hiện tại — giữ mốc cũ thì quãng đã đi
+        bị tính lại bằng vận tốc mới và ổ mây nhảy sang chỗ khác.
+        """
+        if self.controller is None:
+            return False, "[webfts_atc] Chưa bật (VATC_ON) nên chưa có sổ vùng."
+        ma = (cbid or "").strip().upper()
+        if not ma:
+            return False, "Thiếu mã. Ví dụ: VATC_CB_WIND CB-01,270,25"
+        if heading < 0.0 or speed < 0.0:
+            return False, (
+                "Thiếu hướng hoặc tốc độ. Ví dụ: VATC_CB_WIND ALL,270,25 "
+                "(trôi về hướng 270° với 25 kt). Tốc độ 0 = đứng yên."
+            )
+        so = self.controller.vung_nguy_hiem
+        t_sim = float(getattr(getattr(bs, "sim", None), "simt", 0.0) or 0.0)
+        ds = [v.ma for v in so.vung_bat(LOAI_CB)] if ma == "ALL" else [ma]
+        n = sum(1 for m in ds if so.dat_gio(m, heading, speed, t_sim))
+        if n == 0:
+            return False, f"[webfts_atc] Không có ổ mây nào khớp {ma!r}."
+        if speed <= 0.0:
+            return True, f"[webfts_atc] {n} ổ mây ĐỨNG YÊN (tốc độ trôi 0)."
+        return True, (
+            f"[webfts_atc] {n} ổ mây trôi về hướng {heading % 360.0:.0f}° "
+            f"với {speed:.0f} kt (≈{speed / 60.0:.2f} NM mỗi phút sim)."
+        )
 
     @stack.command(name="VATC_SWING_RWY")
     def vatc_swing_rwy(self, cfgcode: "txt" = "", emergency: int = 0):  # noqa: F821
