@@ -213,6 +213,29 @@ export class SuaFuaModal {
     logger.info('SuaFuaModal', cmd);
   }
 
+  /**
+   * Phát lại `VATC_FUA` cho mọi vùng ĐANG BẬT; trả về số vùng đã gửi.
+   *
+   * Cần sau `VATC_ON` và sau `RESET`: cả hai dựng lại `AppController` phía
+   * engine (`entry.py:457`) nên sổ vùng về rỗng, trong khi bảng này và bản đồ
+   * vẫn giữ nguyên trạng thái cũ. Không đẩy lại thì vùng hiện ra là "đang bật"
+   * mà engine hoàn toàn không biết tới — đúng cái vẻ ngoài khiến người dùng
+   * tưởng tính năng hỏng.
+   *
+   * Chỉ gửi vùng `on`: vùng tắt vốn là trạng thái mặc định phía engine, gửi
+   * thêm `OFF` chỉ tốn hạn mức lệnh của tick.
+   */
+  public dongBoLai(): number {
+    let n = 0;
+    this.state.forEach((s, ma) => {
+      if (!s.on) return;
+      this.phatLenh(ma);
+      n += 1;
+    });
+    logger.info('SuaFuaModal', `Đồng bộ lại ${n} vùng SUA/FUA đang bật`);
+    return n;
+  }
+
   private dongBoBanDo(): void {
     const map = getActiveAirspaceMap();
     if (!map) return;

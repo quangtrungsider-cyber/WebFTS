@@ -927,6 +927,16 @@ function createVatmOverlayToolbar(map: maplibregl.Map): void {
   };
   contentContainer.appendChild(procBtn);
 
+  // Công tắc chủ của KSVKL ảo. `insertBefore(..., firstChild)` chứ không phải
+  // `appendChild`: nó phải nằm TRÊN CÙNG, mà các nút phía trên đã được thêm từ
+  // trước đó rồi. Lý do phải lên trên cùng: ổ mây CB và bảng SUA/FUA bên dưới
+  // đều phát lệnh xuống engine, nhưng engine bỏ qua sạch khi KSVKL ảo đang TẮT
+  // hoặc đang ở SHADOW — trước 30/12/2026 giao diện không có chỗ nào bật nó,
+  // nên hai tính năng kia im lặng không làm gì mà vẫn báo "đã gửi".
+  import('./VatcEngineControl').then(m => {
+    contentContainer.insertBefore(m.taoHangEngine(), contentContainer.firstChild);
+  }).catch(e => console.error('[VietnamKmlAirspaceControls] Không nạp được công tắc KSVKL ảo', e));
+
   const boundBtn = document.createElement('button');
   boundBtn.textContent = '🛰️ Quản lý Phân khu';
   boundBtn.style.cssText = "font:600 11.5px system-ui,sans-serif;color:#a78bfa;background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.3);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;transition:all 0.15s ease-in-out;width:100%;";

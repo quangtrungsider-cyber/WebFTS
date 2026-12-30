@@ -1,0 +1,309 @@
+/**
+ * Công tắc KSVKL ảo (`webfts_atc`) — thứ quyết định mọi tính năng khác có tác
+ * dụng hay không.
+ *
+ * VÌ SAO CÓ TỆP NÀY (30/12/2026). Bảng ổ mây CB và bảng SUA/FUA đều phát lệnh
+ * xuống engine và đều báo "đã gửi" — nhưng người dùng vẫn thấy tàu bay đâm
+ * thẳng vào ổ mây. Lý do: giao diện CHƯA TỪNG gửi `VATC_ON`, mà phía plugin
+ * `enabled` mặc định `False` và chế độ mặc định là `SHADOW`
+ * (`entry.py:77` và `entry.py:410`). `SHADOW` *có* tính ra đường vòng tránh,
+ * *có* ghi nhật ký, rồi đặt `da_phat=False` và KHÔNG nói gì với tàu bay. Nhìn
+ * từ ngoài, "chưa bật" và "bật rồi nhưng vô hiệu" giống hệt nhau — không có
+ * cách nào phân biệt từ giao diện. Hàng điều khiển này tồn tại để chênh lệch
+ * đó luôn hiện lên màn hình.
+ *
+ * BA ĐIỀU DỄ SAI, đã gói sẵn vào đây để người dùng không phải tự nhớ:
+ *
+ * 1. `bs.stack.stack()` chỉ XẾP HÀNG, lệnh thi hành ở `bs.sim.step()` kế tiếp.
+ *    Bắn `PLUGIN LOAD` và `VATC_ON` trong cùng một nhịp thì lệnh sau đọc trạng
+ *    thái CŨ. Vì vậy ba lô lệnh được tách bằng {@link NHIP_MS}.
+ * 2. `VATC_ON` dựng LẠI `AppController` (`entry.py:457`) ⇒ sổ vùng nguy hiểm
+ *    về RỖNG. Mọi ổ mây và mọi vùng P/R/D đang bật bị xoá khỏi engine trong khi
+ *    bản đồ vẫn vẽ y nguyên — lại đúng cái vẻ ngoài "bật rồi mà không ăn". Nên
+ *    sau khi bật, hàng này TỰ đẩy lại cả hai sổ.
+ * 3. `PLUGIN LOAD` được gửi mỗi lần bật. Nếu plugin đã nạp thì engine chỉ báo
+ *    lại một dòng vô hại; còn nếu chưa nạp mà ta bỏ qua bước này thì `VATC_ON`
+ *    rơi vào hư không, không báo lỗi.
+ *
+ * GIỚI HẠN CẦN BIẾT: engine KHÔNG đẩy ngược trạng thái KSVKL lên giao diện
+ * (`SocketManager`/`DataProcessor` không có kênh nào cho `vatc`). Nên phù hiệu
+ * ở đây phản ánh ĐIỀU ĐÃ GỬI, không phải điều engine xác nhận. Chữ trên phù
+ * hiệu được chọn theo đúng nghĩa đó, và phản hồi thật của engine nằm ở Console.
+ */
+import { logger } from '../../utils/Logger';
+
+// KHÔNG khai báo lại `Window.app` ở đây: nơi khác đã khai báo một bản đầy đủ
+// hơn (có `getStateManager`), và hai khối `declare global` lệch nhau thì TS báo
+// TS2717 chứ không hợp nhất.
+
+/** Khoảng cách giữa hai lô lệnh, đủ để engine chạy ít nhất một `sim.step()`. */
+const NHIP_MS = 500;
+
+const KHOA_LUU = 'webfts.vatc.engine';
+
+/** Tên plugin dùng cho `PLUGIN LOAD` — khớp thư mục `plugins/webfts_atc/`. */
+const TEN_PLUGIN = 'WEBFTS_ATC';
+
+type CheDo = 'OFF' | 'SHADOW' | 'RULE_ONLY';
+
+interface MoTaCheDo {
+  nhan: string;
+  mau: string;
+  nen: string;
+  /** Câu giải thích hậu quả thực tế, hiện ngay dưới hàng. Rỗng = không hiện. */
+  canhBao: string;
+}
+
+/**
+ * Chữ nghĩa ở đây là phần quan trọng nhất của tệp: nó là thứ duy nhất phân biệt
+ * "engine đang phát lệnh" với "engine đang ghi chép suông".
+ */
+const CHE_DO: Record<CheDo, MoTaCheDo> = {
+  OFF: {
+    nhan: 'TẮT',
+    mau: '#94a3b8',
+    nen: 'rgba(148,163,184,.15)',
+    canhBao: 'Ổ mây CB và vùng P/R/D chỉ là hình vẽ — engine không xét tới.',
+  },
+  SHADOW: {
+    nhan: 'SHADOW',
+    mau: '#fbbf24',
+    nen: 'rgba(251,191,36,.15)',
+    canhBao:
+      'CHỈ GHI NHẬT KÝ — engine tính ra huấn lệnh rồi KHÔNG phát. '
+      + 'Tàu bay sẽ bay thẳng qua ổ mây. Chọn RULE_ONLY nếu muốn tàu bay vòng tránh.',
+  },
+  RULE_ONLY: {
+    nhan: 'ĐANG PHÁT LỆNH',
+    mau: '#34d399',
+    nen: 'rgba(52,211,153,.15)',
+    canhBao: '',
+  },
+};
+
+/**
+ * Hai sân bay nêu trong chính docstring của `VATC_ON` (`entry.py:417`).
+ * Danh sách thật do cấu hình phía engine quyết định; nếu chọn sân không có,
+ * engine trả về câu liệt kê các mã hợp lệ — đọc trong Console.
+ */
+const SAN_BAY = ['VVLT', 'VVTS'] as const;
+
+interface TrangThai {
+  cheDo: CheDo;
+  sanBay: string;
+}
+
+function doc(): TrangThai {
+  const mac: TrangThai = { cheDo: 'OFF', sanBay: 'VVLT' };
+  try {
+    const raw = localStorage.getItem(KHOA_LUU);
+    if (!raw) return mac;
+    const o = JSON.parse(raw) as Partial<TrangThai>;
+    return {
+      cheDo: o.cheDo && o.cheDo in CHE_DO ? o.cheDo : mac.cheDo,
+      sanBay: typeof o.sanBay === 'string' && o.sanBay ? o.sanBay : mac.sanBay,
+    };
+  } catch (e) {
+    logger.error('VatcEngineControl', 'Không đọc được trạng thái đã lưu', e);
+    return mac;
+  }
+}
+
+function luu(t: TrangThai): void {
+  try {
+    localStorage.setItem(KHOA_LUU, JSON.stringify(t));
+  } catch (e) {
+    logger.error('VatcEngineControl', 'Không lưu được trạng thái', e);
+  }
+}
+
+function phat(cmd: string): boolean {
+  if (!window.app?.sendCommand) {
+    logger.warn('VatcEngineControl', `Chưa nối engine, không gửi được: ${cmd}`);
+    return false;
+  }
+  window.app.sendCommand(cmd);
+  logger.info('VatcEngineControl', cmd);
+  return true;
+}
+
+const doi = (ms: number): Promise<void> => new Promise(r => setTimeout(r, ms));
+
+/**
+ * Đẩy lại hai sổ vùng sau khi `VATC_ON` xoá sạch chúng.
+ *
+ * Nạp động để hàng điều khiển này không kéo theo bảng SUA/FUA và lớp mây vào
+ * gói khởi động — cả hai đều đã là mô-đun tách rời.
+ */
+async function dongBoLaiSoVung(): Promise<{ may: number; vung: number }> {
+  let may = 0;
+  let vung = 0;
+  try {
+    const m = await import('./CbCloudLayer');
+    may = m.dongBoLai();
+  } catch (e) {
+    logger.error('VatcEngineControl', 'Không đẩy lại được ổ mây CB', e);
+  }
+  try {
+    const m = await import('../modals/SuaFuaModal');
+    vung = m.suaFuaModal.dongBoLai();
+  } catch (e) {
+    logger.error('VatcEngineControl', 'Không đẩy lại được vùng SUA/FUA', e);
+  }
+  return { may, vung };
+}
+
+/**
+ * Dựng hàng điều khiển engine để gắn vào bảng DỮ LIỆU KHÔNG PHẬN.
+ *
+ * Đặt ở ĐẦU bảng là có chủ đích: đây là công tắc chủ, mọi nút bên dưới đều vô
+ * nghĩa khi nó đang TẮT hoặc đang SHADOW.
+ */
+export function taoHangEngine(): HTMLElement {
+  let tt = doc();
+
+  const hop = document.createElement('div');
+  hop.style.cssText =
+    'display:flex;flex-direction:column;gap:5px;padding:7px 8px;border-radius:8px;'
+    + 'border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.8);';
+
+  // -- hàng tiêu đề: nhãn + phù hiệu trạng thái ----------------------------
+  const hangTren = document.createElement('div');
+  hangTren.style.cssText = 'display:flex;align-items:center;gap:6px;';
+
+  const nhan = document.createElement('span');
+  nhan.textContent = '⚙️ KSVKL ảo';
+  nhan.style.cssText = 'font:600 11.5px system-ui,sans-serif;color:#dbeafe;flex:1;';
+  hangTren.appendChild(nhan);
+
+  const phuHieu = document.createElement('span');
+  phuHieu.style.cssText =
+    'font:700 9.5px system-ui,sans-serif;padding:2px 6px;border-radius:5px;'
+    + 'letter-spacing:.3px;white-space:nowrap;';
+  hangTren.appendChild(phuHieu);
+  hop.appendChild(hangTren);
+
+  // -- hàng chọn: sân bay + chế độ + nút áp --------------------------------
+  const hangDuoi = document.createElement('div');
+  hangDuoi.style.cssText = 'display:flex;align-items:center;gap:4px;';
+
+  const kieuChon =
+    'font:500 10.5px system-ui,sans-serif;color:#dbeafe;background:rgba(15,23,42,.9);'
+    + 'border:1px solid rgba(148,163,184,.3);border-radius:5px;padding:3px 4px;cursor:pointer;';
+
+  const chonSanBay = document.createElement('select');
+  chonSanBay.style.cssText = kieuChon;
+  chonSanBay.title =
+    'Sân bay cho lớp điều hành tiếp cận M1–M5.\n'
+    + 'Danh sách thật do cấu hình phía engine quyết định — chọn sai thì engine '
+    + 'liệt kê mã hợp lệ trong Console.';
+  SAN_BAY.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = s;
+    chonSanBay.appendChild(o);
+  });
+  chonSanBay.value = tt.sanBay;
+  hangDuoi.appendChild(chonSanBay);
+
+  const chonCheDo = document.createElement('select');
+  chonCheDo.style.cssText = `${kieuChon}flex:1;`;
+  chonCheDo.title =
+    'OFF — engine không xét ổ mây / vùng cấm.\n'
+    + 'SHADOW — tính và ghi nhật ký nhưng KHÔNG phát lệnh (tàu bay bay thẳng).\n'
+    + 'RULE_ONLY — phát huấn lệnh theo luật; đây là chế độ để tàu bay vòng tránh.';
+  (Object.keys(CHE_DO) as CheDo[]).forEach(c => {
+    const o = document.createElement('option');
+    o.value = c;
+    o.textContent = c === 'OFF' ? 'TẮT' : c;
+    chonCheDo.appendChild(o);
+  });
+  chonCheDo.value = tt.cheDo;
+  hangDuoi.appendChild(chonCheDo);
+
+  const nutAp = document.createElement('button');
+  nutAp.textContent = 'Áp';
+  nutAp.style.cssText =
+    'font:600 10.5px system-ui,sans-serif;color:#dbeafe;background:rgba(59,130,246,.2);'
+    + 'border:1px solid rgba(59,130,246,.35);border-radius:5px;padding:3px 9px;cursor:pointer;';
+  nutAp.title =
+    'Gửi PLUGIN LOAD rồi VATC_ON xuống engine (tách nhịp), sau đó đẩy lại ổ mây '
+    + 'và vùng P/R/D — vì VATC_ON xoá sổ vùng phía engine.';
+  hangDuoi.appendChild(nutAp);
+  hop.appendChild(hangDuoi);
+
+  // -- dòng hậu quả / kết quả gửi ------------------------------------------
+  const ghiChu = document.createElement('div');
+  ghiChu.style.cssText =
+    'font:500 9px system-ui,sans-serif;line-height:1.35;color:#94a3b8;';
+  hop.appendChild(ghiChu);
+
+  function veLai(): void {
+    const m = CHE_DO[tt.cheDo];
+    phuHieu.textContent = m.nhan;
+    phuHieu.style.color = m.mau;
+    phuHieu.style.background = m.nen;
+    // Phù hiệu nói điều ĐÃ GỬI, không phải điều engine xác nhận — không có
+    // kênh phản hồi nào để biết chắc.
+    phuHieu.title = `Trạng thái đã gửi xuống engine. Phản hồi thật nằm ở Console.`;
+    ghiChu.textContent = m.canhBao;
+    ghiChu.style.color = tt.cheDo === 'SHADOW' ? '#fbbf24' : '#94a3b8';
+  }
+
+  async function ap(): Promise<void> {
+    const cheDo = chonCheDo.value as CheDo;
+    const sanBay = chonSanBay.value;
+    nutAp.disabled = true;
+    nutAp.textContent = '…';
+    try {
+      if (cheDo === 'OFF') {
+        if (!phat('VATC_OFF')) {
+          ghiChu.textContent = 'Chưa nối engine — không gửi được.';
+          ghiChu.style.color = '#f87171';
+          return;
+        }
+        tt = { cheDo, sanBay };
+        luu(tt);
+        veLai();
+        return;
+      }
+
+      // Lô 1: nạp plugin. Gửi mỗi lần vì "chưa nạp" là lỗi câm — `VATC_ON` rơi
+      // vào hư không mà engine không báo gì.
+      if (!phat(`PLUGIN LOAD ${TEN_PLUGIN}`)) {
+        ghiChu.textContent = 'Chưa nối engine — không gửi được.';
+        ghiChu.style.color = '#f87171';
+        return;
+      }
+      await doi(NHIP_MS);
+
+      // Lô 2: bật. Tách nhịp vì stack chỉ xếp hàng.
+      phat(`VATC_ON ${sanBay},${cheDo}`);
+      await doi(NHIP_MS);
+
+      // Lô 3: đẩy lại hai sổ vùng mà `VATC_ON` vừa xoá.
+      const { may, vung } = await dongBoLaiSoVung();
+
+      tt = { cheDo, sanBay };
+      luu(tt);
+      veLai();
+      const them = `Đã gửi · đẩy lại ${may} ổ mây, ${vung} vùng. Xem Console.`;
+      ghiChu.textContent = ghiChu.textContent ? `${ghiChu.textContent}\n${them}` : them;
+    } finally {
+      nutAp.disabled = false;
+      nutAp.textContent = 'Áp';
+    }
+  }
+
+  nutAp.onclick = () => { void ap(); };
+  // Đổi ô chọn KHÔNG tự phát lệnh: người dùng phải bấm "Áp". Tự phát sẽ làm
+  // sổ vùng bị xoá và dựng lại ngay giữa lúc họ còn đang chọn dở.
+  chonCheDo.onchange = () => {
+    const m = CHE_DO[chonCheDo.value as CheDo];
+    ghiChu.textContent = `${m.canhBao}${m.canhBao ? ' ' : ''}Bấm "Áp" để gửi.`;
+    ghiChu.style.color = chonCheDo.value === 'SHADOW' ? '#fbbf24' : '#94a3b8';
+  };
+
+  veLai();
+  return hop;
+}
