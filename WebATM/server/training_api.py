@@ -236,6 +236,14 @@ def register_training_routes(app):
             return jsonify({"error": "Không phát được huấn lệnh."}), 500
 
         for item in results:
+            # Lệnh chỉ GHI NHẬN (chuyển tần số) không sinh chuỗi lệnh engine nào;
+            # ghi nhật ký là "đã phát" sẽ làm hồ sơ kiểm toán nói sai sự thật.
+            if item.get("advisory"):
+                _audit(
+                    "training_clearance_acknowledged",
+                    f"{item.get('verb', 'COM')} (ghi nhận, không gửi engine)",
+                )
+                continue
             _audit(
                 "training_clearance_sent" if item["success"] else "training_clearance_failed",
                 f"{item['command']} (nguồn: {item['source']})",

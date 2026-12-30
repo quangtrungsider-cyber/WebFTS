@@ -36,6 +36,11 @@ export const radar = {
     'radar.navChart.missing': 'Chưa nạp được dữ liệu dẫn đường — không có gì để vẽ',
     'radar.navChart.failed': 'Thiếu nền hải đồ',
     'radar.recentre': 'Canh lại khung',
+    'radar.fullscreen.enter': 'Toàn màn hình',
+    'radar.fullscreen.enterHint':
+      'Buồng ra-đa chiếm trọn màn hình, ẩn hai cột bên. Phím tắt: F, Ctrl+Shift+F hoặc F11.',
+    'radar.fullscreen.exit': 'Thu nhỏ',
+    'radar.fullscreen.exitHint': 'Về bố cục ba cột. Phím tắt: Esc, F hoặc Ctrl+Shift+F.',
   },
   en: {
     'radar.controls': 'Radar display layers',
@@ -67,5 +72,11 @@ export const radar = {
     'radar.navChart.missing': 'Navigation data not loaded — nothing to draw',
     'radar.navChart.failed': 'Chart underlay incomplete',
     'radar.recentre': 'Recentre',
+    'radar.fullscreen.enter': 'Full screen',
+    'radar.fullscreen.enterHint':
+      'Give the radar scope the whole screen and hide both side columns. Shortcuts: F, Ctrl+Shift+F or F11.',
+    'radar.fullscreen.exit': 'Exit full screen',
+    'radar.fullscreen.exitHint':
+      'Back to the three-column layout. Shortcuts: Esc, F or Ctrl+Shift+F.',
   },
 };

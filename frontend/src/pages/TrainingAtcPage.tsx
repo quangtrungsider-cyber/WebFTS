@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../styles/pages/training.css';
 import '../styles/pages/training-strips.css';
+import '../styles/pages/training-fullscreen.css';
 import { Panel, PageHeader, StatusBadge } from '../components/ui';
 import { useI18n } from '../i18n';
 import { ClearanceComposer } from '../modules/training/ClearanceComposer';
@@ -9,6 +10,7 @@ import { ScenarioPicker } from '../modules/training/ScenarioPicker';
 import { StripBay } from '../modules/training/StripBay';
 import { TrainingSessionPanel } from '../modules/training/TrainingSessionPanel';
 import { RadarScopeView } from '../modules/radar/RadarScopeView';
+import { useScopeFullscreen } from '../modules/radar/useScopeFullscreen';
 import { TrainingTrafficSource } from '../ui/radar/sources/TrainingTrafficSource';
 import type { NavChart } from '../ui/radar/NavChart';
 import type { RadarSnapshot, RadarTrack } from '../ui/radar/TrafficSource';
@@ -44,6 +46,17 @@ import {
  * bảng và bản đồ lệch pha nhau, mà trong buồng điều hành thì đó là lỗi chứ không
  * phải chi tiết nhỏ. Cặp xung đột cũng đi đúng đường đó: máy chủ tính
  * (`WebATM/training/conflict.py`), trang chỉ hiển thị.
+ *
+ * ## Chế độ toàn màn hình
+ *
+ * Lưới ba cột dưới đây là bố cục ĐẶT BÀI, không phải bố cục LÀM BÀI: lúc tập
+ * thật, buồng ra-đa phải chiếm trọn màn hình đúng như một vị trí kiểm soát. Phần
+ * tử được phóng to là chính `.training-layout` — không phải riêng buồng ra-đa —
+ * vì trình duyệt KHÔNG kết xuất thứ gì nằm ngoài phần tử toàn màn hình, mà ô nhập
+ * huấn lệnh và băng cảnh báo xung đột thì bắt buộc phải còn đó. Cột trái và bảng
+ * strip ẩn đi; ô nhập huấn lệnh nổi chồng ở đáy và gập lại được để trả sạch nền
+ * ra-đa khi cần. Xem `modules/radar/useScopeFullscreen.ts` và
+ * `styles/pages/training-fullscreen.css`.
  */
 
 /** Nhịp đọc lại TRẠNG THÁI node (không phải dữ liệu không lưu). */
@@ -62,6 +75,12 @@ const TrainingAtcPage: React.FC = () => {
     const [scenarioId, setScenarioId] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    // Ô nhập huấn lệnh nổi chồng có đang mở không. Chỉ có nghĩa ở chế độ toàn màn
+    // hình; ở bố cục thường nó luôn mở và nút gập không hiện.
+    const [dockOpen, setDockOpen] = useState(true);
+
+    const layoutRef = useRef<HTMLDivElement | null>(null);
+    const fullscreen = useScopeFullscreen(layoutRef);
 
     // Nguồn phải sống đúng một lần cho cả vòng đời trang: dựng lại nguồn là dựng
     // lại bản đồ, mà dựng lại bản đồ thì mất sạch vệt lịch sử đang tích.
@@ -103,6 +122,12 @@ const TrainingAtcPage: React.FC = () => {
             disposed = true;
         };
     }, []);
+
+    // Thoát toàn màn hình thì mở lại ô nhập huấn lệnh. Giữ trạng thái gập qua một
+    // lần ra/vào sẽ làm lần vào sau mất ô nhập mà không ai nhớ vì sao.
+    useEffect(() => {
+        if (!fullscreen.active) setDockOpen(true);
+    }, [fullscreen.active]);
 
     // Danh mục bài tập cũng là dữ liệu tĩnh — nạp một lần. Bài tập đầu tiên được
     // chọn sẵn để người dùng không phải bấm hai lần cho trường hợp thường gặp.
@@ -207,6 +232,17 @@ const TrainingAtcPage: React.FC = () => {
         return { ...navChart, fixes: [...byName.values()] };
     }, [navChart, scenarioFixes]);
 
+    // Lớp bố cục: `is-fullscreen` lo phần ẩn/nổi chồng, `is-inpage` thêm phần
+    // phủ kín khung nhìn mà ở chế độ toàn màn hình thật thì trình duyệt đã tự lo.
+    const layoutClass = [
+        'training-layout',
+        fullscreen.active ? 'is-fullscreen' : '',
+        fullscreen.fallback ? 'is-inpage' : '',
+        dockOpen ? '' : 'is-dock-closed',
+    ]
+        .filter(Boolean)
+        .join(' ');
+
     return (
         <div className="fts-page training-page">
             <PageHeader
@@ -214,7 +250,7 @@ const TrainingAtcPage: React.FC = () => {
                 description={t('training.page.description')}
             />
 
-            <div className="training-layout">
+            <div className={layoutClass} ref={layoutRef}>
                 <div className="training-side">
                     <Panel title={t('training.scenario.title')} icon="fa-list-check">
                         <ScenarioPicker
@@ -261,6 +297,8 @@ const TrainingAtcPage: React.FC = () => {
                         onConflictLabel={conflictLabel}
                         navChart={chartWithScenario}
                         rangeRingCentre={rangeRingCentre}
+                        fullscreenActive={fullscreen.active}
+                        onToggleFullscreen={fullscreen.toggle}
                     >
                         {/* Nhãn hỗ trợ huấn luyện, không dùng cho khai thác thật */}
                         <div className="radar-scope__badge">
@@ -293,11 +331,37 @@ const TrainingAtcPage: React.FC = () => {
                         </div>
                     </RadarScopeView>
 
-                    <ClearanceComposer
-                        connected={connected}
-                        callsigns={tracks.map(track => track.callsign)}
-                        onSent={handleClearanceSent}
-                    />
+                    {/* Ô nhập huấn lệnh. Ở bố cục thường, khối bọc này không làm
+                        gì cả (nó chỉ xếp chồng dọc như trước). Ở chế độ toàn màn
+                        hình nó trở thành khối nổi chồng ở đáy, và nút gập cho
+                        phép trả sạch nền ra-đa — huấn lệnh dài kèm readback có
+                        thể cao tới nửa màn hình. */}
+                    <div className="training-dock">
+                        {fullscreen.active && (
+                            <button
+                                type="button"
+                                className="training-dock__handle"
+                                aria-expanded={dockOpen}
+                                title={t(
+                                    dockOpen
+                                        ? 'training.dock.collapseHint'
+                                        : 'training.dock.expandHint'
+                                )}
+                                onClick={() => setDockOpen(open => !open)}
+                            >
+                                <i
+                                    className={`fa-solid ${dockOpen ? 'fa-chevron-down' : 'fa-chevron-up'}`}
+                                    aria-hidden="true"
+                                />
+                                {t(dockOpen ? 'training.dock.collapse' : 'training.dock.expand')}
+                            </button>
+                        )}
+                        <ClearanceComposer
+                            connected={connected}
+                            callsigns={tracks.map(track => track.callsign)}
+                            onSent={handleClearanceSent}
+                        />
+                    </div>
                 </div>
 
                 <Panel

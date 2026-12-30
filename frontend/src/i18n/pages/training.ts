@@ -62,6 +62,12 @@ export const training = {
     'training.map.simTime': 'Thời gian mô phỏng',
     'training.map.selected': 'Đang chọn',
 
+    // Ô nhập huấn lệnh nổi chồng (chỉ ở chế độ toàn màn hình)
+    'training.dock.collapse': 'Gập ô nhập huấn lệnh',
+    'training.dock.collapseHint': 'Gập ô nhập xuống để trả sạch nền ra-đa',
+    'training.dock.expand': 'Ô nhập huấn lệnh',
+    'training.dock.expandHint': 'Mở lại ô nhập huấn lệnh',
+
     // Bảng strip
     'training.strip.title': 'Bảng strip',
     'training.strip.empty': 'Chưa có tàu bay nào trong phiên.',
@@ -101,6 +107,34 @@ export const training = {
     'training.clearance.sentTitle': 'Đã phát lệnh',
     'training.clearance.sentHint': 'Theo dõi tàu bay trên bản đồ để xác nhận engine đã thực hiện.',
     'training.clearance.sendFailed': 'PHÁT THẤT BẠI',
+    'training.clearance.examples': 'Mẫu câu huấn lệnh nói được',
+    'training.clearance.examplesHint': 'Bấm để chèn vào ô nhập',
+
+    // Mô tả tham số của ý định (dùng chung với panel bấm-để-nói)
+    'training.params.turnLeft': 'quay trái',
+    'training.params.turnRight': 'quay phải',
+    'training.params.heading': 'hướng',
+    'training.params.climb': 'lên',
+    'training.params.descend': 'xuống',
+    'training.params.maintain': 'giữ',
+    'training.params.speed': 'tốc độ',
+    'training.params.directTo': 'thẳng tới',
+    'training.params.rate': 'tốc độ lên/xuống',
+    'training.params.frequency': 'tần số',
+    'training.params.afterPassing': 'sau khi qua',
+    'training.params.advisory': 'chỉ ghi nhận — không gửi engine',
+
+    // Chú thích cho từng mẫu câu
+    'training.examples.heading': 'dẫn hướng',
+    'training.examples.level': 'mực bay',
+    'training.examples.speed': 'tốc độ',
+    'training.examples.direct': 'bay thẳng tới điểm trên đường bay',
+    'training.examples.levelRate': 'mực bay kèm tốc độ xuống — dạng an toàn nhất',
+    'training.examples.rate': 'chỉ đổi tốc độ xuống; chỉ dùng được khi tàu bay ĐANG xuống',
+    'training.examples.conditional': 'huấn lệnh điều kiện; điểm phải nằm trên đường bay',
+    'training.examples.multi': 'nhiều mệnh đề trong một câu',
+    'training.examples.frequency':
+      'chuyển tần số — chỉ ghi nhận, engine không có khái niệm tần số',
 
     // Kết quả phân tích
     'training.status.ok': 'Hiểu được — chờ xác nhận',
@@ -165,6 +199,12 @@ export const training = {
     'training.map.simTime': 'Sim time',
     'training.map.selected': 'Selected',
 
+    // Floating clearance box (full-screen mode only)
+    'training.dock.collapse': 'Collapse clearance box',
+    'training.dock.collapseHint': 'Fold the clearance box away to clear the radar picture',
+    'training.dock.expand': 'Clearance box',
+    'training.dock.expandHint': 'Open the clearance box again',
+
     'training.strip.title': 'Strip bay',
     'training.strip.empty': 'No aircraft in the session yet.',
     'training.strip.callsign': 'Callsign / type',
@@ -200,6 +240,32 @@ export const training = {
     'training.clearance.sentTitle': 'Clearance sent',
     'training.clearance.sentHint': 'Watch the aircraft on the map to confirm the engine applied it.',
     'training.clearance.sendFailed': 'SEND FAILED',
+    'training.clearance.examples': 'Phraseology the system understands',
+    'training.clearance.examplesHint': 'Click to insert into the input box',
+
+    'training.params.turnLeft': 'turn left',
+    'training.params.turnRight': 'turn right',
+    'training.params.heading': 'heading',
+    'training.params.climb': 'climb',
+    'training.params.descend': 'descend',
+    'training.params.maintain': 'maintain',
+    'training.params.speed': 'speed',
+    'training.params.directTo': 'direct to',
+    'training.params.rate': 'vertical rate',
+    'training.params.frequency': 'frequency',
+    'training.params.afterPassing': 'after passing',
+    'training.params.advisory': 'acknowledged only — nothing sent to the engine',
+
+    'training.examples.heading': 'vectoring',
+    'training.examples.level': 'flight level',
+    'training.examples.speed': 'speed',
+    'training.examples.direct': 'direct to a fix already on the route',
+    'training.examples.levelRate': 'level plus rate of descent — the safest form',
+    'training.examples.rate': 'rate only; valid only while the aircraft IS descending',
+    'training.examples.conditional': 'conditional clearance; the fix must be on the route',
+    'training.examples.multi': 'several clauses in one transmission',
+    'training.examples.frequency':
+      'frequency change — acknowledged only, the engine has no frequency concept',
 
     'training.status.ok': 'Understood — awaiting confirmation',
     'training.status.ambiguous': 'Not certain — please rephrase',
