@@ -1339,3 +1339,57 @@ def test_co_so_khong_do_duoc_van_phai_co_dong_trong_csv(goc, tmp_path):
             f"{icao} khong do duoc ma lai dap so 0 — 0 la mot phep do, "
             f"trong moi la khong co phep do")
         assert r["so_KSVKL"] == "2", "van phai giu bien che de biet mau so"
+
+
+# ---------------------------------------------------------------------------
+# Tách phân khu APP: mặc định BẬT từ 29/12/2026
+# ---------------------------------------------------------------------------
+#
+# Trước đó mặc định TẮT, và hệ quả là `pos-*-app-arr-ec` với `pos-*-app-tmc-ec`
+# ra SỐ Y HỆT NHAU — vì mọi vị trí của một đơn vị dùng chung một chuỗi đếm tác vụ
+# (`atwi_analyzer.py:313`) mà hai vị trí này khai `taskCodes` giống hệt nhau.
+#
+# Cờ bị giữ TẮT vì tưởng "tách cơ sở ra mà tổng tải lại TĂNG là sai". Đo
+# 29/12/2026 trên `TSNLT-25-23-48X2` thì ngược lại: tăng là ĐÚNG. Số
+# (tàu bay × cửa sổ) 265 → 376 (1,42 lần), tổng tải 3,81 → 4,80 giờ công
+# (1,26 lần), và 16/17 cửa sổ có tàu bay ở CẢ HAI phân khu con — một tàu bay
+# đang bàn giao TMC→ARR thật sự nằm ở cả hai và cả hai KSVKL đều nhìn nó. Cái
+# sai là CỘNG hai con số lại để ra "tổng APP".
+#
+# Kiểm được ở mức tham số nên đây là kiểm HÀNH VI, không phải dò chuỗi mã nguồn.
+
+
+def test_mac_dinh_tach_phan_khu_app_la_BAT():
+    """Không truyền cờ nào thì phải TÁCH.
+
+    Đây là thứ làm `app-arr` khác `app-tmc`. Lật ngược lại là quay về trạng thái
+    hai vị trí ra số y hệt nhau.
+    """
+    a = T.bo_phan_tich().parse_args(["--track", "x.track.json"])
+    assert a.tach_phan_khu_app is True
+
+
+def test_co_duong_tat_lai_de_tai_lap_bao_cao_cu():
+    """`--khong-tach-phan-khu-app` phải tồn tại và phải tắt hẳn.
+
+    Báo cáo ATWI tháng 11/2026 sinh TRƯỚC khi lật mặc định, với khoá đơn vị
+    `VVTS-APP`/`VVNB-APP`. Không có đường tắt lại thì không ai tái lập được nó.
+    Đã kiểm trên dữ liệu thật: bật cờ này cho ra đúng 96 tàu bay / 52.359 mẫu ở
+    `VVTS-APP`, trùng khít bản chạy khi mặc định còn TẮT.
+    """
+    a = T.bo_phan_tich().parse_args(
+        ["--track", "x.track.json", "--khong-tach-phan-khu-app"])
+    assert a.tach_phan_khu_app is False
+
+
+def test_mac_dinh_cua_HAM_van_la_khong_tach():
+    """Chữ ký `gan_co_so()` KHÔNG đổi — chỉ mặc định CLI đổi.
+
+    Các bài kiểm khác gọi thẳng hàm để ghim hành vi KHÔNG tách (ví dụ
+    `mau["VVTS-APP"]` có 180 mẫu). Đổi mặc định của hàm là làm hỏng chúng mà
+    không liên quan gì tới quyết định lật mặc định dòng lệnh.
+    """
+    import inspect
+
+    ts = inspect.signature(T.gan_co_so).parameters["tach_phan_khu_app"]
+    assert ts.default is False

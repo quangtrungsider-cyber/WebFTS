@@ -292,6 +292,14 @@ def dung_ten_co_so(goc: Path, ma: list[str]) -> dict:
     # tieng Viet ('VVNB-TWR' nam canh 'ACC Hà Nội — Phân khu 4'), va nguoi doc
     # khong co cach nao biet VVNB-TWR khac VVNB-APP o cho nao.
     NHANH = {"TWR": "Đài kiểm soát tại sân", "APP": "Kiểm soát tiếp cận"}
+    # Phan khu tiep can khi `tinh_atwi_moi_co_so.py` chay voi `--tach-phan-khu-
+    # app` (MAC DINH BAT tu 29/12/2026): khoa don vi la `VVTS_ARR`, `VVTS_TMC`.
+    # Chung dung GACH DUOI chu khong phai gach ngang nen hai nhanh `"-" in m` o
+    # duoi KHONG bat duoc — thieu bang nay thi moi bao cao moi se hien `VVTS_ARR`
+    # bang MA THO, dung cai ma chu thich ngay tren canh bao.
+    PHAN_KHU_APP = {"ARR": "Tiếp cận — phân khu ARR",
+                    "TMC": "Tiếp cận — phân khu TMC",
+                    "APP_PLC": "Tiếp cận — trực hiệp đồng dùng chung"}
 
     ra = {}
     for m in ma:
@@ -308,6 +316,10 @@ def dung_ten_co_so(goc: Path, ma: list[str]) -> dict:
         elif m in ("VVHN", "VVHM"):
             ra[m] = ("ACC Hà Nội (toàn ACC)" if m == "VVHN"
                      else "ACC Hồ Chí Minh (toàn ACC)")
+        elif "_" in m and m.split("_", 1)[1] in PHAN_KHU_APP:
+            goc_ma, pk = m.split("_", 1)                 # VVTS_ARR -> phan khu
+            ra[m] = (f"{ten[goc_ma]} — {PHAN_KHU_APP[pk]} ({m})" if goc_ma in ten
+                     else f"{goc_ma} — {PHAN_KHU_APP[pk]}")
         else:
             ra[m] = m
     return ra

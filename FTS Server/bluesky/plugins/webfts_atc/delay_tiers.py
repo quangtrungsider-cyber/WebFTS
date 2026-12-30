@@ -21,7 +21,6 @@ from __future__ import annotations
 from typing import Any
 
 from . import traffic_view as tv
-from .orbit import TON_CUNG_NHANH_VAO_CHO
 from .airport_model import cu_ly_nm, phuong_vi_deg
 from .control_params import (
     DEM_BAM_DUOI_NM,
@@ -47,6 +46,8 @@ from .control_params import (
     VECTOR_NGOAI_IAF_NM,
     VECTOR_TOI_DA_S,
 )
+from .orbit import TON_CUNG_NHANH_VAO_CHO
+from .reroute_solver import loai_vung_chan, nhan_cua
 
 
 def _ke(x: float, a: float, b: float) -> float:
@@ -118,6 +119,31 @@ class TangDieuHanh:
             tre = ctl.aman.tre_s(cs)
             d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
             khu = ctl.cho.chon_diem(tb, ctl.atc.trang_thai_fua, truc)
+            # CT2/CT3 — mây phủ cửa vào. Xét SAU `chon_diem` có chủ ý: hàm đó
+            # đã áp bảng `thay_the_fua` cho vùng quân sự (tầng 1). Đảo thứ tự
+            # thì một cửa vừa đổi vì mây có thể bị đổi tiếp vì quân sự, và
+            # không ai lần ra cửa cuối cùng đến từ đâu.
+            ep_vong_cho = False
+            if khu is not None and getattr(khu, "ten", ""):
+                q_may = ctl.cua_may.xet(khu.ten)
+                if q_may.hanh_dong == "DOI_CUA":
+                    moi_kc = ctl.atc.model.khu_cho(q_may.cua_moi)                         if ctl.atc.model else None
+                    if moi_kc is not None and getattr(moi_kc, "lat", None) is not None:
+                        ctl.ghi_su_kien(t_sim, cs, "GATE_REROUTE", q_may.cua_moi,
+                                        q_may.ly_do)
+                        khu = moi_kc
+                    else:
+                        # Có tên thay thế nhưng kho không có khu chờ đó -> KHÔNG
+                        # bịa toạ độ; rơi xuống vòng chờ tại chỗ như CT3.
+                        ep_vong_cho = True
+                        ctl.ghi_su_kien(
+                            t_sim, cs, "GATE_REROUTE", "",
+                            f"{q_may.ly_do} — nhưng kho không có khu chờ "
+                            f"{q_may.cua_moi!r}, giữ chờ tại chỗ"
+                        )
+                elif q_may.hanh_dong == "VONG_CHO":
+                    ep_vong_cho = True
+                    ctl.ghi_su_kien(t_sim, cs, "WX_HOLD", khu.ten, q_may.ly_do)
             d_iaf = (
                 truc.cu_ly_toi_nguong_nm(khu.lat, khu.lon)
                 if khu is not None and khu.lat is not None
@@ -142,7 +168,10 @@ class TangDieuHanh:
             # 759 ft. Chiếc bị khoá phải chờ M1 giải toả (chiếc dưới hạ đi trước)
             # rồi mới tới lượt — đúng trình tự "hạ độ cao theo đàn".
             thieu_nm = thieu.get(cs, 0.0)
-            phai_cho = tre > TRE_TANG4_S or thieu_nm > THIEU_PHAI_CHO_NM
+            # `ep_vong_cho` (CT3) bỏ qua bậc trễ: mây phủ cửa vào thì giữ
+            # chờ ngay, không đợi trễ bò tới 260 s mới phản ứng.
+            phai_cho = (ep_vong_cho or tre > TRE_TANG4_S
+                        or thieu_nm > THIEU_PHAI_CHO_NM)
             if ctl.orbit.dang_vong(cs):
                 # Đang bay vòng: chỉ đẩy sang bước kế, KHÔNG để tầng nào khác
                 # chen lệnh vào giữa vòng. Một `SPD` hay `DIRECT` chen ngang sẽ
@@ -150,6 +179,18 @@ class TangDieuHanh:
                 if ctl.orbit.tiep(t_sim, cs, tb, ten_if):
                     da_xu_ly.add(cs)
                     continue
+            # TRÁNH VÙNG QUÂN SỰ / Ổ MÂY — ĐẶT TRƯỚC MỌI TẦNG TRỄ.
+            #
+            # Vì sao không phải là "tầng 2,5": ba tầng M3 là thang hấp thụ TRỄ,
+            # còn vùng cấm là RÀNG BUỘC. Tàu bay đang bay vào vùng hoạt động thì
+            # phải vòng bất kể nó sớm hay muộn — xếp việc này vào thang trễ sẽ
+            # thành ra chiếc đúng giờ (trễ ≤ 90 s, rơi xuống tầng 1) cứ thế bay
+            # xuyên qua vùng, vì tầng 1 chỉ chỉnh `SPD`.
+            #
+            # Đặt SAU nhánh Orbit ở trên: vòng Orbit đã tự kiểm sổ vùng
+            # (`orbit._vong_sach_vung`) nên không cần chen vào giữa vòng.
+            if self._tranh_sua(t_sim, cs, tb, truc, ten_if, da_xu_ly):
+                continue
             if ctl.cho.dang_cho(cs):
                 self._vong_cho(
                     t_sim, cs, tb, ten_if, tre, thieu_nm, da_xu_ly
@@ -188,6 +229,105 @@ class TangDieuHanh:
             sep = cu_ly_nm(sau.lat, sau.lon, truoc.lat, truoc.lon)
             ra[sau.callsign] = max(0.0, yeu_cau + DEM_BAM_DUOI_NM - sep)
         return ra
+
+    # -- ràng buộc: tránh vùng quân sự / ổ mây ------------------------------
+
+    def _tranh_sua(
+        self,
+        t_sim: float,
+        cs: str,
+        tb: tv.TauBay,
+        truc: tv.TrucCHC,
+        ten_if: str,
+        da_xu_ly: set[str],
+    ) -> bool:
+        """Vector vòng tránh vùng đang hoạt động. True = đã nhận xử lý chiếc này.
+
+        Ba chỗ CỐ Ý không đụng tới, mỗi chỗ một lý do đã trả giá:
+
+        * **Đang trong vòng chờ** — đổi khu chờ khi vùng hoạt động là việc của
+          TẦNG 1 (`thay_the_fua`, do `holding_stack.chon_diem` thi hành); bẻ
+          hướng chiếc đang bay vòng chờ thì phá luôn vòng đó.
+        * **Trong :data:`KHONG_VECTOR_TRONG_NM` hoặc đã qua IF** — `DIRECT` nhập
+          lại sau IF kéo tàu bay NGƯỢC về phía IF, đã đo 3/7 chuyến bay vòng ra
+          91 NM phía Bắc trục. Vùng chắn ngay đoạn tiếp cận chót là lỗi THIẾT KẾ
+          KỊCH BẢN, không phải thứ vector chiến thuật sửa được.
+        * **`huong_an_toan` bác** — TC-20 đứng trên cả việc tránh vùng.
+
+        Ba trường hợp trên đều ghi `ghi_chu["tranh_sua_bo_qua"]` chứ không im
+        lặng: "biết mà không làm được" phải phân biệt được với "không có vùng".
+
+        Khi đã vòng, cờ `dang_vector` bật nên máy nhập lại mạch sẵn có
+        (`_nhap_lai_mach`) tự lo phần quay về — nhưng chỉ chạy khi hàm này đã
+        buông, tức khi mạch phía trước đã thông. Không cần logic "bao giờ hết
+        tránh" riêng.
+        """
+        ctl = self.ctl
+        g = getattr(ctl, "tranh_sua", None)
+        if g is None or ctl.cho.dang_cho(cs):
+            return False
+        chan = g.doan_bi_chan(tb)
+        if chan is None:
+            return False
+        den_lat, den_lon, ten_den = chan
+        st = ctl.tt(cs)
+        d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
+        if d_thr <= KHONG_VECTOR_TRONG_NM or tb.da_qua(ten_if):
+            st.ghi_chu["tranh_sua_bo_qua"] = (
+                f"mạch bị chặn tới {ten_den} nhưng đã trong {KHONG_VECTOR_TRONG_NM:g} NM"
+                f" hoặc qua {ten_if} — KHÔNG vector, xem lại thiết kế kịch bản"
+            )
+            return False
+
+        # TC-20 vào bằng BỘ LỌC HƯỚNG (`huong_an_toan` — nguồn duy nhất của luật
+        # này trong dự án), KHÔNG bằng phép kiểm vị trí `giu_phia_nam`: phép kiểm
+        # vị trí chặt hơn TC-20 thật và chặn nhầm ở ngoài khu vực tiếp cận ARR
+        # LT, nơi chính mạch công bố đã nằm phía Bắc trục (DOVIN: 18 NM Bắc).
+        # Lọc trong lúc dò thì không bao giờ chọn phải phương án sẽ bị bác.
+        pa = g.tranh_hinh_hoc(
+            tb, den_lat, den_lon, truc=truc, giu_phia_nam=False,
+            ten_nhap_lai=ten_den,
+            cho_phep_hdg=lambda h: ctl.huong_an_toan(truc, tb, h),
+        )
+        if pa is None:
+            kep = g.dau_cuoi_trong_vung
+            if kep:
+                # Lộ điểm của chính mạch bay nằm TRONG vùng — vector không gỡ
+                # được, phải hiệp đồng hoặc sửa kịch bản. Nói rõ đầu nào kẹt.
+                st.ghi_chu["tranh_sua_bo_qua"] = (
+                    f"lộ điểm {ten_den} hoặc vị trí hiện tại NẰM TRONG vùng "
+                    f"{'+'.join(kep.get('cuoi') or kep.get('dau') or [])} — xung đột "
+                    "mạch bay/vùng trời, vector không gỡ được"
+                )
+            else:
+                st.ghi_chu["tranh_sua_bo_qua"] = (
+                    f"mạch bị chặn tới {ten_den} nhưng không có vòng tránh một "
+                    "điểm nào vừa thoát vùng vừa qua được TC-20"
+                )
+            return False
+        # Nhãn theo LOẠI vùng chắn, không cứng `MIL_AVOID`: cùng bộ giải này
+        # tránh được cả ổ mây CB (đo 29/12: `ma_vung_chan=('CB-T',)`), và nhãn
+        # sai thì ATWI đếm vào `MILITARY_COORD` thay vì `WEATHER_DEVIATION` —
+        # hỏng im lặng, không ai thấy.
+        _so = getattr(ctl, "vung_nguy_hiem", None)
+        _loai = loai_vung_chan(_so, getattr(pa, "ma_vung_chan", ()))
+        _nhan = nhan_cua(_so, getattr(pa, "ma_vung_chan", ()))
+        _tien_to = "M3-CB" if _loai == "CB" else "M3-SUA"
+        if ctl.dat_hdg(t_sim, cs, pa.hdg_deg, f"{_tien_to} {pa.ly_do}", nhan=_nhan):
+            st.dang_vector = True
+            st.t_vector_s = t_sim
+            st.ghi_chu.pop("tranh_sua_bo_qua", None)
+            st.ghi_chu["tranh_sua"] = {
+                "vung": list(pa.ma_vung_chan),
+                "den": ten_den,
+                "them_nm": round(pa.them_nm, 2),
+            }
+            da_xu_ly.add(cs)
+            return True
+        # Hysteresis `dat_hdg` nuốt lệnh (hướng gần y hệt lần trước) — vẫn coi là
+        # ĐÃ NHẬN xử lý, nếu không thì tầng trễ sẽ chen một `SPD`/`DIRECT` vào
+        # giữa lúc đang vòng tránh và kéo tàu bay trở lại vùng.
+        return bool(st.dang_vector)
 
     # -- tầng 1: tốc độ ----------------------------------------------------
 

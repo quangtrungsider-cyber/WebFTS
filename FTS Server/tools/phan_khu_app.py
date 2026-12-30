@@ -286,16 +286,35 @@ class PhanKhuVVTS:
 # ===========================================================================
 # LUOT TIEN XU LY — nhan phan khu cho TUNG MAU cua ca ngay
 # ===========================================================================
+#: Nguon toa do diem quy chieu san bay (ARP) cho phep cat phan khu.
+GLOB_ARP = "FTS Server/data/aixm/**/normalized/aerodromes.json"
+
+
+class ThieuARP(RuntimeError):
+    """Khong co toa do ARP cua VVTS/VVNB nen khong cat phan khu duoc.
+
+    Tach ra thanh ngoai le RIENG de ben goi phan biet duoc "thieu du lieu dau
+    vao" voi "tinh sai" — hai viec khac nhau va phai bao khac nhau. Truoc
+    29/12/2026 cho nay nem `KeyError: 'VVTS'` tran, khong noi thieu tep gi va
+    lay o dau; lat mac dinh `--tach-phan-khu-app` sang BAT lam no lo ra ngay.
+    """
+
+
 def _arp_tu_aixm() -> dict[str, tuple[float, float]]:
     import glob
     ra = {}
-    for f in glob.glob(str(GOC / "FTS Server/data/aixm/**/normalized/aerodromes.json"),
-                       recursive=True):
+    for f in glob.glob(str(GOC / GLOB_ARP), recursive=True):
         for x in json.loads(Path(f).read_text(encoding="utf-8")):
             ma = x.get("icao") or x.get("designator")
             if ma in ("VVNB", "VVTS") and x.get("lat") is not None:
                 ra[ma] = (float(x["lat"]), float(x["lon"]))
     return ra
+
+
+def kiem_arp() -> list[str]:
+    """ICAO nao THIEU toa do ARP. Rong = du dieu kien cat phan khu."""
+    arp = _arp_tu_aixm()
+    return [ma for ma in ("VVTS", "VVNB") if ma not in arp]
 
 
 def nhan_phan_khu_ca_ngay(track: dict, qt: dict, *, goc_utc_gio: float = 0.0
@@ -330,6 +349,12 @@ def nhan_phan_khu_ca_ngay(track: dict, qt: dict, *, goc_utc_gio: float = 0.0
       PLC cua TMC an theo mau TMC, PLC cua ARR an theo mau ARR.
     """
     arp = _arp_tu_aixm()
+    thieu = [ma for ma in ("VVTS", "VVNB") if ma not in arp]
+    if thieu:
+        raise ThieuARP(
+            f"khong co toa do ARP cua {', '.join(thieu)} nen khong cat duoc "
+            f"phan khu TMC/ARR. Nguon: {GLOB_ARP} (khong nam trong git). Sinh "
+            f"lai bo AIXM, hoac chay voi --khong-tach-phan-khu-app.")
     nb, ts, suy = PhanKhuVVNB(qt), PhanKhuVVTS(qt), SuyHuongCHC(qt)
 
     # --- Tan Son Nhat: chot cau hinh duong CHC cho ca ngay ----------------
