@@ -267,12 +267,17 @@ export function taoHangEngine(): HTMLElement {
     // kênh phản hồi nào để biết chắc.
     phuHieu.title = 'Trạng thái đã gửi xuống engine. Phản hồi thật nằm ở Console.';
     // Ở RULE_ONLY phải nói rõ PHẠM VI, nếu không "bật rồi mà vẫn đâm vào mây"
-    // lại bị quy cho bộ tránh hỏng. Đo 30/12/2026: lớp tránh nằm trong vòng M3
-    // và chỉ quét tàu ĐẾN sân đang bật, còn ngoài 12 NM — tàu quá cảnh và tàu
-    // ĐI bay vào mây KHÔNG được vòng tránh.
+    // lại bị quy cho bộ tránh hỏng.
+    //
+    // Câu này ĐÃ ĐỔI: tới 30/12/2026 chỉ tàu ĐẾN mới được vòng tránh, nay tàu
+    // ĐI và quá cảnh cũng được (`transit_avoid.py`). Hai cổng chặn còn lại là
+    // thật và phải nói ra, vì chúng tạo đúng cái vẻ ngoài "không tránh": dưới
+    // 3000 ft và trong 12 NM thì KHÔNG bẻ hướng — bẻ hướng một chiếc vừa rời
+    // đường CHC nguy hiểm hơn là để nó xuyên rìa ổ mây.
     ghiChu.textContent = tt.cheDo === 'RULE_ONLY'
-      ? `Chỉ tàu ĐẾN ${tt.sanBay} và còn ngoài 12 NM mới được vòng tránh. `
-        + 'Tàu quá cảnh và tàu ĐI thì không.'
+      ? `Tàu ĐẾN ${tt.sanBay}, tàu ĐI và quá cảnh đều vòng tránh. `
+        + 'Không bẻ hướng khi dưới 3000 ft hoặc trong 12 NM, và khi bay trên '
+        + 'trần / dưới sàn vùng.'
       : m.canhBao;
     ghiChu.style.color = tt.cheDo === 'SHADOW' ? '#fbbf24' : '#94a3b8';
   }

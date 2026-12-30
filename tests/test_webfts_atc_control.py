@@ -160,12 +160,18 @@ DTM = os.environ.get("DTM", "")
 SAN = os.environ.get("SAN", "VVLT")
 FUA = os.environ.get("FUA", "")
 VUNG = os.environ.get("VUNG", "")
+# Lo lenh stack THEM VAO, dang JSON: [[lenh tick 1], [lenh tick 2], ...]. Lo thu
+# i phat o t >= 3.2 + i, tuc MOI LO MOT TICK — `CRE` va `ADDWPT` cua cung mot
+# chiec KHONG duoc gop: `bs.stack.stack` chi xep hang. Dung de them tau bay DI /
+# QUA CANH vao mot kich ban san co thay vi phai sinh them tep `.scn`.
+THEM = json.loads(os.environ.get("THEM", "[]") or "[]")
 import bluesky.plugins.webfts_atc as pkg0
 
 bs.init(mode="sim", detached=True)
 bs.stack.stack("IC " + os.environ["SCN"])
 bs.sim.op()
 da_ghi_de = da_nap = da_fua = False
+so_lo_da_them = 0
 mau, nl, loi = {}, 0.0, ""
 # Theo doi trang thai lo trinh cua MOT tau bay. Tat mac dinh: bat bang bien moi
 # truong DOI_WP=<callsign>. Dat trong CHINH vong lay mau nay thay vi dung mot
@@ -205,19 +211,37 @@ while bs.sim.simt < T_END:
         da_fua = True
         for _z in [z for z in FUA.split(",") if z]:
             bs.stack.stack("VATC_FUA %s,ON" % _z)
-        # VUNG DAT TAY "lat,lon,ban_kinh_nm" — do thang vao so vung nguy hiem.
+        # VUNG DAT TAY — do thang vao so vung nguy hiem.
         # Vi sao phai co: KHONG mot vung P/R/D nao trong kho cat mach DOVIN cua
         # kich ban nay (da do: VVR19 gan nhat con cach 7,6 NM), nen bat mot vung
         # that KHONG kiem duoc lop tranh. Day la do ket noi M3 <-> bo giai, con
         # hinh hoc da co bai kiem rieng tren da giac VVD32 that.
+        # DANG: "lat,lon,ban_kinh_nm[,loai[,tran_fl[,san_ft]]]".
+        # Ba truong dau la dang CU va giu nguyen hanh vi cu (PRD, tran FL400,
+        # san 0 ft). Bon truong tro len de kiem dai cao do that: ma vung doi
+        # theo LOAI (`CB-TEST` / `TEST01`) vi `them_cb` suy hang P/R/D tu ma, va
+        # nhan nhat ky (`WX_AVOID` / `MIL_AVOID`) suy tu `loai`.
         if VUNG:
-            _la, _lo, _r = (float(x) for x in VUNG.split(","))
+            _p = VUNG.split(",")
+            _la, _lo, _r = (float(x) for x in _p[:3])
+            _loai = (_p[3].strip().upper() if len(_p) > 3 and _p[3].strip()
+                     else "PRD")
+            _tran = float(_p[4]) if len(_p) > 4 and _p[4].strip() else 400.0
+            _san = float(_p[5]) if len(_p) > 5 and _p[5].strip() else 0.0
             _e = pkg0.WebftsAtc.instance()
             if _e is not None and _e.controller is not None:
                 _e.controller.vung_nguy_hiem.them_cb(
-                    "TEST01", _la, _lo, _r, tran_fl=400.0, san_ft=0.0, t_sim=t,
-                    loai="PRD",
+                    "CB-TEST" if _loai == "CB" else "TEST01",
+                    _la, _lo, _r, tran_fl=_tran, san_ft=_san, t_sim=t,
+                    loai=_loai,
                 )
+    # LO LENH THEM VAO — MOI LO MOT TICK. Dem theo SO LO DA PHAT chu khong theo
+    # `int(t)`: voi DTMULT > 1 thi `t` nhay hon 1 moi buoc nen chia theo thoi
+    # gian se bo qua lo o giua.
+    if so_lo_da_them < len(THEM) and t >= 3.2 + so_lo_da_them:
+        for _c in THEM[so_lo_da_them]:
+            bs.stack.stack(_c)
+        so_lo_da_them += 1
     if t >= nl:
         nl += 1.0
         for i, a in enumerate(bs.traf.id):
@@ -257,6 +281,7 @@ while bs.sim.simt < T_END:
                 wp_cuoi["t_xoa"] = round(t, 2)
 
 import bluesky.plugins.webfts_atc as pkg
+from bluesky.traffic.route import Route
 e = pkg.WebftsAtc.instance()
 # Plugin khong nap duoc thi VAN ghi vet: thieu tep vet thi `_chay` chi bao
 # "khong sinh vet" mà giau mat nguyen nhan — da mat mot luot chay vi chuyen do.
@@ -279,6 +304,17 @@ json.dump({
                    if e and e.controller else {}),
     "wp_vet": wp_vet[-40:],
     "wp_cuoi": wp_cuoi,
+    # Bo dem cua lop tranh vung NGOAI luong den. Chi de giai trinh "co chay hay
+    # khong" — ket luan ve hanh vi van do tu `mau`.
+    "tranh_di": ({"so_lan_tranh": e.controller.tranh_di.so_lan_tranh,
+                  "so_lan_nhap_lai": e.controller.tranh_di.so_lan_nhap_lai,
+                  "dang_tranh": sorted(e.controller.tranh_di._dang_tranh)}
+                 if e and e.controller else {}),
+    # Mach bay (ten lo diem) cua tung tau bay o giay CUOI. Thieu cai nay thi
+    # "chiec nay khong phai ARR" chi la loi khang dinh suong.
+    "mach_cuoi": {a: list(Route._routes[a].wpname)
+                  for a in bs.traf.id if Route._routes.get(a) is not None}
+    if bs.traf.id else {},
 }, open(os.environ["OUT"], "w", encoding="utf-8"), ensure_ascii=False)
 """
 
@@ -294,6 +330,7 @@ def _chay(
     san: str = "VVLT",
     fua: str = "",
     vung: str = "",
+    them: list[list[str]] | None = None,
 ) -> dict:
     out = os.path.join(tmp, f"vet_{ten}.json")
     env = {
@@ -309,6 +346,8 @@ def _chay(
         "SAN": san,
         "FUA": fua,
         "VUNG": vung,
+        # Lô lệnh thêm vào, mỗi lô một tick. Xem ghi chú ở `THEM` trong `_MA_CHAY`.
+        "THEM": json.dumps(them or []),
         "PYTHONUTF8": "1",
         "PYTHONIOENCODING": "utf-8",
     }
@@ -1083,3 +1122,240 @@ def test_sua_tat_vung_thi_khong_co_lenh_tranh(chinh):
     lớp tránh tự ý can thiệp khi người dùng chưa bật gì.
     """
     assert not [b for b in chinh["ban_ghi"] if b.get("nhan") == "MIL_AVOID"]
+
+# ===========================================================================
+# TRÁNH VÙNG CHO TÀU BAY **ĐI** VÀ **QUÁ CẢNH** (`transit_avoid`)
+#
+# Vòng M1–M5 chỉ chạy trên tập do `chon_arr_cua` lọc ra (phải có IF của đầu CHC
+# đang dùng trên mạch bay), nên trước 30/12/2026 tàu ĐI và tàu QUÁ CẢNH **không
+# hề** được xét tránh ổ mây hay vùng P/R/D. Phần này đo lớp bù vào chỗ đó.
+#
+# KỊCH BẢN NỀN ĐỔI SANG `VVLT-2CHUYEN-23R23L`, VÀ VÌ SAO: nó có một chuyến ĐI
+# THẬT bay SID PTH 9M (`HVN1231`: LT23LLO → LT800 → LT801 → LOVBA → PTH) bên
+# cạnh một chuyến ĐẾN. `VVLT-V41-STRESS-DOVIN-CONGESTION` chỉ có ARR, nên trên
+# đó mọi "tàu ĐI" đều phải là tàu dựng tay — mà một bộ tránh chạy đúng trên tàu
+# dựng tay rồi hỏng trên SID thật thì chính là thứ cần bắt.
+#
+# HAI TÀU QUÁ CẢNH TIÊM VÀO (không có trong kịch bản nền nào): bay Đông → Tây
+# cắt ngang ổ mây, một chiếc TRONG dải cao của ổ mây và một chiếc TRÊN TRẦN. Cặp
+# này mới trả lời được câu "dải cao độ có được tôn trọng không" — thiếu chiếc
+# trên trần thì "đã tránh" và "tránh thừa mọi tầng" nhìn y hệt nhau.
+#
+# Ổ MÂY ĐẶT TẠI 2/3 CHẶNG LOVBA→PTH, KHÔNG PHẢI TÙY TIỆN. Ba ràng buộc cùng lúc:
+#  1. Cách MỌI điểm trên mạch ARR (LTENTRY→UNVOR→TEGAR→LT752→RW23R) ≥ 23 NM, tức
+#     ngoài bán kính + biên đệm 13 NM — nhờ vậy chuyến ĐẾN không bị đụng tới và
+#     phép đối chứng "không hồi quy tàu đến" mới có nghĩa.
+#  2. Cách ngưỡng 23R 46,7 NM > `transit_avoid.BAN_KINH_TC20_NM` (40 NM) nên
+#     nằm NGOÀI khu vực tiếp cận — bộ lọc hướng TC-20 không tham gia, và kết quả
+#     không phụ thuộc vào việc tàu bay có đang ở trong/ngoài 40 NM ở từng giây.
+#  3. ĐÍCH nhập lại (PTH) cách tâm 16,1 NM > 13 NM. Nếu đặt gần hơn thì chính lộ
+#     điểm đích nằm trong vùng, bộ giải ghi `tranh_di_bo_qua` rồi bỏ qua — đã tự
+#     bẫy mình đúng kiểu đó ba lần.
+# ===========================================================================
+
+TEN_KICH_BAN_DI = "Kich_ban_TSN-LT_NEW/VVLT-2CHUYEN-23R23L"
+
+#: 2/3 chặng LOVBA (10,4806; 107,3904) → PTH (10,9281; 108,0719) của SID PTH 9M.
+_CB_TAM = (10.779, 107.845)
+_CB_BAN_KINH_NM = 8.0
+#: `them_cb` lấy biên đệm mặc định `hazard_manager.BUFFER_CB_NM` = 5 NM.
+_CB_BIEN_DEM_NM = 5.0
+_CB_NGUONG_NM = _CB_BAN_KINH_NM + _CB_BIEN_DEM_NM
+#: Dải cao của ổ mây: sàn 2000 ft, trần FL250. Phải KHAI RÕ chứ không dùng mặc
+#: định FL380 — bài `test_tranh_di_tren_tran_khong_bi_be_huong` cần một chiếc bay
+#: TRÊN trần, mà FL380 thì không loại tàu bay nào trong kho lên nổi.
+_CB_TRAN_FL = 250.0
+_CB_SAN_FT = 2000.0
+
+#: Đủ dài để chuyến ĐI thật đi hết SID: nó nhận lệnh tránh lúc t≈1071 s, cắt lại
+#: vào mạch lúc t≈1660 s và lướt sát mép biên đệm lúc t≈1842 s. Cắt ngắn hơn thì
+#: phép đo cự ly nhỏ nhất đọc phải đoạn CHƯA tới chỗ sát nhất.
+_DI_T_KET_THUC_S = 2000.0
+
+#: Hai tàu QUÁ CẢNH tiêm vào, mỗi lô một tick (xem `THEM` trong `_MA_CHAY`).
+#: Cả hai bay dọc vĩ tuyến cắt ngang ổ mây; khác nhau ĐÚNG một thứ là mực bay.
+#: `VTX9004` ở vĩ độ 10,879 — cách tâm 6,0 NM theo phương ngang, tức **nằm
+#: trong** bán kính + biên đệm 13 NM. Dải cao bị bỏ qua thì nó CHẮC CHẮN bị bẻ.
+_DI_THEM = [
+    ["CRE VTX9001,A320,10.779,109.30,270,20000,280"],
+    ["ADDWPT VTX9001,10.779,107.30,20000,280", "LNAV VTX9001 ON"],
+    ["CRE VTX9004,A359,10.879,109.30,270,30000,260"],
+    ["ADDWPT VTX9004,10.879,107.30,30000,260", "LNAV VTX9004 ON"],
+]
+
+#: Chuyến ĐẾN của kịch bản nền — mốc đối chứng "không hồi quy".
+_DI_TAU_DEN = "HVN1230"
+#: Chuyến ĐI THẬT trên SID PTH 9M.
+_DI_TAU_DI = "HVN1231"
+#: Chuyến quá cảnh TRONG dải cao / TRÊN trần ổ mây.
+_DI_QUA_CANH = "VTX9001"
+_DI_TREN_TRAN = "VTX9004"
+
+#: Lộ điểm CUỐI của mạch từng chiếc. Dùng để đo "có bay hết mạch không" thay vì
+#: "có kẹt ở hướng vector không" — xem `test_tranh_di_khong_ket_o_huong_vector`.
+_DI_DIEM_CUOI = {
+    _DI_TAU_DI: (10.9280556, 108.0719444),      # PTH, DEFWPT của kịch bản
+    _DI_QUA_CANH: (10.779, 107.30),
+    _DI_TREN_TRAN: (10.879, 107.30),
+}
+
+
+@pytest.fixture(scope="session")
+def vet_di(tmp_path_factory) -> dict:
+    """Hai lượt: có ổ mây trên mạch tàu ĐI/quá cảnh, và đối chứng không ổ mây."""
+    tmp = str(tmp_path_factory.mktemp("vatc_di"))
+    vung = (f"{_CB_TAM[0]},{_CB_TAM[1]},{_CB_BAN_KINH_NM},CB,"
+            f"{_CB_TRAN_FL},{_CB_SAN_FT}")
+    chung = {"mode": "RULE_ONLY", "dtmult": "1", "t_end": _DI_T_KET_THUC_S,
+             "scn": TEN_KICH_BAN_DI, "them": _DI_THEM}
+    return {
+        "co_may": _chay(tmp, "di_co_may", vung=vung, **chung),
+        "doi_chung": _chay(tmp, "di_doi_chung", **chung),
+    }
+
+
+def _cu_ly_nho_nhat_toi_may(vet_mot_luot: dict) -> dict:
+    return {
+        cs: min(cu_ly(_CB_TAM, (m[1], m[2])) for m in ms)
+        for cs, ms in vet_mot_luot["mau"].items()
+    }
+
+
+def test_tranh_di_doi_chung_that_su_xuyen_qua_o_may(vet_di):
+    """ĐIỀU KIỆN CẦN: không có ổ mây thì tàu ĐI và tàu quá cảnh BAY XUYÊN qua đó.
+
+    Thiếu bài này thì mọi bài dưới có thể ĐẠT một cách vô nghĩa — vì mạch bay vốn
+    đã không đi qua chỗ ấy.
+    """
+    d = _cu_ly_nho_nhat_toi_may(vet_di["doi_chung"])
+    for cs in (_DI_TAU_DI, _DI_QUA_CANH):
+        assert d.get(cs, 1e9) < _CB_BAN_KINH_NM, (
+            f"{cs} không đi qua chỗ đặt ổ mây (gần nhất {d.get(cs, -1):.2f} NM) "
+            "— kịch bản đo sai chỗ"
+        )
+
+
+def test_tranh_di_tau_di_va_qua_canh_tranh_duoc(vet_di):
+    """Bật ổ mây thì tàu ĐI và tàu quá cảnh phải ra NGOÀI bán kính + biên đệm."""
+    d = _cu_ly_nho_nhat_toi_may(vet_di["co_may"])
+    vi_pham = {
+        cs: round(d.get(cs, -1.0), 2)
+        for cs in (_DI_TAU_DI, _DI_QUA_CANH)
+        if d.get(cs, 0.0) < _CB_NGUONG_NM
+    }
+    assert not vi_pham, f"còn chuyến vào trong {_CB_NGUONG_NM:g} NM: {vi_pham}"
+
+
+def test_tranh_di_tren_tran_khong_bi_be_huong(vet_di):
+    """Chiếc bay TRÊN TRẦN ổ mây phải KHÔNG bị đụng tới — dải cao độ có hiệu lực.
+
+    Nó nằm trong bán kính + biên đệm theo phương NGANG (6,0 NM so với ngưỡng
+    13 NM) nên nếu `prd_limits.GioiHanCao.chua_do_cao` bị bỏ qua thì chắc chắn bị
+    bẻ hướng. Phép kiểm mạnh nhất có thể: vết phải **trùng khít tuyệt đối** với
+    lượt không có ổ mây.
+    """
+    a = vet_di["co_may"]["mau"].get(_DI_TREN_TRAN)
+    b = vet_di["doi_chung"]["mau"].get(_DI_TREN_TRAN)
+    assert a and b, f"{_DI_TREN_TRAN} không có trong vết"
+    assert a == b, "chiếc trên trần ổ mây bị bẻ hướng — dải cao độ không hiệu lực"
+    assert min(cu_ly(_CB_TAM, (m[1], m[2])) for m in a) < _CB_NGUONG_NM, (
+        "chiếc 'trên trần' lại không hề bay vào trong biên đệm — phép kiểm vô nghĩa"
+    )
+    assert not [
+        x for x in vet_di["co_may"]["ban_ghi"] if x["callsign"] == _DI_TREN_TRAN
+    ], f"{_DI_TREN_TRAN} nhận huấn lệnh trong khi nó bay trên trần ổ mây"
+
+
+def test_tranh_di_co_huan_lenh_dung_nhan(vet_di):
+    """Huấn lệnh tránh phải là `HDG`, mang nhãn `WX_AVOID`, và đã xuống engine."""
+    bg = vet_di["co_may"]["ban_ghi"]
+    wx = [b for b in bg if b.get("nhan") == "WX_AVOID" and b["lenh"] == "HDG"]
+    assert wx, f"không có huấn lệnh HDG nào mang nhãn WX_AVOID: {bg}"
+    assert all(b["da_phat"] for b in wx), "RULE_ONLY mà lệnh không xuống engine"
+    assert {b["callsign"] for b in wx} == {_DI_TAU_DI, _DI_QUA_CANH}, (
+        f"sai tập chuyến bị vector: {sorted({b['callsign'] for b in wx})}"
+    )
+    for b in wx:
+        # Từ khoá ATWI phải là của THỜI TIẾT. `MIL` không có `\b` trong regex của
+        # `atwi_analyzer` nên "MILES" bị ăn luôn — cấm ghi cự ly bằng chữ đó.
+        assert "WX" in b["ly_do"], f"lý do thiếu từ khoá WX: {b['ly_do']}"
+        assert "MILES" not in b["ly_do"].upper(), b["ly_do"]
+        assert "SUA" not in b["ly_do"].upper(), (
+            f"tránh MÂY mà lý do mang từ khoá quân sự: {b['ly_do']}"
+        )
+
+
+def test_tranh_di_khong_ping_pong(vet_di):
+    """Mỗi chiếc chỉ được một ít lệnh, không giật qua giật lại mỗi tick.
+
+    Đo được 30/12/2026: ĐÚNG 1 lệnh `HDG` mỗi chiếc trên cả lượt chạy 2000 s.
+    Biên 3 là chỗ nới cho sai số hình học, không phải mức kỳ vọng.
+    """
+    bg = vet_di["co_may"]["ban_ghi"]
+    for cs in (_DI_TAU_DI, _DI_QUA_CANH):
+        hdg = [b for b in bg if b["callsign"] == cs and b["lenh"] == "HDG"]
+        assert 1 <= len(hdg) <= 3, f"{cs} nhận {len(hdg)} lệnh HDG: {hdg}"
+
+
+def test_tranh_di_nhap_lai_mach_het(vet_di):
+    """Mọi đợt vòng tránh phải KẾT THÚC — không chiếc nào còn treo ở cuối lượt."""
+    td = vet_di["co_may"].get("tranh_di") or {}
+    assert td.get("so_lan_tranh", 0) >= 2, td
+    assert td.get("so_lan_nhap_lai") == td.get("so_lan_tranh"), (
+        f"còn đợt vòng tránh chưa nhập lại mạch: {td}"
+    )
+    assert not td.get("dang_tranh"), f"còn chiếc đang treo ở hướng vector: {td}"
+
+
+def test_tranh_di_khong_ket_o_huong_vector(vet_di):
+    """Vòng tránh xong phải bay HẾT mạch, không giữ hướng vector bay ra ngoài.
+
+    ĐÂY LÀ BÀI CHO MỘT LỖI ĐÃ ĐO, không phải lo xa. Bản đầu chỉ có một đường ra
+    (`LNAV ON` khi cả phần mạch phía trước đã thông) và chặng bị chặn nằm GIỮA
+    hai lộ điểm (`LOVBA → PTH`) thì không vector nào gỡ được — `HVN1231` giữ
+    nguyên `HDG 051` tới hết lượt, trôi từ 18,5 NM ra 63 NM khỏi ổ mây. Đo bằng
+    cự ly từ mẫu CUỐI tới lộ điểm cuối của chính mạch bay, không bằng biến nội bộ.
+    """
+    xa = {}
+    for cs, dich in _DI_DIEM_CUOI.items():
+        ms = vet_di["co_may"]["mau"].get(cs)
+        assert ms, f"{cs} không có trong vết"
+        d = cu_ly(dich, (ms[-1][1], ms[-1][2]))
+        if d > 2.0:
+            xa[cs] = f"{d:.1f} NM khỏi lộ điểm cuối @t={ms[-1][0]:.0f}"
+    assert not xa, f"chuyến không bay hết mạch sau khi vòng tránh: {xa}"
+
+
+def test_tranh_di_khong_hoi_quy_tau_den(vet_di):
+    """Chuyến ĐẾN phải KHÔNG đổi một ly nào — lớp mới chỉ đụng ngoài luồng đến.
+
+    So vết trùng khít TUYỆT ĐỐI, không so theo dung sai: ổ mây đặt cách mạch ARR
+    ≥ 23 NM nên bất kỳ sai khác nào cũng là lớp mới đã chen vào chỗ không phải
+    của nó.
+    """
+    a = vet_di["co_may"]["mau"].get(_DI_TAU_DEN)
+    b = vet_di["doi_chung"]["mau"].get(_DI_TAU_DEN)
+    assert a and b, f"{_DI_TAU_DEN} không có trong vết"
+    assert a == b, "vết chuyến ĐẾN đổi khi bật ổ mây ngoài khu vực của nó"
+    assert not [
+        x for x in vet_di["co_may"]["ban_ghi"] if x["callsign"] == _DI_TAU_DEN
+    ], "chuyến ĐẾN nhận huấn lệnh từ lớp tránh ngoài luồng đến"
+
+
+def test_tranh_di_khong_lam_mat_tau_bay(vet_di):
+    """Lớp tránh không được làm tàu bay biến mất — bẫy `swlastwp` đã biết.
+
+    Đường ra số 2 phát `DIRECT`, đúng loại lệnh đã từng làm tàu bay lành lặn bị
+    engine xoá giữa đường, nên bài này không thừa.
+    """
+    a = set(vet_di["doi_chung"]["mau"])
+    b = set(vet_di["co_may"]["mau"])
+    assert a == b, f"lệch danh sách tàu bay: thiếu {a - b}, thừa {b - a}"
+    assert not vet_di["co_may"]["loi"], vet_di["co_may"]["loi"]
+
+
+def test_tranh_di_tat_vung_thi_khong_co_lenh_nao(vet_di):
+    """Không ổ mây nào bật thì lớp mới phải IM LẶNG tuyệt đối (giữ opt-in)."""
+    dc = vet_di["doi_chung"]
+    assert not dc["ban_ghi"], f"có huấn lệnh trong lượt không vùng: {dc['ban_ghi']}"
+    assert (dc.get("tranh_di") or {}).get("so_lan_tranh", 0) == 0
