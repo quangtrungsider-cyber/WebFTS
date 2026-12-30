@@ -147,6 +147,10 @@ export function setPrdActiveZones(
 ): void {
   const fillId = `${PRD_SOURCE_ID}-fill`;
   const lineId = `${PRD_SOURCE_ID}-line`;
+  // Lớp NHÃN là lớp thứ ba, tách khỏi tô và viền (`addSourceAndLayers` dựng
+  // `${src.id}-label` kiểu symbol). Bỏ sót nó thì hình 85 vùng kia tắt nhưng
+  // TÊN vẫn nằm đầy bản đồ — đã dính đúng vậy 30/12/2026.
+  const labelId = `${PRD_SOURCE_ID}-label`;
   if (!map.getLayer(fillId)) return;
   // `chiVungDangBat` = ẩn HẲN các vùng không bật (độ mờ 0) thay vì vẽ nhạt.
   //
@@ -162,6 +166,9 @@ export function setPrdActiveZones(
       if (map.getLayer(lineId)) {
         map.setPaintProperty(lineId, "line-width", chiVungDangBat ? 0 : 1.8);
       }
+      if (map.getLayer(labelId)) {
+        map.setPaintProperty(labelId, "text-opacity", chiVungDangBat ? 0 : 1);
+      }
       return;
     }
     map.setPaintProperty(fillId, "fill-opacity", [
@@ -170,6 +177,11 @@ export function setPrdActiveZones(
     if (map.getLayer(lineId)) {
       map.setPaintProperty(lineId, "line-width", [
         "case", ["in", ["get", "name"], ["literal", zones]], 3.0, netKhac
+      ] as unknown as maplibregl.DataDrivenPropertyValueSpecification<number>);
+    }
+    if (map.getLayer(labelId)) {
+      map.setPaintProperty(labelId, "text-opacity", [
+        "case", ["in", ["get", "name"], ["literal", zones]], 1, chiVungDangBat ? 0 : 1
       ] as unknown as maplibregl.DataDrivenPropertyValueSpecification<number>);
     }
   } catch (e) {
