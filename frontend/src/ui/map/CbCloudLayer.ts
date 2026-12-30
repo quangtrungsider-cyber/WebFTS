@@ -52,6 +52,7 @@ const STORAGE_KEY = "webfts_cb_clouds";
 
 interface OMay {
   ma: string;
+  /** Vị trí HIỆN TẠI (đã tính trôi). Dùng để vẽ. */
   lat: number;
   lon: number;
   banKinhNm: number;
@@ -59,6 +60,46 @@ interface OMay {
   sanFt: number;
   demNm: number;
   mucDo: string;
+  /** Gió trôi: hướng ổ mây ĐI TỚI (độ) và tốc độ (kt). 0 = đứng yên. */
+  troiHuongDeg?: number;
+  troiKt?: number;
+  /** Mốc tính trôi: tâm gốc + thời điểm sim đặt mốc. */
+  gocLat?: number;
+  gocLon?: number;
+  tGocS?: number;
+}
+
+/** Một độ vĩ ≈ 60 NM — cùng hằng số với `hazard_manager.NM_MOI_DO_VI`. */
+const NM_MOI_DO_VI = 60.0;
+
+/**
+ * Vị trí ổ mây tại `tSim`, tính theo DẠNG ĐÓNG từ mốc.
+ *
+ * Phải trùng `hazard_manager.cap_nhat_troi()` từng chữ: cả hai cùng tính
+ * `tâm_gốc + vận_tốc × (t_sim − t_mốc)` nên **không bên nào tích luỹ sai số** và
+ * bản đồ luôn chỉ đúng chỗ engine đang xét. Nếu một bên cộng dồn mỗi khung hình
+ * thì hai bên trôi dần ra xa nhau mà chẳng ai báo lỗi gì.
+ */
+function viTriTai(o: OMay, tSim: number): { lat: number; lon: number } {
+  const kt = o.troiKt ?? 0;
+  if (kt <= 0 || o.gocLat === undefined || o.gocLon === undefined) {
+    return { lat: o.lat, lon: o.lon };
+  }
+  const gio = Math.max(0, tSim - (o.tGocS ?? 0)) / 3600;
+  const nm = kt * gio;
+  const rad = ((o.troiHuongDeg ?? 0) * Math.PI) / 180;
+  const k = Math.cos((o.gocLat * Math.PI) / 180) || 1e-9;
+  return {
+    lat: o.gocLat + (nm * Math.cos(rad)) / NM_MOI_DO_VI,
+    lon: o.gocLon + (nm * Math.sin(rad)) / NM_MOI_DO_VI / k,
+  };
+}
+
+/** Thời gian mô phỏng hiện tại, hoặc `null` nếu chưa nối engine. */
+function laySimT(): number | null {
+  const sm = window.app?.getStateManager?.();
+  const t = sm?.getSimulationTime?.();
+  return typeof t === "number" ? t : null;
 }
 
 let map: maplibregl.Map | null = null;
@@ -227,6 +268,12 @@ function tha(): void {
   map.getCanvas().style.cursor = "";
   const o = danhSach.find(x => x.ma === ma);
   if (!o) return;
+  // Dời tay thì ĐẶT LẠI mốc trôi về chỗ vừa thả — khớp `VATC_CB_MOVE` phía
+  // engine (nó dựng lại vùng nên mốc cũng về vị trí mới). Không đặt lại thì
+  // nhịp trôi kế tiếp kéo ổ mây ngược về quỹ đạo cũ, tức vừa thả đã nhảy đi.
+  o.gocLat = o.lat;
+  o.gocLon = o.lon;
+  o.tGocS = laySimT() ?? 0;
   luu();
   ve();
   // Một lệnh DUY NHẤT cho cả thao tác kéo, phát lúc THẢ.
@@ -241,6 +288,63 @@ export function installCbCloudLayer(m: maplibregl.Map): void {
   map = m;
   doc();
   ve();
+  batNhipTroi();
+}
+
+/** Chu kỳ vẽ lại ổ mây đang trôi (ms thực). */
+const NHIP_TROI_MS = 1000;
+let nhipTroi: number | null = null;
+
+/**
+ * Vòng vẽ lại ổ mây đang trôi.
+ *
+ * Nhịp 1 s THỰC chỉ quyết định độ mượt của hình, KHÔNG quyết định ổ mây ở đâu:
+ * vị trí luôn tính lại từ `t_sim` theo dạng đóng. Nhờ vậy ở `DTMULT 20` ổ mây
+ * vẫn đi đúng quãng đường của 20 giây sim mỗi khung, và tab bị treo/ẩn một lúc
+ * rồi quay lại thì nó nhảy tới đúng chỗ chứ không bị tụt lại.
+ */
+function batNhipTroi(): void {
+  if (nhipTroi !== null) return;
+  nhipTroi = window.setInterval(() => {
+    if (!map || danhSach.every(o => (o.troiKt ?? 0) <= 0)) return;
+    const t = laySimT();
+    if (t === null) return;
+    let doi = false;
+    danhSach.forEach(o => {
+      if ((o.troiKt ?? 0) <= 0) return;
+      const p = viTriTai(o, t);
+      if (p.lat !== o.lat || p.lon !== o.lon) {
+        o.lat = p.lat;
+        o.lon = p.lon;
+        doi = true;
+      }
+    });
+    // KHÔNG `luu()` mỗi nhịp: ghi localStorage mỗi giây là phí, và vị trí luôn
+    // dựng lại được từ mốc nên không có gì để mất khi tải lại trang.
+    if (doi) ve();
+  }, NHIP_TROI_MS);
+}
+
+/**
+ * Đặt gió trôi cho một ổ mây (hoặc tất cả khi `ma = "ALL"`).
+ *
+ * Đặt lại MỐC về vị trí hiện tại — y như `hazard_manager.dat_gio`. Giữ mốc cũ
+ * thì quãng đã đi bị tính lại bằng vận tốc mới và ổ mây nhảy sang chỗ khác.
+ */
+export function datGio(ma: string, huongDeg: number, tocKt: number): void {
+  const t = laySimT() ?? 0;
+  const ds = ma === "ALL" ? danhSach : danhSach.filter(o => o.ma === ma);
+  ds.forEach(o => {
+    o.troiHuongDeg = ((huongDeg % 360) + 360) % 360;
+    o.troiKt = Math.max(0, tocKt);
+    o.gocLat = o.lat;
+    o.gocLon = o.lon;
+    o.tGocS = t;
+  });
+  if (ds.length === 0) return;
+  luu();
+  ve();
+  phat(`VATC_CB_WIND ${ma},${((huongDeg % 360) + 360) % 360},${Math.max(0, tocKt)}`);
 }
 
 /** Bật chế độ "nhấp lên bản đồ để đặt ổ mây". Nhấp lần nữa để huỷ. */
@@ -259,6 +363,10 @@ export function them(lat: number, lon: number, tuy?: Partial<OMay>): OMay {
     sanFt: tuy?.sanFt ?? MAC_DINH.sanFt,
     demNm: tuy?.demNm ?? MAC_DINH.demNm,
     mucDo: tuy?.mucDo ?? MAC_DINH.mucDo,
+    troiHuongDeg: tuy?.troiHuongDeg ?? 0,
+    troiKt: tuy?.troiKt ?? 0,
+    // Mốc trôi = chính vị trí vừa đặt, y như `hazard_manager.them_cb`.
+    gocLat: lat, gocLon: lon, tGocS: laySimT() ?? 0,
   };
   danhSach = danhSach.filter(x => x.ma !== o.ma).concat(o);
   luu();
@@ -309,7 +417,15 @@ export function xoaTatCa(): void {
  * trạng thái mà không phải đặt lại từng ổ bằng tay.
  */
 export function dongBoLai(): number {
-  danhSach.forEach(phatAdd);
+  danhSach.forEach(o => {
+    phatAdd(o);
+    // `VATC_CB_ADD` KHÔNG nhận gió trôi, nên phải gửi tiếp `VATC_CB_WIND`;
+    // thiếu bước này thì đồng bộ xong ổ mây đứng im phía engine trong khi bản
+    // đồ vẫn cho nó trôi — hai bên lệch nhau mà không báo gì.
+    if ((o.troiKt ?? 0) > 0) {
+      phat(`VATC_CB_WIND ${o.ma},${o.troiHuongDeg ?? 0},${o.troiKt}`);
+    }
+  });
   return danhSach.length;
 }
 

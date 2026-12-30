@@ -64,6 +64,19 @@ def _he_phang(lat0: float, lon0: float):
     return chieu
 
 
+def _diem_cach(lat: float, lon: float, phuong_vi_deg: float, cu_ly_nm_: float
+               ) -> tuple[float, float]:
+    """Điểm cách (lat, lon) một cự ly NM theo phương vị cho trước.
+
+    Cùng phép chiếu phẳng với `_he_phang`: ở quy mô ổ mây trôi vài chục NM mỗi
+    giờ, sai số phép chiếu nhỏ hơn nhiều so với biên đệm 5 NM.
+    """
+    d = math.radians(phuong_vi_deg)
+    k = math.cos(math.radians(lat)) or 1e-9
+    return (lat + cu_ly_nm_ * math.cos(d) / NM_MOI_DO_VI,
+            lon + cu_ly_nm_ * math.sin(d) / NM_MOI_DO_VI / k)
+
+
 def _cu_ly_diem_doan(px, py, ax, ay, bx, by) -> float:
     """Cự ly từ điểm P tới đoạn AB (cùng đơn vị với đầu vào)."""
     dx, dy = bx - ax, by - ay
@@ -143,9 +156,20 @@ class VungNguyHiem:
     #: Thời điểm sim (giây) lần gần nhất vùng đổi trạng thái/hình học. Bộ chống
     #: dao động (`runway_swing`) dùng để biết tình huống đã ổn định bao lâu.
     t_doi_s: float = 0.0
-    #: Trôi theo gió: hướng (độ) và tốc độ (kt). Chỉ dùng cho ổ mây CB.
+    #: Trôi theo gió: hướng (độ, hướng ổ mây ĐI TỚI) và tốc độ (kt). Chỉ dùng
+    #: cho ổ mây CB. `troi_kt = 0` nghĩa là đứng yên.
     troi_huong_deg: float = 0.0
     troi_kt: float = 0.0
+    #: Mốc để tính trôi: tâm GỐC và thời điểm sim đặt mốc đó.
+    #:
+    #: VÌ SAO TÍNH THEO DẠNG ĐÓNG, KHÔNG CỘNG DỒN MỖI TICK: cộng dồn thì vị trí
+    #: phụ thuộc vào SỐ LẦN gọi, nên gọi hai lần trong cùng một giây sim là ổ mây
+    #: đi gấp đôi, và `DTMULT` khác nhau cho quỹ đạo khác nhau. Tính thẳng từ mốc
+    #: (`tâm_gốc + vận_tốc × (t_sim − t_mốc)`) thì kết quả CHỈ phụ thuộc `t_sim`:
+    #: gọi bao nhiêu lần cũng ra một chỗ, và **giao diện tính lại bằng đúng công
+    #: thức đó sẽ luôn khớp engine** thay vì trôi dần ra xa nhau.
+    tam_goc: tuple[float, float] | None = None
+    t_troi_goc_s: float = 0.0
     #: Vùng này có được TẦNG 2 (tránh hình học) tính tới không.
     #:
     #: QUYẾT ĐỊNH 29/12/2026 — không phải mọi vùng "đang hoạt động" đều là cấm
@@ -372,6 +396,52 @@ class SoVungNguyHiem:
         """
         return not self.vung_cat_doan(lat1, lon1, lat2, lon2, alt_ft)
 
+    # -- trôi theo gió ----------------------------------------------------
+    def dat_gio(self, ma: str, huong_deg: float, toc_kt: float,
+                t_sim: float = 0.0) -> bool:
+        """Đặt gió trôi cho một ổ mây. Mốc trôi đặt lại về VỊ TRÍ HIỆN TẠI.
+
+        Đặt lại mốc là bắt buộc: nếu giữ mốc cũ thì đổi gió sẽ tính lại cả quãng
+        đường đã đi bằng vận tốc mới và ổ mây NHẢY sang chỗ khác.
+        """
+        v = self._vung.get(ma)
+        if v is None or v.tam is None:
+            return False
+        self._vung[ma] = replace(
+            v, troi_huong_deg=float(huong_deg) % 360.0, troi_kt=max(0.0, float(toc_kt)),
+            tam_goc=v.tam, t_troi_goc_s=float(t_sim),
+        )
+        return True
+
+    def cap_nhat_troi(self, t_sim: float) -> int:
+        """Dời mọi ổ mây đang trôi về đúng vị trí tại `t_sim`. Trả số ổ đã dời.
+
+        Gọi mỗi tick, TRƯỚC khi các chiến thuật hỏi hình học — nếu không chúng
+        xét trên vị trí của tick trước.
+
+        **KHÔNG đụng `t_doi_s`.** Trường đó nghĩa là "lần gần nhất vùng đổi TRẠNG
+        THÁI", dùng cho bộ chống dao động (`on_dinh_tu`). Trôi theo gió là chuyển
+        động liên tục, cập nhật nó mỗi tick thì mọi vùng mãi mãi "vừa mới đổi" và
+        phép kiểm ổn định hết tác dụng.
+        """
+        n = 0
+        for ma, v in list(self._vung.items()):
+            if v.troi_kt <= 0.0 or v.tam is None or v.tam_goc is None:
+                continue
+            gio = max(0.0, (float(t_sim) - v.t_troi_goc_s)) / 3600.0
+            if gio <= 0.0:
+                continue
+            lat, lon = _diem_cach(
+                v.tam_goc[0], v.tam_goc[1], v.troi_huong_deg, v.troi_kt * gio)
+            if (lat, lon) == v.tam:
+                continue
+            self._vung[ma] = replace(v, tam=(lat, lon))
+            n += 1
+        return n
+
+    def dang_troi(self) -> list[VungNguyHiem]:
+        return [v for v in self._vung.values() if v.troi_kt > 0.0 and v.tam is not None]
+
     def on_dinh_tu(self, ma: str) -> float:
         """Thời điểm sim lần gần nhất vùng này đổi trạng thái/hình học."""
         v = self._vung.get(ma)
@@ -381,7 +451,8 @@ class SoVungNguyHiem:
     def them_cb(self, ma: str, lat: float, lon: float, ban_kinh_nm: float,
                 tran_fl: float = 380.0, san_ft: float = 2000.0,
                 buffer_nm: float = BUFFER_CB_NM, muc_do: str = "SEVERE",
-                t_sim: float = 0.0, loai: str = LOAI_CB) -> VungNguyHiem:
+                t_sim: float = 0.0, loai: str = LOAI_CB,
+                troi_huong_deg: float = 0.0, troi_kt: float = 0.0) -> VungNguyHiem:
         """Thêm/cập nhật một vùng HÌNH TRÒN. Mặc định là ổ mây CB, bật ngay.
 
         `loai` PHẢI khai rõ khi vùng tròn đó không phải mây — ví dụ một vùng
@@ -399,6 +470,12 @@ class SoVungNguyHiem:
                                 f"CB {muc_do}"),
             tam=(float(lat), float(lon)), ban_kinh_nm=float(ban_kinh_nm),
             buffer_nm=float(buffer_nm), bat=True, ten=muc_do, t_doi_s=float(t_sim),
+            troi_huong_deg=float(troi_huong_deg) % 360.0,
+            troi_kt=max(0.0, float(troi_kt)),
+            # Mốc trôi = chính vị trí vừa đặt. Đặt/dời ổ mây luôn đặt lại mốc,
+            # nếu không thì lần cập nhật trôi kế tiếp sẽ kéo nó ngược về quỹ đạo
+            # tính từ mốc cũ — tức là vừa đặt xong đã nhảy đi chỗ khác.
+            tam_goc=(float(lat), float(lon)), t_troi_goc_s=float(t_sim),
             # Vùng tròn cũng theo hạng P/R/D suy từ mã, y như vùng nạp từ kho:
             # một `VVR*` dựng bằng `them_cb` mà vẫn tránh hình học thì cùng một
             # mã lại cư xử hai kiểu tuỳ lối tạo. Mã ổ mây (`CB-01`) không khớp

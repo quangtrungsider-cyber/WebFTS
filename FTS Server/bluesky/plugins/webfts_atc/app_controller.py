@@ -340,6 +340,10 @@ class AppController(CongPhatLenh):
         Xem `command_gate.dong_bo_co_waypoint_cuoi`.
         """
         self.dong_bo_co_waypoint_cuoi()
+        # Dời ổ mây theo gió TRƯỚC mọi chiến thuật: tất cả đều hỏi hình học vùng
+        # (`vung_cat_doan`), nên trôi sau thì trọn tick xét trên vị trí CŨ. Tính
+        # theo dạng đóng từ mốc nên gọi mấy lần cũng ra đúng một chỗ.
+        self.vung_nguy_hiem.cap_nhat_troi(t_sim)
         self._ct4_xet_doi_dau(t_sim, anh)
         nhom = self.swing.phan_nhom(anh)
         if not nhom:

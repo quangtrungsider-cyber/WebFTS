@@ -14,6 +14,7 @@ import {
   batChePlace,
   dangODangPlace,
   danhSachOMay,
+  datGio,
   dongBoLai,
   sua,
   xoa,
@@ -214,8 +215,41 @@ export class CbCloudModal {
       h2.appendChild(this.oSo(o.tranFl, 'Trần (mực bay)', '46px',
         v => { sua(o.ma, { tranFl: v }); this.render(); }));
 
+      // Gió trôi — ô mây tự đi theo thời gian SIM. Đây là thứ cho CT4 một kích
+      // hoạt THỰC TẾ: mây trôi vào trục tiếp cận cuối, thay vì phải kéo tay.
+      const h3 = document.createElement('div');
+      h3.style.cssText = 'display:flex;align-items:center;gap:4px;padding-left:22px;font-size:10px;color:#64748b;';
+      const nhanGio = document.createElement('span');
+      nhanGio.textContent = 'trôi: hướng°';
+      h3.appendChild(nhanGio);
+      const inpH = this.oSo(o.troiHuongDeg ?? 0, 'Hướng ổ mây ĐI TỚI (độ)', '46px', () => { /* áp khi bấm nút */ });
+      const inpT = this.oSo(o.troiKt ?? 0, 'Tốc độ trôi (kt); 0 = đứng yên', '44px', () => { /* áp khi bấm nút */ });
+      inpH.className = 'cb-gio-huong';
+      inpT.className = 'cb-gio-toc';
+      const nhanTtoc = document.createElement('span');
+      nhanTtoc.textContent = 'kt';
+      h3.appendChild(inpH);
+      h3.appendChild(nhanTtoc);
+      h3.appendChild(inpT);
+
+      const btnGio = document.createElement('button');
+      btnGio.className = 'nav-btn cb-ap-gio';
+      btnGio.textContent = 'Áp gió';
+      btnGio.title = 'Đặt gió trôi. MỐC tính trôi đặt lại về vị trí hiện tại —\n'
+        + 'giữ mốc cũ thì quãng đã đi bị tính lại bằng vận tốc mới và ổ mây nhảy chỗ.';
+      btnGio.style.cssText = 'font-size:10px;padding:2px 8px;cursor:pointer;margin-left:auto;';
+      btnGio.onclick = () => {
+        const hd = Number(inpH.value.trim());
+        const tc = Number(inpT.value.trim());
+        if (!Number.isFinite(hd) || !Number.isFinite(tc)) return;
+        datGio(o.ma, hd, tc);
+        this.render();
+      };
+      h3.appendChild(btnGio);
+
       row.appendChild(h1);
       row.appendChild(h2);
+      row.appendChild(h3);
       this.listContainer.appendChild(row);
     });
   }
