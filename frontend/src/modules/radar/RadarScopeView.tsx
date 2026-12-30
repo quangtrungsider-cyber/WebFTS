@@ -7,6 +7,7 @@ import { RadarScope, defaultConflictLabel } from '../../ui/radar/RadarScope';
 import type { NavChart } from '../../ui/radar/NavChart';
 import type { RadarConflict, RadarSnapshot, TrafficSource } from '../../ui/radar/TrafficSource';
 import { RadarToolbar, type RadarToggleKey, type RadarViewOptions } from './RadarToolbar';
+import { storage } from '../../utils/StorageManager';
 import '../../styles/pages/radar.css';
 
 /**
@@ -99,6 +100,66 @@ const TRAINING_RANGE_RINGS_NM = [10, 20, 40];
  */
 const FULLSCREEN_SETTLE_MS = 350;
 
+/** Khoá localStorage giữ lựa chọn lớp hiển thị của buồng ra-đa. */
+const KHOA_LUU = 'radar-scope-options';
+
+/**
+ * Mặc định hiển thị của buồng ra-đa.
+ *
+ * Người dùng báo ngày 30/12/2026: *"vệt bay, nhãn… không tắt được thì làm sao
+ * nhìn thấy gì phía sau"*. Bản trước BẬT cả 9 lớp cùng lúc, nên ngay khi mở
+ * trang màn hình đã kín đặc — và vì lựa chọn không được lưu (xem `KHOA_LUU`
+ * bên dưới), tắt xong nạp lại trang là bật hết trở lại. Hai thứ đó cộng lại
+ * đúng là "không tắt được".
+ *
+ * Nguyên tắc chọn mặc định: **bật thứ cần để ĐIỀU HÀNH, tắt thứ chỉ để tham
+ * khảo.** Không phải "bật ít cho đỡ rối" — bật thiếu thì kiểm soát viên không
+ * làm được việc, mà đó là lỗi nặng hơn rối mắt.
+ *
+ *   BẬT  nhãn           — không có thì không biết tàu bay nào là tàu bay nào
+ *   BẬT  vector tốc độ  — công cụ phát hiện xung đột bằng mắt, bỏ là mù
+ *   BẬT  vệt lịch sử    — nay chỉ 6 chấm (24 giây), đủ đọc hướng; xem
+ *                         `TrackHistoryBuffer.DEFAULT_HISTORY_OPTIONS`
+ *   BẬT  cặp xung đột   — băng cảnh báo và bảng strip đang nói tới nó, màn
+ *                         hình phải chỉ ra được *ở đâu*
+ *   BẬT  lộ điểm + sân bay — cần để phát huấn lệnh DIRECT; thiếu thì chỉ còn
+ *                         nền đen trống, đúng thứ làm màn hình vô dụng
+ *   TẮT  vòng cự ly, hoa gió, ranh giới phân khu — đều là hình học TĨNH phủ
+ *                         kín nền. Hữu ích khi cần, nhưng để sẵn thì chúng che
+ *                         mất chính cái cần nhìn. Bật lại bằng một cú bấm, và
+ *                         từ nay lựa chọn đó được NHỚ.
+ */
+const MAC_DINH: RadarViewOptions = {
+    showLabels: true,
+    showSpeedVector: true,
+    showHistoryTrail: true,
+    showConflictPairs: true,
+    showNavFixes: true,
+    showNavAirports: true,
+    showRangeRings: false,
+    showCompassRose: false,
+    showSectorBoundaries: false,
+    speedVectorMinutes: 1,
+};
+
+/**
+ * Đọc lựa chọn đã lưu, trộn lên mặc định.
+ *
+ * Trộn chứ không thay thế: bản lưu cũ thiếu khoá mới thì khoá đó phải lấy mặc
+ * định, nếu không người dùng cập nhật phiên bản sẽ mất một lớp mà không hiểu vì
+ * sao. Chỉ nhận đúng kiểu dữ liệu mong đợi — localStorage là thứ người dùng sửa
+ * tay được, và một `showLabels: "true"` dạng chuỗi sẽ lọt qua mọi phép kiểm.
+ */
+function doc_mac_dinh(): RadarViewOptions {
+    const luu = storage.get<Partial<RadarViewOptions>>(KHOA_LUU, {}) ?? {};
+    const ra: RadarViewOptions = { ...MAC_DINH };
+    for (const khoa of Object.keys(MAC_DINH) as Array<keyof RadarViewOptions>) {
+        const v = luu[khoa];
+        if (typeof v === typeof MAC_DINH[khoa]) (ra[khoa] as typeof v) = v;
+    }
+    return ra;
+}
+
 export const RadarScopeView: React.FC<Props> = ({
     source,
     selectedCallsign,
@@ -141,25 +202,16 @@ export const RadarScopeView: React.FC<Props> = ({
             || navChart.airspaces.length > 0)
     );
 
-    const [options, setOptions] = useState<RadarViewOptions>({
-        showLabels: true,
-        showSpeedVector: true,
-        showHistoryTrail: true,
-        // Buồng tập BẬT sẵn đường nối cặp xung đột: đó là thứ mà cả băng cảnh
-        // báo lẫn bảng strip đang nói tới, nên màn hình phải chỉ ra được *ở đâu*.
-        // Trang Mô phỏng trực tiếp để tắt (xem `LiveRadarBridge`), và khi tắt thì
-        // lớp này không được gắn vào bản đồ chút nào.
-        showConflictPairs: true,
-        showRangeRings: true,
-        // Nền hải đồ mặc định BẬT trên màn hình tổng hợp: bỏ bản đồ nền mà cũng
-        // không có hoa gió, lộ điểm hay ranh giới thì còn lại đúng một nền đen
-        // trống — chính là thứ làm màn hình vô dụng.
-        showCompassRose: true,
-        showNavFixes: true,
-        showNavAirports: true,
-        showSectorBoundaries: true,
-        speedVectorMinutes: 1,
-    });
+    const [options, setOptions] = useState<RadarViewOptions>(doc_mac_dinh);
+
+    // Lưu NGAY mỗi lần đổi. Không lưu thì tắt một lớp xong nạp lại trang là nó
+    // bật lại — với người dùng thì đó chính là "tắt không được", không phải
+    // "quên lưu". Lưu `options` chứ KHÔNG phải `effectiveOptions`: cái sau đã bị
+    // ép tắt theo tình trạng nền hải đồ, ghi nó xuống là biến một lần thiếu dữ
+    // liệu tạm thời thành lựa chọn vĩnh viễn của người dùng.
+    useEffect(() => {
+        storage.set(KHOA_LUU, options);
+    }, [options]);
 
     /**
      * Tuỳ chọn thật sự đẩy xuống buồng ra-đa.
