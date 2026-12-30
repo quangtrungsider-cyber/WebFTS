@@ -181,6 +181,20 @@ class AppController(CongPhatLenh):
         for khoa, muc in goc.items():
             if khoa.startswith("_"):
                 continue
+            # Bỏ mọi mục KHÔNG phải ánh xạ. Hồ sơ Bảng 42a mang thêm khoá siêu
+            # dữ liệu (`nguon`, …) có giá trị là CHUỖI, mà lọc cũ chỉ bỏ khoá
+            # bắt đầu bằng `_` nên chuỗi lọt xuống `muc.get(...)` →
+            # ``AttributeError: 'str' object has no attribute 'get'``.
+            #
+            # VÌ SAO NGHIÊM TRỌNG HƠN VẺ NGOÀI (đo 30/12/2026): hàm này chạy
+            # MỖI TICK qua `_ct4_xet_doi_dau`, và `update()` bắt mọi ngoại lệ
+            # bằng cách đặt `enabled = False`. Nên một khoá siêu dữ liệu trong
+            # hồ sơ VVTS làm CẢ lớp KSVKL ảo tự tắt ngay tick đầu:
+            # `so_tick=1, enabled=False, che_do=OFF`, 0 bản ghi, 0 lệnh — nhìn
+            # từ ngoài y hệt "bật rồi mà engine không làm gì". VVLT không có
+            # khoá đó nên chạy bình thường, càng khó ngờ.
+            if not isinstance(muc, dict):
+                continue
             dau = khoa.split("_")
             ds = list(muc.get(truong, ()))
             if ten in dau and len(ds) == len(dau):
