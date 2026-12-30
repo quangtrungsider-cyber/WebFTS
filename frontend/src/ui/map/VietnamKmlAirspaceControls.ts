@@ -190,6 +190,11 @@ export function installVietnamKmlAirspaceControls(map: maplibregl.Map): void {
       }
     });
 
+    // Ổ mây CB — dựng lại nguồn/lớp sau mỗi lần nạp style, vì `setStyle` xoá
+    // sạch source. `installCbCloudLayer` tự đọc lại danh sách từ localStorage
+    // nên ổ mây đang có vẫn hiện lại đúng chỗ.
+    import('./CbCloudLayer').then(m => m.installCbCloudLayer(map));
+
     // 2. Pre-initialize and register procedures, holdings, and boundaries (initially filtered to empty)
     setupDynamicProcedureAndHoldingLayers(map).then(() => {
       // Load and apply saved boundary and procedure filter selections after layers are successfully created
@@ -931,6 +936,15 @@ function createVatmOverlayToolbar(map: maplibregl.Map): void {
   contentContainer.appendChild(boundBtn);
 
   // We don't have aeroBtn anymore
+
+  const cbBtn = document.createElement('button');
+  cbBtn.textContent = '🌩 Ổ mây đối lưu (CB)';
+  cbBtn.title = 'Đặt / kéo / sửa ổ mây CB — tàu bay sẽ vòng tránh';
+  cbBtn.style.cssText = "font:600 11.5px system-ui,sans-serif;color:#c084fc;background:rgba(192,132,252,.15);border:1px solid rgba(192,132,252,.3);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;transition:all 0.15s ease-in-out;width:100%;";
+  cbBtn.onclick = () => {
+      import('../modals/CbCloudModal').then(m => m.cbCloudModal.open());
+  };
+  contentContainer.appendChild(cbBtn);
 
   const aeroLayoutBtn = document.createElement('button');
   aeroLayoutBtn.textContent = '✈️ Sơ đồ mặt đất (Aerodrome Layout)';
