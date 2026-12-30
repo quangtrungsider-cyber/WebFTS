@@ -51,12 +51,12 @@ from .flight_state import Loai, Pha
 from .hazard_manager import SoVungNguyHiem
 from .holding_stack import HoldingStack
 from .orbit import BoOrbit
-from .weather_gate import BoDoiCuaVIThoiTiet
-from .weather_swing import BoDoiDauVIThoiTiet
 from .reroute_solver import BoGiaiDinhTuyen
 from .runway_swing import BoDoiChieuCHC
 from .safety_net import GiamSatChot, LuoiAnToan
 from .transit_avoid import BoTranhVungNgoaiLuongDen
+from .weather_gate import BoDoiCuaVIThoiTiet
+from .weather_swing import BoDoiDauVIThoiTiet
 
 CHUOI_PHA_ARR = (
     Pha.DUONG_DAI,
@@ -366,6 +366,10 @@ class AppController(CongPhatLenh):
         # (`vung_cat_doan`), nên trôi sau thì trọn tick xét trên vị trí CŨ. Tính
         # theo dạng đóng từ mốc nên gọi mấy lần cũng ra đúng một chỗ.
         self.vung_nguy_hiem.cap_nhat_troi(t_sim)
+        # Huỷ mực bay còn treo của chuyến VỪA chạm bánh. PHẢI đứng trước
+        # `swing.phan_nhom` — chính nó gọi `chon_arr_cua`, nơi nạp `_da_ha_canh`,
+        # nên chạy sau thì không còn bắt được lát cắt chuyển bay→đất.
+        self.huy_clearance_sau_ha_canh(t_sim, anh)
         self._ct4_xet_doi_dau(t_sim, anh)
         nhom = self.swing.phan_nhom(anh)
         if not nhom:
@@ -444,6 +448,63 @@ class AppController(CongPhatLenh):
                 ):
                     st.alt_ft = None
                     da_xu_ly.add(cs)
+
+    def huy_clearance_sau_ha_canh(
+        self, t_sim: float, anh: dict[str, tv.TauBay]
+    ) -> list[str]:
+        """Huỷ huấn lệnh độ cao còn treo của tàu bay VỪA chạm bánh.
+
+        VÌ SAO CẦN — ĐÃ ĐO 30/12/2026 trên kịch bản nghiệm thu `VVLT-ORBIT-SEQ`:
+        HVN1903 nhận `ALT 5000` lúc t=1433 vì M4 cho tiếp cận hụt (phân cách
+        2,7 NM < 3,5 NM, đã ở tốc độ sàn — quyết định ĐÚNG). Nó bay lại vòng
+        tiếp cận và **chạm bánh lúc t=2838** (−2,3 ft, 136 kt). Nhưng lệnh
+        `ALT 5000` kia **không ai huỷ**: chừng nào mấy lộ điểm cuối (cao độ 0,
+        tốc độ 60) còn ghìm thì nó nằm yên, qua khỏi lộ điểm cuối là hết thứ
+        ghìm và nó **leo thẳng lên đúng 5.000 ft rồi bay bằng** — khớp y trị số
+        còn treo, nên đây là bằng chứng chứ không phải suy đoán.
+
+        `_da_ha_canh` (xem `chon_arr_cua`) đã chặn việc bộ điều hành PHÁT THÊM
+        lệnh cho chuyến đã hạ, nhưng nó không gỡ được trị số ĐÃ nằm trong lái tự
+        động. Bỏ quản lý ≠ huỷ huấn lệnh.
+
+        Chạy TRƯỚC `swing.phan_nhom` trong cùng một tick: `_da_ha_canh` lúc đó
+        chưa chứa chuyến vừa tiếp đất, nên đây đúng là lát cắt bắt được *chuyển
+        trạng thái* bay→đất, và mỗi chuyến chỉ bị xử lý một lần.
+
+        Trả danh sách callsign đã huỷ, để bài kiểm đếm được.
+        """
+        ra: list[str] = []
+        for cs, tb in anh.items():
+            if not tb.tren_mat_dat or cs in self._da_ha_canh:
+                continue
+            st = self.tt(cs)
+            # 1) Mực bay còn treo ở trên cao -> huỷ, nếu không nó leo lại.
+            #    Chuyến hạ bình thường không có gì để huỷ, không nên ăn thêm lệnh.
+            if st.alt_ft is not None and st.alt_ft > 0.0:
+                if self.dat_alt(
+                    t_sim, cs, 0.0,
+                    f"Đã chạm bánh: HUỶ mực bay còn treo {st.alt_ft:.0f} ft "
+                    "(huấn lệnh tiếp cận hụt cũ) để không leo lại sau khi hết mạch",
+                    khan=True,
+                ):
+                    ra.append(cs)
+        return ra
+
+    # ĐÃ THỬ VÀ BỎ — `DELRTE` lúc chạm bánh (30/12/2026).
+    #
+    # Ý tưởng: HVN1903 tiếp đất lúc t=2835 nhưng tới t=3600 vẫn `iactwp=14/17`,
+    # lộ điểm đang bám là `AKVUK`, còn `LT482`/`LT760` phía sau — đúng chuỗi tiếp
+    # cận hụt M4 `ADDWPT` vào mà không ai dọn. Nó trượt trên mặt đất ở 210 kt về
+    # phía AKVUK. Nên thử xoá mạch còn lại lúc chạm bánh.
+    #
+    # ĐO XONG THÌ TỆ HƠN, nên đã gỡ:
+    #   trước: 5 chuyến thường dừng hẳn (gs 0), HVN1903 trượt 210 kt
+    #   sau  : 5 chuyến thường kẹt ở gs 60, HVN1903 VẪN 210 kt
+    # Xoá mạch lấy mất luôn mấy lộ điểm cuối (cao độ 0, tốc độ 60) vốn là thứ
+    # hãm tàu bay về 0 — hỏng đúng những chuyến đang chạy ĐÚNG, mà chuyến hỏng
+    # thì không chữa được. Gốc bệnh nằm ở M4: lúc quay lại tiếp cận
+    # (`M4 hết chuỗi tiếp cận lại → DIRECT LT754`, t=2472) nó không dọn mấy lộ
+    # điểm tiếp cận hụt nằm SAU cụm hạ cánh. Phải chữa ở đó, không phải ở đây.
 
     def chon_arr_cua(
         self, anh: dict[str, tv.TauBay], ten_if: str

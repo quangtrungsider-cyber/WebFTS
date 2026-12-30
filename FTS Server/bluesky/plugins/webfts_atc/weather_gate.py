@@ -100,12 +100,21 @@ class BoDoiCuaVIThoiTiet:
             return "", "", False
         return moi, str(m.get("khi") or ""), ten not in THAY_THE_KHONG_CAN_XAC_NHAN
 
-    def xet(self, ten_cua: str) -> QuyetDinhCua:
-        """Xét MỘT chuyến đang nhắm tới khu chờ `ten_cua`."""
+    def xet(self, ten_cua: str, da_biet_bi_phu: bool = False) -> QuyetDinhCua:
+        """Xét MỘT chuyến đang nhắm tới khu chờ `ten_cua`.
+
+        `da_biet_bi_phu=True` nghĩa là **bên gọi đã ĐO được** điểm này nằm
+        trong ổ mây, khỏi tra lại. Bắt buộc phải có lối này: `cua_bi_phu` tra
+        toạ độ THEO TÊN trong kho khu chờ/lộ điểm, mà lộ điểm riêng của kịch
+        bản thì không có trong kho — nó trả False ("không có toạ độ thì KHÔNG
+        kết luận") và cả quyết định hoá ra "cửa đang thoáng". Đo trên
+        `VVLT-WX-GATE-B`: `LT754` nằm giữa ổ mây `CB-B` mà `xet("LT754")` vẫn
+        trả KHONG, nên 4 chuyến bay xuyên lõi trong im lặng.
+        """
         ten = (ten_cua or "").strip().upper()
         if not ten:
             return QuyetDinhCua("KHONG", ly_do="chuyến chưa gán cửa vào")
-        if not self._phu(ten):
+        if not (da_biet_bi_phu or self._phu(ten)):
             return QuyetDinhCua("KHONG", ly_do=f"cửa vào {ten} đang thoáng")
 
         moi, dieu_kien, can_xn = self._thay_the_cua(ten)
