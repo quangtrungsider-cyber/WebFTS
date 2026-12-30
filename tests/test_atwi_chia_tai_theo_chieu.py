@@ -237,6 +237,30 @@ def test_do_phuc_tap_cung_tinh_theo_so_tau_bay_cua_vi_tri(az):
         f"VECTOR_OR_DIRECT cua ARR phai dung he so cua 5 tau bay: {arr}")
 
 
+# ------------------------------------------- khong duoc loc hai lan
+def test_co_bien_chan_loc_hai_lan_trong_ma_nguon(az):
+    """Ban ghi `loai = "app_phan_khu"` phai TAT phep chia theo chieu.
+
+    `tinh_atwi_moi_co_so.py --tach-phan-khu-app` da cat mau theo HINH HOC phan
+    khu, nen tap mau cua `VVTS_ARR` dung la vung trach nhiem ARR roi. Loc them
+    theo chieu bay o do se bo not cac chuyen DI bay xuyen vung ARR -- ma KSVKL
+    ARR van phai nhin chung tren man hinh. "ARR = chi luong den" noi ve TRACH
+    NHIEM dan dat, khong phai ve thu hien tren man hinh.
+
+    Do ngay 01/11: bo qua phep chan nay thi `VVTS_ARR` bi tru them 3-14 %
+    (arr-ec 14,66 -> 13,92; arr-plc 10,07 -> 9,22).
+
+    Kiem tren MA NGUON vi dung phep chan can mot ban ghi that (vai chuc MB) va
+    mot luot chay bo tinh ~4 phut; bai nay chi khang dinh cho chan CON DO.
+    """
+    import inspect
+    src = inspect.getsource(az.analyze_recording_atwi)
+    assert "app_phan_khu" in src, (
+        "Mat phep chan loc hai lan: khong con kiem `loai == 'app_phan_khu'` "
+        "trong analyze_recording_atwi")
+    assert "da_cat_theo_phan_khu" in src
+
+
 # ------------------------------------------------------- rang buoc du lieu
 def test_hai_phan_khu_app_phai_khai_phan_khu_atwi(vi_tri):
     """Khong khai `phan_khu_atwi` thi phep chia am tham khong chay."""

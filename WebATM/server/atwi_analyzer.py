@@ -513,11 +513,31 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
     # KHONG doi gi o co so khong chia phan khu: vi tri khong khai
     # `phan_khu_atwi` (hoac ho so luat khong co phan khu do) nhan
     # `CA_HAI_CHIEU`, tuc dem dung bang `aircraft_count` nhu truoc.
+    # BAN GHI DA DUOC CAT THEO PHAN KHU THI KHONG LOC CHIEU NUA — nếu không là
+    # LOC HAI LAN. `tinh_atwi_moi_co_so.py --tach-phan-khu-app` tách sẵn mẫu
+    # theo HINH HOC phân khu (`loai = "app_phan_khu"`), nên tập mẫu của đơn vị
+    # `VVTS_ARR` đã đúng là vùng trách nhiệm ARR rồi. Lọc thêm theo chiều bay ở
+    # đó sẽ bỏ nốt những chuyến ĐI bay xuyên vùng ARR — mà KSVKL ARR vẫn phải
+    # nhìn chúng trên màn hình: "ARR = chỉ luồng đến" nói về TRÁCH NHIỆM dẫn
+    # dắt, không phải về thứ hiện trên màn hình. Đo ngày 01/11: bỏ qua phép
+    # chặn này thì `VVTS_ARR` bị trừ thêm 3–14 % (arr-ec 14,66 -> 13,92,
+    # arr-plc 10,07 -> 9,22) — đúng phần bị đếm thiếu.
+    #
+    # Đường "tệp kịch bản"/ứng dụng web không có `coSoFTS`, nên không bị chặn —
+    # đó mới là đường CẦN chia theo chiều.
+    _co_so_fts = (dataset.get("metadata") or {}).get("coSoFTS") or {}
+    da_cat_theo_phan_khu = str(_co_so_fts.get("loai") or "") == "app_phan_khu"
     luat_tmc_arr = nap_luat_tmc_arr()
     chieu_bay = chieu_tung_chuyen(track_samples)
-    chieu_cua_vi_tri = {p["id"]: chieu_phu_trach(p.get("phan_khu_atwi"),
-                                                 luat_tmc_arr)
-                        for p in positions}
+    chieu_cua_vi_tri = {
+        p["id"]: (CA_HAI_CHIEU if da_cat_theo_phan_khu
+                  else chieu_phu_trach(p.get("phan_khu_atwi"), luat_tmc_arr))
+        for p in positions}
+    if da_cat_theo_phan_khu:
+        warnings.append(
+            f"Ban ghi nay la mot PHAN KHU da cat san theo hinh hoc "
+            f"({_co_so_fts.get('khoa')}), nen KHONG ap them phep chia tai theo "
+            f"chieu bay -- lam vay la loc hai lan.")
     vi_tri_chia_theo_chieu = sorted(
         p["id"] for p in positions
         if chieu_cua_vi_tri[p["id"]] != CA_HAI_CHIEU)
