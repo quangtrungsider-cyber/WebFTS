@@ -248,6 +248,31 @@ export class SuaFuaModal {
     this.save();
     this.phatLenh(ma);
     this.updateHeader();
+
+    // BẬT một vùng thì TỰ MỞ lớp vẽ (30/12/2026).
+    //
+    // Trước đây hai việc này tách hẳn nhau: ô cạnh mã vùng bật vùng CHO ENGINE
+    // TRÁNH, còn ô "Vẽ ranh giới P/R/D lên bản đồ" mới là thứ tô lên bản đồ —
+    // và ô sau mặc định TẮT. Hệ quả: người dùng tích VVR19, bảng đếm "1 đang
+    // bật / 86", mà bản đồ không đổi một nét nào. Đã hỏi hai lần "bật VVR19
+    // nhưng không hiện" — tức đây là lỗi thiết kế chứ không phải người dùng
+    // thao tác sai.
+    //
+    // Ô "Vẽ ranh giới" vẫn giữ, vì vẫn cần đường tắt lớp vẽ mà KHÔNG tắt vùng
+    // (bản đồ đỡ rối khi đã bật nhiều vùng). Chỉ bỏ cái mặc định vô lý: bật
+    // vùng xong vẫn phải đi tìm thêm một ô nữa mới thấy nó.
+    //
+    // Chỉ tự mở khi vùng THỰC SỰ VẼ ĐƯỢC. Mở lớp cho một vùng chỉ-có-tên thì
+    // bản đồ vẫn trống trơn — lại đúng cái vẻ ngoài vừa sửa xong.
+    const veDuoc = this.zones.find(z => z.ma === ma)?.veDuoc ?? false;
+    if (on && veDuoc && !isPrdVisible()) {
+      const map = getActiveAirspaceMap();
+      if (map) {
+        setPrdVisible(map, true);
+        if (this.veCheckbox) this.veCheckbox.checked = true;
+      }
+    }
+
     this.dongBoBanDo();
   }
 
