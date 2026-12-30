@@ -183,13 +183,21 @@ export function taoHangEngine(): HTMLElement {
   hangTren.appendChild(phuHieu);
   hop.appendChild(hangTren);
 
-  // -- hàng chọn: sân bay + chế độ + nút áp --------------------------------
+  // -- hàng chọn: sân bay + chế độ -----------------------------------------
+  //
+  // Nút "Áp" KHÔNG nằm cùng hàng với hai ô chọn. Thử lần đầu (30/12/2026) đặt
+  // cả ba trên một hàng thì trong bảng hẹp nút bị đẩy ra ngoài và KHÔNG BẤM
+  // ĐƯỢC — mà đổi ô chọn thì cố ý không tự phát lệnh, nên người dùng tưởng đã
+  // bật trong khi engine chưa nhận gì. Nút phải chiếm trọn một hàng riêng.
   const hangDuoi = document.createElement('div');
-  hangDuoi.style.cssText = 'display:flex;align-items:center;gap:4px;';
+  hangDuoi.style.cssText = 'display:flex;align-items:center;gap:4px;width:100%;';
 
+  // `min-width:0` là bắt buộc: `<select>` có bề rộng nội tại, không có dòng này
+  // thì flex không co lại được và hàng tràn ra ngoài bảng.
   const kieuChon =
     'font:500 10.5px system-ui,sans-serif;color:#dbeafe;background:rgba(15,23,42,.9);'
-    + 'border:1px solid rgba(148,163,184,.3);border-radius:5px;padding:3px 4px;cursor:pointer;';
+    + 'border:1px solid rgba(148,163,184,.3);border-radius:5px;padding:3px 4px;'
+    + 'cursor:pointer;min-width:0;';
 
   const chonSanBay = document.createElement('select');
   chonSanBay.style.cssText = kieuChon;
@@ -204,6 +212,7 @@ export function taoHangEngine(): HTMLElement {
     chonSanBay.appendChild(o);
   });
   chonSanBay.value = tt.sanBay;
+  chonSanBay.style.flex = '1';
   hangDuoi.appendChild(chonSanBay);
 
   const chonCheDo = document.createElement('select');
@@ -219,18 +228,22 @@ export function taoHangEngine(): HTMLElement {
     chonCheDo.appendChild(o);
   });
   chonCheDo.value = tt.cheDo;
+  chonCheDo.style.flex = '1.4';
   hangDuoi.appendChild(chonCheDo);
+  hop.appendChild(hangDuoi);
 
+  // Hàng riêng, trọn bề ngang — xem lý do ở chú thích của `hangDuoi`.
   const nutAp = document.createElement('button');
-  nutAp.textContent = 'Áp';
+  nutAp.textContent = 'ÁP XUỐNG ENGINE';
   nutAp.style.cssText =
-    'font:600 10.5px system-ui,sans-serif;color:#dbeafe;background:rgba(59,130,246,.2);'
-    + 'border:1px solid rgba(59,130,246,.35);border-radius:5px;padding:3px 9px;cursor:pointer;';
+    'font:700 10.5px system-ui,sans-serif;color:#dbeafe;background:rgba(59,130,246,.25);'
+    + 'border:1px solid rgba(59,130,246,.45);border-radius:5px;padding:5px 8px;'
+    + 'cursor:pointer;width:100%;letter-spacing:.3px;';
   nutAp.title =
     'Gửi PLUGIN LOAD rồi VATC_ON xuống engine (tách nhịp), sau đó đẩy lại ổ mây '
-    + 'và vùng P/R/D — vì VATC_ON xoá sổ vùng phía engine.';
-  hangDuoi.appendChild(nutAp);
-  hop.appendChild(hangDuoi);
+    + 'và vùng P/R/D — vì VATC_ON xoá sổ vùng phía engine.\n'
+    + 'Đổi ô chọn KHÔNG tự gửi: phải bấm nút này.';
+  hop.appendChild(nutAp);
 
   // -- dòng hậu quả / kết quả gửi ------------------------------------------
   const ghiChu = document.createElement('div');
@@ -245,8 +258,15 @@ export function taoHangEngine(): HTMLElement {
     phuHieu.style.background = m.nen;
     // Phù hiệu nói điều ĐÃ GỬI, không phải điều engine xác nhận — không có
     // kênh phản hồi nào để biết chắc.
-    phuHieu.title = `Trạng thái đã gửi xuống engine. Phản hồi thật nằm ở Console.`;
-    ghiChu.textContent = m.canhBao;
+    phuHieu.title = 'Trạng thái đã gửi xuống engine. Phản hồi thật nằm ở Console.';
+    // Ở RULE_ONLY phải nói rõ PHẠM VI, nếu không "bật rồi mà vẫn đâm vào mây"
+    // lại bị quy cho bộ tránh hỏng. Đo 30/12/2026: lớp tránh nằm trong vòng M3
+    // và chỉ quét tàu ĐẾN sân đang bật, còn ngoài 12 NM — tàu quá cảnh và tàu
+    // ĐI bay vào mây KHÔNG được vòng tránh.
+    ghiChu.textContent = tt.cheDo === 'RULE_ONLY'
+      ? `Chỉ tàu ĐẾN ${tt.sanBay} và còn ngoài 12 NM mới được vòng tránh. `
+        + 'Tàu quá cảnh và tàu ĐI thì không.'
+      : m.canhBao;
     ghiChu.style.color = tt.cheDo === 'SHADOW' ? '#fbbf24' : '#94a3b8';
   }
 
@@ -254,7 +274,7 @@ export function taoHangEngine(): HTMLElement {
     const cheDo = chonCheDo.value as CheDo;
     const sanBay = chonSanBay.value;
     nutAp.disabled = true;
-    nutAp.textContent = '…';
+    nutAp.textContent = 'đang gửi…';
     try {
       if (cheDo === 'OFF') {
         if (!phat('VATC_OFF')) {
@@ -291,7 +311,7 @@ export function taoHangEngine(): HTMLElement {
       ghiChu.textContent = ghiChu.textContent ? `${ghiChu.textContent}\n${them}` : them;
     } finally {
       nutAp.disabled = false;
-      nutAp.textContent = 'Áp';
+      nutAp.textContent = 'ÁP XUỐNG ENGINE';
     }
   }
 
@@ -300,7 +320,7 @@ export function taoHangEngine(): HTMLElement {
   // sổ vùng bị xoá và dựng lại ngay giữa lúc họ còn đang chọn dở.
   chonCheDo.onchange = () => {
     const m = CHE_DO[chonCheDo.value as CheDo];
-    ghiChu.textContent = `${m.canhBao}${m.canhBao ? ' ' : ''}Bấm "Áp" để gửi.`;
+    ghiChu.textContent = `${m.canhBao}${m.canhBao ? ' ' : ''}Chưa gửi — bấm "ÁP XUỐNG ENGINE".`;
     ghiChu.style.color = chonCheDo.value === 'SHADOW' ? '#fbbf24' : '#94a3b8';
   };
 
