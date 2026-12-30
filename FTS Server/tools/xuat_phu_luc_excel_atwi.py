@@ -261,4 +261,15 @@ def main():
 
 
 if __name__ == "__main__":
+    # `--thu-muc` de sinh phu luc tu MOT BO KET QUA KHAC (vi du ban co tach
+    # phan khu TMC/ARR o `results/atwi_thang11_phankhu/`). Khong co co nay thi
+    # phai sua ma moi doi duoc nguon — va sua ma de sinh mot ban bao cao la
+    # cach chac chan de hai ban khong con tai lap duoc.
+    import argparse
+    _ap = argparse.ArgumentParser(description="Xuat phu luc Excel ATWI")
+    _ap.add_argument("--thu-muc", dest="thu_muc", default=KQ,
+                     help=f"thu muc ket qua (mac dinh {KQ})")
+    _ap.add_argument("--ra", default=RA, help=f"tep .xlsx (mac dinh {RA})")
+    _a = _ap.parse_args()
+    KQ, RA = _a.thu_muc, _a.ra
     main()

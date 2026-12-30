@@ -794,12 +794,17 @@ def tinh():
     # con Tom tat dieu hanh ghi "1 don vi vuot 100 %" trong khi thuc te co HAI.
     # Day dung la kieu hong nguy hiem nhat: bao cao van du cot, van ra so.
     vi_tri = sorted([d for d in don_vi.values()
-                     if d["loai"] in ("san_bay_twr", "san_bay_app")],
+                     if d["loai"] in ("san_bay_twr", "san_bay_app", "app_phan_khu")],
                     key=_khoa_xep_hang)
 
     # Chan tai pham: bat ky `loai` nao khong nam trong danh sach da biet se lam
     # hong bao cao mot cach im lang. Thay vi bo qua, bao thang ra.
-    DA_BIET = {"san_bay", "san_bay_twr", "san_bay_app", "acc", "acc_phan_khu"}
+    # `app_phan_khu` = phan khu TMC/ARR cua APP Noi Bai va Tan Son Nhat,
+    # sinh khi chay `tinh_atwi_moi_co_so.py --tach-phan-khu-app`. Xep
+    # chung bang VI TRI TRUC vi day la don vi cap vi tri (mau so 1-2
+    # nguoi), khong phai cap san bay.
+    DA_BIET = {"san_bay", "san_bay_twr", "san_bay_app", "acc",
+               "acc_phan_khu", "app_phan_khu"}
     la = {d["loai"] for d in don_vi.values()} - DA_BIET
     if la:
         raise SystemExit(
@@ -1038,9 +1043,9 @@ def _bang_phan_bo_thang(w, D) -> None:
     _bang([d for d in la if d["loai"] in ("acc", "acc_phan_khu")],
           f"B-bis.1 — ACC và phân khu ACC ({len([d for d in la if d['loai'] in ('acc', 'acc_phan_khu')])} cơ sở), "
           f"xếp theo ATWI trung bình tháng giảm dần")
-    _bang([d for d in la if d["loai"] in ("san_bay_twr", "san_bay_app")],
+    _bang([d for d in la if d["loai"] in ("san_bay_twr", "san_bay_app", "app_phan_khu")],
           f"B-bis.2 — Vị trí trực tại sân bay có tách TWR/APP "
-          f"({len([d for d in la if d['loai'] in ('san_bay_twr', 'san_bay_app')])} vị trí)")
+          f"({len([d for d in la if d['loai'] in ('san_bay_twr', 'san_bay_app', 'app_phan_khu')])} vị trí)")
     _bang([d for d in la if d["loai"] == "san_bay"],
           f"B-bis.3 — Sân bay không tách vị trí trực "
           f"({len([d for d in la if d['loai'] == 'san_bay'])} sân)")
