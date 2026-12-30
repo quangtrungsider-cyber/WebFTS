@@ -204,11 +204,22 @@ def chieu_phu_trach(phan_khu_atwi: str | None, luat: dict) -> frozenset[str]:
         VVNB_TMC_EC / VVNB_ARR_EC      Noi Bai: 2 EC rieng...
         VVNB_APP_PLC                   ...nhung 1 PLC DUNG CHUNG ca hai phan khu
 
-    Nen khong tach duoc bang `partition("_")`: ban dau lam vay thi
-    `VVNB_ARR_EC` ra phan khu ``"ARR_EC"``, khong khop ho so, va CA HAI vi tri
-    EC Noi Bai cung roi ve `CA_HAI_CHIEU` — tai lap dung trieu chung dang phai
-    sua. Cach dung: quet CAC doan sau ICAO, lay doan DAU TIEN co mat trong
-    ``chia_tai`` cua ho so, bo qua doan vai tro (`EC`/`PLC`).
+    CACH LAM HIEN TAI: quet CAC doan sau ICAO, lay doan DAU TIEN co mat trong
+    ``chia_tai`` cua ho so, bo qua doan vai tro (`EC`/`PLC`). Nho vay Noi Bai
+    duoc xu ly DAY DU — do thuc te::
+
+        VVNB_ARR_EC  -> {den}             VVTS_ARR -> {den}
+        VVNB_TMC_EC  -> ca hai chieu      VVTS_TMC -> ca hai chieu
+
+    .. warning::
+       Doan duoi day mo ta CACH DA BI LOAI BO, khong phai hanh vi hien tai.
+       Mot phien khac doc nham doan nay va ket luan "Noi Bai hien KHONG huong
+       co che nay" — sai. Neu con gay hieu nham thi XOA han doan nay di.
+
+    Khong tach duoc bang `partition("_")`: lam vay thi `VVNB_ARR_EC` ra phan
+    khu ``"ARR_EC"``, khong khop ho so, va CA HAI vi tri EC Noi Bai cung roi ve
+    `CA_HAI_CHIEU` — tai lap dung trieu chung dang phai sua. Da thu, da bi
+    `tests/test_atwi_chia_tai_theo_chieu.py` bat, da bo.
 
     `VVNB_APP_PLC` co chu `APP` khong nam trong `chia_tai` -> `CA_HAI_CHIEU`, va
     day la KET QUA DUNG: Noi Bai chi co 01 KSVKL hiep dong dung chung cho ca
