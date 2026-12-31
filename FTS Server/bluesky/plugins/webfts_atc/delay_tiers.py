@@ -126,7 +126,14 @@ class TangDieuHanh:
                 continue
             tre = ctl.aman.tre_s(cs)
             d_thr = truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon)
-            khu = ctl.cho.chon_diem(tb, ctl.atc.trang_thai_fua, truc)
+            # Truyền sổ vùng ở ĐÂY — chỗ cửa vào thật sự được GÁN. Cố ý KHÔNG
+            # truyền ở `_khong_che_khu_cho` (dòng ~101): chỗ đó chỉ tra trần tốc
+            # độ của cửa, lọc theo vùng ở đó sẽ đổi dải tốc độ vì một lý do
+            # chẳng liên quan gì tới tốc độ.
+            khu = ctl.cho.chon_diem(
+                tb, ctl.atc.trang_thai_fua, truc,
+                so=getattr(ctl, "vung_nguy_hiem", None),
+            )
             # CT2/CT3 — mây phủ cửa vào. Xét SAU `chon_diem` có chủ ý: hàm đó
             # đã áp bảng `thay_the_fua` cho vùng quân sự (tầng 1). Đảo thứ tự
             # thì một cửa vừa đổi vì mây có thể bị đổi tiếp vì quân sự, và
