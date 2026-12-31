@@ -132,7 +132,7 @@ class TangDieuHanh:
             # thì một cửa vừa đổi vì mây có thể bị đổi tiếp vì quân sự, và
             # không ai lần ra cửa cuối cùng đến từ đâu.
             khu, ep_vong_cho = self._ap_dung_cua_may(
-                t_sim, cs, khu, getattr(khu, "ten", "")
+                t_sim, cs, khu, getattr(khu, "ten", ""), tb=tb, truc=truc
             )
             if ctl.orbit.dang_vong(cs):
                 # Đang bay vòng: chỉ đẩy sang bước kế, KHÔNG để tầng nào khác
@@ -165,7 +165,8 @@ class TangDieuHanh:
                 # riêng của kịch bản (không có trong kho) sẽ đọc thành "đang
                 # thoáng" — xem docstring `weather_gate.xet`.
                 khu, _ep = self._ap_dung_cua_may(
-                    t_sim, cs, khu, _leo, da_biet_bi_phu=True
+                    t_sim, cs, khu, _leo, da_biet_bi_phu=True,
+                    tb=tb, truc=truc,
                 )
                 ep_vong_cho = ep_vong_cho or _ep
             # Mọi đại lượng phụ thuộc `khu` tính SAU hai chỗ trên — `khu` còn đổi
@@ -244,6 +245,7 @@ class TangDieuHanh:
     def _ap_dung_cua_may(
         self, t_sim: float, cs: str, khu: Any, ten_hoi: str,
         da_biet_bi_phu: bool = False,
+        tb: tv.TauBay | None = None, truc: tv.TrucCHC | None = None,
     ) -> tuple[Any, bool]:
         """Hỏi CT2/CT3 về `ten_hoi` rồi thi hành. Trả `(khu, ép vòng chờ)`.
 
@@ -251,6 +253,10 @@ class TangDieuHanh:
         điểm đích bị mây trùm (ca leo thang từ :meth:`_tranh_sua`). Tách thành
         hai bản thì nhánh leo thang sẽ lệch khỏi nhánh chính ngay lần sửa đầu,
         đúng lý do `weather_gate` gộp CT2 với CT3 vào một mô-đun.
+
+        `tb`/`truc` chỉ dùng cho bước LÁI (:meth:`_lai_ve_cua`). Thiếu chúng thì
+        hàm vẫn đổi được `khu` nhưng không phát lệnh nào — giữ như vậy để bài
+        kiểm mức quyết định gọi được mà không cần dựng tàu bay giả.
 
         `ten_hoi` rỗng hoặc chưa dựng `cua_may` thì KHÔNG đụng gì — trả nguyên
         `khu` và `False`, để ca "không có cửa vào" đi tiếp đúng đường cũ.
@@ -289,6 +295,14 @@ class TangDieuHanh:
                 if moi_tinh:
                     ctl.ghi_su_kien(t_sim, cs, "GATE_REROUTE", q.cua_moi,
                                     q.ly_do)
+                # LÁI THẬT, không chỉ đổi sổ. `khu` mới chỉ có tác dụng nếu tàu
+                # bay được ĐƯA VÀO giữ chờ; chuyến đúng giờ (`trễ +0s`) không
+                # qua nhánh nào dùng tới `khu` nên trước 31/12/2026 nó bay
+                # nguyên lộ trình công bố xuyên qua ổ mây. Đo trên
+                # `VVLT-WX-GATE-B`: HVN1901 nhận `GATE_REROUTE UNVOR` ngay
+                # t=481 (mây thả t=480), nhận ĐÚNG 0 lệnh `HDG`, rồi vào lõi
+                # lúc t=656 và qua tâm mây ở 0,05 NM.
+                self._lai_ve_cua(t_sim, cs, tb, truc, moi, q.cua_moi)
                 return moi, False
             # Có tên thay thế nhưng kho không có khu chờ đó -> KHÔNG bịa toạ
             # độ; rơi xuống vòng chờ tại chỗ như CT3.
@@ -304,6 +318,77 @@ class TangDieuHanh:
                 ctl.ghi_su_kien(t_sim, cs, "WX_HOLD", ten_hoi, q.ly_do)
             return khu, True
         return khu, False
+
+    def _lai_ve_cua(
+        self, t_sim: float, cs: str, tb: tv.TauBay | None,
+        truc: tv.TrucCHC | None, moi: Any, ten_moi: str,
+    ) -> bool:
+        """Dẫn hướng tàu bay VỀ cửa vào mới sau khi CT2 đổi cửa.
+
+        Vì sao cần: `ghi_su_kien` chỉ ghi NHẬT KÝ, không phải `phat`. Một mã sự
+        kiện `GATE_REROUTE` trong nhật ký KHÔNG chứng minh đã có huấn lệnh nào
+        xuống engine — đó chính là chỗ đã lọt ở Test 3 vị trí B.
+
+        Ba cửa chặn, bỏ cái nào cũng sai:
+
+        * **Đang bay vòng** — không chen lệnh vào giữa vòng Orbit, cùng lý do
+          nhánh Orbit ở :meth:`chay` đặt trước mọi tầng.
+        * **Chặng tới cửa mới phải THÔNG** — đổi từ ổ mây này sang ổ mây khác
+          thì vô nghĩa. Dùng chính `vung_cat_doan` mà bản vá `_nhap_lai_mach`
+          đã dùng, để hai chỗ không lệch nhau về định nghĩa "bị chặn".
+        * **TC-20 đứng trên tất cả** — `huong_an_toan` là nguồn duy nhất của
+          luật hướng; tránh thời tiết không phải lý do để vượt nó.
+
+        Lái bằng `HDG` chứ KHÔNG `ADDWPT`/`DELRTE`: quyết định đã chốt của dự
+        án cho cả lớp tránh. Cờ `dang_vector` bật để máy nhập lại mạch sẵn có
+        (:meth:`_nhap_lai_mach`, nay đã tự từ chối `DIRECT` qua vùng bị chặn)
+        lo phần quay về.
+        """
+        ctl = self.ctl
+        if tb is None or truc is None or moi is None:
+            return False
+        if getattr(moi, "lat", None) is None or getattr(moi, "lon", None) is None:
+            return False
+        st = ctl.tt(cs)
+        if ctl.orbit.dang_vong(cs):
+            return False
+        so = getattr(ctl, "vung_nguy_hiem", None)
+        chan = (so.vung_cat_doan(tb.lat, tb.lon, moi.lat, moi.lon, tb.alt_ft)
+                if so is not None else [])
+        if chan:
+            # `vung_cat_doan` trả DANH SÁCH ĐỐI TƯỢNG vùng, không phải chuỗi mã
+            # — ghép thẳng bằng `join` sẽ ném TypeError, mà ngoại lệ trong tick
+            # làm `entry` TẮT cả plugin: bài e2e khi đó báo "4 chuyến xuyên lõi"
+            # trong khi thật ra KSVKL ảo chưa từng bật. Dùng đúng `v.ma` như
+            # nhánh `nhap_lai_bi_chan`.
+            st.ghi_chu["lai_ve_cua_bi_chan"] = (
+                f"KHÔNG dẫn về {ten_moi}: chặng tới cửa mới cắt vùng "
+                f"{'+'.join(sorted(v.ma for v in chan))} — giữ nguyên hướng"
+            )
+            return False
+        h = phuong_vi_deg(tb.lat, tb.lon, moi.lat, moi.lon)
+        if not ctl.huong_an_toan(truc, tb, h):
+            st.ghi_chu["lai_ve_cua_bi_chan"] = (
+                f"KHÔNG dẫn về {ten_moi}: TC-20 bác hướng {h:.0f}°"
+            )
+            return False
+        # Nhãn `WX_AVOID` — `atwi_analyzer` khớp `WX` thành `WEATHER_DEVIATION`.
+        # Cấm viết cự ly bằng chữ "MILES" trong lý do: pattern `MIL` không có
+        # `\b` nên nó ăn luôn chuỗi đó và đếm nhầm sang `MILITARY_COORD`.
+        if ctl.dat_hdg(
+            t_sim, cs, h,
+            f"CT2 đổi cửa vào {ten_moi}: dẫn hướng {h:.0f}° về cửa mới "
+            f"(cách {cu_ly_nm(tb.lat, tb.lon, moi.lat, moi.lon):.1f} NM)",
+            nhan="WX_AVOID",
+        ):
+            st.dang_vector = True
+            st.t_vector_s = t_sim
+            st.ghi_chu.pop("lai_ve_cua_bi_chan", None)
+            st.ghi_chu["lai_ve_cua"] = {"den": ten_moi, "hdg": round(h)}
+            return True
+        # Hysteresis nuốt lệnh (hướng gần y hệt lần trước) — vẫn coi là đã lái,
+        # giống nhánh cuối của `_tranh_sua`.
+        return bool(st.dang_vector)
 
     # -- ràng buộc: tránh vùng quân sự / ổ mây ------------------------------
 
