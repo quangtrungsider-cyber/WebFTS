@@ -25,7 +25,31 @@
 # Chay:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File "script\khoi_dong_lai_webfts.ps1"
 
-$ErrorActionPreference = 'Stop'
+# KHONG dat $ErrorActionPreference = 'Stop'.
+#
+# Voi 'Stop', mot loi KHONG DUNG cua bat ky cmdlet nao cung lam script chet
+# ngang. Nang hon: PowerShell 5.1 bien stderr cua chuong trinh ngoai (taskkill)
+# thanh NativeCommandError, nen chinh buoc quan trong nhat co the vang ra loi
+# vi mot dong canh bao vo hai. Script tu kiem tung buoc va tu quyet dinh.
+$ErrorActionPreference = 'Continue'
+
+# Nhat ky. Lan chay 30/12/2026 that bai ma KHONG DE LAI DAU VET NAO, nen khong
+# ai biet no dung o buoc nao. Duong dan log phai THUAN ASCII: thu muc du an co
+# dau va o day KHONG sinh duoc ten ngan 8.3 (da do), nen ghi log vao do la tu
+# chuoc lay dung van de dang tranh.
+$NHAT_KY = Join-Path $env:USERPROFILE 'khoi_dong_lai_webfts.log'
+try { Start-Transcript -Path $NHAT_KY -Append -Force | Out-Null } catch { }
+Write-Host "Nhat ky ghi vao: $NHAT_KY"
+Write-Host ""
+
+# Moi loi ra deu phai dong nhat ky, neu khong tep log se cut giua chung va
+# chinh cho that bai lai la cho khong duoc ghi.
+function Ket-Thuc($ma) {
+    Write-Host ""
+    Write-Host "(nhat ky day du: $NHAT_KY)"
+    try { Stop-Transcript | Out-Null } catch { }
+    exit $ma
+}
 $TEN_TAC_VU = 'WebFTS - tu khoi dong'
 $CHO_CHET_S = 20
 $CHO_SONG_S = 90
@@ -73,7 +97,7 @@ if (-not $truoc[8082]) {
         Write-Host ""
         Write-Host "DUNG LAI: khong tim thay conhost goc."
         Write-Host "Giet mo co the bo sot engine hoac giet nham thu khac. Bao lai Claude."
-        exit 1
+        Ket-Thuc 1
     }
 
     # --- 3. Giet ca cay -------------------------------------------------
@@ -87,7 +111,7 @@ if (-not $truoc[8082]) {
         Write-Host "DUNG LAI: taskkill that bai."
         Write-Host "Thuong gap: dang o tai khoan khac chu tien trinh (VATM\trunglq) -> Access Denied."
         Write-Host "Mo PowerShell bang dung tai khoan do, hoac chay voi quyen quan tri."
-        exit 1
+        Ket-Thuc 1
     }
 
     # --- 4. Cho cong duoc tra lai --------------------------------------
@@ -102,7 +126,7 @@ if (-not $truoc[8082]) {
     if ($con) {
         Write-Host "DUNG LAI: cong $($con -join ', ') VAN con bi giu sau $CHO_CHET_S giay."
         Write-Host "Khong khoi dong tiep -- khoi dong luc nay se dung cong va hong lang."
-        exit 1
+        Ket-Thuc 1
     }
     Write-Host "  ca ba cong da duoc tra lai"
 }
@@ -156,7 +180,7 @@ if ($info) {
 Write-Host ""
 if ($ok) {
     Write-Host "XONG: dich vu da khoi dong lai bang tien trinh MOI."
-    exit 0
+    Ket-Thuc 0
 }
 Write-Host "CHUA XONG: xem dong co dau <<< o tren. Dung coi la da khoi dong lai."
-exit 1
+Ket-Thuc 1
