@@ -134,13 +134,24 @@ class NodeManager:
             node_id_str = node_id.hex() if isinstance(node_id, bytes) else str(node_id)
 
             if len(self.proxy.tracked_nodes) >= 1:
-                if node_id_str not in self.proxy.tracked_nodes and node_id_str not in self.proxy.ignored_nodes:
+                if (
+                    node_id_str not in self.proxy.tracked_nodes
+                    and node_id_str not in self.proxy.ignored_nodes
+                    and node_id_str not in self.proxy.session_ignored_nodes
+                ):
+                    # Chỉ nhớ trong phiên này, KHÔNG ghi ra đĩa. "Đã có node
+                    # khác rồi" là tình trạng lúc này, không phải một quyết
+                    # định về node đó — lần chạy sau nó có thể là node duy
+                    # nhất, và khi ấy phải thấy được.
                     logger.info(f"Ignoring discovered node {node_id_str} (max 1 node is allowed)")
-                    self.proxy.ignored_nodes.add(node_id_str)
-                    self.proxy.save_ignored_nodes()
+                    self.proxy.session_ignored_nodes.add(node_id_str)
                 return
 
-            if node_id_str not in self.proxy.tracked_nodes and node_id_str not in self.proxy.ignored_nodes:
+            if (
+                node_id_str not in self.proxy.tracked_nodes
+                and node_id_str not in self.proxy.ignored_nodes
+                and node_id_str not in self.proxy.session_ignored_nodes
+            ):
                 server_id = node_id[:-1] + seqidx2id(0)
                 if (
                     server_id not in self.proxy.bluesky_client.servers

@@ -66,7 +66,25 @@ class BlueSkyProxy:
 
         # Track nodes and servers like web client does
         self.tracked_nodes = {}
-        self.ignored_nodes = set()  # Nodes to ignore after deletion
+
+        # Hai lý do bỏ qua một node, và chúng KHÔNG cùng tuổi thọ.
+        #
+        # `ignored_nodes` — người dùng chủ động xoá node khỏi giao diện. Đó là
+        # một quyết định, nên nó được ghi ra đĩa và sống qua lần khởi động sau.
+        #
+        # `session_ignored_nodes` — node bị bỏ qua chỉ vì lúc ấy đã có node
+        # khác đang được theo dõi (chỉ cho phép một). Đó là tình trạng của
+        # **phiên chạy này**, không phải quyết định, nên nó chết cùng tiến
+        # trình.
+        #
+        # Trước đây cả hai dùng chung một tập và cùng được lưu ra đĩa. Hậu quả:
+        # mỗi lần chạy hai engine cùng lúc là một groupid bị ghi vào danh sách
+        # cấm **vĩnh viễn**, và danh sách cứ dài ra — đã thấy nó đi từ 4 lên 10
+        # mục. Đến lúc một trong các groupid ấy quay lại làm engine duy nhất
+        # thì WebATM lặng lẽ bỏ qua nó và báo "không có node nào", trong khi
+        # engine đang chạy ngay đó.
+        self.ignored_nodes = set()
+        self.session_ignored_nodes = set()
         self.load_ignored_nodes()
         self.tracked_servers = {}  # Keep minimal server tracking for compatibility
 
