@@ -15,6 +15,7 @@ import type { StateManager } from './StateManager';
 import { connectionStatus } from './ConnectionStatusService';
 import { echoManager } from '../ui/EchoManager';
 import { logger } from '../utils/Logger';
+import { VATC_TIEN_TO_TRANG_THAI, VATC_SU_KIEN_TRANG_THAI } from '../data/vatcState';
 
 interface SocketEventHandlers {
     onConnect?: () => void;
@@ -222,6 +223,22 @@ export class SocketManager {
             onEcho: (data: any) => {
                 // Handle echo messages from BlueSky server
                 if (data && data.text) {
+                    // Nhịp tim trạng thái của KSVKL ảo đi nhờ kênh ECHO (plugin
+                    // chạy trong tiến trình engine, không có kênh riêng). CHẶN
+                    // TẠI ĐÂY, không cho xuống `echoManager`: nó về mỗi 2 giây,
+                    // để lọt thì Console bị lấp và người dùng mất luôn chỗ đọc
+                    // phản hồi thật của engine.
+                    const txt = String(data.text);
+                    if (txt.startsWith(VATC_TIEN_TO_TRANG_THAI)) {
+                        try {
+                            const tt = JSON.parse(txt.slice(VATC_TIEN_TO_TRANG_THAI.length));
+                            window.dispatchEvent(new CustomEvent(VATC_SU_KIEN_TRANG_THAI, { detail: tt }));
+                        } catch (e) {
+                            logger.warn('SocketManager', 'Không đọc được trạng thái VATC', e);
+                        }
+                        return;
+                    }
+
                     // Determine message type based on flags
                     // flags: 0 = info (default), 1 = error, 2 = warning
                     let messageType = 'info';

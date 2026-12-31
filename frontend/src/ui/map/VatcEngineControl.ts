@@ -31,6 +31,11 @@
  * hiệu được chọn theo đúng nghĩa đó, và phản hồi thật của engine nằm ở Console.
  */
 import { logger } from '../../utils/Logger';
+import {
+  VATC_SU_KIEN_TRANG_THAI,
+  VATC_HAN_NHIP_MS,
+  type TrangThaiVatc,
+} from '../../data/vatcState';
 
 // KHÔNG khai báo lại `Window.app` ở đây: nơi khác đã khai báo một bản đầy đủ
 // hơn (có `getStateManager`), và hai khối `declare global` lệch nhau thì TS báo
@@ -161,6 +166,10 @@ async function dongBoLaiSoVung(): Promise<{ may: number; vung: number }> {
  */
 export function taoHangEngine(): HTMLElement {
   let tt = doc();
+  /** Nhịp tim gần nhất từ engine. `null` = chưa nghe thấy lần nào. */
+  let ttThat: TrangThaiVatc | null = null;
+  /** Mốc nhận nhịp cuối (ms). `0` = chưa từng. */
+  let nhipCuoi = 0;
 
   const hop = document.createElement('div');
   hop.style.cssText =
@@ -259,13 +268,31 @@ export function taoHangEngine(): HTMLElement {
   hop.appendChild(ghiChu);
 
   function veLai(): void {
-    const m = CHE_DO[tt.cheDo];
-    phuHieu.textContent = m.nhan;
-    phuHieu.style.color = m.mau;
-    phuHieu.style.background = m.nen;
-    // Phù hiệu nói điều ĐÃ GỬI, không phải điều engine xác nhận — không có
-    // kênh phản hồi nào để biết chắc.
-    phuHieu.title = 'Trạng thái đã gửi xuống engine. Phản hồi thật nằm ở Console.';
+    // ƯU TIÊN TUYỆT ĐỐI cho nhịp tim từ engine. `tt` chỉ là điều ĐÃ GỬI; từ
+    // 31/12/2026 engine tự báo trạng thái thật, và hai cái này lệch nhau chính
+    // là thứ người dùng cần thấy (khởi động lại engine → plugin tắt → giao
+    // diện trước đây vẫn xanh).
+    const moi = Date.now() - nhipCuoi < VATC_HAN_NHIP_MS;
+    if (!moi) {
+      phuHieu.textContent = 'MẤT TÍN HIỆU';
+      phuHieu.style.color = '#f87171';
+      phuHieu.style.background = 'rgba(248,113,113,.15)';
+      phuHieu.title = 'Engine không báo trạng thái trong 7 giây. Có thể chưa chạy, '
+        + 'vừa khởi động lại, hoặc plugin chưa được nạp.';
+      ghiChu.textContent = nhipCuoi === 0
+        ? 'Chưa nghe thấy engine lần nào. Nếu vừa khởi động lại, bấm "ÁP XUỐNG ENGINE".'
+        : 'Mất liên lạc với engine. Trạng thái bên dưới là lần nghe cuối, có thể đã cũ.';
+      ghiChu.style.color = '#f87171';
+      return;
+    }
+
+    const batThat = ttThat?.bat === true;
+    const cdThat = (ttThat?.che_do || 'OFF') as CheDo;
+    const m = CHE_DO[cdThat] ?? CHE_DO.OFF;
+    phuHieu.textContent = batThat ? m.nhan : 'TẮT';
+    phuHieu.style.color = batThat ? m.mau : CHE_DO.OFF.mau;
+    phuHieu.style.background = batThat ? m.nen : CHE_DO.OFF.nen;
+    phuHieu.title = 'Trạng thái THẬT do engine báo về, không phải điều đã gửi.';
     // Ở RULE_ONLY phải nói rõ PHẠM VI, nếu không "bật rồi mà vẫn đâm vào mây"
     // lại bị quy cho bộ tránh hỏng.
     //
@@ -274,12 +301,35 @@ export function taoHangEngine(): HTMLElement {
     // thật và phải nói ra, vì chúng tạo đúng cái vẻ ngoài "không tránh": dưới
     // 3000 ft và trong 12 NM thì KHÔNG bẻ hướng — bẻ hướng một chiếc vừa rời
     // đường CHC nguy hiểm hơn là để nó xuyên rìa ổ mây.
-    ghiChu.textContent = tt.cheDo === 'RULE_ONLY'
-      ? `Tàu ĐẾN ${tt.sanBay}, tàu ĐI và quá cảnh đều vòng tránh. `
-        + 'Không bẻ hướng khi dưới 3000 ft hoặc trong 12 NM, và khi bay trên '
-        + 'trần / dưới sàn vùng.'
-      : m.canhBao;
-    ghiChu.style.color = tt.cheDo === 'SHADOW' ? '#fbbf24' : '#94a3b8';
+    // Lỗi của engine được ưu tiên hơn mọi câu giải thích khác.
+    if (ttThat?.loi_cuoi) {
+      ghiChu.textContent = `Engine báo lỗi: ${ttThat.loi_cuoi}`;
+      ghiChu.style.color = '#f87171';
+      return;
+    }
+
+    if (!batThat) {
+      ghiChu.textContent = 'Engine đang TẮT KSVKL ảo. Ổ mây và vùng P/R/D chỉ là '
+        + 'hình vẽ. Bấm "ÁP XUỐNG ENGINE" để bật.';
+      ghiChu.style.color = '#94a3b8';
+      return;
+    }
+
+    const soVung = ttThat?.vung ?? 0;
+    const soMay = ttThat?.may ?? 0;
+    // Số vùng ĐỌC TỪ SỔ CỦA ENGINE, không phải từ bảng SUA/FUA. Hai con số
+    // lệch nhau nghĩa là lệnh chưa tới nơi — trước đây không cách nào thấy.
+    const soLieu = ` · sổ engine: ${soVung} vùng (${soMay} ổ mây) · ${ttThat?.tick ?? 0} nhịp`;
+
+    if (cdThat === 'SHADOW') {
+      ghiChu.textContent = CHE_DO.SHADOW.canhBao + soLieu;
+      ghiChu.style.color = '#fbbf24';
+      return;
+    }
+    ghiChu.textContent = `Tàu ĐẾN ${ttThat?.san || tt.sanBay}, tàu ĐI và quá cảnh `
+      + 'đều vòng tránh. Không bẻ hướng khi dưới 3000 ft hoặc trong 12 NM, và khi '
+      + 'bay trên trần / dưới sàn vùng.' + soLieu;
+    ghiChu.style.color = '#94a3b8';
   }
 
   async function ap(): Promise<void> {
@@ -335,6 +385,18 @@ export function taoHangEngine(): HTMLElement {
     ghiChu.textContent = `${m.canhBao}${m.canhBao ? ' ' : ''}Chưa gửi — bấm "ÁP XUỐNG ENGINE".`;
     ghiChu.style.color = chonCheDo.value === 'SHADOW' ? '#fbbf24' : '#94a3b8';
   };
+
+  // Nghe nhịp tim từ engine.
+  window.addEventListener(VATC_SU_KIEN_TRANG_THAI, (e: Event) => {
+    ttThat = (e as CustomEvent<TrangThaiVatc>).detail || null;
+    nhipCuoi = Date.now();
+    veLai();
+  });
+
+  // Vẽ lại định kỳ để trạng thái TỰ CHUYỂN sang "MẤT TÍN HIỆU" khi engine im.
+  // Không có nhịp này thì phù hiệu đứng yên ở lần nghe cuối — tức lặp lại đúng
+  // lỗi đang sửa, chỉ chậm hơn vài giây.
+  window.setInterval(veLai, 2000);
 
   veLai();
   return hop;

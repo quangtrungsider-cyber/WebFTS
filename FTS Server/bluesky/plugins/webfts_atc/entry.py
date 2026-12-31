@@ -147,6 +147,13 @@ class WebftsAtc(core.Entity):
         `try/except`: lỗi của lớp điều hành làm plugin TỰ TẮT, không bao giờ làm
         sập engine.
         """
+        # Nhịp tim trạng thái — ĐẶT TRƯỚC cổng `enabled` CÓ CHỦ Ý.
+        #
+        # Thứ giao diện cần biết nhất lại đúng là lúc plugin đang TẮT. Đặt sau
+        # cổng thì khi plugin tự tắt vì lỗi, nó im luôn, và giao diện vẫn hiện
+        # "ĐANG PHÁT LỆNH" mãi mãi — chính cảnh đã làm mất cả ngày 30-31/12.
+        self._nhip_trang_thai()
+
         if not self.enabled:
             return
         try:
@@ -398,6 +405,66 @@ class WebftsAtc(core.Entity):
             gon["ly_do"] = str(ban_ghi["ly_do"])[:160]
         chuoi = _json.dumps(gon, ensure_ascii=False, separators=(",", ":"))
         bs.stack.stack(f"ECHO {self.TIEN_TO_NHAT_KY}{chuoi}")
+
+    #: Tiền tố dòng ECHO mang TRẠNG THÁI plugin. Khác tiền tố nhật ký huấn lệnh
+    #: để giao diện tách được hai loại mà không phải phân tích nội dung.
+    TIEN_TO_TRANG_THAI = "VATC_STATE "
+
+    #: Bao nhiêu tick thì đẩy trạng thái một lần. `update()` chạy 1 Hz, nên 2 =
+    #: hai giây. Đủ nhanh để người dùng thấy ngay sau khi bấm nút, đủ thưa để
+    #: không lấp kênh ECHO vốn dùng chung với mọi thông báo khác của engine.
+    TICK_MOI_LAN_DAY_TRANG_THAI = 2
+
+    def _nhip_trang_thai(self) -> None:
+        """Đẩy trạng thái THẬT của plugin lên giao diện, kể cả khi đang TẮT.
+
+        VÌ SAO CẦN (31/12/2026). Hàng ⚙️ KSVKL ảo trên giao diện trước đây chỉ
+        hiện ĐIỀU ĐÃ GỬI, vì không có đường nào để engine nói ngược lại. Hệ quả
+        gặp liên tiếp trong hai ngày: khởi động lại engine xong, giao diện vẫn
+        xanh "ĐANG PHÁT LỆNH" trong khi plugin đã tắt sạch — người dùng vẽ mây,
+        bật vùng, chạy kịch bản, và không hiểu vì sao không có gì xảy ra. Mỗi
+        lần chẩn ra đều phải đi đọc `FTS Server/output/vatc/*.jsonl` bằng tay.
+
+        BẮT MỌI NGOẠI LỆ, KHÁC HẲN :meth:`_day_len_giao_dien`. Hàm kia được
+        `ClearanceLogger._phat` bọc sẵn nên cố ý không bắt. Hàm này thì
+        `update()` gọi thẳng, mà `update()` xử lý ngoại lệ bằng cách TỰ TẮT
+        plugin. Không bắt ở đây nghĩa là một lỗi trong chính bộ báo trạng thái
+        sẽ tắt cả KSVKL ảo — đúng loại hỏng mà nó sinh ra để phát hiện.
+        """
+        try:
+            self._tick_trang_thai = getattr(self, "_tick_trang_thai", 0) + 1
+            if self._tick_trang_thai % self.TICK_MOI_LAN_DAY_TRANG_THAI:
+                return
+
+            so = None
+            if self.controller is not None:
+                so = getattr(self.controller, "vung_nguy_hiem", None)
+            vung_bat = []
+            if so is not None:
+                try:
+                    vung_bat = list(so.vung_bat())
+                except Exception:  # noqa: BLE001 - sổ vùng hỏng không được chặn nhịp tim
+                    vung_bat = []
+            so_may = sum(1 for v in vung_bat if getattr(v, "loai", "") == "CB")
+
+            gon = {
+                "bat": bool(self.enabled),
+                "che_do": self.che_do,
+                "san": self.san_bay,
+                "chc": self.cau_hinh_chc,
+                "tick": self.so_tick,
+                "vung": len(vung_bat),
+                "may": so_may,
+                "loi": self.so_loi,
+            }
+            if self.loi_cuoi:
+                gon["loi_cuoi"] = str(self.loi_cuoi)[:140]
+
+            import json as _json
+            chuoi = _json.dumps(gon, ensure_ascii=False, separators=(",", ":"))
+            bs.stack.stack(f"ECHO {self.TIEN_TO_TRANG_THAI}{chuoi}")
+        except Exception:  # noqa: BLE001 - xem lý do ở docstring
+            pass
 
     # ------------------------------------------------------------------
     # lệnh stack
