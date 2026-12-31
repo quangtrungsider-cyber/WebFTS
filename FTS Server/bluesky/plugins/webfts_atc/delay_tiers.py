@@ -46,6 +46,7 @@ from .control_params import (
     VECTOR_NGOAI_IAF_NM,
     VECTOR_TOI_DA_S,
 )
+from .holding_pattern import PHA_VAO
 from .orbit import TON_CUNG_NHANH_VAO_CHO
 from .reroute_solver import loai_vung_chan, nhan_cua
 
@@ -478,7 +479,28 @@ class TangDieuHanh:
         # dọn ở lối ra sẽ bỏ sót và `chay` đọc phải tên cũ.
         self._leo_thang_cua.pop(cs, None)
         g = getattr(ctl, "tranh_sua", None)
-        if g is None or ctl.cho.dang_cho(cs):
+        if g is None:
+            return False
+        # MIỄN TRỪ THEO PHA, KHÔNG MIỄN TRỪ CẢ HỆ KHU CHỜ.
+        #
+        # Trước 31/12/2026 chỗ này là `ctl.cho.dang_cho(cs)` — hễ tàu bay có tên
+        # trong sổ khu chờ là lớp tránh vùng TẮT HẲN với nó. Hệ quả đo được trên
+        # `VVLT-WX-GATE-B`: VJC1902 vào khu chờ UNVOR (cửa và chặng tới nó đều
+        # thoáng, cách tâm mây 21,2 NM) rồi bay thẳng vào mây từ t=970
+        # (10,33 → 4,07 NM) mà KHÔNG MỘT LỆNH NÀO từ t=961 tới t=1277.
+        #
+        # Giữ miễn trừ cho QUAY và RA: đó là hình học của chính vòng chờ, chen
+        # một vector vào giữa sẽ làm vòng méo mà vẫn tính là đang vòng — cùng lý
+        # do nhánh Orbit trong `chay` đặt trước mọi tầng. Riêng pha VÀO thì tàu
+        # bay đang bay THẲNG tới điểm chờ, không khác gì một chặng bình thường,
+        # nên phải chịu lớp tránh như mọi chặng khác.
+        #
+        # Không sợ đánh nhau với `DIRECT` của tầng 3: `chay` gọi `continue` ngay
+        # khi hàm này trả True, nên tick đó tầng 3 không chạy. Trận đánh nhau đã
+        # đo được (HDG 52 ở t=884 bị `DIRECT UNVOR` t=885 huỷ) là do hàm này bị
+        # miễn trừ nên trả False, còn lệnh HDG kia đến từ `_lai_ve_cua`.
+        _cho = ctl.cho.trang_thai(cs)
+        if _cho is not None and getattr(_cho, "pha", PHA_VAO) != PHA_VAO:
             return False
         chan = g.doan_bi_chan(tb)
         if chan is None:
