@@ -179,3 +179,49 @@ def test_ba_star_chuyen_tiep_cua_de_bai_VAN_chua_co():
         f"Đã có {co} trong cấu hình — CT2 nên dùng bảng chuyển tiếp THẬT thay "
         f"cho `thay_the_fua`, và bỏ cờ can_xac_nhan."
     )
+
+
+# ---------------------------------------------------------------------------
+# chốt cái bẫy đã làm CẢ NHÁNH CT2/CT3 CHÍNH chết lặng
+# ---------------------------------------------------------------------------
+
+
+def test_khu_cho_dung_truong_diem_chu_khong_phai_ten():
+    """`KhuCho` KHÔNG có trường `ten` — tên khu chờ nằm ở `diem`.
+
+    Đây là bài chốt một lỗi đã sống nhiều ngày mà cả bộ kiểm vẫn xanh.
+    `delay_tiers.chay` truyền `getattr(khu, "ten", "")` làm `ten_hoi` cho
+    `_ap_dung_cua_may`; `KhuCho` là dataclass đông cứng và không hề có trường
+    đó, nên biểu thức LUÔN trả `""` và hàm thoát ngay ở phép kiểm
+    ``if bo is None or not ten_hoi``. Hệ quả: nhánh CT2/CT3 **chính** — hỏi về
+    cửa vào mà `chon_diem` vừa chọn — chưa từng chạy một lần nào.
+
+    HAI THỨ ĐÃ CHE LỖI NÀY, cả hai đều đáng nhớ:
+
+    1. Giá trị mặc định của `getattr` biến một `AttributeError` ồn ào (nổ ngay
+       lần chạy đầu) thành một nhánh chết im lặng.
+    2. Nhánh LEO THANG truyền thẳng TÊN lộ điểm nên vẫn chạy, và nó sinh đủ
+       bản ghi `GATE_REROUTE` để `test_co_doi_cua_hoac_giu_cho_vi_may` xanh.
+       Bài kiểm xanh **nhờ đường vòng**, che mất đường chính đang hỏng.
+
+    Vì sao chốt ở đây chứ không chốt bằng phép đo đầu–cuối: đã thử hai cách và
+    cả hai đều không dùng được. Đếm bản ghi `GATE_REROUTE` theo mốc thời gian
+    KHÔNG phân biệt được hai nhánh — đo 30/12/2026, cả lần chạy khi đường chính
+    còn hỏng cũng có đủ 6 bản ghi ở giây 481, vì ổ mây chặn mạch của cả 6 chuyến
+    cùng lúc nên nhánh leo thang tự nổ hết. Còn cờ `ghi_chu["cua_may"]
+    ["da_biet_bi_phu"]` thì chỉ là ẢNH CHỤP tick cuối: đo được 1/6 chuyến mang
+    `False`, dựng khẳng định trên một mẫu như thế là bài kiểm sẽ lật bất cứ lúc
+    nào. Nên chốt thẳng vào sự thật cấu trúc.
+    """
+    from bluesky.plugins.webfts_atc.airport_model import KhuCho
+
+    k = KhuCho(diem="TEGAR", loai="cua_vao_tmc")
+    assert k.diem == "TEGAR"
+    assert not hasattr(k, "ten"), (
+        "`KhuCho` vừa mọc thêm trường `ten` — nếu đó là chủ ý thì sửa luôn ghi "
+        "chú ở `delay_tiers.chay`, đừng để hai tên cùng tồn tại"
+    )
+    assert getattr(k, "ten", "") == "", (
+        "`getattr(khu, 'ten', '')` trả rỗng — bất kỳ chỗ nào dùng nó làm tên "
+        "khu chờ đều đang tắt lặng lẽ cả một nhánh quyết định"
+    )

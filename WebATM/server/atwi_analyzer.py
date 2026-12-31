@@ -162,6 +162,158 @@ def _he_so(coefficients: dict, khoa: str) -> float:
     return float(coefficients.get(khoa, HE_SO_MAC_DINH[khoa]))
 
 
+# ---------------------------------------------------------------------------
+# Chia tai theo CHIEU BAY cho phan khu TMC / ARR
+# ---------------------------------------------------------------------------
+#: Ho so luat phan vai TMC/ARR. DUY NHAT mot nguon — KHONG suy tu ten vi tri.
+#: Mot phien truoc da bia luat tu ten (`tmc` -> chi luot cat) o commit `f8a4e92`
+#: va tinh THIEU MOT NUA tai cua TMC; chinh tac gia da bao lai.
+TEP_LUAT_TMC_ARR = "FTS Server/data/app_tmc_arr_rules_vvts_vvnb.json"
+
+#: Nguong phan loai leo/ha, ft/phut. Bang `--nguong-leo-ha-fpm` cua
+#: `tools/tinh_atwi_moi_co_so.py` (mac dinh 300) de hai duong do cung quy uoc.
+#: THAM SO, khong phai so do.
+NGUONG_LEO_HA_FPM = 300.0
+
+#: Chieu bay cua mot chuyen trong ban ghi.
+CHIEU_DEN, CHIEU_DI, CHIEU_QUA = "den", "di", "qua"
+
+#: Vi tri khong khai `phan_khu_atwi`, hoac khai ma ho so luat khong co, thi
+#: phu trach CA HAI chieu — dung hanh vi truoc 30/12/2026. Mo rong ve phia an
+#: toan: khong cat bot tai cua vi tri ma minh khong co luat.
+CA_HAI_CHIEU = frozenset({CHIEU_DEN, CHIEU_DI, CHIEU_QUA})
+
+
+def nap_luat_tmc_arr(tep: str = TEP_LUAT_TMC_ARR) -> dict:
+    """Doc ho so luat chia tai TMC/ARR. Thieu tep -> {} (khong nga)."""
+    try:
+        with open(tep, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def chieu_phu_trach(phan_khu_atwi: str | None, luat: dict) -> frozenset[str]:
+    """Vi tri o phan khu nay phu trach nhung CHIEU BAY nao.
+
+    `phan_khu_atwi` doc thang tu `atwi_positions.json` — khai bao chinh thuc
+    cua vi tri, KHONG phai suy tu ten. HAI LUOC DO cung ton tai, va ca hai deu
+    CO Y (khoa boi `tests/test_atwi_phan_khu_app.py`, dung 7 vi tri):
+
+        VVTS_TMC / VVTS_ARR            Tan Son Nhat: moi phan khu 1 EC + 1 PLC
+        VVNB_TMC_EC / VVNB_ARR_EC      Noi Bai: 2 EC rieng...
+        VVNB_APP_PLC                   ...nhung 1 PLC DUNG CHUNG ca hai phan khu
+
+    CACH LAM HIEN TAI: quet CAC doan sau ICAO, lay doan DAU TIEN co mat trong
+    ``chia_tai`` cua ho so, bo qua doan vai tro (`EC`/`PLC`). Nho vay Noi Bai
+    duoc xu ly DAY DU — do thuc te::
+
+        VVNB_ARR_EC  -> {den}             VVTS_ARR -> {den}
+        VVNB_TMC_EC  -> ca hai chieu      VVTS_TMC -> ca hai chieu
+
+    .. warning::
+       Doan duoi day mo ta CACH DA BI LOAI BO, khong phai hanh vi hien tai.
+       Mot phien khac doc nham doan nay va ket luan "Noi Bai hien KHONG huong
+       co che nay" — sai. Neu con gay hieu nham thi XOA han doan nay di.
+
+    Khong tach duoc bang `partition("_")`: lam vay thi `VVNB_ARR_EC` ra phan
+    khu ``"ARR_EC"``, khong khop ho so, va CA HAI vi tri EC Noi Bai cung roi ve
+    `CA_HAI_CHIEU` — tai lap dung trieu chung dang phai sua. Da thu, da bi
+    `tests/test_atwi_chia_tai_theo_chieu.py` bat, da bo.
+
+    `VVNB_APP_PLC` co chu `APP` khong nam trong `chia_tai` -> `CA_HAI_CHIEU`, va
+    day la KET QUA DUNG: Noi Bai chi co 01 KSVKL hiep dong dung chung cho ca
+    TMC lan ARR, nguoi do nhin ca hai luong.
+
+    Quy tac doc tu ``<ICAO>.chia_tai.<PHAN_KHU>`` cua ho so luat:
+
+    * co ``luong_di_phan_tram`` > 0  -> phu trach luong DI
+    * ``luong`` chua ``"den"``       -> phu trach luong DEN
+    * TMC con nhan "luong den vong ngoai va bay cho" (nhiem_vu), nen
+      ``luong_di_phan_tram = 100`` KHONG co nghia la "chi luot di" —
+      `nhan_ca_hai_chieu` trong ho so noi ro dieu do.
+
+    Khong tra loi duoc thi tra :data:`CA_HAI_CHIEU`.
+    """
+    if not phan_khu_atwi or "_" not in str(phan_khu_atwi):
+        return CA_HAI_CHIEU
+    doan = str(phan_khu_atwi).upper().split("_")
+    chia_tai = (luat.get(doan[0]) or {}).get("chia_tai") or {}
+    ct = next((chia_tai[d] for d in doan[1:] if d in chia_tai), None)
+    if not ct:
+        return CA_HAI_CHIEU
+    ra: set[str] = set()
+    try:
+        if float(ct.get("luong_di_phan_tram") or 0.0) > 0.0:
+            ra.add(CHIEU_DI)
+    except (TypeError, ValueError):
+        pass
+    if "den" in str(ct.get("luong") or "").lower():
+        ra.add(CHIEU_DEN)
+    # TMC: ho so khong dat khoa `luong` ma mo ta luong den trong `nhiem_vu`
+    # ("Luong den vong ngoai va bay cho: quan ly tri hoan..."). Doc chuoi do
+    # thay vi gia dinh — nhung chi de THEM chieu, khong bao gio bot.
+    if CHIEU_DEN not in ra:
+        for nv in (ct.get("nhiem_vu") or []):
+            if "luong den" in str(nv).lower():
+                ra.add(CHIEU_DEN)
+                break
+    if not ra:
+        return CA_HAI_CHIEU
+    # Chuyen bay QUA (khong len khong xuong) chi tinh cho vi tri phu trach ca
+    # hai chieu: phan khu "chi luong den" khong nhan chuyen bay qua.
+    if CHIEU_DEN in ra and CHIEU_DI in ra:
+        ra.add(CHIEU_QUA)
+    return frozenset(ra)
+
+
+def chieu_tung_chuyen(track_samples: list[dict]) -> dict[str, str]:
+    """Chieu bay cua TUNG callsign, suy tu chinh vet bay cua ban ghi.
+
+    Dem so mau dang LEO va dang HA theo :data:`NGUONG_LEO_HA_FPM`; ben nao
+    nhieu hon thi do la chieu cua chuyen. Hoa (hoac khong ben nao vuot nguong)
+    -> :data:`CHIEU_QUA`, va chot lai bang chenh lech do cao dau-cuoi.
+
+    VI SAO SUY TU VET CHU KHONG TU KE HOACH BAY: ham nay la ham SAN PHAM, cung
+    chay cho ban ghi do chinh ung dung web sinh ra — nhung ban ghi do khong co
+    ke hoach bay. Vet bay la thu DUY NHAT chac chan co mat.
+    """
+    leo: dict[str, int] = {}
+    ha: dict[str, int] = {}
+    dau: dict[str, float] = {}
+    cuoi: dict[str, float] = {}
+    for s in track_samples:
+        cs = s.get("callsign")
+        if not cs:
+            continue
+        try:
+            vs = float(s.get("verticalSpeedFpm") or 0.0)
+        except (TypeError, ValueError):
+            vs = 0.0
+        if vs > NGUONG_LEO_HA_FPM:
+            leo[cs] = leo.get(cs, 0) + 1
+        elif vs < -NGUONG_LEO_HA_FPM:
+            ha[cs] = ha.get(cs, 0) + 1
+        try:
+            alt = float(s.get("altitudeFt") or 0.0)
+        except (TypeError, ValueError):
+            continue
+        dau.setdefault(cs, alt)
+        cuoi[cs] = alt
+    ra: dict[str, str] = {}
+    for cs in set(dau) | set(leo) | set(ha):
+        n_leo, n_ha = leo.get(cs, 0), ha.get(cs, 0)
+        if n_ha > n_leo:
+            ra[cs] = CHIEU_DEN
+        elif n_leo > n_ha:
+            ra[cs] = CHIEU_DI
+        else:
+            chenh = cuoi.get(cs, 0.0) - dau.get(cs, 0.0)
+            ra[cs] = (CHIEU_DEN if chenh < -1000.0
+                      else CHIEU_DI if chenh > 1000.0 else CHIEU_QUA)
+    return ra
+
+
 def he_so_dia_phuong_hoa(coefficients: dict, levels: dict,
                          complexity_factor: float = 0.0) -> float:
     """He so dia phuong hoa theo DAC TA v2.1.
@@ -192,6 +344,48 @@ def he_so_dia_phuong_hoa(coefficients: dict, levels: dict,
         + _he_so(coefficients, "coordinationCoeff") * levels["coordination"]
         + _he_so(coefficients, "complexityCoeff") * complexity_factor
     )
+
+
+#: Tac vu nhan THANG voi so tau bay trong cua so (xem ghi chu dai o cho tinh
+#: `window_counts`). Day la cac ma phai tinh lai khi so tau bay cua mot vi tri
+#: khac so tau bay cua ca co so.
+MA_THEO_SO_TAU_BAY = ("SURV_SCAN", "TRAFFIC_COUNT_MONITOR")
+
+
+def _tai_vi_tri(task_breakdown: list[dict], task_codes: list[str],
+                aircraft_count: int, p_aircraft: int,
+                coefficients: dict, context_levels: dict,
+                task_definitions: list[dict]) -> float:
+    """Tai (giay) cua MOT vi tri truc trong MOT cua so.
+
+    Bang tong `totalSeconds` cua cac tac vu thuoc vi tri do — nhung hai cho
+    phai tinh lai theo SO TAU BAY CUA RIENG VI TRI:
+
+    1. :data:`MA_THEO_SO_TAU_BAY` — so lan lam tac vu bang chinh so tau bay.
+    2. ``complexity_factor = so_tau_bay / 10`` — he so dia phuong hoa, anh huong
+       MOI tac vu cua vi tri do, khong rieng hai ma tren.
+
+    `p_aircraft == aircraft_count` thi ket qua trung khit phep tinh cu, nen moi
+    co so khong chia phan khu TMC/ARR deu khong doi so. Da kiem bang bai
+    `test_khong_chia_phan_khu_thi_so_khong_doi`.
+    """
+    if p_aircraft == aircraft_count:
+        return sum(tb["totalSeconds"] for tb in task_breakdown
+                   if tb["taskCode"] in task_codes)
+    he_so = he_so_dia_phuong_hoa(coefficients, context_levels,
+                                 min(3.0, p_aircraft / 10.0))
+    tong = 0.0
+    for tb in task_breakdown:
+        if tb["taskCode"] not in task_codes:
+            continue
+        td = next((t for t in task_definitions
+                   if t["code"] == tb["taskCode"]), None)
+        if not td:
+            continue
+        so_lan = (p_aircraft if tb["taskCode"] in MA_THEO_SO_TAU_BAY
+                  else tb["count"])
+        tong += float(td.get("baseEffortSec", 0.0)) * he_so * so_lan
+    return tong
 
 
 def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec: float = 300.0,
@@ -316,6 +510,52 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
     scenario_icao, airport_detection_method = detect_airport(dataset.get("metadata"))
     positions = [p for p in read_positions() if p.get("icao") == scenario_icao] if scenario_icao else []
     position_window_loads = {p["id"]: [] for p in positions}
+
+    # 2c. CHIEU BAY tung chuyen + chieu ma tung vi tri phu trach.
+    #
+    # VI SAO CAN: `aircraft_count` duoi day tinh MOT LAN cho ca co so, va truoc
+    # 30/12/2026 moi vi tri dung chung con so do. Hai phan khu APP (TMC va ARR)
+    # mang BO MA TAC VU Y HET NHAU, nen phep loc theo `taskCodes` o buoc tinh
+    # tai tung vi tri cho ra hai con so TRUNG KHIT — do duoc trong bao cao
+    # thang 11/2026: `pos-vvts-app-arr-ec` va `pos-vvts-app-tmc-ec` deu
+    # 50,18 / 223,47. Ma theo ho so luat thi ARR chi nhan LUONG DEN con TMC
+    # nhan CA HAI chieu, nen hai con so khong duoc phep bang nhau.
+    #
+    # KHONG doi gi o co so khong chia phan khu: vi tri khong khai
+    # `phan_khu_atwi` (hoac ho so luat khong co phan khu do) nhan
+    # `CA_HAI_CHIEU`, tuc dem dung bang `aircraft_count` nhu truoc.
+    # BAN GHI DA DUOC CAT THEO PHAN KHU THI KHONG LOC CHIEU NUA — nếu không là
+    # LOC HAI LAN. `tinh_atwi_moi_co_so.py --tach-phan-khu-app` tách sẵn mẫu
+    # theo HINH HOC phân khu (`loai = "app_phan_khu"`), nên tập mẫu của đơn vị
+    # `VVTS_ARR` đã đúng là vùng trách nhiệm ARR rồi. Lọc thêm theo chiều bay ở
+    # đó sẽ bỏ nốt những chuyến ĐI bay xuyên vùng ARR — mà KSVKL ARR vẫn phải
+    # nhìn chúng trên màn hình: "ARR = chỉ luồng đến" nói về TRÁCH NHIỆM dẫn
+    # dắt, không phải về thứ hiện trên màn hình. Đo ngày 01/11: bỏ qua phép
+    # chặn này thì `VVTS_ARR` bị trừ thêm 3–14 % (arr-ec 14,66 -> 13,92,
+    # arr-plc 10,07 -> 9,22) — đúng phần bị đếm thiếu.
+    #
+    # Đường "tệp kịch bản"/ứng dụng web không có `coSoFTS`, nên không bị chặn —
+    # đó mới là đường CẦN chia theo chiều.
+    _co_so_fts = (dataset.get("metadata") or {}).get("coSoFTS") or {}
+    da_cat_theo_phan_khu = str(_co_so_fts.get("loai") or "") == "app_phan_khu"
+    luat_tmc_arr = nap_luat_tmc_arr()
+    chieu_bay = chieu_tung_chuyen(track_samples)
+    chieu_cua_vi_tri = {
+        p["id"]: (CA_HAI_CHIEU if da_cat_theo_phan_khu
+                  else chieu_phu_trach(p.get("phan_khu_atwi"), luat_tmc_arr))
+        for p in positions}
+    if da_cat_theo_phan_khu:
+        warnings.append(
+            f"Ban ghi nay la mot PHAN KHU da cat san theo hinh hoc "
+            f"({_co_so_fts.get('khoa')}), nen KHONG ap them phep chia tai theo "
+            f"chieu bay -- lam vay la loc hai lan.")
+    vi_tri_chia_theo_chieu = sorted(
+        p["id"] for p in positions
+        if chieu_cua_vi_tri[p["id"]] != CA_HAI_CHIEU)
+    if vi_tri_chia_theo_chieu and not luat_tmc_arr:
+        warnings.append(
+            f"Khong doc duoc '{TEP_LUAT_TMC_ARR}' -- moi vi tri tinh theo CA HAI "
+            f"chieu bay (hanh vi truoc 30/12/2026).")
     if scenario_icao and not positions:
         warnings.append(f"No controller positions defined for detected airport '{scenario_icao}' -- per-position workload not available.")
     elif not scenario_icao:
@@ -506,7 +746,17 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
         # the single combined "1 ATCO does everything" figure.
         position_results = []
         for p in positions:
-            p_load = sum(tb["totalSeconds"] for tb in task_breakdown if tb["taskCode"] in p["taskCodes"])
+            # So tau bay cua RIENG vi tri nay = tau bay trong cua so MA vi tri
+            # nay phu trach chieu bay cua no. Vi tri phu trach ca hai chieu thi
+            # con so nay bang dung `aircraft_count`, nen co so khong chia phan
+            # khu khong doi mot chu.
+            p_chieu = chieu_cua_vi_tri[p["id"]]
+            p_aircraft = (aircraft_count if p_chieu == CA_HAI_CHIEU else sum(
+                1 for c in active_callsigns
+                if chieu_bay.get(c, CHIEU_QUA) in p_chieu))
+            p_load = _tai_vi_tri(task_breakdown, p["taskCodes"], aircraft_count,
+                                 p_aircraft, coefficients, context_levels,
+                                 task_definitions)
             p_capacity = (actual_window_duration / 3600.0) * p["atcoCount"] * avail_sec_per_hour
             # Khong kep tran — xem ghi chu tai cho tinh `atwi_percent`.
             p_atwi = round(max(0.0, (p_load / p_capacity) * 100), 2) if p_capacity > 0 else 0.0
@@ -519,6 +769,12 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
                 "atwiPercent": p_atwi,
                 "band": get_atwi_band(p_atwi, model.get("thresholds", {})),
                 "hasMappedTasks": len(p["taskCodes"]) > 0,
+                # Bao ca hai con so: nguoi doc phai thay duoc vi tri nay nhin
+                # bao nhieu tau bay tren tong so cua ca co so, neu khong thi
+                # "ARR thap hon TMC" khong phan biet duoc voi loi tinh.
+                "activeAircraftCount": p_aircraft,
+                "facilityAircraftCount": aircraft_count,
+                "flowsHandled": sorted(p_chieu),
             })
 
         timeseries_data.append({
@@ -604,6 +860,14 @@ def analyze_recording_atwi(recording_id: str, model_id: str, window_duration_sec
             "overallBand": get_atwi_band(p_overall_atwi, model.get("thresholds", {})),
             "peakAtwiPercent": p_peak_entry["atwiPercent"] if p_peak_entry else 0.0,
             "peakTimeLabel": p_peak_entry["timestampLabel"] if p_peak_entry else None,
+            # Chieu bay vi tri nay phu trach + nguon cua luat do. Phai bao ra:
+            # mot con so ARR thap hon TMC thi nguoi doc can biet no thap vi
+            # phan vai, khong phai vi tinh thieu.
+            "flowsHandled": sorted(chieu_cua_vi_tri[p["id"]]),
+            "flowSplitApplied": chieu_cua_vi_tri[p["id"]] != CA_HAI_CHIEU,
+            "flowRuleSource": (TEP_LUAT_TMC_ARR
+                               if chieu_cua_vi_tri[p["id"]] != CA_HAI_CHIEU
+                               else ""),
         })
 
     disclaimer = (

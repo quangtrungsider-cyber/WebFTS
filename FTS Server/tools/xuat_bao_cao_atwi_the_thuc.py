@@ -37,7 +37,8 @@ sys.path.insert(0, str(GOC))
 
 from bao_cao_atwi_thang11 import (  # noqa: E402
     NGUONG_DINH_DON_LE, TEN_MUC, TEP_DO_NHAY, TEP_PLC, doc_chuoi_thoi_gian,
-    LOAI_NHANH_SAN_BAY, gom_khung, ma_co_so_goc, tinh, vn, _utc,
+    LOAI_NHANH_SAN_BAY, gom_khung, ma_co_so_goc, san_khong_co_chuyen, tinh,
+    vn, _utc,
 )
 
 KQ = GOC / "results" / "atwi_thang11"
@@ -597,6 +598,22 @@ def phan_I(doc, D, X):
             f"**ACC** là viết tắt của Trung tâm Kiểm soát đường dài (Area Control "
             f"Centre) và mã bốn ký tự trong ngoặc đơn là mã sân bay theo Tổ chức "
             f"Hàng không dân dụng quốc tế (ICAO).")
+    # Neu khong neu ra thi so "cang duoc danh gia" doc len nhu pham vi da mo
+    # rong, trong khi do chi la nhung dong trong — xem `san_khong_co_chuyen()`.
+    _trong = san_khong_co_chuyen(D["san_bay"])
+    if _trong:
+        # `ten` da kem ma trong ngoac san — xem ghi chu ben
+        # `bao_cao_atwi_thang11.py`.
+        _ten = ", ".join(d["ten"] for d in _trong)
+        vb(doc, f"Trong số đó, **{len(_trong)}/{len(D['san_bay'])} cảng hàng "
+                f"không không có chuyến bay nào** trong dữ liệu của kỳ báo cáo: "
+                f"{_ten}. Các cảng này đã được khai báo vị trí trực nên vẫn "
+                f"chiếm một dòng trong mọi bảng xếp hạng, với chỉ số để trống; "
+                f"nghĩa là **số cảng được đánh giá lớn hơn số cảng thực sự phát "
+                f"sinh tải**. Khi đối chiếu với một kỳ báo cáo trước, cần kiểm "
+                f"danh sách này trước tiên: chênh lệch số cảng giữa hai kỳ "
+                f"thường phát sinh từ việc bổ sung vị trí trực vào hồ sơ cấu "
+                f"hình, không phải từ thay đổi phương pháp tính.")
     if nhieu:
         vb(doc, f"c) **Khối lượng cửa sổ phân tích:** mẫu số lịch "
                 f"**{vn(288 * len(ds_ngay), 0)} cửa sổ "

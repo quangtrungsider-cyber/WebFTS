@@ -204,6 +204,25 @@ GIAY_TRONG_NGAY = 86400.0
 LOAI_NHANH_SAN_BAY = ("san_bay_twr", "san_bay_app", "app_phan_khu")
 
 
+def san_khong_co_chuyen(san_bay: list[dict]) -> list[dict]:
+    """Cang hang khong CO vi tri truc nhung KHONG CO chuyen bay nao.
+
+    Chung van chiem mot dong trong moi bang xep hang, voi ATWI rong, nen lam
+    tang so "cang hang khong duoc danh gia" ma khong them khoi viec nao.
+
+    VI SAO PHAI NEU RA (30/12/2026): ban chay 27/12 co 21 cang, ban chay lai
+    30/12 co 23 — chenh dung `VVCM` (Ca Mau) va `VVLT` (Long Thanh). Chenh nay
+    KHONG do tach phan khu TMC/ARR ma do `atwi_positions.json` tang tu 67 len 88
+    vi tri trong khoang giua hai lan chay. Dat hai bang canh nhau ma khong biet
+    dieu do thi doc ra "pham vi danh gia mo rong them hai cang", trong khi that
+    ra la hai dong trong.
+
+    SUY TU DU LIEU chu khong go cung ma ICAO: thang sau du lieu doi thi ghi chu
+    tu dung theo; go cung thi thanh mot cau sai nam yen trong bao cao.
+    """
+    return [d for d in san_bay if not (d.get("so_tau_bay") or 0)]
+
+
 def ma_co_so_goc(ma: str) -> str:
     """Ma CO SO ME cua mot don vi nhanh. `VVTS-TWR` -> `VVTS`, `VVTS_ARR` -> `VVTS`.
 
@@ -1210,6 +1229,19 @@ def viet(D) -> str:
     w(f"| Cơ sở đánh giá | {len(sb)} sân bay + {len(acc)} ACC (toàn trung tâm) "
       f"+ {len(pk)} phân khu ACC = **{len(D['don_vi'])} cơ sở** "
       f"(gồm {len(D['vi_tri'])} nhánh TWR/APP tách riêng). |")
+    _trong = san_khong_co_chuyen(sb)
+    if _trong:
+        # `ten` da kem ma trong ngoac san; ghep them `({ma})` thi ra
+        # "Ca Mau (VVCM) (VVCM)".
+        _ten_trong = ", ".join(d["ten"] for d in _trong)
+        w(f"| Cảng không có chuyến bay nào | **{len(_trong)}/{len(sb)}** cảng — "
+          f"{_ten_trong}"
+          f" — có vị trí trực trong `atwi_positions.json` nhưng không có chuyến "
+          f"nào trong dữ liệu, nên ATWI để trống. Chúng vẫn chiếm một dòng ở mọi "
+          f"bảng xếp hạng, tức **số cảng được đánh giá cao hơn số cảng thực sự có "
+          f"tải**. Khi so với một bản chạy trước, hãy đối chiếu danh sách này "
+          f"trước: chênh lệch số cảng giữa hai bản thường đến từ việc bổ sung vị "
+          f"trí trực, KHÔNG phải từ thay đổi cách tính. |")
     if nhieu:
         tong_chuyen = sum(d["so_tau_bay"] for d in sb) + sum(
             d["so_tau_bay"] for d in acc)
