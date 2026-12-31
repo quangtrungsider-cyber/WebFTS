@@ -36,6 +36,51 @@ const ACCENT = '#ef4444';
 /** localStorage: trạng thái ON/OFF + dải cao người dùng đã đặt cho từng vùng. */
 const STORAGE_KEY = 'webfts_sua_fua_state';
 
+/**
+ * Ô "Vẽ ranh giới" — lưu RIÊNG, không nhét vào {@link STORAGE_KEY}.
+ *
+ * `STORAGE_KEY` là `Record<mã vùng, ZoneState>`; thêm một khoá không-phải-mã
+ * vào đó sẽ lọt vào mọi vòng duyệt vùng. Tách khoá là rẻ hơn là nhớ lọc.
+ *
+ * Phải LƯU chứ không để mặc định mỗi lần tải: nó quyết định vẽ 86 vùng hay chỉ
+ * vùng đang bật, mà lớp P/R/D thì có khôi phục trạng thái hiện/ẩn — lệch nhau
+ * là ra cảnh "bật mỗi VVR19 mà F5 xong hiện tất cả".
+ */
+const KHOA_VE_TAT_CA = 'webfts_sua_fua_ve_tat_ca';
+
+function docVeTatCa(): boolean {
+  try {
+    return localStorage.getItem(KHOA_VE_TAT_CA) === '1';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Áp lại cách vẽ P/R/D lên bản đồ TỪ BỘ NHỚ, không cần mở bảng SUA/FUA.
+ *
+ * VÌ SAO CẦN (31/12/2026): lớp P/R/D có lưu trạng thái hiện/ẩn, nên sau F5 nó
+ * được dựng lại và BẬT. Nhưng `setPrdActiveZones()` chỉ chạy trong
+ * `dongBoBanDo()` — tức chỉ khi mở bảng hoặc bật/tắt một vùng. Giữa hai việc đó
+ * là một lỗ: lớp hiện với sơn MẶC ĐỊNH, nghĩa là cả 86 vùng, dù người dùng chỉ
+ * bật đúng một vùng.
+ *
+ * Đọc thẳng localStorage chứ không dùng `this.zones`: danh sách vùng chỉ nạp
+ * khi bảng mở lần đầu, mà hàm này phải chạy được ngay lúc dựng bản đồ. Không
+ * lọc `veDuoc` cũng không sao — mã của vùng thiếu hình học đơn giản là không
+ * khớp đặc trưng nào.
+ */
+export function apDungVungDangBatLenBanDo(map: maplibregl.Map): void {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const obj = raw ? (JSON.parse(raw) as Record<string, ZoneState>) : {};
+    const bat = Object.entries(obj).filter(([, s]) => s?.on).map(([ma]) => ma);
+    setPrdActiveZones(map, bat, !docVeTatCa());
+  } catch (e) {
+    logger.error('SuaFuaModal', 'Không áp lại được vùng P/R/D sau khi tải', e);
+  }
+}
+
 interface ZoneState {
   on: boolean;
   /** ft AMSL; null = không đặt (giữ số của kho). */
@@ -97,7 +142,7 @@ export class SuaFuaModal {
    * trường hợp chỉ vẽ mấy vùng đang bật, nên suy ngược lại sẽ tự tích ô và
    * biến "bật một vùng" thành "hiện tất cả" ngay lần mở bảng kế tiếp.
    */
-  private veTatCa = false;
+  private veTatCa = docVeTatCa();
 
   constructor() {
     try {
@@ -338,6 +383,11 @@ export class SuaFuaModal {
       // khi bỏ tích mà vẫn còn vùng đang bật (lúc đó lớp PHẢI ở lại, chỉ thu về
       // đúng mấy vùng ấy).
       this.veTatCa = this.veCheckbox.checked;
+      try {
+        localStorage.setItem(KHOA_VE_TAT_CA, this.veTatCa ? '1' : '0');
+      } catch (e) {
+        logger.error('SuaFuaModal', 'Không lưu được lựa chọn vẽ ranh giới', e);
+      }
       this.dongBoBanDo();
     };
     const veText = document.createElement('span');

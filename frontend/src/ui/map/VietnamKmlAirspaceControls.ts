@@ -213,6 +213,17 @@ export function installVietnamKmlAirspaceControls(map: maplibregl.Map): void {
         g.sources.forEach(s => addSourceAndLayers(map, g.key, s));
         ensureGroupVisibility(map, g, true);
         if (g.key === "routes") applyAirwayFilter(map, loadAirwaySelection());
+        // Đối xứng với `routes`: lớp P/R/D cũng có trạng thái lưu lại, nên sau
+        // F5 nó được bật lại — nhưng SƠN thì về mặc định, tức cả 86 vùng hiện
+        // dù người dùng chỉ bật một. `setPrdActiveZones` vốn chỉ chạy trong
+        // `SuaFuaModal.dongBoBanDo()` (mở bảng / bật-tắt vùng), không phủ lúc
+        // tải trang. Nạp động để tránh vòng lặp import — SuaFuaModal nhập từ
+        // chính tệp này.
+        if (g.key === "prd") {
+          import('../modals/SuaFuaModal')
+            .then(m => m.apDungVungDangBatLenBanDo(map))
+            .catch(e => console.error('[VietnamKmlAirspaceControls] Không áp lại vùng P/R/D', e));
+        }
       }
     });
 
