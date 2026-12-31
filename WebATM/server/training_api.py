@@ -28,6 +28,7 @@ from ..training import AircraftSpecError, ScenarioError, TrainingNodeError
 from ..training.scenario import load_catalogue
 from ..training.session import TrainingSession, get_training_session
 from .auth_manager import log_audit_event, require_permission
+from .voice_intake import phan_hoi_rong, phien_am_tu_request
 
 #: Trần độ dài câu huấn lệnh, bằng đúng trần của `/api/nlu/parse`.
 MAX_CLEARANCE_CHARS = 500
@@ -209,6 +210,49 @@ def register_training_routes(app):
         except Exception:
             current_app.logger.exception("Training clearance parse failed")
             return jsonify({"error": "Không phân tích được câu huấn lệnh."}), 500
+
+    @app.route("/api/training/clearance/listen", methods=["POST"])
+    @require_permission("simulation.read")
+    def training_clearance_listen():
+        """Phiên âm tại chỗ rồi hiểu câu NÓI. **Không gửi lệnh nào tới engine.**
+
+        Giống hệt `/parse` ở vế sau, chỉ khác đầu vào là âm thanh thay vì chữ.
+        Lệnh vẫn chỉ đi khi học viên đọc lại và bấm xác nhận ở `/confirm`.
+
+        ## Vì sao KHÔNG dùng lại `/api/nlu/listen`
+
+        Hai route nghe giống nhau nhưng hiểu khác nhau. `/api/nlu/listen` dựng
+        ảnh chụp tàu bay từ **proxy FTS**; buồng tập chạy trên **node riêng**
+        (cổng 1101x) với đàn tàu bay khác hẳn. Gọi nhầm thì phiên âm vẫn đúng
+        nhưng mọi số hiệu đều "không tìm thấy tàu bay" — một lỗi rất khó đoán
+        vì phần nghe hoạt động hoàn hảo.
+
+        Phần *nghe* thì dùng chung thật, qua `voice_intake`.
+        """
+        transcript, loi = phien_am_tu_request("training")
+        if loi:
+            return loi
+
+        text = (transcript.text or "").strip()
+        _audit(
+            "training_voice_transcribed",
+            f"{text!r} ({transcript.duration_s:.1f}s âm thanh,"
+            f" {transcript.latency_s:.2f}s xử lý, tin cậy {transcript.confidence:.2f})",
+        )
+        if not text:
+            return jsonify(phan_hoi_rong(transcript)), 200
+
+        try:
+            payload = _session().parse(text[:MAX_CLEARANCE_CHARS], _secret())
+        except Exception:
+            current_app.logger.exception("Training clearance listen: parse failed")
+            return jsonify({"error": "Không phân tích được câu huấn lệnh."}), 500
+
+        # Đính kèm bản phiên âm để giao diện hiện ĐƯỢC CÁI MÁY NGHE RA, không
+        # chỉ cái máy hiểu ra. Học viên nói sai cú pháp và máy nghe nhầm chữ là
+        # hai lỗi khác nhau, mà nhìn vào readback thì không phân biệt được.
+        payload["transcript"] = transcript.to_dict()
+        return jsonify(payload), 200
 
     @app.route("/api/training/clearance/confirm", methods=["POST"])
     @require_permission("simulation.command_send")
