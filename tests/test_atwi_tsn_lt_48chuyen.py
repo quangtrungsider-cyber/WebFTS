@@ -171,6 +171,13 @@ def test_gcu_bang_0_vi_chua_mo_phong_pha_lan(kq):
     """
     if kq["_icao"] != "VVTS":
         pytest.skip("chi ap dung cho VVTS")
-    for pid in ("pos-vvts-gcu1-ec", "pos-vvts-gcu2-ec"):
-        assert kq["vi_tri"][pid]["atwi_dinh_phan_tram"] == 0.0
+    # `pos-vvts-gcu` CHU KHONG phai `pos-vvts-gcu1-ec`/`pos-vvts-gcu2-ec`: ho so
+    # vi tri da gop nam ma (gcu1/gcu2 x EC/PLC + delivery) thanh MOT.
+    #
+    # Bai nay van do bang ma CU ma khong he do, vi tep ket qua da luu cung sinh
+    # TRUOC lan gop — hai san pham cu khop nhau nen phep kiem im lang. No chi lo
+    # ra khi sinh lai ket qua (31/12/2026, sau khi `baseEffortSec` co tri so do
+    # duoc tu ban chep ghi am). BAI HOC: phep kiem doi chieu HAI san pham ma ca
+    # hai cung sinh lai duoc thi no khong chot duoc gi khi ca hai cung cu.
+    assert kq["vi_tri"]["pos-vvts-gcu"]["atwi_dinh_phan_tram"] == 0.0
     assert kq["can_cu_tac_vu"]["AIRPORT_SURFACE_FEEDBACK"].startswith("KHONG")

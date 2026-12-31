@@ -249,6 +249,22 @@ def doc_gio(raw: str) -> str | None:
     return None
 
 
+#: Hai mẫu ĐẦU của :data:`_RE_GIO` có trường giây; hai mẫu sau thì không.
+_RE_GIO_CO_GIAY = _RE_GIO[:2]
+
+
+def gio_co_giay(raw: str) -> bool:
+    """Mốc giờ thô này có ghi tới GIÂY không?
+
+    :func:`doc_gio` chuẩn hoá mọi mốc về ``HH:MM:SS`` và ĐỆM giây bằng 0, nên
+    sau khi chuẩn hoá thì ``10:23`` (chỉ tới phút) không phân biệt được với
+    ``10:23:00`` (đúng giây). Phân biệt đó bắt buộc phải có khi đo THỜI LƯỢNG:
+    một huấn lệnh dài 8–20 s thì mốc chỉ tới phút đo được gì.
+    """
+    t = re.sub(r"\s+", "", (raw or "").strip())
+    return any(rx.fullmatch(t) for rx in _RE_GIO_CO_GIAY)
+
+
 # ---------------------------------------------------------------------------
 # Lượt thoại
 # ---------------------------------------------------------------------------
@@ -261,6 +277,9 @@ class Luot:
     noi_dung: str  #: đã chuẩn hoá
     tep: str  #: nhãn nguồn đã làm sạch
     phan_doan: str | None = None  #: "TWR 118.2" nếu bản chép chia theo tần số
+    #: Mốc giờ gốc có ghi tới GIÂY không. Mặc định False = coi như chỉ tới phút,
+    #: tức KHÔNG dùng được để đo thời lượng. Xem :func:`gio_co_giay`.
+    gio_co_giay: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -331,6 +350,7 @@ def doc_docx(duong_dan: str, nhan: str) -> tuple[list[Luot], list[str]]:
                     noi_dung=chuan_hoa_thoai(raw_nd),
                     tep=nhan,
                     phan_doan=phan_doan,
+                    gio_co_giay=gio_co_giay(raw_gio),
                 )
             )
 
@@ -348,6 +368,9 @@ def _doc_doan_van(doc: Any, nhan: str) -> list[Luot]:
     """Bản chép dạng đoạn văn: dòng giờ đứng riêng, rồi các lượt thoại."""
     luot: list[Luot] = []
     gio: str | None = None
+    # PHẢI khởi tạo TRƯỚC vòng lặp: bản chép nào có lượt thoại đứng trước dòng
+    # giờ đầu tiên thì nhánh dưới đọc biến chưa gán và nổ `NameError`.
+    gio_giay = False
     for p in doc.paragraphs:
         t = " ".join(p.text.split())
         if not t:
@@ -355,14 +378,17 @@ def _doc_doan_van(doc: Any, nhan: str) -> list[Luot]:
         g = doc_gio(t)
         if g:
             gio = g
+            gio_giay = gio_co_giay(t)
             continue
         m = _RE_TIEN_TO_NGUOI_NOI.match(t.upper())
         if m:
             luot.append(
-                Luot(gio, phan_loai_nguoi_noi(m.group(1)), chuan_hoa_thoai(m.group(2)), nhan)
+                Luot(gio, phan_loai_nguoi_noi(m.group(1)),
+                     chuan_hoa_thoai(m.group(2)), nhan, gio_co_giay=gio_giay)
             )
         else:
-            luot.append(Luot(gio, NguoiNoi("", "khong_ro"), chuan_hoa_thoai(t), nhan))
+            luot.append(Luot(gio, NguoiNoi("", "khong_ro"), chuan_hoa_thoai(t),
+                             nhan, gio_co_giay=gio_giay))
     return luot
 
 
@@ -397,6 +423,7 @@ def doc_pdf(duong_dan: str, nhan: str) -> tuple[list[Luot], list[str]]:
                                 nguoi_noi=phan_loai_nguoi_noi(raw_ai),
                                 noi_dung=chuan_hoa_thoai(raw_nd),
                                 tep=nhan,
+                                gio_co_giay=gio_co_giay(raw_gio),
                             )
                         )
     except Exception as e:  # noqa: BLE001

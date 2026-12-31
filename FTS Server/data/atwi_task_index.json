@@ -8,7 +8,9 @@
     "description": "Routine radar and traffic situation scan in simulation context.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Mã thuộc nhóm 'surveillance' — quét màn hình / đếm tải / xét xung đột là việc TRONG ĐẦU, KHÔNG có dấu vết trên tần số, nên bản chép ghi âm không đo được nó bằng bất kỳ cách nào. Bộ đo CÓ ra số cho mã này (n=3, trung vị 25 s) nhưng đó là regex ghép nhầm chứ không phải phép đo — CỐ Ý KHÔNG nhận. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-traffic-count-monitor",
@@ -19,7 +21,9 @@
     "description": "Monitor number of aircraft within sector, TMA or airport flow.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Mã thuộc nhóm 'surveillance' — quét màn hình / đếm tải / xét xung đột là việc TRONG ĐẦU, KHÔNG có dấu vết trên tần số, nên bản chép ghi âm không đo được nó bằng bất kỳ cách nào. Bộ đo CÓ ra số cho mã này (n=28, trung vị 28 s) nhưng đó là regex ghép nhầm chứ không phải phép đo — CỐ Ý KHÔNG nhận. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-conflict-check",
@@ -30,7 +34,9 @@
     "description": "Assess potential conflict or loss of separation in simulation.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Mã thuộc nhóm 'conflict_monitoring' — quét màn hình / đếm tải / xét xung đột là việc TRONG ĐẦU, KHÔNG có dấu vết trên tần số, nên bản chép ghi âm không đo được nó bằng bất kỳ cách nào. Bộ đo CÓ ra số cho mã này (n=12, trung vị 19 s) nhưng đó là regex ghép nhầm chứ không phải phép đo — CỐ Ý KHÔNG nhận. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-stca-response",
@@ -41,29 +47,31 @@
     "description": "Assess and respond to simulated short-term conflict alert.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Mã thuộc nhóm 'conflict_monitoring' — quét màn hình / đếm tải / xét xung đột là việc TRONG ĐẦU, KHÔNG có dấu vết trên tần số, nên bản chép ghi âm không đo được nó bằng bất kỳ cách nào. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-vector-direct",
     "code": "VECTOR_OR_DIRECT",
     "name": "Vector or direct routing instruction",
     "category": "communication",
-    "baseEffortSec": 12.0,
+    "baseEffortSec": 13.0,
     "description": "Issue heading, vector or direct routing instruction in simulation context.",
-    "evidenceLevel": "assumed",
-    "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "evidenceLevel": "measured",
+    "source": "ban_chep_ghi_am_su_co_20261231",
+    "notes": "baseEffortSec = TRUNG VỊ 13 s của 33 cặp huấn lệnh→đọc lại đo được trên bản chép ghi âm sự cố (ghép theo số hiệu tàu bay; chỉ cặp có CẢ HAI mốc giờ mang trường giây). p25–p75 = 7–24 s. ĐÂY LÀ CẬN DƯỚI của công sức thật: bản chép chỉ chứng kiến phần TRÊN TẦN SỐ, phần nghĩ trước khi bấm PTT không để lại dấu vết. Hai nguồn sai số đã đo, không phỏng đoán: 44 cặp có hai mốc TRÙNG NHAU (bản chép đánh dấu theo cụm trao đổi, không theo từng lượt) nên loại chúng ra làm lệch CAO còn coi là 0 s làm lệch THẤP — khoảng trung bình hai chiều là 8.6–20.2 s; và 95 huấn lệnh không ghép được lượt đọc lại nào. Sinh bởi tools/do_thoi_luong_tac_vu_atwi.py, tái lập được."
   },
   {
     "id": "task-altitude-change",
     "code": "ALTITUDE_CHANGE",
     "name": "Altitude change instruction",
     "category": "communication",
-    "baseEffortSec": 10.0,
+    "baseEffortSec": 19.0,
     "description": "Issue climb, descent or level-off instruction in simulation context.",
-    "evidenceLevel": "assumed",
-    "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "evidenceLevel": "measured",
+    "source": "ban_chep_ghi_am_su_co_20261231",
+    "notes": "baseEffortSec = TRUNG VỊ 19 s của 40 cặp huấn lệnh→đọc lại đo được trên bản chép ghi âm sự cố (ghép theo số hiệu tàu bay; chỉ cặp có CẢ HAI mốc giờ mang trường giây). p25–p75 = 12–36 s. ĐÂY LÀ CẬN DƯỚI của công sức thật: bản chép chỉ chứng kiến phần TRÊN TẦN SỐ, phần nghĩ trước khi bấm PTT không để lại dấu vết. Hai nguồn sai số đã đo, không phỏng đoán: 49 cặp có hai mốc TRÙNG NHAU (bản chép đánh dấu theo cụm trao đổi, không theo từng lượt) nên loại chúng ra làm lệch CAO còn coi là 0 s làm lệch THẤP — khoảng trung bình hai chiều là 10.3–22.9 s; và 127 huấn lệnh không ghép được lượt đọc lại nào. Sinh bởi tools/do_thoi_luong_tac_vu_atwi.py, tái lập được."
   },
   {
     "id": "task-speed-control",
@@ -74,18 +82,20 @@
     "description": "Issue speed control instruction in simulation context.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Chỉ đo được n=2 cặp, dưới ngưỡng 15; p25–p75 = 32–46 s, tức khoảng rộng hơn chính trị số. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-handoff-coord",
     "code": "HANDOFF_COORD",
     "name": "Handoff coordination",
     "category": "coordination",
-    "baseEffortSec": 15.0,
+    "baseEffortSec": 10.0,
     "description": "Coordinate aircraft handoff between sectors or ATC positions.",
-    "evidenceLevel": "assumed",
-    "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "evidenceLevel": "measured",
+    "source": "ban_chep_ghi_am_su_co_20261231",
+    "notes": "baseEffortSec = TRUNG VỊ 10 s của 16 cặp huấn lệnh→đọc lại đo được trên bản chép ghi âm sự cố (ghép theo số hiệu tàu bay; chỉ cặp có CẢ HAI mốc giờ mang trường giây). p25–p75 = 4–19 s. ĐÂY LÀ CẬN DƯỚI của công sức thật: bản chép chỉ chứng kiến phần TRÊN TẦN SỐ, phần nghĩ trước khi bấm PTT không để lại dấu vết. Hai nguồn sai số đã đo, không phỏng đoán: 10 cặp có hai mốc TRÙNG NHAU (bản chép đánh dấu theo cụm trao đổi, không theo từng lượt) nên loại chúng ra làm lệch CAO còn coi là 0 s làm lệch THẤP — khoảng trung bình hai chiều là 9.0–14.7 s; và 34 huấn lệnh không ghép được lượt đọc lại nào. Sinh bởi tools/do_thoi_luong_tac_vu_atwi.py, tái lập được."
   },
   {
     "id": "task-cross-sector-coord",
@@ -96,18 +106,20 @@
     "description": "Coordinate traffic or restrictions across sector boundaries.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Không đo được một cặp nào. Với MILITARY_COORD và CROSS_SECTOR_COORD thì đây là HỆ QUẢ TẤT YẾU chứ không phải thiếu sót: hiệp đồng nội bộ đi qua hotline bằng tiếng Việt và theo ràng buộc bảo mật chỉ được ĐẾM, không lưu một dòng nguyên văn nào — nên không có mốc giờ để đo. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-runway-sequence",
     "code": "RUNWAY_SEQUENCE",
     "name": "Runway sequencing decision",
     "category": "planning",
-    "baseEffortSec": 18.0,
+    "baseEffortSec": 11.0,
     "description": "Arrival/departure sequencing around selected runway configuration.",
-    "evidenceLevel": "assumed",
-    "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "evidenceLevel": "measured",
+    "source": "ban_chep_ghi_am_su_co_20261231",
+    "notes": "baseEffortSec = TRUNG VỊ 11 s của 25 cặp huấn lệnh→đọc lại đo được trên bản chép ghi âm sự cố (ghép theo số hiệu tàu bay; chỉ cặp có CẢ HAI mốc giờ mang trường giây). p25–p75 = 7–26 s. ĐÂY LÀ CẬN DƯỚI của công sức thật: bản chép chỉ chứng kiến phần TRÊN TẦN SỐ, phần nghĩ trước khi bấm PTT không để lại dấu vết. Hai nguồn sai số đã đo, không phỏng đoán: 10 cặp có hai mốc TRÙNG NHAU (bản chép đánh dấu theo cụm trao đổi, không theo từng lượt) nên loại chúng ra làm lệch CAO còn coi là 0 s làm lệch THẤP — khoảng trung bình hai chiều là 12.9–18.1 s; và 46 huấn lệnh không ghép được lượt đọc lại nào. Sinh bởi tools/do_thoi_luong_tac_vu_atwi.py, tái lập được."
   },
   {
     "id": "task-weather-deviation",
@@ -118,7 +130,9 @@
     "description": "Handle simulated weather deviation or rerouting demand.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Chỉ đo được n=9 cặp, dưới ngưỡng 15; p25–p75 = 9–49 s, tức khoảng rộng hơn chính trị số. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-military-coord",
@@ -129,7 +143,9 @@
     "description": "Coordination related to military, restricted or special-use airspace activity.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Không đo được một cặp nào. Với MILITARY_COORD và CROSS_SECTOR_COORD thì đây là HỆ QUẢ TẤT YẾU chứ không phải thiếu sót: hiệp đồng nội bộ đi qua hotline bằng tiếng Việt và theo ràng buộc bảo mật chỉ được ĐẾM, không lưu một dòng nguyên văn nào — nên không có mốc giờ để đo. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-system-degraded",
@@ -140,18 +156,20 @@
     "description": "Additional workload due to simulated degraded system, procedure or display condition.",
     "evidenceLevel": "assumed",
     "source": "system_seed",
-    "notes": "Initial seed value for ATWI foundation."
+    "notes": "CHƯA CÓ NGUỒN CHO baseEffortSec. Chỉ đo được n=4 cặp, dưới ngưỡng 15; p25–p75 = 4–47 s, tức khoảng rộng hơn chính trị số. Trị số hiện tại GIỮ NGUYÊN từ `system_seed`, KHÔNG phải số đo — mọi con số ATWI dùng mã này vẫn là ước lượng. Không đưa về 0 vì làm thế là lặng lẽ đổi mọi báo cáo đã phát hành; cần đơn vị khai thác cấp trị số đo, theo đúng cách RUNWAY_VISUAL_SCAN đang chờ từ 27/12/2026.",
+    "canXacNhan": true,
+    "chuaDoDuoc": true
   },
   {
     "id": "task-airport-surface-feedback",
     "code": "AIRPORT_SURFACE_FEEDBACK",
     "name": "Airport surface feedback handling",
     "category": "airport_surface",
-    "baseEffortSec": 16.0,
+    "baseEffortSec": 36.0,
     "description": "Additional workload caused by simulated runway, taxiway, stand or arrival metering feedback.",
-    "evidenceLevel": "assumed",
-    "source": "system_seed",
-    "notes": "Initial seed value aligned with gate-to-gate future capability."
+    "evidenceLevel": "measured",
+    "source": "ban_chep_ghi_am_su_co_20261231",
+    "notes": "baseEffortSec = TRUNG VỊ 36 s của 41 cặp huấn lệnh→đọc lại đo được trên bản chép ghi âm sự cố (ghép theo số hiệu tàu bay; chỉ cặp có CẢ HAI mốc giờ mang trường giây). p25–p75 = 11–57 s. ĐÂY LÀ CẬN DƯỚI của công sức thật: bản chép chỉ chứng kiến phần TRÊN TẦN SỐ, phần nghĩ trước khi bấm PTT không để lại dấu vết. Hai nguồn sai số đã đo, không phỏng đoán: 22 cặp có hai mốc TRÙNG NHAU (bản chép đánh dấu theo cụm trao đổi, không theo từng lượt) nên loại chúng ra làm lệch CAO còn coi là 0 s làm lệch THẤP — khoảng trung bình hai chiều là 21.5–33.0 s; và 94 huấn lệnh không ghép được lượt đọc lại nào. Sinh bởi tools/do_thoi_luong_tac_vu_atwi.py, tái lập được."
   },
   {
     "id": "task-runway-visual-scan",
