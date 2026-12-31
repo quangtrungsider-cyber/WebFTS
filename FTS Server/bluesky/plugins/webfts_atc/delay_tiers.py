@@ -745,7 +745,28 @@ class TangDieuHanh:
         # trễ vừa không cắt vùng, chứ không phủ quyết rồi rơi về tầng 1.
         # Xem thêm ghi chú ở `_nhap_lai_mach`.
         # CHỌN góc khác CÒN THÔNG, theo đúng ghi chú ngay trên — không phủ quyết.
-        goc, h, ghi_chu_vung = self._goc_con_thong(tb, truc, hdg_goc, goc, h)
+        kq = self._goc_con_thong(tb, truc, hdg_goc, goc, h)
+        if kq is None:
+            # BÍ MỌI GÓC TRONG DẢI → bỏ vector trễ lượt này, về tầng 1.
+            #
+            # Ghi chú ngay trên nói chặn vector trễ thì HỎNG HƠN (2 -> 3 chuyến
+            # xuyên lõi) — ĐÚNG VỚI TIỀN ĐỀ LÚC ĐÓ, và tiền đề ấy nay đã đổi.
+            # Khi đó "ở nguyên trên mạch" nghĩa là "bay xuyên mây", nên cấm
+            # vector là cấm đúng thứ đang cứu. Từ 31/12/2026 thì khác: lộ điểm
+            # kẹt đã bị CẮT khỏi lộ trình và ổ mây của kịch bản đã dời ra xa
+            # trục, nên hành lang đến đã thoáng LÕI — ở nguyên trên mạch là an
+            # toàn, còn ngoặt 45° về phía Nam mới là thứ đâm vào mây.
+            #
+            # Chỉ bỏ khi KHÔNG CÒN GÓC NÀO thông; còn một góc thông thì
+            # `_goc_con_thong` đã đổi sang góc đó rồi, không tới được đây.
+            st.ghi_chu["vector_tre_bo_qua"] = (
+                f"trễ {tre:+.0f}s nhưng mọi góc {VECTOR_GOC_MIN_DEG:g}–"
+                f"{VECTOR_GOC_MAX_DEG:g}° phía Nam đều cắt vùng → về tầng 1"
+            )
+            self._toc_do(t_sim, cs, tb, truc, ten_if, tre, 0.0, da_xu_ly)
+            return
+        st.ghi_chu.pop("vector_tre_bo_qua", None)
+        goc, h, ghi_chu_vung = kq
         if ctl.dat_hdg(
             t_sim,
             cs,
@@ -760,11 +781,11 @@ class TangDieuHanh:
     def _goc_con_thong(
         self, tb: tv.TauBay, truc: tv.TrucCHC, hdg_goc: float,
         goc_muon: float, h_muon: float,
-    ) -> tuple[float, float, str]:
+    ) -> tuple[float, float, str] | None:
         """Góc lệch Nam gần `goc_muon` nhất mà hướng bay KHÔNG cắt vùng đang bật.
 
-        Trả `(góc, hướng, hậu tố ghi vào lý do)`. Không tìm được thì trả nguyên
-        `(goc_muon, h_muon, "")` — **giữ nguyên hành vi cũ chứ không phủ quyết**.
+        Trả `(góc, hướng, hậu tố ghi vào lý do)`, hoặc **None khi không góc nào
+        trong dải còn thông** — bên gọi bỏ vector trễ lượt đó và về tầng 1.
 
         VÌ SAO KHÔNG PHỦ QUYẾT, dù hướng đang cắt mây: ghi chú ở `_vector` ghi
         rõ một phiên đã thử cấm và đo lặp 3/3 lượt thấy số chuyến xuyên lõi tăng
@@ -822,7 +843,8 @@ class TangDieuHanh:
                         f" | đổi từ {goc_muon:.0f}° vì hướng đó cắt vùng trong "
                         f"{tam:.0f} NM"
                     )
-        return goc_muon, h_muon, " | mọi góc trong dải đều cắt vùng, giữ nguyên"
+        # KHÔNG trả hướng bí: `None` để `_vector` bỏ vector trễ lượt này.
+        return None
 
     def _nhap_lai_mach(
         self,

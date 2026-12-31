@@ -118,4 +118,25 @@
 00:06:16.00>LNAV HVN1906 ON
 00:06:16.00>VNAV HVN1906 ON
 # --- Test 3 vi tri B: o may trum khu cho TEGAR tu phut thu 8 ---
-00:08:00.00>VATC_CB_ADD CB-B,11.0797639,107.6021444,6,380,2000,5,SEVERE
+#
+# TAM DICH 4,0 NM RA XA TRUC, khong con dat dung toa do TEGAR (31/12/2026).
+#
+# Ban dau tam = dung TEGAR (11.0797639,107.6021444). Do lai thi the khong co loi
+# giai, va ly do KHONG phai "TC-20 khat khe" nhu da tuong:
+#   TEGAR lech +5,24 NM ve phia NAM truc 23R keo dai (cach nguong 36,5 NM).
+#   Hanh lang den UNVOR->LT754 chay sat truc (+1,88 -> -0,03 NM); tai cu ly doc
+#   cua TEGAR no o +1,03 NM.
+#   Loi 6 NM dat dung tam TEGAR phu tu -0,76 den +11,24 NM => TRUM KIN hanh
+#   lang. Them vanh dem 5 NM thi khong con duong nao vao duoc.
+# Tau bay buoc phai vong ra phia BAC truc, roi TC-20 lai bat quay ve phia NAM —
+# tuc quay thang vao o may. Phuong thuc cong bo va o may doi CUNG MOT VUNG TROI;
+# vector chien thuat khong go duoc loai xung dot do.
+#
+# Cach dich: day VUONG GOC ra xa truc ve phia NAM (phap tuyen 144,07 deg) 4,0 NM.
+# Suy tu TEGAR + nguong 23R doc tu configs/, KHONG go tay. Giu nguyen cu ly doc
+# truc nen VAN la "o may trum cua vao":
+#   TEGAR cach tam 4,00 NM -> nam trong loi 6 NM, CT2/CT3 van kich hoat
+#   mep trong LOI lech +3,24 NM vs hanh lang +1,03 NM -> ho 2,21 NM
+#   mep trong VANH DEM lech -1,76 NM -> VAN cham hanh lang, nen lop vong tranh
+#     CT1 van phai lam viec; bai kiem khong bi lam cho de di.
+00:08:00.00>VATC_CB_ADD CB-B,11.0257816,107.6420072,6,380,2000,5,SEVERE
