@@ -52,6 +52,8 @@ export const training = {
     'training.scenario.noneHint':
       'Không chọn bài tập thì phiên dựng với ba tàu bay rời rạc trên lộ điểm thật, chỉ đủ để gõ thử huấn lệnh.',
     'training.scenario.objectives': 'Mục tiêu của học viên',
+    'training.scenario.showMore': 'Xem tình huống và {n} mục tiêu còn lại',
+    'training.scenario.whyUnverified': 'Vì sao chưa xác nhận',
     'training.scenario.centre': 'Tâm màn hình: {fix}',
     'training.scenario.separation': 'Phân cách {nm} NM / {ft} ft',
     'training.scenario.unverified': 'Dữ liệu chưa được xác nhận',
@@ -190,6 +192,8 @@ export const training = {
     'training.scenario.noneHint':
       'With no exercise selected the session starts with three unconnected aircraft on real fixes, which is only enough to try out clearances.',
     'training.scenario.objectives': 'Trainee objectives',
+    'training.scenario.showMore': 'Show the situation and {n} more objectives',
+    'training.scenario.whyUnverified': 'Why not confirmed',
     'training.scenario.centre': 'Scope centre: {fix}',
     'training.scenario.separation': 'Separation {nm} NM / {ft} ft',
     'training.scenario.unverified': 'Data not yet confirmed',
