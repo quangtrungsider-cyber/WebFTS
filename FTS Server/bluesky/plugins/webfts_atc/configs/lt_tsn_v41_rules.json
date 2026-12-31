@@ -29,7 +29,7 @@
     "nguon": "Hàng rào an toàn kỹ thuật do dự án đặt ra (Milestone 1 webfts_atc), không trích từ hồ sơ PTB.",
     "mac_dinh_tat": true,
     "chu_ky_tick_s": 1.0,
-    "lenh_duoc_phep": ["ALT", "SPD", "HDG", "DIRECT", "LNAV", "VNAV", "DELRTE", "ADDWPT"],
+    "lenh_duoc_phep": ["ALT", "SPD", "HDG", "DIRECT", "LNAV", "VNAV", "DELRTE", "ADDWPT", "DELWPT"],
     "cam_ghi_truc_tiep_thuoc_tinh": ["lat", "lon", "alt", "hdg", "trk", "tas", "cas", "gs", "vs"],
     "ly_do_cam_ghi": "Mọi huấn lệnh phải đi qua bs.stack.stack(...) để engine tự tính động học. Ghi thẳng lat/lon làm tàu bay nhảy vị trí, phá phân cách và làm vết bay vô giá trị cho mục đích huấn luyện.",
     "tu_tat_khi_loi": true,

@@ -10,13 +10,27 @@ import type { TrainingScenarioSummary } from '../../services/trainingApi';
  * `WebATM/training/scenarios/`. Thêm bài tập mới là thêm một tệp, không sửa mã
  * — kể cả mã của thành phần này.
  *
- * ## Mục tiêu và nguồn dữ liệu hiện ngay, không giấu sau nút "chi tiết"
+ * ## Một mục tiêu hiện sẵn, phần còn lại gập lại
  *
- * Học viên phải biết mình đang được yêu cầu làm gì *trước khi* tàu bay xuất
- * hiện, chứ không phải đoán từ hình trên màn hình. Và vì mọi bài tập của đợt
- * này đều dựng trên dữ liệu phương thức **dự thảo** (lớp PTB-CONCEPT-V4, Phụ
- * lục A V4.1), cảnh báo `can_xac_nhan` phải nằm ngay cạnh nút dựng phiên chứ
- * không nằm trong một tệp tài liệu nào đó.
+ * Bản trước đổ hết ra màn hình: tóm tắt tình huống (456 ký tự) + cả 4 mục tiêu
+ * (509 ký tự) + khối cảnh báo nguồn, tất cả trong một cột hẹp. Gần 1.000 ký tự
+ * văn xuôi. Người dùng báo ngày 31/12/2026: *"nên cho vào một mục tiêu của kịch
+ * bản chứ không list dài thế này"*.
+ *
+ * Một bức tường chữ không phải là "cung cấp đầy đủ thông tin" — nó là cách chắc
+ * chắn khiến không ai đọc gì cả. Nay hiện **mục tiêu thứ nhất**, phần còn lại
+ * nằm sau một nút gập ghi rõ còn bao nhiêu.
+ *
+ * KHÔNG cắt chữ nào khỏi tệp bài tập. Ba mục tiêu kia (giãn cách nối đuôi, hợp
+ * nhánh tại LT754, giới hạn tốc độ công bố) vẫn là yêu cầu thật của bài; giấu
+ * đi thì được, xoá đi thì không.
+ *
+ * ## Cảnh báo nguồn vẫn KHÔNG gập
+ *
+ * Mọi bài tập đợt này dựng trên dữ liệu phương thức **dự thảo** (lớp
+ * PTB-CONCEPT-V4, Phụ lục A V4.1). Dòng cảnh báo phải nằm ngay cạnh nút dựng
+ * phiên — đó là quyết định có lý do, không phải thừa. Nên ở đây chỉ rút nó
+ * thành MỘT DÒNG, lý do đầy đủ nằm sau nút mở; bản thân cảnh báo thì luôn hiện.
  *
  * Khoá `vi`/`en` lấy theo ngôn ngữ giao diện đang chọn; tên lộ điểm, tên phương
  * thức và số hiệu tàu bay thì không dịch — chúng là định danh.
@@ -41,6 +55,13 @@ export const ScenarioPicker: React.FC<Props> = ({
     const { t, language } = useI18n();
     const lang = language === 'en' ? 'en' : 'vi';
     const selected = scenarios.find(s => s.id === selectedId) ?? null;
+
+    // Mục tiêu THỨ NHẤT hiện sẵn, phần sau gập lại. Lấy theo thứ tự tác giả đặt
+    // trong tệp bài tập — không tự xếp lại theo độ dài hay từ khoá, vì "mục tiêu
+    // nào quan trọng nhất" là việc của người soạn bài, không phải của giao diện.
+    const muc_tieu = selected?.objectives[lang] ?? [];
+    const dan_dau = muc_tieu[0] ?? '';
+    const con_lai = muc_tieu.slice(1);
 
     return (
         <div className="scenario-picker">
@@ -74,16 +95,31 @@ export const ScenarioPicker: React.FC<Props> = ({
                 <p className="scenario-picker__hint">{t('training.scenario.noneHint')}</p>
             ) : (
                 <div className="scenario-picker__detail">
-                    <p className="scenario-picker__summary">{selected.summary[lang]}</p>
+                    {dan_dau && <p className="scenario-picker__lead">{dan_dau}</p>}
 
-                    <p className="scenario-picker__objectives-title">
-                        {t('training.scenario.objectives')}
-                    </p>
-                    <ol className="scenario-picker__objectives">
-                        {selected.objectives[lang].map(line => (
-                            <li key={line}>{line}</li>
-                        ))}
-                    </ol>
+                    {/* Gập phần còn lại. Nhãn ghi rõ CÒN BAO NHIÊU — một nút
+                        "Chi tiết" trống rỗng không cho người đọc biết bên trong
+                        là hai dòng hay hai trang, nên họ sẽ không bấm. */}
+                    {(con_lai.length > 0 || selected.summary[lang]) && (
+                        <details className="scenario-picker__more">
+                            <summary>
+                                {t('training.scenario.showMore').replace(
+                                    '{n}',
+                                    String(con_lai.length)
+                                )}
+                            </summary>
+                            <p className="scenario-picker__summary">{selected.summary[lang]}</p>
+                            {con_lai.length > 0 && (
+                                // start={2}: đây là mục 2 trở đi của CÙNG danh
+                                // sách, đánh số lại từ 1 sẽ thành hai bài khác nhau.
+                                <ol className="scenario-picker__objectives" start={2}>
+                                    {con_lai.map(line => (
+                                        <li key={line}>{line}</li>
+                                    ))}
+                                </ol>
+                            )}
+                        </details>
+                    )}
 
                     <p className="scenario-picker__meta">
                         {t('training.scenario.centre').replace('{fix}', selected.centre.fix)}
@@ -95,7 +131,10 @@ export const ScenarioPicker: React.FC<Props> = ({
 
                     {Boolean(selected.source.can_xac_nhan) && (
                         <Alert tone="warning" title={t('training.scenario.unverified')}>
-                            {String(selected.source.ly_do_can_xac_nhan ?? '')}
+                            <details className="scenario-picker__why">
+                                <summary>{t('training.scenario.whyUnverified')}</summary>
+                                {String(selected.source.ly_do_can_xac_nhan ?? '')}
+                            </details>
                         </Alert>
                     )}
                 </div>
