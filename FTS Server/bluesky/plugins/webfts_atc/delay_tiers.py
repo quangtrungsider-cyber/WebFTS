@@ -18,6 +18,7 @@ Mô-đun **không phát lệnh trực tiếp**: mọi thứ qua `AppController.p
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from . import traffic_view as tv
@@ -68,6 +69,9 @@ class TangDieuHanh:
         #: Quyết định CT2/CT3 gần nhất ĐÃ BÁO cho mỗi chuyến, để không ghi lại
         #: cùng một quyết định ở mọi tick. Xem :meth:`_ap_dung_cua_may`.
         self._cua_may_da_bao: dict[str, tuple[str, str, str]] = {}
+        #: Sau khi cắt lộ điểm kẹt: tên lộ điểm phải `DIRECT` tới, giữ cho đến
+        #: khi engine thật sự nhắm vào nó. Xem :meth:`_direct_sau_khi_cat`.
+        self._cat_cho_direct: dict[str, str] = {}
 
     def dai_toc_do(self, tb: tv.TauBay, d_thr: float) -> tuple[float, float]:
         """(trần, sàn) tốc độ theo biên dạng V4.1 tại vị trí hiện tại.
@@ -412,6 +416,11 @@ class TangDieuHanh:
         # thoát sớm ở bốn nhánh và `chay` thì `continue` khi nhận True, nên
         # dọn ở lối ra sẽ bỏ sót và `chay` đọc phải tên cũ.
         self._leo_thang_cua.pop(cs, None)
+        # Hoàn tất việc cắt của lượt trước TRƯỚC khi dò lại: chừng nào `iactwp`
+        # còn trỏ vào một lộ điểm sau lưng thì `doan_bi_chan` đo chặng sai và
+        # mọi vector dựng trên đó đều kéo tàu bay ngược lại.
+        if self._direct_sau_khi_cat(t_sim, cs, tb, da_xu_ly):
+            return True
         g = getattr(ctl, "tranh_sua", None)
         if g is None or ctl.cho.dang_cho(cs):
             return False
@@ -455,6 +464,18 @@ class TangDieuHanh:
             # LT754 vừa an toàn vừa giữ nguyên mạch công bố; đổi cửa về UNVOR
             # là quay đầu.
             nhap_lai = (g.diem_nhap_lai_thoang(tb) if kep.get("cuoi") else None)
+            # CẮT HẲN LỘ ĐIỂM KẸT trước, vector chỉ là dự phòng. Vector gỡ được
+            # lần này nhưng lộ điểm vẫn nằm trong mạch, nên lớp vòng chờ chọn
+            # lại nó rồi kéo tàu bay quay về — xem `_cat_lo_diem_ket`.
+            if (nhap_lai is not None
+                    and loai_vung_chan(
+                        getattr(ctl, "vung_nguy_hiem", None),
+                        tuple(kep.get("cuoi") or ())) == "CB"
+                    and self._cat_lo_diem_ket(
+                        t_sim, cs, tb, truc, ten_if, chan, nhap_lai,
+                        tuple(kep.get("cuoi") or ()))):
+                da_xu_ly.add(cs)
+                return True
             if nhap_lai is not None:
                 pa = g.tranh_hinh_hoc(
                     tb, nhap_lai[0], nhap_lai[1], truc=truc,
@@ -723,16 +744,85 @@ class TangDieuHanh:
         # thông" — dò hướng như `tranh_hinh_hoc` rồi lấy hướng vừa hấp thụ được
         # trễ vừa không cắt vùng, chứ không phủ quyết rồi rơi về tầng 1.
         # Xem thêm ghi chú ở `_nhap_lai_mach`.
+        # CHỌN góc khác CÒN THÔNG, theo đúng ghi chú ngay trên — không phủ quyết.
+        goc, h, ghi_chu_vung = self._goc_con_thong(tb, truc, hdg_goc, goc, h)
         if ctl.dat_hdg(
             t_sim,
             cs,
             h,
             f"M3-T2 trễ {tre:+.0f}s → vector {goc:.0f}° PHÍA NAM trục (lệch Nam "
-            f"hiện tại {truc.lech_nam_nm(tb.lat, tb.lon):+.1f} NM)",
+            f"hiện tại {truc.lech_nam_nm(tb.lat, tb.lon):+.1f} NM){ghi_chu_vung}",
         ):
             st.dang_vector = True
             st.t_vector_s = t_sim
             da_xu_ly.add(cs)
+
+    def _goc_con_thong(
+        self, tb: tv.TauBay, truc: tv.TrucCHC, hdg_goc: float,
+        goc_muon: float, h_muon: float,
+    ) -> tuple[float, float, str]:
+        """Góc lệch Nam gần `goc_muon` nhất mà hướng bay KHÔNG cắt vùng đang bật.
+
+        Trả `(góc, hướng, hậu tố ghi vào lý do)`. Không tìm được thì trả nguyên
+        `(goc_muon, h_muon, "")` — **giữ nguyên hành vi cũ chứ không phủ quyết**.
+
+        VÌ SAO KHÔNG PHỦ QUYẾT, dù hướng đang cắt mây: ghi chú ở `_vector` ghi
+        rõ một phiên đã thử cấm và đo lặp 3/3 lượt thấy số chuyến xuyên lõi tăng
+        2 → 3. Vector lệch Nam thường đang KÉO tàu bay RA KHỎI mây; cấm nó là để
+        chiếc đó ở nguyên trên mạch bay, mà chính mạch bay mới xuyên qua mây, và
+        tầng 1 chỉ chỉnh `SPD` nên không cứu được. Nên ở đây chỉ ĐỔI GÓC.
+
+        Chỉ dò trong dải góc đã công bố ``[VECTOR_GOC_MIN_DEG,
+        VECTOR_GOC_MAX_DEG]``: ra ngoài dải là đổi luôn ngữ nghĩa hấp thụ trễ của
+        tầng 2, không phải việc của phép kiểm vùng.
+
+        TẦM DÒ bám theo thời gian giữ hướng thật (`VECTOR_TOI_DA_S`) chứ không
+        phải một hằng số gõ tay: hướng chỉ được giữ chừng ấy giây nên dò xa hơn
+        là báo động cho đoạn tàu bay sẽ không bay tới.
+
+        ĐO ĐƯỢC GÌ TRÊN `VVLT-WX-GATE-B` (31/12/2026) — NÓI THẲNG: hàm này
+        **chưa đổi được kết quả nào** ở kịch bản đó. Bốn lệnh vector trễ: 2 lệnh
+        hướng vốn đã thông, 2 lệnh còn lại báo "mọi góc trong dải đều cắt vùng"
+        nên giữ nguyên. Không phải lỗi cài đặt mà là XUNG ĐỘT THẬT giữa phương
+        thức và thời tiết: `lech_nam_nm = -6,4 NM` nghĩa là tàu bay đang ở phía
+        BẮC trục nên TC-20 bắt nó lệch về NAM, mà ổ mây nằm đúng phía Nam ấy —
+        mọi hướng hợp lệ đều đâm vào mây.
+
+        Vẫn giữ, vì hai lẽ: đây đúng là bản sửa mà ghi chú ở `_vector` chỉ đích
+        danh ("CHỌN hướng khác còn thông" thay vì phủ quyết), và hậu tố lý do nó
+        ghi vào nhật ký chính là thứ phân biệt "hướng đang thông" với "bí mọi
+        góc" — phân biệt đó là cái đã chỉ ra xung đột TC-20 ↔ ổ mây ở trên. Hình
+        học khác (mây lệch khỏi phía bắt buộc) thì nó đổi góc thật.
+        """
+        so = getattr(self.ctl, "vung_nguy_hiem", None)
+        if so is None or not so.vung_bat():
+            return goc_muon, h_muon, ""
+        gs = max(GS_TOI_THIEU_KT, float(getattr(tb, "gs_kt", 0.0) or 0.0))
+        tam = min(40.0, max(10.0, gs * VECTOR_TOI_DA_S / 3600.0))
+        alt = float(tb.alt_ft)
+
+        def _thong(hdg: float) -> bool:
+            r = math.radians(hdg)
+            la = tb.lat + tam * math.cos(r) / 60.0
+            lo = tb.lon + tam * math.sin(r) / (
+                60.0 * max(0.1, math.cos(math.radians(tb.lat))))
+            return bool(so.duong_thong(tb.lat, tb.lon, la, lo, alt))
+
+        if _thong(h_muon):
+            return goc_muon, h_muon, ""
+        # Dò ra hai phía quanh góc mong muốn, bước 5°, lấy góc GẦN NHẤT còn
+        # thông — gần nhất thì sai lệch khỏi mức hấp thụ trễ là ít nhất.
+        for lech in range(5, int(VECTOR_GOC_MAX_DEG - VECTOR_GOC_MIN_DEG) + 5, 5):
+            for g in (goc_muon + lech, goc_muon - lech):
+                if not (VECTOR_GOC_MIN_DEG <= g <= VECTOR_GOC_MAX_DEG):
+                    continue
+                hh = truc.huong_lech_ve_nam(hdg_goc, g)
+                if self.ctl.huong_an_toan(truc, tb, hh) and _thong(hh):
+                    return g, hh, (
+                        f" | đổi từ {goc_muon:.0f}° vì hướng đó cắt vùng trong "
+                        f"{tam:.0f} NM"
+                    )
+        return goc_muon, h_muon, " | mọi góc trong dải đều cắt vùng, giữ nguyên"
 
     def _nhap_lai_mach(
         self,
@@ -945,6 +1035,124 @@ class TangDieuHanh:
         if da_phat:
             ctl.cho.xac_nhan(c, hd, t_sim)
             da_xu_ly.add(cs)
+
+    def _cat_lo_diem_ket(
+        self, t_sim: float, cs: str, tb: tv.TauBay, truc: tv.TrucCHC,
+        ten_if: str, chan: tuple[float, float, str],
+        nhap_lai: tuple[float, float, str], ma_vung: tuple[str, ...],
+    ) -> bool:
+        """Xoá HẲN lộ điểm đang nằm trong ổ mây khỏi lộ trình. True = đã phát.
+
+        Đây là việc KSVKL thật làm khi một lộ điểm công bố nằm dưới ổ mây:
+        "proceed direct <lộ điểm sau>", bỏ luôn điểm kẹt. Nó làm hai việc mà
+        vector chiến thuật không làm được:
+
+        * **Biến ca vô phương thành ca giải được.** Chừng nào đích còn là lộ
+          điểm nằm trong vùng thì `tranh_hinh_hoc` không thể có phương án — mọi
+          đỉnh đều hỏng ở chặng cuối vì chặng cuối kết thúc bên trong vùng. Xoá
+          xong, chặng thành `vị trí → lộ điểm sau` với hai đầu đều NGOÀI vùng,
+          tức đúng loại ca mà bộ giải đang xử lý tốt.
+        * **Đóng vòng lặp kéo ngược.** Chỉ `DIRECT` sang điểm sau thì lộ điểm
+          kẹt vẫn nằm trong `wpname`, nên `holding_stack.chon_diem` chọn lại nó
+          làm cửa chờ. Đo trên `VVLT-WX-GATE-B`: HVN1906 và BAV1905 đều chờ tại
+          cửa thay thế rồi bị thả vào chặng dẫn thẳng qua lộ điểm kẹt.
+
+        PHÁT MỘT LỆNH MỖI LƯỢT, KHÔNG KÈM `HDG`. Bộ giãn cách huấn lệnh dùng
+        chung cho mỗi tàu bay, nên phát kèm là lệnh thứ hai bị từ chối. Cắt
+        xong thì tick sau `doan_bi_chan` trả về chặng tới lộ điểm sau và lớp
+        vòng tránh sẵn có lo tiếp — không cần dựng đường riêng.
+
+        BỐN LỚP CHẶN, mỗi lớp một lý do đã trả giá:
+
+        1. **Chỉ ổ mây.** Vùng quân sự chắn lộ điểm là việc của tầng 1
+           (`thay_the_fua`) và của hiệp đồng. Xoá một lộ điểm công bố vì một
+           vùng FUA là vượt quyền.
+        2. **Không đụng IF.** Xoá điểm chót thì hỏng cả đoạn tiếp cận.
+        3. **Ngoài dải tiếp cận chót.** Đuôi mạch là các điểm sinh theo toạ độ
+           của kịch bản (`<callsign>001`...), xoá chúng là phá mặt cắt hạ độ cao.
+        4. **Phải có lộ điểm nhập lại.** Bên gọi đã bảo đảm bằng
+           `diem_nhap_lai_thoang`, kiểm lại ở đây để hàm tự đứng được.
+
+        KHÔNG CẦN SỔ CHỐNG LẶP. Cắt xong thì lộ điểm biến khỏi `wpname`, nên
+        `diem_nhap_lai_thoang` trả None và nhánh này không vào lại. Lần phát bị
+        từ chối (giãn cách/hạn mức) thì bên gọi rơi xuống vector như cũ, nên
+        mất một lượt chứ không mất lớp bảo vệ.
+        """
+        ctl = self.ctl
+        den_lat, den_lon, ten_den = chan
+        if not ten_den or tb.chi_so_lo_diem(ten_den) < 0:
+            return False
+        if ten_den == ten_if:
+            ctl.tt(cs).ghi_chu["cat_lo_diem_bo_qua"] = (
+                f"{ten_den} chính là IF — KHÔNG xoá, xem lại thiết kế kịch bản"
+            )
+            return False
+        d_wp = truc.cu_ly_toi_nguong_nm(den_lat, den_lon)
+        if d_wp <= KHONG_VECTOR_TRONG_NM:
+            ctl.tt(cs).ghi_chu["cat_lo_diem_bo_qua"] = (
+                f"{ten_den} chỉ cách ngưỡng {d_wp:.1f} NM, trong "
+                f"{KHONG_VECTOR_TRONG_NM:g} NM — KHÔNG xoá điểm của đoạn chót"
+            )
+            return False
+        ly_do = (
+            f"M3-CB tránh WX {'+'.join(ma_vung) or 'ổ mây'} trùm lộ điểm "
+            f"{ten_den} ({d_wp:.1f} NM trước ngưỡng) → cắt khỏi lộ trình, nhập "
+            f"lại tại {nhap_lai[2]}"
+        )
+        if not ctl.phat(t_sim, cs, "DELWPT", ten_den, ly_do, nhan="WX_AVOID"):
+            return False
+        ctl.tt(cs).ghi_chu.pop("cat_lo_diem_bo_qua", None)
+        ctl.tt(cs).ghi_chu["cat_lo_diem"] = {
+            "bo": ten_den, "nhap_lai": nhap_lai[2],
+            "vung": list(ma_vung), "t": round(t_sim, 1),
+        }
+        self._cat_cho_direct[cs] = nhap_lai[2]
+        return True
+
+    def _direct_sau_khi_cat(
+        self, t_sim: float, cs: str, tb: tv.TauBay, da_xu_ly: set[str]
+    ) -> bool:
+        """Sau khi cắt: đẩy lộ điểm hoạt động TỚI điểm nhập lại. True = đã phát.
+
+        CẮT KHÔNG ĐỦ, PHẢI ĐẨY `iactwp` NỮA. `Route.delwpt` chỉ tự `direct()`
+        khi lộ điểm bị xoá ĐANG hoạt động; chuyến nào chưa tới nó thì `iactwp`
+        giữ nguyên ở lộ điểm TRƯỚC đó — và lộ điểm trước đó có thể đã ở sau lưng.
+
+        Đo 31/12/2026 trên `VVLT-WX-GATE-B`, cắt TEGAR xong mà không có bước
+        này: 0/6 chuyến xuyên lõi nhưng **4/6 không bao giờ hạ cánh**, kẹt quay
+        vòng ở 42–51 NM suốt hơn 4.000 giây với 134–143 lệnh `HDG` mỗi chiếc.
+        `ghi_chu["tranh_sua"]` khai ``den: UNVOR``: vector đẩy tàu bay sang tây
+        nam qua khỏi ổ mây, rồi mạch kéo nó quay về UNVOR ở đông bắc với ổ mây
+        nằm giữa, nên hướng lệnh lật 201° → 26° → 173° → 26° mãi. Ping-pong
+        giữa "về lộ điểm" và "tránh mây".
+
+        GIỮ Ý ĐỊNH CHO TỚI KHI ENGINE NHẬN. Bộ giãn cách huấn lệnh có thể từ
+        chối lệnh này vài lượt; xoá ý định ngay lần đầu là mất luôn. Chỉ xoá khi
+        lộ điểm hoạt động ĐÚNG là điểm nhập lại, hoặc khi điểm đó đã biến khỏi
+        mạch (tàu bay bay qua rồi).
+        """
+        ten = self._cat_cho_direct.get(cs)
+        if not ten:
+            return False
+        ds = tb.ten_lo_diem()
+        i = int(getattr(tb, "iactwp", -1))
+        dang_nham = ds[i] if 0 <= i < len(ds) else ""
+        if dang_nham == ten or ten not in ds:
+            self._cat_cho_direct.pop(cs, None)
+            return False
+        ctl = self.ctl
+        if not ctl.phat(
+            t_sim, cs, "DIRECT", ten,
+            f"M3-CB sau khi cắt lộ điểm trùm WX: bỏ qua {dang_nham or '?'} "
+            f"(đã ở sau lưng) → nhập lại tại {ten}",
+            nhan="WX_AVOID",
+        ):
+            return False
+        ctl.tt(cs).ghi_chu["cat_direct"] = {
+            "bo_qua": dang_nham, "toi": ten, "t": round(t_sim, 1),
+        }
+        da_xu_ly.add(cs)
+        return True
 
     def _roi_vong_cho(
         self,

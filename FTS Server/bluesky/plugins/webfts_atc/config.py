@@ -46,8 +46,25 @@ CHE_DO_PHAT_LENH = frozenset({"RULE_ONLY", "HYBRID_AI"})
 #: Tập lệnh TỐI ĐA mà plugin được phép phát, dù cấu hình nói gì.
 #: Trùng với hàng rào an toàn của Milestone 1 — chỉ lệnh huấn lệnh chuẩn của
 #: engine, không có lệnh nào ghi thẳng trạng thái tàu bay (MOVE, CRE, DEL...).
+#:
+#: `DELWPT` thêm 31/12/2026 — xoá ĐÚNG MỘT lộ điểm khỏi lộ trình.
+#:
+#: Vì sao nới hàng rào, và vì sao nó không thật sự nới: `DELRTE` (xoá SẠCH lộ
+#: trình) vốn đã nằm trong tập, nên phẫu thuật lộ trình đã ở trong phạm vi cho
+#: phép từ đầu; `DELWPT` hẹp hơn hẳn và tránh được đúng cái bẫy đã trả giá —
+#: `VNAV` chết sau `DELRTE`. Bản thân `Route.delwpt` cũng lành: lộ điểm bị xoá
+#: mà đang hoạt động thì nó tự `direct()` sang điểm KẾ TIẾP (tiến, không lùi),
+#: tự chỉnh `iactwp`, và chỉ tắt `LNAV/VNAV` khi mạch rỗng hẳn.
+#:
+#: Vì sao cần: ổ mây trùm đúng một lộ điểm trên mạch thì vector chiến thuật
+#: không gỡ được — bộ giải phải kết thúc vòng tránh TẠI lộ điểm đó nên mọi đỉnh
+#: đều hỏng ở chặng cuối. Mà chỉ `DIRECT` sang điểm sau thì CHƯA ĐỦ: lộ điểm
+#: vẫn nằm trong `wpname`, nên `holding_stack.chon_diem` chọn lại nó làm cửa
+#: chờ rồi kéo tàu bay quay về — đo trên `VVLT-WX-GATE-B`, hai chuyến hỏng đúng
+#: kiểu đó. Xoá hẳn mới đóng được vòng lặp ấy.
 LENH_DUOC_PHEP_TOI_DA = frozenset(
-    {"ALT", "SPD", "HDG", "DIRECT", "LNAV", "VNAV", "DELRTE", "ADDWPT"}
+    {"ALT", "SPD", "HDG", "DIRECT", "LNAV", "VNAV", "DELRTE", "ADDWPT",
+     "DELWPT"}
 )
 
 
