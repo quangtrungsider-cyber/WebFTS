@@ -361,11 +361,46 @@ class TangDieuHanh:
             # làm `entry` TẮT cả plugin: bài e2e khi đó báo "4 chuyến xuyên lõi"
             # trong khi thật ra KSVKL ảo chưa từng bật. Dùng đúng `v.ma` như
             # nhánh `nhap_lai_bi_chan`.
-            st.ghi_chu["lai_ve_cua_bi_chan"] = (
-                f"KHÔNG dẫn về {ten_moi}: chặng tới cửa mới cắt vùng "
-                f"{'+'.join(sorted(v.ma for v in chan))} — giữ nguyên hướng"
-            )
-            return False
+            _ma = '+'.join(sorted(v.ma for v in chan))
+            # CHẶNG THẲNG BỊ CHẶN THÌ VÒNG, KHÔNG GIỮ NGUYÊN HƯỚNG. Giữ nguyên
+            # hướng chính là biến thể của lỗi vừa sửa: từ chối hành động và để
+            # tàu bay tiếp tục chỉ vào vùng nguy hiểm. Đo trên VJC1902
+            # (`VVLT-WX-GATE-B`): ghi chú có CẢ `lai_ve_cua` {'den':'UNVOR',
+            # 'hdg':52} lẫn `lai_ve_cua_bi_chan` — nó được lái về UNVOR, rồi
+            # tick sau chặng thẳng cắt CB-B nên hàm buông, và hướng đang giữ
+            # dẫn thẳng vào lõi (t=1033, 5,95 NM so với lõi 6,0).
+            #
+            # NHẮM CỬA MỚI, không phải đích cũ: `_tranh_sua` chạy TRƯỚC bước đổi
+            # cửa trong cùng một tick nên nó chỉ xét đích CŨ (LT754, nằm trong
+            # mây) rồi bó tay; sau khi cửa đổi sang UNVOR thì không ai xét lại.
+            # Đây đúng là chỗ phải xét lại.
+            g = getattr(ctl, "tranh_sua", None)
+            pa = (g.tranh_hinh_hoc(
+                tb, moi.lat, moi.lon, truc=truc, giu_phia_nam=False,
+                ten_nhap_lai=ten_moi,
+                cho_phep_hdg=lambda h: ctl.huong_an_toan(truc, tb, h),
+            ) if g is not None else None)
+            if pa is None:
+                st.ghi_chu["lai_ve_cua_bi_chan"] = (
+                    f"KHÔNG dẫn về {ten_moi}: chặng tới cửa mới cắt vùng {_ma} "
+                    f"và cũng không có vòng tránh nào vừa thoát vùng vừa qua "
+                    f"được TC-20"
+                )
+                return False
+            if ctl.dat_hdg(
+                t_sim, cs, pa.hdg_deg,
+                f"CT2 đổi cửa vào {ten_moi}: chặng thẳng cắt vùng {_ma} → "
+                f"vòng tránh, {pa.ly_do}",
+                nhan=nhan_cua(so, getattr(pa, "ma_vung_chan", ())),
+            ):
+                st.dang_vector = True
+                st.t_vector_s = t_sim
+                st.ghi_chu.pop("lai_ve_cua_bi_chan", None)
+                st.ghi_chu["lai_ve_cua"] = {
+                    "den": ten_moi, "hdg": round(pa.hdg_deg), "vong_tranh": _ma,
+                }
+                return True
+            return bool(st.dang_vector)
         h = phuong_vi_deg(tb.lat, tb.lon, moi.lat, moi.lon)
         if not ctl.huong_an_toan(truc, tb, h):
             st.ghi_chu["lai_ve_cua_bi_chan"] = (
