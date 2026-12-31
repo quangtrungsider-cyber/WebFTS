@@ -552,3 +552,73 @@ def test_o_may_TROI_toi_thi_doan_bay_bi_chan():
     so.dat_gio("CB-01", 0.0, 60.0, t_sim=0.0)
     so.cap_nhat_troi(18.0 * 60.0)
     assert not so.duong_thong(a[0], a[1], b[0], b[1], 10000.0), "trôi tới mà không chặn"
+
+
+# ----------------------------------------------------------------------
+# Lọc cửa vào TMC theo vùng nguy hiểm (`holding_stack.chon_diem(..., so=)`)
+# ----------------------------------------------------------------------
+
+
+class _CuaGia:
+    """Cửa vào TMC tối giản — chỉ cần `diem`/`lat`/`lon` cho phép lọc."""
+
+    def __init__(self, diem: str, lat: float, lon: float) -> None:
+        self.diem, self.lat, self.lon = diem, lat, lon
+
+
+class _TauGia:
+    def __init__(self, lat: float, lon: float, alt_ft: float = 10000.0) -> None:
+        self.lat, self.lon, self.alt_ft = lat, lon, alt_ft
+
+
+def _cua_thong(so, tb, h):
+    from bluesky.plugins.webfts_atc.holding_stack import HoldingStack
+    return HoldingStack._cua_thong(so, tb, h)
+
+
+def test_cua_vao_bi_o_may_chan_thi_bi_loai():
+    """Chặng thẳng tới cửa vào cắt ổ mây ⇒ cửa đó KHÔNG còn là ứng viên.
+
+    Vì sao phải lọc ngay từ khâu CHỌN: khi tàu bay đã vào hệ khu chờ thì
+    `delay_tiers._tranh_sua` tự miễn trừ nó (`if ctl.cho.dang_cho(cs)`), nên
+    không còn tầng nào canh chặng vào/ra khu chờ nữa.
+
+    Hình học đặt có biên rõ ràng: tàu bay ở 10,0°N/106,0°E, cửa ở cùng vĩ tuyến
+    cách 24 NM về Đông; ổ mây r=5 + đệm=5 = 10 NM đặt ĐÚNG trên đoạn đó.
+    """
+    so = SoVungNguyHiem()
+    tb = _TauGia(10.0, 106.0)
+    cua = _CuaGia("TEGAR", 10.0, 106.0 + 24.0 / 60.0)
+    assert _cua_thong(so, tb, cua), "sổ rỗng mà đã loại cửa"
+
+    so.them_cb("CB-B", 10.0, 106.0 + 12.0 / 60.0, 5.0, buffer_nm=5.0, t_sim=0.0)
+    assert not _cua_thong(so, tb, cua), "mây nằm trên chặng mà cửa vẫn được chọn"
+
+
+def test_cua_vao_ngoai_tam_may_van_duoc_chon():
+    """Phép kiểm ĐỐI CHỨNG — không được loại nhầm cửa còn dùng tốt.
+
+    Đây là nửa thứ hai bắt buộc: một bộ lọc loại SẠCH mọi cửa cũng làm bài trên
+    xanh, nhưng khi đó `chon_diem` trả None và M3 rơi xuống tầng 1 ở mọi ca.
+    Tái lập đúng ca đã đo trên `VVLT-WX-GATE-B`: UNVOR cách tâm mây 21,2 NM và
+    chặng tới nó thoáng, nên bộ lọc PHẢI giữ nó — chính vì giữ mà VJC1902 vẫn
+    vào được khu chờ, và lỗ còn lại nằm ở chỗ khác (miễn trừ `dang_cho`).
+    """
+    so = SoVungNguyHiem()
+    so.them_cb("CB-B", 10.0, 106.0, 5.0, buffer_nm=5.0, t_sim=0.0)
+    tb = _TauGia(10.0 + 15.0 / 60.0, 106.0 + 15.0 / 60.0)
+    # Cửa nằm xa về phía Đông Bắc; đoạn tới nó không đi qua tâm mây.
+    cua = _CuaGia("UNVOR", 10.0 + 25.0 / 60.0, 106.0 + 25.0 / 60.0)
+    assert _cua_thong(so, tb, cua), "chặng thoáng mà cửa bị loại"
+
+
+def test_thieu_toa_do_thi_khong_loai_cua():
+    """Không đủ dữ liệu thì GIỮ cửa, không loại.
+
+    Loại vì "không biết" sẽ âm thầm bỏ sạch ứng viên ở những sân chưa số hoá
+    toạ độ khu chờ, và không ai lần ra vì sao M3 đột nhiên chỉ còn tầng 1.
+    """
+    so = SoVungNguyHiem()
+    so.them_cb("CB-B", 10.0, 106.0, 50.0, buffer_nm=5.0, t_sim=0.0)
+    tb = _TauGia(10.0, 106.0)
+    assert _cua_thong(so, tb, _CuaGia("X", None, None))

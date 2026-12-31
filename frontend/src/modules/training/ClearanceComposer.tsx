@@ -13,6 +13,7 @@ import {
     TrainingApiError,
     trainingApi,
 } from '../../services/trainingApi';
+import { VoiceClearanceButton } from './VoiceClearanceButton';
 
 /**
  * Ô nhập huấn lệnh + ba khối kết quả mà kiểm soát viên phải thấy trước khi dám
@@ -28,8 +29,10 @@ import {
  * chưa qua lớp kiểm chứng, và lúc đó bấm được nút là một lỗi an toàn chứ không
  * phải bất tiện.
  *
- * Đợt này chỉ nhập bằng GÕ. Nút bấm-để-nói gắn sau; khi đó chỉ thêm một nguồn
- * văn bản, còn ba khối dưới đây giữ nguyên.
+ * Nhập được bằng GÕ hoặc NÓI. Giọng nói chỉ là một nguồn văn bản khác: nó sinh
+ * ra đúng một `NluOutcome` rồi đi vào cùng ba khối trên, vẫn phải đọc readback
+ * và bấm xác nhận mới có lệnh tới engine. Không có đường tắt nào cho lối nói —
+ * đó là điểm chính, không phải hạn chế tạm thời.
  */
 
 interface Props {
@@ -78,6 +81,20 @@ export const ClearanceComposer: React.FC<Props> = ({ connected, callsigns, onSen
             setError(exc instanceof TrainingApiError ? exc.message : String(exc));
             setPhase('idle');
         }
+    };
+
+    /**
+     * Kết quả từ lối NÓI đi vào đúng chỗ của lối gõ.
+     *
+     * Chép chuỗi máy nghe được vào ô nhập luôn: học viên thấy máy nghe nhầm thì
+     * sửa vài chữ rồi bấm "Hiểu câu này" là xong, không phải nói lại cả câu.
+     */
+    const handleVoice = (result: NluOutcome, transcript: { text?: string } | null) => {
+        setError(null);
+        setSentResults([]);
+        if (transcript?.text) setText(transcript.text.slice(0, MAX_CHARS));
+        setOutcome(result);
+        setPhase('review');
     };
 
     const handleConfirm = async () => {
@@ -159,6 +176,15 @@ export const ClearanceComposer: React.FC<Props> = ({ connected, callsigns, onSen
                         {text.length}/{MAX_CHARS}
                     </span>
                 </div>
+
+                {/* Nút nói nằm NGAY TRONG ô nhập, không phải một bảng riêng:
+                    gõ và nói là hai cách làm cùng một việc, tách ra hai chỗ sẽ
+                    thành hai tính năng trong đầu người dùng. */}
+                <VoiceClearanceButton
+                    connected={connected}
+                    busy={phase === 'parsing' || sending}
+                    onOutcome={handleVoice}
+                />
             </div>
 
             {callsigns.length > 0 && (

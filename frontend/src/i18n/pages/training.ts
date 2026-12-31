@@ -52,6 +52,8 @@ export const training = {
     'training.scenario.noneHint':
       'Không chọn bài tập thì phiên dựng với ba tàu bay rời rạc trên lộ điểm thật, chỉ đủ để gõ thử huấn lệnh.',
     'training.scenario.objectives': 'Mục tiêu của học viên',
+    'training.scenario.showMore': 'Xem tình huống và {n} mục tiêu còn lại',
+    'training.scenario.whyUnverified': 'Vì sao chưa xác nhận',
     'training.scenario.centre': 'Tâm màn hình: {fix}',
     'training.scenario.separation': 'Phân cách {nm} NM / {ft} ft',
     'training.scenario.unverified': 'Dữ liệu chưa được xác nhận',
@@ -90,6 +92,16 @@ export const training = {
       'Ngưỡng phân cách chưa được xác nhận cho vùng trời này:',
 
     // Ô nhập huấn lệnh
+    // Bấm-để-nói
+    'training.voice.holdToTalk': 'Giữ để nói',
+    'training.voice.releaseToSend': 'Nhả ra là gửi…',
+    'training.voice.openingMic': 'Đang mở micro…',
+    'training.voice.transcribing': 'Đang nghe…',
+    'training.voice.heard': 'Máy nghe được:',
+    'training.voice.confidence': '(tin cậy {pct}%)',
+    'training.voice.tooShort': 'Đoạn thu quá ngắn. Giữ nút cho tới khi dứt câu.',
+    'training.voice.unsupported': 'Trình duyệt này không thu âm được, hoặc trang không chạy trên HTTPS/localhost nên quyền micro bị chặn. Vẫn gõ huấn lệnh được bình thường.',
+
     'training.clearance.title': 'Huấn lệnh',
     'training.clearance.subtitle':
       'Gõ huấn lệnh bằng tiếng Anh (thoại vô tuyến ICAO). Máy chủ hiểu, kiểm chứng và trả câu đọc lại; lệnh chỉ tới engine sau khi bạn xác nhận.',
@@ -190,6 +202,8 @@ export const training = {
     'training.scenario.noneHint':
       'With no exercise selected the session starts with three unconnected aircraft on real fixes, which is only enough to try out clearances.',
     'training.scenario.objectives': 'Trainee objectives',
+    'training.scenario.showMore': 'Show the situation and {n} more objectives',
+    'training.scenario.whyUnverified': 'Why not confirmed',
     'training.scenario.centre': 'Scope centre: {fix}',
     'training.scenario.separation': 'Separation {nm} NM / {ft} ft',
     'training.scenario.unverified': 'Data not yet confirmed',
@@ -223,6 +237,16 @@ export const training = {
     'training.conflict.more': 'and {n} more pairs',
     'training.conflict.unverified':
       'The separation minima are not yet confirmed for this airspace:',
+
+    // Push to talk
+    'training.voice.holdToTalk': 'Hold to talk',
+    'training.voice.releaseToSend': 'Release to send…',
+    'training.voice.openingMic': 'Opening microphone…',
+    'training.voice.transcribing': 'Listening…',
+    'training.voice.heard': 'Heard:',
+    'training.voice.confidence': '({pct}% confidence)',
+    'training.voice.tooShort': 'That clip was too short. Hold the button until you finish the sentence.',
+    'training.voice.unsupported': 'This browser cannot record audio, or the page is not on HTTPS/localhost so microphone access is blocked. Typing clearances still works.',
 
     'training.clearance.title': 'Clearance',
     'training.clearance.subtitle':

@@ -54,6 +54,7 @@ from .orbit import BoOrbit
 from .reroute_solver import BoGiaiDinhTuyen
 from .runway_swing import BoDoiChieuCHC
 from .safety_net import GiamSatChot, LuoiAnToan
+from .transit_avoid import BoTranhVungNgoaiLuongDen
 from .weather_gate import BoDoiCuaVIThoiTiet
 from .weather_swing import BoDoiDauVIThoiTiet
 
@@ -100,6 +101,11 @@ class AppController(CongPhatLenh):
         #: Tránh SUA/FUA hai tầng. Cũng đặt SAU `vung_nguy_hiem` — tầng 2 hỏi
         #: sổ này cho từng đoạn bay, tầng 1 hỏi nó xem vùng nào đang bật.
         self.tranh_sua = BoGiaiDinhTuyen(self)
+        #: Tránh vùng cho tàu bay ĐI / QUÁ CẢNH. Vòng M1–M5 chỉ quét tập do
+        #: `chon_arr_cua` lọc ra (phải có IF trên mạch), nên trước 30/12/2026 tàu
+        #: ĐI và tàu quá cảnh không hề được xét tránh ổ mây hay vùng P/R/D.
+        #: Đặt SAU `tranh_sua` — nó dùng lại đúng bộ giải hình học đó.
+        self.tranh_di = BoTranhVungNgoaiLuongDen(self)
         self._tt: dict[str, TrangThaiDieuHanh] = {}
         #: Callsign đã chạm bánh — loại VĨNH VIỄN khỏi danh sách đến.
         self._da_ha_canh: set[str] = set()
@@ -121,6 +127,7 @@ class AppController(CongPhatLenh):
         self.aman.xoa_sach()
         self.cho.xoa_sach()
         self.swing.xoa_sach()
+        self.tranh_di.xoa_sach()
         self._tt.clear()
         self._da_ha_canh.clear()
         self.su_kien_los.clear()
@@ -131,6 +138,7 @@ class AppController(CongPhatLenh):
         cs = (callsign or "").upper()
         self.cho.tra(cs)
         self.aman.quen(cs)
+        self.tranh_di.quen(cs)
         self._tt.pop(cs, None)
 
     def truc(self) -> tv.TrucCHC | None:
@@ -172,6 +180,20 @@ class AppController(CongPhatLenh):
         goc = (self.atc.cau_hinh.get("mach_iaf_if", {}) or {}).get(self.atc.san_bay, {})
         for khoa, muc in goc.items():
             if khoa.startswith("_"):
+                continue
+            # Bỏ mọi mục KHÔNG phải ánh xạ. Hồ sơ Bảng 42a mang thêm khoá siêu
+            # dữ liệu (`nguon`, …) có giá trị là CHUỖI, mà lọc cũ chỉ bỏ khoá
+            # bắt đầu bằng `_` nên chuỗi lọt xuống `muc.get(...)` →
+            # ``AttributeError: 'str' object has no attribute 'get'``.
+            #
+            # VÌ SAO NGHIÊM TRỌNG HƠN VẺ NGOÀI (đo 30/12/2026): hàm này chạy
+            # MỖI TICK qua `_ct4_xet_doi_dau`, và `update()` bắt mọi ngoại lệ
+            # bằng cách đặt `enabled = False`. Nên một khoá siêu dữ liệu trong
+            # hồ sơ VVTS làm CẢ lớp KSVKL ảo tự tắt ngay tick đầu:
+            # `so_tick=1, enabled=False, che_do=OFF`, 0 bản ghi, 0 lệnh — nhìn
+            # từ ngoài y hệt "bật rồi mà engine không làm gì". VVLT không có
+            # khoá đó nên chạy bình thường, càng khó ngờ.
+            if not isinstance(muc, dict):
                 continue
             dau = khoa.split("_")
             ds = list(muc.get(truong, ()))
@@ -351,6 +373,11 @@ class AppController(CongPhatLenh):
         self._ct4_xet_doi_dau(t_sim, anh)
         nhom = self.swing.phan_nhom(anh)
         if not nhom:
+            # Không dựng được nhóm ARR nào (mô hình sân chưa có đầu CHC đang
+            # dùng) thì M1–M5 không chạy được — nhưng tàu ĐI và tàu QUÁ CẢNH
+            # vẫn phải tránh vùng. Thoát sớm ở đây mà bỏ luôn lớp kia là đúng
+            # cái lỗi "chỉ tàu đến mới được tránh" đang sửa.
+            self.tranh_di.chay(t_sim, anh, set(), set())
             return
         tat_ca = {cs: tb for _, _, g in nhom for cs, tb in g.items()}
         truc_chinh = nhom[0][0]
@@ -368,6 +395,12 @@ class AppController(CongPhatLenh):
         self.m1.chay(t_sim, tat_ca, truc_chinh, da_xu_ly)
         for truc, ten_if, g in nhom:
             self.m3.chay(t_sim, g, truc, ten_if, da_xu_ly)
+        # TRÁNH VÙNG CHO TÀU ĐI / QUÁ CẢNH — chạy SAU toàn bộ M1–M5 có chủ ý.
+        # `tat_ca` là tập luồng ĐẾN; lớp này bỏ qua trọn vẹn những chiếc đó, nên
+        # không một quyết định nào của luồng đến đổi vì nó. Chạy cuối cũng có
+        # nghĩa `da_xu_ly` đã đầy đủ: chiếc nào vừa ăn lệnh của M1–M5 thì tick
+        # này không bị chen thêm một `HDG` tránh vùng.
+        self.tranh_di.chay(t_sim, anh, set(tat_ca), da_xu_ly)
 
     def _nav_du_phong(
         self, t_sim: float, arr: dict[str, tv.TauBay], da_xu_ly: set[str]
@@ -658,4 +691,5 @@ class AppController(CongPhatLenh):
         # (`entry.trang_thai_fua`) CHỨ KHÔNG giữ bản sao ở đây — hai nguồn trạng
         # thái song song đúng là lỗ hổng đã vá 29/12/2026.
         dong.extend(self.tranh_sua.tom_tat(getattr(self.atc, "trang_thai_fua", None)))
+        dong.extend(self.tranh_di.tom_tat())
         return dong

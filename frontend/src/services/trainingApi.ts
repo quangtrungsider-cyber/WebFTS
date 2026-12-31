@@ -21,9 +21,16 @@
  */
 
 import type { RadarConflict } from '../ui/radar/TrafficSource';
-import type { NluConfirmResult, NluIntent, NluOutcome } from './nluApi';
+import type { NluConfirmResult, NluIntent, NluOutcome, NluTranscript } from './nluApi';
 
-export type { NluCommand, NluIntent, NluIssue, NluOutcome, NluReadback } from './nluApi';
+export type {
+    NluCommand,
+    NluIntent,
+    NluIssue,
+    NluOutcome,
+    NluReadback,
+    NluTranscript,
+} from './nluApi';
 export type { RadarConflict } from '../ui/radar/TrafficSource';
 
 /** Ba ngưỡng phân cách đang áp, kèm lai lịch của chính chúng. */
@@ -221,6 +228,29 @@ export const trainingApi = {
     /** Hiểu câu huấn lệnh gõ tay. KHÔNG gửi lệnh tới engine. */
     parseClearance: (text: string): Promise<NluOutcome> =>
         postJson('/api/training/clearance/parse', { text }),
+
+    /**
+     * Phiên âm đoạn thu rồi hiểu câu NÓI. KHÔNG gửi lệnh tới engine.
+     *
+     * Đi tới `/api/training/clearance/listen` chứ KHÔNG phải `/api/nlu/listen`:
+     * route kia phân tích trên ảnh chụp tàu bay của node FTS, còn buồng tập
+     * chạy trên node riêng. Gọi nhầm thì phiên âm vẫn đúng nhưng mọi số hiệu
+     * đều "không tìm thấy tàu bay".
+     *
+     * Gửi `multipart/form-data` — âm thanh là nhị phân, nhét qua JSON dạng
+     * base64 chỉ phình 33 % vô ích. KHÔNG tự đặt `Content-Type`: trình duyệt
+     * phải tự sinh ranh giới multipart, đặt tay là hỏng.
+     */
+    listenClearance: async (audio: Blob): Promise<NluOutcome & { transcript?: NluTranscript }> => {
+        const form = new FormData();
+        form.append('audio', audio, 'clearance.webm');
+        const res = await fetch('/api/training/clearance/listen', {
+            method: 'POST',
+            body: form,
+        });
+        if (!res.ok) throw await readError(res);
+        return res.json();
+    },
 
     /** Phát huấn lệnh đã được đọc lại và xác nhận. */
     confirmClearance: (intents: NluIntent[], confirmationToken: string): Promise<NluConfirmResult> =>

@@ -105,12 +105,17 @@ class HoldingStack:
                     break
         return ra
 
-    def chon_diem(self, tb: Any, fua: dict[str, str] | None = None, truc: Any = None) -> Any:
+    def chon_diem(self, tb: Any, fua: dict[str, str] | None = None, truc: Any = None,
+                  so: Any = None) -> Any:
         """Cửa vào TMC để giữ tàu bay này, hoặc **None** nếu không có cửa nào hợp lệ.
 
         Hợp lệ = cửa vào CÓ TRÊN MẠCH BAY của chính chuyến đó **và** tàu bay chưa
-        bay qua nó. Không có thì trả None, và M3 rơi xuống tầng 2 (vector) hoặc
-        tầng 1 (`SPD`).
+        bay qua nó **và** chặng tới nó không cắt vùng nguy hiểm đang bật. Không
+        có thì trả None, và M3 rơi xuống tầng 2 (vector) hoặc tầng 1 (`SPD`).
+
+        `so` là sổ vùng nguy hiểm, truyền vào như `fua` chứ KHÔNG lấy qua tham
+        chiếu bộ điều hành: lớp này cố ý không biết gì về engine hay hệ tệp.
+        Thiếu `so` thì không lọc theo vùng — mọi chỗ gọi cũ giữ nguyên hành vi.
 
         Hai lần đầu hiện thực đều nới điều kiện này và đều hỏng:
          - Chỉ xét ``iactwp``: cấp nhầm DUKEK (cách ngưỡng 11 NM) cho chuyến còn ở
@@ -130,6 +135,22 @@ class HoldingStack:
             for h in self.model.danh_sach_khu_cho("cua_vao_tmc")
             if not (fua.get(h.diem) == "ON" and self.model.thay_the_fua(h.diem))
         ]
+        # LOẠI CỬA BỊ VÙNG CHẮN NGAY TỪ KHÂU CHỌN. Sửa sau thì đã muộn: khi tàu
+        # bay đã vào hệ khu chờ, `delay_tiers._tranh_sua` TỰ MIỄN TRỪ nó
+        # (`if ctl.cho.dang_cho(cs): return False`) nên không còn tầng nào canh
+        # chặng vào/ra khu chờ. Đã đo trên `VVLT-WX-GATE-B`: VJC1902 vào khu chờ
+        # UNVOR rồi bay thẳng vào mây từ t=970 (10,33 → 4,07 NM) mà KHÔNG MỘT
+        # LỆNH NÀO từ t=961 tới t=1277.
+        #
+        # Đây là LỌC, không phải THAY THẾ — khác với bảng `thay_the_fua` ở trên.
+        # Giữ nguyên thứ tự "quân sự trước, thời tiết sau" của `delay_tiers`:
+        # CT2 vẫn là nơi duy nhất ĐỔI cửa và ghi `GATE_REROUTE`, còn ở đây chỉ
+        # bỏ ra khỏi danh sách ứng viên những cửa không dùng được.
+        #
+        # Hết sạch ứng viên thì trả None — đó là hành vi đã định nghĩa sẵn
+        # (rơi xuống tầng 2/tầng 1), an toàn hơn là gán một cửa nằm sau ổ mây.
+        if so is not None:
+            ds = [h for h in ds if self._cua_thong(so, tb, h)]
         d_tau = (
             truc.cu_ly_toi_nguong_nm(tb.lat, tb.lon) if truc is not None else None
         )
@@ -148,6 +169,27 @@ class HoldingStack:
             return None
         tren_mach.sort(key=lambda x: x[0])
         return tren_mach[0][1]
+
+    @staticmethod
+    def _cua_thong(so: Any, tb: Any, h: Any) -> bool:
+        """Chặng thẳng từ tàu bay tới cửa vào `h` có thoát mọi vùng đang bật?
+
+        Dùng chính `vung_cat_doan` mà ba chỗ phát lệnh bên `delay_tiers`
+        (`_nhap_lai_mach`, `_lai_ve_cua`, nhánh `DIRECT` tầng 3) đang dùng —
+        lệch định nghĩa "bị chặn" thì chọn cửa một kiểu mà lái lại kiểu khác.
+
+        Thiếu toạ độ hoặc sổ vùng lỗi thì trả True: KHÔNG loại một cửa chỉ vì
+        mình không đủ dữ liệu để đánh giá nó. Mất khả năng tránh còn đỡ hơn
+        bỏ sạch ứng viên rồi rơi xuống tầng 1 mà không ai hiểu vì sao.
+        """
+        if getattr(h, "lat", None) is None or getattr(h, "lon", None) is None:
+            return True
+        try:
+            return not so.vung_cat_doan(
+                tb.lat, tb.lon, h.lat, h.lon, getattr(tb, "alt_ft", None)
+            )
+        except Exception:  # noqa: BLE001
+            return True
 
     # -- cấp phát tầng -----------------------------------------------------
 

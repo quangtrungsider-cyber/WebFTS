@@ -34,10 +34,9 @@ from flask import current_app, jsonify, request
 
 from ..nlu import AirwayNavigationData, Intent, NluPipeline, Status, TrafficSnapshot
 from ..nlu import readback as readback_mod
-from ..stt import MAX_AUDIO_BYTES, SttError
 from ..stt import availability as stt_availability
-from ..stt import transcribe as stt_transcribe
 from .auth_manager import log_audit_event, require_permission
+from .voice_intake import phan_hoi_rong, phien_am_tu_request
 
 #: Thời hạn phiếu xác nhận. Readback là thao tác tức thời trong buồng tập; để
 #: lâu hơn thì trạng thái phiên đã khác và lệnh không còn phù hợp.
@@ -120,21 +119,6 @@ def _analyse(text: str) -> tuple[dict[str, Any], int]:
     return payload, 200
 
 
-def _read_audio_bytes() -> tuple[bytes, str]:
-    """Lấy dữ liệu âm thanh từ request. Trả `(bytes, tên_nguồn)`.
-
-    Nhận hai kiểu gửi, cố ý không nhận base64 trong JSON: gói âm thanh là nhị
-    phân, nhét qua JSON chỉ phình 33% vô ích.
-
-    * `multipart/form-data` với trường `audio` — đường chính của `MediaRecorder`;
-    * thân request nhị phân thuần với `Content-Type: audio/...`.
-    """
-    upload = request.files.get("audio") or request.files.get("file")
-    if upload is not None:
-        return upload.read(), (upload.filename or "audio")
-    return request.get_data(cache=False), request.content_type or "raw"
-
-
 def register_nlu_routes(app):
     @app.route("/api/nlu/parse", methods=["POST"])
     @require_permission("simulation.read")
@@ -183,47 +167,9 @@ def register_nlu_routes(app):
         cảnh báo (`readback`). Muốn lệnh tới engine vẫn phải qua
         `POST /api/nlu/confirm` như lối gõ tay.
         """
-        data, source = _read_audio_bytes()
-        if not data:
-            return (
-                jsonify(
-                    {
-                        "error": "Không nhận được dữ liệu âm thanh."
-                        " Gửi multipart trường 'audio' hoặc thân request nhị phân.",
-                        "code": "stt_audio_missing",
-                    }
-                ),
-                400,
-            )
-        if len(data) > MAX_AUDIO_BYTES:
-            return (
-                jsonify(
-                    {
-                        "error": f"Gói âm thanh {len(data) / 1e6:.1f} MB vượt trần"
-                        f" {MAX_AUDIO_BYTES / 1e6:.0f} MB.",
-                        "code": "stt_audio_too_large",
-                    }
-                ),
-                413,
-            )
-
-        try:
-            transcript = stt_transcribe(data)
-        except SttError as exc:
-            # Thiếu thư viện / thiếu mô hình / âm thanh hỏng — đều là trạng thái
-            # hợp lệ, trả lý do đọc được chứ không phải "lỗi hệ thống".
-            return jsonify(exc.to_dict()), exc.http_status
-        except Exception:
-            current_app.logger.exception("NLU listen: transcribe failed (%s)", source)
-            return (
-                jsonify(
-                    {
-                        "error": "Phiên âm thất bại; xem nhật ký máy chủ.",
-                        "code": "stt_failed",
-                    }
-                ),
-                500,
-            )
+        transcript, loi = phien_am_tu_request("nlu")
+        if loi:
+            return loi
 
         text = transcript.text.strip()
         user = getattr(request, "user", {}) or {}
@@ -238,30 +184,7 @@ def register_nlu_routes(app):
         )
 
         if not text:
-            return (
-                jsonify(
-                    {
-                        "status": Status.UNPARSED.value,
-                        "text": "",
-                        "transcript": transcript.to_dict(),
-                        "requires_confirmation": False,
-                        "commands": [],
-                        "readback": None,
-                        "confirmation_token": None,
-                        "issues": [
-                            {
-                                "code": "stt_empty",
-                                "severity": "error",
-                                "field": None,
-                                "message": "Không nghe được tiếng nói nào trong đoạn"
-                                " thu. Kiểm tra micro, nói gần hơn, và giữ nút cho"
-                                " tới khi dứt câu.",
-                            }
-                        ],
-                    }
-                ),
-                200,
-            )
+            return jsonify(phan_hoi_rong(transcript)), 200
 
         payload, status = _analyse(text[:500])
         payload["transcript"] = transcript.to_dict()
