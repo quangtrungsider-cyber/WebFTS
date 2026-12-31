@@ -73,31 +73,50 @@ def check_bluesky_running() -> tuple[bool, str]:
         return False, "Server not accessible (Ports not listening)"
 
 
+def _pids_on_ports(ports) -> set:
+    """PIDs currently LISTENING on any of `ports`, on this machine.
+
+    Split out of `_kill_process_on_ports` so a caller can snapshot the PIDs
+    *before* killing and then prove they are gone afterwards. Without that
+    proof a restart can report success while the old process is still serving
+    the port -- see `restart_engine`."""
+    if platform.system() != "Windows":
+        return set()
+    try:
+        out = subprocess.run(
+            ["netstat", "-ano"], capture_output=True, text=True, timeout=5
+        ).stdout
+    except Exception as e:
+        logger.warning(f"netstat failed while looking up engine ports: {e}")
+        return set()
+    pids = set()
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) < 5 or parts[0].upper() != "TCP":
+            continue
+        if any(parts[1].endswith(f":{p}") for p in ports) and parts[3].upper() == "LISTENING":
+            pids.add(parts[-1])
+    return pids
+
+
 def _kill_process_on_ports(ports) -> None:
     """Best-effort: terminate whatever process is bound to any of `ports` on
     THIS machine. Only meaningful for a locally auto-managed engine -- never
     called against a remote hostname. Cross-platform (Windows via netstat/
     taskkill, Linux/Mac via fuser -- falls back to lsof if fuser is absent)."""
     if platform.system() == "Windows":
-        try:
-            out = subprocess.run(
-                ["netstat", "-ano"], capture_output=True, text=True, timeout=5
-            ).stdout
-        except Exception as e:
-            logger.warning(f"netstat failed while looking up engine ports: {e}")
-            return
-        pids = set()
-        for line in out.splitlines():
-            parts = line.split()
-            if len(parts) < 5 or parts[0].upper() != "TCP":
-                continue
-            local = parts[1]
-            if any(local.endswith(f":{p}") for p in ports) and parts[3].upper() == "LISTENING":
-                pids.add(parts[-1])
-        for pid in pids:
+        for pid in _pids_on_ports(ports):
             try:
-                subprocess.run(["taskkill", "/F", "/PID", pid], capture_output=True, timeout=5)
-                logger.info(f"Killed engine process PID {pid} (was bound to {ports})")
+                # /T kills the whole TREE. The engine spawns child sim nodes
+                # (`python -m bluesky --sim`), and killing only the port holder
+                # leaves them running: on 31/12/2026 this machine had six such
+                # orphans alive from six days earlier. Worse, a surviving child
+                # can keep the port open, so the next restart finds 11000 "up"
+                # and reports success without anything having restarted.
+                subprocess.run(
+                    ["taskkill", "/F", "/T", "/PID", pid], capture_output=True, timeout=10
+                )
+                logger.info(f"Killed engine process tree PID {pid} (was bound to {ports})")
             except Exception as e:
                 logger.warning(f"Failed to kill PID {pid}: {e}")
     else:
@@ -303,8 +322,22 @@ def register_server_status_routes(app):
                 }), 400
 
             logger.info("User requested Vatm-Engine restart (destructive: any running scenario is lost)")
+            # Snapshot BEFORE killing. Everything below hinges on this: a port
+            # being up proves nothing, because the old process may still be the
+            # one holding it. Only a *different* PID proves a restart happened.
+            pids_truoc = _pids_on_ports(_ENGINE_PORTS)
             _kill_process_on_ports(_ENGINE_PORTS)
             time.sleep(1.0)
+
+            con_song = pids_truoc & _pids_on_ports(_ENGINE_PORTS)
+            if con_song:
+                return jsonify({
+                    "success": False,
+                    "error": "Couldn't stop the old engine: PID(s) "
+                             + ", ".join(sorted(con_song))
+                             + " still hold the engine ports. Nothing was restarted. "
+                               "Run script/khoi_dong_lai_webfts.ps1 as a fallback.",
+                }), 500
 
             started, spawn_message = _spawn_engine_headless()
             if not started:
@@ -314,6 +347,20 @@ def register_server_status_routes(app):
                 return jsonify({
                     "success": False,
                     "error": "Engine process started but port 11000 never came up within 15s",
+                }), 500
+
+            # Reported as a restart for months while the old process survived:
+            # `_wait_for_port` is happy with ANY listener. Users restarted three
+            # times on 31/12/2026, each time were told it worked, and each time
+            # the engine still ran six-days-stale plugin code.
+            pids_sau = _pids_on_ports(_ENGINE_PORTS)
+            if pids_sau and pids_truoc and pids_sau <= pids_truoc:
+                return jsonify({
+                    "success": False,
+                    "error": "Port 11000 is up but still held by the original process "
+                             f"(PID {', '.join(sorted(pids_sau))}) -- the engine did NOT "
+                             "restart, so code changes are not loaded. Run "
+                             "script/khoi_dong_lai_webfts.ps1 as a fallback.",
                 }), 500
 
             ok, message = _reconnect_proxy(server_ip)
