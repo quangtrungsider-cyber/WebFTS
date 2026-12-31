@@ -353,3 +353,84 @@
   font-style: italic;
   color: var(--text-muted);
 }
+
+/* ------------------------------------------------------------------ */
+/* Nút bấm-để-nói                                                      */
+/* ------------------------------------------------------------------ */
+
+.voice-ptt {
+  margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.voice-ptt__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-2, rgba(148, 163, 184, 0.12));
+  color: var(--text);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  /* Giữ nút để nói: bỏ chọn-kéo chữ và menu giữ-lâu trên cảm ứng, nếu không
+     thao tác giữ sẽ bôi đen nhãn hoặc bật menu ngữ cảnh giữa chừng. */
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+.voice-ptt__button:hover:not(:disabled) {
+  border-color: var(--accent, #3b82f6);
+}
+.voice-ptt__button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Đang thu: đỏ và nhấp nháy. Trạng thái này PHẢI nhìn thấy từ xa — người đang
+   nói không nhìn vào nút, họ nhìn màn hình ra-đa. */
+.voice-ptt__button.is-recording {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+  animation: voice-ptt-pulse 1.1s ease-in-out infinite;
+}
+@keyframes voice-ptt-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+}
+/* Người dùng đã khai báo không muốn hiệu ứng động thì bỏ nhấp nháy, nhưng GIỮ
+   màu đỏ — màu mới là thứ báo trạng thái, nhấp nháy chỉ để bắt mắt. */
+@media (prefers-reduced-motion: reduce) {
+  .voice-ptt__button.is-recording { animation: none; }
+}
+
+.voice-ptt__transcript {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.voice-ptt__transcript-label {
+  font-weight: var(--fw-semibold);
+}
+.voice-ptt__confidence {
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+}
+
+.voice-ptt__error {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: #fca5a5;
+}
+.voice-ptt__unavailable {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+  line-height: 1.5;
+}
